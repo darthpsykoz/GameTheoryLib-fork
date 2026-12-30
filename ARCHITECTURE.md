@@ -407,6 +407,7 @@ GameTheoryLib/
 ├── Coalitional.lean                    (umbrella)
 ├── Coalitional/                        games with transferable utility
 │   ├── Balanced.lean                     balanced weights & the Bondareva–Shapley theorem
+│   ├── BalancedCover.lean                the smallest worths for a nonempty core
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
 │   ├── Bargaining.lean                 (umbrella)
 │   ├── Bargaining/                       agreements of all players (Phases 8G, 8K & 8L)
@@ -428,6 +429,7 @@ GameTheoryLib/
 │   ├── Flow.lean                         flows through the edges of a coalition
 │   ├── HartMasColell.lean                Hart–Mas-Colell potential of a coalition
 │   ├── Kohlberg.lean                     the prenucleolus by balanced collections, null players
+│   ├── LeastCore.lean                    ε-cores, the least core & the nucleolus
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
 │   ├── Market.lean                       games of markets are totally balanced, and conversely
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
@@ -660,6 +662,8 @@ Active module flow:
   Coalitional/Convex ──► Coalitional/TotallyBalanced
   Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market
   MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
+  Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
+  Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/Core ──► Coalitional/SpanningTree
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   Coalitional/Bargaining/KalaiSmorodinsky ──► Coalitional/Bargaining/Proportional

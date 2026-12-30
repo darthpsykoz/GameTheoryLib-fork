@@ -8,6 +8,22 @@ open GameTheoryLib GameTheoryLib.Examples
 
 -- Keep sections sorted alphabetically by topic.
 
+section ExpensivePair
+
+open CoalitionalGame
+
+-- The core of this game is empty, because one unit is missing.
+example : ¬ ExpensivePair.game.core.Nonempty := by
+  rw [core_nonempty_iff_stableWorth_eq, ExpensivePair.stableWorth_eq]
+  simp +decide [ExpensivePair.game]
+
+-- Its prenucleolus takes something from player `2`, so it is not an imputation.
+example {x : Fin 3 → ℝ} (hx : x ∈ ExpensivePair.game.prenucleolus) : x 2 < 0 := by
+  rw [ExpensivePair.apply_two_of_mem_leastCore (mem_leastCore_of_mem_prenucleolus hx)]
+  norm_num
+
+end ExpensivePair
+
 section Glove
 
 -- An equal division of the unit is not in the core of the glove game.
@@ -81,7 +97,8 @@ example : ∃ G : BargainingGame (Fin 2), G.IsSymmetric ∧
   exact h
 
 -- The disagreement point is not efficient in this game.
-example : ¬ NashAxioms.game.IsEfficient NashAxioms.game.disagreement := NashAxioms.without_efficiency.2.2.2.2
+example : ¬ NashAxioms.game.IsEfficient NashAxioms.game.disagreement :=
+  NashAxioms.without_efficiency.2.2.2.2
 
 end NashAxioms
 

@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Examples.Coalitional.ExpensivePair
 public import GameTheoryLib.Examples.Coalitional.Glove
 public import GameTheoryLib.Examples.Coalitional.GloveMarket
 public import GameTheoryLib.Examples.Coalitional.Investment

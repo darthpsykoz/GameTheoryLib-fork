@@ -47,6 +47,16 @@ example (i : Fin 2) :
 
 end Investment
 
+section LimitedGain
+
+open BargainingGame in
+-- The Nash solution gives the second player one unit more than equal gains do.
+example : LimitedGain.game.nashSolution 1 = LimitedGain.game.proportional 1 1 + 1 := by
+  rw [LimitedGain.nashSolution_eq, LimitedGain.proportional_eq]
+  norm_num
+
+end LimitedGain
+
 section Majority
 
 -- Dividing the unit equally is an imputation, and any two players would do better alone.

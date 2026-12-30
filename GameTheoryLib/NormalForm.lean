@@ -8,6 +8,7 @@ public import GameTheoryLib.NormalForm.ContinuousGames
 public import GameTheoryLib.NormalForm.Correlated
 public import GameTheoryLib.NormalForm.Decomposition
 public import GameTheoryLib.NormalForm.Dominance
+public import GameTheoryLib.NormalForm.EliminationOrder
 public import GameTheoryLib.NormalForm.Existence
 public import GameTheoryLib.NormalForm.Improvement
 public import GameTheoryLib.NormalForm.MixedStrategy
@@ -28,7 +29,7 @@ public import GameTheoryLib.NormalForm.ZeroSum
 
 Strategic, two-player, zero-sum, mixed, correlated, and constrained normal-form
 games, including existence of equilibria, perfect equilibria, rationalizable
-strategies, dominance, improvement dynamics, potential and congestion games,
+strategies, dominance and its order, improvement dynamics, potential and congestion games,
 supermodular games, smoothness, Stackelberg commitment,
 variational inequalities, Hodge decomposition, and minimax theory.
 -/

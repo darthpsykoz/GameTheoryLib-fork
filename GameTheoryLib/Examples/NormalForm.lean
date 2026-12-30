@@ -32,6 +32,7 @@ public import GameTheoryLib.Examples.NormalForm.SquareRootLoss
 public import GameTheoryLib.Examples.NormalForm.Stackelberg
 public import GameTheoryLib.Examples.NormalForm.TwoRoute
 public import GameTheoryLib.Examples.NormalForm.UnboundedPotential
+public import GameTheoryLib.Examples.NormalForm.WeakDominance
 public import GameTheoryLib.Examples.NormalForm.WeightedPrisonersDilemma
 
 /-!
@@ -39,6 +40,6 @@ public import GameTheoryLib.Examples.NormalForm.WeightedPrisonersDilemma
 
 Worked normal-form games and counterexamples covering zero-sum minimax, dominance
 and improvement cycles, potential and congestion classes, supermodular games, perfect equilibria,
-rationalizable strategies,
+rationalizable strategies, orders of elimination,
 Stackelberg commitment, variational inequalities, and Hodge decompositions.
 -/

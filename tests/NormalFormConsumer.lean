@@ -666,3 +666,23 @@ example {μ : G.mixedExtension.Profile} (h : G.IsPerfectEquilibrium μ) {i : N}
   h.weights_eq_zero (.single b) (by simpa using hle) (by simpa using hlt)
 
 end Refinements
+
+section EliminationOrders
+
+variable {N U : Type*} [DecidableEq N] [Finite N] [LinearOrder U] {G : StrategicGame N U}
+  [∀ i, Finite (G.strategy i)] [∀ i, Nonempty (G.strategy i)]
+
+-- If one order leaves one profile, then the game is solved by dominance.
+example {σ : G.Profile} (h : G.IsStrictEliminationResult fun i => {σ i}) :
+    G.IsDominanceSolvable := by
+  have hi (i : N) (a : G.strategy i) : a = σ i ↔ ∀ n, G.Survives n i a :=
+    Set.ext_iff.1 (h.eq_survives i) a
+  exact ⟨σ, fun i => (hi i _).1 rfl, fun τ hτ => funext fun i => (hi i _).2 (hτ i)⟩
+
+-- If an order for weak dominance leaves one profile, then it is an equilibrium.
+example {σ : G.Profile} (h : G.IsWeakEliminationResult fun i => {σ i}) :
+    G.IsNashEquilibrium σ :=
+  StrategicGame.isNashEquilibrium_of_eliminatesWeakly h.1 (fun _ => rfl) fun i a ha => by
+    rw [Set.mem_singleton_iff.1 ha, StrategicGame.deviate_eq_self]
+
+end EliminationOrders

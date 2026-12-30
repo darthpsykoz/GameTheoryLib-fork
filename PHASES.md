@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2L | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2M | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -682,6 +682,24 @@ iterated elimination without being rationalizable. In
 only perfect equilibrium is to agree.
 
 **Plan & Read.** [Implementation plan](plans/2L.md). `[MSZ20]` §§5.4, 5.8 and 7.3 (historical: `[Ber84]`, `[Pea84]`, `[Sel75]`).
+
+### 2M The order of elimination
+
+- [x] **Show when the order of elimination matters.** Dominated actions can be removed
+  [one at a time or together](GameTheoryLib/NormalForm/EliminationOrder.lean).
+  - For strict dominance, all orders that end lead to the same actions
+    (`StrategicGame.IsStrictEliminationResult.unique`). These are the actions that survive the simultaneous
+    elimination.
+  - For weak dominance, no order creates new equilibria (`StrategicGame.isNashEquilibrium_of_eliminatesWeakly`).
+- [x] **Reach the equilibrium by best replies.** Let players take turns with best replies, such that nobody waits
+  forever. In a finite game that is solved by strict dominance, they reach the equilibrium after finitely many steps and
+  stay there (`StrategicGame.IsDominanceSolvable.exists_forall_eq_of_bestReplyPath`). Moves that are only improvements can
+  [go in circles](GameTheoryLib/Examples/NormalForm/MatchingPenniesExit.lean).
+
+**Example.** In a [game with three rows and columns](GameTheoryLib/Examples/NormalForm/WeakDominance.lean), two orders of
+the elimination of weakly dominated actions leave two different profiles.
+
+**Plan & Read.** [Implementation plan](plans/2M.md). `[MSZ20]` §§4.5, 4.7 and 4.11 and Exercise 4.10.
 
 ---
 

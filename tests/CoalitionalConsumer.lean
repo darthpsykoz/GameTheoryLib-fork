@@ -371,3 +371,26 @@ example {x : N → ℝ} (hx : ∑ i, x i = G.worth Finset.univ) :
   ⟨fun h _ _ _ => restrict_mem_core_reducedGame h _, mem_core_of_forall_pair hx⟩
 
 end CoalitionStructures
+
+section Markets
+
+open CoalitionalGame
+
+variable {N : Type*} [Finite N] {G H : CoalitionalGame N ℝ}
+
+-- Every convex game comes from a market.
+example [DecidableEq N] (h : G.IsConvex) : ∃ m : Market N N, m.game = G :=
+  isTotallyBalanced_iff_exists_market.1 h.isTotallyBalanced
+
+-- Other goods do not lead to other games: the players can always be the goods.
+example {L : Type*} (m : Market N L) : ∃ m' : Market N N, m'.game = m.game :=
+  isTotallyBalanced_iff_exists_market.1 m.isTotallyBalanced_game
+
+-- The minimum of two market games is a market game.
+example {F : CoalitionalGame N ℝ} (m m' : Market N N)
+    (h : ∀ S, F.worth S = min (m.game.worth S) (m'.game.worth S)) :
+    ∃ m'' : Market N N, m''.game = F :=
+  isTotallyBalanced_iff_exists_market.1 (m.isTotallyBalanced_game.of_worth_eq_min
+    m'.isTotallyBalanced_game h)
+
+end Markets

@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8H | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8I | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2014,6 +2014,21 @@ the single vector $(3,1,0)$.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8h-coalition-structures-and-the-bargaining-set). `[MSZ20]` §§18.6, 18.10,
 20.1, 20.4 and 21.6 and Theorem 21.21 (historical: `[DM67]`, `[Pel67]`).
+
+### 8I Market games
+
+- [x] **Describe the games in which every coalition can work alone.** A game is
+  [totally balanced](GameTheoryLib/Coalitional/TotallyBalanced.lean) if the core of each subgame is not empty. This holds if
+  and only if the game is the minimum of finitely many additive games (`isTotallyBalanced_iff_exists_isLeast`). Convex games
+  are totally balanced (`IsConvex.isTotallyBalanced`).
+- [x] **Find the games that come from a market.** In a [market](GameTheoryLib/Coalitional/Market.lean), the members of a
+  coalition exchange goods and turn them into money. The production functions are continuous and concave. A game comes
+  from a market if and only if it is totally balanced (`isTotallyBalanced_iff_exists_market`).
+
+**Example.** In a [market for gloves](GameTheoryLib/Examples/Coalitional/GloveMarket.lean), each player owns one glove. If
+there are fewer left gloves than right gloves, then the owners of the left gloves get everything in the core.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8i-market-games). `[MSZ20]` §§18.4 and 18.5 (historical: `[SS69]`).
 
 ---
 

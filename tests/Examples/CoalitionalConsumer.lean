@@ -66,6 +66,21 @@ example : ![2, -1, 0] ∉ (PairGame.game (0 : ℚ) 0 (-1)).core := by
 
 end PairGame
 
+section RicherOffer
+
+open BargainingGame
+
+-- The Nash solution is not monotone, although both games have the same utopia point.
+example : smallOffer.alternatives ⊆ richerOffer.alternatives ∧
+    smallOffer.utopia = richerOffer.utopia ∧
+    ¬ smallOffer.nashSolution ≤ richerOffer.nashSolution := by
+  refine ⟨smallOffer_subset, utopia_offers.1.trans utopia_offers.2.symm, fun h => ?_⟩
+  have := h 1
+  rw [nashSolution_smallOffer, nashSolution_richerOffer] at this
+  norm_num at this
+
+end RicherOffer
+
 section SquareGame
 
 -- With equal weights, the vector depends on the order, and its average is (3, 3, 3).

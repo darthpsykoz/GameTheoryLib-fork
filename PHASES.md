@@ -17,10 +17,10 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2K | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5N | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8F | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8G | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -1058,8 +1058,9 @@ but $(1,1)$ achieves $0$.
 Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-Phase 5L in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), and Phase 5N in
-[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean).
+Phase 5L in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phase 5N in
+[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phase 5O in
+[`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
 constructs the law of infinite sequences from finite prefixes. 5B also uses its
 one-step integral rule, for vector payoffs.
@@ -1449,6 +1450,28 @@ has the best average and loses everything in the long run. An inspector who sees
 
 **Plan and reading.** [Implementation plan](plans/5N.md) · [Consumer tests](tests/InformationConsumer.lean) ·
 `[CT06]` §§6.1–6.2, 11.7, 13.1, 16.1–16.2 and 16.6, and `[ASZ02]` §3.1.
+
+### 5O Common knowledge
+
+- [x] **Show that players cannot agree to disagree.** Every player has a partition of the states of the world and learns
+  the cell of the true state.
+  - An event is [common knowledge](GameTheoryLib/Information/Knowledge/CommonKnowledge.lean) if everybody knows it,
+    everybody knows that everybody knows it, and so on. This holds if and only if the event contains every state that can
+    be reached from the true state by steps that some player cannot notice (`isCommonKnowledge_iff`).
+  - Let the players have the same prior. If two players have common knowledge of their
+    [conditional expectations](GameTheoryLib/Information/Knowledge/Agreement.lean) of a quantity, these are equal
+    (`eq_of_isCommonKnowledge_posteriorMean`). It is never common knowledge that both sides of a bet expect to win
+    (`not_isCommonKnowledge_bet`).
+  - If the players announce their expectations again and again, they agree after finitely many rounds. This needs finitely
+    many states and players (`exists_forall_posteriorMean_eq`).
+
+These results are for states of positive probability.
+
+**Example.** Two players first believe in an event with the probabilities $1/3$ and $1/2$. After
+[two rounds of announcements](GameTheoryLib/Examples/Information/TwoAnnouncements.lean), both are certain.
+
+**Plan and reading.** [Implementation plan](plans/5O.md) · [Consumer tests](tests/InformationConsumer.lean) ·
+`[MSZ20]` §§9.1–9.2 (historical: `[Aum76]`, `[GP82]`).
 
 ## 6 Extensive-form games
 
@@ -1902,6 +1925,29 @@ divides an estate of $200$ as $(50,75,75)$, and this is the nucleolus. In the
 
 **Plan & Read.** [Implementation plan](plans/8.md#8f-nucleolus). `[MSZ20]` §§21.1–21.5 and 21.8 (historical: `[Sch69]`,
 `[Koh71]`, `[AM85]`).
+
+### 8G Bargaining
+
+- [x] **Characterize two bargaining solutions by their properties.** The players can agree on any payoff vector of a
+  [compact convex set](GameTheoryLib/Coalitional/Bargaining/Defs.lean) $S$. Without an agreement they get $d\in S$, and
+  some $x\in S$ is better for everybody.
+  - The [Nash solution](GameTheoryLib/Coalitional/Bargaining/Nash.lean) maximizes $`\prod_i(x_i-d_i)`$ over the
+    $x\in S$ with $x\ge d$. It exists and is unique for any finite number of players. An agreement $x$ with
+    $x_i>d_i$ for all $i$ is the Nash solution if and only if $`\sum_i(y_i-d_i)/(x_i-d_i)`$ is at most the number of
+    players for every $y\in S$ (`isNashSolution_iff_sum_div_le`).
+  - It is the only solution that is symmetric, efficient, covariant under positive affine transformations, and
+    independent of irrelevant alternatives (`satisfiesNashAxioms_iff`).
+  - The [Kalai–Smorodinsky solution](GameTheoryLib/Coalitional/Bargaining/KalaiSmorodinsky.lean) gives all players the
+    same share of their largest possible gain, and this share is as large as possible. Let there be two players who can
+    always give up a part of their gains. Then this is the only solution that is symmetric, efficient, covariant under
+    positive affine transformations, and monotone for games with the same largest gains
+    (`satisfiesKalaiSmorodinskyAxioms_iff`).
+
+**Example.** With [more to share](GameTheoryLib/Examples/Coalitional/RicherOffer.lean), the second player gets less at the
+Nash solution, namely $7/10$ and not $3/4$. At the Kalai–Smorodinsky solution both players get more.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8g-bargaining). `[MSZ20]` §§16.2–16.5 and 16.7–16.9 (historical:
+`[Nas50]`, `[KS75]`).
 
 ---
 

@@ -148,6 +148,7 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   static decentralized teams with Radner optimality and statistical experiments
   with Blackwell garbling comparison for Bayes and minimax risk, and its converse,
   Bayesian games with their equilibria, existence and relation to correlated equilibria,
+  common knowledge and the agreement theorem,
   and games from information theory and statistics: compression against nature, investment,
   tests against a strategic violator, and inspection games.
 - **[Repeated](GameTheoryLib/Repeated.lean)** (including
@@ -191,7 +192,8 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   core, domination, the Shapley value with its axioms and the potential of Hart
   and Mas-Colell, exact potential games as games whose payoffs are Shapley
   values, convex games, the Bondareva–Shapley theorem, the nucleolus with
-  Kohlberg's theorem, and the bankruptcy rule of the Talmud.
+  Kohlberg's theorem, the bankruptcy rule of the Talmud, and bargaining games with
+  the solutions of Nash and of Kalai and Smorodinsky.
 - **[Population](GameTheoryLib/Population.lean)**:
   games in large populations, existence of Nash equilibria, evolutionarily stable states and their
   characterizations, equilibria of contractive games, and the replicator dynamics

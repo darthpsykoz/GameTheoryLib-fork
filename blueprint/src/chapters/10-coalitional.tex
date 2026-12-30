@@ -11,7 +11,8 @@ The Shapley value is in \leanmod{GameTheoryLib.Coalitional.ShapleyValue} and
 \leanmod{GameTheoryLib.Coalitional.MarginalVector} and \leanmod{GameTheoryLib.Coalitional.Convex}, and
 balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}. The nucleolus is in
 \leanmod{GameTheoryLib.Coalitional.Nucleolus} and \leanmod{GameTheoryLib.Coalitional.Kohlberg}, and
-bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}.
+bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
+\leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
 
 \section{Imputations and the core}
 
@@ -728,4 +729,120 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}.
   \uses{thm:talmud-rule, prop:majority-glove, thm:nucleolus-core, thm:nucleolus-unique}
   Use $l = 33\frac13$, $l = 75$ and $l = 150$ in Theorem~\ref{thm:talmud-rule}. The core of the glove game has one
   vector, and the nucleolus is in the core.
+\end{proof}
+
+\section{Bargaining}
+
+\begin{definition}[Bargaining game]
+  \label{def:bargaining-game}
+  \lean{GameTheoryLib.BargainingGame, GameTheoryLib.BargainingGame.rescale, GameTheoryLib.BargainingGame.IsSymmetric, GameTheoryLib.BargainingGame.IsEfficient}
+  \leanok
+  A \emph{bargaining game} consists of a compact convex set $S \subset \mathbb{R}^N$ and a \emph{disagreement point}
+  $d \in S$, such that $x_i > d_i$ for all $i$ and some $x \in S$~\cite[Definitions~16.3 and~16.33]{MaschlerSolanZamir2020}.
+  \begin{itemize}
+    \item It is \emph{symmetric} if $S$ is invariant under permutations of the players and $d_i = d_j$ for all $i, j$.
+    \item A point $x$ is \emph{efficient} if no other $y \in S$ has $y \ge x$.
+    \item For $a, b \in \mathbb{R}^N$ with $a_i > 0$, the game $(aS + b, ad + b)$ has other units and origins of the
+          utilities.
+  \end{itemize}
+\end{definition}
+
+\begin{definition}[Nash solution]
+  \label{def:nash-solution}
+  \lean{GameTheoryLib.BargainingGame.nashProduct, GameTheoryLib.BargainingGame.IsNashSolution, GameTheoryLib.BargainingGame.nashSolution}
+  \leanok
+  \uses{def:bargaining-game}
+  Let $N$ be finite. The \emph{Nash solution} is the maximizer of $\prod_{i \in N} (x_i - d_i)$ over the $x \in S$ with
+  $x \ge d$~\cite[equation~(16.25) and Theorem~16.35]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Existence, uniqueness and a supporting hyperplane]
+  \label{thm:nash-solution-hyperplane}
+  \lean{GameTheoryLib.BargainingGame.exists_isNashSolution, GameTheoryLib.BargainingGame.IsNashSolution.unique, GameTheoryLib.BargainingGame.IsNashSolution.lt, GameTheoryLib.BargainingGame.isNashSolution_iff_sum_div_le}
+  \leanok
+  \uses{def:nash-solution}
+  There is exactly one maximizer $x$, and $x_i > d_i$ for all
+  $i$~\cite[Lemma~16.16]{MaschlerSolanZamir2020}. A point $x \in S$ with $x_i > d_i$ for all $i$ is the maximizer if and
+  only if
+  \[
+    \sum_{i \in N} \frac{y_i - d_i}{x_i - d_i} \le |N| \qquad \text{for all } y \in S.
+  \]
+  For two players, this is~\cite[Theorem~16.20]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The maximum exists by compactness. Let $r_i(y) = (y_i - d_i)/(x_i - d_i)$. If $x$ is a maximizer and $y \in S$, then
+  $\prod_i (1 + t (r_i(y) - 1)) \le 1$ for small $t > 0$, and the derivative at $t = 0$ is $\sum_i (r_i(y) - 1) \le 0$.
+  Conversely, $r \le e^{r - 1}$ gives $\prod_i r_i(y) \le 1$ for $y \ge d$. If $x$ and $y$ are maximizers, then
+  $\sum_i (r_i(y) + 1/r_i(y) - 2) \le 0$. All terms are nonnegative, so $r_i(y) = 1$.
+\end{proof}
+
+\begin{theorem}[Nash's theorem on bargaining]
+  \label{thm:nash-bargaining}
+  \lean{GameTheoryLib.BargainingGame.SatisfiesNashAxioms, GameTheoryLib.BargainingGame.satisfiesNashAxioms_iff}
+  \leanok
+  \uses{def:nash-solution}
+  Let $\varphi$ assign to every bargaining game $(S, d)$ with the players $N$ a point of $S$. Then $\varphi$ is the Nash
+  solution if and only if it has the following
+  properties~\cite[Theorems~16.15 and~16.35]{MaschlerSolanZamir2020},~\cite{Nash1950}.
+  \begin{enumerate}
+    \item In symmetric games, all players get the same.
+    \item $\varphi(S, d)$ is efficient.
+    \item $\varphi(aS + b, ad + b) = a \varphi(S, d) + b$ if $a_i > 0$ for all $i$.
+    \item If $S \subseteq T$ and $\varphi(T, d) \in S$, then $\varphi(S, d) = \varphi(T, d)$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-solution-hyperplane}
+  Let $x$ be the Nash solution of $(S, d)$. By~(3) we can assume that $d = 0$ and $x = (1, \dots, 1)$. By
+  Theorem~\ref{thm:nash-solution-hyperplane}, $S$ lies in the set $T$ of all $y$ with $\sum_i y_i \le |N|$ and
+  $|y_i| \le M$, for some large $M$. By~(1) and~(2), $\varphi(T, 0) = x$, and by~(4), $\varphi(S, 0) = x$. The Nash
+  solution has these properties because the maximizer is unique.
+\end{proof}
+
+\begin{theorem}[The Kalai--Smorodinsky theorem]
+  \label{thm:kalai-smorodinsky}
+  \lean{GameTheoryLib.BargainingGame.IsComprehensive, GameTheoryLib.BargainingGame.utopia, GameTheoryLib.BargainingGame.kalaiSmorodinsky, GameTheoryLib.BargainingGame.maxShare_isGreatest, GameTheoryLib.BargainingGame.isEfficient_kalaiSmorodinsky, GameTheoryLib.BargainingGame.SatisfiesKalaiSmorodinskyAxioms, GameTheoryLib.BargainingGame.satisfiesKalaiSmorodinskyAxioms_iff}
+  \leanok
+  \uses{def:bargaining-game}
+  Let $m_i$ be the largest payoff of player $i$ in $S$. The \emph{Kalai--Smorodinsky solution} is $d + t (m - d)$ for the
+  largest $t$ for which this point is in $S$.
+
+  Let there be two players, and consider the games with $x \ge d$ for all $x \in S$ in which $d \le y \le x \in S$ implies
+  $y \in S$. On these games, a solution $\varphi$ is the Kalai--Smorodinsky solution if and only if it has the
+  properties~(1), (2) and~(3) of Theorem~\ref{thm:nash-bargaining}, and $\varphi(S, d) \le \varphi(T, d)$ for all
+  $S \subseteq T$ with the same $m$~\cite[Theorem~16.32]{MaschlerSolanZamir2020},~\cite{KalaiSmorodinsky1975}. The source
+  fixes $d = 0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Suppose that some $y \in S$ with $y \ge x$, $y \ne x$ improves on the solution $x$. If only one player gets more, then
+  $x_j < m_j$ for the other player $j$, and we move $y$ a little towards the best agreement for $j$. So both can get more,
+  and $t$ was not the largest share. Hence $x$ is efficient.
+
+  Let $\varphi$ have the properties. By~(3) we can assume that $d = 0$ and $m = (1, 1)$, so $x = (t, t)$ with
+  $\frac12 \le t \le 1$. Let $T$ be the convex hull of $(0, 0)$, $(1, 0)$, $(0, 1)$ and $(t, t)$. By~(1) and~(2),
+  $\varphi(T, 0) = (t, t)$. Because $T \subseteq S$, we get $\varphi(S, 0) \ge (t, t)$, and $(t, t)$ is efficient in $S$.
+\end{proof}
+
+\begin{proposition}[More to share, but less for one player]
+  \label{prop:richer-offer}
+  \lean{GameTheoryLib.Examples.smallOffer_subset, GameTheoryLib.Examples.utopia_offers, GameTheoryLib.Examples.nashSolution_smallOffer, GameTheoryLib.Examples.nashSolution_richerOffer, GameTheoryLib.Examples.kalaiSmorodinsky_smallOffer, GameTheoryLib.Examples.kalaiSmorodinsky_richerOffer}
+  \leanok
+  \uses{def:nash-solution, thm:kalai-smorodinsky}
+  Let $S_1$ be the convex hull of $(0, 0)$, $(0, 1)$, $(1, 0)$ and $(\frac34, \frac34)$, and replace the last point by
+  $(1, \frac7{10})$ for $S_2$. Let $d = 0$~\cite[\S 16.7]{MaschlerSolanZamir2020}. Then $S_1 \subset S_2$, and $m = (1, 1)$ for
+  both. The Nash solution moves from $(\frac34, \frac34)$ to $(1, \frac7{10})$, and the Kalai--Smorodinsky solution from
+  $(\frac34, \frac34)$ to $(\frac{10}{13}, \frac{10}{13})$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-solution-hyperplane}
+  For the Nash solutions, use Theorem~\ref{thm:nash-solution-hyperplane}. For the others, intersect the diagonal with the
+  boundary.
 \end{proof}

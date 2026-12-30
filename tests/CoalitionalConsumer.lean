@@ -310,3 +310,39 @@ example {E : ℝ} {d : N → ℝ} (h₀ : 0 ≤ E) (hd : ∀ i, 0 ≤ d i) {hE :
   ⟨_, hl, fun _ => min_le_left _ _⟩
 
 end Nucleolus
+
+section Bargaining
+
+open BargainingGame
+
+variable {N : Type*} [Fintype N] {G : BargainingGame N}
+
+-- Any solution with Nash's properties gives everybody more than no agreement.
+example {φ : BargainingGame N → N → ℝ} (h : SatisfiesNashAxioms φ) (i : N) :
+    G.disagreement i < φ G i := by
+  rw [satisfiesNashAxioms_iff.1 h]
+  exact G.isNashSolution_nashSolution.lt i
+
+-- Doubling the utility of everybody doubles the payoffs at the Nash solution.
+example : (G.rescale (fun _ => 2) 0 fun _ => two_pos).nashSolution =
+    fun i => 2 * G.nashSolution i := by
+  rw [nashSolution_rescale, add_zero]
+  rfl
+
+-- In a symmetric game, all players get the same share of the utopia point.
+example [Nonempty N] (hG : G.IsSymmetric) (i j : N) :
+    G.kalaiSmorodinsky i = G.kalaiSmorodinsky j :=
+  kalaiSmorodinsky_apply_eq hG i j
+
+-- For two players in a symmetric game, both solutions agree.
+example {G : BargainingGame (Fin 2)} (hG : G.IsComprehensive) (hs : G.IsSymmetric) :
+    G.nashSolution = G.kalaiSmorodinsky := by
+  have h₁ (i : Fin 2) := nashSolution_apply_eq hs i 0
+  have h₂ (i : Fin 2) := kalaiSmorodinsky_apply_eq hs i 0
+  rcases le_total (G.nashSolution 0) (G.kalaiSmorodinsky 0) with h | h
+  · exact (G.isEfficient_nashSolution _ G.kalaiSmorodinsky_mem fun i => by
+      rwa [h₁, h₂]).symm
+  · exact isEfficient_kalaiSmorodinsky hG _ G.isNashSolution_nashSolution.1 fun i => by
+      rwa [h₁, h₂]
+
+end Bargaining

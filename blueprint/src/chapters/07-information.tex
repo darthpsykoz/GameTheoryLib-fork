@@ -22,6 +22,9 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Information theory and statistics (Phase~5N).}
         \leanmod{GameTheoryLib.Information.Statistics} treats codes for an unknown source,
         investment, tests and inspections as games.
+  \item \textbf{Common knowledge (Phase~5O).}
+        \leanmod{GameTheoryLib.Information.Knowledge} treats what players know about each other,
+        and the agreement theorem.
 \end{itemize}
 Consistent with \texttt{ARCHITECTURE.md}, teams and experiments are formulated
 in cost/loss-minimizing form, and so are the zero-sum games of Section~\ref{sec:statistical-games}, whereas strategic communication (persuasion and
@@ -838,4 +841,93 @@ Logarithms are natural, so lengths and rates are in nats.
   In~(1), both laws have the relative entropy $(1 - a) \log 2$ to their equal mixture. In~(2), the fourth power of
   the growth factor is $27/16$. In~(3), a threshold other than $3$ would lead to no alarm, or to an alarm for
   every suspicious reading, and the inspectee would not be indifferent.
+\end{proof}
+
+\section{Common knowledge and agreement}
+
+\begin{definition}[Knowledge and common knowledge]
+  \label{def:common-knowledge}
+  \lean{GameTheoryLib.knowledge, GameTheoryLib.IsCommonKnowledge}
+  \leanok
+  Each player $i \in N$ has an equivalence relation $F_i$ on the states $\Omega$. The player \emph{knows} an event $A$
+  in the state $\omega$ if $A$ contains the class $F_i(\omega)$. The event is \emph{common knowledge} at $\omega$ if for
+  all lists $i_1, \dots, i_k$ of players, $i_1$ knows that $i_2$ knows that \dots\ $i_k$ knows
+  $A$~\cite[Definitions~9.8 and~9.17]{MaschlerSolanZamir2020}. The empty list means $\omega \in A$.
+\end{definition}
+
+\begin{theorem}[Common knowledge and reachable states]
+  \label{thm:common-knowledge}
+  \lean{GameTheoryLib.isCommonKnowledge_iff, GameTheoryLib.isCommonKnowledge_class, GameTheoryLib.IsCommonKnowledge.of_rel}
+  \leanok
+  \uses{def:common-knowledge}
+  Let $F$ be the finest equivalence relation that is coarser than every $F_i$. An event $A$ is common knowledge at
+  $\omega$ if and only if $F(\omega) \subseteq A$~\cite[Theorem~9.24]{MaschlerSolanZamir2020}. So $F(\omega)$ is
+  common knowledge at $\omega$, and the same events are common knowledge in two states that a player cannot
+  distinguish.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Relate two states if $A$ is common knowledge in both or in none of them. This is an equivalence relation that is
+  coarser than every $F_i$, so it is coarser than $F$. Conversely, if $F(\omega) \subseteq A$, then every player knows this
+  in $\omega$, and one can use induction on the length of the list.
+\end{proof}
+
+\begin{theorem}[Players cannot agree to disagree]
+  \label{thm:agreement}
+  \lean{GameTheoryLib.posteriorMean, GameTheoryLib.eq_of_isCommonKnowledge_posteriorMean, GameTheoryLib.not_isCommonKnowledge_bet}
+  \leanok
+  \uses{def:common-knowledge}
+  Let $p$ be a common prior with finite support, $f \colon \Omega \to \mathbb{R}$, and $p(\omega) > 0$. Write
+  $E_i(\omega)$ for the conditional expectation of $f$ given $F_i(\omega)$.
+  \begin{enumerate}
+    \item If the events $E_i = q$ and $E_j = q'$ are common knowledge at $\omega$, then
+          $q = q'$~\cite[Theorem~9.32]{MaschlerSolanZamir2020},~\cite{Aumann1976}.
+    \item It is not common knowledge at $\omega$ that $E_i > 0$ and
+          $E_j < 0$~\cite[Exercise~9.29]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-knowledge}
+  The class $F(\omega)$ consists of whole classes of player $i$. So the expectations of $f$ and of $E_i$ on $F(\omega)$ are
+  equal, and the same holds for $j$. In~(1), $E_i = q$ and $E_j = q'$ on $F(\omega)$, which has positive probability.
+  In~(2), the expectation of $f$ on $F(\omega)$ would be positive and negative.
+\end{proof}
+
+\begin{theorem}[Announcements end in agreement]
+  \label{thm:announcements}
+  \lean{GameTheoryLib.announce, GameTheoryLib.announce_iff, GameTheoryLib.exists_forall_posteriorMean_eq}
+  \leanok
+  \uses{thm:agreement}
+  Let $\Omega$ and $N$ be finite. In each round, all players announce $E_i(\omega)$ at the same time, and everybody can
+  then distinguish the states with different announcements. After finitely many rounds, $E_i(\omega) = E_j(\omega)$ for all
+  players and all states with $p(\omega) > 0$~\cite{GeanakoplosPolemarchakis1982}. In the
+  source~\cite[Exercise~9.28]{MaschlerSolanZamir2020} the players take turns.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-knowledge, thm:agreement}
+  The equivalence relations become finer in each round, so they do not change after finitely many rounds. Then nobody
+  learns from the announcements. So all $E_j$ are constant on the classes of each $F_i$, and hence on the classes of $F$.
+  They are common knowledge, and Theorem~\ref{thm:agreement} applies.
+\end{proof}
+
+\begin{proposition}[Two rounds]
+  \label{prop:two-announcements}
+  \lean{GameTheoryLib.Examples.TwoAnnouncements.posteriorMean_info, GameTheoryLib.Examples.TwoAnnouncements.posteriorMean_second}
+  \leanok
+  \uses{thm:announcements}
+  Four states have the probabilities $\frac13, \frac16, \frac16, \frac13$, and the event consists of the second and the
+  third one. One player knows whether the state is among the first two, and the other one whether it is the
+  last one~\cite[Example~9.33]{MaschlerSolanZamir2020}. In the third state, they believe in the event with the
+  probabilities $\frac13$ and $\frac12$. After two rounds of announcements, both are certain.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  In the first round, the first player hears that the state is not the last one. After this, the first player is certain,
+  and announces this in the second round.
 \end{proof}

@@ -3,6 +3,7 @@ module
 public import GameTheoryLib.Information.Bayesian
 public import GameTheoryLib.Information.Communication
 public import GameTheoryLib.Information.Experiments
+public import GameTheoryLib.Information.Knowledge
 public import GameTheoryLib.Information.Statistics
 public import GameTheoryLib.Information.Teams
 
@@ -10,5 +11,5 @@ public import GameTheoryLib.Information.Teams
 # Information structures
 
 Radner team optimality, Blackwell comparison of experiments, Bayesian persuasion, cheap talk,
-Bayesian games, and games from information theory and statistics.
+Bayesian games, common knowledge, and games from information theory and statistics.
 -/

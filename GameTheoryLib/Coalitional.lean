@@ -10,6 +10,7 @@ public import GameTheoryLib.Coalitional.Core
 public import GameTheoryLib.Coalitional.Defs
 public import GameTheoryLib.Coalitional.Dividend
 public import GameTheoryLib.Coalitional.Domination
+public import GameTheoryLib.Coalitional.Flow
 public import GameTheoryLib.Coalitional.HartMasColell
 public import GameTheoryLib.Coalitional.Kohlberg
 public import GameTheoryLib.Coalitional.MarginalVector
@@ -19,6 +20,7 @@ public import GameTheoryLib.Coalitional.PotentialGames
 public import GameTheoryLib.Coalitional.ReducedGame
 public import GameTheoryLib.Coalitional.ShapleyAxioms
 public import GameTheoryLib.Coalitional.ShapleyValue
+public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.TotallyBalanced
 
 /-!
@@ -27,6 +29,7 @@ public import GameTheoryLib.Coalitional.TotallyBalanced
 Games with transferable utility in coalitional form, their imputations, the core, domination,
 the Shapley value, its link to exact potential games, convex games,
 balanced games, the nucleolus, bankruptcy problems, coalition structures, the bargaining set,
-reduced games, and market games. Bargaining games, in which only all players
-together can reach an agreement, with the solutions of Nash and of Kalai and Smorodinsky.
+reduced games, market games, flow games, and spanning tree games. Bargaining games, in which only
+all players together can reach an agreement, with the solutions of Nash and of Kalai and
+Smorodinsky.
 -/

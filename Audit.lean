@@ -600,7 +600,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8I)
+-- Phase 8 · Coalitional games (8A–8J)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -670,6 +670,12 @@ run_cmd do
 #print axioms GameTheoryLib.Market.isGreatest_worth_game
 #print axioms GameTheoryLib.Market.isTotallyBalanced_game
 #print axioms GameTheoryLib.CoalitionalGame.isTotallyBalanced_iff_exists_market
+#print axioms GameTheoryLib.MathlibExtras.FlowNetwork.exists_isFlow_net_eq
+#print axioms GameTheoryLib.FlowProblem.isGreatest_worth_game_and_isLeast
+#print axioms GameTheoryLib.FlowProblem.isTotallyBalanced_game
+#print axioms GameTheoryLib.CoalitionalGame.isTotallyBalanced_and_nonneg_iff_exists_flowProblem
+#print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
+#print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
 -- Phase 9 · Population games (9A–9B)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
@@ -1124,6 +1130,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PushingCost.isEquilibrium_iff
 
 -- Headline worked examples · Coalitional
+#print axioms GameTheoryLib.Examples.TollRoad.mem_core_iff
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq
 #print axioms GameTheoryLib.Examples.GloveMarket.pairsLose_core_nonempty_and_not_isTotallyBalanced
 #print axioms GameTheoryLib.Examples.TwoCelebrities.coreFor_eq_empty

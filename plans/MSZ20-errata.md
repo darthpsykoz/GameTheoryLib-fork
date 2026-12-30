@@ -3,9 +3,9 @@
 These are GameTheoryLib's working notes on Maschler, Solan & Zamir, *Game
 Theory*, 2nd edition, Cambridge University Press (2020). “Proved” refers to the
 Lean statement or counterexample. Numbers and pages follow the printed book.
-Only §§9.4 and 14.1–14.8 and the exercises that these notes and the Lean files cite were read with these notes in
-mind, for the Lean formalizations of [Bayesian games](5L.md), of [approachability](5B.md) and of
-[repeated games with incomplete information](5H.md).
+Only §§9.4, 14.1–14.8, 18.8 and 18.9 and the exercises that these notes and the Lean files cite were read with these
+notes in mind, for the Lean formalizations of [Bayesian games](5L.md), of [approachability](5B.md), of
+[repeated games with incomplete information](5H.md) and of [network games](8.md#8j-network-games).
 
 Blackwell's Theorem 14.14 stands. The library proves it for every B-set, and Theorem 14.24 for convex
 targets.
@@ -19,6 +19,7 @@ targets.
 | [Exercise 14.29 (d)](#exercise-1429-d) | p. 622 | False for $p\ne1/2$, counterexample proved, corrected set |
 | [Exercise 14.33 (k)](#exercise-1433-k) | p. 627 | Misprint, corrected in Lean |
 | [Exercise 14.33 (o)](#exercise-1433-o) | p. 627 | Holds up to every $\varepsilon>0$. Proved for a strategy that depends on $\varepsilon$ |
+| [Theorem 18.69](#theorem-1869) | p. 774 | Needs a condition on the sign of the worths, corrected theorem proved |
 
 ## Example 9.55
 
@@ -132,6 +133,17 @@ yields $\tfrac14+\tfrac1{4n}$.
 In Lean, `exists_forall_expectedCost_le` gives a strategy that depends on $\varepsilon$. It is not proved
 there that one strategy works for every $\varepsilon$, or that no strategy guarantees
 $`(\mathrm{cav}\,w)(p)`$.
+
+## Theorem 18.69
+
+The theorem says that a game is totally balanced if and only if it is a flow game. In a flow game, the worths are values
+of flows, so they are not negative. But an additive game with a negative number is totally balanced. The proof uses
+Theorem 18.70 for these additive games, and then a capacity would be negative.
+
+The theorem holds with the condition $`v(\{i\})\ge0`$ for all players $i$. In the additive games of Theorem 18.44, one can then
+replace negative numbers by zero. [Flow.lean](../GameTheoryLib/Coalitional/Flow.lean) proves this
+(`isTotallyBalanced_and_nonneg_iff_exists_flowProblem`). In the same way, Corollary 18.76 needs the condition for its last
+statement.
 
 ## Author follow-up
 

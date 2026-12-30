@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8L | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8M | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2120,6 +2120,28 @@ in which the weights are the inverse discount rates.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8l-the-properties-of-the-nash-solution). `[MSZ20]` §16.6, with a
 [correction](plans/MSZ20-errata.md#example-1625), and `[BOR92]` §3 for the example.
+
+### 8M How much is missing for a stable split
+
+- [x] **Find the smallest total payoff that is stable.** The core can be empty if all players together are not worth enough.
+  The [stable worth](GameTheoryLib/Coalitional/BalancedCover.lean) is the smallest total payoff with which each coalition can get
+  at least its worth. It is the largest weighted sum of the worths for balanced weights (`isGreatest_stableWorth`,
+  `isLeast_stableWorth`). The core is not empty if and only if all players together have the stable worth
+  (`core_nonempty_iff_stableWorth_eq`).
+- [x] **Do the same for each coalition.** If each coalition gets the stable worth of its subgame, then the game becomes
+  [totally balanced](GameTheoryLib/Coalitional/BalancedCover.lean). No other totally balanced game above the given one is
+  smaller (`worth_totallyBalancedCover_le`). A game is totally balanced if and only if this changes nothing
+  (`totallyBalancedCover_eq_iff`).
+- [x] **Make it costly to leave.** In the [ε-core](GameTheoryLib/Coalitional/LeastCore.lean), each coalition gets at least its
+  worth minus $\varepsilon$. For at least two players, there is a smallest $\varepsilon$ for which this is possible
+  (`isLeast_leastCoreValue`). This least core contains the prenucleolus (`mem_leastCore_of_mem_prenucleolus`).
+
+**Example.** Let only [one pair of three players](GameTheoryLib/Examples/Coalitional/ExpensivePair.lean) be worth something, and all
+three together nothing. The nucleolus gives nothing to everybody and is not in the least core. An exercise in `[MSZ20]` says that
+it always is.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8m-how-much-is-missing-for-a-stable-split). `[MSZ20]` §18.4.1 and
+Exercises 18.31, 18.33 and 21.27, with a [correction](plans/MSZ20-errata.md#exercise-2127) (historical: `[MPS79]`, `[SS66]`).
 
 ---
 

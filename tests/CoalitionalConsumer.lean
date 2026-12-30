@@ -437,6 +437,27 @@ example {F : CoalitionalGame N ℝ} (m m' : Market N N)
 
 end Markets
 
+section Covers
+
+open CoalitionalGame
+
+variable {N : Type*} [Fintype N] [DecidableEq N] {G : CoalitionalGame N ℝ}
+
+-- If all players together get the missing amount from outside, then a stable split exists.
+example : ∃ x : N → ℝ, (∀ S, G.worth S ≤ ∑ i ∈ S, x i) ∧
+    ∑ i, x i = G.worth Finset.univ + (G.stableWorth - G.worth Finset.univ) := by
+  obtain ⟨⟨x, hx, hsum⟩, -⟩ := G.isLeast_stableWorth
+  exact ⟨x, hx, hsum.trans (by ring)⟩
+
+-- The totally balanced cover of a cover is the cover itself.
+example : G.totallyBalancedCover.totallyBalancedCover = G.totallyBalancedCover :=
+  totallyBalancedCover_eq_iff.2 G.isTotallyBalanced_totallyBalancedCover
+
+-- If leaving is expensive enough, then some split is stable.
+example [Nontrivial N] : ∃ ε, (G.epsilonCore ε).Nonempty := ⟨_, G.leastCore_nonempty⟩
+
+end Covers
+
 section Networks
 
 open CoalitionalGame

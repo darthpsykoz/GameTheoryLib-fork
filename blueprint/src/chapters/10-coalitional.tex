@@ -9,7 +9,8 @@ The Shapley value is in \leanmod{GameTheoryLib.Coalitional.ShapleyValue} and
 \leanmod{GameTheoryLib.Coalitional.ShapleyAxioms}, and its link to exact potential games in
 \leanmod{GameTheoryLib.Coalitional.PotentialGames}. Convex games are in
 \leanmod{GameTheoryLib.Coalitional.MarginalVector} and \leanmod{GameTheoryLib.Coalitional.Convex}, and
-balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}. The nucleolus is in
+balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}, with their covers in
+\leanmod{GameTheoryLib.Coalitional.BalancedCover}. The least core is in \leanmod{GameTheoryLib.Coalitional.LeastCore}. The nucleolus is in
 \leanmod{GameTheoryLib.Coalitional.Nucleolus} and \leanmod{GameTheoryLib.Coalitional.Kohlberg}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
@@ -1421,4 +1422,103 @@ the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}.
   \uses{thm:weighted-nash-hyperplane, thm:alternating-offers-limit}
   At this point $w_i / x_i = 1/r_1 + 1/r_2$ for both players, so the inequality in
   Theorem~\ref{thm:weighted-nash-hyperplane} is $y_1 + y_2 \le 1$.
+\end{proof}
+
+\section{Covers and the least core}
+
+\begin{definition}[Stable worth and balanced cover]
+  \label{def:balanced-cover}
+  \lean{GameTheoryLib.CoalitionalGame.stableWorth, GameTheoryLib.CoalitionalGame.isGreatest_stableWorth, GameTheoryLib.CoalitionalGame.balancedCover}
+  \leanok
+  \uses{def:balanced-game}
+  Let $N$ be finite. The \emph{stable worth} of a game $v$ is the maximum of $\sum_S \delta_S v(S)$ over all balanced weights
+  $\delta$. The \emph{balanced cover} gives all players together the stable worth, and leaves all other worths
+  unchanged~\cite[Definition~18.33]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[The smallest stable total]
+  \label{thm:stable-worth}
+  \lean{GameTheoryLib.CoalitionalGame.core_balancedCover_nonempty, GameTheoryLib.CoalitionalGame.isLeast_stableWorth, GameTheoryLib.CoalitionalGame.core_nonempty_iff_stableWorth_eq}
+  \leanok
+  \uses{def:balanced-cover, def:core}
+  The core of the balanced cover is not empty. The stable worth is the minimum of $\sum_{i \in N} x_i$ over all $x$ with
+  $\sum_{i \in S} x_i \ge v(S)$ for all $S$. The core of $v$ is not empty if and only if $v(N)$ is the stable
+  worth~\cite[Theorem~18.34]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bondareva-shapley}
+  Let $m$ be the stable worth, and let $\delta$ be balanced weights with $\delta_N < 1$. Without $N$, the weights
+  $\delta_S / (1 - \delta_N)$ are balanced, so $\sum_{S \ne N} \delta_S v(S) \le (1 - \delta_N) m$. This is the condition of
+  Theorem~\ref{thm:bondareva-shapley} for the balanced cover. A vector in its core has the sum $m$. No smaller sum is possible,
+  because $\sum_S \delta_S v(S) \le \sum_S \delta_S \sum_{i \in S} x_i = \sum_i x_i$.
+\end{proof}
+
+\begin{theorem}[The totally balanced cover]
+  \label{thm:totally-balanced-cover}
+  \lean{GameTheoryLib.CoalitionalGame.totallyBalancedCover, GameTheoryLib.CoalitionalGame.isLeast_worth_totallyBalancedCover, GameTheoryLib.CoalitionalGame.worth_le_worth_totallyBalancedCover, GameTheoryLib.CoalitionalGame.isTotallyBalanced_totallyBalancedCover, GameTheoryLib.CoalitionalGame.worth_totallyBalancedCover_le, GameTheoryLib.CoalitionalGame.totallyBalancedCover_eq_iff, GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le_worth_totallyBalancedCover}
+  \leanok
+  \uses{def:balanced-cover, def:totally-balanced, def:coalition-structure}
+  The \emph{totally balanced cover} $\hat v$ gives each coalition $S$ the stable worth of the game of the players in
+  $S$~\cite[Definition~18.35]{MaschlerSolanZamir2020}. It is the smallest totally balanced game with $\hat v(S) \ge v(S)$ for all
+  $S$~\cite[Exercise~18.31]{MaschlerSolanZamir2020}, and $\hat v = v$ if and only if $v$ is totally
+  balanced~\cite[Theorem~18.36]{MaschlerSolanZamir2020}. The superadditive cover is at most $\hat v$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-worth}
+  Let $x$ have the smallest sum over $S$ with $\sum_{i \in R} x_i \ge v(R)$ for all $R \subseteq S$. Then for each
+  $R \subseteq S$, $\sum_{i \in R} x_i \ge \hat v(R)$, so $x$ is in the core of $\hat v$ on $S$. If $w \ge v$ is totally balanced,
+  then a core vector of $w$ on $S$ satisfies these inequalities, so $\hat v(S) \le w(S)$. Totally balanced games are superadditive.
+\end{proof}
+
+\begin{definition}[Least core]
+  \label{def:least-core}
+  \lean{GameTheoryLib.CoalitionalGame.epsilonCore, GameTheoryLib.CoalitionalGame.epsilonCore_zero, GameTheoryLib.CoalitionalGame.leastCoreValue, GameTheoryLib.CoalitionalGame.leastCore}
+  \leanok
+  \uses{def:core}
+  The \emph{$\varepsilon$-core} is the set of all $x$ with $\sum_{i \in N} x_i = v(N)$ and
+  $\sum_{i \in S} x_i \ge v(S) - \varepsilon$ for all $S \ne \emptyset, N$. For $\varepsilon = 0$, it is the core. The \emph{least core}
+  is the $\varepsilon$-core for the smallest $\varepsilon$ for which it is not
+  empty~\cite[Exercise~18.33]{MaschlerSolanZamir2020},~\cite{ShapleyShubik1966, MaschlerPelegShapley1979}.
+\end{definition}
+
+\begin{theorem}[The nucleolus and the least core]
+  \label{thm:nucleolus-least-core}
+  \lean{GameTheoryLib.CoalitionalGame.isCompact_epsilonCore, GameTheoryLib.CoalitionalGame.convex_epsilonCore, GameTheoryLib.CoalitionalGame.mem_epsilonCore_of_mem_prenucleolus, GameTheoryLib.CoalitionalGame.mem_epsilonCore_of_mem_nucleolus, GameTheoryLib.CoalitionalGame.isLeast_leastCoreValue, GameTheoryLib.CoalitionalGame.leastCore_nonempty, GameTheoryLib.CoalitionalGame.mem_leastCore_of_mem_prenucleolus, GameTheoryLib.CoalitionalGame.core_nonempty_iff_leastCoreValue_nonpos, GameTheoryLib.CoalitionalGame.leastCore_subset_core}
+  \leanok
+  \uses{def:least-core, def:nucleolus}
+  Let $N$ be finite. Each $\varepsilon$-core is compact and convex. If it is not empty, it contains the prenucleolus. If it
+  contains an imputation, it contains the nucleolus.
+
+  Let there be at least two players. Then there is a smallest $\varepsilon$ for which the $\varepsilon$-core is not empty. The
+  least core contains the prenucleolus. The core is not empty if and only if this $\varepsilon$ is at most $0$, and then the
+  least core is a part of the core.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nucleolus-unique}
+  Let $y$ be in the $\varepsilon$-core, and let $x$ with $\sum_i x_i = v(N)$ not be in it. Then some $S \ne \emptyset, N$ has an
+  excess $e > \varepsilon$ at $x$, and all $T \ne \emptyset, N$ have an excess below $e$ at $y$. The excesses of $\emptyset$ and $N$ are $0$
+  at both. So $y$ has the smaller sorted excesses, and $x$ is not the prenucleolus. The smallest $\varepsilon$ is the largest
+  excess of the prenucleolus over all $S \ne \emptyset, N$.
+\end{proof}
+
+\begin{proposition}[A nucleolus outside the least core]
+  \label{prop:expensive-pair}
+  \lean{GameTheoryLib.Examples.ExpensivePair.game, GameTheoryLib.Examples.ExpensivePair.stableWorth_eq, GameTheoryLib.Examples.ExpensivePair.leastCoreValue_eq, GameTheoryLib.Examples.ExpensivePair.apply_two_of_mem_leastCore, GameTheoryLib.Examples.ExpensivePair.nucleolus_eq, GameTheoryLib.Examples.ExpensivePair.disjoint_nucleolus_leastCore}
+  \leanok
+  \uses{def:least-core, def:nucleolus, def:balanced-cover}
+  Let $v(\{1, 2\}) = 1$, and $v(S) = 0$ for all other $S \subseteq \{1, 2, 3\}$. The stable worth is $1$. The smallest
+  $\varepsilon$ is $\frac12$, and $x_3 = -\frac12$ in the least core. The nucleolus is $0$, so it is not in the least core.
+  Hence~\cite[Exercise~21.27]{MaschlerSolanZamir2020} needs the prenucleolus.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The only imputation is $0$. In the $\varepsilon$-core, $x_3 \ge -\varepsilon$ and $-x_3 = x_1 + x_2 \ge 1 - \varepsilon$. The point
+  $(\frac14, \frac14, -\frac12)$ is in the $\frac12$-core.
 \end{proof}

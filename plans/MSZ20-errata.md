@@ -22,6 +22,7 @@ targets.
 | [Exercise 14.33 (o)](#exercise-1433-o) | p. 627 | Holds up to every $\varepsilon>0$. Proved for a strategy that depends on $\varepsilon$ |
 | [Example 16.25](#example-1625) | p. 691 | The solution is not efficient, another example proved |
 | [Theorem 18.69](#theorem-1869) | p. 774 | Needs a condition on the sign of the worths, corrected theorem proved |
+| [Exercise 21.27](#exercise-2127) | p. 895 | False for the nucleolus, counterexample proved, proved for the prenucleolus |
 
 ## Example 9.55
 
@@ -158,6 +159,18 @@ The theorem holds with the condition $`v(\{i\})\ge0`$ for all players $i$. In th
 replace negative numbers by zero. [Flow.lean](../GameTheoryLib/Coalitional/Flow.lean) proves this
 (`isTotallyBalanced_and_nonneg_iff_exists_flowProblem`). In the same way, Corollary 18.76 needs the condition for its last
 statement.
+
+## Exercise 21.27
+
+The exercise says that the nucleolus lies in every nonempty $\varepsilon$-core, and so in the least core. The nucleolus has
+to be an imputation, but the least core need not contain any imputation. Let $`v(\{1,2\})=1`$ and $v(S)=0$ for all other coalitions of
+three players. The only imputation is $(0,0,0)$, so this is the nucleolus. The smallest $\varepsilon$ is $\tfrac12$, and
+every $x$ in the least core has $x_3=-\tfrac12$. [ExpensivePair.lean](../GameTheoryLib/Examples/Coalitional/ExpensivePair.lean) proves this
+(`disjoint_nucleolus_leastCore`).
+
+The claim holds for the prenucleolus (`mem_epsilonCore_of_mem_prenucleolus`), and for the nucleolus if the $\varepsilon$-core
+contains an imputation (`mem_epsilonCore_of_mem_nucleolus`). The second part of the exercise, that the nucleolus lies in a nonempty
+core, stands. The method of Exercise 21.28 ends in the least core, so it cannot find the nucleolus in this example.
 
 ## Author follow-up
 

@@ -21,8 +21,8 @@ phase status is summarized in [Milestones & Status](#milestones--status) below.
 
 - **Representation-first pillars:** Top-level directories represent distinct
   mathematical game representations or orthogonal structural layers
-  (`NormalForm/`, `Dynamic/`, `ExtensiveForm/`, `Repeated/`,
-  `Coalitional/`, `Population/` and `Information/`). Each representation owns its own
+  (`NormalForm/`, `Dynamic/`, `ExtensiveForm/`, `Information/`, `Repeated/`,
+  `MeanField/`, `Coalitional/`, and `Population/`). Each representation owns its own
   zero-sum theory (`NormalForm/ZeroSum/`, `Dynamic/Minimax` and
   `ExtensiveForm/ZeroSum/`). The tree pillar imports the state-space and
   strategic pillars. All bridges follow the [acyclic graph](ARCHITECTURE.md).
@@ -59,8 +59,8 @@ GameTheoryLib/
                   minimax DP, feedback Nash, reachability, coupled LQ Riccati equations & H∞ control
   Information/    Static teams, Radner optimality, Blackwell experiments, Bayesian persuasion, cheap talk,
                   Bayesian games, compression, investment, tests & inspection games
-  Repeated/       Discounted repeated games, public and private monitoring, stochastic games,
-                  stationary mixed saddles, no-regret and regularized learning
+  Repeated/       Discounted repeated games, public and private monitoring, stochastic games & folk
+                  theorems, approachability, incomplete information, no-regret and regularized learning
   ExtensiveForm/  Finite trees, chance, information sets, terminal laws, normal-form reduction,
                   behavioral strategies, perfect recall, Kuhn's theorem, backward induction,
                   subgame perfection, pure saddle values and the feedback Nash bridge

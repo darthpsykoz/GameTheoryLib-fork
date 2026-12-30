@@ -595,7 +595,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8G)
+-- Phase 8 · Coalitional games (8A–8H)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -639,6 +639,26 @@ run_cmd do
 #print axioms GameTheoryLib.BargainingGame.satisfiesNashAxioms_iff
 #print axioms GameTheoryLib.BargainingGame.isEfficient_kalaiSmorodinsky
 #print axioms GameTheoryLib.BargainingGame.satisfiesKalaiSmorodinskyAxioms_iff
+#print axioms GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover
+#print axioms GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le
+#print axioms GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff
+#print axioms GameTheoryLib.CoalitionalGame.imputationsFor_nonempty_iff
+#print axioms GameTheoryLib.CoalitionalGame.coreFor_eq
+#print axioms GameTheoryLib.CoalitionalGame.coreFor_eq_core_superadditiveCover
+#print axioms GameTheoryLib.CoalitionalGame.sum_parts_eq_of_coreFor_nonempty
+#print axioms GameTheoryLib.CoalitionalGame.coreFor_subset_bargainingSet
+#print axioms GameTheoryLib.CoalitionalGame.mem_coreFor_iff_forall_not_isObjection
+#print axioms GameTheoryLib.CoalitionalGame.mem_core_iff_forall_not_isObjection
+#print axioms GameTheoryLib.CoalitionalGame.IsJustifiedObjection.excess_lt
+#print axioms GameTheoryLib.CoalitionalGame.IsJustifiedObjection.not_symm
+#print axioms GameTheoryLib.CoalitionalGame.mem_bargainingSet_of_mem_nucleolusOn
+#print axioms GameTheoryLib.CoalitionalGame.nucleolus_subset_bargainingSet
+#print axioms GameTheoryLib.CoalitionalGame.bargainingSet_nonempty
+#print axioms GameTheoryLib.CoalitionalGame.IsConvex.bargainingSet_eq_core
+#print axioms GameTheoryLib.CoalitionalGame.bargainingSet_eq_core_of_veto
+#print axioms GameTheoryLib.CoalitionalGame.restrict_mem_core_reducedGame
+#print axioms GameTheoryLib.CoalitionalGame.mem_core_of_forall_pair
+#print axioms GameTheoryLib.CoalitionalGame.restrict_mem_prenucleolus_reducedGame
 
 -- Phase 9 · Population games (9A–9B)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
@@ -1091,6 +1111,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PushingCost.isEquilibrium_iff
 
 -- Headline worked examples · Coalitional
+#print axioms GameTheoryLib.Examples.TwoCelebrities.coreFor_eq_empty
+#print axioms GameTheoryLib.Examples.TwoCelebrities.bargainingSet_eq
 #print axioms GameTheoryLib.Examples.Majority.core_eq_empty
 #print axioms GameTheoryLib.Examples.Glove.core_eq_singleton
 #print axioms GameTheoryLib.Examples.Undominated.undominated

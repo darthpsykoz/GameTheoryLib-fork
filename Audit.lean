@@ -60,7 +60,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint
 #print axioms GameTheoryLib.ZeroSumGame.mixed_minimax
 
--- Phase 2 · Static non-zero-sum games (2A–2K)
+-- Phase 2 · Static non-zero-sum games (2A–2L)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -146,6 +146,23 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.IsSupermodular.exists_isLeast_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsSupermodular.exists_isNashEquilibrium_ge
 #print axioms GameTheoryLib.TwoPlayerGame.exists_isNashEquilibrium_of_submodular
+#print axioms GameTheoryLib.StrategicGame.exists_forall_expectedPayoff_deviate_le
+#print axioms GameTheoryLib.StrategicGame.independentBestReplies_rationalizable
+#print axioms GameTheoryLib.StrategicGame.IsNashEquilibrium.mem_rationalizable
+#print axioms GameTheoryLib.StrategicGame.rationalizable_nonempty
+#print axioms GameTheoryLib.StrategicGame.mixedUndominated_eq
+#print axioms GameTheoryLib.StrategicGame.exists_iterate_independentBestReplies_eq
+#print axioms GameTheoryLib.StrategicGame.exists_mixedSurvivors_eq
+#print axioms GameTheoryLib.StrategicGame.mem_correlatedRationalizable_iff
+#print axioms GameTheoryLib.StrategicGame.mem_mixedSurvivors_of_mem_rationalizable
+#print axioms GameTheoryLib.TwoPlayerGame.mem_rationalizable_iff
+#print axioms GameTheoryLib.StrategicGame.isPerturbedEquilibrium_iff
+#print axioms GameTheoryLib.StrategicGame.exists_isPerturbedEquilibrium
+#print axioms GameTheoryLib.StrategicGame.isPerfectEquilibrium_iff
+#print axioms GameTheoryLib.StrategicGame.IsPerfectEquilibrium.isNashEquilibrium
+#print axioms GameTheoryLib.StrategicGame.IsNashEquilibrium.isPerfectEquilibrium
+#print axioms GameTheoryLib.StrategicGame.IsPerfectEquilibrium.weights_eq_zero
+#print axioms GameTheoryLib.StrategicGame.exists_isPerfectEquilibrium
 #print axioms GameTheoryLib.StrategicGame.isBestResponse_mixedExtension_iff
 #print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_mixedExtension_iff
 #print axioms GameTheoryLib.MathlibExtras.isPenrose_pinv
@@ -852,6 +869,10 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerAllocation.isNashEquilibrium_iff_isMaxOn
 #print axioms GameTheoryLib.Examples.PowerAllocation.isNashEquilibrium_iff_waterFill
 #print axioms GameTheoryLib.Examples.PriceCompetition.exists_isNashEquilibrium_bounds
+#print axioms GameTheoryLib.Examples.CorrelatedOpponents.same_mem_correlatedRationalizable
+#print axioms GameTheoryLib.Examples.CorrelatedOpponents.same_notMem_rationalizable
+#print axioms GameTheoryLib.Examples.NothingToLose.isNashEquilibrium_refuse
+#print axioms GameTheoryLib.Examples.NothingToLose.isPerfectEquilibrium_iff_eq
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.isWeightedPotential
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.not_isExactPotentialGame
 #print axioms GameTheoryLib.Examples.PotentialClasses.dilemma_not_isExactPotentialGame

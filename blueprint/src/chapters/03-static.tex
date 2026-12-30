@@ -59,6 +59,9 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.MathlibExtras.Brouwer},
         \leanmod{GameTheoryLib.MathlibExtras.KyFan},
         \leanmod{GameTheoryLib.NormalForm.Existence}.
+  \item \textbf{Rationalizable strategies and perfect equilibria:}
+        \leanmod{GameTheoryLib.NormalForm.Rationalizable},
+        \leanmod{GameTheoryLib.NormalForm.Perfect}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -2549,4 +2552,124 @@ statements here.
   The payoff of user $i$ is this sum minus a term that depends on the others alone. So the sum is an exact potential. It is
   concave and differentiable, so equilibria are its maximizers. For fixed powers of the others, apply
   Theorem~\ref{thm:water-filling}.
+\end{proof}
+
+\section{Rationalizable strategies and perfect equilibria}
+
+Rationalizable strategies are due to Bernheim~\cite{Bernheim1984} and Pearce~\cite{Pearce1984}, and perfect equilibria to
+Selten~\cite{Selten1975}. We follow~\cite[\S\S5.4, 5.8 and 7.3]{MaschlerSolanZamir2020}.
+
+\begin{definition}[Rationalizable strategies]
+  \label{def:rationalizable}
+  \lean{GameTheoryLib.StrategicGame.rationalizable, GameTheoryLib.StrategicGame.correlatedRationalizable, GameTheoryLib.StrategicGame.mixedSurvivors}
+  \leanok
+  \uses{def:strategic-game, def:strategic-mixed-extension}
+  For sets $D_j \subseteq A_j$, a belief on $D$ is a law on the profiles in $\prod_j D_j$ with finite support. It is
+  independent if it is a product law. The \emph{rationalizable} strategies are the largest sets $D_j$ such that every
+  $a \in D_j$ is a best reply in $A_j$ to an independent belief on $D$. If all beliefs are allowed, we call the strategies
+  \emph{correlated rationalizable}. In iterated elimination, all players discard in each round the strategies that are strictly
+  dominated by a mixed strategy in the game that remains.
+\end{definition}
+
+\begin{theorem}[Rationalizable strategies and elimination]
+  \label{thm:rationalizable}
+  \lean{GameTheoryLib.StrategicGame.independentBestReplies_rationalizable, GameTheoryLib.StrategicGame.IsNashEquilibrium.mem_rationalizable, GameTheoryLib.StrategicGame.rationalizable_nonempty, GameTheoryLib.StrategicGame.exists_iterate_independentBestReplies_eq, GameTheoryLib.StrategicGame.mem_correlatedRationalizable_iff, GameTheoryLib.StrategicGame.exists_mixedSurvivors_eq, GameTheoryLib.StrategicGame.mem_mixedSurvivors_of_mem_rationalizable, GameTheoryLib.TwoPlayerGame.mem_rationalizable_iff}
+  \leanok
+  \uses{def:rationalizable, def:nash-eq}
+  Let there be finitely many players.
+  \begin{enumerate}
+    \item The rationalizable strategies are exactly the best replies to independent beliefs on them. They
+          contain all strategies that are used in a mixed Nash equilibrium.
+  \end{enumerate}
+  Let every player also have finitely many strategies, and at least one.
+  \begin{enumerate}
+    \setcounter{enumi}{1}
+    \item Every player has a rationalizable strategy. Finitely many rounds in which all strategies are discarded
+          that are not best replies to independent beliefs leave exactly the rationalizable ones.
+    \item A strategy is correlated rationalizable if and only if it survives the iterated elimination, and
+          finitely many rounds are enough. So all rationalizable strategies survive.
+    \item With two players, a strategy is rationalizable if and only if it survives.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-existence, thm:von-neumann}
+  The best replies to beliefs on $D$ increase with $D$, which gives the fixed points and the limits of the iterations. The
+  supports of a mixed equilibrium satisfy the condition for $D$. For part~3, let $a \in D_i$ not be strictly dominated by a
+  mixed strategy on $D_i$. In the zero-sum game in which player~$i$ chooses $b \in D_i$, the opponent chooses
+  $\sigma \in \prod_j D_j$ and the payoff is $u_i\dev{\sigma}{i}{b} - u_i\dev{\sigma}{i}{a}$, the value is at most zero. An
+  optimal strategy of the opponent is a belief to which $a$ is a best reply in $D_i$. A best reply in $A_i$ to this belief is
+  never discarded, so $a$ is also a best reply in $A_i$. With two players, only the law of the strategy of the other
+  player matters, so every belief can be made independent.
+\end{proof}
+
+\begin{proposition}[Correlated opponents]
+  \label{prop:correlated-opponents}
+  \lean{GameTheoryLib.Examples.CorrelatedOpponents.same_mem_correlatedRationalizable, GameTheoryLib.Examples.CorrelatedOpponents.same_notMem_rationalizable}
+  \leanok
+  \uses{def:rationalizable}
+  There is a game with three players in which a strategy is correlated rationalizable but not rationalizable.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:rationalizable}
+  Players 1 and 2 choose a side, left or right, and always get nothing. Player 3 can take a sure payoff $3$, get $8$ if both
+  are on the left, get $8$ if both are on the right, or get $4$ if both are on the same side. The last bet is a best reply if
+  both sides are decided by one fair coin. Let the sides be independent, and let $p$ and $q$ be the probabilities of left. If
+  the last bet is a best reply, then $4pq + 4(1-p)(1-q)$ is at least $8pq$, $8(1-p)(1-q)$ and $3$. The first two bounds give
+  $pq = (1-p)(1-q)$, so $p + q = 1$ and $pq \le 1/4$. Then the payoff is at most $2$, a contradiction.
+\end{proof}
+
+\begin{definition}[Perfect equilibrium]
+  \label{def:perfect-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.IsPerturbedEquilibrium, GameTheoryLib.StrategicGame.IsPerfectEquilibrium}
+  \leanok
+  \uses{def:strategic-game, def:strategic-mixed-extension}
+  For $\varepsilon_i : A_i \to \R$, an equilibrium of the \emph{perturbed game} is a mixed profile with
+  $\mu_i(a) \ge \varepsilon_i(a)$ for all $i$ and $a$ from which no player gains by a deviation that satisfies the same
+  bounds. A \emph{perfect equilibrium} is a limit of equilibria of perturbed games whose bounds are positive and go to zero.
+\end{definition}
+
+\begin{theorem}[Perfect equilibria]
+  \label{thm:perfect-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.exists_forall_expectedPayoff_deviate_le, GameTheoryLib.StrategicGame.exists_isPerturbedEquilibrium, GameTheoryLib.StrategicGame.exists_isPerfectEquilibrium, GameTheoryLib.StrategicGame.IsPerfectEquilibrium.isNashEquilibrium, GameTheoryLib.StrategicGame.IsNashEquilibrium.isPerfectEquilibrium, GameTheoryLib.StrategicGame.IsPerfectEquilibrium.weights_eq_zero, GameTheoryLib.StrategicGame.isPerfectEquilibrium_iff}
+  \leanok
+  \uses{def:perfect-equilibrium, def:nash-eq}
+  Consider a game with finitely many players and strategies.
+  \begin{enumerate}
+    \item If every player has at least one strategy, then a perfect equilibrium exists.
+    \item Every perfect equilibrium is a Nash equilibrium in mixed strategies. A mixed Nash equilibrium in which everybody
+          uses all strategies is perfect.
+    \item A perfect equilibrium never uses a strategy that is weakly dominated by a mixed strategy.
+    \item A mixed profile $\mu$ is perfect if and only if there are mixed profiles $\nu^k \to \mu$ in which everybody uses
+          all strategies, such that $\mu_i$ is a best reply to $\nu^k$ for all $i$ and $k$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-existence}
+  The mixed strategies that satisfy the bounds form a compact convex set, so Theorem~\ref{thm:nash-existence} gives equilibria
+  of perturbed games. By compactness, a subsequence converges. In an equilibrium of a perturbed game, a strategy that is not a
+  best reply has the smallest allowed probability. In the limit, its probability is above zero only if it is a best reply
+  for all large $k$, which gives one direction of part~4. For the other direction, use $\nu^k$ itself as the bound for
+  strategies outside the support of $\mu_i$, and small bounds on the support. Best replies are preserved in the limit, which
+  gives part~2. A weakly dominated strategy is not a best reply to a profile in which everybody uses all strategies.
+\end{proof}
+
+\begin{proposition}[Nothing to lose]
+  \label{prop:nothing-to-lose}
+  \lean{GameTheoryLib.Examples.NothingToLose.isNashEquilibrium_refuse, GameTheoryLib.Examples.NothingToLose.isPerfectEquilibrium_iff_eq}
+  \leanok
+  \uses{def:perfect-equilibrium, def:nash-eq}
+  Two players get one unit each if both agree, and nothing otherwise. That both refuse is a Nash equilibrium. The only perfect
+  equilibrium is that both agree~\cite[Example~7.21]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:perfect-equilibrium}
+  To refuse is weakly dominated, so it is not used in a perfect equilibrium. A perfect equilibrium exists.
 \end{proof}

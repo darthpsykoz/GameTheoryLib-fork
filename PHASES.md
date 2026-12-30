@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2K | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2L | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -171,7 +171,7 @@ Topics 2A–2D can proceed independently on top of `NormalForm/Basic` and
 `NormalForm/TwoPlayer`. Topics 2E–2H build on 2A. Only the bound for
 repeated play in 2H uses 5C. Topic 2I needs only constrained games and mixed strategies, and 2J
 builds on the fixed-point theorems of 2I. Topic 2K needs only `NormalForm/Basic`, and its application to power
-allocation uses 2G.
+allocation uses 2G. Topic 2L uses the existence theorem of 2I and the minimax theorem of Phase 1.
 
 ### 2A Potential and congestion games
 
@@ -659,6 +659,29 @@ with substitutes is supermodular.
 
 **Plan & Read.** [Implementation plan](plans/2K.md). `[LT11]` §§2.2.4, 2.3.2, 7.3 and 8.2–8.3 with the
 [errata](plans/LT11-errata.md), `[BV04]` Example 5.2.
+
+### 2L Rationalizable strategies and perfect equilibria
+
+- [x] **Compare rationalizable strategies with iterated elimination.** The
+  [rationalizable strategies](GameTheoryLib/NormalForm/Rationalizable.lean) are the largest sets in which every strategy is a
+  best reply to an independent belief on these sets. If beliefs can be correlated, then in a finite game they are exactly
+  the strategies that survive the iterated elimination of strategies that are strictly dominated by a mixed strategy
+  (`StrategicGame.mem_correlatedRationalizable_iff`). With two players, both notions agree
+  (`TwoPlayerGame.mem_rationalizable_iff`). Strategies that are used in a mixed equilibrium are rationalizable
+  (`StrategicGame.IsNashEquilibrium.mem_rationalizable`).
+- [x] **Prove that perfect equilibria exist.** A [perfect equilibrium](GameTheoryLib/NormalForm/Perfect.lean) is a limit of
+  equilibria of perturbed games, in which every action has a small positive probability. Every finite game has one
+  (`StrategicGame.exists_isPerfectEquilibrium`). It is a Nash equilibrium and never uses an action that is weakly
+  dominated by a mixed strategy (`StrategicGame.IsPerfectEquilibrium.weights_eq_zero`). A profile is perfect if and only if
+  it is a best reply to each profile of a sequence that converges to it and in which everybody uses all actions
+  (`StrategicGame.isPerfectEquilibrium_iff`).
+
+**Examples.** With [three players](GameTheoryLib/Examples/NormalForm/CorrelatedOpponents.lean), a strategy can survive the
+iterated elimination without being rationalizable. In
+[a deal that needs both players](GameTheoryLib/Examples/NormalForm/NothingToLose.lean), to refuse is an equilibrium, but the
+only perfect equilibrium is to agree.
+
+**Plan & Read.** [Implementation plan](plans/2L.md). `[MSZ20]` §§5.4, 5.8 and 7.3 (historical: `[Ber84]`, `[Pea84]`, `[Sel75]`).
 
 ---
 

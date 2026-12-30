@@ -93,7 +93,7 @@ and references.
 |---|---|---|
 | **[Architecture Refactor & Rename](plans/REFACTOR.md)** | Rename `Lean4Games` → `GameTheoryLib`, migrate Phases 0–3 to representation-first pillars (`NormalForm/` + `NormalForm/ZeroSum/`, `Dynamic/{Observation,Invariance,InvariantCover}`), add directory umbrellas, and update checks/docs/blueprint | **Done** |
 | [1. Zero-sum normal-form games](PHASES.md#1-zero-sum-games) | Characterize pure saddles and mixed best responses, then prove mixed minimax via Sion | **Proved** · 1A, 1B, 1C |
-| [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, and monotone best responses | **Proved** · 2A–2K |
+| [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, monotone best responses, rationalizable strategies, and perfect equilibria | **Proved** · 2A–2L |
 | [3. Dynamic games & information](PHASES.md#3-dynamic-games) | Compare observations, verify minimax DP and feedback Nash policies, characterize safety/reachability & invariance codes, find equilibria between future selves, and verify equilibria of differential games | **Proved** · 3A–3F |
 | [4. Quadratic (LQ) & decentralized games](PHASES.md#4-quadratic-and-decentralized-games) | Quadratic saddles (4A), Riccati feedback laws & $H_\infty$ bounds (4B), non-zero-sum LQ feedback Nash (4C), and Radner team optimality (4D) | **Proved** · 4A–4D |
 | [5. Repeated, stochastic & communication games](PHASES.md#5-stochastic-and-repeated-games) | Discounted and undiscounted stochastic values, Markov potential games, Blackwell approachability, repeated games with one informed player, no-regret bounds, regret matching, Blackwell experiments, strategic communication, Bayesian games, common knowledge, compression and investment games, inspection games and regularized learning | **Proved** · 5A–5H, 5K–5O |
@@ -229,6 +229,10 @@ there is [at most one equilibrium](GameTheoryLib/NormalForm/StandardBestResponse
 converges to it. Both apply to wireless networks, where users choose their
 [transmit powers](GameTheoryLib/Examples/NormalForm/PowerControl.lean) or
 [split a power budget](GameTheoryLib/Examples/NormalForm/PowerAllocation.lean) over channels.
+
+In 2L, [rationalizable strategies](GameTheoryLib/NormalForm/Rationalizable.lean) are compared with the iterated elimination of
+strategies that are strictly dominated by a mixed strategy. Both agree if beliefs can be correlated. Every finite game has a
+[perfect equilibrium](GameTheoryLib/NormalForm/Perfect.lean), which never uses weakly dominated actions.
 
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip

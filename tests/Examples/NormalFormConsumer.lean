@@ -141,6 +141,25 @@ example (a : Bool) : game.mixedExtension.IsNashEquilibrium (fun _ => .barycenter
 
 end Coordination
 
+section CorrelatedOpponents
+
+open Examples.CorrelatedOpponents
+
+-- With three players, iterated elimination keeps a strategy that is not rationalizable.
+example : ∃ a, (∀ n, a ∈ CorrelatedOpponents.game.mixedSurvivors n 2) ∧
+    a ∉ CorrelatedOpponents.game.rationalizable 2 := by
+  have (i : Fin 3) : Finite (CorrelatedOpponents.game.strategy i) := by
+    fin_cases i
+    exacts [inferInstanceAs (Finite Bool), inferInstanceAs (Finite Bool),
+      inferInstanceAs (Finite Bet)]
+  have (i : Fin 3) : Nonempty (CorrelatedOpponents.game.strategy i) := by
+    fin_cases i
+    exacts [⟨true⟩, ⟨true⟩, ⟨Bet.sure⟩]
+  exact ⟨_, StrategicGame.mem_correlatedRationalizable_iff.1 same_mem_correlatedRationalizable,
+    same_notMem_rationalizable⟩
+
+end CorrelatedOpponents
+
 section Coupled
 
 open CoupledQuadratic
@@ -413,6 +432,18 @@ example : Countable NoBestReply.game.Profile ∧
     fun ⟨Φ, h⟩ => NoBestReply.not_isBestResponsePotential Φ h⟩
 
 end NoBestReply
+
+section NothingToLose
+
+-- Not every equilibrium is perfect.
+example : ∃ μ, NothingToLose.game.mixedExtension.IsNashEquilibrium μ ∧
+    ¬ NothingToLose.game.IsPerfectEquilibrium μ := by
+  refine ⟨_, NothingToLose.isNashEquilibrium_refuse, fun h => ?_⟩
+  have := congrArg (fun p => p.weights true)
+    (congrFun (NothingToLose.isPerfectEquilibrium_iff_eq.1 h) 0)
+  simp at this
+
+end NothingToLose
 
 section PotentialClasses
 

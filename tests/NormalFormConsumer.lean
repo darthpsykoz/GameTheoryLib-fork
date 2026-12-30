@@ -644,3 +644,25 @@ example [∀ i, OrderClosedTopology (G.strategy i)] (hG : G.IsSupermodular)
   exact ⟨σ, hσ, fun υ hυ => le_antisymm (hb υ hυ).2 (hb υ hυ).1⟩
 
 end Supermodular
+
+section Refinements
+
+variable {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+  [∀ i, Finite (G.strategy i)]
+
+-- Every finite game has an equilibrium that only uses rationalizable strategies.
+example [∀ i, Nonempty (G.strategy i)] : ∃ μ, G.mixedExtension.IsNashEquilibrium μ ∧
+    ∀ i a, 0 < (μ i).weights a → a ∈ G.rationalizable i := by
+  obtain ⟨μ, hμ⟩ := G.exists_isPerfectEquilibrium
+  exact ⟨μ, hμ.isNashEquilibrium, fun i a => hμ.isNashEquilibrium.mem_rationalizable⟩
+
+-- A pure strategy that is weakly dominated by a pure strategy is not used.
+example {μ : G.mixedExtension.Profile} (h : G.IsPerfectEquilibrium μ) {i : N}
+    {a b : G.strategy i}
+    (hle : ∀ σ : G.Profile, G.payoff (StrategicGame.deviate σ i a) i ≤
+      G.payoff (StrategicGame.deviate σ i b) i)
+    (hlt : ∃ σ : G.Profile, G.payoff (StrategicGame.deviate σ i a) i <
+      G.payoff (StrategicGame.deviate σ i b) i) : (μ i).weights a = 0 :=
+  h.weights_eq_zero (.single b) (by simpa using hle) (by simpa using hlt)
+
+end Refinements

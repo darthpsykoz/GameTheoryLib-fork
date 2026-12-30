@@ -345,6 +345,32 @@ example {G : BargainingGame (Fin 2)} (hG : G.IsComprehensive) (hs : G.IsSymmetri
   · exact isEfficient_kalaiSmorodinsky hG _ G.isNashSolution_nashSolution.1 fun i => by
       rwa [h₁, h₂]
 
+-- A solution with Kalai's properties never reverses the order of the gains of two players.
+example [Nonempty N] {φ : BargainingGame N → N → ℝ} (h : SatisfiesKalaiAxioms φ) {i j : N}
+    {H : BargainingGame N} (hG : G.IsComprehensive) (hG₀ : G.disagreement = 0)
+    (hH : H.IsComprehensive) (hH₀ : H.disagreement = 0) (hij : φ G i ≤ φ G j) :
+    φ H i ≤ φ H j := by
+  obtain ⟨p, hp, hφ⟩ := satisfiesKalaiAxioms_iff.1 h
+  have hle : p i ≤ p j := by
+    have := hφ G hG hG₀ ▸ hij
+    simp only [proportional_apply, hG₀, Pi.zero_apply, zero_add] at this
+    exact le_of_mul_le_mul_left this (maxGain_pos hG hp)
+  simp only [hφ H hH hH₀, proportional_apply, hH₀, Pi.zero_apply, zero_add]
+  exact mul_le_mul_of_nonneg_left hle (maxGain_pos hH hp).le
+
+-- If equal gains also have the largest sum, then they are the Nash solution.
+example {x : N → ℝ} (hx : x ∈ G.alternatives)
+    (heq : ∀ i j, x i - G.disagreement i = x j - G.disagreement j)
+    (hmax : ∀ y ∈ G.alternatives, ∑ i, y i ≤ ∑ i, x i) : x = G.nashSolution :=
+  isEgalitarianUtilitarian_iff.1 ⟨hx, 1, fun _ => one_pos, by simpa using heq,
+    by simpa using hmax⟩
+
+-- If one player leaves with the payoff from the Nash solution, the others keep theirs.
+example (hG : G.IsComprehensive) (k : N) [Fintype ({k}ᶜ : Set N)] (i : ({k}ᶜ : Set N)) :
+    (G.renegotiate hG G.nashSolution G.isNashSolution_nashSolution.1
+      G.isNashSolution_nashSolution.lt {k}ᶜ).nashSolution i = G.nashSolution i :=
+  congrFun (nashSolution_renegotiate hG _) i
+
 end Bargaining
 
 section CoalitionStructures

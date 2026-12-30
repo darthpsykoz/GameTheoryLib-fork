@@ -408,10 +408,13 @@ GameTheoryLib/
 │   ├── Balanced.lean                     balanced weights & the Bondareva–Shapley theorem
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
 │   ├── Bargaining.lean                 (umbrella)
-│   ├── Bargaining/                       agreements of all players (Phase 8G)
+│   ├── Bargaining/                       agreements of all players (Phases 8G & 8K)
+│   │   ├── Consistency.lean                renegotiation among some of the players
 │   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
-│   │   └── Nash.lean                       the largest product of the gains & Nash's axioms
+│   │   ├── Nash.lean                       the largest product of the gains & Nash's axioms
+│   │   ├── Proportional.lean               fixed ratios of the gains & Kalai's axioms
+│   │   └── Weights.lean                    equal gains with the largest sum, for some weights
 │   ├── BargainingSet.lean                objections, the nucleolus & convex games
 │   ├── CoalitionStructure.lean           cores of partitions & the superadditive cover
 │   ├── Convex.lean                       convex games & their cores
@@ -655,6 +658,9 @@ Active module flow:
   MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
   Coalitional/Core ──► Coalitional/SpanningTree
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
+  Coalitional/Bargaining/KalaiSmorodinsky ──► Coalitional/Bargaining/Proportional
+  Coalitional/Bargaining/Nash ──► Coalitional/Bargaining/Weights
+  Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/Consistency
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm
   MathlibExtras/SimplexProduct + Population/Defs ──► Population/Equilibrium

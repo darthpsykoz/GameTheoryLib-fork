@@ -1194,3 +1194,109 @@ the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}.
   all players: from $i \notin S$, follow these edges until a member of $S$ or the source is reached. So
   $c(N) \le c(S) + \sum_{i \notin S} a_{e(i)}$. Because all $a_{e(i)}$ add up to $c(N)$, the members of $S$ pay at most $c(S)$.
 \end{proof}
+
+\section{Comparing gains in bargaining}
+
+\begin{definition}[Proportional solution]
+  \label{def:proportional-solution}
+  \lean{GameTheoryLib.BargainingGame.IsWeaklyEfficient, GameTheoryLib.BargainingGame.maxGain, GameTheoryLib.BargainingGame.proportional, GameTheoryLib.BargainingGame.maxGain_isGreatest}
+  \leanok
+  \uses{def:bargaining-game}
+  An agreement $x \in S$ is \emph{weakly efficient} if no $y \in S$ has $y_i > x_i$ for all $i$. Let $p_i > 0$ for all $i$. The
+  \emph{proportional solution} is $d + t p$ for the largest $t$ for which this point is in
+  $S$~\cite[\S 16.8]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{lemma}[Weights at a weakly efficient agreement]
+  \label{lem:weakly-efficient-weights}
+  \lean{GameTheoryLib.BargainingGame.IsWeaklyEfficient.exists_weights}
+  \leanok
+  \uses{def:proportional-solution}
+  Let $N$ be finite, and let $x \in S$ be weakly efficient. Then there is a vector $q \ge 0$, $q \ne 0$, such that
+  $\sum_i q_i y_i \le \sum_i q_i x_i$ for all $y \in S$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Separate $S$ from the open convex set of all $y$ with $y_i > x_i$ for all $i$.
+\end{proof}
+
+\begin{theorem}[Kalai's theorem]
+  \label{thm:kalai-proportional}
+  \lean{GameTheoryLib.BargainingGame.SatisfiesKalaiAxioms, GameTheoryLib.BargainingGame.satisfiesKalaiAxioms_iff, GameTheoryLib.BargainingGame.isWeaklyEfficient_proportional, GameTheoryLib.BargainingGame.disagreement_lt_proportional, GameTheoryLib.BargainingGame.proportional_mono, GameTheoryLib.BargainingGame.proportional_rescale}
+  \leanok
+  \uses{def:proportional-solution}
+  Let $N$ be finite and not empty. Consider the games with $d = 0$ and $x \ge 0$ for all $x \in S$, in which $0 \le y \le x \in S$
+  implies $y \in S$. A solution $\varphi$ on these games is a proportional solution for some $p$ if and only if
+  \begin{enumerate}
+    \item $\varphi(S)$ is weakly efficient,
+    \item $\varphi(cS) = c\,\varphi(S)$ for all $c > 0$,
+    \item $\varphi_i(S) > 0$ for all $i$,
+    \item $\varphi(S) \le \varphi(T)$ if $S \subseteq T$.
+  \end{enumerate}
+  See~\cite[Theorem~16.31 and Exercise~16.23]{MaschlerSolanZamir2020} for two players, and~\cite{Kalai1977}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:weakly-efficient-weights}
+  Let $\varphi$ have the properties. Let $p$ be the solution for $\Delta = \{x \ge 0 : \sum_i x_i \le 1\}$, so $\sum_i p_i = 1$. For
+  $r > 1$, let $V$ be the set of all $x \in \Delta$ with $x \le r p$. By~(4), $\varphi(V) \le p$, and by~(1), $\varphi(V) = p$.
+  Let $t p$ be the proportional solution for $S$. Then $\frac{t}{r} V \subseteq S$, so $\varphi(S) \ge \frac{t}{r} p$. This gives
+  $\varphi(S) \ge t p$.
+
+  For the other inequality, take $q$ from Lemma~\ref{lem:weakly-efficient-weights} for the point $t p$ of $S$. For
+  $\delta > 0$, let $T$ be the set of all $x \ge 0$ with $\sum_i (q_i + \delta) x_i \le h$, where $h = \sum_i q_i t p_i + \delta B$ and
+  $B$ bounds the sums $\sum_i x_i$ for $x \in S$. Then $S \subseteq T$. All weights are positive, so any two weakly
+  efficient points $x \le y$ of $T$ are equal. By the first part, $\varphi(T)$ is the proportional solution for $T$, which tends to
+  $t p$ for $\delta \to 0$. So $\varphi(S) \le t p$ by~(4).
+\end{proof}
+
+\begin{theorem}[Shapley's characterization of the Nash solution]
+  \label{thm:nash-weights}
+  \lean{GameTheoryLib.BargainingGame.IsEgalitarianUtilitarian, GameTheoryLib.BargainingGame.isEgalitarianUtilitarian_iff}
+  \leanok
+  \uses{def:nash-solution}
+  Let $N$ be finite. An agreement $x \in S$ is the Nash solution if and only if there are $w_i > 0$ such that all
+  $w_i (x_i - d_i)$ are equal, and $x$ maximizes $\sum_i w_i y_i$ over $y \in S$. The
+  source~\cite[Theorem~16.22]{MaschlerSolanZamir2020} has two players and a condition on the boundary of $S$, which is not
+  needed. See also~\cite{Shapley1969}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-solution-hyperplane}
+  Let all $w_i (x_i - d_i)$ be equal to $k$. Some agreement is better than $d$ for everybody, so $k > 0$. Then
+  $(y_i - d_i) / (x_i - d_i) = w_i (y_i - d_i) / k$, and the sum over $i$ is at most $|N|$. Apply
+  Theorem~\ref{thm:nash-solution-hyperplane}. For the converse, use $w_i = 1 / (x_i - d_i)$.
+\end{proof}
+
+\begin{theorem}[Consistency of the Nash solution]
+  \label{thm:nash-consistent}
+  \lean{GameTheoryLib.BargainingGame.combine, GameTheoryLib.BargainingGame.renegotiate, GameTheoryLib.BargainingGame.renegotiate_isComprehensive, GameTheoryLib.BargainingGame.nashSolution_renegotiate}
+  \leanok
+  \uses{def:nash-solution}
+  Let $N$ be finite, $x \ge d$ for all $x \in S$, and let $d \le y \le x \in S$ imply $y \in S$. Let $x$ be the Nash solution, and
+  $I \subseteq N$. Let the players in $I$ bargain about all $(y_i)_{i \in I}$ that together with $(x_i)_{i \notin I}$ are in $S$, with
+  the disagreement point $(d_i)_{i \in I}$. Then the Nash solution of this game is
+  $(x_i)_{i \in I}$~\cite[Definition~16.36 and Theorem~16.38]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The products of the gains in both games differ by the factor $\prod_{i \notin I} (x_i - d_i) > 0$.
+\end{proof}
+
+\begin{proposition}[One player cannot gain more than one unit]
+  \label{prop:limited-gain}
+  \lean{GameTheoryLib.Examples.LimitedGain.game, GameTheoryLib.Examples.LimitedGain.proportional_eq, GameTheoryLib.Examples.LimitedGain.not_isEfficient_proportional, GameTheoryLib.Examples.LimitedGain.nashSolution_eq}
+  \leanok
+  \uses{def:proportional-solution, def:nash-solution}
+  Let $S = [0, 1] \times [0, 2]$ and $d = 0$. The proportional solution for $p = (1, 1)$ is $(1, 1)$, which is not efficient. The Nash
+  solution is $(1, 2)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The point $(1, 2)$ is the best agreement for both players, and the Nash solution is efficient.
+\end{proof}

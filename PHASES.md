@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8J | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8K | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2064,6 +2064,26 @@ of two larger roads. The owner of the first road gets at least $1$ in the core, 
 
 **Plan & Read.** [Implementation plan](plans/8.md#8j-network-games). `[MSZ20]` §§18.8 and 18.9, with a
 [correction](plans/MSZ20-errata.md#theorem-1869) (historical: `[Bir76]`, `[FF56]`, `[KZ82]`).
+
+### 8K Comparing gains in bargaining
+
+- [x] **Characterize the solutions with fixed ratios of the gains.** A
+  [proportional solution](GameTheoryLib/Coalitional/Bargaining/Proportional.lean) fixes a vector $p$ with positive entries. The
+  gains are $tp$ for the largest possible $t$. Consider the games with $d=0$ in which the players can give up a part of their
+  gains. Then the proportional solutions are the only solutions that are weakly efficient and homogeneous, give everybody a
+  gain, and hurt nobody if there are more alternatives (`satisfiesKalaiAxioms_iff`). The number of players is arbitrary.
+- [x] **Find the Nash solution by weights.** Let positive [weights](GameTheoryLib/Coalitional/Bargaining/Weights.lean) translate
+  the utilities into a common unit. The Nash solution is the only agreement at which, for some weights, all gains are equal
+  and their sum is as large as possible (`isEgalitarianUtilitarian_iff`).
+- [x] **Let some players bargain again.** If the others keep their payoffs from the Nash solution, then the
+  [Nash solution of the smaller game](GameTheoryLib/Coalitional/Bargaining/Consistency.lean) changes nothing
+  (`nashSolution_renegotiate`).
+
+**Example.** Let one player gain [at most one unit](GameTheoryLib/Examples/Coalitional/LimitedGain.lean) and the other at most two.
+With equal gains both get $1$, which is not efficient. The Nash solution is $(1,2)$.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8k-comparing-gains-in-bargaining). `[MSZ20]` §§16.5, 16.8 and 16.9
+(historical: `[Kal77]`, `[Sha69]`).
 
 ---
 

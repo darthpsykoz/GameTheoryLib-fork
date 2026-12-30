@@ -16,7 +16,8 @@ and convex, payoffs are continuous, and the payoff of every player is concave in
 The action spaces have finite dimension.
 
 The mixed strategies on finitely many actions form such a set, and expected payoffs are linear in
-the own mixed strategy. So every finite game has a Nash equilibrium in mixed strategies.
+the own mixed strategy. So every finite game has a Nash equilibrium in mixed strategies. This
+remains true if each player can only use the mixed strategies in a nonempty compact convex set.
 
 The first result follows from Ky Fan's inequality for the sum of the gains of all players from their
 own deviations. If this sum is at most zero for all deviations, then no player gains from deviating
@@ -89,24 +90,29 @@ end ConstrainedGame
 
 namespace StrategicGame
 
-/-- **Nash's theorem.** Every game with finitely many players and finitely many actions for each of
-them has a Nash equilibrium in mixed strategies.
+/-- Let the players of a finite game only use mixed strategies whose weights are in the nonempty
+compact convex sets `C i`. Then there is a profile from which no player gains by a deviation in
+their set.
 
-Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed., 2020), Theorem 5.10. -/
-theorem exists_isNashEquilibrium_mixedExtension {N : Type*} [Fintype N] [DecidableEq N]
-    (G : StrategicGame N ℝ) [∀ i, Finite (G.strategy i)] [∀ i, Nonempty (G.strategy i)] :
-    ∃ μ, G.mixedExtension.IsNashEquilibrium μ := by
+Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed., 2020), Theorem 5.32. -/
+theorem exists_forall_expectedPayoff_deviate_le {N : Type*} [Fintype N] [DecidableEq N]
+    (G : StrategicGame N ℝ) [∀ i, Finite (G.strategy i)] {C : ∀ i, Set (G.strategy i → ℝ)}
+    (hC : ∀ i, C i ⊆ range fun p : MixedStrategy (G.strategy i) => ⇑p.weights)
+    (hne : ∀ i, (C i).Nonempty) (hc : ∀ i, IsCompact (C i)) (hv : ∀ i, Convex ℝ (C i)) :
+    ∃ μ : G.mixedExtension.Profile, (∀ i, ⇑(μ i).weights ∈ C i) ∧
+      ∀ i (p : MixedStrategy (G.strategy i)), ⇑p.weights ∈ C i →
+        G.expectedPayoff (deviate μ i p) i ≤ G.expectedPayoff μ i := by
   let (i : N) := Fintype.ofFinite (G.strategy i)
   -- Describe mixed strategies by their weights.
   let H : ConstrainedGame N (fun i => G.strategy i → ℝ) ℝ :=
-    { actions := fun i => range fun p : MixedStrategy (G.strategy i) => ⇑p.weights
+    { actions := C
       payoff := fun x i => ∑ a : G.Profile, (∏ j, x j (a j)) * G.payoff a i }
   have hH (μ : G.mixedExtension.Profile) (i : N) :
       H.payoff (fun j => ⇑(μ j).weights) i = G.expectedPayoff μ i :=
     (G.expectedPayoff_eq_sum μ i).symm
   have hconc (x : ∀ i, G.strategy i → ℝ) (i : N) :
       ConcaveOn ℝ (H.actions i) (H.ownPayoff x i) := by
-    refine ⟨convex_range_weights _, fun y _ z _ a b _ _ _ => le_of_eq ?_⟩
+    refine ⟨hv i, fun y _ z _ a b _ _ _ => le_of_eq ?_⟩
     have hprod (c : G.strategy i → ℝ) (s : G.Profile) :
         ∏ j, update x i c j (s j) = c (s i) * ∏ j ∈ Finset.univ.erase i, x j (s j) := by
       rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), update_self]
@@ -115,21 +121,36 @@ theorem exists_isNashEquilibrium_mixedExtension {N : Type*} [Fintype N] [Decidab
     simp only [ConstrainedGame.ownPayoff, H, hprod, smul_eq_mul, Finset.mul_sum,
       ← Finset.sum_add_distrib, Pi.add_apply, Pi.smul_apply]
     exact Finset.sum_congr rfl fun s _ => by ring
-  obtain ⟨σ, hσ⟩ := H.exists_isNashEquilibrium_of_concaveOn (fun i => range_nonempty _)
-    (fun i => isCompact_range (StdSimplex.isEmbedding_toFun_comp_weights ℝ _).continuous)
+  obtain ⟨σ, hσ⟩ := H.exists_isNashEquilibrium_of_concaveOn hne hc
     (fun i => Continuous.continuousOn (by dsimp only [H]; fun_prop)) fun x _ => hconc x
-  choose μ hμ using fun i => (σ i).property
-  obtain rfl : σ = fun i => ⟨_, μ i, rfl⟩ := funext fun i => Subtype.ext (hμ i).symm
-  refine ⟨μ, fun i p => ?_⟩
-  have h := hσ i ⟨_, p, rfl⟩
-  have hdev : (fun j => (deviate (G := H.toStrategicGame) (fun i => ⟨_, μ i, rfl⟩) i
-      ⟨_, p, rfl⟩ j).val) = fun j => ⇑(deviate (G := G.mixedExtension) μ i p j).weights := by
+  choose μ hμ using fun i => hC i (σ i).property
+  have hmem (i : N) : ⇑(μ i).weights ∈ C i := by
+    rw [show ⇑(μ i).weights = (σ i).val from hμ i]
+    exact (σ i).property
+  obtain rfl : σ = fun i => ⟨_, hmem i⟩ := funext fun i => Subtype.ext (hμ i).symm
+  refine ⟨μ, hmem, fun i p hp => ?_⟩
+  have h := hσ i ⟨_, hp⟩
+  have hdev : (fun j => (deviate (G := H.toStrategicGame) (fun i => ⟨_, hmem i⟩) i
+      ⟨_, hp⟩ j).val) = fun j => ⇑(deviate (G := G.mixedExtension) μ i p j).weights := by
     ext1 j
     exact (apply_update (fun j (y : H.actions j) => y.val) _ i _ j).trans
       (apply_update (fun j (q : MixedStrategy (G.strategy j)) => ⇑q.weights) μ i p j).symm
   change H.payoff _ i ≤ H.payoff (fun j => ⇑(μ j).weights) i at h
   rw [hdev, hH, hH] at h
   exact h
+
+/-- **Nash's theorem.** Every game with finitely many players and finitely many actions for each of
+them has a Nash equilibrium in mixed strategies.
+
+Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed., 2020), Theorem 5.10. -/
+theorem exists_isNashEquilibrium_mixedExtension {N : Type*} [Fintype N] [DecidableEq N]
+    (G : StrategicGame N ℝ) [∀ i, Finite (G.strategy i)] [∀ i, Nonempty (G.strategy i)] :
+    ∃ μ, G.mixedExtension.IsNashEquilibrium μ := by
+  obtain ⟨μ, -, h⟩ := G.exists_forall_expectedPayoff_deviate_le (fun i => subset_rfl)
+    (fun i => range_nonempty _)
+    (fun i => isCompact_range (StdSimplex.isEmbedding_toFun_comp_weights ℝ _).continuous)
+    fun i => convex_range_weights _
+  exact ⟨μ, fun i p => h i p ⟨p, rfl⟩⟩
 
 end StrategicGame
 

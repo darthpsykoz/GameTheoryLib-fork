@@ -136,6 +136,8 @@ GameTheoryLib/
 │   ├── Existence.lean                    Nash equilibria of concave games & finite games
 │   ├── Improvement.lean                  Improves, maximal paths, existence & Nash ↔ no improvement
 │   ├── Pareto.lean                       Pareto dominance, existence & payoff-sum maximizers
+│   ├── Perfect.lean                      perturbed games & existence of perfect equilibria
+│   ├── Rationalizable.lean               rationalizable strategies & dominance by mixed strategies
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
 │   ├── Stackelberg.lean                  leader–follower commitment, tie-breaking & value bounds
 │   ├── StandardBestResponse.lean         unique equilibria & convergence for standard best responses
@@ -490,6 +492,8 @@ Active module flow:
   NormalForm/ConcaveVI ──► NormalForm/VariationalStability
   MathlibExtras/StandardFunction + NormalForm/Basic ──► NormalForm/StandardBestResponse
   NormalForm/TwoPlayer ──► NormalForm/Supermodular
+  NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
+  NormalForm/{Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
   MathlibExtras/VariationalInequality + MeanField/Flow ──► MeanField/Variational
   MathlibExtras/MonotoneVI + MeanField/Variational ──► MeanField/Monotone
   MathlibExtras/Mixture + MeanField/Monotone ──► MeanField/Potential

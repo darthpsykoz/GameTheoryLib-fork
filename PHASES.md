@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2K | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5M | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5N | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8F | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1058,7 +1058,8 @@ but $(1,1)$ achieves $0$.
 Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-and Phase 5L in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean).
+Phase 5L in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), and Phase 5N in
+[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
 constructs the law of infinite sequences from finite prefixes. 5B also uses its
 one-step integral rule, for vector payoffs.
@@ -1417,6 +1418,37 @@ So the frequency of every pair of actions converges to $1/4$ in the last procedu
 
 **Plan and reading.** [Implementation plan and proof](plans/5M.md) · [Consumer tests](tests/RepeatedConsumer.lean) ·
 `[MSZ20]` §14.8 and `[LT11]` §6.5 (historical: `[HMC00]`).
+
+### 5N Games from information theory and statistics
+
+- [x] **Show that redundancy, growth and tests are games.** One side picks a code, an investment or a test, and the other
+  side makes this as difficult as possible.
+  - A coder does not know which of several sources is used. The smallest redundancy that a
+    [code](GameTheoryLib/Information/Statistics/Redundancy.lean) can guarantee is the capacity of the channel from the
+    source to the letter (`isGLB_redundancy`). If all letters are possible, the coder and nature have a saddle
+    point (`exists_isSaddlePoint_redundancyGame`). Lengths are real numbers.
+  - An investor splits the wealth between assets in every period. A
+    [split](GameTheoryLib/Information/Statistics/Investment.lean) has the best growth in the long run if and only if no
+    other split does better on average relative to it (`isLogOptimal_iff`). The wealth almost surely grows at this
+    rate (`tendsto_log_prod_wealth_div`).
+  - In a [horse race](GameTheoryLib/Information/Statistics/HorseRace.lean), only bets that are proportional to the
+    probabilities are optimal, for all odds (`isLogOptimal_raceReturn_iff`). A signal raises the growth rate by its
+    mutual information with the winner (`log_growthFactor_signal_sub`).
+  - The same split is optimal in a [contest](GameTheoryLib/Information/Statistics/InvestmentContest.lean) over one
+    period, together with a uniform stake. The value of this game is $1/2$ (`isSaddlePoint_investmentContest`).
+  - The best [tests](GameTheoryLib/Information/Statistics/HypothesisTest.lean) are likelihood ratio tests, also if a
+    violator chooses between several laws (`exists_isSaddlePoint_nondetectionGame`).
+  - An [inspection game](GameTheoryLib/Information/Statistics/Inspection.lean) is not a zero-sum game. All its equilibria
+    are described (`isEquilibrium_iff`), if some violation only leads to signals that are also possible for legal
+    behavior. For finitely many violations there is always one (`exists_isEquilibrium`).
+
+**Examples.** For [two sources](GameTheoryLib/Examples/Information/TwoSources.lean) that send the same letter with
+probability $a$, the redundancy is $(1-a)\log2$. To bet [everything on the favorite](GameTheoryLib/Examples/Information/DoubleOrNothing.lean)
+has the best average and loses everything in the long run. An inspector who sees a
+[noisy reading](GameTheoryLib/Examples/Information/SuspiciousReading.lean) ignores half of the suspicious ones.
+
+**Plan and reading.** [Implementation plan](plans/5N.md) · [Consumer tests](tests/InformationConsumer.lean) ·
+`[CT06]` §§6.1–6.2, 11.7, 13.1, 16.1–16.2 and 16.6, and `[ASZ02]` §3.1.
 
 ## 6 Extensive-form games
 

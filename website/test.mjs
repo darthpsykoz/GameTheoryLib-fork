@@ -310,6 +310,7 @@ test('both graph views distinguish static teams from Blackwell experiments', () 
     Bayesian: ['Defs', 'Existence', 'Correlated', 'OneSided'],
     Communication: ['Persuasion', 'CheapTalk'],
     Experiments: ['Defs', 'Posterior', 'Blackwell'],
+    Statistics: ['Redundancy', 'Investment', 'HorseRace', 'InvestmentContest', 'HypothesisTest', 'Inspection'],
     Teams: ['Defs', 'Radner'],
   }
   assert.deepEqual(arch.subgroups, Object.keys(groups))

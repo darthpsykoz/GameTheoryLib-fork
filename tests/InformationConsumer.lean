@@ -193,3 +193,59 @@ example (p : Policy Z (StdSimplex ℝ U)) :
   deterministic_postprocess _ _
 
 end Refinement
+
+section Statistics
+
+open Convexity MathlibExtras
+
+variable {X Y J : Type*} [Fintype Y]
+
+-- A code with a guaranteed redundancy bounds the information of the letter about its source.
+example (W : Experiment X Y) (r : StdSimplex ℝ X) {l : Y → ℝ} (hl : IsCodeLength l) {c : ℝ}
+    (h : ∀ x, redundancy (W x) l ≤ c) : informationGain W r ≤ c :=
+  (informationGain_le W r hl).trans
+    ((iConvexComb_mono fun x _ => h x).trans_eq (iConvexComb_const r c))
+
+-- If all sources are the same, nothing is lost.
+example [Finite X] [Nonempty X] (p : StdSimplex ℝ Y) :
+    IsGLB {c | ∃ l, IsCodeLength l ∧ ∀ _ : X, redundancy p l ≤ c} 0 := by
+  have h (r : StdSimplex ℝ X) : informationGain (fun _ : X => p) r = 0 := by
+    simp [informationGain]
+  have h₁ := isGLB_redundancy (W := fun _ : X => p)
+  simpa only [h, ciSup_const] using h₁
+
+-- All log-optimal splits have the same growth, and they stay ahead of each other equally often.
+example [Fintype J] {p : StdSimplex ℝ Y} {R : Y → J → ℝ} (hR : ∀ y j, 0 ≤ R y j)
+    {b b' : StdSimplex ℝ J} (hb : IsLogOptimal p R b) (hb' : IsLogOptimal p R b')
+    (hpos : ∀ y, 0 < p.weights y → 0 < wealth R b y) :
+    aheadProbability p R (b', uniformStake) (b, uniformStake) = 1 / 2 := by
+  have hG := le_antisymm (hb' b) (hb b')
+  have hpos' := (growthFactor_pos_iff hR).mp (((growthFactor_pos_iff hR).mpr hpos).trans_eq hG)
+  have h₁ := aheadProbability_uniformStake_le hR hpos hb (b', uniformStake)
+  have h₂ := aheadProbability_uniformStake_le hR hpos' hb' (b, uniformStake)
+  linarith [one_le_aheadProbability_add p R (b, uniformStake) (b', uniformStake)]
+
+-- A useless signal does not change the growth rate.
+example [Fintype J] [DecidableEq J] {o : J → ℝ} (ho : ∀ i, 0 < o i) (p : StdSimplex ℝ J)
+    (r : StdSimplex ℝ X) :
+    informationGain (fun _ : X => p) r = 0 := by
+  rw [← log_growthFactor_signal_sub ho]
+  simp only [iConvexComb_const, sub_self]
+
+-- More alarms are worth more to an inspector who faces a known violation.
+example (P₀ P₁ : StdSimplex ℝ Y) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ 1) :
+    ∃ φ ψ, alarmProbability P₀ φ = s ∧ alarmProbability P₀ ψ = t ∧
+      alarmProbability P₁ φ ≤ alarmProbability P₁ ψ := by
+  obtain ⟨-, -, φ, -, hφ⟩ := exists_isLikelihoodRatioTest P₀ P₁ ⟨hs, hst.trans ht⟩
+  obtain ⟨k, hk, ψ, hψ, hψt⟩ := exists_isLikelihoodRatioTest P₀ P₁ ⟨hs.trans hst, ht⟩
+  exact ⟨φ, ψ, hφ, hψt, hψ.alarmProbability_le hk (by rw [hφ, hψt]; exact hst)⟩
+
+-- The rules are sometimes broken in equilibrium, whatever the payoffs are.
+example {A S : Type} [Fintype S] [Finite A] (c : InspectionPayoffs) (P₀ : StdSimplex ℝ S)
+    (W : Experiment A S) (hW : ∃ x, ∀ y, 0 < (W x).weights y → 0 < P₀.weights y) :
+    ∃ φ q r, c.IsEquilibrium P₀ W φ q r ∧ 0 < (q : ℝ) := by
+  have : Nonempty A := ⟨hW.choose⟩
+  obtain ⟨φ, q, r, h⟩ := c.exists_isEquilibrium P₀ W
+  exact ⟨φ, q, r, h, ((InspectionPayoffs.isEquilibrium_iff hW).mp h).1.1⟩
+
+end Statistics

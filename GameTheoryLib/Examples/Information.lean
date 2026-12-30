@@ -2,11 +2,14 @@ module
 
 public import GameTheoryLib.Examples.Information.BiasedAdvice
 public import GameTheoryLib.Examples.Information.BinarySensor
+public import GameTheoryLib.Examples.Information.DoubleOrNothing
 public import GameTheoryLib.Examples.Information.NonconvexTeam
 public import GameTheoryLib.Examples.Information.PrivateCost
 public import GameTheoryLib.Examples.Information.PrivateMatrix
 public import GameTheoryLib.Examples.Information.Prosecutor
+public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation
+public import GameTheoryLib.Examples.Information.TwoSources
 public import GameTheoryLib.Examples.Information.UnsharedNews
 
 /-!
@@ -15,6 +18,7 @@ public import GameTheoryLib.Examples.Information.UnsharedNews
 Quadratic team estimation from private bits, a nonconvex counterexample
 separating person-by-person and team optimality, binary symmetric sensor
 garblings, persuasion of a judge, news that no experiment can use, biased
-advice, a matrix that only one player knows, and quantity competition with a
-private cost.
+advice, a matrix that only one player knows, quantity competition with a
+private cost, a code for two sources, repeated bets on a coin, and an inspector
+who sees a noisy reading.
 -/

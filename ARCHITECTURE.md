@@ -231,6 +231,14 @@ GameTheoryLib/
 │   │   ├── Existence.lean                  agent form & existence for finite games
 │   │   ├── Correlated.lean                 signals and recommendations as correlated equilibria
 │   │   └── OneSided.lean                   two players, only one of whom knows the state
+│   ├── Statistics.lean                 (umbrella)
+│   ├── Statistics/                       games from information theory & statistics (Phase 5N)
+│   │   ├── Redundancy.lean                 codes against nature, minimax redundancy & capacity
+│   │   ├── Investment.lean                 splits with the best growth & their Kuhn–Tucker conditions
+│   │   ├── HorseRace.lean                  proportional betting & the value of side information
+│   │   ├── InvestmentContest.lean          who is ahead after one period
+│   │   ├── HypothesisTest.lean             the lemma of Neyman and Pearson & a strategic violator
+│   │   └── Inspection.lean                 equilibria between an inspector and an inspectee
 │   ├── Teams.lean                      (umbrella)
 │   ├── Teams/                            decentralized teams (Phase 4D)
 │   │   ├── Defs.lean                       StaticTeam, expected cost, policy game and optimality
@@ -424,7 +432,7 @@ GameTheoryLib/
     ├── ExtensiveForm.lean              (umbrella)
     ├── ExtensiveForm/                    extensive-form tree benchmarks
     ├── Information.lean                (umbrella)
-    ├── Information/                      team, statistical-experiment & Bayesian game benchmarks
+    ├── Information/                      team, experiment, Bayesian game & inspection benchmarks
     ├── MeanField.lean                  (umbrella)
     ├── MeanField/                        mean field game benchmarks
     ├── Coalitional.lean                (umbrella)
@@ -484,6 +492,12 @@ Active module flow:
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated
   NormalForm/TwoPlayer + Information/Bayesian/Defs ──► Information/Bayesian/OneSided
   NormalForm/Constrained ──► Information/Teams/Defs
+  MathlibExtras/{Mixture, RelativeEntropy} + NormalForm/TwoPlayer + Information/Experiments/Defs ──► Information/Statistics/Redundancy
+  MathlibExtras/Mixture ──► Information/Statistics/Investment
+  Information/Statistics/{Investment, Redundancy} ──► Information/Statistics/HorseRace
+  NormalForm/TwoPlayer + Information/Statistics/Investment ──► Information/Statistics/InvestmentContest
+  NormalForm/ZeroSum/Minimax + Information/Experiments/Defs ──► Information/Statistics/HypothesisTest
+  MathlibExtras/KyFan + Information/Statistics/HypothesisTest ──► Information/Statistics/Inspection
   MathlibExtras/FirstOrder + Information/Teams/Defs ──► Information/Teams/Radner
   MathlibExtras/StdSimplex ──► Information/Experiments/Defs ──► Information/Experiments/{Blackwell, Posterior}
   MathlibExtras/StdSimplex + Information/Experiments/Blackwell ──► Information/Experiments/BlackwellConverse

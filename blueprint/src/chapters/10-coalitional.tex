@@ -1300,3 +1300,125 @@ the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}.
   \leanok
   The point $(1, 2)$ is the best agreement for both players, and the Nash solution is efficient.
 \end{proof}
+
+\section{The properties of the Nash solution}
+
+\begin{definition}[Welfare function]
+  \label{def:bargaining-welfare}
+  \lean{GameTheoryLib.BargainingGame.IsWelfare, GameTheoryLib.BargainingGame.IsWelfareSolution, GameTheoryLib.BargainingGame.welfareSolution}
+  \leanok
+  \uses{def:bargaining-game}
+  Let $W$ be a real function of the gains $g \in \mathbb{R}^N$, $g \ge 0$, such that
+  \begin{enumerate}
+    \item $W$ is continuous, and $W(g) > 0$ if $g_i > 0$ for all $i$,
+    \item $W(g) < W(h)$ if $g \le h$, $g \ne h$ and $W(g) > 0$,
+    \item $W(\frac12 g + \frac12 h) > W(g)$ if $g \ne h$ and $W(g) = W(h) > 0$.
+  \end{enumerate}
+  The \emph{solution for $W$} is the maximizer of $W(x - d)$ over the $x \in S$ with $x \ge d$.
+\end{definition}
+
+\begin{lemma}[Solutions from welfare functions]
+  \label{lem:bargaining-welfare}
+  \lean{GameTheoryLib.BargainingGame.IsWelfare.exists_isWelfareSolution, GameTheoryLib.BargainingGame.IsWelfare.unique, GameTheoryLib.BargainingGame.IsWelfare.isWelfareSolution_iff_eq, GameTheoryLib.BargainingGame.IsWelfare.isEfficient, GameTheoryLib.BargainingGame.IsWelfare.welfareSolution_eq_of_subset, GameTheoryLib.BargainingGame.IsWelfare.welfareSolution_apply_eq, GameTheoryLib.BargainingGame.IsWelfare.welfareSolution_rescale}
+  \leanok
+  \uses{def:bargaining-welfare}
+  There is exactly one maximizer. The solution is efficient and has property~(4) of Theorem~\ref{thm:nash-bargaining}. If $W$ is
+  invariant under permutations of the players, then it has property~(1). If for each $a$ with $a_i > 0$ there is a $c > 0$ with
+  $W(ag) = c\,W(g)$ for all $g \ge 0$, then it has property~(3).
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The maximum exists by compactness, and it is positive. The middle of two maximizers would have a larger welfare. The other
+  properties follow because the maximizer is unique.
+\end{proof}
+
+\begin{definition}[Weighted Nash solution]
+  \label{def:weighted-nash}
+  \lean{GameTheoryLib.BargainingGame.weightedProduct, GameTheoryLib.BargainingGame.weightedNashSolution, GameTheoryLib.BargainingGame.isWelfare_weightedProduct, GameTheoryLib.BargainingGame.weightedNashSolution_one}
+  \leanok
+  \uses{def:bargaining-welfare, def:nash-solution}
+  Let $N$ be finite, and $w_i > 0$ for all $i$. The \emph{weighted Nash solution} is the solution for
+  $W(g) = \prod_{i \in N} g_i^{w_i}$. For equal weights $w_i = 1$, this is the Nash solution.
+\end{definition}
+
+\begin{theorem}[A supporting hyperplane for unequal weights]
+  \label{thm:weighted-nash-hyperplane}
+  \lean{GameTheoryLib.BargainingGame.disagreement_lt_weightedNashSolution, GameTheoryLib.BargainingGame.eq_weightedNashSolution_iff_sum_le}
+  \leanok
+  \uses{def:weighted-nash}
+  At the weighted Nash solution, $x_i > d_i$ for all $i$. A point $x \in S$ with this property is the weighted Nash solution if
+  and only if
+  \[
+    \sum_{i \in N} w_i \frac{y_i - d_i}{x_i - d_i} \le \sum_{i \in N} w_i \qquad \text{for all } y \in S.
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:bargaining-welfare}
+  The proof is the same as for Theorem~\ref{thm:nash-solution-hyperplane}, with $\sum_i w_i \log(1 + t (r_i(y) - 1)) \le 0$ in the
+  first part, and $r^{w} \le e^{w (r - 1)}$ in the second part.
+\end{proof}
+
+\begin{theorem}[Nash's theorem without symmetry]
+  \label{thm:nash-without-symmetry}
+  \lean{GameTheoryLib.BargainingGame.SatisfiesNashAxiomsWithoutSymmetry, GameTheoryLib.BargainingGame.satisfiesNashAxiomsWithoutSymmetry_weightedNashSolution, GameTheoryLib.BargainingGame.satisfiesNashAxiomsWithoutSymmetry_iff}
+  \leanok
+  \uses{def:weighted-nash}
+  Let $N$ be finite, and let $\varphi$ assign to every bargaining game $(S, d)$ with the players $N$ a point of $S$. Then $\varphi$
+  is a weighted Nash solution for some weights $w$ if and only if $\varphi_i(S, d) > d_i$ for all $i$, and $\varphi$ has the
+  properties~(2), (3) and~(4) of Theorem~\ref{thm:nash-bargaining}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:bargaining-welfare, thm:weighted-nash-hyperplane}
+  Let $w$ be the solution $\varphi$ for the set of all $y \ge 0$ with $\sum_i y_i \le 1$ and $d = 0$. Then $w_i > 0$, and
+  $\sum_i w_i = 1$ by~(2). Let $T$ be the set of all $y$ with $\sum_i y_i \le 1$ and $|y_i| \le M$, for some $M \ge 1$. By~(4),
+  $\varphi(T, 0) = w$ too. Let $x$ be the weighted Nash solution of $(S, d)$. By~(3) we can assume that $d = 0$ and $x = w$. By
+  Theorem~\ref{thm:weighted-nash-hyperplane}, $S \subseteq T$ for large $M$, and by~(4), $\varphi(S, 0) = w$.
+\end{proof}
+
+\begin{proposition}[Each property is needed]
+  \label{prop:nash-axioms-needed}
+  \lean{GameTheoryLib.Examples.NashAxioms.game, GameTheoryLib.Examples.NashAxioms.nashSolution_eq, GameTheoryLib.Examples.NashAxioms.without_efficiency, GameTheoryLib.Examples.NashAxioms.without_symmetry, GameTheoryLib.Examples.NashAxioms.without_covariance, GameTheoryLib.Examples.NashAxioms.not_isSymmetrizable_game, GameTheoryLib.Examples.NashAxioms.without_independence}
+  \leanok
+  \uses{def:weighted-nash, thm:nash-bargaining}
+  For each of the four properties in Theorem~\ref{thm:nash-bargaining}, there is a solution for two players that has the other
+  three properties but not this one~\cite[\S 16.6]{MaschlerSolanZamir2020}:
+  \begin{enumerate}
+    \item without symmetry, the weighted Nash solution for $w = (1, 2)$,
+    \item without efficiency, the point $d$,
+    \item without covariance, the solution for $W(g) = \sqrt{g_1} + \sqrt{g_2}$,
+    \item without independence of irrelevant alternatives, the Nash solution if some units make the game symmetric, and the
+          weighted Nash solution for $w = (1, 2)$ if not.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:bargaining-welfare, thm:kalai-smorodinsky, thm:nash-without-symmetry}
+  Let $S$ be the set of all $x \ge 0$ with $x_1 \le 1$ and $4 x_1 + x_2 \le 8$, and $d = 0$. The Nash solution is $(1, 4)$. The
+  points $(\frac12, 6)$ and $(0.49, 5.76)$ show that the solutions in~(1) and~(3) are different. No units make this game symmetric,
+  because in these units the Nash solution and the Kalai--Smorodinsky solution $(\frac23, \frac{16}3)$ would both give the same to
+  both players. By Theorem~\ref{thm:nash-bargaining}, a solution that differs from the Nash solution cannot have all four
+  properties.
+\end{proof}
+
+\begin{proposition}[Alternating offers and unequal weights]
+  \label{prop:split-weighted}
+  \lean{GameTheoryLib.Examples.SplitTheUnit.weightedNashSolution_eq, GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_weightedNashSolution}
+  \leanok
+  \uses{def:weighted-nash, thm:alternating-offers}
+  Two players split one unit, so $S$ is the set of all $x \ge 0$ with $x_1 + x_2 \le 1$, and $d = 0$. For the weights
+  $w_i = 1 / r_i$, the weighted Nash solution is $x_i = r_j / (r_i + r_j)$. With alternating offers and the discount factors
+  $e^{-r_i t}$, the equilibrium shares tend to this point for $t \to 0$~\cite[\S3]{BinmoreOsborneRubinstein1992}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:weighted-nash-hyperplane, thm:alternating-offers-limit}
+  At this point $w_i / x_i = 1/r_1 + 1/r_2$ for both players, so the inequality in
+  Theorem~\ref{thm:weighted-nash-hyperplane} is $y_1 + y_2 \le 1$.
+\end{proof}

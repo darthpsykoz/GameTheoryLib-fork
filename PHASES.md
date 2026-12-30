@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8K | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8L | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -938,7 +938,8 @@ and `[BB95]` §§4.2.2, 4.3.1 and 4.5.2. Historical: `[Isa65]`.
 
 **Example.** If two equally patient players [split one unit](GameTheoryLib/Examples/Dynamic/SplitTheUnit.lean)
 with quick offers, their shares tend to the Nash bargaining solution of [8G](#8g-bargaining), which is one half
-for each.
+for each. If one player is more patient, then the limit is the Nash solution with unequal weights of
+[8L](#8l-the-properties-of-the-nash-solution).
 
 **Plan & Read.** [Implementation notes](plans/3L.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
 [Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[BOR92]` §§2.1–2.3. Historical: `[Rub82]`
@@ -2099,6 +2100,26 @@ With equal gains both get $1$, which is not efficient. The Nash solution is $(1,
 
 **Plan & Read.** [Implementation plan](plans/8.md#8k-comparing-gains-in-bargaining). `[MSZ20]` §§16.5, 16.8 and 16.9
 (historical: `[Kal77]`, `[Sha69]`).
+
+### 8L The properties of the Nash solution
+
+- [x] **Maximize the welfare of the gains.** A [welfare function](GameTheoryLib/Coalitional/Bargaining/Welfare.lean) assigns a
+  number to the gains of all players. If it is continuous, increasing, and prefers the middle of two equally good gain
+  vectors, then each game has exactly one agreement with the largest welfare. This solution is efficient and does not
+  depend on irrelevant alternatives (`IsWelfare.unique`, `IsWelfare.isEfficient`, `IsWelfare.welfareSolution_eq_of_subset`).
+- [x] **Drop symmetry.** The [weighted Nash solutions](GameTheoryLib/Coalitional/Bargaining/WeightedNash.lean) maximize
+  $`\prod_i(x_i-d_i)^{w_i}`$ for positive weights $w$. They are the only solutions that give everybody a gain and have Nash's
+  properties except symmetry (`satisfiesNashAxiomsWithoutSymmetry_iff`). The number of players is arbitrary.
+- [x] **Show that Nash needs each property.** For each of the four properties, there is
+  [another solution](GameTheoryLib/Examples/Coalitional/NashAxioms.lean) with the three others (`without_efficiency`,
+  `without_symmetry`, `without_covariance`, `without_independence`).
+
+**Example.** Two players [split one unit](GameTheoryLib/Examples/Dynamic/SplitTheUnit.lean) with alternating offers, as in
+[3L](#3l-bargaining-with-alternating-offers). If the offers follow each other quickly, then the shares tend to the Nash solution
+in which the weights are the inverse discount rates.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8l-the-properties-of-the-nash-solution). `[MSZ20]` §16.6, with a
+[correction](plans/MSZ20-errata.md#example-1625), and `[BOR92]` §3 for the example.
 
 ---
 

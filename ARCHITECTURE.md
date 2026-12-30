@@ -409,13 +409,15 @@ GameTheoryLib/
 │   ├── Balanced.lean                     balanced weights & the Bondareva–Shapley theorem
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
 │   ├── Bargaining.lean                 (umbrella)
-│   ├── Bargaining/                       agreements of all players (Phases 8G & 8K)
+│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K & 8L)
 │   │   ├── Consistency.lean                renegotiation among some of the players
 │   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
 │   │   ├── Nash.lean                       the largest product of the gains & Nash's axioms
 │   │   ├── Proportional.lean               fixed ratios of the gains & Kalai's axioms
-│   │   └── Weights.lean                    equal gains with the largest sum, for some weights
+│   │   ├── WeightedNash.lean               unequal weights & Nash's axioms without symmetry
+│   │   ├── Weights.lean                    equal gains with the largest sum, for some weights
+│   │   └── Welfare.lean                    agreements with the largest welfare
 │   ├── BargainingSet.lean                objections, the nucleolus & convex games
 │   ├── CoalitionStructure.lean           cores of partitions & the superadditive cover
 │   ├── Convex.lean                       convex games & their cores
@@ -490,7 +492,7 @@ Active module flow:
                 └──► NormalForm/ZeroSum/{MixedStrategy, Minimax}
   NormalForm/Basic ──► Dynamic/FeedbackNash
   NormalForm/Basic ──► Dynamic/FutureSelves/Defs ──► Dynamic/FutureSelves/Equilibrium
-  Dynamic/AlternatingOffers + Coalitional/Bargaining/Nash ──► Examples/Dynamic/SplitTheUnit
+  Dynamic/AlternatingOffers + Coalitional/Bargaining/WeightedNash ──► Examples/Dynamic/SplitTheUnit
   Dynamic/Differential/Defs ──► Dynamic/Differential/Basic
   Dynamic/Differential/Basic + NormalForm/TwoPlayer ──► Dynamic/Differential/Isaacs
   Dynamic/Differential/Isaacs + MathlibExtras/QuadraticOptimization ──► Dynamic/Differential/LQ
@@ -662,6 +664,8 @@ Active module flow:
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   Coalitional/Bargaining/KalaiSmorodinsky ──► Coalitional/Bargaining/Proportional
   Coalitional/Bargaining/Nash ──► Coalitional/Bargaining/Weights
+  Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/Welfare
+  Coalitional/Bargaining/{Nash, Welfare} ──► Coalitional/Bargaining/WeightedNash
   Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/Consistency
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm

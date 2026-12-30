@@ -1,13 +1,15 @@
 module
 
-public import GameTheoryLib.Coalitional.Bargaining.Nash
+public import GameTheoryLib.Coalitional.Bargaining.WeightedNash
 public import GameTheoryLib.Dynamic.AlternatingOffers
 
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Two ways to split one unit
@@ -15,6 +17,9 @@ import Mathlib.Tactic.Positivity
 Two players split one unit and get nothing if they do not agree. In the Nash bargaining solution
 each of them gets one half. With alternating offers and equal discount rates, the first player gets
 a little more. This advantage goes away if the offers follow each other quickly.
+
+If one player is more patient, then this player gets more even if the offers are quick. The shares
+tend to a Nash solution with unequal weights, where the weights are the inverse discount rates.
 -/
 
 namespace GameTheoryLib.Examples.SplitTheUnit
@@ -80,6 +85,35 @@ theorem tendsto_proposerShare_nashSolution {r : ℝ} (hr : 0 < r) (i : Bool) :
     rw [div_eq_div_iff (by positivity) (by norm_num)]
     ring
   rwa [hhalf, ← congrFun nashSolution_eq i] at h
+
+/-- If the weights are the inverse discount rates, then the shares in the weighted Nash solution are
+inversely proportional to the discount rates. -/
+theorem weightedNashSolution_eq {r : Bool → ℝ} (hr : ∀ i, 0 < r i) :
+    game.weightedNashSolution (fun i => (r i)⁻¹) = fun i => r (!i) / (r i + r !i) := by
+  have h₁ := hr true
+  have h₂ := hr false
+  have hpos (i : Bool) : 0 < r (!i) / (r i + r !i) := div_pos (hr _) (add_pos (hr _) (hr _))
+  have hmem : (fun i => r (!i) / (r i + r !i)) ∈ game.alternatives := by
+    refine ⟨fun i => (hpos i).le, le_of_eq ?_⟩
+    simp only [Bool.not_true, Bool.not_false]
+    rw [add_comm (r false), ← add_div, add_comm (r false), div_self (add_pos h₁ h₂).ne']
+  refine ((eq_weightedNashSolution_iff_sum_le (G := game) (fun i => inv_pos.2 (hr i)) hmem
+    hpos).2 fun y hy => ?_).symm
+  · have h := hy.2
+    simp only [game, Pi.zero_apply, sub_zero, Fintype.sum_bool, Bool.not_true, Bool.not_false]
+    calc _ = ((r true)⁻¹ + (r false)⁻¹) * (y true + y false) := by
+          field_simp
+          ring
+      _ ≤ ((r true)⁻¹ + (r false)⁻¹) * 1 := by gcongr
+      _ = _ := mul_one _
+
+/-- With quick offers, the shares tend to the Nash solution in which the weights of the players are
+their inverse discount rates. -/
+theorem tendsto_proposerShare_weightedNashSolution {r : Bool → ℝ} (hr : ∀ i, 0 < r i) (i : Bool) :
+    Tendsto (fun t => proposerShare (fun j => Real.exp (-(r j * t))) i) (𝓝[>] 0)
+      (𝓝 (game.weightedNashSolution (fun j => (r j)⁻¹) i)) := by
+  rw [weightedNashSolution_eq hr]
+  exact tendsto_proposerShare hr i
 
 end
 

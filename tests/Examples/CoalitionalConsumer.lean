@@ -69,6 +69,22 @@ example (x : Fin 3 → ℝ) : x ∉ Majority.game.core := by
 
 end Majority
 
+section NashAxioms
+
+open BargainingGame
+
+-- The two players get different payoffs in some symmetric game.
+example : ∃ G : BargainingGame (Fin 2), G.IsSymmetric ∧
+    ∃ i j, G.weightedNashSolution ![1, 2] i ≠ G.weightedNashSolution ![1, 2] j := by
+  have h := NashAxioms.without_symmetry.2
+  push Not at h
+  exact h
+
+-- The disagreement point is not efficient in this game.
+example : ¬ NashAxioms.game.IsEfficient NashAxioms.game.disagreement := NashAxioms.without_efficiency.2.2.2.2
+
+end NashAxioms
+
 section PairGame
 
 -- The majority game is the case in which every pair obtains everything.

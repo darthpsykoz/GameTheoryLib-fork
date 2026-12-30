@@ -175,6 +175,34 @@ example [Finite Θ] [Nonempty Θ] [Finite Y] [Finite Z]
 
 end Experiments
 
+section Knowledge
+
+open Convexity MathlibExtras
+
+variable {N Ω : Type*} {F : N → Setoid Ω} {A : Set Ω} {ω : Ω}
+
+-- An event that is common knowledge occurs, and everybody knows that everybody knows it.
+example (h : IsCommonKnowledge F A ω) (i j : N) : ω ∈ knowledge (F i) (knowledge (F j) A) :=
+  h [i, j]
+
+-- A public event is common knowledge when it occurs.
+example (h : ∀ i, ∀ x ∈ A, ∀ y, F i x y → y ∈ A) (hω : ω ∈ A) : IsCommonKnowledge F A ω := by
+  intro l
+  have hsub : A ⊆ l.foldr (fun i B => knowledge (F i) B) A := by
+    induction l with
+    | nil => exact subset_rfl
+    | cons i l ih => exact fun x hx y hy => ih (h i x hx y hy)
+  exact hsub hω
+
+-- Two players who are certain of different values of a quantity cannot have common knowledge of it.
+example (p : StdSimplex ℝ Ω) (f : Ω → ℝ) (hω : 0 < p.weights ω) (i j : N) :
+    ¬ IsCommonKnowledge F
+      {x | posteriorMean p (F i) f x = 0 ∧ posteriorMean p (F j) f x = 1} ω := fun h =>
+  zero_ne_one (eq_of_isCommonKnowledge_posteriorMean hω (h.mono fun _ hx => hx.1)
+    (h.mono fun _ hx => hx.2))
+
+end Knowledge
+
 section Refinement
 
 open Convexity DynamicGame Experiment

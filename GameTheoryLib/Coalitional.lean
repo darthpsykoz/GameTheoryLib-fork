@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Coalitional.Balanced
 public import GameTheoryLib.Coalitional.Bankruptcy
+public import GameTheoryLib.Coalitional.Bargaining
 public import GameTheoryLib.Coalitional.Convex
 public import GameTheoryLib.Coalitional.Core
 public import GameTheoryLib.Coalitional.Defs
@@ -20,5 +21,6 @@ public import GameTheoryLib.Coalitional.ShapleyValue
 
 Games with transferable utility in coalitional form, their imputations, the core, domination,
 the Shapley value, its link to exact potential games, convex games,
-balanced games, the nucleolus, and bankruptcy problems.
+balanced games, the nucleolus, and bankruptcy problems. Bargaining games, in which only all players
+together can reach an agreement, with the solutions of Nash and of Kalai and Smorodinsky.
 -/

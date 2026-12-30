@@ -9,6 +9,7 @@ public import GameTheoryLib.Examples.Information.PrivateMatrix
 public import GameTheoryLib.Examples.Information.Prosecutor
 public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation
+public import GameTheoryLib.Examples.Information.TwoAnnouncements
 public import GameTheoryLib.Examples.Information.TwoSources
 public import GameTheoryLib.Examples.Information.UnsharedNews
 
@@ -19,6 +20,6 @@ Quadratic team estimation from private bits, a nonconvex counterexample
 separating person-by-person and team optimality, binary symmetric sensor
 garblings, persuasion of a judge, news that no experiment can use, biased
 advice, a matrix that only one player knows, quantity competition with a
-private cost, a code for two sources, repeated bets on a coin, and an inspector
-who sees a noisy reading.
+private cost, a code for two sources, repeated bets on a coin, an inspector
+who sees a noisy reading, and two players who announce their beliefs.
 -/

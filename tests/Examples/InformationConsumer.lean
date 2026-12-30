@@ -170,6 +170,18 @@ example : ¬ ConvexOn ℝ NonconvexTeam.team.feasible NonconvexTeam.team.expecte
 
 end Teams
 
+section TwoAnnouncements
+
+open GameTheoryLib.Examples.TwoAnnouncements
+
+-- The announcements change the belief of the first player from one third to certainty.
+example : posteriorMean prior (info 0) event 2 <
+    posteriorMean prior ((announce prior event)^[2] info 0) event 2 := by
+  rw [posteriorMean_info.1, posteriorMean_second]
+  norm_num
+
+end TwoAnnouncements
+
 section UnsharedNews
 
 open GameTheoryLib.Examples.UnsharedNews

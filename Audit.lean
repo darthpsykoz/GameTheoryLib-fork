@@ -502,6 +502,13 @@ run_cmd do
 #print axioms GameTheoryLib.InspectionPayoffs.IsEquilibrium.isSaddlePoint_nondetectionGame
 #print axioms GameTheoryLib.InspectionPayoffs.exists_isEquilibrium
 
+-- Phase 5O · Common knowledge
+#print axioms GameTheoryLib.isCommonKnowledge_iff
+#print axioms GameTheoryLib.isCommonKnowledge_class
+#print axioms GameTheoryLib.eq_of_isCommonKnowledge_posteriorMean
+#print axioms GameTheoryLib.not_isCommonKnowledge_bet
+#print axioms GameTheoryLib.exists_forall_posteriorMean_eq
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff
@@ -571,7 +578,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8F)
+-- Phase 8 · Coalitional games (8A–8G)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -609,6 +616,12 @@ run_cmd do
 #print axioms GameTheoryLib.CoalitionalGame.mem_nucleolus_bankruptcy_iff
 #print axioms GameTheoryLib.CoalitionalGame.exists_mem_nucleolus_bankruptcy_of_le
 #print axioms GameTheoryLib.CoalitionalGame.exists_mem_nucleolus_bankruptcy_of_ge
+#print axioms GameTheoryLib.BargainingGame.exists_isNashSolution
+#print axioms GameTheoryLib.BargainingGame.isNashSolution_iff_sum_div_le
+#print axioms GameTheoryLib.BargainingGame.IsNashSolution.unique
+#print axioms GameTheoryLib.BargainingGame.satisfiesNashAxioms_iff
+#print axioms GameTheoryLib.BargainingGame.isEfficient_kalaiSmorodinsky
+#print axioms GameTheoryLib.BargainingGame.satisfiesKalaiSmorodinskyAxioms_iff
 
 -- Phase 9 · Population games (9A–9B)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
@@ -949,6 +962,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.DoubleOrNothing.growthFactor_all_in
 #print axioms GameTheoryLib.Examples.DoubleOrNothing.one_lt_growthFactor
 #print axioms GameTheoryLib.Examples.SuspiciousReading.isEquilibrium_iff_eq
+#print axioms GameTheoryLib.Examples.TwoAnnouncements.posteriorMean_second
 
 -- Headline worked examples · Repeated
 #print axioms GameTheoryLib.Examples.CournotCollusion.collusion_iff
@@ -1069,6 +1083,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SquareGame.worth_add_worth_eq
 #print axioms GameTheoryLib.Examples.Glove.nucleolus_eq
 #print axioms GameTheoryLib.Examples.Talmud.nucleolus_200
+#print axioms GameTheoryLib.Examples.nashSolution_richerOffer
+#print axioms GameTheoryLib.Examples.kalaiSmorodinsky_richerOffer
 
 -- Headline worked examples · Population
 #print axioms GameTheoryLib.Examples.CrowdedBar.not_isNashEquilibrium

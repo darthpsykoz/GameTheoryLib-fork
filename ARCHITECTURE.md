@@ -231,6 +231,10 @@ GameTheoryLib/
 │   │   ├── Existence.lean                  agent form & existence for finite games
 │   │   ├── Correlated.lean                 signals and recommendations as correlated equilibria
 │   │   └── OneSided.lean                   two players, only one of whom knows the state
+│   ├── Knowledge.lean                  (umbrella)
+│   ├── Knowledge/                        what players know about each other (Phase 5O)
+│   │   ├── CommonKnowledge.lean            knowledge from partitions & common knowledge
+│   │   └── Agreement.lean                  the agreement theorem & announcements
 │   ├── Statistics.lean                 (umbrella)
 │   ├── Statistics/                       games from information theory & statistics (Phase 5N)
 │   │   ├── Redundancy.lean                 codes against nature, minimax redundancy & capacity
@@ -395,6 +399,11 @@ GameTheoryLib/
 ├── Coalitional/                        games with transferable utility
 │   ├── Balanced.lean                     balanced weights & the Bondareva–Shapley theorem
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
+│   ├── Bargaining.lean                 (umbrella)
+│   ├── Bargaining/                       agreements of all players (Phase 8G)
+│   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
+│   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
+│   │   └── Nash.lean                       the largest product of the gains & Nash's axioms
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
 │   ├── Defs.lean                         CoalitionalGame & the module of games
@@ -498,6 +507,7 @@ Active module flow:
   NormalForm/TwoPlayer + Information/Statistics/Investment ──► Information/Statistics/InvestmentContest
   NormalForm/ZeroSum/Minimax + Information/Experiments/Defs ──► Information/Statistics/HypothesisTest
   MathlibExtras/KyFan + Information/Statistics/HypothesisTest ──► Information/Statistics/Inspection
+  MathlibExtras/StdSimplex + Information/Knowledge/CommonKnowledge ──► Information/Knowledge/Agreement
   MathlibExtras/FirstOrder + Information/Teams/Defs ──► Information/Teams/Radner
   MathlibExtras/StdSimplex ──► Information/Experiments/Defs ──► Information/Experiments/{Blackwell, Posterior}
   MathlibExtras/StdSimplex + Information/Experiments/Blackwell ──► Information/Experiments/BlackwellConverse
@@ -618,6 +628,7 @@ Active module flow:
   NormalForm/ZeroSum/Minimax + Coalitional/Core ──► Coalitional/Balanced
   MathlibExtras/SortedValues + Coalitional/MarginalVector ──► Coalitional/Nucleolus
   MathlibExtras/LinearProgramming + Coalitional/{Balanced, Nucleolus} ──► Coalitional/Kohlberg ──► Coalitional/Bankruptcy
+  Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm
   MathlibExtras/SimplexProduct + Population/Defs ──► Population/Equilibrium

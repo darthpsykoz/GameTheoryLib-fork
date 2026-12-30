@@ -19,6 +19,8 @@ This chapter develops Phase~3 of GameTheoryLib:
         \leanmod{GameTheoryLib.Dynamic.FutureSelves}.
   \item \textbf{Differential games:}
         \leanmod{GameTheoryLib.Dynamic.Differential}.
+  \item \textbf{Bargaining with alternating offers:}
+        \leanmod{GameTheoryLib.Dynamic.AlternatingOffers}.
 \end{itemize}
 
 \section{Finite-horizon dynamics and causal observations}
@@ -792,3 +794,63 @@ This chapter develops Phase~3 of GameTheoryLib:
   some time, then $S V z$ would be zero until then, so $Uz$ would solve $\dot{y} = -A y$, and $z = 0$. For
   large $\gamma$, the solution $U$ is close to the one without a disturbance, so it is still invertible.
 \end{proof}
+
+\section{Bargaining with alternating offers}
+
+\begin{definition}[Alternating offers]
+  \label{def:alternating-offers}
+  \lean{GameTheoryLib.AlternatingOffers.Offer, GameTheoryLib.AlternatingOffers.proposer, GameTheoryLib.AlternatingOffers.Profile, GameTheoryLib.AlternatingOffers.share, GameTheoryLib.AlternatingOffers.Profile.value, GameTheoryLib.AlternatingOffers.Profile.valueAfter, GameTheoryLib.AlternatingOffers.Profile.IsSubgamePerfect}
+  \leanok
+  Two players share one unit. In each round, one of them offers a share $x \in [0, 1]$ to the other, who
+  accepts or rejects. If the offer is accepted, the game ends. If it is rejected, the next round starts and
+  the roles change. Player $i$ multiplies payoffs by a factor $\delta_i$ for each round of delay, and both get
+  $0$ if no offer is ever accepted~\cite[\S2]{BinmoreOsborneRubinstein1992}. Strategies can depend on all
+  rejected offers. A pair of strategies is a \emph{subgame-perfect equilibrium} if no player gains by a
+  deviation, neither before an offer nor before an answer, after any history.
+\end{definition}
+
+\begin{theorem}[Rubinstein]
+  \label{thm:alternating-offers}
+  \lean{GameTheoryLib.AlternatingOffers.proposerShare, GameTheoryLib.AlternatingOffers.equilibrium, GameTheoryLib.AlternatingOffers.isSubgamePerfect_equilibrium, GameTheoryLib.AlternatingOffers.isSubgamePerfect_iff, GameTheoryLib.AlternatingOffers.value_equilibrium}
+  \leanok
+  \uses{def:alternating-offers}
+  Let $0 \le \delta_1, \delta_2 < 1$. There is exactly one subgame-perfect
+  equilibrium~\cite[Result~1]{BinmoreOsborneRubinstein1992}. Every offer in it is accepted. If player $i$ makes
+  the offer and $j$ is the other player, then $i$ gets
+  \[
+    m_i = \frac{1 - \delta_j}{1 - \delta_i \delta_j},
+  \]
+  and $j$ gets $1 - m_i = \delta_j m_j$. Player $j$ accepts an offer if and only if it is at least $\delta_j m_j$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The numbers $m_i$ solve $m_i = 1 - \delta_j m_j$. So in these strategies, the other player is indifferent
+  between accepting the offer and waiting. A deviating player cannot get more than $m_i$ as the one who
+  offers, and cannot get more than $\delta_i m_i$ from waiting. This holds for each finite number of rounds, and the
+  payoff after many rounds is small.
+
+  For uniqueness, let $M_i$ and $n_i$ be the supremum and the infimum of what player $i$ gets as the one who
+  offers, over all histories. The other player accepts everything above $\delta_j M_j$ and rejects everything below
+  $\delta_j n_j$. So $n_i \ge 1 - \delta_j M_j$ and $M_i \le 1 - \delta_j n_j$. These inequalities for both
+  players give $M_i \le m_i \le n_i$. A rejected offer would cost time, so each offer is accepted, and
+  this fixes both the offers and the answers. This argument is due to Shaked and
+  Sutton~\cite{ShakedSutton1984}, the theorem to Rubinstein~\cite{Rubinstein1982}.
+\end{proof}
+
+\begin{theorem}[Quick offers]
+  \label{thm:alternating-offers-limit}
+  \lean{GameTheoryLib.AlternatingOffers.proposerShare_of_eq, GameTheoryLib.AlternatingOffers.tendsto_proposerShare}
+  \leanok
+  \uses{thm:alternating-offers}
+  If $\delta_1 = \delta_2 = \delta$, then $m_i = 1/(1 + \delta)$. If $\delta_i = e^{-r_i t}$ with $r_i > 0$, then
+  $m_i \to r_j/(r_i + r_j)$ for $t \to 0$~\cite[\S2.3]{BinmoreOsborneRubinstein1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Divide the numerator and the denominator of $m_i$ by $t$. They tend to $r_j$ and $r_i + r_j$.
+\end{proof}
+
+For equal discount rates, the limit is one half for each player. This is also the Nash solution of the bargaining
+game in which the players can agree on every division of one unit.

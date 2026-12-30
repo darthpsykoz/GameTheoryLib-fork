@@ -235,6 +235,20 @@ example (v : ℝ) : 8 ≤ v ^ 2 + (4 + v) ^ 2 := by
 
 end ScalarNash
 
+section SplitTheUnit
+
+open AlternatingOffers
+
+example (i : Bool) : SplitTheUnit.game.nashSolution i = 1 / 2 :=
+  congrFun SplitTheUnit.nashSolution_eq i
+
+-- With a common discount factor of one half, the first player gets two thirds.
+example : proposerShare (fun _ => 1 / 2) true = 2 / 3 := by
+  rw [proposerShare_of_eq (by norm_num) (by norm_num)]
+  norm_num
+
+end SplitTheUnit
+
 section TugOfWar
 
 open DifferentialGame GameTheoryLib.Examples.TugOfWar

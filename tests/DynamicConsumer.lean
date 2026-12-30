@@ -695,3 +695,23 @@ example {T : ℕ} {n m p : Type*} [Fintype n] [Fintype m] [Fintype p] [Decidable
   ZeroSumLQGame.eventually_wellPosed (fun _ => .one) fun _ => .one
 
 end Existence
+
+section AlternatingOffers
+
+open AlternatingOffers
+
+-- A patient player with `δ = 1 / 2` meets a player who does not care about later rounds.
+example : proposerShare (fun i => if i then 1 / 2 else 0) true = 1 := by
+  norm_num [proposerShare]
+
+example : proposerShare (fun i => if i then 1 / 2 else 0) false = 1 / 2 := by
+  norm_num [proposerShare]
+
+-- With the same discount factor, the first player gets more than the second player.
+example {d : ℝ} (hd₀ : 0 ≤ d) (hd : d < 1) (σ : Profile)
+    (hσ : σ.IsSubgamePerfect fun _ => d) : σ.value (fun _ => d) [] true = 1 / (1 + d) := by
+  rw [(isSubgamePerfect_iff (fun _ => hd₀) fun _ => hd).1 hσ,
+    value_equilibrium (fun _ => hd₀) fun _ => hd, ← proposerShare_of_eq hd₀ hd true]
+  rfl
+
+end AlternatingOffers

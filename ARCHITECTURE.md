@@ -188,6 +188,7 @@ GameTheoryLib/
 │
 ├── Dynamic.lean                        (umbrella)
 ├── Dynamic/                            state-space multi-stage & control games
+│   ├── AlternatingOffers.lean            bargaining with alternating offers (Phase 3L)
 │   ├── Defs.lean                         DynamicGame, History, JointRule, trajectory, totalCost, costToGo
 │   ├── Observation.lean                  causal observations, policies & refinement decoders
 │   ├── Invariance.lean                   stationary controlledPre, IsControlledInvariant, safetySet, reachSet (`Invariance` ns)
@@ -476,6 +477,7 @@ Active module flow:
                 └──► NormalForm/ZeroSum/{MixedStrategy, Minimax}
   NormalForm/Basic ──► Dynamic/FeedbackNash
   NormalForm/Basic ──► Dynamic/FutureSelves/Defs ──► Dynamic/FutureSelves/Equilibrium
+  Dynamic/AlternatingOffers + Coalitional/Bargaining/Nash ──► Examples/Dynamic/SplitTheUnit
   Dynamic/Differential/Defs ──► Dynamic/Differential/Basic
   Dynamic/Differential/Basic + NormalForm/TwoPlayer ──► Dynamic/Differential/Isaacs
   Dynamic/Differential/Isaacs + MathlibExtras/QuadraticOptimization ──► Dynamic/Differential/LQ

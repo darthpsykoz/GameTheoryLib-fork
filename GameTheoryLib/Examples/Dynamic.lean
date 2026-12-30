@@ -8,6 +8,7 @@ public import GameTheoryLib.Examples.Dynamic.ScalarLQ
 public import GameTheoryLib.Examples.Dynamic.ScalarLQNash
 public import GameTheoryLib.Examples.Dynamic.SignCancellation
 public import GameTheoryLib.Examples.Dynamic.SignInvariance
+public import GameTheoryLib.Examples.Dynamic.SplitTheUnit
 public import GameTheoryLib.Examples.Dynamic.TugOfWar
 
 /-!
@@ -15,5 +16,5 @@ public import GameTheoryLib.Examples.Dynamic.TugOfWar
 
 Finite-horizon control benchmarks and counterexamples covering observations,
 minimax move order, feedback Nash equilibria, invariance covers, LQ games,
-a task with a deadline, and a tug of war in continuous time.
+a task with a deadline, a tug of war in continuous time, and two ways to split one unit.
 -/

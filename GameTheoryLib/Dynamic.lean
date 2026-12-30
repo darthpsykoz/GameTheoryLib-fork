@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Dynamic.AlternatingOffers
 public import GameTheoryLib.Dynamic.Defs
 public import GameTheoryLib.Dynamic.Differential
 public import GameTheoryLib.Dynamic.Existence
@@ -19,5 +20,5 @@ public import GameTheoryLib.Dynamic.Reachability
 Finite-horizon games with causal observations, worst-case guarantees, minimax DP,
 verification and existence of feedback equilibria, zero-sum and coupled LQ Riccati
 equations, controlled invariance, reachability, invariance covers, games against future
-selves, and differential games in continuous time.
+selves, differential games in continuous time, and bargaining with alternating offers.
 -/

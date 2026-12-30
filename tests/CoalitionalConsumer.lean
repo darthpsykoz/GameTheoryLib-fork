@@ -346,3 +346,28 @@ example {G : BargainingGame (Fin 2)} (hG : G.IsComprehensive) (hs : G.IsSymmetri
       rwa [h₁, h₂]
 
 end Bargaining
+
+section CoalitionStructures
+
+open CoalitionalGame
+
+variable {N : Type*} [Fintype N] [DecidableEq N] {G : CoalitionalGame N ℝ}
+
+-- If there is an imputation, the bargaining set for all players is not empty.
+example (h : G.imputations.Nonempty) : ∃ x ∈ G.imputations, x ∈ G.bargainingSet ⊤ := by
+  rw [← imputationsFor_top] at h
+  obtain ⟨x, hx⟩ := bargainingSet_nonempty h
+  exact ⟨x, imputationsFor_top G ▸ hx.1, hx⟩
+
+-- In a superadditive game, only structures that lose nothing can have a nonempty core.
+example (hG : G.IsSuperadditive) {P : Finpartition (Finset.univ : Finset N)}
+    (h : (G.coreFor P).Nonempty) : ∑ B ∈ P.parts, G.worth B = G.worth Finset.univ := by
+  rw [sum_parts_eq_of_coreFor_nonempty h, superadditiveCover_eq_iff.2 hG]
+
+-- Two players at a time are enough to recognize the core.
+example {x : N → ℝ} (hx : ∑ i, x i = G.worth Finset.univ) :
+    x ∈ G.core ↔ ∀ i j, i ≠ j →
+      (fun k : ({i, j} : Finset N) => x k) ∈ (G.reducedGame {i, j} x).core :=
+  ⟨fun h _ _ _ => restrict_mem_core_reducedGame h _, mem_core_of_forall_pair hx⟩
+
+end CoalitionStructures

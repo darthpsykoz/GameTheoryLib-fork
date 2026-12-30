@@ -125,6 +125,15 @@ example : ![200 / 3, 200 / 3, 200 / 3] ∉ (Talmud.game 200 (by norm_num)).nucle
 
 end Talmud
 
+section TwoCelebrities
+
+-- The bargaining set can be a single vector while the core is empty.
+example : TwoCelebrities.game.coreFor TwoCelebrities.structure01 = ∅ ∧
+    ∃ x, TwoCelebrities.game.bargainingSet TwoCelebrities.structure01 = {x} :=
+  ⟨TwoCelebrities.coreFor_eq_empty, _, TwoCelebrities.bargainingSet_eq⟩
+
+end TwoCelebrities
+
 section Undominated
 
 -- The core can be smaller than the set of undominated imputations.

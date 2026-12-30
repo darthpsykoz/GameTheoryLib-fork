@@ -406,6 +406,8 @@ GameTheoryLib/
 │   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
 │   │   └── Nash.lean                       the largest product of the gains & Nash's axioms
+│   ├── BargainingSet.lean                objections, the nucleolus & convex games
+│   ├── CoalitionStructure.lean           cores of partitions & the superadditive cover
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
 │   ├── Defs.lean                         CoalitionalGame & the module of games
@@ -416,6 +418,7 @@ GameTheoryLib/
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
 │   ├── PotentialGames.lean               Shapley values & exact potential games
+│   ├── ReducedGame.lean                  consistency of the core & the prenucleolus
 │   ├── ShapleyAxioms.lean                the four axioms characterize the Shapley value
 │   └── ShapleyValue.lean                 values of a game & its subgames, efficiency
 ├── Population.lean                     (umbrella)
@@ -632,6 +635,9 @@ Active module flow:
   NormalForm/ZeroSum/Minimax + Coalitional/Core ──► Coalitional/Balanced
   MathlibExtras/SortedValues + Coalitional/MarginalVector ──► Coalitional/Nucleolus
   MathlibExtras/LinearProgramming + Coalitional/{Balanced, Nucleolus} ──► Coalitional/Kohlberg ──► Coalitional/Bankruptcy
+  Coalitional/Convex ──► Coalitional/CoalitionStructure
+  Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet
+  Coalitional/Kohlberg ──► Coalitional/ReducedGame
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm

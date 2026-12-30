@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8G | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8H | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -1971,6 +1971,30 @@ Nash solution, namely $7/10$ and not $3/4$. At the Kalai–Smorodinsky solution 
 
 **Plan & Read.** [Implementation plan](plans/8.md#8g-bargaining). `[MSZ20]` §§16.2–16.5 and 16.7–16.9 (historical:
 `[Nas50]`, `[KS75]`).
+
+### 8H Coalition structures and the bargaining set
+
+- [x] **Describe the core for a coalition structure.** The players form a
+  [partition](GameTheoryLib/Coalitional/CoalitionStructure.lean) $P$, and every $B\in P$ shares its worth $v(B)$. The core for $P$
+  is the part of the core of the superadditive cover that consists of imputations for $P$ (`coreFor_eq`). If it is not empty,
+  then $P$ is a best way to split all players (`sum_parts_eq_of_coreFor_nonempty`).
+- [x] **Prove that the bargaining set is not empty.** A player can object against a member of the same coalition, who can
+  answer with a counterobjection. The [bargaining set](GameTheoryLib/Coalitional/BargainingSet.lean) contains the imputations
+  for $P$ at which every objection has an answer. It contains the core and the nucleolus
+  (`coreFor_subset_bargainingSet`, `mem_bargainingSet_of_mem_nucleolusOn`), so it is not empty if there are
+  imputations (`bargainingSet_nonempty`). For the coalition of all players, it is the core if the game is convex
+  (`IsConvex.bargainingSet_eq_core`) or if there is a veto player (`bargainingSet_eq_core_of_veto`).
+- [x] **Prove that the core and the prenucleolus are consistent.** In a
+  [reduced game](GameTheoryLib/Coalitional/ReducedGame.lean), some players share their part of a payoff vector again. The core and
+  the prenucleolus lead to the same payoffs (`restrict_mem_core_reducedGame`, `restrict_mem_prenucleolus_reducedGame`). An
+  efficient vector is in the core if this holds for all pairs of players (`mem_core_of_forall_pair`).
+
+**Example.** An agency pays $4$ for player 0 with one of the other two players, and $2$ for these two. If players 0 and 1
+[work together](GameTheoryLib/Examples/Coalitional/TwoCelebrities.lean), then the core is empty, but the bargaining set is
+the single vector $(3,1,0)$.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8h-coalition-structures-and-the-bargaining-set). `[MSZ20]` §§18.6, 18.10,
+20.1, 20.4 and 21.6 and Theorem 21.21 (historical: `[DM67]`, `[Pel67]`).
 
 ---
 

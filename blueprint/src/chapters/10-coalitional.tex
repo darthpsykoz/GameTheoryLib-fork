@@ -13,6 +13,9 @@ balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}. The nucleolus is
 \leanmod{GameTheoryLib.Coalitional.Nucleolus} and \leanmod{GameTheoryLib.Coalitional.Kohlberg}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
+\leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
+\leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets, and
+\leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler.
 
 \section{Imputations and the core}
 
@@ -845,4 +848,164 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
   \uses{thm:nash-solution-hyperplane}
   For the Nash solutions, use Theorem~\ref{thm:nash-solution-hyperplane}. For the others, intersect the diagonal with the
   boundary.
+\end{proof}
+
+\section{Coalition structures and the bargaining set}
+
+\begin{definition}[Coalition structures and the superadditive cover]
+  \label{def:coalition-structure}
+  \lean{GameTheoryLib.CoalitionalGame.imputationsFor, GameTheoryLib.CoalitionalGame.coreFor, GameTheoryLib.CoalitionalGame.IsSuperadditive, GameTheoryLib.CoalitionalGame.superadditiveCover}
+  \leanok
+  \uses{def:coalitional-game}
+  Let $N$ be finite, and let $P$ be a partition of $N$, which we call a \emph{coalition structure}. An \emph{imputation for $P$} is
+  a vector $x$ with $x(B) = v(B)$ for all $B \in P$ and $x_i \ge v(\{i\})$ for all $i$. The \emph{core for $P$} consists of the
+  vectors with $x(B) = v(B)$ for all $B \in P$ and $x(S) \ge v(S)$ for all $S \subseteq N$.
+
+  A game is \emph{superadditive} if $v(S) + v(T) \le v(S \cup T)$ for disjoint $S$ and $T$. The \emph{superadditive cover} is
+  $v^*(S) = \max_Q \sum_{T \in Q} v(T)$ over the partitions $Q$ of
+  $S$~\cite[Definitions~17.8, 17.16, 18.77 and 18.78]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[The core for a coalition structure]
+  \label{thm:core-structure}
+  \lean{GameTheoryLib.CoalitionalGame.imputationsFor_top, GameTheoryLib.CoalitionalGame.coreFor_top, GameTheoryLib.CoalitionalGame.imputationsFor_nonempty_iff, GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover, GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le, GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff, GameTheoryLib.CoalitionalGame.coreFor_eq, GameTheoryLib.CoalitionalGame.coreFor_eq_core_superadditiveCover, GameTheoryLib.CoalitionalGame.sum_parts_eq_of_coreFor_nonempty}
+  \leanok
+  \uses{def:coalition-structure, def:core}
+  \begin{enumerate}
+    \item For $P = \{N\}$, these are the usual imputations and the usual core.
+    \item There are imputations for $P$ if and only if $\sum_{i \in B} v(\{i\}) \le v(B)$ for all $B \in P$.
+    \item The game $v^*$ is the smallest superadditive game with $v^* \ge v$. A game is superadditive if and only if
+          $v^* = v$~\cite[Theorem~18.79]{MaschlerSolanZamir2020}.
+    \item The core for $P$ is the intersection of the core of $v^*$ with the imputations for $P$. If
+          $\sum_{B \in P} v(B) = v^*(N)$, it is the core of $v^*$. Otherwise it is
+          empty~\cite[Theorem~18.80 and Corollary~18.81]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Partitions of disjoint sets $S$ and $T$ give a partition of $S \cup T$, so $v^*$ is superadditive. By induction, a superadditive
+  game $w \ge v$ satisfies $w(S) \ge \sum_{T \in Q} w(T) \ge \sum_{T \in Q} v(T)$. For $x$ in the core for $P$, this with
+  $w(S) = x(S)$ gives $x(S) \ge v^*(S)$. Moreover $x(N) = \sum_{B \in P} v(B) \le v^*(N)$, so all are equal. If $x$ is in the core of
+  $v^*$ and $\sum_{B \in P} v(B) = v^*(N) = x(N)$, then $x(B) \ge v(B)$ is an equality for all $B \in P$.
+\end{proof}
+
+\begin{definition}[Bargaining set]
+  \label{def:bargaining-set}
+  \lean{GameTheoryLib.CoalitionalGame.IsObjection, GameTheoryLib.CoalitionalGame.IsCounterobjection, GameTheoryLib.CoalitionalGame.IsJustifiedObjection, GameTheoryLib.CoalitionalGame.bargainingSet}
+  \leanok
+  \uses{def:coalition-structure}
+  Let $x$ be an imputation for $P$, and let $k$ and $l$ be in the same coalition of $P$. An \emph{objection} of $k$ against $l$ is a
+  coalition $C$ with $k \in C$ and $l \notin C$ and a vector $y$ with $y(C) = v(C)$ and $y_i > x_i$ for all $i \in C$. A
+  \emph{counterobjection} is a coalition $D$ with $l \in D$ and $k \notin D$ and a vector $z$ with $z(D) = v(D)$, with
+  $z_i \ge x_i$ for $i \in D \setminus C$ and with $z_i \ge y_i$ for $i \in D \cap C$. An objection without a
+  counterobjection is \emph{justified}. The \emph{bargaining set} for $P$ consists of the imputations for $P$ without justified
+  objections~\cite[Definitions~20.3--20.10]{MaschlerSolanZamir2020},~\cite{DavisMaschler1967}.
+\end{definition}
+
+\begin{theorem}[The bargaining set is not empty]
+  \label{thm:bargaining-set}
+  \lean{GameTheoryLib.CoalitionalGame.coreFor_subset_bargainingSet, GameTheoryLib.CoalitionalGame.mem_coreFor_iff_forall_not_isObjection, GameTheoryLib.CoalitionalGame.mem_core_iff_forall_not_isObjection, GameTheoryLib.CoalitionalGame.IsJustifiedObjection.excess_lt, GameTheoryLib.CoalitionalGame.IsJustifiedObjection.not_symm, GameTheoryLib.CoalitionalGame.mem_bargainingSet_of_mem_nucleolusOn, GameTheoryLib.CoalitionalGame.nucleolus_subset_bargainingSet, GameTheoryLib.CoalitionalGame.bargainingSet_nonempty}
+  \leanok
+  \uses{def:bargaining-set, def:nucleolus}
+  \begin{enumerate}
+    \item At a vector in the core for $P$ there are no objections. So the bargaining set contains the core. Conversely,
+          an imputation for $P$ without objections is in the core if this core is not empty or if
+          $P = \{N\}$~\cite[Theorems~20.5, 20.6 and 20.12]{MaschlerSolanZamir2020}.
+    \item If $k$ has a justified objection against $l$ with the coalition $C$, then every coalition with $l$ and without $k$ has a
+          smaller excess than $C$~\cite[Theorem~20.14]{MaschlerSolanZamir2020}. So $l$ has no justified objection against $k$.
+    \item The nucleolus relative to the imputations for $P$ is in the bargaining set~\cite[Theorem~21.21]{MaschlerSolanZamir2020}. So
+          the bargaining set is not empty if there are imputations
+          for~$P$~\cite[Theorem~20.19]{MaschlerSolanZamir2020},~\cite{Peleg1967}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nucleolus-unique}
+  For part~2, let $D$ have at least the excess of $C$. Give $y_i$ to $i \in D \cap C$ and $x_i$ to the other members of $D$ except
+  $l$. Then $l$ can keep at least $x_l$, which is a counterobjection. For part~3, let $k$ have a justified objection against $l$ at
+  the nucleolus, with the coalition $C$. Then $x_l > v(\{l\})$, because $l$ alone is not a counterobjection. If $l$ pays a small
+  amount to $k$, then the excess of $C$ goes down. By part~2, only excesses that are smaller than that of $C$ go up, and they stay
+  smaller. This contradicts the choice of the nucleolus.
+\end{proof}
+
+\begin{theorem}[When the bargaining set is the core]
+  \label{thm:bargaining-set-core}
+  \lean{GameTheoryLib.CoalitionalGame.IsConvex.bargainingSet_eq_core, GameTheoryLib.CoalitionalGame.bargainingSet_eq_core_of_veto}
+  \leanok
+  \uses{def:bargaining-set, def:core, def:convex-game}
+  Let $P = \{N\}$. The bargaining set is the core in each of these cases.
+  \begin{enumerate}
+    \item The game is convex~\cite[Theorem~20.28]{MaschlerSolanZamir2020}.
+    \item There is a player $k$ with $v(S) = 0$ for all $S$ without $k$, and $v(S) \le v(N)$ for all
+          $S$~\cite[Exercise~20.20]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bargaining-set, thm:convex-core}
+  Let the imputation $x$ not be in the core, and write $e(S)$ for the excess at $x$. For part~1, let $C$ have the largest excess, and
+  among these coalitions the most members. The game $\hat e(S) = \max_{R \subseteq S \cap C} e(R)$ is convex. Let $y$ be in its core.
+  Then $y \ge 0$, $y(C) = e(C) > 0$ and $y(R) \ge e(R)$ for $R \subseteq C$. Take $k \in C$ with $y_k > 0$ and $l \notin C$. Player $k$
+  objects with $x_i + y_i$ for $i \in C$, after paying a small amount to each other member. For $D$ with $l \in D$ and
+  $k \notin D$, a counterobjection would need $x(D) + e(D \cap C) \le v(D)$, so $e(D \cap C) \le e(D)$. By convexity
+  $e(C) \le e(D \cup C)$, which contradicts the choice of $C$.
+
+  For part~2, a coalition $S$ with a positive excess contains $k$. Because $v(S) \le v(N)$, some $l \notin S$ has $x_l > 0$. Player $k$
+  has an objection against $l$ with $S$. A coalition without $k$ is worth nothing, and all its members except $l$ get at least zero, so
+  $l$ has no counterobjection.
+\end{proof}
+
+\begin{proposition}[Two celebrities]
+  \label{prop:two-celebrities}
+  \lean{GameTheoryLib.Examples.TwoCelebrities.coreFor_eq_empty, GameTheoryLib.Examples.TwoCelebrities.bargainingSet_eq}
+  \leanok
+  \uses{def:bargaining-set}
+  Let $N = \{0, 1, 2\}$, $v(\{0, 1\}) = v(\{0, 2\}) = 4$ and $v(\{1, 2\}) = 2$, and let the other coalitions be worth nothing. For
+  $P = \{\{0, 1\}, \{2\}\}$, the core is empty, and the bargaining set is
+  $\{(3, 1, 0)\}$~\cite[Example~20.1 and Exercise~20.7]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bargaining-set, thm:core-structure}
+  Let $x = (a, 4 - a, 0)$ be an imputation. If $a < 3$, player~0 has a justified objection with $(3, 1)$ for players~0 and~2. If
+  $a > 3$, player~1 has one with $(1, 1)$ for players~1 and~2. The bargaining set is not empty.
+\end{proof}
+
+\begin{definition}[Reduced game]
+  \label{def:reduced-game}
+  \lean{GameTheoryLib.CoalitionalGame.reducedGame}
+  \leanok
+  \uses{def:coalitional-game}
+  Let $S \subseteq N$ and $x \in \R^N$. In the \emph{reduced game} on $S$, the worth of $S$ is $x(S)$, and a coalition $R$ with
+  $\emptyset \ne R \subsetneq S$ is worth $\max_{Q \subseteq N \setminus S} (v(R \cup Q) -
+  x(Q))$~\cite[Definition~18.46]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Consistency]
+  \label{thm:reduced-game}
+  \lean{GameTheoryLib.CoalitionalGame.restrict_mem_core_reducedGame, GameTheoryLib.CoalitionalGame.mem_core_of_forall_pair, GameTheoryLib.CoalitionalGame.restrict_mem_prenucleolus_reducedGame}
+  \leanok
+  \uses{def:reduced-game, def:core, def:nucleolus}
+  \begin{enumerate}
+    \item If $x$ is in the core, then $(x_i)_{i \in S}$ is in the core of the reduced game on
+          $S$~\cite[Theorem~18.48]{MaschlerSolanZamir2020}.
+    \item If $x(N) = v(N)$ and part~1 holds for all $S = \{i, j\}$ with $i \ne j$, then $x$ is in the
+          core~\cite[Theorem~18.50]{MaschlerSolanZamir2020}.
+    \item If $x$ is the prenucleolus, then $(x_i)_{i \in S}$ is the prenucleolus of the reduced game on
+          $S$~\cite[Theorem~21.36]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kohlberg, lem:balanced-tight}
+  For $\emptyset \ne R \subsetneq S$, the excess of $R$ in the reduced game is the largest excess of $R \cup Q$ over
+  $Q \subseteq N \setminus S$. This gives part~1. For part~2, let $i \in T$ and $j \notin T$, and use $R = \{i\}$ and
+  $Q = T \setminus \{i\}$. For part~3, let $y$ be a transfer between the players in $S$ with $y(R) \ge 0$ for all $R$ whose
+  excess in the reduced game is at least $a$. Then $y(T) = y(T \cap S) \ge 0$ for all $T$ whose excess in the whole game is at least
+  $a$. By Theorem~\ref{thm:kohlberg} and Lemma~\ref{lem:balanced-tight}, all $y(T)$ vanish, and so do all $y(R)$.
 \end{proof}

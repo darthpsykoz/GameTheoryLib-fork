@@ -94,7 +94,7 @@ and references.
 | **[Architecture Refactor & Rename](plans/REFACTOR.md)** | Rename `Lean4Games` → `GameTheoryLib`, migrate Phases 0–3 to representation-first pillars (`NormalForm/` + `NormalForm/ZeroSum/`, `Dynamic/{Observation,Invariance,InvariantCover}`), add directory umbrellas, and update checks/docs/blueprint | **Done** |
 | [1. Zero-sum normal-form games](PHASES.md#1-zero-sum-games) | Characterize pure saddles and mixed best responses, then prove mixed minimax via Sion | **Proved** · 1A, 1B, 1C |
 | [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, monotone best responses, rationalizable strategies, and perfect equilibria | **Proved** · 2A–2L |
-| [3. Dynamic games & information](PHASES.md#3-dynamic-games) | Compare observations, verify minimax DP and feedback Nash policies, characterize safety/reachability & invariance codes, find equilibria between future selves, and verify equilibria of differential games | **Proved** · 3A–3F |
+| [3. Dynamic games & information](PHASES.md#3-dynamic-games) | Compare observations, verify minimax DP and feedback Nash policies, characterize safety/reachability & invariance codes, find equilibria between future selves, verify equilibria of differential games, and solve bargaining with alternating offers | **Proved** · 3A–3G |
 | [4. Quadratic (LQ) & decentralized games](PHASES.md#4-quadratic-and-decentralized-games) | Quadratic saddles (4A), Riccati feedback laws & $H_\infty$ bounds (4B), non-zero-sum LQ feedback Nash (4C), and Radner team optimality (4D) | **Proved** · 4A–4D |
 | [5. Repeated, stochastic & communication games](PHASES.md#5-stochastic-and-repeated-games) | Discounted and undiscounted stochastic values, Markov potential games, Blackwell approachability, repeated games with one informed player, no-regret bounds, regret matching, Blackwell experiments, strategic communication, Bayesian games, common knowledge, compression and investment games, inspection games and regularized learning | **Proved** · 5A–5H, 5K–5O |
 | [6. Extensive-form games](PHASES.md#6-extensive-form-games) | Strategic reduction, Kuhn's theorem, backward induction, subgame perfection, pure saddle values and the feedback Nash bridge | **Proved** · 6A–6C |
@@ -357,6 +357,11 @@ players, and coupled equations give a [feedback Nash equilibrium](GameTheoryLib/
 of many players. [Linear-quadratic games](GameTheoryLib/Dynamic/Differential/LQ.lean) reduce to a Riccati
 differential equation, which [has a solution](GameTheoryLib/Dynamic/Differential/LQExistence.lean) if the
 effect of the disturbance is costly enough. A [tug of war](GameTheoryLib/Examples/Dynamic/TugOfWar.lean) has an explicit solution.
+
+In 3G, two players [make offers in turn](GameTheoryLib/Dynamic/AlternatingOffers.lean) until one is accepted.
+Exactly one subgame-perfect equilibrium exists, and the first offer is accepted. For equally patient players
+and quick offers, the [shares](GameTheoryLib/Examples/Dynamic/SplitTheUnit.lean) tend to the Nash bargaining
+solution.
 
 In 4A, [`MathlibExtras/SchurComplement`](GameTheoryLib/MathlibExtras/SchurComplement.lean)
 and [`MathlibExtras/QuadraticOptimization`](GameTheoryLib/MathlibExtras/QuadraticOptimization.lean)

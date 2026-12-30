@@ -292,6 +292,11 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumDifferentialLQGame.eventually_exists_isFeedbackSaddle
 #print axioms GameTheoryLib.ZeroSumDifferentialLQGame.eventually_exists_attenuation
 
+-- Phase 3 · Bargaining with alternating offers (3G)
+#print axioms GameTheoryLib.AlternatingOffers.isSubgamePerfect_iff
+#print axioms GameTheoryLib.AlternatingOffers.value_equilibrium
+#print axioms GameTheoryLib.AlternatingOffers.tendsto_proposerShare
+
 -- Phase 4 · Quadratic games (4A)
 #print axioms GameTheoryLib.MathlibExtras.posDef_schurComplement_right
 #print axioms GameTheoryLib.MathlibExtras.isUnit_fromBlocks_neg
@@ -964,6 +969,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.Deadline.not_isTimeConsistent
 #print axioms GameTheoryLib.Examples.TugOfWar.solvesIsaacs
 #print axioms GameTheoryLib.Examples.TugOfWar.cost_eq
+#print axioms GameTheoryLib.Examples.SplitTheUnit.nashSolution_eq
+#print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_nashSolution
 
 -- Headline worked examples · ExtensiveForm
 #print axioms GameTheoryLib.Examples.EntryDeterrence.isNashEquilibrium_iff

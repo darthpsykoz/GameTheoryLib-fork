@@ -64,6 +64,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.Perfect}.
   \item \textbf{The order of elimination:}
         \leanmod{GameTheoryLib.NormalForm.EliminationOrder}.
+  \item \textbf{Perfect equilibria of two-player games:}
+        \leanmod{GameTheoryLib.NormalForm.Undominated}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -2767,4 +2769,76 @@ Selten~\cite{Selten1975}. We follow~\cite[\S\S5.4, 5.8 and 7.3]{MaschlerSolanZam
   If all actions survive round $n$ from some time on, then by Lemma~\ref{lem:best-reply-survives} the action of a player survives
   round $n + 1$ after the next turn. When everybody had a turn, this is true for all players. After finitely many rounds, only one
   profile is left.
+\end{proof}
+
+\section{Perfect equilibria of two-player games}
+
+\begin{lemma}[Positive multipliers]
+  \label{lem:positive-multipliers}
+  \lean{GameTheoryLib.MathlibExtras.forall_mulVec_eq_zero_iff_exists_pos}
+  \leanok
+  Let $M$ be a real matrix. The only vectors $M x \ge 0$ with $x \ge 0$ are $M x = 0$ if and only if there is a vector $y$ with
+  positive entries and $y^{\top} M \le 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For each row $i$, the smallest value of $-(M x)_i$ over $x \ge 0$ with $M x \ge 0$ is $0$. By linear programming duality, there is a
+  $z \ge 0$ with $z^{\top} M \le -M_i$. So $z + e_i$ has a positive entry at $i$. Add these vectors over all rows. The converse
+  follows from $y^{\top} M x \le 0$.
+\end{proof}
+
+\begin{theorem}[Undominated strategies]
+  \label{thm:undominated-belief}
+  \lean{GameTheoryLib.StrategicGame.weaklyDominates_mixedExtension_iff, GameTheoryLib.StrategicGame.exists_pos_belief_of_not_weaklyDominates}
+  \leanok
+  \uses{def:elimination-order, def:strategic-mixed-extension}
+  Let there be finitely many players and actions. If no mixed strategy of player $i$ weakly dominates $p$, then there is a
+  probability distribution on the profiles, with $q(\sigma) > 0$ for all $\sigma$, for which $p$ is a best reply.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:positive-multipliers}
+  Let $M(\sigma, a)$ be the advantage of the action $a$ over $p$ against $\sigma$. If $x \ge 0$ and $M x \ge 0$, $M x \ne 0$, then the
+  mixed strategy $x / \sum_a x_a$ weakly dominates $p$. Otherwise, take $y$ from Lemma~\ref{lem:positive-multipliers} and
+  normalize it.
+\end{proof}
+
+\begin{theorem}[Perfect equilibria of two-player games]
+  \label{thm:two-player-perfect}
+  \lean{GameTheoryLib.StrategicGame.IsPerfectEquilibrium.not_weaklyDominates, GameTheoryLib.TwoPlayerGame.isPerfectEquilibrium_iff}
+  \leanok
+  \uses{def:perfect-equilibrium, def:elimination-order, def:nash-eq}
+  In a finite game, no strategy in a perfect equilibrium is weakly dominated by a mixed
+  strategy~\cite[Theorem~7.28]{MaschlerSolanZamir2020}. With two players, every Nash equilibrium with this property is
+  perfect.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:perfect-equilibrium, thm:undominated-belief}
+  A perfect equilibrium is a best reply to a profile $\nu$ in which everybody uses all actions. Against $\nu$, a strategy that
+  weakly dominates is better. For the converse, let $\mu$ be the Nash equilibrium. By Theorem~\ref{thm:undominated-belief}, there
+  is a profile $\tau$ in which everybody uses all actions, such that each $\mu_i$ is a best reply to $\tau$. This needs two players,
+  because $q$ can be correlated. The payoffs are linear in the strategy of the opponent, so $\mu_i$ is a best reply to
+  $(1 - t) \mu + t \tau$ for all $0 < t \le 1$. Let $t \to 0$ and use Theorem~\ref{thm:perfect-equilibrium}.
+\end{proof}
+
+\begin{proposition}[Two mistakes at the same time]
+  \label{prop:two-mistakes}
+  \lean{GameTheoryLib.Examples.TwoMistakes.isNashEquilibrium, GameTheoryLib.Examples.TwoMistakes.not_weaklyDominates, GameTheoryLib.Examples.TwoMistakes.not_isPerfectEquilibrium}
+  \leanok
+  \uses{def:perfect-equilibrium, def:elimination-order, def:nash-eq}
+  Players~1 and~2 get one unit for their first action and nothing for the second one. The first action of player~0 pays
+  one unit, unless both opponents use their second action. The second action of player~0 pays one unit if none or both of them do.
+  Let player~0 use the second action, and the others the first one. This is a Nash equilibrium in which no strategy is weakly
+  dominated, but it is not perfect~\cite[Exercise~7.27]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:perfect-equilibrium}
+  If the opponents use their second actions independently with the probabilities $r$ and $s$, then the first action of player~0 is
+  better by $r + s - 3rs$, which is positive for $0 < r, s < \frac13$.
 \end{proof}

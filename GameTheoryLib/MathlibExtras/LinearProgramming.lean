@@ -29,7 +29,8 @@ follows from the inequalities by nonnegative multipliers.
 
 For matrices, this gives the strong duality theorem of linear programming. The primal problem is to
 minimize `c ⬝ᵥ x` over `x ≥ 0` with `b ≤ A *ᵥ x`, and the dual problem is to maximize `b ⬝ᵥ y`
-over `y ≥ 0` with `y ᵥ* A ≤ c`.
+over `y ≥ 0` with `y ᵥ* A ≤ c`. If `0 ≤ A *ᵥ x` has no other solutions `x ≥ 0` than those with
+`A *ᵥ x = 0`, then there are multipliers that are all positive.
 -/
 
 namespace GameTheoryLib.MathlibExtras
@@ -310,6 +311,44 @@ theorem exists_dotProduct_eq_dotProduct (hP : ∃ x, 0 ≤ x ∧ b ≤ A *ᵥ x)
       rw [hr0, zero_mul] at this
       exact this.trans (dotProduct_le_dotProduct_of_nonneg_right hyA₀ hq)
     linarith
+
+/-- A linear map does not send any nonnegative vector to a nonnegative vector other than zero if and
+only if some combination of its rows, with positive coefficients, is nowhere positive. -/
+theorem forall_mulVec_eq_zero_iff_exists_pos {A : Matrix m n K} :
+    (∀ x, 0 ≤ x → 0 ≤ A *ᵥ x → A *ᵥ x = 0) ↔ ∃ y, (∀ i, 0 < y i) ∧ y ᵥ* A ≤ 0 := by
+  classical
+  constructor
+  · intro h
+    -- For each row there are coefficients for which the coefficient of this row is positive.
+    have hrow (i : m) : ∃ y, 0 ≤ y ∧ y ᵥ* A ≤ -A i := by
+      obtain ⟨y, hy, hyA, -⟩ := exists_dual_feasible_le (A := A) (b := 0) (c := -A i) (v := 0)
+        ⟨0, le_rfl, by simp⟩ fun x hx hAx => by
+          have : A i ⬝ᵥ x = 0 := congrFun (h x hx hAx) i
+          rw [neg_dotProduct, this, neg_zero]
+      exact ⟨y, hy, hyA⟩
+    choose y hy hyA using hrow
+    refine ⟨∑ i, (y i + Pi.single i 1), fun j => ?_, ?_⟩
+    · rw [Finset.sum_apply]
+      have h₀ (i : m) : 0 ≤ (Pi.single i 1 : m → K) j := by
+        rw [Pi.single_apply]
+        split <;> norm_num
+      refine Finset.sum_pos' (fun i _ => add_nonneg (hy i j) (h₀ i)) ⟨j, Finset.mem_univ j, ?_⟩
+      simpa using add_pos_of_nonneg_of_pos (hy j j) one_pos
+    · intro j
+      rw [sum_vecMul, Finset.sum_apply]
+      refine Finset.sum_nonpos fun i _ => ?_
+      rw [add_vecMul, single_one_vecMul]
+      have := hyA i j
+      simp only [Pi.add_apply, Pi.neg_apply] at this ⊢
+      exact le_neg_iff_add_nonpos_right.1 this
+  · rintro ⟨y, hy, hyA⟩ x hx hAx
+    have h₁ : ∑ i, y i * (A *ᵥ x) i ≤ 0 := by
+      have := dotProduct_le_dotProduct_of_nonneg_right hyA hx
+      rwa [zero_dotProduct, ← dotProduct_mulVec] at this
+    have h₀ (i : m) (_ : i ∈ Finset.univ) := mul_nonneg (hy i).le (hAx i)
+    funext i
+    exact (mul_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg h₀).1
+      (h₁.antisymm (Finset.sum_nonneg h₀)) i (Finset.mem_univ i))).resolve_left (hy i).ne'
 
 end Duality
 

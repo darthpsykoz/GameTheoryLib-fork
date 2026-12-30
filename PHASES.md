@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2M | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2N | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -700,6 +700,21 @@ only perfect equilibrium is to agree.
 the elimination of weakly dominated actions leave two different profiles.
 
 **Plan & Read.** [Implementation plan](plans/2M.md). `[MSZ20]` §§4.5, 4.7 and 4.11 and Exercise 4.10.
+
+### 2N Perfect equilibria of two-player games
+
+- [x] **Find beliefs in which everything is possible.** If no mixed strategy weakly dominates a mixed strategy, then it is a
+  [best reply to a belief](GameTheoryLib/NormalForm/Undominated.lean) that gives every profile of the others a positive
+  probability (`StrategicGame.exists_pos_belief_of_not_weaklyDominates`).
+- [x] **Recognize perfect equilibria without limits.** In a finite two-player game, the perfect equilibria are the Nash
+  equilibria in which no strategy is weakly dominated by a mixed strategy (`TwoPlayerGame.isPerfectEquilibrium_iff`).
+  One direction holds for any number of players (`StrategicGame.IsPerfectEquilibrium.not_weaklyDominates`).
+
+**Example.** With three players, an equilibrium without weakly dominated strategies
+[need not be perfect](GameTheoryLib/Examples/NormalForm/TwoMistakes.lean). One player only gains if both opponents make a
+mistake, and loses if one of them does.
+
+**Plan & Read.** [Implementation plan](plans/2N.md). `[MSZ20]` §7.3 and Exercise 7.27.
 
 ---
 

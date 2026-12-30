@@ -15,7 +15,8 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
 \leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
 \leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets, and
-\leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler.
+\leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler. The totally balanced games of
+\leanmod{GameTheoryLib.Coalitional.TotallyBalanced} are the games of the markets in \leanmod{GameTheoryLib.Coalitional.Market}.
 
 \section{Imputations and the core}
 
@@ -1008,4 +1009,93 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
   $Q = T \setminus \{i\}$. For part~3, let $y$ be a transfer between the players in $S$ with $y(R) \ge 0$ for all $R$ whose
   excess in the reduced game is at least $a$. Then $y(T) = y(T \cap S) \ge 0$ for all $T$ whose excess in the whole game is at least
   $a$. By Theorem~\ref{thm:kohlberg} and Lemma~\ref{lem:balanced-tight}, all $y(T)$ vanish, and so do all $y(R)$.
+\end{proof}
+
+\section{Market games}
+
+\begin{definition}[Totally balanced game]
+  \label{def:totally-balanced}
+  \lean{GameTheoryLib.CoalitionalGame.subgame, GameTheoryLib.CoalitionalGame.IsTotallyBalanced, GameTheoryLib.CoalitionalGame.isTotallyBalanced_iff}
+  \leanok
+  \uses{def:coalitional-game, def:core}
+  The \emph{subgame} on a coalition $S$ has the players in $S$ and the same worths. A game is \emph{totally balanced} if the
+  core of every subgame is not empty~\cite[Definitions~18.28 and 18.30]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Minima of additive games]
+  \label{thm:totally-balanced-min}
+  \lean{GameTheoryLib.CoalitionalGame.IsTotallyBalanced.core_nonempty, GameTheoryLib.CoalitionalGame.IsConvex.isTotallyBalanced, GameTheoryLib.CoalitionalGame.IsTotallyBalanced.of_worth_eq_min, GameTheoryLib.CoalitionalGame.IsTotallyBalanced.of_isLeast, GameTheoryLib.CoalitionalGame.isTotallyBalanced_iff_exists_isLeast}
+  \leanok
+  \uses{def:totally-balanced, def:convex-game}
+  Let $N$ be finite.
+  \begin{enumerate}
+    \item The game $v$ is totally balanced if and only if there is a finite set $A \subseteq \R^N$ with
+          $v(S) = \min_{a \in A} a(S)$ for all $S$~\cite[Theorem~18.44]{MaschlerSolanZamir2020}.
+    \item The minimum of two totally balanced games is totally balanced~\cite[Theorem~18.43]{MaschlerSolanZamir2020}.
+    \item Convex games are totally balanced.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:convex-core}
+  If $a(S) = v(S)$ and $a(R) \ge v(R)$ for all $R$, then $a$ is in the core of the subgame on $S$ after a restriction. This also
+  gives part~2. Conversely, take a vector in the core of the subgame on $S$ for each $S$, and give a large number to each player
+  outside $S$. The worth of $S$ is the value of this vector at $S$, and no other coalition gets less than its worth. Subgames of
+  convex games are convex, so part~3 follows from Theorem~\ref{thm:convex-core}.
+\end{proof}
+
+\begin{definition}[Market]
+  \label{def:market}
+  \lean{GameTheoryLib.Market, GameTheoryLib.Market.allocations, GameTheoryLib.Market.game}
+  \leanok
+  \uses{def:coalitional-game}
+  Let $L$ be a set of goods. In a \emph{market}, each player $i$ owns a bundle $a_i \in \R_{\ge 0}^L$ and has a continuous and
+  concave production function $u_i : \R_{\ge 0}^L \to \R$. The \emph{game of the market} is
+  \[
+    v(S) = \max \Bigl\{ \sum_{i \in S} u_i(x_i) : x_i \ge 0, \; \sum_{i \in S} x_i = \sum_{i \in S} a_i \Bigr\}
+  \]
+  \cite[Definitions~18.20, 18.21 and 18.25]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Shapley--Shubik]
+  \label{thm:shapley-shubik-market}
+  \lean{GameTheoryLib.Market.isCompact_allocations, GameTheoryLib.Market.isGreatest_worth_game, GameTheoryLib.Market.isTotallyBalanced_game, GameTheoryLib.Market.worth_game_of_superadditive, GameTheoryLib.CoalitionalGame.isTotallyBalanced_iff_exists_market}
+  \leanok
+  \uses{def:market, def:totally-balanced}
+  The maximum in the definition of $v$ is attained. A game with finitely many players is totally balanced if and only if it is the
+  game of a market~\cite[Theorems~18.23, 18.31 and 18.40]{MaschlerSolanZamir2020},~\cite{ShapleyShubik1969}. One can choose
+  $L = N$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bondareva-shapley, thm:totally-balanced-min}
+  The allocations are a compact set. Fix $S$, and let $w$ be balanced weights. For each $R$, let $x^R$ be a best allocation of
+  $R \cap S$. By concavity, the allocation $z_i = \sum_{R \ni i} w_R x^R_i$ of $S$ gives at least $\sum_R w_R v(R \cap S)$. By the
+  Bondareva--Shapley theorem, the game $R \mapsto v(R \cap S)$ has a core vector. It is zero outside $S$, and its part on $S$ is in the
+  core of the subgame.
+
+  Conversely, let $v(S) = \min_{a \in A} a(S)$. Let each player own one unit of their own good, and let
+  $u_i(x) = u(x) = \min_{a \in A} \sum_j a_j x_j$. This function is concave with $u(x) + u(y) \le u(x + y)$. So it is best to give all goods
+  of $S$ to one player, who makes $u(\mathbf{1}_S) = v(S)$.
+\end{proof}
+
+\begin{proposition}[Market for gloves]
+  \label{prop:glove-market}
+  \lean{GameTheoryLib.Examples.GloveMarket.market, GameTheoryLib.Examples.GloveMarket.worth_eq, GameTheoryLib.Examples.GloveMarket.core_eq, GameTheoryLib.Examples.GloveMarket.pairsLose_core_nonempty_and_not_isTotallyBalanced}
+  \leanok
+  \uses{def:market, def:core, def:totally-balanced}
+  Each player owns a left or a right glove, and a coalition is worth the number of its pairs. If there are fewer left gloves than right
+  gloves, then the only vector in the core gives $1$ to each owner of a left glove and $0$ to the others.
+
+  The game with $v(S) = 10, 15, 90$ for one, two and three players has a nonempty core, but it is not totally
+  balanced~\cite[Example~18.32]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-shubik-market}
+  Without one of the right gloves, the number of pairs is the same. So its owner gets nothing. Each owner of a left glove can form a
+  pair with such a player, and gets at least $1$. In the second game, two players on their own cannot get $10$ each.
 \end{proof}

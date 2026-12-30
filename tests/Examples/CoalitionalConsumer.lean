@@ -24,6 +24,19 @@ example : Glove.game.shapleyValue 0 = 4 * Glove.game.shapleyValue (K := ℚ) 1 :
 
 end Glove
 
+section GloveMarket
+
+-- One left glove and two right gloves, as in the glove game.
+example : (GloveMarket.market fun i : Fin 3 => decide (i = 0)).game.core =
+    {fun i => if decide (i = 0) then 1 else 0} :=
+  GloveMarket.core_eq (by decide)
+
+example : ¬ ∃ m : Market (Fin 3) (Fin 3), m.game = GloveMarket.pairsLose := fun h =>
+  GloveMarket.pairsLose_core_nonempty_and_not_isTotallyBalanced.2
+    (CoalitionalGame.isTotallyBalanced_iff_exists_market.2 h)
+
+end GloveMarket
+
 section Investment
 
 -- Two players who invest one unit each, at no cost, receive one half each.

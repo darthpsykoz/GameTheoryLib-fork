@@ -420,11 +420,13 @@ GameTheoryLib/
 │   ├── HartMasColell.lean                Hart–Mas-Colell potential of a coalition
 │   ├── Kohlberg.lean                     the prenucleolus by balanced collections, null players
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
+│   ├── Market.lean                       games of markets are totally balanced, and conversely
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
 │   ├── PotentialGames.lean               Shapley values & exact potential games
 │   ├── ReducedGame.lean                  consistency of the core & the prenucleolus
 │   ├── ShapleyAxioms.lean                the four axioms characterize the Shapley value
-│   └── ShapleyValue.lean                 values of a game & its subgames, efficiency
+│   ├── ShapleyValue.lean                 values of a game & its subgames, efficiency
+│   └── TotallyBalanced.lean              cores of all subgames & minima of additive games
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
@@ -643,6 +645,8 @@ Active module flow:
   Coalitional/Convex ──► Coalitional/CoalitionStructure
   Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet
   Coalitional/Kohlberg ──► Coalitional/ReducedGame
+  Coalitional/Convex ──► Coalitional/TotallyBalanced
+  Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm

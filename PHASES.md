@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8I | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8J | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2029,6 +2029,23 @@ the single vector $(3,1,0)$.
 there are fewer left gloves than right gloves, then the owners of the left gloves get everything in the core.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8i-market-games). `[MSZ20]` §§18.4 and 18.5 (historical: `[SS69]`).
+
+### 8J Network games
+
+- [x] **Share the traffic of a network with many owners.** In a [flow game](GameTheoryLib/Coalitional/Flow.lean), each edge of
+  a network belongs to a player, and a coalition is worth the largest flow through its own edges. By the
+  [theorem of Ford and Fulkerson](GameTheoryLib/MathlibExtras/MaxFlow.lean), this is the smallest capacity of a cut
+  (`exists_isFlow_net_eq`). The flow games are exactly the totally balanced games in which no player has a negative
+  worth (`isTotallyBalanced_and_nonneg_iff_exists_flowProblem`).
+- [x] **Share the cost of a network.** Players need a connection to a source, and every link has a cost. In a cheapest
+  [spanning tree](GameTheoryLib/Coalitional/SpanningTree.lean), let each player pay for the first link on the way to the source.
+  Then no coalition pays more than it would pay alone (`mem_core_of_next`). So the core is not empty (`exists_mem_core`).
+
+**Example.** Traffic goes over a [toll road](GameTheoryLib/Examples/Coalitional/TollRoad.lean) for $2$ units, and then over one
+of two larger roads. The owner of the first road gets at least $1$ in the core, and may have to share the rest.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8j-network-games). `[MSZ20]` §§18.8 and 18.9, with a
+[correction](plans/MSZ20-errata.md#theorem-1869) (historical: `[Bir76]`, `[FF56]`, `[KZ82]`).
 
 ---
 

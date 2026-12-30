@@ -8,6 +8,7 @@ public import GameTheoryLib.Examples.Coalitional.PairGame
 public import GameTheoryLib.Examples.Coalitional.RicherOffer
 public import GameTheoryLib.Examples.Coalitional.SquareGame
 public import GameTheoryLib.Examples.Coalitional.Talmud
+public import GameTheoryLib.Examples.Coalitional.TollRoad
 public import GameTheoryLib.Examples.Coalitional.TwoCelebrities
 public import GameTheoryLib.Examples.Coalitional.Undominated
 

@@ -394,3 +394,29 @@ example {F : CoalitionalGame N ℝ} (m m' : Market N N)
     m'.isTotallyBalanced_game h)
 
 end Markets
+
+section Networks
+
+open CoalitionalGame
+
+-- Every flow game is a market game.
+example {N V E : Type*} [Finite N] [DecidableEq N] [DecidableEq V] [Finite V] [Fintype E]
+    (P : FlowProblem N V E) : ∃ m : Market N N, m.game = P.game :=
+  isTotallyBalanced_iff_exists_market.1 P.isTotallyBalanced_game
+
+-- A convex game without negative worths comes from a flow problem.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : CoalitionalGame N ℝ} (h : G.IsConvex)
+    (hG : ∀ i, 0 ≤ G.worth {i}) :
+    ∃ (k : ℕ) (P : FlowProblem N (Fin (k + 2)) (Fin (k + 1) × N)), P.game = G :=
+  isTotallyBalanced_and_nonneg_iff_exists_flowProblem.1 ⟨h.isTotallyBalanced, hG⟩
+
+-- The cost of the whole network can be shared such that no coalition pays more than alone.
+example {N : Type*} [Fintype N] (T : SpanningTreeSystem N) : ∃ y : N → ℝ, 0 ≤ y ∧
+    ∑ i, y i = T.minCost Finset.univ ∧ ∀ S, ∑ i ∈ S, y i ≤ T.minCost S := by
+  obtain ⟨x, ⟨hx, hS⟩, hx₀⟩ := T.exists_mem_core
+  refine ⟨-x, neg_nonneg.2 hx₀, ?_, fun S => ?_⟩
+  · simp only [Pi.neg_apply, Finset.sum_neg_distrib, hx, SpanningTreeSystem.game, neg_neg]
+  · simp only [Pi.neg_apply, Finset.sum_neg_distrib]
+    exact neg_le.1 (hS S)
+
+end Networks

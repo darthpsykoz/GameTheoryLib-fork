@@ -17,6 +17,8 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets, and
 \leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler. The totally balanced games of
 \leanmod{GameTheoryLib.Coalitional.TotallyBalanced} are the games of the markets in \leanmod{GameTheoryLib.Coalitional.Market}.
+\leanmod{GameTheoryLib.Coalitional.Flow} and \leanmod{GameTheoryLib.Coalitional.SpanningTree} study games on networks, with
+the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}.
 
 \section{Imputations and the core}
 
@@ -1098,4 +1100,97 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
   \uses{thm:shapley-shubik-market}
   Without one of the right gloves, the number of pairs is the same. So its owner gets nothing. Each owner of a left glove can form a
   pair with such a player, and gets at least $1$. In the second game, two players on their own cannot get $10$ each.
+\end{proof}
+
+\section{Network games}
+
+\begin{theorem}[Ford--Fulkerson]
+  \label{thm:max-flow}
+  \lean{GameTheoryLib.MathlibExtras.FlowNetwork, GameTheoryLib.MathlibExtras.FlowNetwork.net, GameTheoryLib.MathlibExtras.FlowNetwork.IsFlow, GameTheoryLib.MathlibExtras.FlowNetwork.cutEdges, GameTheoryLib.MathlibExtras.FlowNetwork.IsFlow.net_sink_eq, GameTheoryLib.MathlibExtras.FlowNetwork.IsFlow.net_sink_le, GameTheoryLib.MathlibExtras.FlowNetwork.exists_isFlow_net_eq}
+  \leanok
+  Consider a finite directed graph with a source, a different sink, and capacities $c_e \ge 0$ on the edges. A \emph{flow} satisfies
+  $0 \le f_e \le c_e$, and at every vertex except the source and the sink, the same amount arrives and leaves. Its \emph{value} is
+  what arrives at the sink minus what leaves it. For a set $X$ of vertices with the source and without the sink, the
+  \emph{capacity of the cut} is the sum of $c_e$ over the edges from $X$ to its complement. The largest value of a flow is the
+  smallest capacity of a cut~\cite[Theorem~18.74]{MaschlerSolanZamir2020},~\cite{FordFulkerson1956}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The value of $f$ is what leaves $X$ minus what comes back, so it is at most the capacity. Let $f$ have the largest value, which
+  exists by compactness. Let $X$ contain the vertices $v$ to which a positive amount can be sent from the source in addition
+  to $f$, within the capacities. Let $g$ be such a plan for $v$, and let $e$ be an edge from $v$ to $w$ with $f_e < c_e$. For a small
+  $t > 0$, the plan $(1 - t) f + t g$ leaves room on $e$, so a positive amount can be sent on to $w$. In the same way, $w \in X$ if
+  $f_e > 0$ for an edge from $w$ to $v$. So all edges that leave $X$ are full, and all edges that enter $X$ are empty. The sink is not
+  in $X$, because $f$ is maximal.
+\end{proof}
+
+\begin{definition}[Flow game]
+  \label{def:flow-game}
+  \lean{GameTheoryLib.FlowProblem, GameTheoryLib.FlowProblem.capacityOf, GameTheoryLib.FlowProblem.game}
+  \leanok
+  \uses{def:coalitional-game, thm:max-flow}
+  Let each edge of the network belong to a player. In the \emph{flow game}, $v(S)$ is the largest value of a flow that uses only edges
+  of the members of $S$~\cite[Definitions~18.64 and 18.67]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Kalai--Zemel]
+  \label{thm:flow-games}
+  \lean{GameTheoryLib.FlowProblem.isGreatest_worth_game_and_isLeast, GameTheoryLib.FlowProblem.worth_game_nonneg, GameTheoryLib.FlowProblem.isTotallyBalanced_game, GameTheoryLib.CoalitionalGame.isTotallyBalanced_and_nonneg_iff_exists_flowProblem}
+  \leanok
+  \uses{def:flow-game, def:totally-balanced}
+  Let $N$ be finite. A game is a flow game if and only if it is totally balanced and $v(\{i\}) \ge 0$ for all
+  $i$~\cite[Theorem~18.69]{MaschlerSolanZamir2020},~\cite{KalaiZemel1982}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:max-flow, thm:totally-balanced-min}
+  By Theorem~\ref{thm:max-flow}, $v(S)$ is the minimum over all cuts of the capacity that the members of $S$ own in the cut. For
+  a fixed cut this is an additive game. Conversely, let $v(S) = \min_j a_j(S)$ for $j = 0, \dots, k$. Negative
+  entries of $a_j$ can be replaced by zero, because $v(\{i\}) \ge 0$. Take a chain of $k + 2$ vertices, where step $j$ has one edge for
+  each player $i$ with the capacity $a_j(i)$. Every cut contains all edges of some step, and each step is a cut.
+\end{proof}
+
+\begin{proposition}[Toll roads]
+  \label{prop:toll-road}
+  \lean{GameTheoryLib.Examples.TollRoad.roads, GameTheoryLib.Examples.TollRoad.worth_eq, GameTheoryLib.Examples.TollRoad.mem_core_iff}
+  \leanok
+  \uses{def:flow-game, def:core}
+  A road of player~0 with the capacity $2$ is followed by two parallel roads, of player~1 with the capacity $3$ and of player~2
+  with the capacity $1$. The core consists of the vectors $(a, 2 - a, 0)$ with $1 \le a \le 2$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:flow-games}
+  There are two cuts, so $v(S)$ is the smaller one of the two capacities. Players~0 and~1 can send $2$ units, and players~0 and~2 can
+  send one.
+\end{proof}
+
+\begin{definition}[Spanning tree game]
+  \label{def:spanning-tree-game}
+  \lean{GameTheoryLib.SpanningTreeSystem, GameTheoryLib.SpanningTreeSystem.Connects, GameTheoryLib.SpanningTreeSystem.minCost, GameTheoryLib.SpanningTreeSystem.isLeast_minCost, GameTheoryLib.SpanningTreeSystem.game}
+  \leanok
+  \uses{def:coalitional-game}
+  Let $N$ be finite. The vertices of a connected graph are the players and a source, and each edge has a cost $a_e \ge 0$. The
+  cost $c(S)$ is the smallest cost of a set of edges in which every member of $S$ is connected to the source. The worth of $S$ is
+  $-c(S)$~\cite[Definition~18.61]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Sharing the cost of a network]
+  \label{thm:spanning-tree-core}
+  \lean{GameTheoryLib.SpanningTreeSystem.mem_core_of_next, GameTheoryLib.SpanningTreeSystem.exists_next, GameTheoryLib.SpanningTreeSystem.exists_mem_core}
+  \leanok
+  \uses{def:spanning-tree-game, def:core}
+  Take a cheapest tree that connects all players to the source, and let each player pay for the first edge on the way to the source.
+  Then no coalition pays more than $c(S)$, and all players together pay $c(N)$. So the core of the spanning tree game is not
+  empty~\cite[Theorem~18.63]{MaschlerSolanZamir2020},~\cite{Bird1976}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $e(i)$ be the first edge of player $i$. The edges of a cheapest network for $S$ together with $e(i)$ for $i \notin S$ connect
+  all players: from $i \notin S$, follow these edges until a member of $S$ or the source is reached. So
+  $c(N) \le c(S) + \sum_{i \notin S} a_{e(i)}$. Because all $a_{e(i)}$ add up to $c(N)$, the members of $S$ pay at most $c(S)$.
 \end{proof}

@@ -30,6 +30,7 @@ public import GameTheoryLib.MathlibExtras.LazyProduct
 public import GameTheoryLib.MathlibExtras.LinearProgramming
 public import GameTheoryLib.MathlibExtras.LipschitzODE
 public import GameTheoryLib.MathlibExtras.MarkovLimit
+public import GameTheoryLib.MathlibExtras.MaxFlow
 public import GameTheoryLib.MathlibExtras.MetricProjection
 public import GameTheoryLib.MathlibExtras.MirrorMap
 public import GameTheoryLib.MathlibExtras.Mixture

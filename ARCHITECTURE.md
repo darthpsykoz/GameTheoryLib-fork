@@ -90,6 +90,7 @@ GameTheoryLib/
 │   ├── LinearProgramming.lean            Farkas' lemma & linear programming duality
 │   ├── LipschitzODE.lean                 differential equations on a whole interval
 │   ├── MarkovLimit.lean                  harmonic decomposition and limits of finite Markov rewards
+│   ├── MaxFlow.lean                      maximal flows & minimal cuts
 │   ├── MetricProjection.lean             Hilbert metric projection & nonexpansiveness
 │   ├── MirrorMap.lean                    mirror maps, Fenchel coupling & products of regularizers
 │   ├── Mixture.lean                      mixtures of two laws as paths in the simplex
@@ -417,6 +418,7 @@ GameTheoryLib/
 │   ├── Defs.lean                         CoalitionalGame & the module of games
 │   ├── Dividend.lean                     dividends & unanimity games
 │   ├── Domination.lean                   undominated imputations & stable sets
+│   ├── Flow.lean                         flows through the edges of a coalition
 │   ├── HartMasColell.lean                Hart–Mas-Colell potential of a coalition
 │   ├── Kohlberg.lean                     the prenucleolus by balanced collections, null players
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
@@ -426,6 +428,7 @@ GameTheoryLib/
 │   ├── ReducedGame.lean                  consistency of the core & the prenucleolus
 │   ├── ShapleyAxioms.lean                the four axioms characterize the Shapley value
 │   ├── ShapleyValue.lean                 values of a game & its subgames, efficiency
+│   ├── SpanningTree.lean                 sharing the cost of a network
 │   └── TotallyBalanced.lean              cores of all subgames & minima of additive games
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
@@ -647,6 +650,8 @@ Active module flow:
   Coalitional/Kohlberg ──► Coalitional/ReducedGame
   Coalitional/Convex ──► Coalitional/TotallyBalanced
   Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market
+  MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
+  Coalitional/Core ──► Coalitional/SpanningTree
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm

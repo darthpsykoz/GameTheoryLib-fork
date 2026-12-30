@@ -597,6 +597,17 @@ example {d : ℕ → ℝ} (hd : Tendsto d atTop (𝓝 1)) (h : ∀ n, d n ∈ Se
 
 end MarkovLimits
 
+section MaxFlows
+
+-- Without a cut of capacity zero, some positive flow is possible.
+example {V E : Type*} [DecidableEq V] [Finite V] [Fintype E] (F : FlowNetwork V E) {c : E → ℝ}
+    (hc : 0 ≤ c) (h : ∀ X : Finset V, F.source ∈ X → F.sink ∉ X →
+      0 < ∑ e ∈ F.cutEdges X, c e) : ∃ f, F.IsFlow c f ∧ 0 < F.net f F.sink := by
+  obtain ⟨f, hf, X, hs, ht, he⟩ := F.exists_isFlow_net_eq hc
+  exact ⟨f, hf, he ▸ h X hs ht⟩
+
+end MaxFlows
+
 section MirrorMaps
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {K : Set E}

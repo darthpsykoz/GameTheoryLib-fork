@@ -138,6 +138,14 @@ example : ![200 / 3, 200 / 3, 200 / 3] ∉ (Talmud.game 200 (by norm_num)).nucle
 
 end Talmud
 
+section TollRoad
+
+-- The owner of the smallest cut can get everything, or share it with player 1.
+example : ![2, 0, 0] ∈ TollRoad.roads.game.core ∧ ![1, 1, 0] ∈ TollRoad.roads.game.core := by
+  constructor <;> rw [TollRoad.mem_core_iff] <;> norm_num
+
+end TollRoad
+
 section TwoCelebrities
 
 -- The bargaining set can be a single vector while the core is empty.

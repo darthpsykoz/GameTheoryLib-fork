@@ -371,6 +371,22 @@ example (hG : G.IsComprehensive) (k : N) [Fintype ({k}ᶜ : Set N)] (i : ({k}ᶜ
       G.isNashSolution_nashSolution.lt {k}ᶜ).nashSolution i = G.nashSolution i :=
   congrFun (nashSolution_renegotiate hG _) i
 
+-- Without symmetry, there are still weights with which the Nash solution is the only candidate.
+example {φ : BargainingGame N → N → ℝ} (h : SatisfiesNashAxiomsWithoutSymmetry φ) :
+    ∃ w : N → ℝ, ∀ x ∈ G.alternatives, (∀ i, G.disagreement i < x i) →
+      (∀ y ∈ G.alternatives,
+        ∑ i, w i * ((y i - G.disagreement i) / (x i - G.disagreement i)) ≤ ∑ i, w i) →
+      φ G = x := by
+  obtain ⟨w, hw, rfl⟩ := satisfiesNashAxiomsWithoutSymmetry_iff.1 h
+  exact ⟨w, fun x hx hlt hy => ((eq_weightedNashSolution_iff_sum_le hw hx hlt).2 hy).symm⟩
+
+-- An agreement with the largest welfare stays the solution if other agreements are ruled out.
+example {W : (N → ℝ) → ℝ} (hW : IsWelfare W) {H : BargainingGame N}
+    (hd : G.disagreement = H.disagreement) (h : G.alternatives ⊆ H.alternatives)
+    (hmem : H.welfareSolution W ∈ G.alternatives) :
+    H.IsEfficient (G.welfareSolution W) :=
+  hW.welfareSolution_eq_of_subset hd h hmem ▸ hW.isEfficient H
+
 end Bargaining
 
 section CoalitionStructures

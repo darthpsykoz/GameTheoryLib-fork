@@ -3,9 +3,10 @@
 These are GameTheoryLib's working notes on Maschler, Solan & Zamir, *Game
 Theory*, 2nd edition, Cambridge University Press (2020). “Proved” refers to the
 Lean statement or counterexample. Numbers and pages follow the printed book.
-Only §§9.4, 14.1–14.8, 18.8 and 18.9 and the exercises that these notes and the Lean files cite were read with these
+Only §§9.4, 14.1–14.8, 16.6, 18.8 and 18.9 and the exercises that these notes and the Lean files cite were read with these
 notes in mind, for the Lean formalizations of [Bayesian games](5L.md), of [approachability](5B.md), of
-[repeated games with incomplete information](5H.md) and of [network games](8.md#8j-network-games).
+[repeated games with incomplete information](5H.md), of [bargaining](8.md#8l-the-properties-of-the-nash-solution) and of
+[network games](8.md#8j-network-games).
 
 Blackwell's Theorem 14.14 stands. The library proves it for every B-set, and Theorem 14.24 for convex
 targets.
@@ -19,6 +20,7 @@ targets.
 | [Exercise 14.29 (d)](#exercise-1429-d) | p. 622 | False for $p\ne1/2$, counterexample proved, corrected set |
 | [Exercise 14.33 (k)](#exercise-1433-k) | p. 627 | Misprint, corrected in Lean |
 | [Exercise 14.33 (o)](#exercise-1433-o) | p. 627 | Holds up to every $\varepsilon>0$. Proved for a strategy that depends on $\varepsilon$ |
+| [Example 16.25](#example-1625) | p. 691 | The solution is not efficient, another example proved |
 | [Theorem 18.69](#theorem-1869) | p. 774 | Needs a condition on the sign of the worths, corrected theorem proved |
 
 ## Example 9.55
@@ -133,6 +135,18 @@ yields $\tfrac14+\tfrac1{4n}$.
 In Lean, `exists_forall_expectedCost_le` gives a strategy that depends on $\varepsilon$. It is not proved
 there that one strategy works for every $\varepsilon$, or that no strategy guarantees
 $`(\mathrm{cav}\,w)(p)`$.
+
+## Example 16.25
+
+The example is about the solution on the line through $d$ with an angle of 45°, where both players gain the same. It says that
+this solution has all of Nash's properties except covariance. But the solution is only weakly efficient. For
+$S=[0,1]\times[0,2]$ and $d=(0,0)$ it is $(1,1)$, and the agreement $(1,2)$ is better for one player and not worse for the other.
+[LimitedGain.lean](../GameTheoryLib/Examples/Coalitional/LimitedGain.lean) proves this (`not_isEfficient_proportional`).
+
+The conclusion of the section stands: covariance does not follow from the other three properties. In
+[NashAxioms.lean](../GameTheoryLib/Examples/Coalitional/NashAxioms.lean), the largest sum of the square roots of the gains has the
+other three properties but not covariance (`without_covariance`). Exercise 16.3 changes the solution to the
+efficient agreement that is closest to the point on the line. This version was not checked.
 
 ## Theorem 18.69
 

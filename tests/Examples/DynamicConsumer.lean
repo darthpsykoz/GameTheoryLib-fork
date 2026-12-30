@@ -247,6 +247,12 @@ example : proposerShare (fun _ => 1 / 2) true = 2 / 3 := by
   rw [proposerShare_of_eq (by norm_num) (by norm_num)]
   norm_num
 
+-- A player whose payoffs lose value three times as fast gets one quarter if the offers are quick.
+example : SplitTheUnit.game.weightedNashSolution (fun i => (bif i then 3 else 1 : ℝ)⁻¹) true =
+    1 / 4 := by
+  rw [SplitTheUnit.weightedNashSolution_eq (r := fun i => bif i then 3 else 1) (by simp)]
+  norm_num
+
 end SplitTheUnit
 
 section TugOfWar

@@ -611,7 +611,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8K)
+-- Phase 8 · Coalitional games (8A–8L)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -659,6 +659,10 @@ run_cmd do
 #print axioms GameTheoryLib.BargainingGame.satisfiesKalaiAxioms_iff
 #print axioms GameTheoryLib.BargainingGame.isEgalitarianUtilitarian_iff
 #print axioms GameTheoryLib.BargainingGame.nashSolution_renegotiate
+#print axioms GameTheoryLib.BargainingGame.IsWelfare.isWelfareSolution_iff_eq
+#print axioms GameTheoryLib.BargainingGame.IsWelfare.isEfficient
+#print axioms GameTheoryLib.BargainingGame.eq_weightedNashSolution_iff_sum_le
+#print axioms GameTheoryLib.BargainingGame.satisfiesNashAxiomsWithoutSymmetry_iff
 #print axioms GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover
 #print axioms GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le
 #print axioms GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff
@@ -1001,6 +1005,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TugOfWar.cost_eq
 #print axioms GameTheoryLib.Examples.SplitTheUnit.nashSolution_eq
 #print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_nashSolution
+#print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_weightedNashSolution
 
 -- Headline worked examples · ExtensiveForm
 #print axioms GameTheoryLib.Examples.EntryDeterrence.isNashEquilibrium_iff
@@ -1150,6 +1155,10 @@ run_cmd do
 -- Headline worked examples · Coalitional
 #print axioms GameTheoryLib.Examples.LimitedGain.not_isEfficient_proportional
 #print axioms GameTheoryLib.Examples.LimitedGain.nashSolution_eq
+#print axioms GameTheoryLib.Examples.NashAxioms.without_efficiency
+#print axioms GameTheoryLib.Examples.NashAxioms.without_symmetry
+#print axioms GameTheoryLib.Examples.NashAxioms.without_covariance
+#print axioms GameTheoryLib.Examples.NashAxioms.without_independence
 #print axioms GameTheoryLib.Examples.TollRoad.mem_core_iff
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq
 #print axioms GameTheoryLib.Examples.GloveMarket.pairsLose_core_nonempty_and_not_isTotallyBalanced

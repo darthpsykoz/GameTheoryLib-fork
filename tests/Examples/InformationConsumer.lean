@@ -64,6 +64,16 @@ example : ((sensor ⟨0, by norm_num⟩).postprocess (sensor ⟨1 / 2, by norm_n
 
 end BinarySensor
 
+section DoubleOrNothing
+
+open GameTheoryLib.Examples.DoubleOrNothing
+
+-- The split with the best average is not the best one for the long run.
+example : ¬ IsLogOptimal coin payout (.single 0) := fun h =>
+  (one_lt_growthFactor.trans_le (h coin)).not_ge (growthFactor_all_in.trans_le zero_le_one)
+
+end DoubleOrNothing
+
 section PrivateCost
 
 open GameTheoryLib.Examples.PrivateCost
@@ -107,6 +117,22 @@ example (μ : Convexity.StdSimplex ℝ (Fin 2)) (h : μ.weights 1 = 3 / 10) :
   norm_num
 
 end Prosecutor
+
+section SuspiciousReading
+
+open GameTheoryLib.Examples.SuspiciousReading InspectionPayoffs
+
+-- The inspector does not gain from stricter tests, although violations occur.
+example : ∃ φ q r, payoffs.IsEquilibrium legal illegal φ q r ∧ φ 1 < 1 ∧ 0 < q := by
+  obtain ⟨φ, q, r, h⟩ := exists_isEquilibrium payoffs legal illegal
+  obtain ⟨-, h₁, h₂⟩ := (isEquilibrium_iff_eq φ q r).mp h
+  refine ⟨φ, q, r, h, Subtype.coe_lt_coe.mp ?_, Subtype.coe_lt_coe.mp ?_⟩
+  · rw [h₁]
+    norm_num
+  · rw [h₂]
+    norm_num
+
+end SuspiciousReading
 
 section Teams
 

@@ -19,10 +19,13 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
+  \item \textbf{Information theory and statistics (Phase~5N).}
+        \leanmod{GameTheoryLib.Information.Statistics} treats codes for an unknown source,
+        investment, tests and inspections as games.
 \end{itemize}
 Consistent with \texttt{ARCHITECTURE.md}, teams and experiments are formulated
-in cost/loss-minimizing form, whereas strategic communication (persuasion and
-cheap talk) and Bayesian games use payoff-maximizing form.
+in cost/loss-minimizing form, and so are the zero-sum games of Section~\ref{sec:statistical-games}, whereas strategic communication (persuasion and
+cheap talk), Bayesian games and inspection games use payoff-maximizing form.
 
 \section{Decentralized teams and Radner optimality}
 
@@ -608,4 +611,231 @@ cheap talk) and Bayesian games use payoff-maximizing form.
   equation for $x$ and $y$. In~(2), the payoff is strictly concave in the own quantity. So the best
   response to a mixture is one quantity, which depends only on the mean, and three linear equations
   remain. The payoffs are the mean squares of the quantities. The differences are nonnegative multiples of $(c_1 - c_2)^2$.
+\end{proof}
+
+\section{Games from information theory and statistics}
+\label{sec:statistical-games}
+
+Logarithms are natural, so lengths and rates are in nats.
+
+\begin{definition}[Redundancy and information gain]
+  \label{def:redundancy}
+  \lean{GameTheoryLib.IsCodeLength, GameTheoryLib.redundancy, GameTheoryLib.redundancy_neg_log, GameTheoryLib.informationGain, GameTheoryLib.redundancyGame}
+  \leanok
+  \uses{def:saddle-point, def:experiment-garbling}
+  A letter $y \in Y$ has the law $W_x$ for a source $x \in X$, where $Y$ is finite. A \emph{code} gives real
+  lengths $\ell(y)$ with $\sum_y e^{-\ell(y)} \le 1$. Its \emph{redundancy} for a law $p$ is
+  $R(p, \ell) = \sum_y p(y)\,(\ell(y) + \log p(y))$, the average length minus the entropy. For $\ell = -\log q$ it is
+  the relative entropy $D(p \,\|\, q)$~\cite[\S 13.1]{CoverThomas2006}.
+
+  For a prior $r$ on the sources, let $W_r = \sum_x r(x) W_x$, and let
+  $I(r) = \sum_x r(x)\, D(W_x \,\|\, W_r)$ be the \emph{information gain}. This is the mutual information between
+  the source and the letter. In the \emph{redundancy game}, the coder picks $\ell$, nature picks $r$, and the cost
+  is $\sum_x r(x)\, R(W_x, \ell)$.
+\end{definition}
+
+\begin{theorem}[Redundancy is capacity]
+  \label{thm:redundancy-capacity}
+  \lean{GameTheoryLib.redundancy_nonneg, GameTheoryLib.iConvexComb_redundancy, GameTheoryLib.exists_forall_informationGain_le, GameTheoryLib.relEntropy_le_informationGain, GameTheoryLib.forall_informationGain_le_iff, GameTheoryLib.isSaddlePoint_redundancyGame, GameTheoryLib.exists_isSaddlePoint_redundancyGame, GameTheoryLib.isGLB_redundancy}
+  \leanok
+  \uses{def:redundancy}
+  \begin{enumerate}
+    \item A prior $r$ maximizes $I$ if and only if $D(W_x \,\|\, W_r) \le I(r)$ for every source $x$.
+    \item Let $r$ be such a prior, and let $W_r(y) > 0$ for all letters $y$. Then the code
+          $-\log W_r$ and $r$ are a saddle point of the redundancy game.
+    \item Let there be finitely many sources. Then the infimum over all codes of the largest redundancy
+          is $\max_r I(r)$, the capacity of the channel $W$~\cite[Theorem~13.1.1]{CoverThomas2006}. If every
+          letter is possible for some source, the redundancy game has a saddle point.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For every code, $\sum_x r(x)\, R(W_x, \ell) = I(r) + R(W_r, \ell)$, and the last term is nonnegative by
+  $\log t \le t - 1$. For~(1), let $r$ maximize $I$. Move a small weight $t$ from $r$ to $x$, and let $q_t$ be the
+  new mixture of the laws. The formula for the code $-\log q_t$ gives $I(r) \ge (1-t)\, I(r) + t\, D(W_x \,\|\, q_t)$. So
+  $D(W_x \,\|\, q_t) \le I(r)$, and the limit $t \to 0$ gives the claim. In particular, $W_r(y) > 0$ if $W_x(y) > 0$,
+  because otherwise the left side would not be bounded. The converse is the same formula for the code
+  $-\log W_r$. Now~(2) follows from the formula and~(1). For~(3), a maximizer exists by compactness. If some letters
+  are impossible, mix $W_r$ with a small part of the uniform law.
+\end{proof}
+
+\begin{definition}[Investment]
+  \label{def:log-optimal}
+  \lean{GameTheoryLib.wealth, GameTheoryLib.growthFactor, GameTheoryLib.IsLogOptimal, GameTheoryLib.log_growthFactor}
+  \leanok
+  A state $\omega$ has the law $p$ on a finite set. An asset $j$ then grows by the factor $X_j(\omega) \ge 0$. The
+  split $b$ of the wealth gives $S_b(\omega) = \sum_j b_j X_j(\omega)$. Its growth factor is the geometric mean
+  $G(b) = \prod_\omega S_b(\omega)^{p(\omega)}$. The split is \emph{log-optimal} if it maximizes
+  $G$~\cite[\S 16.1]{CoverThomas2006}.
+\end{definition}
+
+\begin{theorem}[Growth in the long run]
+  \label{thm:log-optimal}
+  \lean{GameTheoryLib.isLogOptimal_iff, GameTheoryLib.exists_isLogOptimal, GameTheoryLib.tendsto_log_prod_wealth_div}
+  \leanok
+  \uses{def:log-optimal}
+  \begin{enumerate}
+    \item Let $S_b(\omega) > 0$ for all possible states. Then $b$ is log-optimal if and only if
+          $\sum_\omega p(\omega)\, S_{b'}(\omega) / S_b(\omega) \le 1$ for every split
+          $b'$~\cite[Theorems~16.2.1 and~16.2.2]{CoverThomas2006}.
+    \item With finitely many assets, one of which keeps a positive value in each possible state, there is such a
+          log-optimal split.
+    \item If the states $\omega_1, \omega_2, \dots$ are independent with the law $p$, and $S_b > 0$ for all possible
+          states, then $\frac1n \log \prod_{i \le n} S_b(\omega_i) \to \log G(b)$ almost
+          surely~\cite[Theorem~16.1.1]{CoverThomas2006}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In~(1), the condition is sufficient by the inequality between the geometric and the arithmetic mean, applied to
+  $S_{b'} / S_b$. It is necessary because the derivative of $\log G$ from $b$ to $b'$ is the left side minus one.
+  In~(2), $G$ is continuous on a compact set, and it is positive for the equal split. Part~(3) is the strong law
+  of large numbers.
+\end{proof}
+
+\begin{theorem}[Proportional betting]
+  \label{thm:proportional-betting}
+  \lean{GameTheoryLib.raceReturn, GameTheoryLib.isLogOptimal_raceReturn_iff, GameTheoryLib.log_growthFactor_sub, GameTheoryLib.log_growthFactor_fair, GameTheoryLib.bookmakerGame, GameTheoryLib.isSaddlePoint_bookmakerGame, GameTheoryLib.log_growthFactor_signal_sub}
+  \leanok
+  \uses{def:log-optimal, def:redundancy, def:saddle-point}
+  Horse $i$ wins with probability $p_i$, and a bet on the winner is paid back $o_i > 0$ times.
+  \begin{enumerate}
+    \item For all odds, the only log-optimal bets are $b = p$. Other bets lose the growth rate
+          $D(p \,\|\, b)$, if they are positive on all possible winners~\cite[Theorem~6.1.2]{CoverThomas2006}.
+    \item For the odds $o_i = 1/r_i$, the growth rate is $D(p \,\|\, r) - D(p \,\|\, b)$. If all $p_i > 0$, then
+          $r = b = p$ is a saddle point of the game between bookmaker and gambler, and its value is zero.
+    \item The gambler sees a signal, and the winner has the law $W_x$ given the signal $x$. With the best bets,
+          the signal raises the growth rate by the information gain of the law of the
+          signal~\cite[Theorem~6.2.1]{CoverThomas2006}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:log-optimal, thm:redundancy-capacity}
+  For $b = p$, the ratio in Theorem~\ref{thm:log-optimal} is $b'_i / p_i$, and its average is at most one. The
+  formulas for the growth rates follow from the definitions, and relative entropy is zero only for equal laws. The
+  growth rate of $b = p$ is the redundancy of the lengths $\log o_i$, so~(3) is the first formula in the proof of
+  Theorem~\ref{thm:redundancy-capacity}.
+\end{proof}
+
+\begin{theorem}[A contest between investors]
+  \label{thm:investment-contest}
+  \lean{GameTheoryLib.FairStake, GameTheoryLib.uniformStake, GameTheoryLib.aheadProbability, GameTheoryLib.aheadProbability_uniformStake_le, GameTheoryLib.investmentContest, GameTheoryLib.isSaddlePoint_investmentContest, GameTheoryLib.exists_isSaddlePoint_investmentContest}
+  \leanok
+  \uses{def:log-optimal, def:saddle-point}
+  Each of two investors picks a split $b$ and a law on $[0, \infty)$ with mean at most one. An independent stake $V$
+  is drawn from this law, and the wealth is $V S_b(\omega)$. The first investor minimizes the probability that the
+  second one has at least as much. If $b$ is log-optimal and $S_b > 0$ for all possible states, then $b$ with a
+  uniform stake on $[0, 2]$ is optimal for both, and the value is
+  $1/2$~\cite[Theorem~16.6.1]{CoverThomas2006}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:log-optimal}
+  If $U$ is uniform on $[0, 2]$, then $P(U \le t) \le t/2$. So the probability of $U S_b \le V S_{b'}$ is at most half
+  of the mean of $V S_{b'} / S_b$, and by independence and Theorem~\ref{thm:log-optimal} this is at most $1/2$. One of
+  the investors always has at least as much as the other one, so the probability of $V S_{b'} \le U S_b$ is at
+  least $1/2$.
+\end{proof}
+
+\begin{definition}[Tests]
+  \label{def:likelihood-ratio-test}
+  \lean{GameTheoryLib.SignalTest, GameTheoryLib.alarmProbability, GameTheoryLib.IsLikelihoodRatioTest, GameTheoryLib.nondetectionGame}
+  \leanok
+  \uses{def:saddle-point, def:experiment-garbling}
+  A \emph{test} gives a probability $\varphi(y) \in [0, 1]$ of an alarm for each signal $y$ in a finite set. It is
+  a \emph{likelihood ratio test} with the threshold $k$ for the laws $P_0$ and $P_1$ if $\varphi(y) = 1$ for
+  $P_1(y) > k P_0(y)$ and $\varphi(y) = 0$ for $P_1(y) < k P_0(y)$. Write $P(\varphi)$ for the probability of an
+  alarm under $P$.
+
+  In the \emph{non-detection game}~\cite[\S 3.1]{AvenhausVonStengelZamir2002}, the inspector picks a test with
+  $P_0(\varphi) \le \alpha$. The violator picks a mixture $W_r$ of laws $W_x$. The cost is $1 - W_r(\varphi)$.
+\end{definition}
+
+\begin{theorem}[Neyman--Pearson, also against a strategic violator]
+  \label{thm:neyman-pearson}
+  \lean{GameTheoryLib.isLikelihoodRatioTest_iff, GameTheoryLib.IsLikelihoodRatioTest.alarmProbability_le, GameTheoryLib.exists_isLikelihoodRatioTest, GameTheoryLib.exists_isLikelihoodRatioTest_of_forall_le, GameTheoryLib.exists_isSaddlePoint_nondetectionGame}
+  \leanok
+  \uses{def:likelihood-ratio-test}
+  Let $0 \le \alpha \le 1$.
+  \begin{enumerate}
+    \item Some likelihood ratio test with a threshold $k \ge 0$ has $P_0(\varphi) = \alpha$. It maximizes
+          $P_1(\varphi)$ among the tests with $P_0(\varphi) \le \alpha$~\cite[Theorem~11.7.1]{CoverThomas2006}.
+          Every maximizer is a likelihood ratio test.
+    \item For finitely many laws $W_x$, the non-detection game has a saddle point $(\varphi, r)$ in which $\varphi$
+          is a likelihood ratio test for $P_0$ and $W_r$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sion-saddle}
+  Likelihood ratio tests with the threshold $k$ are the maximizers of $P_1(\varphi) - k P_0(\varphi)$, because
+  this is a sum over the signals. This gives the optimality for $k \ge 0$. For the existence, take the smallest
+  $k$ among zero and the finitely many ratios $P_1(y)/P_0(y)$ for which $P_0(P_1 > k P_0) \le \alpha$, and randomize
+  where the two sides agree. A maximizer of $P_1$ then also maximizes $P_1(\varphi) - k P_0(\varphi)$. For~(2), use
+  Theorem~\ref{thm:sion-saddle}, and then~(1) for the law $W_r$.
+\end{proof}
+
+\begin{theorem}[Inspection games]
+  \label{thm:inspection}
+  \lean{GameTheoryLib.InspectionPayoffs, GameTheoryLib.InspectionPayoffs.game, GameTheoryLib.InspectionPayoffs.IsEquilibrium, GameTheoryLib.InspectionPayoffs.isEquilibrium_iff, GameTheoryLib.InspectionPayoffs.IsEquilibrium.exists_violationProbability_eq, GameTheoryLib.InspectionPayoffs.IsEquilibrium.isSaddlePoint_nondetectionGame, GameTheoryLib.InspectionPayoffs.exists_isEquilibrium}
+  \leanok
+  \uses{def:likelihood-ratio-test, def:nash-eq}
+  An inspectee breaks the rules with probability $q$ and then uses the mixture $r$ of violations. The inspector
+  picks a test $\varphi$. Let $\alpha = P_0(\varphi)$ and $\beta = 1 - W_r(\varphi)$. The payoffs
+  are~\cite[\S 3.1]{AvenhausVonStengelZamir2002}
+  \[
+    -(1 - q)\, e \alpha + q\, (-a - (1 - a) \beta)
+    \qquad\text{and}\qquad
+    -(1 - q)\, h \alpha + q\, (-b + (1 + b) \beta)
+  \]
+  with $a < 1$, $e > 0$ and $0 < h < b$.
+  \begin{enumerate}
+    \item Let some violation only lead to signals that are possible under $P_0$. Then $(\varphi, q, r)$ is an
+          equilibrium if and only if $0 < q < 1$, $\varphi$ is a likelihood ratio test for $P_0$ and $W_r$ with the
+          threshold $k = (1 - q) e / (q (1 - a))$, $r$ maximizes $\beta$, and
+          $-h \alpha = -b + (1 + b) \beta$. So $q = e / (e + (1 - a) k)$, and $(\varphi, r)$ is a saddle point of the
+          non-detection game for $\alpha$.
+    \item For finitely many violations there is an equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:neyman-pearson, thm:ky-fan}
+  In~(1), let $q = 0$. Then the inspector never raises a false alarm, so the violation in the assumption is not
+  detected and would pay. Let $q = 1$. Then there is always an alarm, and legal behavior is better because $h < b$.
+  So $0 < q < 1$, and the inspectee is indifferent. The payoff of the inspector is
+  $q (1 - a) (W_r(\varphi) - k P_0(\varphi))$ plus a constant, which gives the test. For~(2), describe the inspectee
+  by the probabilities of legal behavior and of each violation. Both payoffs are then linear in the own
+  strategy, and Theorem~\ref{thm:ky-fan} gives an equilibrium.
+\end{proof}
+
+\begin{proposition}[Three examples]
+  \label{prop:statistical-examples}
+  \lean{GameTheoryLib.Examples.TwoSources.informationGain_le_prior, GameTheoryLib.Examples.TwoSources.isGLB_redundancy_source, GameTheoryLib.Examples.DoubleOrNothing.average_le, GameTheoryLib.Examples.DoubleOrNothing.growthFactor_all_in, GameTheoryLib.Examples.DoubleOrNothing.isLogOptimal_iff_eq_coin, GameTheoryLib.Examples.DoubleOrNothing.one_lt_growthFactor, GameTheoryLib.Examples.SuspiciousReading.isEquilibrium_iff_eq}
+  \leanok
+  \uses{thm:redundancy-capacity, thm:proportional-betting, thm:inspection}
+  \begin{enumerate}
+    \item \emph{Two sources~\cite[Example~13.1.1]{CoverThomas2006}.} For the laws $(1 - a, a, 0)$ and
+          $(0, a, 1 - a)$ with $0 < a < 1$, the best guarantee for the redundancy is $(1 - a) \log 2$.
+    \item \emph{Double or nothing.} A coin shows heads with probability $3/4$, and a correct bet is doubled.
+          To bet everything on heads maximizes the average wealth, but its growth factor is zero. The only
+          log-optimal split puts $3/4$ on heads, and its growth factor is greater than one.
+    \item \emph{A suspicious reading.} A reading is suspicious with probability $1/4$ for legal behavior and
+          $3/4$ for the only violation. Let $a = 1/2$, $b = 2$, $e = 1/4$ and $h = 1$. In the only equilibrium,
+          half of the suspicious readings and none of the others lead to an alarm, and $q = 1/7$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  In~(1), both laws have the relative entropy $(1 - a) \log 2$ to their equal mixture. In~(2), the fourth power of
+  the growth factor is $27/16$. In~(3), a threshold other than $3$ would lead to no alarm, or to an alarm for
+  every suspicious reading, and the inspectee would not be indifferent.
 \end{proof}

@@ -481,6 +481,27 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.ae_tendsto_infDist_of_isInertialMatching
 #print axioms GameTheoryLib.Examples.PenniesMatching.ae_tendsto_weights
 
+-- Phase 5N · Games from information theory and statistics
+#print axioms GameTheoryLib.forall_informationGain_le_iff
+#print axioms GameTheoryLib.isSaddlePoint_redundancyGame
+#print axioms GameTheoryLib.exists_isSaddlePoint_redundancyGame
+#print axioms GameTheoryLib.isGLB_redundancy
+#print axioms GameTheoryLib.isLogOptimal_iff
+#print axioms GameTheoryLib.exists_isLogOptimal
+#print axioms GameTheoryLib.tendsto_log_prod_wealth_div
+#print axioms GameTheoryLib.isLogOptimal_raceReturn_iff
+#print axioms GameTheoryLib.isSaddlePoint_bookmakerGame
+#print axioms GameTheoryLib.log_growthFactor_signal_sub
+#print axioms GameTheoryLib.isSaddlePoint_investmentContest
+#print axioms GameTheoryLib.IsLikelihoodRatioTest.alarmProbability_le
+#print axioms GameTheoryLib.exists_isLikelihoodRatioTest
+#print axioms GameTheoryLib.exists_isLikelihoodRatioTest_of_forall_le
+#print axioms GameTheoryLib.exists_isSaddlePoint_nondetectionGame
+#print axioms GameTheoryLib.InspectionPayoffs.isEquilibrium_iff
+#print axioms GameTheoryLib.InspectionPayoffs.IsEquilibrium.exists_violationProbability_eq
+#print axioms GameTheoryLib.InspectionPayoffs.IsEquilibrium.isSaddlePoint_nondetectionGame
+#print axioms GameTheoryLib.InspectionPayoffs.exists_isEquilibrium
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff
@@ -923,6 +944,11 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.UnsharedNews.expectedSenderPayoff_le_senderValue
 #print axioms GameTheoryLib.Examples.BiasedAdvice.isCheapTalkEquilibrium_advice
 #print axioms GameTheoryLib.Examples.BiasedAdvice.not_isCheapTalkEquilibrium_of_reveals
+#print axioms GameTheoryLib.Examples.TwoSources.isGLB_redundancy_source
+#print axioms GameTheoryLib.Examples.DoubleOrNothing.average_le
+#print axioms GameTheoryLib.Examples.DoubleOrNothing.growthFactor_all_in
+#print axioms GameTheoryLib.Examples.DoubleOrNothing.one_lt_growthFactor
+#print axioms GameTheoryLib.Examples.SuspiciousReading.isEquilibrium_iff_eq
 
 -- Headline worked examples · Repeated
 #print axioms GameTheoryLib.Examples.CournotCollusion.collusion_iff

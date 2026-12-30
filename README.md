@@ -147,7 +147,9 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
 - **[Information](GameTheoryLib/Information.lean)**:
   static decentralized teams with Radner optimality and statistical experiments
   with Blackwell garbling comparison for Bayes and minimax risk, and its converse,
-  and Bayesian games with their equilibria, existence and relation to correlated equilibria.
+  Bayesian games with their equilibria, existence and relation to correlated equilibria,
+  and games from information theory and statistics: compression against nature, investment,
+  tests against a strategic violator, and inspection games.
 - **[Repeated](GameTheoryLib/Repeated.lean)** (including
   [Discounted](GameTheoryLib/Repeated/Discounted.lean),
   [PublicMonitoring](GameTheoryLib/Repeated/PublicMonitoring.lean),

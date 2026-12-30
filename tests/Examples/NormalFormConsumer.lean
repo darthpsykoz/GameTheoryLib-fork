@@ -609,6 +609,17 @@ example (x : Icc (0 : ℝ) 1) (hx : SolvesVI (Icc 0 1) field x) : (x : ℝ) = 0 
 
 end SquareRootLoss
 
+section TwoMistakes
+
+-- With three players, an equilibrium without weakly dominated strategies need not be perfect.
+example : ∃ μ, TwoMistakes.game.mixedExtension.IsNashEquilibrium μ ∧
+    (∀ i p, ¬ TwoMistakes.game.mixedExtension.WeaklyDominates (fun _ => Set.univ) i p (μ i)) ∧
+    ¬ TwoMistakes.game.IsPerfectEquilibrium μ :=
+  ⟨_, TwoMistakes.isNashEquilibrium, TwoMistakes.not_weaklyDominates,
+    TwoMistakes.not_isPerfectEquilibrium⟩
+
+end TwoMistakes
+
 section TwoRouteAndMinimax
 
 example : TwoRoute.network.rosenthalPotential (fun i => i) -

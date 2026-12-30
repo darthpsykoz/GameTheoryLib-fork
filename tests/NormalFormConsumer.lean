@@ -665,6 +665,32 @@ example {μ : G.mixedExtension.Profile} (h : G.IsPerfectEquilibrium μ) {i : N}
       G.payoff (StrategicGame.deviate σ i b) i) : (μ i).weights a = 0 :=
   h.weights_eq_zero (.single b) (by simpa using hle) (by simpa using hlt)
 
+-- If a strategy is never worse than the one in a perfect equilibrium, then it is never better.
+example {μ : G.mixedExtension.Profile} (h : G.IsPerfectEquilibrium μ) {i : N}
+    {p : MixedStrategy (G.strategy i)}
+    (hle : ∀ σ : G.Profile,
+      ((μ i).iConvexComb fun a => G.payoff (StrategicGame.deviate σ i a) i) ≤
+        p.iConvexComb fun a => G.payoff (StrategicGame.deviate σ i a) i) (σ : G.Profile) :
+    (p.iConvexComb fun a => G.payoff (StrategicGame.deviate σ i a) i) =
+      (μ i).iConvexComb fun a => G.payoff (StrategicGame.deviate σ i a) i := by
+  by_contra hne
+  exact h.not_weaklyDominates i p (StrategicGame.weaklyDominates_mixedExtension_iff.2
+    ⟨hle, σ, lt_of_le_of_ne (hle σ) (Ne.symm hne)⟩)
+
+-- With two players, it is enough to check each strategy of a Nash equilibrium on its own.
+example {A B : Type} [Finite A] [Finite B] {G : TwoPlayerGame A B ℝ}
+    {μ ν : G.toStrategicGame.mixedExtension.Profile} (hμ : G.toStrategicGame.IsPerfectEquilibrium μ)
+    (hν : G.toStrategicGame.IsPerfectEquilibrium ν)
+    (h : G.toStrategicGame.mixedExtension.IsNashEquilibrium (StrategicGame.deviate μ .row (ν .row))) :
+    G.toStrategicGame.IsPerfectEquilibrium (StrategicGame.deviate μ .row (ν .row)) := by
+  refine TwoPlayerGame.isPerfectEquilibrium_iff.2 ⟨h, fun i p => ?_⟩
+  have (j : TwoPlayer) : Finite (G.toStrategicGame.strategy j) := by
+    cases j
+    exacts [‹Finite A›, ‹Finite B›]
+  cases i
+  · simpa using hν.not_weaklyDominates .row p
+  · simpa [StrategicGame.deviate] using hμ.not_weaklyDominates .col p
+
 end Refinements
 
 section EliminationOrders

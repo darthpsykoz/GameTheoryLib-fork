@@ -580,6 +580,14 @@ example {a : Fin 3 → (Fin 2 → ℚ) →ₗ[ℚ] ℚ} {b : (Fin 2 → ℚ) →
     ∃ x, (∀ i, 0 ≤ a i x) ∧ b x < 0 := by
   simpa using mt forall_nonneg_iff_exists_eq_sum_smul.mp h
 
+-- If no nonnegative mix of columns is better than zero in some row and nowhere worse, then positive
+-- weights for the rows exist for which no column is better than zero on average.
+example {m n : Type*} [Fintype m] [Fintype n] {A : Matrix m n ℝ}
+    (h : ∀ x, 0 ≤ x → 0 ≤ Matrix.mulVec A x → Matrix.mulVec A x = 0) (j : n) :
+    ∃ y : m → ℝ, (∀ i, 0 < y i) ∧ ∑ i, y i * A i j ≤ 0 :=
+  let ⟨y, hy, hA⟩ := forall_mulVec_eq_zero_iff_exists_pos.1 h
+  ⟨y, hy, hA j⟩
+
 end LinearPrograms
 
 section MarkovLimits

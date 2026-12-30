@@ -43,6 +43,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.not_exists_forall_le_iff
 #print axioms GameTheoryLib.MathlibExtras.forall_le_iff_exists_sum_smul_eq
 #print axioms GameTheoryLib.MathlibExtras.exists_dotProduct_eq_dotProduct
+#print axioms GameTheoryLib.MathlibExtras.forall_mulVec_eq_zero_iff_exists_pos
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_slater
 #print axioms GameTheoryLib.MathlibExtras.isGreatest_sInf_of_slater
 #print axioms GameTheoryLib.MathlibExtras.isMinOn_iff_exists_isSaddlePointOn
@@ -60,7 +61,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint
 #print axioms GameTheoryLib.ZeroSumGame.mixed_minimax
 
--- Phase 2 · Static non-zero-sum games (2A–2M)
+-- Phase 2 · Static non-zero-sum games (2A–2N)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -170,6 +171,9 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_of_eliminatesWeakly
 #print axioms GameTheoryLib.StrategicGame.survives_of_bestReplyPath
 #print axioms GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_eq_of_bestReplyPath
+#print axioms GameTheoryLib.StrategicGame.exists_pos_belief_of_not_weaklyDominates
+#print axioms GameTheoryLib.StrategicGame.IsPerfectEquilibrium.not_weaklyDominates
+#print axioms GameTheoryLib.TwoPlayerGame.isPerfectEquilibrium_iff
 #print axioms GameTheoryLib.StrategicGame.isBestResponse_mixedExtension_iff
 #print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_mixedExtension_iff
 #print axioms GameTheoryLib.MathlibExtras.isPenrose_pinv
@@ -922,6 +926,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.NothingToLose.isNashEquilibrium_refuse
 #print axioms GameTheoryLib.Examples.NothingToLose.isPerfectEquilibrium_iff_eq
 #print axioms GameTheoryLib.Examples.WeakDominance.not_unique_weakEliminationResult
+#print axioms GameTheoryLib.Examples.TwoMistakes.not_weaklyDominates
+#print axioms GameTheoryLib.Examples.TwoMistakes.not_isPerfectEquilibrium
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.isWeightedPotential
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.not_isExactPotentialGame
 #print axioms GameTheoryLib.Examples.PotentialClasses.dilemma_not_isExactPotentialGame

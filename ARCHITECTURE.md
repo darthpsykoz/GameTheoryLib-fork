@@ -148,6 +148,7 @@ GameTheoryLib/
 │   ├── StandardBestResponse.lean         unique equilibria & convergence for standard best responses
 │   ├── Supermodular.lean                 greatest & least pure equilibria, two-player submodular games
 │   ├── ConcaveVI.lean                    Hilbert-space concave games & variational inequalities
+│   ├── Undominated.lean                  perfect equilibria of two-player games
 │   ├── VariationalStability.lean         stable sets, Nash equilibria & concave potentials
 │   ├── Potential.lean                  (umbrella)
 │   ├── Potential/                        potential and congestion games (Phases 2A, 2E–2H, 8C)
@@ -511,6 +512,7 @@ Active module flow:
   NormalForm/TwoPlayer ──► NormalForm/Supermodular
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
+  MathlibExtras/LinearProgramming + NormalForm/{EliminationOrder, Perfect} ──► NormalForm/Undominated
   NormalForm/{Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
   MathlibExtras/VariationalInequality + MeanField/Flow ──► MeanField/Variational
   MathlibExtras/MonotoneVI + MeanField/Variational ──► MeanField/Monotone

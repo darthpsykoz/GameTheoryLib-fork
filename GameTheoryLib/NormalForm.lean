@@ -21,6 +21,7 @@ public import GameTheoryLib.NormalForm.Stackelberg
 public import GameTheoryLib.NormalForm.StandardBestResponse
 public import GameTheoryLib.NormalForm.Supermodular
 public import GameTheoryLib.NormalForm.TwoPlayer
+public import GameTheoryLib.NormalForm.Undominated
 public import GameTheoryLib.NormalForm.VariationalStability
 public import GameTheoryLib.NormalForm.ZeroSum
 

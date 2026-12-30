@@ -658,6 +658,22 @@ example : game.IsOrdinalPotentialGame ℝ ∧ ¬ ∃ σ, game.IsApproxNashEquili
 
 end UnboundedPotential
 
+section WeakDominance
+
+-- For strict dominance, the order does not matter in this game, as in any finite game.
+example {D E : ∀ i, Set (WeakDominance.game.strategy i)}
+    (hD : WeakDominance.game.IsStrictEliminationResult D)
+    (hE : WeakDominance.game.IsStrictEliminationResult E) : D = E := by
+  have (i : Fin 2) : Finite (WeakDominance.game.strategy i) := inferInstanceAs (Finite (Fin 3))
+  have (i : Fin 2) : Nonempty (WeakDominance.game.strategy i) := inferInstanceAs (Nonempty (Fin 3))
+  exact hD.unique hE
+
+example : ∃ D E, WeakDominance.game.IsWeakEliminationResult D ∧
+    WeakDominance.game.IsWeakEliminationResult E ∧ D ≠ E :=
+  WeakDominance.not_unique_weakEliminationResult
+
+end WeakDominance
+
 section WeightedPrisonersDilemma
 
 open Examples.PotentialPrisonersDilemma Examples.WeightedPrisonersDilemma

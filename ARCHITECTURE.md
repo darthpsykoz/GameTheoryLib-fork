@@ -137,6 +137,7 @@ GameTheoryLib/
 │   ├── ContinuousGames.lean              mixed equilibria of continuous games
 │   ├── Correlated.lean                   departure functions, CE, CCE, product laws & perturbations
 │   ├── Dominance.lean                    strict dominance, IESDS, dominance-solvable uniqueness
+│   ├── EliminationOrder.lean             orders of elimination & paths of best replies
 │   ├── Existence.lean                    Nash equilibria of concave games & finite games
 │   ├── Improvement.lean                  Improves, maximal paths, existence & Nash ↔ no improvement
 │   ├── Pareto.lean                       Pareto dominance, existence & payoff-sum maximizers
@@ -505,6 +506,7 @@ Active module flow:
   NormalForm/ConcaveVI ──► NormalForm/VariationalStability
   MathlibExtras/StandardFunction + NormalForm/Basic ──► NormalForm/StandardBestResponse
   NormalForm/TwoPlayer ──► NormalForm/Supermodular
+  NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
   NormalForm/{Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
   MathlibExtras/VariationalInequality + MeanField/Flow ──► MeanField/Variational

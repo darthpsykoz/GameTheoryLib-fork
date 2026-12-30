@@ -60,7 +60,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint
 #print axioms GameTheoryLib.ZeroSumGame.mixed_minimax
 
--- Phase 2 · Static non-zero-sum games (2A–2L)
+-- Phase 2 · Static non-zero-sum games (2A–2M)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -163,6 +163,13 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.IsNashEquilibrium.isPerfectEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsPerfectEquilibrium.weights_eq_zero
 #print axioms GameTheoryLib.StrategicGame.exists_isPerfectEquilibrium
+#print axioms GameTheoryLib.StrategicGame.exists_survives_subset
+#print axioms GameTheoryLib.StrategicGame.IsStrictEliminationResult.eq_survives
+#print axioms GameTheoryLib.StrategicGame.IsStrictEliminationResult.unique
+#print axioms GameTheoryLib.StrategicGame.isStrictEliminationResult_survives
+#print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_of_eliminatesWeakly
+#print axioms GameTheoryLib.StrategicGame.survives_of_bestReplyPath
+#print axioms GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_eq_of_bestReplyPath
 #print axioms GameTheoryLib.StrategicGame.isBestResponse_mixedExtension_iff
 #print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_mixedExtension_iff
 #print axioms GameTheoryLib.MathlibExtras.isPenrose_pinv
@@ -910,6 +917,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CorrelatedOpponents.same_notMem_rationalizable
 #print axioms GameTheoryLib.Examples.NothingToLose.isNashEquilibrium_refuse
 #print axioms GameTheoryLib.Examples.NothingToLose.isPerfectEquilibrium_iff_eq
+#print axioms GameTheoryLib.Examples.WeakDominance.not_unique_weakEliminationResult
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.isWeightedPotential
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.not_isExactPotentialGame
 #print axioms GameTheoryLib.Examples.PotentialClasses.dilemma_not_isExactPotentialGame

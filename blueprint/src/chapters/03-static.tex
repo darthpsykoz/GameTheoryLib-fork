@@ -62,6 +62,8 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{Rationalizable strategies and perfect equilibria:}
         \leanmod{GameTheoryLib.NormalForm.Rationalizable},
         \leanmod{GameTheoryLib.NormalForm.Perfect}.
+  \item \textbf{The order of elimination:}
+        \leanmod{GameTheoryLib.NormalForm.EliminationOrder}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -2672,4 +2674,97 @@ Selten~\cite{Selten1975}. We follow~\cite[\S\S5.4, 5.8 and 7.3]{MaschlerSolanZam
   \leanok
   \uses{thm:perfect-equilibrium}
   To refuse is weakly dominated, so it is not used in a perfect equilibrium. A perfect equilibrium exists.
+\end{proof}
+
+\section{The order of elimination}
+
+\begin{definition}[Orders of elimination]
+  \label{def:elimination-order}
+  \lean{GameTheoryLib.StrategicGame.WeaklyDominates, GameTheoryLib.StrategicGame.EliminatesStrictly, GameTheoryLib.StrategicGame.EliminatesWeakly, GameTheoryLib.StrategicGame.IsStrictEliminationResult, GameTheoryLib.StrategicGame.IsWeakEliminationResult}
+  \leanok
+  \uses{def:strategic-game, def:dominance-solvable}
+  Let $D_i \subseteq A_i$ be the actions that are left. In one \emph{step}, some of the actions in the sets $D_i$ that are strictly
+  dominated by an action in $D_i$ are removed. The game is then restricted to the actions that remain. A \emph{result} is reached
+  after finitely many steps, if no action is dominated any more. In the same way, one can remove \emph{weakly} dominated actions:
+  $b$ weakly dominates $a$ if $b$ is never worse against the actions that are left, and better at least
+  once~\cite[Definition~4.12]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[The order does not matter for strict dominance]
+  \label{thm:elimination-order}
+  \lean{GameTheoryLib.StrategicGame.reflTransGen_survives, GameTheoryLib.StrategicGame.exists_survives_subset, GameTheoryLib.StrategicGame.IsStrictEliminationResult.eq_survives, GameTheoryLib.StrategicGame.IsStrictEliminationResult.unique, GameTheoryLib.StrategicGame.exists_forall_survives, GameTheoryLib.StrategicGame.isStrictEliminationResult_survives}
+  \leanok
+  \uses{def:elimination-order}
+  Let every player have finitely many actions, and at least one. Every result of the elimination of strictly dominated actions
+  consists of the actions that survive all rounds of simultaneous elimination. So all results are
+  equal~\cite[Exercise~4.10]{MaschlerSolanZamir2020}. If there are finitely many players, a result exists.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $D$ be what is left after some steps. Every action outside $D_i$ is strictly worse against $D$ than some action in $D_i$, because
+  dominance is transitive and each $D_i$ is finite and not empty. Let $D$ be a result. If $D$ is contained in the survivors of round
+  $n$, then no action in $D$ is removed in the next round: otherwise, it would be dominated against $D$ by an action in $D$. For the
+  other inclusion, the same argument shows by induction that the survivors of $n$ rounds are contained in what is left after
+  $n$ steps.
+\end{proof}
+
+\begin{theorem}[Weak dominance creates no equilibria]
+  \label{thm:weak-elimination-nash}
+  \lean{GameTheoryLib.StrategicGame.isNashEquilibrium_of_eliminatesWeakly}
+  \leanok
+  \uses{def:elimination-order, def:nash-eq}
+  Let every player have finitely many actions. After some steps of the elimination of weakly dominated actions, every pure Nash
+  equilibrium of the restricted game is an equilibrium of the whole
+  game~\cite[Theorem~4.32 and Corollary~4.33]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In each step, a removed action is weakly dominated by an action that stays. So a deviation to a removed action is not
+  better than a deviation to an action that stays.
+\end{proof}
+
+\begin{proposition}[The order matters for weak dominance]
+  \label{prop:weak-dominance-order}
+  \lean{GameTheoryLib.Examples.WeakDominance.isWeakEliminationResult_ML, GameTheoryLib.Examples.WeakDominance.isWeakEliminationResult_MR, GameTheoryLib.Examples.WeakDominance.not_unique_weakEliminationResult}
+  \leanok
+  \uses{def:elimination-order}
+  In the game
+  \begin{center}
+  \begin{tabular}{l|ccc}
+    \hline
+     & $L$ & $C$ & $R$ \\
+    \hline
+    $T$ & $(1, 2)$ & $(2, 3)$ & $(0, 3)$ \\
+    $M$ & $(2, 2)$ & $(2, 1)$ & $(3, 2)$ \\
+    $B$ & $(2, 1)$ & $(0, 0)$ & $(1, 0)$ \\
+    \hline
+  \end{tabular}
+  \end{center}
+  one order of the elimination of weakly dominated actions leaves only $(M, L)$, and another order leaves only
+  $(M, R)$~\cite[Example~4.16]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Remove $T$, $R$, $B$ and $C$ in this order, or $B$, $L$, $C$ and $T$.
+\end{proof}
+
+\begin{theorem}[Best replies find the equilibrium]
+  \label{thm:best-reply-path}
+  \lean{GameTheoryLib.StrategicGame.survives_of_bestReplyPath, GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_eq_of_bestReplyPath}
+  \leanok
+  \uses{def:dominance-solvable, def:nash-eq}
+  Let finitely many players with finitely many actions take turns, where each player changes to a best reply to the present
+  profile. Let everybody have infinitely many turns. If the game is dominance-solvable, then the profile is equal to the Nash
+  equilibrium from some time on.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:best-reply-survives, thm:elimination-order}
+  If all actions survive round $n$ from some time on, then by Lemma~\ref{lem:best-reply-survives} the action of a player survives
+  round $n + 1$ after the next turn. When everybody had a turn, this is true for all players. After finitely many rounds, only one
+  profile is left.
 \end{proof}

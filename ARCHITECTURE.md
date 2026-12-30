@@ -188,7 +188,7 @@ GameTheoryLib/
 │
 ├── Dynamic.lean                        (umbrella)
 ├── Dynamic/                            state-space multi-stage & control games
-│   ├── AlternatingOffers.lean            bargaining with alternating offers (Phase 3G)
+│   ├── AlternatingOffers.lean            bargaining with alternating offers (Phase 3L)
 │   ├── Defs.lean                         DynamicGame, History, JointRule, trajectory, totalCost, costToGo
 │   ├── Observation.lean                  causal observations, policies & refinement decoders
 │   ├── Invariance.lean                   stationary controlledPre, IsControlledInvariant, safetySet, reachSet (`Invariance` ns)

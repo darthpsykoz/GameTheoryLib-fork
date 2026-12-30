@@ -292,7 +292,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumDifferentialLQGame.eventually_exists_isFeedbackSaddle
 #print axioms GameTheoryLib.ZeroSumDifferentialLQGame.eventually_exists_attenuation
 
--- Phase 3 · Bargaining with alternating offers (3G)
+-- Phase 3 · Bargaining with alternating offers (3L)
 #print axioms GameTheoryLib.AlternatingOffers.isSubgamePerfect_iff
 #print axioms GameTheoryLib.AlternatingOffers.value_equilibrium
 #print axioms GameTheoryLib.AlternatingOffers.tendsto_proposerShare

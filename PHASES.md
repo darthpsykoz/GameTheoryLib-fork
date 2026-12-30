@@ -15,7 +15,7 @@ proved results.
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2L | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
-| [3. Dynamic games & information](#3-dynamic-games) | 3A–3G | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
+| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
@@ -892,7 +892,7 @@ opposite directions. The value at time $t$ and position $x$ is $2x^2/(3-t)$.
 [Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[BO99]` §§5.3, 5.5.2, 6.5.1 and 6.5.2
 and `[BB95]` §§4.2.2, 4.3.1 and 4.5.2. Historical: `[Isa65]`.
 
-### 3G Bargaining with alternating offers
+### 3L Bargaining with alternating offers
 
 - [x] **Predict the agreement when players make offers in turn.** Two players share one unit. If an
   [offer](GameTheoryLib/Dynamic/AlternatingOffers.lean) is rejected, the other player makes the next one, and
@@ -907,7 +907,7 @@ and `[BB95]` §§4.2.2, 4.3.1 and 4.5.2. Historical: `[Isa65]`.
 with quick offers, their shares tend to the Nash bargaining solution of [8G](#8g-bargaining), which is one half
 for each.
 
-**Plan & Read.** [Implementation notes](plans/3G.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
+**Plan & Read.** [Implementation notes](plans/3L.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
 [Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[BOR92]` §§2.1–2.3. Historical: `[Rub82]`
 and `[SS84]`.
 

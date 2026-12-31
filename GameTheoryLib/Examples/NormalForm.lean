@@ -42,6 +42,7 @@ public import GameTheoryLib.Examples.NormalForm.QuadraticSaddle
 public import GameTheoryLib.Examples.NormalForm.SecondBest
 public import GameTheoryLib.Examples.NormalForm.SensorAndIntruder
 public import GameTheoryLib.Examples.NormalForm.SharedRelays
+public import GameTheoryLib.Examples.NormalForm.SixStations
 public import GameTheoryLib.Examples.NormalForm.SquareRootLoss
 public import GameTheoryLib.Examples.NormalForm.Stackelberg
 public import GameTheoryLib.Examples.NormalForm.StatusQuo

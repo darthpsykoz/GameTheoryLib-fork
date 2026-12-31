@@ -923,3 +923,13 @@ example {t : ℝ} (ht : 0 < t) :
   (exists_isPriceEquilibrium_symmetric_iff ht (by norm_num) (by norm_num)).2 le_rfl
 
 end LocationGame
+
+section PlacesOnLine
+
+-- With seven sellers there is an equilibrium, and nobody is there with more than one other seller.
+example : ∃ x : Fin 7 → Set.Icc (0 : ℝ) 1, (placesGame (Fin 7)).IsNashEquilibrium x ∧
+    ∀ i, Finset.card {j | (x j : ℝ) = x i} ≤ 2 := by
+  obtain ⟨x, hx⟩ := (exists_isNashEquilibrium_places_iff 7).2 (by decide)
+  exact ⟨x, hx, ((isNashEquilibrium_placesGame_iff x).1 hx).card_le_two fun j => (x j).2⟩
+
+end PlacesOnLine

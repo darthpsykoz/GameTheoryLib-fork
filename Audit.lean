@@ -95,7 +95,7 @@ run_cmd do
 #print axioms GameTheoryLib.nonempty_iInter_of_convex_iUnion
 #print axioms GameTheoryLib.existsUnique_infDist_eq
 
--- Phase 2 · Static non-zero-sum games (2A–2Z)
+-- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -1309,6 +1309,19 @@ run_cmd do
 #print axioms GameTheoryLib.profit_lt_of_nearer
 #print axioms GameTheoryLib.Examples.TwoStations.no_linear_prices_at_thirds
 #print axioms GameTheoryLib.Examples.TwoStations.undercut_at_thirds
+
+-- Many sellers who only choose a place (2AA)
+#print axioms GameTheoryLib.isNashEquilibrium_placesGame_iff
+#print axioms GameTheoryLib.IsBalanced.card_le_two
+#print axioms GameTheoryLib.IsBalanced.share_le_two_mul
+#print axioms GameTheoryLib.isNashEquilibrium_two_iff
+#print axioms GameTheoryLib.not_isNashEquilibrium_three
+#print axioms GameTheoryLib.isNashEquilibrium_four_iff
+#print axioms GameTheoryLib.isNashEquilibrium_five_iff
+#print axioms GameTheoryLib.exists_isNashEquilibrium_places_iff
+#print axioms GameTheoryLib.Examples.SixStations.isNashEquilibrium_six
+#print axioms GameTheoryLib.Examples.SixStations.conditions_not_enough
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

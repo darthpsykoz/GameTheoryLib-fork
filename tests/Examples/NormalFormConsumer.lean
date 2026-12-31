@@ -444,6 +444,16 @@ example : ¬ ∃ p q, IsPriceEquilibrium (marketShare (fun d => 1 * d) (1 / 3) (
 
 end TwoStations
 
+section SixStations
+
+-- Two different equilibria for six stations.
+example : IsBalanced (SixStations.places (1 / 8) (3 * (1 / 8))) ∧
+    IsBalanced (SixStations.places (1 / 7) (3 * (1 / 7))) :=
+  ⟨SixStations.isBalanced_six le_rfl (by norm_num),
+    SixStations.isBalanced_six (by norm_num) (by norm_num)⟩
+
+end SixStations
+
 section InfiniteLine
 
 -- Neighbours who prefer to agree have an exact potential, although it is not the sum over all pairs.

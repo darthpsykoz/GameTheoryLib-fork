@@ -11,4 +11,6 @@ Follow `[Kann92]`, §8, pages 386–387: the strong `ε`-core and Theorem 8.2 (S
 **Differences from the source.** In the source, the concave function is a mean of $m+1$ values of the utility at each point, for $m$ goods. We only need this at the average of the goods, and for any finite number of bundles. The source asks for a utility that is differentiable along all rays from zero.
 We only need this at the bundles that are used. The worth of a coalition is a supremum, as in [8AL](8AL.md). In (7.7) and (7.8), a bundle can contain goods that nobody owns, and each player has an own bundle. Our bundles belong to the types.
 
-Not covered: the converse of Shapley and Shubik (1976), which says that each core payoff of a totally balanced game comes from prices in its direct market, and the approximate cores with a cost for each unit of goods.
+The converse of Shapley and Shubik (1976), which says that each core payoff of a totally balanced game comes from prices in its direct market, is in [8AP](8AP.md).
+
+Not covered: the approximate cores with a cost for each unit of goods.

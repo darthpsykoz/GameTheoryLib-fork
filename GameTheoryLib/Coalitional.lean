@@ -20,6 +20,7 @@ public import GameTheoryLib.Coalitional.Core
 public import GameTheoryLib.Coalitional.CoreAxioms
 public import GameTheoryLib.Coalitional.CostSharing
 public import GameTheoryLib.Coalitional.Defs
+public import GameTheoryLib.Coalitional.DirectMarket
 public import GameTheoryLib.Coalitional.Dividend
 public import GameTheoryLib.Coalitional.Domination
 public import GameTheoryLib.Coalitional.Dual

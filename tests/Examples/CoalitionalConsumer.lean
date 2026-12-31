@@ -490,3 +490,12 @@ example : ¬ ∀ G : CoalitionalGame (Fin 5) ℝ, G.core.Nonempty → G.shapleyV
     CoalitionalGame.isMonotoneInMarginals_shapleyValue.isCoalitionallyMonotone
 
 end Windfall
+
+section OnePrice
+
+-- Equal shares are not stable here, because the first player can make `4` alone.
+example : ![3, 3] ∉ OnePrice.market.game.core := by
+  rw [OnePrice.mem_core_iff]
+  norm_num
+
+end OnePrice

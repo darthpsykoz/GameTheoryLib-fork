@@ -978,3 +978,14 @@ example {K L : Type*} [Fintype K] [DecidableEq K] [Fintype L] (m : LargeMarket K
   simpa using h.mem_core k
 
 end StrongEpsilonCore
+
+section DirectMarket
+
+-- Convex games have a core, so their core vectors are wages in the direct market.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : CoalitionalGame N ℝ} (h : G.IsConvex)
+    (a : N → ℝ) : a ∈ G.core ↔ ∃ p x, G.directMarket.IsCompetitive p x ∧
+      G.directMarket.payoff p x = a := by
+  rw [← CoalitionalGame.competitivePayoffs_directMarket h.isTotallyBalanced.core_nonempty]
+  rfl
+
+end DirectMarket

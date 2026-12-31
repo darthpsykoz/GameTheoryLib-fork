@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8M | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8N | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2238,6 +2238,28 @@ it always is.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8m-how-much-is-missing-for-a-stable-split). `[MSZ20]` §18.4.1 and
 Exercises 18.31, 18.33 and 21.27, with a [correction](plans/MSZ20-errata.md#exercise-2127) (historical: `[MPS79]`, `[SS66]`).
+
+### 8N Assignment games
+
+- [x] **Match buyers and sellers.** In an [assignment game](GameTheoryLib/Coalitional/Assignment.lean), a buyer $i$ and a
+  seller $j$ can earn $a_{ij}$ together, and everybody can be in at most one pair. The core is not empty (`core_nonempty`), and
+  it is the set of solutions of a linear program (`mem_core_iff`). Each best matching fits to each payoff in the core
+  (`isStable_iff`). Assignment games are totally balanced, so they are [market games](#8i-market-games)
+  (`isTotallyBalanced_game`).
+- [x] **Compare the outcomes in the core.** The core is a lattice (`elim_max_min_mem_core`). One payoff in the core is the best
+  one for all buyers and the worst one for all sellers (`exists_isBuyerOptimal`). Another one is the opposite
+  (`exists_sellerOptimal`).
+- [x] **Find the prices.** At [competitive prices](GameTheoryLib/Coalitional/AssignmentPrices.lean), each buyer gets the best
+  offer, and unsold objects cost nothing. These prices are the payoffs of the sellers in the core (`isCompetitive_iff`).
+- [x] **Give buyers a reason to be honest.** In the best payoff for the buyers, each buyer gets the marginal contribution
+  (`IsBuyerOptimal.eq_sub`). So no buyer gains from a false report of the own values (`IsBuyerOptimal.sub_le`).
+
+**Example.** Three families want [three houses](GameTheoryLib/Examples/Coalitional/ThreeHouses.lean). The competitive prices lie
+between $1, 3, 0$ and $2, 5, 1$. All families like the second house most, but the family with the highest value for it gets
+another one.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8n-assignment-games). `[RS92]` §§3.4, 4 and 5.1 (historical: `[SS72]`,
+`[Leo83]`). For matchings without money, see [EconCSLib](https://github.com/gametheoryinlean/EconCSLib).
 
 ---
 

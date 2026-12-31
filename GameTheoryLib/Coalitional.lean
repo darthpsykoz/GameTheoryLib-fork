@@ -1,5 +1,7 @@
 module
 
+public import GameTheoryLib.Coalitional.Assignment
+public import GameTheoryLib.Coalitional.AssignmentPrices
 public import GameTheoryLib.Coalitional.Balanced
 public import GameTheoryLib.Coalitional.BalancedCover
 public import GameTheoryLib.Coalitional.Bankruptcy
@@ -31,6 +33,7 @@ public import GameTheoryLib.Coalitional.TotallyBalanced
 Games with transferable utility in coalitional form, their imputations, the core, domination, the
 Shapley value, its link to exact potential games, convex games, balanced games and covers, the least
 core, the nucleolus, bankruptcy problems, coalition structures, the bargaining set, reduced games,
-market games, flow games, and spanning tree games. Bargaining games, in which only all players
-together can reach an agreement, with the solutions of Nash and of Kalai and Smorodinsky.
+market games, assignment games, flow games, and spanning tree games. Bargaining games, in which only
+all players together can reach an agreement, with the solutions of Nash and of Kalai and
+Smorodinsky.
 -/

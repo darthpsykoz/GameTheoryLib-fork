@@ -415,6 +415,8 @@ GameTheoryLib/
 │   └── Variational.lean                  convex compact flow set & the variational inequality
 ├── Coalitional.lean                    (umbrella)
 ├── Coalitional/                        games with transferable utility
+│   ├── Assignment.lean                   pairs of buyers and sellers, the core & its best payoffs
+│   ├── AssignmentPrices.lean             competitive prices & marginal contributions
 │   ├── Balanced.lean                     balanced weights & the Bondareva–Shapley theorem
 │   ├── BalancedCover.lean                the smallest worths for a nonempty core
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
@@ -680,6 +682,7 @@ Active module flow:
   Coalitional/Kohlberg ──► Coalitional/ReducedGame
   Coalitional/Convex ──► Coalitional/TotallyBalanced
   Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market
+  MathlibExtras/LinearProgramming + Coalitional/TotallyBalanced ──► Coalitional/Assignment ──► Coalitional/AssignmentPrices
   MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
   Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
   Coalitional/Nucleolus ──► Coalitional/LeastCore

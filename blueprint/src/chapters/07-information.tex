@@ -40,7 +40,7 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Common knowledge (Phase~5O).}
         \leanmod{GameTheoryLib.Information.Knowledge} treats what players know about each other,
         and the agreement theorem.
-  \item \textbf{Search (Phase~5AP).}
+  \item \textbf{Search (Phases~5AP and~5AQ).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         and the prices in a market where buyers search.
 \end{itemize}
@@ -2262,4 +2262,58 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
 \begin{proof}
   \leanok
   The monopoly price for the cost $c$ is $(1 + c) / 2$. In the second case, $U(\frac{3}{5}) = \frac{2}{25}$, and only the sellers with the price $\frac{1}{2}$ offer more, with $U(\frac{1}{2}) = \frac{1}{8}$. So the expected gain is $\frac{1}{2} (\frac{1}{8} - \frac{2}{25}) = \frac{9}{400}$. Use part~(2) of Theorem~\ref{thm:search-market}.
+\end{proof}
+
+\section{Buyers who compare prices}
+
+\begin{definition}[Prices for buyers who see one or two prices]
+  \label{def:price-equilibrium}
+  \lean{GameTheoryLib.Search.sales, GameTheoryLib.Search.priceProfit, GameTheoryLib.Search.IsPriceEquilibrium, GameTheoryLib.Search.rankPrice, GameTheoryLib.Search.priceLaw}
+  \leanok
+  Equal sellers have the production cost $c$, and each buyer buys one unit and pays at most $v > c$. The share $q$ of the buyers sees one price, and the others see two and buy at the lower one. Let the prices have the law $\mu$. A seller with the price $p \le v$ earns $(p - c) (q + (1 - q) (2 \mu(p, \infty) + \mu\{p\}))$ for one buyer per seller, and nothing for $p > v$. The law $\mu$ is an \emph{equilibrium} if almost no seller earns more with another price.
+\end{definition}
+
+\begin{theorem}[The equilibrium prices]
+  \label{thm:price-equilibrium}
+  \lean{GameTheoryLib.Search.isPriceEquilibrium_one_iff, GameTheoryLib.Search.isPriceEquilibrium_zero_iff, GameTheoryLib.Search.measurable_rankPrice, GameTheoryLib.Search.isProbabilityMeasure_priceLaw, GameTheoryLib.Search.rankPrice_mem_Ioc, GameTheoryLib.Search.priceLaw_real_Ioi, GameTheoryLib.Search.isPriceEquilibrium_priceLaw, GameTheoryLib.Search.isPriceEquilibrium_iff, GameTheoryLib.Search.priceLaw_singleton}
+  \leanok
+  \uses{def:price-equilibrium}
+  \begin{enumerate}
+    \item For $q = 1$, the only equilibrium is that all sellers ask $v$.
+    \item For $q = 0$, the only equilibrium without prices below $c$ is that all sellers ask $c$.
+    \item For $0 < q < 1$, there is exactly one equilibrium. It is the law of $c + q (v - c) / (q + 2 (1 - q) u)$ for a uniform $u \in [0, 1]$. Each price has the probability zero~\cite[§3]{McMillanRothschild1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Part~(1) is direct. For~(2) and~(3), let the sellers earn something. If a price had a positive probability, then a slightly lower price would earn more. So prices close to the top almost only sell to buyers who see one price, and the profit is $q (v - c)$. For $q = 0$, this is a contradiction, so nobody asks more than $c$. For $q > 0$, let $S(p)$ be the share of the prices above $p$. Then $(p - c) (q + 2 (1 - q) S(p)) \le q (v - c)$ for all $p \in (c, v]$, with equality for almost all prices of the sellers. The bound for $S(p)$ falls in $p$, so there is equality whenever $S(p) < 1$. This gives $S$, and $S$ gives the law.
+\end{proof}
+
+\begin{definition}[The number of prices]
+  \label{def:sample-equilibrium}
+  \lean{GameTheoryLib.Search.lowest, GameTheoryLib.Search.expectedLowest, GameTheoryLib.Search.IsBestSampleSize, GameTheoryLib.Search.secondPriceGain, GameTheoryLib.Search.IsSampleEquilibrium}
+  \leanok
+  \uses{def:price-equilibrium}
+  Before the search, a buyer chooses a number of independent prices with the law $\mu$. The first one is free, and each other price costs $k$. The buyer then pays the lowest price. In an \emph{equilibrium}, $\mu$ is an equilibrium for the share $q$, one price is optimal for the buyers if $q > 0$, and two prices are optimal if $q < 1$. Optimal means that no other number of prices is better.
+\end{definition}
+
+\begin{theorem}[Equilibria with different prices]
+  \label{thm:sample-equilibrium}
+  \lean{GameTheoryLib.Search.expectedLowest_sub_antitone, GameTheoryLib.Search.expectedLowest_zero_sub_one, GameTheoryLib.Search.isBestSampleSize_zero_iff, GameTheoryLib.Search.isBestSampleSize_zero_and_one_iff, GameTheoryLib.Search.isSampleEquilibrium_monopoly, GameTheoryLib.Search.IsSampleEquilibrium.share_pos, GameTheoryLib.Search.spreadGain, GameTheoryLib.Search.integrable_priceLaw, GameTheoryLib.Search.secondPriceGain_priceLaw, GameTheoryLib.Search.isSampleEquilibrium_iff, GameTheoryLib.Search.exists_two_isSampleEquilibrium}
+  \leanok
+  \uses{def:sample-equilibrium}
+  \begin{enumerate}
+    \item Each new price helps less than the one before. So one price and two prices are both optimal if and only if the second price helps exactly $k$ on average.
+    \item For $k \ge 0$, it is an equilibrium that all sellers ask $v$ and all buyers see one price.
+    \item If $k > 0$ and no price is below $c$, then $q > 0$ in each equilibrium.
+    \item For $0 < q < 1$, the law $\mu$ is an equilibrium if and only if it is the law of Theorem~\ref{thm:price-equilibrium} and $(v - c) g(2 (1 - q) / q) = k$, where $g(a) = ((a + 2) \ln(1 + a) - 2 a) / a^2$.
+    \item If $0 < k \le (v - c) / 10$, then there are at least two equilibria with $0 < q < 1$~\cite[§3]{McMillanRothschild1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:price-equilibrium}
+  The gain from one more price is the mean of $\max(L - x, 0)$, where $L$ is the lowest price up to now and $x$ is a new price. It falls, because $L$ falls. This proves~(1). For~(2) and~(3), a second price does not help if all prices are equal. For~(4), write both prices with their ranks. The gain is a double integral, and its value is $(v - c) g(a)$. For~(5), we have $g(a) \le a$ and $g(t^2 - 1) \le 2 / (t - 1)$, and $g(3) = (10 \ln 2 - 6) / 9 > \frac{1}{10}$. So the equation $(v - c) g(a) = k$ has a solution below $3$ and a solution above $3$.
 \end{proof}

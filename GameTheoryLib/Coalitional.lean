@@ -27,6 +27,7 @@ public import GameTheoryLib.Coalitional.EqualTreatment
 public import GameTheoryLib.Coalitional.EqualityGame
 public import GameTheoryLib.Coalitional.ExchangeEconomy
 public import GameTheoryLib.Coalitional.Flow
+public import GameTheoryLib.Coalitional.HardToRig
 public import GameTheoryLib.Coalitional.HartMasColell
 public import GameTheoryLib.Coalitional.Influence
 public import GameTheoryLib.Coalitional.InfluenceBound

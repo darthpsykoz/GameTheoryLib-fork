@@ -836,6 +836,23 @@ example (G : CoinGame (Fin 2)) (h : G.best ∅ true = 1 / 4) : ∃ i, 1 / 2 ≤ 
 
 end EqualityGame
 
+section HardToRig
+
+open GameTheoryLib.Coalitional
+
+-- A thousand players can flip a coin such that no ten of them get more than `52 %` for an answer.
+example : ∃ G : CoinGame (Fin 1000), ∀ y (S : Finset (Fin 1000)), S.card = 10 →
+    G.best S y ≤ 52 / 100 := by
+  obtain ⟨G, hG⟩ := CoinGame.exists_best_le_two (Fin 1000)
+  refine ⟨G, fun y S hS => ((hG y).2 S (by simp [hS])).trans ?_⟩
+  norm_num [hS]
+
+-- If one player decides alone, then the election is not fair.
+example : (ElectionTree.node 0 (.leaf 0) (.leaf 1) : ElectionTree (Fin 2)).win {0} = 1 := by
+  norm_num [ElectionTree.win]
+
+end HardToRig
+
 section Influence
 
 open GameTheoryLib.Coalitional

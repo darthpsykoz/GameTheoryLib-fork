@@ -11,4 +11,6 @@ Follow `[Lin94]`, Example 4.6 (pages 1382–1383) and Example 4.7 (page 1384).
 **Differences from the source.** The source mentions that, by Ajtai and Linial, the influence is of the order $t/n$ for groups of the size $n/\log n$. Our bound has an additional factor $\log n$. So it shows that the chance goes to zero for groups that are much smaller than $n/\log n$. The lower bound for two players is for
 games in the standard form with coins.
 
-Not covered: the bound of Ajtai and Linial, the protocol of Alon and Naor (Proposition 4.2), protocols for other functions of two numbers, and more than two players in the equality game.
+Not covered: the bound of Ajtai and Linial, protocols for other functions of two numbers, and more than two players in the equality game.
+
+The protocol of Alon and Naor is in [8AN](8AN.md).

@@ -37,7 +37,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
-\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, and an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}. Games without transferable utility
+\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, and \leanmod{GameTheoryLib.Coalitional.LargeMarket}.
 
@@ -3309,6 +3309,61 @@ Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanm
 \begin{proof}
   \leanok
   Use induction on $s$. For the monotonicity, $f(s + 1, t) \le f(s, t) \le f(s + 1, t + 1)$, because both sides are averages. For~(3), let $\Phi(s, t)$ be the right side. If $\Phi(s, t) \ge 1$, then there is nothing to show. Otherwise, $t < \varepsilon (s + 1)$. With $(1 + \frac1s)^{1 - \varepsilon} \le 1 + \frac{1 - \varepsilon}{s}$, we get that the average of $\Phi(s - 1, t)$ and $\Phi(s - 1, t - 1)$ is at most $\Phi(s, t)$. For~(4), take $\varepsilon = \frac{1}{\log(s + 1)}$.
+\end{proof}
+
+\section{Elections that no small group can rig}
+
+\begin{definition}[Election trees]
+  \label{def:election-tree}
+  \lean{GameTheoryLib.Coalitional.ElectionTree, GameTheoryLib.Coalitional.ElectionTree.win, GameTheoryLib.Coalitional.ElectionTree.coin}
+  \leanok
+  \uses{def:coin-game}
+  An \emph{election} is a finite binary tree. At each inner node, one player flips a coin, and the coin selects the next node. Each leaf has the name of a player, the winner. For a group $S$, let $w_S$ be the value at the root if we take the larger value of the two next nodes at the nodes of $S$, and the average at all other nodes. The value of a leaf is one if the winner is in $S$, and zero otherwise. So $w_S$ is the largest probability that a member of $S$ wins. If the winner flips one more coin, then we get a coin-flipping game~\cite[\S4.3]{Linial1994}.
+\end{definition}
+
+\begin{lemma}[Elections and coins]
+  \label{lem:election-coin}
+  \lean{GameTheoryLib.Coalitional.ElectionTree.best_coin, GameTheoryLib.Coalitional.ElectionTree.win_empty}
+  \leanok
+  \uses{def:election-tree}
+  In the coin-flipping game of an election, the best probability of the group $S$ is $q_y(S) = \frac{1 + w_S}{2}$ for both answers $y$. Moreover, $w_\emptyset = 0$. So both answers have the probability $\frac12$ in the fair game.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Use induction on the tree.
+\end{proof}
+
+\begin{theorem}[Good elections]
+  \label{thm:good-elections}
+  \lean{GameTheoryLib.Coalitional.ElectionTree.exists_win_le_mul, GameTheoryLib.Coalitional.ElectionTree.exists_win_le}
+  \leanok
+  \uses{def:election-tree}
+  Let $\delta < \frac13$. There is a number $C$ such that for each finite nonempty set of $n$ players, there is an election with $w_S \le C \frac{|S|}{n}$ for all groups with $|S| \le \delta n$. If $0 < r < 1$ and $\frac{1 + 3 \delta}{2} \le r^2$, then $C = 2 + \frac{3}{8 (1 - r)}$ is enough. See~\cite[Theorem~4.6]{Linial1994}, which says this for the influence in a coin-flipping game and all $\delta < \frac12$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:election-coin}
+  Take a complete tree of depth $d$, in which the players at all nodes and leaves are chosen independently, with equal probabilities. Fix a group $S$, and let $\varepsilon = \frac{|S|}{n}$. Then $w_S$ is a random number. Let $m_d$ be its mean, and let $V_d$ be its variance. For $d = 0$, $m_0 = \varepsilon$ and $V_0 = \varepsilon (1 - \varepsilon) \le \frac14$. For depth $d + 1$, let $Y$ and $Z$ be the values of the two trees below the root. They are independent. With the probability $\varepsilon$, the new value is $\max(Y, Z)$, and otherwise it is $\frac{Y + Z}{2}$.
+
+  Since $(\max(Y, Z) - m_d)^2 \le (Y - m_d)^2 + (Z - m_d)^2$, we get $V_{d + 1} \le \frac{1 + 3 \varepsilon}{2} V_d$, and so $V_d \le \frac14 r^{2 d}$. Since $|Y - Z|$ has at most the mean $\sqrt{2 V_d}$, we get $m_{d + 1} \le m_d + \frac{3}{8} \varepsilon r^d$. So $m_d \le \varepsilon (1 + \frac{3}{8 (1 - r)})$ for all $d$.
+
+  For a large $d$, the sum of $n^2 V_d$ over all groups with $|S| \le \delta n$ is less than one. So there is a tree with $n^2 (w_S - m_d)^2 < 1$ for all these groups. For $S \ne \emptyset$, this gives $w_S \le m_d + \frac1n \le m_d + \varepsilon$. For $S = \emptyset$, use Lemma~\ref{lem:election-coin}.
+\end{proof}
+
+\begin{theorem}[Coins that no small group can change much]
+  \label{thm:hard-to-rig}
+  \lean{GameTheoryLib.Coalitional.CoinGame.exists_best_le, GameTheoryLib.Coalitional.CoinGame.exists_best_le_two}
+  \leanok
+  \uses{def:coin-game}
+  Let $\delta < \frac13$. There is a number $C$ such that for each finite nonempty set of $n$ players, there is a coin-flipping game with $q_y(\emptyset) = \frac12$ and $q_y(S) \le \frac12 + C \frac{|S|}{n}$ for both answers $y$ and all groups with $|S| \le \delta n$. For $\delta = \frac{1}{10}$, $C = 2$ is enough~\cite[Theorem~4.6]{Linial1994}. By Theorem~\ref{thm:coin-average}, the order $\frac{|S|}{n}$ cannot be better.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:good-elections, lem:election-coin}
+  Take the coin-flipping game of a good election. For $\delta = \frac{1}{10}$, use $r = 0.81$.
 \end{proof}
 
 \section{Market prices in large economies}

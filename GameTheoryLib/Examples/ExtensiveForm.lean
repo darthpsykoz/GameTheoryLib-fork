@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Examples.ExtensiveForm.Centipede
+public import GameTheoryLib.Examples.ExtensiveForm.ChannelVeto
 public import GameTheoryLib.Examples.ExtensiveForm.Committee
 public import GameTheoryLib.Examples.ExtensiveForm.EntryDeterrence
 public import GameTheoryLib.Examples.ExtensiveForm.HiddenEntry
@@ -14,6 +15,6 @@ public import GameTheoryLib.Examples.ExtensiveForm.UnwelcomeInformation
 
 Sequential entry deterrence, also with a hidden scale of the entry, three-move
 centipede, an imperfect-recall counterexample separating mixed and behavioral strategies, a
-sequential equilibrium that is not perfect, and rules in several steps for a committee and for King
-Solomon.
+sequential equilibrium that is not perfect, rules in several steps for a committee and for King
+Solomon, and users who strike out channels in turn.
 -/

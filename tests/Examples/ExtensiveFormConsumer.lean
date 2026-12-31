@@ -165,3 +165,14 @@ example : ∃ p : (solomonRules 2 1).Plan,
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1 _).1 rfl)
 
 end TwoMothers
+
+section ChannelVeto
+
+open GameTheoryLib.Examples.ChannelVeto
+
+-- User 3 values channel 0 least. No strong equilibrium leads to it, also if user 3 is the last one.
+example (p : (vetoRules [2, 0, 1, 3] (Finset.univ : Finset (Fin 5)) (by decide)).Plan)
+    (hp : SequentialRules.IsStrongEquilibrium value _ p) : SequentialRules.outcome _ p ≠ 0 :=
+  fun h => absurd ((exists_isStrongEquilibrium_iff (by decide) _ 0).1 ⟨p, hp, h⟩) (by decide)
+
+end ChannelVeto

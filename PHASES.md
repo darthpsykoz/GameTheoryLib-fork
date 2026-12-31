@@ -18,7 +18,7 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5V | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6H | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6I | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
@@ -2165,6 +2165,23 @@ are enough, and nobody pays in the end.
 
 **Plan & Read.** [Implementation notes](plans/6H.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
 [Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[Palf02]` §2.2.
+
+### 6I Voting by veto
+
+The voters strike out one option after another, in a fixed order. The last option wins. Nobody has ties.
+
+- [x] **Looking ahead reverses the order.** If all voters look ahead, then the outcome is the same as for
+  [sincere voters](GameTheoryLib/ExtensiveForm/VetoVoting.lean) in the reverse order (`isResult_vetoRules_iff`).
+- [x] **Working together.** The outcomes of the strong equilibria are exactly the options in the [veto core](GameTheoryLib/ExtensiveForm/VetoCore.lean)
+  (`exists_isStrongEquilibrium_iff`). The veto core is never empty (`vetoCore_nonempty`), and the order of the turns does not matter for it.
+- [x] **Who can win?** An option is in the veto core if and only if the voters can share the work of striking out all other options
+  (`mem_vetoCore_iff_exists_isVetoShare`), or if and only if it wins for sincere voters in some order (`mem_vetoCore_iff_exists_vetoLeaves`).
+
+**Example.** Four users [strike out channels](GameTheoryLib/Examples/ExtensiveForm/ChannelVeto.lean) until one of five channels is left. Sincere users and
+users who look ahead end with different channels. These two channels form the veto core.
+
+**Plan & Read.** [Implementation notes](plans/6I.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[Mou94]` §§3.3 and 4.2.
 
 ---
 

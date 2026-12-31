@@ -2312,6 +2312,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OnePrice.mem_core_iff
 #print axioms GameTheoryLib.Examples.OnePrice.competitivePayoffs_eq
 
+-- Many copies of the players in a market with money (8AQ)
+#print axioms GameTheoryLib.MathlibExtras.exists_forall_le_dotProduct
+#print axioms GameTheoryLib.Market.eq_of_copies
+#print axioms GameTheoryLib.Market.competitivePayoffs_nonempty
+#print axioms GameTheoryLib.Market.forall_mem_core_replicate_iff
+#print axioms GameTheoryLib.Examples.OnePrice.forall_mem_core_replicate_iff
+
 -- Random choices that small groups cannot rig (8AM)
 #print axioms GameTheoryLib.Coalitional.BatonGame.isGreatest_chance
 #print axioms GameTheoryLib.Coalitional.BatonGame.div_le_chance

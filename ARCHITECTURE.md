@@ -152,7 +152,7 @@ GameTheoryLib/
 │   ├── StdSimplexPMF.lean                PMF conversion & Bochner integral for real simplices
 │   ├── StepSizes.lean                    limits along steps with infinite sum
 │   ├── StrongConvexity.lean              quadratic growth at minimizers
-│   ├── Supergradient.lean                slopes of concave functions, also at the boundary
+│   ├── Supergradient.lean                slopes of concave functions & prices from convex sets
 │   ├── TakingTurns.lean                  errors that shrink when their owners take turns
 │   ├── Tilt.lean                         exponential weights & their derivative
 │   ├── TimeMean.lean                     averages of distributions over time
@@ -636,6 +636,7 @@ GameTheoryLib/
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
 │   ├── Market.lean                       games of markets are totally balanced, and conversely
 │   ├── DirectMarket.lean                 the core as competitive payoffs of the direct market (Phase 8AP)
+│   ├── MarketCopies.lean                 only prices stay in the core of many copies (Phase 8AQ)
 │   ├── NTU.lean                          games without transferable utility & Scarf's theorem
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
 │   ├── PotentialGames.lean               Shapley values & exact potential games
@@ -1082,6 +1083,7 @@ Active module flow:
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/{BalancedCover, LeastCore} ──► Coalitional/WeakEpsilonCore
   MathlibExtras/OrthantSeparation + Coalitional/WeakEpsilonCore ──► Coalitional/Technology ──► Coalitional/LargeMarket
+  MathlibExtras/Supergradient + Coalitional/DirectMarket ──► Coalitional/MarketCopies
   MathlibExtras/Supergradient + Coalitional/LargeMarket ──► Coalitional/StrongEpsilonCore
   Coalitional/Core ──► Coalitional/SpanningTree
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}

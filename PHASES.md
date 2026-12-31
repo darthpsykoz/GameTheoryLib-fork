@@ -4085,6 +4085,18 @@ In a [market](GameTheoryLib/Coalitional/Market.lean) with money, prices for the 
 
 **Plan & Read.** [Implementation plan](plans/8AP.md). `[Kann92]` §7 and `[MSZ20]` §18.4.
 
+### 8AQ Many copies of the players in a market with money
+
+This is the theorem of Debreu and Scarf from 8AI for markets with money. The players of a [market](GameTheoryLib/Coalitional/MarketCopies.lean) get copies with the same goods and the same production function.
+
+- [x] **[Prices exist](GameTheoryLib/Coalitional/MarketCopies.lean).** If somebody owns each good, then the market has a competitive payoff (`Market.competitivePayoffs_nonempty`).
+- [x] **[Copies get the same](GameTheoryLib/Coalitional/MarketCopies.lean).** In the core, all copies of a player get the same payoff (`Market.eq_of_copies`).
+- [x] **[Only prices survive](GameTheoryLib/Coalitional/MarketCopies.lean).** Payoffs are in the core for every number of copies if and only if they are competitive (`Market.forall_mem_core_replicate_iff`). The proof separates zero from a convex set of [trades with their gains](GameTheoryLib/MathlibExtras/Supergradient.lean).
+
+**Example.** In the [market of 8AP](GameTheoryLib/Examples/Coalitional/OnePrice.lean) with one good, the first player gets between $4$ and $6$ in the core. With more and more copies, only $5$ is left.
+
+**Plan & Read.** [Implementation plan](plans/8AQ.md). `[Kann92]` §7.
+
 ---
 
 ## 9 Population games

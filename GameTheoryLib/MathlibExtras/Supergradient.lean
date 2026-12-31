@@ -21,13 +21,16 @@ prices.
 For a concave function of vectors with nonnegative coordinates, there may be no supergradient at the
 boundary, for example for the square root at zero. But there is one if we only compare vectors that
 are zero in the same coordinates (`exists_supergradient_of_nonneg`).
+
+The last result is for a convex set of possible trades, each with its gain. It gives prices that no
+gain can beat (`exists_forall_le_dotProduct`).
 -/
 
 namespace GameTheoryLib.MathlibExtras
 
 public section
 
-open Set
+open Set Filter Topology
 
 variable {L : Type*} [Fintype L] {f : (L → ℝ) → ℝ} {a : L → ℝ}
 
@@ -127,6 +130,61 @@ theorem exists_supergradient_of_nonneg (hf : ConcaveOn ℝ (Ici 0) f) (ha : 0 �
   · rw [he, dite_eq_right_iff.2 fun h => absurd ⟨⟨l, h⟩, rfl⟩ hl, zero_mul]
   · rw [he, dite_eq_left l.2]
     rfl
+
+/-- **Prices from a convex set.** Let the convex set `Γ` contain pairs of a change of goods and a
+gain. If no gain is possible without a change of goods, then each gain is at most the price of the
+change, for some prices. Here all small changes must be possible. -/
+theorem exists_forall_le_dotProduct {Γ : Set ((L → ℝ) × ℝ)} (hΓ : Convex ℝ Γ)
+    (h₀ : 0 ∈ interior (Prod.fst '' Γ)) (hle : ∀ c, (0, c) ∈ Γ → c ≤ 0) :
+    ∃ p : L → ℝ, ∀ z ∈ Γ, z.2 ≤ p ⬝ᵥ z.1 := by
+  let f (x : L → ℝ) : ℝ := sSup {c | (x, c) ∈ Γ}
+  -- The gains for each change are bounded, because we can go back a little.
+  have hbdd (x : L → ℝ) : BddAbove {c | (x, c) ∈ Γ} := by
+    have h₁ : ∀ᶠ r : ℝ in 𝓝[>] 0, -(r • x) ∈ Prod.fst '' Γ := by
+      have h₂ : Tendsto (fun r : ℝ => -(r • x)) (𝓝[>] 0) (𝓝 0) := by
+        refine tendsto_nhdsWithin_of_tendsto_nhds ?_
+        have : Continuous fun r : ℝ => -(r • x) := by fun_prop
+        simpa using this.tendsto 0
+      exact h₂.eventually (mem_interior_iff_mem_nhds.1 h₀)
+    obtain ⟨r, ⟨⟨y, d⟩, hy, hyx⟩, hr⟩ := (h₁.and self_mem_nhdsWithin).exists
+    replace hr : 0 < r := hr
+    obtain rfl : y = -(r • x) := hyx
+    refine ⟨-d / r, fun c hc => ?_⟩
+    have h₃ := hle _ (by
+      have := hΓ hc hy (a := r / (1 + r)) (b := 1 / (1 + r)) (by positivity) (by positivity)
+        (by field_simp; ring)
+      convert this using 1
+      ext l
+      · simp
+        ring
+      · rfl)
+    have h₄ : r * c + d ≤ 0 := by
+      have h₅ := mul_nonpos_of_nonneg_of_nonpos (by positivity : 0 ≤ 1 + r) h₃
+      have h₆ : (1 + r) * (r / (1 + r) * c + 1 / (1 + r) * d) = r * c + d := by field_simp
+      exact h₆.symm.trans_le h₅
+    rw [le_div_iff₀ hr]
+    linarith
+  have hne {x : L → ℝ} (hx : x ∈ Prod.fst '' Γ) : {c | (x, c) ∈ Γ}.Nonempty := by
+    obtain ⟨⟨x, c⟩, hc, rfl⟩ := hx
+    exact ⟨c, hc⟩
+  have hf : ConcaveOn ℝ (Prod.fst '' Γ) f := by
+    refine ⟨hΓ.linear_image (LinearMap.fst ℝ (L → ℝ) ℝ), fun x hx y hy a b ha hb hab => ?_⟩
+    refine le_of_forall_pos_le_add fun ε hε => ?_
+    obtain ⟨c, hc, hxc⟩ := exists_lt_of_lt_csSup (hne hx) (sub_lt_self (f x) hε)
+    obtain ⟨d, hd, hyd⟩ := exists_lt_of_lt_csSup (hne hy) (sub_lt_self (f y) hε)
+    have h₁ : a * c + b * d ≤ f (a • x + b • y) := le_csSup (hbdd _) (hΓ hc hd ha hb hab)
+    have h₂ := mul_le_mul_of_nonneg_left hxc.le ha
+    have h₃ := mul_le_mul_of_nonneg_left hyd.le hb
+    have h₄ : a * ε + b * ε = ε := by rw [← add_mul, hab, one_mul]
+    rw [mul_sub] at h₂ h₃
+    simp only [smul_eq_mul]
+    linarith
+  obtain ⟨p, hp⟩ := exists_supergradient hf h₀
+  refine ⟨p, fun z hz => (le_csSup (hbdd z.1) (a := z.2) hz).trans ?_⟩
+  have h₁ := hp z.1 ⟨z, hz, rfl⟩
+  have h₂ : f 0 ≤ 0 := csSup_le (hne (interior_subset h₀)) hle
+  rw [sub_zero] at h₁
+  linarith
 
 end
 

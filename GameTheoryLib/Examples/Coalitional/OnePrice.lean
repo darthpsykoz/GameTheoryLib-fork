@@ -1,6 +1,6 @@
 module
 
-public import GameTheoryLib.Coalitional.DirectMarket
+public import GameTheoryLib.Coalitional.MarketCopies
 public import Mathlib.Data.Fin.VecNotation
 
 import Mathlib.Algebra.BigOperators.Fin
@@ -20,6 +20,9 @@ So the core has many elements: the first player gets between `4` and `6`. But th
 clears for the price `2`, and then the payoffs are `5` and `1`. The other elements of the core do
 not come from prices in this market. By `CoalitionalGame.competitivePayoffs_directMarket`, they come
 from prices in another market with the same game.
+
+The other elements also disappear if there are enough copies of the two players
+(`forall_mem_core_replicate_iff`).
 -/
 
 namespace GameTheoryLib.Examples.OnePrice
@@ -132,6 +135,13 @@ theorem core_not_subset_competitivePayoffs :
   rw [competitivePayoffs_eq, mem_singleton_iff] at h₁
   have h₂ := congrFun h₁ 0
   norm_num at h₂
+
+/-- **Only one payoff vector survives.** With more and more copies of the two players, only the
+payoffs `5` and `1` always stay in the core. -/
+theorem forall_mem_core_replicate_iff {z : Fin 2 → ℝ} :
+    (∀ r, (fun i : Fin 2 × Fin r => z i.1) ∈ (market.replicate r).game.core) ↔ z = ![5, 1] := by
+  rw [Market.forall_mem_core_replicate_iff fun l => by norm_num [market, Fin.sum_univ_two],
+    competitivePayoffs_eq, mem_singleton_iff]
 
 end
 

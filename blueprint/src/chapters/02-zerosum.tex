@@ -7,7 +7,8 @@ support optimality (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MixedStrategy}), S
 von~Neumann's minimax theorems (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Minimax}), probability measures on
 infinite sets of actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MeasureExtension}), the timing of
 inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in which all actions are needed
-(\leanmod{GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed}), and games in which a few random actions are enough
+(\leanmod{GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed}), the dimension of the optimal mixtures
+(\leanmod{GameTheoryLib.NormalForm.ZeroSum.OptimalDimension}), and games in which a few random actions are enough
 (\leanmod{GameTheoryLib.NormalForm.ZeroSum.FewActions} and \leanmod{GameTheoryLib.NormalForm.ZeroSum.Separable}).
 
 \section{Pure saddle points and security values}
@@ -414,6 +415,69 @@ inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in wh
   \leanok
   \uses{thm:z-matrix-game}
   All rows and all columns have the sum $1 - n g$, so equal probabilities are optimal.
+\end{proof}
+
+\section{How many optimal mixtures there are}
+
+\begin{definition}[Useful actions]
+  \label{def:useful-actions}
+  \lean{GameTheoryLib.MatrixGame.usefulRows, GameTheoryLib.MatrixGame.usefulColumns}
+  \leanok
+  \uses{def:completely-mixed}
+  Let $M \in \mathbb{R}^{U \times W}$ and $v \in \mathbb{R}$. An action is \emph{useful} if some optimal mixture of its player uses it. Write $I \subseteq U$ and $J \subseteq W$ for the sets of useful actions.
+\end{definition}
+
+\begin{theorem}[Which actions are useful]
+  \label{thm:useful-actions}
+  \lean{GameTheoryLib.MatrixGame.mem_usefulColumns_iff, GameTheoryLib.MatrixGame.mem_usefulRows_iff, GameTheoryLib.MatrixGame.IsValue.exists_isOptimalColumn_pos}
+  \leanok
+  \uses{def:useful-actions}
+  \begin{enumerate}
+    \item A column $w$ is useful if and only if $\sum_u x_u M_{uw} = v$ for all optimal mixtures $x$ of the rows. The same holds for rows~\cite[pp.~740--741]{Raghavan1994}.
+    \item If $v$ is the value, then there is an optimal mixture $y$ of the columns with $y_w > 0$ for all $w \in J$ and $\sum_w M_{uw} y_w > v$ for all $u \notin I$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:completely-mixed-direction}
+  A useful column gives the value by Lemma~\ref{lem:completely-mixed-direction}. Conversely, let column $w$ give the value against all optimal mixtures. Then $\sum_u x_u (M_{uw} - v) \ge 0$ for all $x \ge 0$ with $\sum_u x_u (M_{uw'} - v) \le 0$ for all $w'$. By duality of linear programming, there is $y \ge 0$ with
+  $\sum_{w'} (M_{uw'} - v) y_{w'} + M_{uw} - v \ge 0$ for all $u$. Add one to $y_w$ and divide by the sum. For the second part, take the average of one suitable optimal mixture for each action.
+\end{proof}
+
+\begin{theorem}[Dimension theorem]
+  \label{thm:optimal-dimension}
+  \lean{GameTheoryLib.MatrixGame.IsValue.ncard_add_finrank_eq, GameTheoryLib.MatrixGame.finrank_span_eq_one_iff, GameTheoryLib.MatrixGame.IsValue.ncard_usefulColumns_le, GameTheoryLib.MatrixGame.IsValue.unique_column_iff_unique_row, GameTheoryLib.MatrixGame.IsValue.ncard_eq_of_unique}
+  \leanok
+  \uses{def:useful-actions, lem:matrix-value}
+  Let $v$ be the value of $M$. Let $X$ and $Y$ be the linear spans of the optimal mixtures of the rows and the columns.
+  \begin{enumerate}
+    \item $|I| - \dim X = |J| - \dim Y$~\cite[p.~746]{Raghavan1994}.
+    \item $\dim Y = 1$ if and only if the column player has only one optimal mixture. In this case, $|J| \le |I|$.
+    \item If both players have only one optimal mixture, then $|I| = |J|$. If $|I| = |J|$, then the optimal mixture of one player is unique if and only if this is true for the other player.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:useful-actions, lem:completely-mixed-direction}
+  Let $B$ be the matrix with the entries $M_{uw} - v$ for $u \in I$ and $w \in J$. If $y$ is optimal, then $y_w = 0$ for $w \notin J$ and $B y = 0$. Conversely, let $B n = 0$, and let $y$ be as in Theorem~\ref{thm:useful-actions}. For small $t > 0$, the vector $y + t n$ is optimal up to a factor. So $Y$ is the kernel of $B$, and
+  $\dim Y = |J| - \operatorname{rank} B$. In the same way, $\dim X = |I| - \operatorname{rank} B^T$. The other parts follow because $\dim X \ge 1$ and $\dim Y \ge 1$.
+\end{proof}
+
+\begin{proposition}[Two channels and a jammer]
+  \label{prop:channel-hopping}
+  \lean{GameTheoryLib.Examples.ChannelHopping.arrives, GameTheoryLib.Examples.ChannelHopping.isValue, GameTheoryLib.Examples.ChannelHopping.isOptimalRow_iff, GameTheoryLib.Examples.ChannelHopping.isOptimalColumn_iff, GameTheoryLib.Examples.ChannelHopping.usefulRows_eq, GameTheoryLib.Examples.ChannelHopping.usefulColumns_eq, GameTheoryLib.Examples.ChannelHopping.finrank_span}
+  \leanok
+  \uses{def:useful-actions, lem:matrix-value}
+  A jammer blocks one of two channels. A transmitter sends on one channel, or with half of the power on both. The part of the message that arrives is $1$ on a free channel, $0$ on a blocked channel, and $\frac{1}{2}$ with split power. The value is $\frac{1}{2}$, and all actions are useful. The jammer has only the optimal mixture $(\frac{1}{2}, \frac{1}{2})$. The transmitter has all
+  mixtures with the same probability for both channels, and they span a space of dimension $2$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:optimal-dimension}
+  The optimal mixtures follow from the definition. By Theorem~\ref{thm:optimal-dimension}, $2 - 1 = 3 - \dim Y$.
 \end{proof}
 
 \section{A few random actions are enough}

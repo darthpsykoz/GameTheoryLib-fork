@@ -247,6 +247,25 @@ example [DecidableEq U] {M : Matrix U U ℝ} {v : ℝ} (hM : IsCompletelyMixed M
 
 end CompletelyMixed
 
+section OptimalDimension
+
+open MatrixGame
+
+variable {U W : Type*} [Fintype U] [Fintype W]
+
+-- If all actions are useful and there are more columns than rows, then the column player has at
+-- least two optimal mixtures.
+example {M : Matrix U W ℝ} {v : ℝ} (hM : IsValue M v) (hU : usefulRows M v = Set.univ)
+    (hW : usefulColumns M v = Set.univ) (h : Fintype.card U < Fintype.card W) :
+    ∃ y y', IsOptimalColumn M v y ∧ IsOptimalColumn M v y' ∧ y ≠ y' := by
+  by_contra! huniq
+  have := hM.ncard_usefulColumns_le huniq
+  rw [hU, hW, Set.ncard_univ, Set.ncard_univ, Nat.card_eq_fintype_card,
+    Nat.card_eq_fintype_card] at this
+  omega
+
+end OptimalDimension
+
 section FewActions
 
 -- For a convex cost on an interval, two random actions of the other player are enough.

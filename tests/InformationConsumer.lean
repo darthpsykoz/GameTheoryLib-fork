@@ -440,3 +440,28 @@ example [Nontrivial V] {P : RoundProtocol N V} {G : SimpleGraph N} (h : P.Reache
   | cons hadj _ => exact ⟨_, hadj⟩
 
 end ByzantineAgreement
+
+section PrivateComputation
+
+open Finset
+
+variable {ι F : Type} [Field F] [Fintype ι] [DecidableEq ι]
+
+-- Two groups with enough players find the same secret.
+example {v : ι → F} (hv : Function.Injective v) {S S' : Finset ι} (hS : 2 < #S) (hS' : 2 < #S')
+    (s : F) (c : Fin 2 → F) : ∑ i ∈ S, revealWeight v S i * secretShare v s c i =
+      ∑ i ∈ S', revealWeight v S' i * secretShare v s c i := by
+  rw [sum_revealWeight_mul_secretShare hv hS, sum_revealWeight_mul_secretShare hv hS']
+
+-- The players compute the sum of their numbers. Player `i` cannot see if two others exchange
+-- their numbers.
+example {v : Fin 3 → F} (hv : Function.Injective v) (hv0 : ∀ i, v i ≠ 0) (a b c : F) :
+    let e : Fin 3 → Formula (Fin 3) F := fun _ => .add (.add (.input 0) (.input 1)) (.input 2)
+    ∃ φ : (∀ k, (e k).Choices 1) ≃ (∀ k, (e k).Choices 1),
+      ∀ r, finalView v e ![a, c, b] (φ r) 0 = finalView v e ![a, b, c] r 0 := by
+  intro e
+  obtain ⟨φ, hφ⟩ := exists_equiv_finalView_eq hv hv0 (t := 1) (by decide) e (T := {0}) (by simp)
+    (x := ![a, b, c]) (x' := ![a, c, b]) (by simp) (by simp [e, Formula.eval, add_right_comm])
+  exact ⟨φ, fun r => hφ r 0 (mem_singleton_self 0)⟩
+
+end PrivateComputation

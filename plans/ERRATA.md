@@ -11,13 +11,16 @@ A source without notes is not checked completely. It only means that no mistake 
 |---|---|
 | [MSZ20](MSZ20-errata.md) | Maschler, Solan & Zamir, *Game Theory* |
 | [LT11](LT11-errata.md) | Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* |
+| [BO99](BO99-errata.md) | Başar & Olsder, *Dynamic Noncooperative Game Theory* |
+| [LaV06](LaV06-errata.md) | LaValle, *Planning Algorithms* |
 | [MS06](MS06-errata.md) | Mailath & Samuelson, *Repeated Games and Reputations* |
 | [LCS16](LCS16-errata.md) | Lã, Chew & Soong, *Potential Game Theory* |
 | [HGT](HGT-errata.md) | *Handbook of Game Theory*, volumes 1 to 3 |
 | [San15](San15-errata.md) | Sandholm, *Population Games and Deterministic Evolutionary Dynamics*, in volume 4 of the Handbook |
 
-No mistake is recorded for Başar & Olsder, *Dynamic Noncooperative Game Theory*, for Başar & Bernhard, *H∞-Optimal Control and Related
-Minimax Design Problems*, and for Yüksel & Başar, *Stochastic Networked Control Systems*. Only the sections that the plans cite were read.
+No mistake was found in the statements that the Lean files cite from Başar & Bernhard, *H∞-Optimal Control and Related Minimax Design Problems*,
+Yüksel & Başar, *Stochastic Networked Control Systems*, and Cover & Thomas, *Elements of Information Theory*, and none is recorded for
+Boyd & Vandenberghe, *Convex Optimization*. Other sections were not read.
 
 ## Papers
 

@@ -493,4 +493,14 @@ example {q m m' : (N → ℝ) → N → ℝ} (h : IsIncentiveCompatible ⟨q, m�
     (hv : v ∈ Icc (lo i) (hi i)) : payoff ⟨q, m⟩ μ i v v = payoff ⟨q, m'⟩ μ i v v := by
   rw [h.payoff_eq_add_rent hv, h'.payoff_eq_add_rent hv, hlo]
 
+-- If a rule for trade is possible, then better qualities are sold less often.
+example {ν : Measure ℝ} {g p x : ℝ → ℝ} (h : IsPossibleSale ν 0 2 g p x) : p 2 ≤ p 1 :=
+  h.antitoneOn (by norm_num) (by norm_num) one_le_two
+
+-- If the buyer values each quality at least as much as the best quality is worth to the seller, then
+-- everything can be sold.
+example {ν : Measure ℝ} [IsProbabilityMeasure ν] (h : ∀ᵐ s ∂ν, s ∈ Icc (0 : ℝ) 1) :
+    ∃ x, IsPossibleSale ν 0 1 (fun _ => 2) (fun _ => 1) x :=
+  (exists_alwaysSell_iff zero_le_one h (integrable_const 2)).2 (by simp)
+
 end Trade

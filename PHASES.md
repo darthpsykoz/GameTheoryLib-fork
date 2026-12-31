@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA, 5AB | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1584,7 +1584,7 @@ Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
-[`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA in
+[`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z, 5AA and 5AB in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
@@ -2219,6 +2219,25 @@ auction](GameTheoryLib/Examples/Information/DoubleAuction.lean), linear offers a
 possible rule gives more (`integral_gain_le`). With efficient trade, it would be $1/6$.
 
 **Plan and reading.** [Implementation plan](plans/5AA.md) · [Consumer tests](tests/InformationConsumer.lean) · `[ACD02]` §2.
+
+### 5AB When does a market break down?
+
+A seller knows the quality of a good, and the buyer does not. The good is worth more to the buyer, so trade is always good. But a buyer who
+offers a price must expect to get only the bad qualities.
+
+- [x] **Which rules are possible?** There is an [exact condition](GameTheoryLib/Information/Trade/AdverseSelection.lean) (`exists_payment_iff`). Better
+  qualities must be sold less often, and one integral must not be negative.
+- [x] **Selling everything.** This is possible if and only if the mean value for the buyer is at least the value of the best quality for the seller
+  (`exists_alwaysSell_iff`).
+- [x] **Breakdown.** Some trade is possible if and only if it is possible with one fixed price (`exists_sale_iff`). So if no price works, then no other
+  mechanism works.
+- [x] **The best trade exists.** This completes 5AA. For [two traders with private values](GameTheoryLib/Information/Trade/BestTrade.lean), there is a
+  correction of the right size (`exists_best_trade`).
+
+**Example.** The quality of a used [car](GameTheoryLib/Examples/Information/Lemons.lean) is uniform on $[0, 1]$, and the car is worth $\beta$ times as much
+to the buyer. For $\beta < 2$, no car with a positive quality is ever sold (`eq_zero_of_lt_two`). For $\beta \ge 2$, all cars can be sold.
+
+**Plan and reading.** [Implementation plan](plans/5AB.md) · [Consumer tests](tests/InformationConsumer.lean) · `[ACD02]` §2.
 
 ## 6 Extensive-form games
 

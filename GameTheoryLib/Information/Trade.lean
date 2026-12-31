@@ -1,5 +1,7 @@
 module
 
+public import GameTheoryLib.Information.Trade.AdverseSelection
+public import GameTheoryLib.Information.Trade.BestTrade
 public import GameTheoryLib.Information.Trade.Defs
 public import GameTheoryLib.Information.Trade.Efficient
 public import GameTheoryLib.Information.Trade.Partnership
@@ -15,4 +17,7 @@ value, such that nobody wants to lie, everybody wants to take part, and no money
 One seller and one buyer cannot do this if both orders of their values are possible. Partners who
 split up can do it if their shares are not too unequal. If it is not possible, then we look for the
 possible trade with the largest mean gain.
+
+`AdverseSelection` treats a different case: only the seller knows the quality of the good, and the
+value of the buyer also depends on it. Then the market can break down.
 -/

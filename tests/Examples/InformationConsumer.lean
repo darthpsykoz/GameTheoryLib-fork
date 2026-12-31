@@ -116,6 +116,20 @@ example : 0 < game.interimPayoff profile 0 0 ∧ 0 < game.interimPayoff profile 
 
 end IncompatibleBeliefs
 
+section Lemons
+
+open GameTheoryLib.Examples.Lemons UniformAuction MeasureTheory Set
+
+-- A car is worth 50% more to the buyer, but the market still breaks down.
+example {p x : ℝ → ℝ} (h : IsPossibleSale uniform 0 1 (fun s => 3 / 2 * s) p x) : p 1 = 0 :=
+  eq_zero_of_lt_two (by norm_num) h 1 ⟨one_pos, le_rfl⟩
+
+-- If a car is worth three times as much to the buyer, then all cars can be sold.
+example : ∃ x, IsPossibleSale uniform 0 1 (fun s => 3 * s) (fun _ => 1) x :=
+  exists_alwaysSell_iff.2 (by norm_num)
+
+end Lemons
+
 section PrivateCost
 
 open GameTheoryLib.Examples.PrivateCost

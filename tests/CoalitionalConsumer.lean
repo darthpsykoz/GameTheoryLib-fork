@@ -678,6 +678,25 @@ example [LinearOrder N] [LocallyFiniteOrder N] {time loss : N → ℝ}
 
 end CostsAndSavings
 
+section Links
+
+open CoalitionalGame
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+-- A player without links receives what the player is worth alone.
+example (G : CoalitionalGame N ℝ) {g : SimpleGraph N} {i : N} (h : ∀ j, ¬ g.Adj i j) :
+    G.myersonValue g i = G.worth {i} := by
+  rw [G.myersonValue_eq_shapleyValueOn_of_complete (S := {i}) (by simp [h]) (by simp) (by simp)]
+  simpa using G.sum_shapleyValueOn {i}
+
+-- If two rules are fair, then each of them gives the Shapley value for the complete graph.
+example {G : CoalitionalGame N ℝ} {φ : SimpleGraph N → N → ℝ} (h : G.IsFairAllocation φ) :
+    φ ⊤ = G.shapleyValue := by
+  rw [G.isFairAllocation_iff.1 h, myersonValue_top]
+
+end Links
+
 section Unions
 
 open CoalitionalGame

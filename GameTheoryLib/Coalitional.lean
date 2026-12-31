@@ -25,6 +25,7 @@ public import GameTheoryLib.Coalitional.LeastCore
 public import GameTheoryLib.Coalitional.MarginalVector
 public import GameTheoryLib.Coalitional.Market
 public import GameTheoryLib.Coalitional.MultilinearExtension
+public import GameTheoryLib.Coalitional.MyersonValue
 public import GameTheoryLib.Coalitional.NTU
 public import GameTheoryLib.Coalitional.Nucleolus
 public import GameTheoryLib.Coalitional.OwenValue
@@ -51,7 +52,7 @@ Shapley value, its link to exact potential games, convex games, balanced games a
 core, the nucleolus, bankruptcy problems, coalition structures, the bargaining set, reduced games,
 market games, assignment games, flow games, spanning tree games, voting games, weighted majority
 games, dual games, cost sharing, sequencing games, the Weber set, weighted Shapley values,
-probabilistic values, and the Owen value.
+probabilistic values, the Owen value, and the Myerson value.
 
 Games without transferable utility, their core, and exchange economies. Bargaining games, in which
 only all players together can reach an agreement, with the solutions of Nash and of Kalai and

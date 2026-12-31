@@ -105,6 +105,19 @@ example (x : Fin 3 → ℝ) : x ∉ Majority.game.core := by
 
 end Majority
 
+section Middleman
+
+open CoalitionalGame
+
+-- Without the second link, the player in the middle receives less.
+example : (Majority.game (U := ℝ)).myersonValue Middleman.oneLink 1 <
+    (Majority.game (U := ℝ)).myersonValue Middleman.twoLinks 1 := by
+  obtain ⟨h₁, h₂⟩ := Middleman.fair_eq ((isFairAllocation_iff _).2 rfl)
+  rw [h₁, h₂]
+  norm_num
+
+end Middleman
+
 section NashAxioms
 
 open BargainingGame

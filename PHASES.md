@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8X | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Y | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10H | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2611,6 +2611,21 @@ different amounts. The Banzhaf value of the majority game does not come from a r
 needs all three players.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8x-players-in-unions). `[Win02]` §7 (historical: `[Owe77]`).
+
+### 8Y Players in a network
+
+- [x] **The game for a graph.** Players can only work together if the [links](GameTheoryLib/Coalitional/MyersonValue.lean) between them
+  connect them. A coalition splits into its connected groups. The Myerson value is the Shapley value of this game.
+- [x] **Myerson's theorem.** The Myerson value is the only rule with two properties (`isFairAllocation_iff`). Each connected group shares
+  its own worth, and a new link gives the same gain or loss to both of its players.
+- [x] **More results.** If all members of each group are linked, then each group shares its worth with the Shapley value
+  (`myersonValue_eq_shapleyValueOn_of_complete`). In a superadditive game, a new link never hurts its two players
+  (`IsSuperadditive.myersonValue_le_sup_edge`).
+
+**Example.** In the majority game, a player [in the middle](GameTheoryLib/Examples/Coalitional/Middleman.lean) of two others receives two
+thirds.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8y-players-in-a-network). `[MoSa02]` §8 and `[Win02]` §7 (historical: `[Mye77]`).
 
 ---
 

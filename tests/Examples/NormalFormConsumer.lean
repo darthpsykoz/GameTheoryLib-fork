@@ -377,6 +377,20 @@ example : ¬ ∃ f : Fin 1 → Bool, IsFeasible (fun _ => 1 / 2) (schedule f) :=
 
 end EnergyBudget
 
+section FillTheChannel
+
+open FillTheChannel
+
+-- If a change costs its square, then the users get two thirds and one third.
+example {p : ℕ → game.Profile} (hp : StrategicGame.IsCostlyPlay (fun _ => game.payoff)
+    (fun _ _ (a b : ℝ) => 1 * dist a b ^ 2) p Nat.bodd) (h₀ : p 0 = fun _ => 0) :
+    Filter.Tendsto (fun k => p (2 * k) false) Filter.atTop (nhds (2 / 3)) := by
+  have h := (tendsto_loads one_pos hp h₀).1
+  norm_num at h ⊢
+  exact h
+
+end FillTheChannel
+
 section FrankWolfeZigzag
 
 open GameTheoryLib.Examples.FrankWolfeZigzag

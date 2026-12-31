@@ -370,6 +370,10 @@ equilibrium for them.
 In 2AP, all players make mistakes at the same time. Such a [logit equilibrium](GameTheoryLib/NormalForm/LogitEquilibrium.lean) exists in each finite game,
 and it is almost a Nash equilibrium.
 
+In 2AQ, a player [pays for each change of the action](GameTheoryLib/NormalForm/Potential/MovingCosts.lean). In a game with an exact potential, the
+total cost stays bounded, and the play comes close to profiles where no change is worth its cost. When two users
+[fill a channel](GameTheoryLib/Examples/NormalForm/FillTheChannel.lean), such costs make their shares more equal.
+
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip
 fixed-action finite games and skew-symmetric unilateral-deviation flows with

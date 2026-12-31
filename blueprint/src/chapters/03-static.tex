@@ -4753,6 +4753,79 @@ outcomes.
   Suppose that the row player does not show heads more often than tails at a logit equilibrium. Then the column player shows heads at least as often as tails. Since $x > 1$, heads is better than tails for the row player, a contradiction.
 \end{proof}
 
+\begin{definition}[Costs of changing the action]
+  \label{def:costly-play}
+  \lean{GameTheoryLib.StrategicGame.IsEquilibriumWithCosts, GameTheoryLib.StrategicGame.IsNashEquilibrium.isEquilibriumWithCosts, GameTheoryLib.StrategicGame.IsEquilibriumWithCosts.isApproxNashEquilibrium, GameTheoryLib.StrategicGame.IsCostlyPlay}
+  \leanok
+  \uses{def:strategic-game, def:nash-eq, thm:approximate-improvement}
+  Let $c_i(a, b)$ be the cost for player $i$ to change from the action $a$ to $b$. An \emph{equilibrium with costs} is a profile $\sigma$ with $u_i(\dev{\sigma}{i}{a}) \le u_i(\sigma) + c_i(\sigma_i, a)$ for all $i$ and $a$. If $c \ge 0$, then each Nash equilibrium is one. If $c \le \varepsilon$, then each equilibrium with costs is an $\varepsilon$-equilibrium.
+
+  In a \emph{costly play}, one player in each step maximizes the payoff minus the cost of the change, and the others do not change. The payoffs and the costs can depend on the step.
+\end{definition}
+
+\begin{theorem}[Play with costs]
+  \label{thm:costly-play}
+  \lean{GameTheoryLib.StrategicGame.IsCostlyPlay.cost_le, GameTheoryLib.StrategicGame.IsCostlyPlay.add_sum_cost_le, GameTheoryLib.StrategicGame.IsCostlyPlay.monotone_potential, GameTheoryLib.StrategicGame.IsCostlyPlay.summable_cost, GameTheoryLib.StrategicGame.IsCostlyPlay.exists_tendsto_potential, GameTheoryLib.StrategicGame.IsCostlyPlay.card_mul_le, GameTheoryLib.StrategicGame.IsCostlyPlay.exists_forall_eq, GameTheoryLib.StrategicGame.IsCostlyPlay.exists_isEquilibriumWithCosts, GameTheoryLib.StrategicGame.IsCostlyPlay.tendsto_dist, GameTheoryLib.StrategicGame.IsCostlyPlay.isEquilibriumWithCosts_of_mapClusterPt, GameTheoryLib.StrategicGame.IsCostlyPlay.isEquilibriumWithCosts_of_tendsto}
+  \leanok
+  \uses{def:costly-play, def:potential-games}
+  Let $p_t$ be a costly play with real payoffs and costs. Except in the last part, let $c \ge 0$, let $c_i(a, a) = 0$ for all $i$ and $a$, and let the payoffs in step $t$ have an exact potential $\Phi_t$. Suppose that $\Phi_t(p_{t+1}) \le \Phi_{t+1}(p_{t+1})$ for all $t$, and that $\Phi_t(p_t) \le M$.
+  \begin{enumerate}
+    \item The sum of all costs is finite, and the sum of the first $n$ costs is at most $\Phi_n(p_n) - \Phi_0(p_0)$. The sequence $\Phi_t(p_t)$ is monotone and converges~\cite[Theorem 155]{LasaulceTembine2011}.
+    \item Let each change to another action cost at least $\varepsilon > 0$. Then the number of changes is at most $(M - \Phi_0(p_0)) / \varepsilon$. So the play stops.
+  \end{enumerate}
+  Now let the payoffs, the costs and the potential be the same in all steps, with $\Phi \le M$.
+  \begin{enumerate}
+    \setcounter{enumi}{2}
+    \item If the play stops as in the second part, and each player has infinitely many turns, then the last profile is an equilibrium with costs.
+    \item Let the action sets be pseudometric spaces. Suppose that for each $\varepsilon > 0$, there is a $\delta > 0$ such that each change by at least $\varepsilon$ costs at least $\delta$. Then the distance of the actions in the steps $t$ and $t + 1$ goes to zero for each player. Also let the payoffs and the costs be continuous, and let each player have a turn in every $B$ steps. Then each cluster point of the play is an equilibrium with costs.
+  \end{enumerate}
+  In the last part, there need not be a potential.
+  \begin{enumerate}
+    \setcounter{enumi}{4}
+    \item Let the play converge to $\sigma$, and let each player have infinitely many turns. Suppose that the payoffs and the costs in step $t$ converge to $u$ and $d$, also if their arguments change with $t$ and converge. Let $d_i(a, a) = 0$. Then $\sigma$ is an equilibrium with the costs $d$ for the payoffs $u$~\cite[Lemma 7]{LasaulceTembine2011}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The player in turn can keep the action. So the cost of a step is at most the increase of the potential. The first two parts follow. For the fourth part, the costs go to zero, and so do the steps. Take an ultrafilter along which the play converges to the cluster point. Then the next $B$ profiles have the same limit, and each player has a turn there. The inequality for the best choice holds in the limit. The third and the last part are similar.
+\end{proof}
+
+\begin{theorem}[Quadratic costs]
+  \label{thm:quadratic-moving-costs}
+  \lean{GameTheoryLib.ConstrainedGame.isEquilibriumWithCosts_iff, GameTheoryLib.ConstrainedGame.isNashEquilibrium_of_mapClusterPt}
+  \leanok
+  \uses{def:costly-play, def:nash-eq, def:potential-games, thm:constrained-game-vi}
+  Let the action sets be subsets of real normed spaces. At the profile $\sigma$, let the payoff of each player be concave in the own action on a convex action set.
+  \begin{enumerate}
+    \item If $0 \le c_i(a, b) \le K \lVert a - b \rVert^2$, then $\sigma$ is an equilibrium with costs if and only if it is a Nash equilibrium.
+    \item Let the concavity hold at all profiles, and let the costs be $\kappa \lVert a - b \rVert^2$ with $\kappa > 0$. Suppose that the payoffs are continuous with an exact potential that is bounded above, and that each player has a turn in every $B$ steps. Then all cluster points of a costly play are Nash equilibria.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:costly-play}
+  Move only the fraction $s$ of the way to the action $a$. By concavity, the gain is at least $s$ times the full gain, and it is at most $K s^2 \lVert a - \sigma_i \rVert^2$. Let $s \to 0$. The second part follows with Theorem~\ref{thm:costly-play}.
+\end{proof}
+
+\begin{theorem}[Filling a channel together]
+  \label{thm:fill-the-channel}
+  \lean{GameTheoryLib.Examples.FillTheChannel.game, GameTheoryLib.Examples.FillTheChannel.isExactPotential, GameTheoryLib.Examples.FillTheChannel.isNashEquilibrium_iff, GameTheoryLib.Examples.FillTheChannel.isEquilibriumWithCosts_iff, GameTheoryLib.Examples.FillTheChannel.loads_eq, GameTheoryLib.Examples.FillTheChannel.tendsto_loads}
+  \leanok
+  \uses{def:costly-play, def:nash-eq, def:potential-games}
+  Two users choose loads $x, y \in \R$, and both have the payoff $-(x + y - 1)^2$. The Nash equilibria are the profiles with $x + y = 1$.
+  \begin{enumerate}
+    \item If each change to another action costs $\kappa \ge 0$, then the equilibria with costs are the profiles with $(x + y - 1)^2 \le \kappa$.
+    \item Let a change by $d$ cost $\alpha d^2$ with $\alpha > 0$. The users take turns and start with $x = y = 0$. After $k$ turns of both users, the loads are $\frac{1 + \alpha}{1 + 2 \alpha} (1 - q^k)$ for the user who starts and $\frac{\alpha}{1 + 2 \alpha} (1 - q^k)$ for the other user, with $q = (\alpha / (1 + \alpha))^2$. So the loads converge to a Nash equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The best choice of a user against $y$ is $(1 - y + \alpha x) / (1 + \alpha)$, where $x$ is the old load. The formulas follow by induction.
+\end{proof}
+
 \begin{theorem}[Relays with full power]
   \label{thm:full-power-relays}
   \lean{GameTheoryLib.Examples.ParallelChannels.fullPowerFactor, GameTheoryLib.Examples.ParallelChannels.fullPowerRate, GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_fullPower}

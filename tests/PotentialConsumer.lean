@@ -129,6 +129,42 @@ example {N : Type*} [Finite N] [DecidableEq N] {G : StrategicGame N ℝ}
 
 end BestResponsePlay
 
+section MovingCosts
+
+open StrategicGame
+
+-- Two players with the losses `f i (x i) + β t * g x` change their actions in turns. If the weights
+-- `β t` go down and `g` is not negative, then the costs of the changes have a finite sum.
+example {S : Bool → Type*} {f : ∀ i, S i → ℝ} {g : (∀ i, S i) → ℝ} {β : ℕ → ℝ} {A : ℝ}
+    {c : ℕ → ∀ i, S i → S i → ℝ} (hf : ∀ i a, A ≤ f i a) (hg : ∀ x, 0 ≤ g x) (hβ₀ : ∀ t, 0 ≤ β t)
+    (hβ : ∀ t, β (t + 1) ≤ β t) (h₀ : ∀ t i a, c t i a a = 0) (hc : ∀ t i a b, 0 ≤ c t i a b)
+    {p : ℕ → ∀ i, S i}
+    (hp : IsCostlyPlay (fun t x i => -(f i (x i) + β t * g x)) c p Nat.bodd) :
+    Summable fun t => c t t.bodd (p t t.bodd) (p (t + 1) t.bodd) := by
+  refine hp.summable_cost (Φ := fun t x => -(f false (x false) + f true (x true) + β t * g x))
+    (M := -(A + A)) (fun t x i a => ?_) h₀ hc (fun t => ?_) fun t => ?_
+  · cases i <;> simp [deviate] <;> ring
+  · linarith [mul_le_mul_of_nonneg_right (hβ t) (hg (p (t + 1)))]
+  · linarith [hf false (p t false), hf true (p t true), mul_nonneg (hβ₀ t) (hg (p t))]
+
+-- Without `0 ≤ g x`, this is false. One player has the payoff `a` and pays the square of each
+-- change. Then each change costs `1 / 4`.
+example : ∃ p : ℕ → Unit → ℝ,
+    IsCostlyPlay (fun _ x _ => x ()) (fun _ _ (a b : ℝ) => (b - a) ^ 2) p (fun _ => ()) ∧
+      ¬Summable fun t => (p (t + 1) () - p t ()) ^ 2 := by
+  refine ⟨fun t _ => t / 2, ⟨fun t a => ?_, fun t j hj => (hj rfl).elim⟩, fun h => ?_⟩
+  · simp only [Function.update_self, Nat.cast_add, Nat.cast_one]
+    nlinarith [sq_nonneg (a - (t + 1) / 2)]
+  · have := h.tendsto_atTop_zero
+    have h' : (fun t : ℕ => (((t + 1 : ℕ) : ℝ) / 2 - t / 2) ^ 2) = fun _ => 1 / 4 := by
+      funext t
+      push_cast
+      ring
+    rw [h'] at this
+    norm_num at this
+
+end MovingCosts
+
 section CongestionConcaveCrossAndApprox
 
 example {N R C : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] [AddCommGroup C]

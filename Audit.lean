@@ -1550,6 +1550,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.UnevenPennies.rowWeight_eq_half
 #print axioms GameTheoryLib.Examples.UnevenPennies.half_lt_rowWeight
 
+-- Phase 2AQ · Costs of changing the action
+#print axioms GameTheoryLib.StrategicGame.IsCostlyPlay.summable_cost
+#print axioms GameTheoryLib.StrategicGame.IsCostlyPlay.exists_isEquilibriumWithCosts
+#print axioms GameTheoryLib.StrategicGame.IsCostlyPlay.isEquilibriumWithCosts_of_mapClusterPt
+#print axioms GameTheoryLib.StrategicGame.IsCostlyPlay.isEquilibriumWithCosts_of_tendsto
+#print axioms GameTheoryLib.ConstrainedGame.isEquilibriumWithCosts_iff
+#print axioms GameTheoryLib.ConstrainedGame.isNashEquilibrium_of_mapClusterPt
+#print axioms GameTheoryLib.Examples.FillTheChannel.isEquilibriumWithCosts_iff
+#print axioms GameTheoryLib.Examples.FillTheChannel.tendsto_loads
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

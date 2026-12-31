@@ -1005,3 +1005,79 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \uses{thm:class-potential, thm:class-revision-rules, thm:class-stability}
   In the first part, the share of each action that nobody uses stays zero. In the second part, the state where all users are at their own station is a strict equilibrium. In a load game, it is then the only equilibrium. So Theorem~\ref{thm:class-potential} gives the convergence.
 \end{proof}
+
+\begin{definition}[Best response dynamics]
+  \label{def:best-response-path}
+  \lean{GameTheoryLib.ClassGame.IsBestReply, GameTheoryLib.ClassGame.IsBestResponsePath}
+  \leanok
+  \uses{def:class-game}
+  A law $q$ on $A_\theta$ is a \emph{best reply} of the class $\theta$ in the state $x$ if $\sum_a (p_a - q_a) F_{\theta a}(x) \le 0$ for all laws $p$ on $A_\theta$. A path $y(t)$ for $t \ge 0$ follows the \emph{best response dynamics} if it is Lipschitz in time and if at almost all times $t > 0$, each class $\theta$ has a best reply $q$ in the state $y(t)$ with $\dot y_\theta(t) = q - y_\theta(t)$~\cite[(3.64)]{LasaulceTembine2011}.
+\end{definition}
+
+\begin{theorem}[Paths of best responses]
+  \label{thm:best-response-paths}
+  \lean{GameTheoryLib.ClassGame.isBestReply_iff_forall_mem_support, GameTheoryLib.ClassGame.isBestResponsePath_const_iff, GameTheoryLib.ClassGame.exists_isBestResponsePath}
+  \leanok
+  \uses{def:best-response-path, thm:simplex-path}
+  \begin{enumerate}
+    \item A path can stay at a state for all times if and only if the state is a Nash equilibrium.
+    \item Let there be finitely many classes and actions. If the payoffs are Lipschitz in the state, then a path of the best response dynamics starts at each state.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-revision-rules}
+  For the second part, let $\delta > 0$. Let the agents choose the action $a$ with a probability proportional to $(\delta - \sum_b (F_b - F_a)_+)_+$. These probabilities are Lipschitz in the state, so by Theorem~\ref{thm:class-revision-rules} there is a path $y^\delta$. For $\delta \to 0$, take a limit $y$ at each time along an ultrafilter. The path $y$ is Lipschitz, so it has a derivative at almost all times. Let $q = y + \dot y$ at such a time $t$. The functions $e^s y^\delta_a(s)$ do not fall, so $q_a \ge 0$. If $a$ is not a best action in $y(t)$, then for small $\delta$, nobody chooses it in the path $y^\delta$ for a short time after $t$. So $e^s y_a(s)$ is constant for this time, and $q_a = 0$. Hence $q$ is a best reply.
+\end{proof}
+
+\begin{theorem}[Best responses in potential games]
+  \label{thm:class-best-response-potential}
+  \lean{GameTheoryLib.MathlibExtras.hasDerivWithinAt_of_ae, GameTheoryLib.ClassGame.IsBestResponsePath.isNashEquilibrium_of_mapClusterPt, GameTheoryLib.ClassGame.IsBestResponsePath.tendsto_of_forall_isNashEquilibrium, GameTheoryLib.ClassGame.exists_isPotential_loadGame, GameTheoryLib.ClassGame.exists_isBestResponsePath_loadGame, GameTheoryLib.ClassGame.IsBestResponsePath.tendsto_of_loadGame, GameTheoryLib.ClassGame.IsBestResponsePath.tendsto_loads}
+  \leanok
+  \uses{def:best-response-path, thm:class-potential, thm:simplex-path}
+  Let there be finitely many classes and actions, and let $w_\theta > 0$.
+  \begin{enumerate}
+    \item Let the payoffs be continuous, and let the game have a potential for the weights $w_\theta$ that is Lipschitz in the state. Then each limit point of a path of the best response dynamics is a Nash equilibrium.
+    \item Take a load game with $c_{\theta b}(s) = d_b(s) + e_{\theta b}$, where $w_\theta$ are the shares of the classes. Let each $d_b$ be continuous and fall strictly on $[0, 1]$. Then the loads converge along each path to the loads of the Nash equilibria, for each start. If the functions $c_{\theta b}$ are Lipschitz on $[0, 1]$, then a path starts at each state.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-advantage, thm:class-loads, thm:best-response-paths}
+  Let $D(x) = \sum_\theta w_\theta (\max_a F_{\theta a}(x) - \sum_a x_{\theta a} F_{\theta a}(x)) \ge 0$. At almost all times, the potential grows along the path at the rate $D$. The potential is Lipschitz in time and $D$ is continuous, so this is true at all times. The potential is bounded, so $D$ tends to zero as in the proof of Theorem~\ref{thm:class-advantage}. If $D(z) = 0$, then $z$ is an equilibrium. The potential of the load game is Lipschitz, and all equilibria have the same loads by Theorem~\ref{thm:class-loads}.
+\end{proof}
+
+\begin{theorem}[Learning in finite potential games]
+  \label{thm:players-potential}
+  \lean{GameTheoryLib.StrategicGame.exists_isBestResponsePath_toClassGame, GameTheoryLib.StrategicGame.IsWeightedPotential.isPotential_toClassGame, GameTheoryLib.StrategicGame.IsWeightedPotential.isNashEquilibrium_of_mapClusterPt, GameTheoryLib.StrategicGame.IsWeightedPotential.isNashEquilibrium_of_comparisonRule, GameTheoryLib.StrategicGame.IsWeightedPotential.tendsto_of_unique}
+  \leanok
+  \uses{thm:players-as-classes, def:best-response-path, def:class-revision, thm:class-potential, prop:mixed-potential, def:nash-eq}
+  Take a finite game with finitely many players. Each player $i$ is a class, as in Theorem~\ref{thm:players-as-classes}.
+  \begin{enumerate}
+    \item A path of the best response dynamics starts at each profile of mixed strategies.
+    \item Let the game have a weighted potential $\Phi$ with weights $w_i \ne 0$. Then the expected value of $\Phi$ is a potential of the game with classes, with the weights $1 / w_i$.
+    \item In addition, let $w_i > 0$. Then each limit point of a path of the best response dynamics is a Nash equilibrium in mixed strategies. The same holds if each player $i$ uses the comparison rule with an exponent $\gamma_i > 0$. If there is only one such equilibrium, then each path of the best response dynamics converges to it.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:best-response-paths, thm:class-best-response-potential, thm:class-revision-rules}
+  Expected payoffs are polynomials in the probabilities, so they are Lipschitz. Let the probabilities change at the rates $v_{ic}$, and let $\bar\Phi(x)$ be the expected value of $\Phi$. It is linear in the strategy of each player, so it changes at the rate $\sum_i \sum_c v_{ic} \bar\Phi(c, x_{-i})$. Here $\bar\Phi(c, x_{-i})$ is $u_i(c, x_{-i}) / w_i$ plus a number that does not depend on $c$. For each player, the rates $v_{ic}$ add up to zero. This gives the second part. The third part follows from Theorems~\ref{thm:class-best-response-potential} and~\ref{thm:class-potential}.
+\end{proof}
+
+\begin{theorem}[Best responses at the base stations]
+  \label{thm:own-stations-best-response}
+  \lean{GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own_bestResponse}
+  \leanok
+  \uses{thm:own-stations, def:best-response-path}
+  Take the base stations of Theorem~\ref{thm:own-stations} with one place for each station. Let all $w_\theta$ and all $\sigma_s$ be equal, let $\alpha > 0$, and let $0 < g_{\theta s} < g_{\theta \theta}$ for $s \ne \theta$. Then a path of the best response dynamics starts at each state, and each path converges to the state where all users are at their own station.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-best-response-potential, thm:class-stability}
+  The state where all users are at their own station is a strict equilibrium. In a load game, it is then the only equilibrium. So Theorem~\ref{thm:class-best-response-potential} applies.
+\end{proof}

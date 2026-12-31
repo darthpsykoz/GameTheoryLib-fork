@@ -59,6 +59,10 @@ private theorem dist_nonneg (x y : ∀ θ, StdSimplex ℝ (A θ)) : 0 ≤ ∑ θ
 theorem const (c : ℝ) : IsLipschitzOnStates fun _ : ∀ θ, StdSimplex ℝ (A θ) => c :=
   ⟨0, fun _ _ => by simp⟩
 
+/-- A function with the same values is also Lipschitz. -/
+theorem congr (hf : IsLipschitzOnStates f) (h : ∀ x, f x = g x) : IsLipschitzOnStates g :=
+  funext h ▸ hf
+
 /-- Each weight is Lipschitz. -/
 theorem weights (θ : Θ) (a : A θ) :
     IsLipschitzOnStates fun x : ∀ θ, StdSimplex ℝ (A θ) => (x θ).weights a := by
@@ -128,6 +132,17 @@ theorem sum {ι : Type*} (s : Finset ι) {f : ι → (∀ θ, StdSimplex ℝ (A 
   | insert i s hi ih =>
     simp only [Finset.sum_insert hi]
     exact (hf i (Finset.mem_insert_self i s)).add
+      (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
+
+/-- Finite products are Lipschitz. -/
+theorem prod {ι : Type*} (s : Finset ι) {f : ι → (∀ θ, StdSimplex ℝ (A θ)) → ℝ}
+    (hf : ∀ i ∈ s, IsLipschitzOnStates (f i)) : IsLipschitzOnStates fun x => ∏ i ∈ s, f i x := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using const 1
+  | insert i s hi ih =>
+    simp only [Finset.prod_insert hi]
+    exact (hf i (Finset.mem_insert_self i s)).mul
       (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
 
 /-- The positive part is Lipschitz. -/

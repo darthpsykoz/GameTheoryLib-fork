@@ -1141,7 +1141,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9O)
+-- Phase 9 · Population games (9A–9B, 9E–9P)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -2009,9 +2009,18 @@ run_cmd do
 #print axioms GameTheoryLib.ClassGame.isPotential_loadGame
 #print axioms GameTheoryLib.ClassGame.IsRevisionPath.isNashEquilibrium_of_mapClusterPt
 #print axioms GameTheoryLib.ClassGame.IsRevisionPath.tendsto_loads
+#print axioms GameTheoryLib.ClassGame.isBestResponsePath_const_iff
+#print axioms GameTheoryLib.ClassGame.exists_isBestResponsePath
+#print axioms GameTheoryLib.ClassGame.IsBestResponsePath.isNashEquilibrium_of_mapClusterPt
+#print axioms GameTheoryLib.ClassGame.IsBestResponsePath.tendsto_loads
+#print axioms GameTheoryLib.StrategicGame.exists_isBestResponsePath_toClassGame
+#print axioms GameTheoryLib.StrategicGame.IsWeightedPotential.isPotential_toClassGame
+#print axioms GameTheoryLib.StrategicGame.IsWeightedPotential.isNashEquilibrium_of_mapClusterPt
+#print axioms GameTheoryLib.StrategicGame.IsWeightedPotential.isNashEquilibrium_of_comparisonRule
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto
 #print axioms GameTheoryLib.Examples.OwnStations.tendsto_own
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own
+#print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own_bestResponse
 #print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_few_compare

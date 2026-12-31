@@ -769,3 +769,31 @@ example {β : ℕ → ℝ}
   exact semivalue_eq_of_sum_eq h
 
 end Weights
+
+section Influence
+
+open GameTheoryLib.Coalitional
+
+-- With three voters and majority, each vote matters with the probability `1 / 2`.
+example (i : Fin 3) : influence {S : Finset (Fin 3) | 2 ≤ S.card} {i} = 1 / 2 := by
+  rw [influence_singleton]
+  have h : ({S | ¬(S.erase i ∈ ({S | 2 ≤ S.card} : Finset (Finset (Fin 3))) ↔
+      insert i S ∈ ({S | 2 ≤ S.card} : Finset (Finset (Fin 3))))} :
+        Finset (Finset (Fin 3))).card = 4 := by
+    revert i
+    decide
+  rw [h]
+  norm_num
+
+-- If the answer is yes for one quarter of all votes, then the influences have at least the sum one.
+example {N : Type*} [Fintype N] [DecidableEq N] (W : Finset (Finset N))
+    (hW : (1 / 4 : ℝ) = W.card / 2 ^ Fintype.card N) : 1 ≤ ∑ i, influence W {i} := by
+  have h := le_sum_influence W hW
+  have h₁ : Real.logb 2 (1 / (1 / 4)) = 2 := by
+    rw [show (1 / (1 / 4) : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.logb_pow,
+      Real.logb_self_eq_one one_lt_two]
+    norm_num
+  rw [h₁] at h
+  linarith
+
+end Influence

@@ -35,7 +35,8 @@ players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains 
 several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes in a space are in
 \leanmod{GameTheoryLib.Coalitional.SpatialVoting} and \leanmod{GameTheoryLib.Coalitional.VotingChaos}. Sequences of votes are in
 \leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
-\leanmod{GameTheoryLib.Coalitional.StableSet}. Games without transferable utility
+\leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence} and
+\leanmod{GameTheoryLib.Coalitional.InfluenceBound}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2989,4 +2990,59 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
 
   For the other direction, no buyer gets more if the seller gets more. Let $x$ and $y$ be two elements with the same share of the seller. Between them, there is an imputation that is slightly better for the seller, and also for one buyer in each case. So it is not in the set, and an element that dominates it also dominates $x$ or $y$. This is not possible. For a given $t$, give each buyer
   at least the supremum of all shares in elements with a larger share of the seller. This is possible, and no element dominates the result, so it is in the set.
+\end{proof}
+
+\section{Influence on a vote}
+
+\begin{definition}[Influence]
+  \label{def:influence}
+  \lean{GameTheoryLib.Coalitional.reachable, GameTheoryLib.Coalitional.influenceToYes, GameTheoryLib.Coalitional.influenceToNo, GameTheoryLib.Coalitional.influence}
+  \leanok
+  Each of $n$ players votes yes or no, and the answer is yes if the group of yes-voters belongs to a family $W$. All players outside of a group $T$ vote at random, each way with the probability $\frac{1}{2}$. Then the members of $T$ see these votes and vote. The \emph{influence} $I(T)$ is the probability that $T$ can still reach both answers. The influence \emph{towards yes} is the probability that $T$ can reach the answer yes, minus the probability $p = |W| / 2^n$ of yes in a random vote. The influence towards no is similar~\cite[§4.1]{Linial1994}.
+\end{definition}
+
+\begin{theorem}[Properties of the influence]
+  \label{thm:influence}
+  \lean{GameTheoryLib.Coalitional.influence_eq_add, GameTheoryLib.Coalitional.influence_compl, GameTheoryLib.Coalitional.influenceToYes_nonneg, GameTheoryLib.Coalitional.influence_nonneg, GameTheoryLib.Coalitional.influence_singleton, GameTheoryLib.Coalitional.influence_singleton_eq_banzhafValue}
+  \leanok
+  \uses{def:influence, def:coalitional-game, def:voting-game, def:banzhaf}
+  \begin{enumerate}
+    \item The influence is the sum of the influences towards yes and towards no.
+    \item The influence of player $i$ is the probability that the vote of $i$ changes the answer. In a voting game, this is the index of Banzhaf.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  After the random votes, $T$ can reach yes, no, or both. This gives~(1). For~(2), count the groups with and without $i$.
+\end{proof}
+
+\begin{theorem}[Monotone rules are enough]
+  \label{thm:monotone-influence}
+  \lean{GameTheoryLib.Coalitional.exists_isUpperSet_influence_le}
+  \leanok
+  \uses{def:influence}
+  For each family $W$, there is a family $W'$ with $|W'| = |W|$ that contains all larger groups of its members, such that no group has more influence for $W'$ than for $W$, in both directions~\cite[Proposition~4.1]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:influence}
+  Take a player $j$. If $S \in W$, $j \notin S$ and $S \cup \{j\} \notin W$, then replace $S$ by $S \cup \{j\}$, for all such $S$ at the same time. This does not change $|W|$, and no group can reach yes or no from more votes of the others. Among all families with these properties, take one with the largest sum of the sizes of its groups. It is monotone, because otherwise the step would make this sum larger.
+\end{proof}
+
+\begin{theorem}[Hart's bound]
+  \label{thm:hart-influence}
+  \lean{GameTheoryLib.Coalitional.le_sum_influence, GameTheoryLib.Coalitional.exists_one_div_le_influence, GameTheoryLib.Coalitional.sum_influence_superset}
+  \leanok
+  \uses{def:influence}
+  Let $p = |W| / 2^n$. Then $\sum_i I(\{i\}) \ge 2 p \log_2 (1 / p)$. If $W$ consists of all groups that contain a fixed group $R$, then there is equality. If $p = \frac{1}{2}$, then some player has at least the influence $1 / n$~\cite[§4.1]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:influence}
+  Let $e(W)$ be the number of pairs $(S, i)$ such that $S \in W$, and $S$ stays in $W$ if $i$ changes the vote. Then $\sum_i I(\{i\}) = 2 (n |W| - e(W)) / 2^n$. So we have to show $e(W) \le |W| \log_2 |W|$. Use induction on the number of players. Divide $W$ into the groups with and without a player $j$, with the sizes $a \le b$. At most $2 a$ pairs belong to $j$. So the claim follows from
+  \[ a \log_2 a + b \log_2 b + 2 a \le (a + b) \log_2 (a + b). \]
+  This holds because $\log_2 (a + b) \ge \log_2 a + 1$ and $\log_2 (1 + a / b) \ge a / b$.
 \end{proof}

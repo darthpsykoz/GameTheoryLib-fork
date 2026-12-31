@@ -1077,7 +1077,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8Z, 8AA–8AC)
+-- Phase 8 · Coalitional games (8A–8Z, 8AA–8AD)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -2143,6 +2143,14 @@ run_cmd do
 #print axioms GameTheoryLib.CoalitionalGame.isStableFor_mainSimple
 #print axioms GameTheoryLib.Examples.StandardsOfBehavior.isStableFor_iff
 #print axioms GameTheoryLib.Examples.SellerAndTwoBuyers.isStableFor_iff_exists_curve
+
+-- Influence on a vote (8AD)
+#print axioms GameTheoryLib.Coalitional.influence_eq_add
+#print axioms GameTheoryLib.Coalitional.influence_singleton_eq_banzhafValue
+#print axioms GameTheoryLib.Coalitional.exists_isUpperSet_influence_le
+#print axioms GameTheoryLib.Coalitional.le_sum_influence
+#print axioms GameTheoryLib.Coalitional.exists_one_div_le_influence
+#print axioms GameTheoryLib.Coalitional.sum_influence_superset
 
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after

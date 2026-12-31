@@ -3609,3 +3609,88 @@ Throughout this section, each player's stage payoffs are bounded.
   \uses{thm:sharing-game, thm:sharing-no-agreement}
   For the first part, $a (v - a) - (v - b) b = (a - b)(v - a - b)$. In the third part, all demands up to the own limit work.
 \end{proof}
+
+\begin{definition}[Learning from the own payoffs]
+  \label{def:reinforcement}
+  \lean{GameTheoryLib.Reinforcement.revise, GameTheoryLib.Reinforcement.law, GameTheoryLib.Reinforcement.Moves, GameTheoryLib.Reinforcement.CanSettle, GameTheoryLib.Reinforcement.Close}
+  \leanok
+  \uses{def:mixed-strategy}
+  Let there be finitely many players. In each round, they draw a profile $a$ independently from their mixed strategies $x_i$. Then the new strategy is $x_i' = (1 - \rho_i(a)) x_i + \rho_i(a) e_{\tau_i(a)}$. Here $\tau_i(a)$ is an action of the player $i$ and $e_{\tau_i(a)}$ is the strategy that only uses this action. A profile $a$ \emph{reinforces itself} if $\tau(a) = a$. In a \emph{step} from $a$, each player keeps $a_i$ or takes $\tau_i(a)$. The players \emph{can settle} if for each profile, finitely many steps lead to a profile that reinforces itself. The strategies are \emph{$\delta$-close} to $a$ if $x_i(a_i) \ge 1 - \delta$ for all $i$.
+\end{definition}
+
+\begin{theorem}[The players settle]
+  \label{thm:reinforcement}
+  \lean{GameTheoryLib.Reinforcement.exists_far_le, GameTheoryLib.Reinforcement.exists_forall_le_close}
+  \leanok
+  \uses{def:reinforcement}
+  Let each player have finitely many actions and at least one action. Let $0 < \rho_i(a) < 1$ for all $a$ and $i$, and suppose that the players can settle.
+  \begin{enumerate}
+    \item There are numbers $C$ and $0 < q < 1$ such that for all first strategies, all $t$ and all $0 < \delta \le 1$, the following holds. After $t$ rounds, the probability that the strategies are not $\delta$-close to any profile that reinforces itself is at most $C q^t / \sqrt{\delta}$.
+    \item Let $a$ reinforce itself, and let the first strategies use all actions of $a$. Then there is an $\varepsilon > 0$ such that for each $\delta > 0$ and all large $t$, the strategies are $\delta$-close to $a$ after $t$ rounds with a probability of at least $\varepsilon$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $\tau(a) = a$, let $g_a(x) = \sum_i \sqrt{1 - x_i(a_i)}$. If $a$ is played, then $g_a$ shrinks by a factor $\kappa < 1$, and other profiles have at most the probability $g_a(x)^2$. So for a small $\eta$ and $g_a(x) < \eta$, the average of $\min(g_a / \eta, 1)$ shrinks by the factor $(1 + \kappa) / 2$. From each state, the players can follow the steps to such a profile $a$ and then play $a$ many times. This has a probability that is bounded from below. So after a fixed number of rounds, the average of $\min_a \min(g_a / \eta, 1)$ is at most $r < 1$ times the old value. This gives the first part. For the second part, the average of $\min(g_a / \eta, 1)$ does not grow, it is less than $1$ after some rounds, and this function is $1$ close to the other profiles.
+\end{proof}
+
+\begin{theorem}[Cross learning]
+  \label{thm:cross-learning}
+  \lean{GameTheoryLib.Reinforcement.exists_far_le_cross, GameTheoryLib.Reinforcement.exists_forall_le_close_cross}
+  \leanok
+  \uses{def:reinforcement, def:strategic-game}
+  Take a finite game with payoffs in $(0, 1)$ and at least one action for each player. Let each strategy move towards the own last action, $\tau(a) = a$, and let $\rho_i(a)$ be the payoff~\cite[equation (6.10)]{LasaulceTembine2011}. Then both parts of Theorem~\ref{thm:reinforcement} hold, and all profiles reinforce themselves.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reinforcement}
+  Each profile reinforces itself, so the players can settle.
+\end{proof}
+
+\begin{definition}[The rule of Bush and Mosteller]
+  \label{def:bush-mosteller}
+  \lean{GameTheoryLib.Reinforcement.stimulus, GameTheoryLib.Reinforcement.goal, GameTheoryLib.Reinforcement.speed, GameTheoryLib.Reinforcement.abs_stimulus_le_one, GameTheoryLib.Reinforcement.weights_revise_goal, GameTheoryLib.Reinforcement.goal_eq_self_iff}
+  \leanok
+  \uses{def:reinforcement}
+  Let each player have two actions, the payoff $u_i$, an aspiration level $M_i$ and a learning rate $\lambda_i \in [0, 1]$. The \emph{stimulus} is $s_i(a) = (u_i(a) - M_i) / \max_b |u_i(b) - M_i|$, and $|s_i(a)| \le 1$. If $u_i(a) \ge M_i$, then $\tau_i(a) = a_i$. If not, then $\tau_i(a)$ is the other action. Let $\rho_i(a) = \lambda_i |s_i(a)|$. So the new probability of $a_i$ is $x_i(a_i) + \lambda_i s_i(a) (1 - x_i(a_i))$ if $s_i(a) \ge 0$, and $x_i(a_i) + \lambda_i s_i(a) x_i(a_i)$ if $s_i(a) < 0$~\cite[equations (6.8) and (6.9)]{LasaulceTembine2011}. A profile reinforces itself if and only if $u_i(a) \ge M_i$ for all $i$.
+\end{definition}
+
+\begin{theorem}[Learning with aspirations]
+  \label{thm:bush-mosteller}
+  \lean{GameTheoryLib.Reinforcement.canSettle_of_low, GameTheoryLib.Reinforcement.canSettle_of_high, GameTheoryLib.Reinforcement.exists_far_le_goal, GameTheoryLib.Reinforcement.exists_forall_le_close_goal}
+  \leanok
+  \uses{def:bush-mosteller}
+  Let the players use the rule of Bush and Mosteller.
+  \begin{enumerate}
+    \item If each player has an action that always gives more than $M_i$, then the players can settle.
+    \item Let there be two players. If each action of each player can give less than $M_i$, and if there is a profile $s$ with $u_i(s) \ge M_i$ for both players, then the players can settle.
+    \item Let $0 < \lambda_i < 1$, and let no payoff be equal to $M_i$. If the players can settle, then both parts of Theorem~\ref{thm:reinforcement} hold. Here the profiles that reinforce themselves are those with $u_i(a) > M_i$ for all $i$.
+  \end{enumerate}
+  Compare~\cite[Propositions 165 and 166(a)]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reinforcement}
+  In the first part, a disappointed player changes to the action that always satisfies. So there are fewer and fewer players with another action. In the second part, a player who stays at $s_i$ is disappointed if only the other one leaves $s$. Now go through the other three profiles. The third part follows from Theorem~\ref{thm:reinforcement}.
+\end{proof}
+
+\begin{theorem}[Two radio links with aspirations]
+  \label{thm:satisfied-links}
+  \lean{GameTheoryLib.Examples.SatisfiedLinks.payoff, GameTheoryLib.Examples.SatisfiedLinks.payoff_lt_payoff, GameTheoryLib.Examples.SatisfiedLinks.canSettle_high, GameTheoryLib.Examples.SatisfiedLinks.canSettle_low, GameTheoryLib.Examples.SatisfiedLinks.exists_far_le_high, GameTheoryLib.Examples.SatisfiedLinks.exists_far_le_low, GameTheoryLib.Examples.SatisfiedLinks.exists_forall_le_close_low}
+  \leanok
+  \uses{def:bush-mosteller}
+  Two links choose the power $1$ or $3$. With the powers $p$ and $q$, the first link gets $\log(1 + p / (1 + q)) - p / 8$, and the second one gets the same with $p$ and $q$ exchanged. The power $3$ is always better for the own link. Let the links use the rule of Bush and Mosteller with the learning rates $0 < \lambda_i < 1$.
+  \begin{enumerate}
+    \item If both aspiration levels are $1/4$, then the first part of Theorem~\ref{thm:reinforcement} holds, and the only possible profile is $(1, 1)$.
+    \item If both levels are $1/8$, then it holds with the profiles $(1, 1)$ and $(3, 3)$. Each of them has a positive probability in the end if the first strategies use its power.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bush-mosteller}
+  Both links get more than $1/4$ at $(1, 1)$, and between $1/8$ and $1/4$ at $(3, 3)$. With different powers, the link with the power $1$ gets less than $1/8$. Use the second part of Theorem~\ref{thm:bush-mosteller} for the level $1/4$, and the first part for $1/8$.
+\end{proof}

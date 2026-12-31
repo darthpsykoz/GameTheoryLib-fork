@@ -809,6 +809,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SharedReceiver.exists_forall_eq_of_lt
 #print axioms GameTheoryLib.Examples.SharedReceiver.demand_one_of_zero
 
+-- Phase 5AG · Learning from the own payoffs
+#print axioms GameTheoryLib.Reinforcement.exists_far_le
+#print axioms GameTheoryLib.Reinforcement.exists_forall_le_close
+#print axioms GameTheoryLib.Reinforcement.exists_far_le_cross
+#print axioms GameTheoryLib.Reinforcement.canSettle_of_low
+#print axioms GameTheoryLib.Reinforcement.canSettle_of_high
+#print axioms GameTheoryLib.Reinforcement.exists_far_le_goal
+#print axioms GameTheoryLib.Examples.SatisfiedLinks.exists_far_le_high
+#print axioms GameTheoryLib.Examples.SatisfiedLinks.exists_far_le_low
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

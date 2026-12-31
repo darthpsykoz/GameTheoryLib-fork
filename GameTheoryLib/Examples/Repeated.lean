@@ -30,6 +30,7 @@ public import GameTheoryLib.Examples.Repeated.PowerForgiveness
 public import GameTheoryLib.Examples.Repeated.PrisonersDilemma
 public import GameTheoryLib.Examples.Repeated.PrivatePayoffRange
 public import GameTheoryLib.Examples.Repeated.PrivatePrisonersDilemma
+public import GameTheoryLib.Examples.Repeated.SatisfiedLinks
 public import GameTheoryLib.Examples.Repeated.ServerRequests
 public import GameTheoryLib.Examples.Repeated.SharedReceiver
 public import GameTheoryLib.Examples.Repeated.StochasticPrisonersDilemma

@@ -7,6 +7,18 @@ open GameTheoryLib GameTheoryLib.MathlibExtras GameTheoryLib.Examples Set
 
 -- Keep sections sorted alphabetically by topic.
 
+section AverageVote
+
+open AverageVote
+
+-- The median of the best values is zero, so it does not lose a vote against the average.
+example : IsWeakCondorcetWinner value 0 :=
+  (isWeakCondorcetWinner_iff_isMedian isSinglePeaked_value).2 (by
+    rw [IsMedian, Finset.card_filter, Finset.card_filter, Fin.sum_univ_three, Fin.sum_univ_three]
+    norm_num [peak])
+
+end AverageVote
+
 section BilinearGame
 
 -- One player reacts to the other, who does not react back.

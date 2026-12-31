@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Examples.NormalForm.AverageVote
 public import GameTheoryLib.Examples.NormalForm.BilinearGame
 public import GameTheoryLib.Examples.NormalForm.CMOP11
 public import GameTheoryLib.Examples.NormalForm.ConcavePotentialTies

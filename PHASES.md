@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2R | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2S | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -796,6 +796,21 @@ fear this harm, it is a perfect equilibrium that both refuse. In the only proper
 monotonic, so no rules lead to it in every equilibrium.
 
 **Plan & Read.** [Implementation plan](plans/2R.md). `[Palf02]` §2.1 (historical: `[Mas99]`).
+
+### 2S Votes over options on a line
+
+- [x] **Black's theorem.** The options lie on a line, and each voter likes them less with the distance from a
+  [favorite option](GameTheoryLib/NormalForm/SinglePeaked.lean) on each side. An option does not lose any direct vote if and only if it is a
+  median of the favorite options (`isWeakCondorcetWinner_iff_isMedian`). There is always a median.
+- [x] **No reason to lie.** If the $k$-th smallest report is chosen, then no group of voters can gain by false reports
+  (`IsKthPeak.exists_le_of_group`, `isBestResponse_kthPeakMechanism`).
+- [x] **Two parties.** Two parties that want more votes than the other one are in an equilibrium if and only if both choose a median
+  (`isSaddlePoint_partyGame_iff`).
+
+**Example.** Three people choose the temperature of a room. If the [average](GameTheoryLib/Examples/NormalForm/AverageVote.lean) of their
+reports is chosen, then one of them gains by a false report. With the median, the truth is an equilibrium.
+
+**Plan & Read.** [Implementation plan](plans/2S.md). `[Mou94]` §§1.3 and 2.2, and `[GT92]` §4.1.
 
 ---
 

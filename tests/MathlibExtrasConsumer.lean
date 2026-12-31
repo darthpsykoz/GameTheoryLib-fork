@@ -744,6 +744,19 @@ example {m n : Type*} [Fintype m] [Fintype n] {A : Matrix m n ℝ}
 
 end LinearPrograms
 
+section LogDet
+
+open Matrix ComplexOrder
+
+-- Sending with the covariance matrix `Q` over a link with the noise `1` gives at most the rate
+-- `tr Q`.
+example {Q : Matrix (Fin 2) (Fin 2) ℂ} (hQ : Q.PosSemidef) :
+    logDet (1 + Q) ≤ RCLike.re Q.trace := by
+  have h := (logDet_mem_Icc (X := 1 + Q) (by rwa [add_sub_cancel_left])).2
+  rwa [add_sub_cancel_left] at h
+
+end LogDet
+
 section MarkovLimits
 
 open Convexity Filter Topology

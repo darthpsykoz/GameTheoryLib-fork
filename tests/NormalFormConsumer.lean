@@ -349,6 +349,23 @@ example (hP : G.toStrategicGame.IsOrdinalPotential fun σ => P (G.profileEquiv �
 
 end ConcavePotential
 
+section ConcaveCorrelated
+
+variable {N : Type*} {E : N → Type*} [DecidableEq N] [Finite N] [∀ i, NormedAddCommGroup (E i)]
+  [∀ i, NormedSpace ℝ (E i)] {G : ConstrainedGame N E ℝ} {P : PiLp 2 E → ℝ}
+
+-- With a strictly concave potential and compact sets, there is exactly one correlated equilibrium.
+example (hP : G.toStrategicGame.IsExactPotential fun σ => P (G.profileEquiv σ))
+    (hconc : StrictConcaveOn ℝ G.feasible P) (hd : DifferentiableOn ℝ P G.feasible)
+    (hne : ∀ i, (G.actions i).Nonempty) (hc : ∀ i, IsCompact (G.actions i)) :
+    ∃! μ, G.toStrategicGame.IsCorrelatedEquilibrium μ := by
+  obtain ⟨τ, hτ, -⟩ := ConstrainedGame.existsUnique_isNashEquilibrium_of_strictConcaveOn_potential
+    hP.isOrdinalPotential hconc hd hne hc
+  have h := ConstrainedGame.isCorrelatedEquilibrium_iff_of_strictConcaveOn_potential hP hconc hd hτ
+  exact ⟨_, (h _).2 rfl, fun μ hμ => (h μ).1 hμ⟩
+
+end ConcaveCorrelated
+
 section CrossDerivative
 
 -- A common payoff is its own potential, so the test recovers the symmetry of second

@@ -761,6 +761,30 @@ example {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hne : K.Nonempty) :
 
 end OneAntenna
 
+section MultipleAntennas
+
+open MultipleAntennas
+
+-- Two users with two antennas each send to a receiver with one antenna. All entries of the channels
+-- are independent and Gaussian. If each user treats the other one as noise, then there is one
+-- equilibrium.
+example : ∃! τ, (game (gaussianEntries (Fin 1) fun _ : Fin 2 => Fin 2)
+    (profileChannel (fun _ => 1) (fun _ => 1) fun _ _ _ => 1) (fun _ : Unit => 1) (fun _ _ => 0)
+      fun _ => budget (fun _ => 1) 1).toStrategicGame.IsNashEquilibrium τ :=
+  existsUnique_isNashEquilibrium_sameTime (fun _ => isUnit_one) (fun _ => isUnit_one)
+    (fun _ _ => ⟨0, one_ne_zero⟩) fun _ => zero_le_one
+
+-- The channels are fixed, and their rank is smaller than the number of antennas of a user. If a
+-- fair coin decides which user is decoded first, then there is still only one equilibrium.
+example (h : Fin 2 → Matrix (Fin 1) (Fin 2) ℂ) (hh : ∀ i, h i ≠ 0) :
+    ∃! τ, (fixedGame h (fun _ : Bool => 1 / 2) (fun b i => if b then i else i.rev)
+      fun _ => budget (fun _ => 1 / 2) 1).toStrategicGame.IsNashEquilibrium τ :=
+  existsUnique_isNashEquilibrium_fixed_budget (fun _ => by norm_num)
+    (fun b => by cases b <;> intro i j hij <;> fin_cases i <;> fin_cases j <;> simp_all)
+    hh fun _ => zero_le_one
+
+end MultipleAntennas
+
 section ParallelChannels
 
 open Examples.ParallelChannels
@@ -852,6 +876,16 @@ example {h : Fin 2 → Fin 3 → ℝ} {s : Fin 3 → ℝ} (hh : ∀ i q, 0 < h i
     rcases Nat.even_or_odd (t + j) with ⟨k, hk⟩ | ⟨k, hk⟩
     · exact ⟨0, by norm_num, Fin.ext (by simp only [Fin.ofNat]; omega)⟩
     · exact ⟨1, by norm_num, Fin.ext (by simp only [Fin.ofNat]; omega)⟩⟩
+
+-- If all gains are equal, then there are many equilibria. But each recommendation of a mediator is
+-- one of them.
+example {μ : Convexity.StdSimplex ℝ
+      (game (fun (_ : Fin 2) (_ : Fin 3) => 1) (fun _ => 1) fun _ => 1).toStrategicGame.Profile}
+    (hμ : (game (fun (_ : Fin 2) (_ : Fin 3) => 1) (fun _ => 1)
+      fun _ => 1).toStrategicGame.IsCorrelatedEquilibrium μ) :
+    ∀ σ ∈ μ.weights.support, (game (fun (_ : Fin 2) (_ : Fin 3) => 1) (fun _ => 1)
+      fun _ => 1).toStrategicGame.IsNashEquilibrium σ :=
+  (isCorrelatedEquilibrium_iff (fun _ _ => one_pos) (fun _ => one_pos) μ).1 hμ
 
 end PowerAllocation
 

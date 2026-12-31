@@ -38,6 +38,9 @@ public import GameTheoryLib.Examples.NormalForm.MatchingPennies
 public import GameTheoryLib.Examples.NormalForm.MatchingPenniesExit
 public import GameTheoryLib.Examples.NormalForm.MaxCut
 public import GameTheoryLib.Examples.NormalForm.MixedMatchingPennies
+public import GameTheoryLib.Examples.NormalForm.MultipleAntennas
+public import GameTheoryLib.Examples.NormalForm.MultipleAntennasFading
+public import GameTheoryLib.Examples.NormalForm.MultipleAntennasFixed
 public import GameTheoryLib.Examples.NormalForm.NightRound
 public import GameTheoryLib.Examples.NormalForm.NoBestReply
 public import GameTheoryLib.Examples.NormalForm.NothingToLose
@@ -46,6 +49,7 @@ public import GameTheoryLib.Examples.NormalForm.ParallelChannels
 public import GameTheoryLib.Examples.NormalForm.PotentialClasses
 public import GameTheoryLib.Examples.NormalForm.PotentialPrisonersDilemma
 public import GameTheoryLib.Examples.NormalForm.PowerAllocation
+public import GameTheoryLib.Examples.NormalForm.PowerAllocationCorrelated
 public import GameTheoryLib.Examples.NormalForm.PowerAllocationPlay
 public import GameTheoryLib.Examples.NormalForm.PowerAllocationUnique
 public import GameTheoryLib.Examples.NormalForm.PowerControl

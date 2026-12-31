@@ -42,6 +42,8 @@ public import GameTheoryLib.MathlibExtras.LazyChain
 public import GameTheoryLib.MathlibExtras.LazyProduct
 public import GameTheoryLib.MathlibExtras.LinearProgramming
 public import GameTheoryLib.MathlibExtras.LipschitzODE
+public import GameTheoryLib.MathlibExtras.LogDet
+public import GameTheoryLib.MathlibExtras.LogDetIntegral
 public import GameTheoryLib.MathlibExtras.MarkovLimit
 public import GameTheoryLib.MathlibExtras.MaxFlow
 public import GameTheoryLib.MathlibExtras.MetricProjection

@@ -4651,6 +4651,124 @@ outcomes.
   Let $T_q = s_q + \sum_j h_{jq} p_{jq}$. By Theorem~\ref{thm:water-filling-one-receiver}, it is the same for all equilibria. The level of user $i$ is $\nu_i = \min_q T_q / h_{iq}$, and $h_{iq} = T_q / \nu_i$ on each channel that the user uses. Let $d$ be the difference of two equilibria. Then the matrix $d_{iq} / \nu_i$ has rows and columns with the sum zero. By Lemma~\ref{lem:few-products}, it is zero.
 \end{proof}
 
+\begin{theorem}[Correlated equilibria of concave games]
+  \label{thm:concave-correlated}
+  \lean{GameTheoryLib.ConstrainedGame.IsOwnSlope, GameTheoryLib.ConstrainedGame.IsOwnSlope.iConvexComb_nonpos, GameTheoryLib.ConstrainedGame.IsOwnSlope.gap_eq_zero, GameTheoryLib.ConstrainedGame.isCorrelatedEquilibrium_iff_of_strictlyMonotone, GameTheoryLib.ConstrainedGame.isNashEquilibrium_mean_of_monotone, GameTheoryLib.ConstrainedGame.isCorrelatedEquilibrium_iff_isMaxOn_potential, GameTheoryLib.ConstrainedGame.isCorrelatedEquilibrium_iff_of_strictConcaveOn_potential}
+  \leanok
+  \uses{def:cmop-ce, def:nash-eq, def:potential-games, def:vi-monotone, thm:constrained-game-vi}
+  Let finitely many players choose from convex sets.
+  \begin{enumerate}
+    \item At a correlated equilibrium, the average slope of the payoff of a player towards any other action is not positive. The other action can depend on the recommendation.
+    \item Let the payoffs be differentiable in the own action, and let the weighted gradient of Theorem~\ref{thm:constrained-game-vi} be strictly monotone. If $z$ is a pure equilibrium, then the law with the probability one at $z$ is the only correlated equilibrium.
+    \item If the payoffs are also concave in the own action, and the weighted gradient is only continuous and monotone, then the mean of each correlated equilibrium is a pure equilibrium.
+    \item With a concave and differentiable exact potential, a law with a finite support is a correlated equilibrium if and only if it only gives weight to maximizers of the potential. If the potential is strictly concave, then there is at most one correlated equilibrium~\cite[\S8.2.2.1]{LasaulceTembine2011}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:monotone-vi, thm:concave-potential, thm:constrained-game-vi}
+  A small step from the recommendation towards the other action does not give a gain on average, so the average slope is not positive. For the second part, use steps towards $z$, and add the slopes at $z$, which are also not positive. Strict monotonicity makes the sum positive at each other profile. For the third part, replace the gradient at the recommendation by the gradient at the fixed profile $y$. The result is linear in the recommendation, and Minty's lemma in Theorem~\ref{thm:monotone-vi} applies to the mean. For the last part, the sum of the slopes towards $y$ is at least the gain of the potential.
+\end{proof}
+
+\begin{proposition}[Power allocation with a mediator]
+  \label{prop:power-allocation-correlated}
+  \lean{GameTheoryLib.Examples.PowerAllocation.isCorrelatedEquilibrium_iff, GameTheoryLib.Examples.PowerAllocation.ae_isCorrelatedEquilibrium_iff}
+  \leanok
+  \uses{def:cmop-ce, def:nash-eq, thm:power-allocation}
+  In the game of Theorem~\ref{thm:power-allocation}, the correlated equilibria are the laws with a finite support on the pure equilibria. For almost all positive gains, there is only one correlated equilibrium for all noise levels and all positive budgets.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:concave-correlated, thm:power-allocation, thm:almost-all-gains}
+  The sum rate is a concave potential, and there is only one pure equilibrium for almost all gains.
+\end{proof}
+
+\begin{lemma}[The logarithm of the determinant]
+  \label{lem:log-det}
+  \lean{GameTheoryLib.MathlibExtras.logDet, GameTheoryLib.MathlibExtras.logDet_sub_le, GameTheoryLib.MathlibExtras.strictConcaveOn_logDet, GameTheoryLib.MathlibExtras.tendsto_slope_logDet, GameTheoryLib.MathlibExtras.hasDerivWithinAt_integral_logDet}
+  \leanok
+  For positive definite matrices $A$ and $B$, $\log \det B - \log \det A \le \operatorname{Re} \operatorname{tr} (A^{-1} (B - A))$, with equality only for $A = B$. So $\log \det$ is strictly concave on the positive definite matrices, and its slope at $A$ in the direction $D$ is $\operatorname{Re} \operatorname{tr} (A^{-1} D)$. If $X$ is a random matrix with $X \ge I$, and the traces have a finite average, then the slope of the average of $\log \det$ is the average of the slopes.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For $A = I$, this is $\log \lambda \le \lambda - 1$ for the eigenvalues of $B$. In general, write $A = C^* C$. The change between two points is between the slopes at both points, and dominated convergence gives the last part.
+\end{proof}
+
+\begin{lemma}[An inequality for traces]
+  \label{lem:trace-inequality}
+  \lean{GameTheoryLib.MathlibExtras.invSq, GameTheoryLib.MathlibExtras.eq_zero_of_invSq_eq_zero, GameTheoryLib.MathlibExtras.invSq_anti, GameTheoryLib.MathlibExtras.sum_invSq_le_trace}
+  \leanok
+  Let $X_0 = Y_0$ be positive definite, and let all steps $X_{m + 1} - X_m$ and $Y_{m + 1} - Y_m$ be positive semidefinite. Let $E_m = (X_{m + 1} - X_m) - (Y_{m + 1} - Y_m)$. Then
+  \[
+    \sum_{m < M} \operatorname{Re} \operatorname{tr} \bigl(E_m X_{m + 1}^{-1} E_m Y_{m + 1}^{-1}\bigr) \le 2 \sum_{m < M} \operatorname{Re} \operatorname{tr} \bigl(E_m (Y_{m + 1}^{-1} - X_{m + 1}^{-1})\bigr).
+  \]
+  Each term on the left is at least zero, and it is only zero for $E_m = 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $D_m = X_m - Y_m$ and $\langle U, V \rangle_m = \operatorname{Re} \operatorname{tr} (U X_m^{-1} V Y_m^{-1})$. Then $Y_m^{-1} - X_m^{-1} = X_m^{-1} D_m Y_m^{-1}$. So twice the term for $m$ on the right is $\langle D_{m + 1}, D_{m + 1} \rangle_{m + 1} - \langle D_m, D_m \rangle_{m + 1} + \langle E_m, E_m \rangle_{m + 1}$. Since the inverses fall with $m$, the first two parts have a sum that is at least zero.
+\end{proof}
+
+\begin{theorem}[Several antennas]
+  \label{thm:multiple-antennas}
+  \lean{GameTheoryLib.Examples.MultipleAntennas.game, GameTheoryLib.Examples.MultipleAntennas.IsRegular, GameTheoryLib.Examples.MultipleAntennas.isOwnSlope, GameTheoryLib.Examples.MultipleAntennas.exists_isNashEquilibrium, GameTheoryLib.Examples.MultipleAntennas.sum_signal_eq, GameTheoryLib.Examples.MultipleAntennas.Separates, GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium, GameTheoryLib.Examples.MultipleAntennas.isCorrelatedEquilibrium_iff, GameTheoryLib.Examples.MultipleAntennas.not_existsUnique_of_ae_eq_zero}
+  \leanok
+  \uses{def:nash-eq, def:cmop-ce, lem:log-det}
+  Finitely many users send with several antennas to one receiver. For each public signal $s$, which has the probability $p_s$, user $i$ chooses a covariance matrix $Q_i^s$, from a nonempty compact convex set of such families. The receiver decodes the users in groups. The payoff of user $i$ is the average of
+  \[
+    \log \det \Bigl(I + \sum_{r_s(j) \le r_s(i)} H_j Q_j^s H_j^*\Bigr) - \log \det \Bigl(I + \sum_{j \ne i,\ r_s(j) \le r_s(i)} H_j Q_j^s H_j^*\Bigr)
+  \]
+  over the signals and the channels $H$, which have finite second moments~\cite[\S8.2]{LasaulceTembine2011}.
+  \begin{enumerate}
+    \item There is a pure equilibrium.
+    \item Let a profile have a positive probability in a correlated equilibrium, and let $p_s > 0$. Then the received signal $\sum_{r_s(j) = m} H_j Q_j^s H_j^*$ of each group is the same as in each pure equilibrium, for almost all channels.
+    \item Let all $p_s$ be positive, and assume that $\sum_i H_i A_i H_i^* = 0$ for almost all channels only if all matrices $A_i$ are zero. Then there is exactly one pure equilibrium, and the law with the probability one at this profile is the only correlated equilibrium.
+    \item If the channel of a user is almost always zero and the user has two choices, then there is not exactly one pure equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:log-det, lem:trace-inequality, thm:concave-correlated, thm:nash-existence}
+  The payoffs are continuous, and they are concave in the own action, so an equilibrium exists. By Lemma~\ref{lem:trace-inequality}, the sum of the slopes from one profile towards another one and back is at least zero, and it is only zero if each group has the same received signal for almost all channels. So the second part follows as in Theorem~\ref{thm:concave-correlated}.
+\end{proof}
+
+\begin{theorem}[Fast fading with several antennas]
+  \label{thm:multiple-antennas-fading}
+  \lean{GameTheoryLib.Examples.MultipleAntennas.budget, GameTheoryLib.Examples.MultipleAntennas.profileChannel, GameTheoryLib.Examples.MultipleAntennas.gaussianEntries, GameTheoryLib.Examples.MultipleAntennas.separates_profileChannel, GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fading, GameTheoryLib.Examples.MultipleAntennas.isCorrelatedEquilibrium_iff_fading, GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_sameTime, GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_oneAfterOther}
+  \leanok
+  \uses{thm:multiple-antennas, def:nash-eq, def:cmop-ce}
+  In Theorem~\ref{thm:multiple-antennas}, let $H_i = V_i G_i W_i$, where $V_i$ and $W_i$ are invertible, and the entry $(a, b)$ of $G_i$ is $v_i(a, b)$ times a complex Gaussian number. These numbers are independent. For each $i$ and $b$ let there be an $a$ with $v_i(a, b) \ne 0$, and let all $p_s$ be positive. Then there is exactly one pure equilibrium, and it is the only correlated equilibrium. This includes a receiver that treats all other users as noise, and a receiver that decodes the users one after the other in a random order, with budgets for the average power~\cite[Theorems~187 and 188]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:multiple-antennas}
+  The sum $\sum_i H_i A_i H_i^*$ is continuous in the Gaussian numbers, and each nonempty open set has a positive probability. So if the sum is zero for almost all channels, then it is zero for all. Let only user $i$ have a channel. By polarization, $G W_i A_i W_i^* G'^* = 0$ for all $G$ and $G'$, so all entries of $W_i A_i W_i^*$ are zero.
+\end{proof}
+
+\begin{theorem}[Fixed channels with several antennas]
+  \label{thm:multiple-antennas-fixed}
+  \lean{GameTheoryLib.Examples.MultipleAntennas.separates_fixed, GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fixed_sameTime, GameTheoryLib.Examples.MultipleAntennas.mulVec_eq_zero_of_isNashEquilibrium, GameTheoryLib.Examples.MultipleAntennas.exists_only_equilibrium_fixed, GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fixed_budget, GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fixed_temporal}
+  \leanok
+  \uses{thm:multiple-antennas, thm:multiple-antennas-fading, def:nash-eq, def:cmop-ce}
+  In Theorem~\ref{thm:multiple-antennas}, let the channels be fixed.
+  \begin{enumerate}
+    \item If the receiver treats all other users as noise, and the columns of all channels together are linearly independent, then there is exactly one equilibrium.
+    \item Let the receiver decode one user after the other, in an order that depends on the signal. Let all $p_s$ be positive and all $H_i \ne 0$. With budgets for the average power, or for the power for each signal, or if the users only choose the power for each signal, there is exactly one equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:multiple-antennas, thm:multiple-antennas-fading}
+  For the second part, at an equilibrium $Q_i^s u = 0$ if $H_i u = 0$. Otherwise the user could remove the direction $u$ and use the power for all directions. Let $A$ be the difference of the matrices of a user in two equilibria. Then $A u = 0$ if $H_i u = 0$, and $H_i A H_i^* = 0$ by Theorem~\ref{thm:multiple-antennas}. So $A A H_i^* = 0$, then $H_i A A = 0$ and $A^3 = 0$. Since $A$ is Hermitian, $A = 0$.
+\end{proof}
+
 \begin{definition}[Gibbs law]
   \label{def:gibbs-law}
   \lean{GameTheoryLib.MathlibExtras.gibbs, GameTheoryLib.MathlibExtras.gibbs_weights, GameTheoryLib.MathlibExtras.gibbs_weights_pos}

@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -13,6 +13,7 @@ strategies and two formulas for relays need a correction. One statement on the s
 The words for the noise in §1.5.4.4 and §5.4 are exchanged. In the average joint play on page 108, one index is wrong.
 Fictitious play converges in rock, paper, scissors, although the book says the opposite.
 The time in Proposition 152 is too short for many players.
+With several antennas, two theorems need conditions on the channel, and one game has only one equilibrium although the book says that it need not.
 
 | Finding | Book | Status |
 |---|---|---|
@@ -31,6 +32,7 @@ The time in Proposition 152 is too short for many players.
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
 | [Mixed learning rules](#mixed-learning-rules) | Proposition 174, §6.7 | False in general, counterexample and repair proved |
 | [Too many users leave](#too-many-users-leave) | Proposition 175, §6.8 | Assumption missing, counterexample and repair proved |
+| [Several antennas](#several-antennas) | §8.2.1.2, page 216, and Theorems 187 and 188, §8.2.2 | One statement false if all orders have a positive probability and no channel is zero; missing conditions in the theorems; repairs proved |
 | [Convergence in random access](#random-access) | §9.2.1.6, after equation (9.16) | False for some starts, counterexample and repair proved |
 | [Requests to a server](#requests-to-a-server) | §9.5.1, table for state 0 and first slot of the equilibrium strategy | Misprints, corrected version proved |
 | [Relays that send estimates](#relays-that-send-estimates) | §8.4.2, equation (8.37) | A term is missing; the theorem is proved with and without it |
@@ -340,3 +342,23 @@ channels whose rate is below $(1-\eta')U$. This is $4/7$ here in each step for s
 **Repair.** Assume that not more users leave a channel than its load over the limit, and at least a fixed fraction of this. Then $L$ goes to zero
 exponentially, and the loads converge (`excess_iterate_le` and `exists_tendsto_iterate` in [CrowdedPlaces.lean](../GameTheoryLib/Population/CrowdedPlaces.lean)).
 This holds if the users share the rate of the channel and no load is higher than $A$ times the limit.
+
+## Several antennas
+
+**Fixed channels, one user after the other.** Page 216 has three games for a receiver that decodes the users in a random order. The book says that the equilibrium is unique in the first two
+games, but not for the budget (8.9) for the average power, and it gives conditions on the ranks of the channels. But let all orders have a positive probability, and let no channel be zero. Then
+the equilibrium is unique in all three games, for all ranks (`exists_only_equilibrium_fixed`, `existsUnique_isNashEquilibrium_fixed_budget` and
+`existsUnique_isNashEquilibrium_fixed_temporal` in [MultipleAntennasFixed.lean](../GameTheoryLib/Examples/NormalForm/MultipleAntennasFixed.lean)). If an order has the probability zero, then the
+payoffs do not depend on the matrices for this order. In this sense the equilibrium is not unique, and the budget does not limit these matrices.
+
+**Theorems 187 and 188.** The variance profile in (8.10) is arbitrary, and $p_\pi\in[0,1]$. If the variance profile of a user is zero, then its rate is always zero. So each choice is as good
+as any other, and the equilibrium is not unique (`not_existsUnique_of_ae_eq_zero` in [MultipleAntennas.lean](../GameTheoryLib/Examples/NormalForm/MultipleAntennas.lean)). In Theorem 188, the orders
+also need a positive probability, as above.
+
+**Repair.** Let each transmit antenna reach at least one receive antenna, and let all orders have a positive probability. Then both theorems hold
+(`existsUnique_isNashEquilibrium_sameTime` and `existsUnique_isNashEquilibrium_oneAfterOther` in
+[MultipleAntennasFading.lean](../GameTheoryLib/Examples/NormalForm/MultipleAntennasFading.lean)). We do not know if a weaker condition is enough.
+
+**Two small points.** After (8.6), the set of the users that are decoded after user $k$ is defined with $\pi(\ell)\ge\pi(k)$. It should be $\pi(\ell)>\pi(k)$, because user $k$ is not
+its own interference. On page 213, condition (ii) for a receiver that treats all others as noise follows from condition (i), and condition (i) alone is enough
+(`existsUnique_isNashEquilibrium_fixed_sameTime`).

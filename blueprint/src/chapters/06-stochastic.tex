@@ -3694,3 +3694,73 @@ Throughout this section, each player's stage payoffs are bounded.
   \uses{thm:bush-mosteller}
   Both links get more than $1/4$ at $(1, 1)$, and between $1/8$ and $1/4$ at $(3, 3)$. With different powers, the link with the power $1$ gets less than $1/8$. Use the second part of Theorem~\ref{thm:bush-mosteller} for the level $1/4$, and the first part for $1/8$.
 \end{proof}
+
+\begin{theorem}[Replicator dynamics with several players]
+  \label{thm:multi-replicator}
+  \lean{GameTheoryLib.StrategicGame.replicator, GameTheoryLib.StrategicGame.IsReplicatorPath, GameTheoryLib.StrategicGame.exists_isReplicatorPath}
+  \leanok
+  \uses{def:strategic-mixed-extension}
+  In a finite game, let $y_i(t)$ be the mixed strategy of the player $i$ at the time $t \ge 0$. The path follows the \emph{replicator dynamics} if $\dot y_i(c) = y_i(c) (u_i(c, y_{-i}) - u_i(y))$ for all players $i$, actions $c$ and times $t \ge 0$~\cite[equation (6.17)]{LasaulceTembine2011}. From each start, there is such a path.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $S_i(c)$ be the accumulated payoff of the action $c$, and let $y_i(c)$ be proportional to $y_i(0)(c) e^{S_i(c)}$. Then $S$ solves a differential equation with a bounded Lipschitz function on the whole space.
+\end{proof}
+
+\begin{definition}[Small steps]
+  \label{def:small-steps}
+  \lean{GameTheoryLib.Reinforcement.crossLaw}
+  \leanok
+  \uses{def:reinforcement, def:strategic-game}
+  \emph{Cross learning with the step $l \in (0, 1]$} is the rule from Definition~\ref{def:reinforcement} with $\tau(a) = a$ and $\rho_i(a) = l u_i(a)$.
+\end{definition}
+
+\begin{theorem}[Small steps follow the replicator dynamics]
+  \label{thm:small-steps}
+  \lean{GameTheoryLib.Reinforcement.iConvexComb_revise_cross, GameTheoryLib.Reinforcement.exists_sq_le_mul}
+  \leanok
+  \uses{def:small-steps, thm:multi-replicator}
+  Take a game with payoffs in $[0, 1]$ and finitely many players, and cross learning with the step $l$.
+  \begin{enumerate}
+    \item On average, one round changes $x_i(c)$ by $l x_i(c) (u_i(c, x_{-i}) - u_i(x))$~\cite[equation (6.15)]{LasaulceTembine2011}.
+    \item Let each player have finitely many actions. For each time $T$, there is a number $C$ such that for all $l$, all paths $y$ of the replicator dynamics, and all $t$ with $l t \le T$, the following holds. If the first strategies are $y(0)$, then after $t$ rounds the average of $(x_i(c) - y_i(l t)(c))^2$ is at most $C l$, for all $i$ and $c$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The change of $x_i(c)$ is $l u_i(a) ([a_i = c] - x_i(c))$, which gives the first part. The variance is at most $l^2$. The path $y$ differs from its tangent by at most $K l^2$ on an interval of the length $l$, since the dynamics are Lipschitz. So the average squared distance $e_t$ satisfies $e_{t+1} \le (1 + M l) e_t + B l^2$ and $e_0 = 0$.
+\end{proof}
+
+\begin{theorem}[Actions that are always better]
+  \label{thm:small-steps-dominant}
+  \lean{GameTheoryLib.Reinforcement.exists_lt_le_of_dominant, GameTheoryLib.Reinforcement.exists_not_close_le_of_dominant}
+  \leanok
+  \uses{def:small-steps}
+  Take a finite game with payoffs in $(0, 1)$ and at least one action for each player, and a number $0 \le g \le 1$. The players use cross learning with the step $l$, and $x$ are the first strategies.
+  \begin{enumerate}
+    \item For the player $i$, let the action $c$ be better than each other action by at least $g$, for all actions of the other players. Then there are $C$ and $0 < q < 1$ such that for all $x$, all $t$ and all $0 < \delta \le 1$, the probability of $c$ after $t$ rounds is less than $1 - \delta$ with a probability of at most $e^{-g (x_i(c) - \delta) / l} + C q^t / \sqrt{\delta}$.
+    \item Let each player $i$ have such an action $c_i$. Then the strategies are not $\delta$-close to $c$ after $t$ rounds with a probability of at most $\sum_i e^{-g (x_i(c_i) - \delta) / l} + C q^t / \sqrt{\delta}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reinforcement}
+  Let $p$ be the probability of $c$. The average of $e^{-g p / l}$ does not grow. To see this, fix the actions of the other players and use $e^z \le 1 + z + z^2$ for $|z| \le 1$. By Theorem~\ref{thm:reinforcement}, the strategies come close to a pure profile. If it does not use $c$, then $p \le \delta$. By Markov's inequality, this has at most the probability $e^{-g (x_i(c) - \delta) / l}$.
+\end{proof}
+
+\begin{theorem}[Two radio links with small steps]
+  \label{thm:small-step-links}
+  \lean{GameTheoryLib.Examples.SmallStepLinks.game, GameTheoryLib.Examples.SmallStepLinks.payoff_mem, GameTheoryLib.Examples.SmallStepLinks.payoff_low_add_le, GameTheoryLib.Examples.SmallStepLinks.eventually_lt}
+  \leanok
+  \uses{def:small-steps, thm:satisfied-links}
+  Take the two links from Theorem~\ref{thm:satisfied-links}. All payoffs are in $(0, 1)$, and the power $3$ always gives at least $1/16$ more than the power $1$. Let both links use cross learning with the step $1/200$, and let them start with the probability $1/2$ for both powers. Then for all large $t$, the strategies are $1/100$-close to $(3, 3)$ with a probability of more than $99/100$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:small-steps-dominant}
+  Use Theorem~\ref{thm:small-steps-dominant} with $g = 1/16$ and $\delta = 1/100$. The sum is $2 e^{-49/8} < 2/300$.
+\end{proof}

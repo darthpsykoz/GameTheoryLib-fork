@@ -956,6 +956,21 @@ example {t : ℝ} (ht : 0 < t) :
 
 end LocationGame
 
+section Replicator
+
+open Convexity StrategicGame
+
+variable {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+
+-- If a player only uses one action, then the replicator dynamics do not change this strategy.
+example (x : G.mixedExtension.Profile) (i : N) (c : G.strategy i)
+    (h : x i = StdSimplex.single c) : G.replicator x i c = 0 := by
+  have h₁ : deviate (G := G.mixedExtension) x i (StdSimplex.single c) = x := by
+    rw [deviate, ← h, Function.update_eq_self]
+  rw [replicator, h₁, sub_self, mul_zero]
+
+end Replicator
+
 section Satisfaction
 
 -- The payoffs of a profile are possible needs, and then this profile is a satisfaction equilibrium.

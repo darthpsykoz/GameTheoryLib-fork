@@ -33,6 +33,7 @@ public import GameTheoryLib.Examples.Repeated.PrivatePrisonersDilemma
 public import GameTheoryLib.Examples.Repeated.SatisfiedLinks
 public import GameTheoryLib.Examples.Repeated.ServerRequests
 public import GameTheoryLib.Examples.Repeated.SharedReceiver
+public import GameTheoryLib.Examples.Repeated.SmallStepLinks
 public import GameTheoryLib.Examples.Repeated.StochasticPrisonersDilemma
 public import GameTheoryLib.Examples.Repeated.TruncatedTarget
 public import GameTheoryLib.Examples.Repeated.TwoState

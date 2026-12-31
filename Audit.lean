@@ -819,6 +819,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SatisfiedLinks.exists_far_le_high
 #print axioms GameTheoryLib.Examples.SatisfiedLinks.exists_far_le_low
 
+-- Phase 5AH · Small steps in cross learning
+#print axioms GameTheoryLib.StrategicGame.exists_isReplicatorPath
+#print axioms GameTheoryLib.Reinforcement.iConvexComb_revise_cross
+#print axioms GameTheoryLib.Reinforcement.exists_sq_le_mul
+#print axioms GameTheoryLib.Reinforcement.exists_lt_le_of_dominant
+#print axioms GameTheoryLib.Reinforcement.exists_not_close_le_of_dominant
+#print axioms GameTheoryLib.Examples.SmallStepLinks.eventually_lt
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

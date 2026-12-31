@@ -758,6 +758,18 @@ example : ∃ s : ℕ → (rateGame 3 3).toStrategicGame.Profile,
 
 end SharedReceiver
 
+section SmallStepLinks
+
+open Filter MathlibExtras Reinforcement GameTheoryLib.Examples.SmallStepLinks
+
+-- After a long time, the probability that both links use the high power is more than 99 percent.
+example (p : MixedStrategy Bool) (hp : p.weights true = 1 / 2) :
+    ∀ᶠ t in atTop, eventWeight (crossLaw game (1 / 200) (fun _ => p) t)
+      {y | ¬Close (1 / 100) (fun _ => true) y} < 1 / 100 :=
+  eventually_lt fun _ => hp
+
+end SmallStepLinks
+
 section StochasticPrisonersDilemma
 
 open StochasticPrisonersDilemma StochasticGame Filter Topology

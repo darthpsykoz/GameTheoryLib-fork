@@ -137,6 +137,7 @@ GameTheoryLib/
 │   ├── StepSizes.lean                    limits along steps with infinite sum
 │   ├── StrongConvexity.lean              quadratic growth at minimizers
 │   ├── TakingTurns.lean                  errors that shrink when their owners take turns
+│   ├── Tilt.lean                         exponential weights & their derivative
 │   ├── TrajectoryMeasure.lean            Ionescu–Tulcea laws and integration over finite prefixes
 │   ├── VariationalInequality.lean        VIs, monotonicity, stable sets & contracting projected steps
 │   └── WaterFilling.lean                 optimal split of a budget over logarithmic returns
@@ -170,6 +171,7 @@ GameTheoryLib/
 │   ├── PhantomVoters.lean                all votes on a line without a reason to lie (Moulin)
 │   ├── Proper.lean                       equilibria in which costly mistakes are less likely
 │   ├── Rationalizable.lean               rationalizable strategies & dominance by mixed strategies
+│   ├── Replicator.lean                   replicator dynamics for several players (Phase 5AH)
 │   ├── SinglePeaked.lean                 votes over options on a line & the median voter
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
@@ -477,7 +479,8 @@ GameTheoryLib/
 │       ├── FictitiousPlay.lean             beliefs, Cesàro equivalence & identical-interests FPP
 │       ├── FictitiousPlayTwoPlayer.lean    2-player improvement principle & Miyasawa's 2×2 FPP
 │       ├── Reinforcement.lean              players who only know their own payoffs (Phase 5AG)
-│       └── SharingGame.lean                two players learn to share (Phase 5AF)
+│       ├── SharingGame.lean                two players learn to share (Phase 5AF)
+│       └── SmallSteps.lean                 small steps in cross learning (Phase 5AH)
 ├── ExtensiveForm.lean                  (umbrella)
 ├── ExtensiveForm/                      finite trees, strategic reduction, Kuhn's theorem and subgames
 │   ├── Basic.lean                        InformationSets, GameTree, terminal histories & ExtensiveGame
@@ -847,6 +850,8 @@ Active module flow:
   NormalForm/Decomposition/Bimatrix + Repeated/Learning/FictitiousPlay ──► Repeated/Learning/FictitiousPlayTwoPlayer
   Repeated/Learning/FictitiousPlayTwoPlayer ──► Repeated/Learning/SharingGame
   MathlibExtras/Mixture + NormalForm/MixedStrategy ──► Repeated/Learning/Reinforcement
+  MathlibExtras/{GlobalSolution, Tilt} + NormalForm/MixedStrategy ──► NormalForm/Replicator
+  NormalForm/Replicator + Repeated/Learning/Reinforcement ──► Repeated/Learning/SmallSteps
   MathlibExtras/MirrorMap ──► Repeated/NoRegret/DualAveraging ──► Repeated/NoRegret/EntropicHedge
   MathlibExtras/MirrorMap ──► MathlibExtras/NegEntropy ──► Repeated/NoRegret/EntropicHedge
   NormalForm/Smoothness + NormalForm/Potential/{Congestion, Concave} ──► NormalForm/Potential/AffineCongestion
@@ -911,7 +916,7 @@ Active module flow:
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm
   MathlibExtras/SimplexProduct + Population/Defs ──► Population/Equilibrium
-  MathlibExtras/GlobalSolution + Population/Replicator ──► Population/Existence
+  MathlibExtras/{GlobalSolution, Tilt} + Population/Replicator ──► Population/Existence
   MathlibExtras/MonotoneVI + Population/Stability ──► Population/Contractive
   MathlibExtras/RelativeEntropy ──► Population/Replicator ──► Population/Dominance
   Population/{Contractive, Existence, Replicator, Stability} ──► Population/Convergence

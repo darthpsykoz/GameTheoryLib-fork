@@ -598,6 +598,19 @@ run_cmd do
 #print axioms GameTheoryLib.SubjectiveGame.exists_isBayesianEquilibrium
 #print axioms GameTheoryLib.SubjectiveGame.isNashEquilibrium_exAnteGame_iff
 
+-- Phase 5R · Auctions
+#print axioms GameTheoryLib.SealedBidAuction.IsEquilibrium.expectedPayment_eq
+#print axioms GameTheoryLib.SealedBidAuction.IsEquilibrium.revenue_eq
+#print axioms GameTheoryLib.SealedBidAuction.IsEquilibrium.revenue_eq_revenue
+#print axioms GameTheoryLib.SealedBidAuction.isEquilibrium_secondPrice
+#print axioms GameTheoryLib.SealedBidAuction.isEquilibrium_firstPrice
+#print axioms GameTheoryLib.SealedBidAuction.isEquilibrium_allPay
+#print axioms GameTheoryLib.SealedBidAuction.IsEquilibrium.eq_firstPriceBid
+#print axioms GameTheoryLib.SealedBidAuction.IsEquilibrium.eq_allPayBid
+#print axioms GameTheoryLib.SealedBidAuction.revenue_firstPrice_eq
+#print axioms GameTheoryLib.Examples.UniformAuction.revenue_firstPrice_eq_third
+#print axioms GameTheoryLib.Examples.UniformAuction.revenue_eq_third
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

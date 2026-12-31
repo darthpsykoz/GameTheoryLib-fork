@@ -1334,3 +1334,13 @@ example {α x : Fin 2 → ℝ} (hα : ∀ i, 0 < α i) (hx : ∀ i, 0 ≤ x i) (
   h
 
 end WaterFilling
+
+section SmallIncrements
+
+-- A function whose increments are at most the square of the step is constant.
+example {f : ℝ → ℝ} (h : ∀ x y, x ≤ y → |f y - f x| ≤ (y - x) ^ 2) {a b : ℝ} (hab : a ≤ b) :
+    f b = f a :=
+  eq_of_abs_sub_le_sub_mul_sub (F := id) hab fun x _ y _ hxy => by
+    simpa [sq] using h x y hxy
+
+end SmallIncrements

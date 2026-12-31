@@ -19,6 +19,9 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
+  \item \textbf{Auctions (Phase~5R).}
+        \leanmod{GameTheoryLib.Information.Auctions} treats sealed bids for one object
+        and the revenue equivalence theorem.
   \item \textbf{Information theory and statistics (Phase~5N).}
         \leanmod{GameTheoryLib.Information.Statistics} treats codes for an unknown source,
         investment, tests and inspections as games.
@@ -1182,4 +1185,110 @@ This section follows \leanmod{GameTheoryLib.Information.Knowledge.Betting} and
   \uses{thm:bets}
   Let the second player pay the first one $9$, $-6$, $-10$ and $22$ in the four states. Both players always expect to gain from this. In the equilibrium, every type is
   indifferent between the two actions.
+\end{proof}
+
+\section{Auctions}
+\label{sec:auctions}
+
+One object is for sale. The values $v_i$ of the buyers are independent, and buyer $i$ knows only $v_i$. The law $\mu_i$ of $v_i$ has no atoms and lives on an interval $V \subseteq [0, \infty)$ that contains $0$. Every buyer sends one bid. There are at least two
+buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers other than $i$.
+
+\begin{definition}[Sealed-bid auctions]
+  \label{def:sealed-bid-auction}
+  \lean{GameTheoryLib.SealedBidAuction, GameTheoryLib.IsHighestBidRule, GameTheoryLib.equalTieRule, GameTheoryLib.isHighestBidRule_equalTieRule, GameTheoryLib.rivalMax, GameTheoryLib.IsValueSpace, GameTheoryLib.rivalLaw, GameTheoryLib.SealedBidAuction.firstPrice, GameTheoryLib.SealedBidAuction.secondPrice, GameTheoryLib.SealedBidAuction.allPay, GameTheoryLib.SealedBidAuction.interimPayoff, GameTheoryLib.SealedBidAuction.expectedPayment, GameTheoryLib.SealedBidAuction.revenue, GameTheoryLib.SealedBidAuction.IsEquilibrium, GameTheoryLib.SealedBidAuction.IsEfficient}
+  \leanok
+  An auction gives, for all bids, the probability that each buyer wins and the expected payment of each buyer~\cite[Definition~12.1]{MaschlerSolanZamir2020}. A strategy $\beta_i$ maps the value of $i$ to a bid. In an equilibrium, no buyer with a value in $V$ gains from another
+  bid $x \ge 0$, on average over the values of the others. In a first-price auction, the highest bid wins and the winner pays it. In a second-price auction, the winner pays the highest bid of the others. In an all-pay auction, the highest bid wins and all buyers pay their bids.
+  The rule for ties is free.
+\end{definition}
+
+\begin{lemma}[Small increments]
+  \label{lem:small-increments}
+  \lean{GameTheoryLib.MathlibExtras.eq_of_abs_sub_le_sub_mul_sub}
+  \leanok
+  Let $|D(y) - D(x)| \le (F(y) - F(x))(y - x)$ for all $a \le x \le y \le b$. Then $D(a) = D(b)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Cut $[a, b]$ into $n$ equal steps and add. This gives $n |D(b) - D(a)| \le (F(b) - F(a))(b - a)$ for all $n$.
+\end{proof}
+
+\begin{lemma}[The highest value of the others]
+  \label{lem:rival-value}
+  \lean{GameTheoryLib.rivalMax_lt_iff, GameTheoryLib.rivalMax_comp, GameTheoryLib.IsValueSpace.ae_rivalLaw, GameTheoryLib.IsValueSpace.integrableOn_id, GameTheoryLib.IsValueSpace.mul_sub_le_integral}
+  \leanok
+  \uses{def:sealed-bid-auction}
+  All values of the others are below $c$ if and only if $Y_i < c$. Almost surely, $Y_i$ lies in $V$. Let $F$ be the distribution function of $Y_i$ and let $x \le y$. Then
+  \[
+    x (F(y) - F(x)) \le \mathbb{E}[Y_i ; Y_i \le y] - \mathbb{E}[Y_i ; Y_i \le x] \le y (F(y) - F(x)).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Some other buyer has the value $Y_i$. The middle term is $\mathbb{E}[Y_i ; x < Y_i \le y]$.
+\end{proof}
+
+\begin{theorem}[Revenue equivalence]
+  \label{thm:revenue-equivalence}
+  \lean{GameTheoryLib.SealedBidAuction.IsEquilibrium.expectedPayment_eq, GameTheoryLib.SealedBidAuction.revenue_eq_sum_integral, GameTheoryLib.SealedBidAuction.IsEquilibrium.revenue_eq, GameTheoryLib.SealedBidAuction.IsEquilibrium.revenue_eq_revenue}
+  \leanok
+  \uses{def:sealed-bid-auction}
+  Take an equilibrium in which the buyer with the highest value wins. Then the expected payment of buyer $i$ with value $v$ is $e_i(v) = e_i(0) + \mathbb{E}[Y_i ; Y_i \le v]$. If $e_i(0) = 0$ for all $i$, then the expected revenue is
+  $\sum_i \int \mathbb{E}[Y_i ; Y_i \le v] \, d\mu_i(v)$. So all auctions with such equilibria give the same expected revenue~\cite[Theorem~12.23 and Corollary~12.24]{MaschlerSolanZamir2020}, as in the work of Vickrey~\cite{Vickrey1961} and Myerson~\cite{Myerson1981}.
+  All payments are assumed to be integrable.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:small-increments, lem:rival-value}
+  Let $F$ be the distribution function of $Y_i$. A buyer with value $x$ who bids like a buyer with value $y$ gets $x F(y) - e_i(y)$. So for $x \le y$, the increment $e_i(y) - e_i(x)$ lies between $x (F(y) - F(x))$ and $y (F(y) - F(x))$. By Lemma~\ref{lem:rival-value}, the increment of $\mathbb{E}[Y_i ; Y_i \le v]$ has the same
+  bounds. By Lemma~\ref{lem:small-increments}, the difference of the two functions is constant. For the revenue, integrate over the value of each buyer.
+\end{proof}
+
+\begin{theorem}[Equilibria of three auctions]
+  \label{thm:auction-equilibria}
+  \lean{GameTheoryLib.SealedBidAuction.isEquilibrium_secondPrice, GameTheoryLib.SealedBidAuction.firstPriceBid, GameTheoryLib.SealedBidAuction.allPayBid, GameTheoryLib.SealedBidAuction.rivalLaw_const_eq, GameTheoryLib.SealedBidAuction.measureReal_mul_firstPriceBid, GameTheoryLib.SealedBidAuction.strictMonoOn_firstPriceBid, GameTheoryLib.SealedBidAuction.strictMonoOn_allPayBid, GameTheoryLib.SealedBidAuction.firstPriceBid_le, GameTheoryLib.SealedBidAuction.isEquilibrium_firstPrice, GameTheoryLib.SealedBidAuction.isEquilibrium_allPay}
+  \leanok
+  \uses{def:sealed-bid-auction}
+  In a second-price auction, it is an equilibrium that all buyers bid their values. For the other two auctions, let all values have the same law $\mu$, with $\mu((x, y)) > 0$ for all $x < y$ in $V$. In a first-price auction, the bids $\mathbb{E}[Y_i \mid Y_i \le v]$ form an
+  equilibrium~\cite[Theorem~12.19]{MaschlerSolanZamir2020}. In an all-pay auction, the bids $\mathbb{E}[Y_i ; Y_i \le v]$ form an equilibrium. Both bids are strictly increasing in $v$ and the same for all buyers.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:rival-value}
+  For second prices, a bid of $v$ wins exactly when $Y_i < v$, up to ties, and then the payment does not depend on the bid. In the other two auctions, a buyer with value $v$ who bids like a buyer with value $a$ gets $\mathbb{E}[v - Y_i ; Y_i \le a]$. This is largest for $a = v$. Let $x$ be any
+  other bid. The event to win with $x$ is the union of the events $Y_i \le a$ for all $a$ with a bid below $x$. For each such $a$, the payment $x$ is higher than that of the buyer with value $a$, so there is no gain.
+\end{proof}
+
+\begin{theorem}[Uniqueness and equal revenues]
+  \label{thm:auction-uniqueness}
+  \lean{GameTheoryLib.SealedBidAuction.isEfficient_of_strictMonoOn, GameTheoryLib.SealedBidAuction.IsEquilibrium.eq_firstPriceBid, GameTheoryLib.SealedBidAuction.IsEquilibrium.eq_allPayBid, GameTheoryLib.SealedBidAuction.revenue_firstPrice, GameTheoryLib.SealedBidAuction.revenue_secondPrice, GameTheoryLib.SealedBidAuction.revenue_allPay, GameTheoryLib.SealedBidAuction.revenue_firstPrice_eq}
+  \leanok
+  \uses{def:sealed-bid-auction, thm:auction-equilibria}
+  In a first-price or all-pay auction as in Theorem~\ref{thm:auction-equilibria}, let all buyers use the same strictly increasing strategy. If this is an equilibrium, then it is the one of that theorem~\cite[Theorems~12.25 and~12.26]{MaschlerSolanZamir2020}. If $\mu$ has a finite mean, then the
+  equilibria of the three auctions give the same expected revenue.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:revenue-equivalence}
+  The highest value wins. A buyer with value zero bids zero. In the first-price auction, this holds because no buyer with a positive value $v$ bids more than $v$. Apply Theorem~\ref{thm:revenue-equivalence}. The payment is $F(v) \beta(v)$ in the first-price auction and $\beta(v)$ in
+  the all-pay auction.
+\end{proof}
+
+\begin{proposition}[Two buyers with uniform values]
+  \label{prop:uniform-auction}
+  \lean{GameTheoryLib.Examples.UniformAuction.uniform, GameTheoryLib.Examples.UniformAuction.isValueSpace, GameTheoryLib.Examples.UniformAuction.rivalLaw_eq, GameTheoryLib.Examples.UniformAuction.firstPriceBid_eq, GameTheoryLib.Examples.UniformAuction.allPayBid_eq, GameTheoryLib.Examples.UniformAuction.revenue_firstPrice_eq_third, GameTheoryLib.Examples.UniformAuction.revenue_eq_third}
+  \leanok
+  \uses{def:sealed-bid-auction, thm:auction-equilibria}
+  Two buyers have uniform values on $[0, 1]$. A buyer with value $v$ bids $v / 2$ in the first-price auction and $v^2 / 2$ in the all-pay auction. The seller earns $1/3$ on average in each of the three auctions~\cite[Example~12.15]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:auction-uniqueness}
+  Here $Y_i$ is the value of the other buyer, so $\mathbb{E}[Y_i ; Y_i \le v] = v^2 / 2$. The revenue is $2 \int_0^1 v^2 / 2 \, dv$.
 \end{proof}

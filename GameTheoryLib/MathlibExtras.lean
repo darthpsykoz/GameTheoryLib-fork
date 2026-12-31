@@ -60,6 +60,7 @@ public import GameTheoryLib.MathlibExtras.SimplexProjection
 public import GameTheoryLib.MathlibExtras.SimplexSlice
 public import GameTheoryLib.MathlibExtras.SimplexTopology
 public import GameTheoryLib.MathlibExtras.SimplexTracking
+public import GameTheoryLib.MathlibExtras.SmallIncrements
 public import GameTheoryLib.MathlibExtras.SmallSupport
 public import GameTheoryLib.MathlibExtras.SortedValues
 public import GameTheoryLib.MathlibExtras.StandardFunction

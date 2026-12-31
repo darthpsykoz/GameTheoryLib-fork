@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Q | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Q | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5R | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8T | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1258,7 +1258,8 @@ but $(1,1)$ achieves $0$.
 Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phase 5N in
+Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phase 5R in
+[`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
@@ -1710,6 +1711,27 @@ bet that both of them always like. The game has a Bayesian equilibrium in which 
 
 **Plan and reading.** [Implementation plan](plans/5Q.md) · [Consumer tests](tests/InformationConsumer.lean) ·
 `[MSZ20]` §10.5, with a [correction](plans/MSZ20-errata.md#example-1041), and Exercise 10.28 · `[AH02]` Proposition 9.2.
+
+### 5R Auctions
+
+One object is for sale. All buyers know their own values, which are independent, and send bids.
+
+- [x] **Revenue equivalence.** Take an [equilibrium](GameTheoryLib/Information/Auctions/RevenueEquivalence.lean) in which the highest
+  value wins and a buyer with value zero pays nothing on average. The expected payments depend only on the laws of the values
+  (`IsEquilibrium.expectedPayment_eq`). So all such auctions give the same expected revenue (`IsEquilibrium.revenue_eq_revenue`).
+- [x] **Three auctions.** [Equilibria](GameTheoryLib/Information/Auctions/Symmetric.lean) are found for each of them. Let $Y$ be
+  the highest value of the other buyers.
+  - Second price: all buyers bid their values, also with different laws (`isEquilibrium_secondPrice`).
+  - First price: a buyer with value $v$ bids the mean of $Y$, given $Y \le v$ (`isEquilibrium_firstPrice`).
+  - All pay: she bids the integral of $Y$ over the event $Y \le v$ (`isEquilibrium_allPay`).
+- [x] **Uniqueness.** In the first-price and all-pay auctions, no other increasing strategy that all buyers share is an equilibrium
+  (`IsEquilibrium.eq_firstPriceBid`, `IsEquilibrium.eq_allPayBid`).
+
+**Example.** Two buyers have [uniform values](GameTheoryLib/Examples/Information/UniformAuction.lean) on $[0, 1]$. The first-price bid is
+half the value. The seller earns $1/3$ in all three auctions.
+
+**Plan and reading.** [Implementation plan](plans/5R.md) · [Consumer tests](tests/InformationConsumer.lean) ·
+`[MSZ20]` §12.5. For mechanisms and optimal auctions, see [EconCSLib](https://github.com/gametheoryinlean/EconCSLib).
 
 ## 6 Extensive-form games
 

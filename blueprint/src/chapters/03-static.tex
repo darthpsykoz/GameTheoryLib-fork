@@ -4741,6 +4741,113 @@ outcomes.
   The number of hares times $h$, plus $v$ if all hunt the stag, is an exact potential. It is $v$ if all hunt the stag, $n h$ if all hunt hares, and less than $n h$ at all other profiles.
 \end{proof}
 
+\begin{lemma}[Two Gibbs laws]
+  \label{lem:gibbs-distance}
+  \lean{GameTheoryLib.MathlibExtras.iConvexComb_gibbs_sub_le}
+  \leanok
+  \uses{def:gibbs-law}
+  Let $\eta > 0$. Let the values of $u - v$ differ by at most $D$, and the values of $f$ by at most $C$. Then the averages of $f$ in the Gibbs laws of $u$ and $v$ differ by at most $D C / \eta$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The Gibbs law of $u$ is at least $e^{-D/\eta}$ times the Gibbs law of $v$. So the averages differ by at most $(1 - e^{-D/\eta}) C$.
+\end{proof}
+
+\begin{lemma}[A narrow passage]
+  \label{lem:slow-chain}
+  \lean{GameTheoryLib.MathlibExtras.weights_iterate_le_mul, GameTheoryLib.MathlibExtras.sum_weights_iterate_le}
+  \leanok
+  Let $q$ be a stationary law of a finite Markov chain, and let the first law $p$ satisfy $p \le C q$.
+  \begin{enumerate}
+    \item The law after $n$ steps is at most $C q$.
+    \item If the set $B$ can only be reached in one step from $B$ and $D$, then after $n$ steps the probability of $B$ is at most $p(B) + n C q(D)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The first part is an induction. In each step, the probability of $B$ grows by at most the probability of $D$.
+\end{proof}
+
+\begin{theorem}[Much noise is fast]
+  \label{thm:logit-time}
+  \lean{GameTheoryLib.StrategicGame.HasInfluence, GameTheoryLib.StrategicGame.iConvexComb_logitStep, GameTheoryLib.StrategicGame.HasInfluence.abs_logitLaw_sub_le, GameTheoryLib.StrategicGame.HasInfluence.abs_sum_logitLaw_sub_le, GameTheoryLib.StrategicGame.HasInfluence.existsUnique_iConvexComb_logitStep, GameTheoryLib.StrategicGame.IsExactPotential.abs_sum_logitLaw_sub_gibbs_le}
+  \leanok
+  \uses{def:strategic-game, def:potential-games, def:gibbs-law, thm:logit-play}
+  Let a game with $K$ players and finitely many actions be played as in Theorem~\ref{thm:logit-play}, with the noise $\eta > 0$. If player $j$ changes the action, let the difference of the payoffs of any two actions of $i$ change by at most $L_{ij}$, for $j \neq i$. Let $\sum_{j \neq i} L_{ij} \le c \eta$ for each $i$.
+  \begin{enumerate}
+    \item Let $c \le 1$, and let each player be drawn with a probability of at least $\nu$. If $f$ changes by at most $d_j$ when only $j$ changes, then the averages of $f$ after $n$ steps from two starts differ by at most $(1 - \nu (1 - c))^n \sum_j d_j$.
+    \item Let $c < 1$, and let each player be drawn with the probability $1/K$. If $n \ge \frac{K}{1 - c} \log \frac{K}{\varepsilon}$ and $\varepsilon > 0$, then the probabilities of each set of profiles after $n$ steps from two starts differ by at most $\varepsilon$. There is exactly one stationary law.
+    \item If the game also has an exact potential $\Phi$, then for these $n$ the probability of each set differs by at most $\varepsilon$ from its probability in the Gibbs law of $\Phi$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:gibbs-distance, lem:mixing-chain}
+  After one step, the average of $f$ changes by at most $\sum_{i \neq j} m_i (d_j + L_{ij} d_i / \eta)$ if player $j$ changes at the start, by Lemma~\ref{lem:gibbs-distance}. The sum of these numbers is at most $(1 - \nu (1 - c)) \sum_j d_j$. For a set of profiles, take $d_j = 1$. The Gibbs law of the potential is stationary.
+\end{proof}
+
+\begin{theorem}[Profiles with a low potential]
+  \label{thm:logit-passage}
+  \lean{GameTheoryLib.StrategicGame.IsExactPotential.logitLaw_single_le, GameTheoryLib.StrategicGame.IsExactPotential.sum_logitLaw_single_le}
+  \leanok
+  \uses{def:strategic-game, def:potential-games, thm:logit-play}
+  Let a game with finitely many players and actions have the exact potential $\Phi$. Let the play of Theorem~\ref{thm:logit-play} start at $\sigma$, for any law $m$.
+  \begin{enumerate}
+    \item After $n$ steps, the profile $\tau$ has a probability of at most $e^{(\Phi(\tau) - \Phi(\sigma)) / \eta}$.
+    \item Let $\sigma \notin B$, and let $D$ contain each profile outside of $B$ from which one player can lead the play to $B$. After $n$ steps, the probability of $B$ is at most $n \sum_{\tau \in D} e^{(\Phi(\tau) - \Phi(\sigma)) / \eta}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:slow-chain, def:gibbs-law}
+  Use Lemma~\ref{lem:slow-chain} for the Gibbs law $q$ of $\Phi$ with $C = 1 / q(\sigma)$.
+\end{proof}
+
+\begin{proposition}[Users who share channels]
+  \label{prop:shared-channels}
+  \lean{GameTheoryLib.Examples.SharedChannels.congestion, GameTheoryLib.Examples.SharedChannels.game, GameTheoryLib.Examples.SharedChannels.playerCost_eq, GameTheoryLib.Examples.SharedChannels.isExactPotential, GameTheoryLib.Examples.SharedChannels.hasInfluence, GameTheoryLib.Examples.SharedChannels.abs_sum_logitLaw_sub_gibbs_le}
+  \leanok
+  \uses{def:strategic-game, def:congestion-game, def:potential-games, def:gibbs-law, thm:logit-play, thm:logit-time}
+  Each of $K$ users chooses one of finitely many channels. With $k$ users, the channel $c$ costs each of them $q_c + w k$, where $w \ge 0$. Let the noise be positive and at least $4 w K$, and let each user be drawn with the probability $1/K$. If $n \ge 2 K \log (K / \varepsilon)$ and $\varepsilon > 0$, then after $n$ steps from any start, the probability of each set of profiles differs by at most $\varepsilon$ from its probability in the Gibbs law of Rosenthal's potential.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:rosenthal-potential}
+  In Theorem~\ref{thm:logit-time}, take $L_{ij} = 2 w$ and $c = 1/2$.
+\end{proof}
+
+\begin{proposition}[Nothing is at stake]
+  \label{prop:coins-one-by-one}
+  \lean{GameTheoryLib.Examples.CoinsOneByOne.game, GameTheoryLib.Examples.CoinsOneByOne.start, GameTheoryLib.Examples.CoinsOneByOne.isExactPotential, GameTheoryLib.Examples.CoinsOneByOne.exists_le_sum_logitLaw_sub}
+  \leanok
+  \uses{def:strategic-game, def:potential-games, def:gibbs-law, thm:logit-play}
+  Each of $K \ge 2$ players has two actions, and all payoffs are zero. All start with the same action, and each player is drawn with the probability $1/K$. Let $\delta > 0$ and $n \le \frac{K - 1}{2} \log \frac{\delta K}{8}$. Then there is a set of profiles whose probability after $n$ steps is larger by at least $1 - \delta$ than in the uniform law.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let $S$ be the number of players with the first action minus the number of the others, and let $M = K (1 - 1/K)^n$. After $n$ steps, the average of $S$ is $M$, and the average of $S^2$ is at most $K + M^2$. In the uniform law, the average of $S^2$ is $K$. By Chebyshev's inequality, the set $S > M / 2$ has the property, since $8 K \le \delta M^2$.
+\end{proof}
+
+\begin{proposition}[A large hunt]
+  \label{prop:large-hunt}
+  \lean{GameTheoryLib.Examples.LargeHunt.hunters, GameTheoryLib.Examples.LargeHunt.game, GameTheoryLib.Examples.LargeHunt.potential, GameTheoryLib.Examples.LargeHunt.hares, GameTheoryLib.Examples.LargeHunt.success, GameTheoryLib.Examples.LargeHunt.isExactPotential, GameTheoryLib.Examples.LargeHunt.sum_logitLaw_success_le, GameTheoryLib.Examples.LargeHunt.le_sum_gibbs_success, GameTheoryLib.Examples.LargeHunt.exponential_time}
+  \leanok
+  \uses{def:strategic-game, def:potential-games, def:gibbs-law, thm:logit-play}
+  Each of $2 r \ge 2$ players hunts a stag or a hare. A hare gives $1$. The stag gives $4$ to each of its hunters if there are more than $r$ of them, and $0$ otherwise. Let $0 < \eta \le 1/4$. In the Gibbs law of the potential, there are more than $r$ hunters of the stag with a probability of at least $3/4$. But if all start with hares, then this probability is at most $1/4$ after $n$ steps, for each $n \le e^{2 r} / 4$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:logit-passage}
+  With $k$ hunters of the stag, the potential is $4 \max(k - r, 0) + 2 r - k$. The play must pass a profile with $k = r$. There are at most $4^r$ such profiles, and the potential is lower than at the start by $r$. So Theorem~\ref{thm:logit-passage} gives a probability of at most $n 4^r e^{-r / \eta} \le n e^{-2 r}$.
+\end{proof}
+
 \begin{definition}[Logit equilibrium]
   \label{def:logit-equilibrium}
   \lean{GameTheoryLib.StrategicGame.IsLogitEquilibrium, GameTheoryLib.StrategicGame.IsLogitEquilibrium.weights_pos, GameTheoryLib.StrategicGame.IsLogitEquilibrium.weights_lt_iff}

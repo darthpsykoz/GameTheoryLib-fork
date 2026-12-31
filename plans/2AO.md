@@ -22,4 +22,4 @@ of profiles with these counts is a factor of the stationary law. Here we keep tr
 
 The logit choice in the population games of [9I](9.md#9i-the-logit-rule) is now a special case of the same Gibbs law.
 
-Not covered: Proposition 152 on the time until the play is close to an equilibrium, and all players who change at the same time.
+The time is treated in [2AT](2AT.md). Not covered: all players who change at the same time.

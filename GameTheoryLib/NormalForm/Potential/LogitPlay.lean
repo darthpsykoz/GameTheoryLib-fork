@@ -50,6 +50,14 @@ noncomputable def logitStep (G : StrategicGame N ℝ) [∀ i, Fintype (G.strateg
     StdSimplex ℝ G.Profile :=
   m.iConvexComb fun i => (gibbs η fun a => G.payoff (deviate σ i a) i).map (deviate σ i)
 
+/-- The average of `f` after one step: first draw the player, then the action. -/
+theorem iConvexComb_logitStep (η : ℝ) (m : StdSimplex ℝ N)
+    (σ : G.Profile) (f : G.Profile → ℝ) :
+    (G.logitStep η m σ).iConvexComb f = m.iConvexComb fun i =>
+      (gibbs η fun a => G.payoff (deviate σ i a) i).iConvexComb fun a => f (deviate σ i a) := by
+  rw [logitStep, ← iConvexComb_assoc]
+  simp only [iConvexComb_map]
+
 /-- The probability of a step from `σ` to `τ`. Only one player can change. -/
 theorem logitStep_weights (η : ℝ) (m : StdSimplex ℝ N) (σ τ : G.Profile) :
     (G.logitStep η m σ).weights τ = m.iConvexComb fun i =>
@@ -118,6 +126,19 @@ noncomputable def logitLaw (G : StrategicGame N ℝ) [∀ i, Fintype (G.strategy
   (fun q : StdSimplex ℝ G.Profile => q.iConvexComb (G.logitStep η m))^[n] p
 
 omit [Fintype N] in
+/-- The law after `n` steps comes from `n` applications of the same map. -/
+theorem logitLaw_eq_iterate (p : StdSimplex ℝ G.Profile) (n : ℕ) :
+    G.logitLaw η m p n =
+      (fun q : StdSimplex ℝ G.Profile => q.iConvexComb (G.logitStep η m))^[n] p := by
+  rfl
+
+omit [Fintype N] in
+/-- A stationary law does not change. -/
+theorem logitLaw_eq_self {p : StdSimplex ℝ G.Profile} (hp : p.iConvexComb (G.logitStep η m) = p)
+    (n : ℕ) : G.logitLaw η m p n = p := by
+  exact Function.iterate_fixed hp n
+
+omit [Fintype N] in
 @[simp]
 theorem logitLaw_zero (p : StdSimplex ℝ G.Profile) : G.logitLaw η m p 0 = p := by
   rfl
@@ -157,7 +178,7 @@ then after a long time the play is at a profile with the highest potential with 
 more than `1 - ε`. This holds for every start.
 
 Compare Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), Proposition
-152, on the time that this takes. We do not treat the time. -/
+152, on the time that this takes. For the time, see `LogitTime`. -/
 theorem IsExactPotential.exists_forall_eventually_lt (hΦ : G.IsExactPotential Φ)
     (hm : ∀ i, 0 < m.weights i) {ε : ℝ} (hε : 0 < ε) :
     ∃ η₀ > 0, ∀ η, 0 < η → η < η₀ → ∀ p, ∀ᶠ n in atTop,

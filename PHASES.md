@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AT | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AN | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1322,6 +1322,22 @@ signal. The compression adds noise, and this noise depends on the powers of the 
 - [x] **Existence.** There is an equilibrium for all gains and any finite number of users (`ParallelChannels.exists_isNashEquilibrium_estimated`).
 
 **Plan & Read.** [Implementation plan](plans/2AS.md). `[LT11]` §8.4.2 with the [errata](plans/LT11-errata.md#relays-that-send-estimates).
+
+### 2AT How long players with mistakes need
+
+In 2AO, the law of the play converges to the Gibbs law of the potential. How many steps does this take with $K$ players?
+
+- [x] **[Much noise: fast](GameTheoryLib/NormalForm/Potential/LogitTime.lean).** Let the other players have an influence of at most $c\eta$ on each player, with $c<1$. Then
+  $\frac{K}{1-c}\log\frac{K}{\varepsilon}$ steps are enough for an error of at most $\varepsilon$, from every start
+  (`StrategicGame.HasInfluence.abs_sum_logitLaw_sub_le`). This also holds without a potential, and there is only one stationary law.
+- [x] **[Little noise: sometimes slow](GameTheoryLib/NormalForm/Potential/LogitTime.lean).** Start at $\sigma$. At each time, the profile $\tau$ has a probability of at most
+  $e^{(\Phi(\tau)-\Phi(\sigma))/\eta}$ (`StrategicGame.IsExactPotential.logitLaw_single_le`). So it takes a long time to pass profiles with a low potential.
+
+**Examples.** When users [share channels](GameTheoryLib/Examples/NormalForm/SharedChannels.lean), much noise makes the play fast. If
+[nothing is at stake](GameTheoryLib/Examples/NormalForm/CoinsOneByOne.lean), then the order $K\log K$ is needed. In a
+[large hunt](GameTheoryLib/Examples/NormalForm/LargeHunt.lean) with little noise, the time is exponential in $K$. So Proposition 152 of the book needs a correction.
+
+**Plan & Read.** [Implementation plan](plans/2AT.md). `[LT11]` §5.4 with the [errata](plans/LT11-errata.md#the-time-with-mistakes).
 
 ---
 

@@ -12,6 +12,7 @@ public import GameTheoryLib.NormalForm.Potential.CrossDerivative
 public import GameTheoryLib.NormalForm.Potential.Exact
 public import GameTheoryLib.NormalForm.Potential.Interaction
 public import GameTheoryLib.NormalForm.Potential.LogitPlay
+public import GameTheoryLib.NormalForm.Potential.LogitTime
 public import GameTheoryLib.NormalForm.Potential.Mixed
 public import GameTheoryLib.NormalForm.Potential.MovingCosts
 public import GameTheoryLib.NormalForm.Potential.Ordinal

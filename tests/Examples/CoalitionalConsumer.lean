@@ -24,6 +24,15 @@ example {x : Fin 3 → ℝ} (hx : x ∈ ExpensivePair.game.prenucleolus) : x 2 <
 
 end ExpensivePair
 
+section FixedShares
+
+-- The third player gets nothing in each stable outcome.
+example {x : Fin 3 → ℝ} (h : x ∈ FixedShares.game.core) : x 2 = 0 := by
+  obtain rfl : x = _ := FixedShares.core_game ▸ h
+  rfl
+
+end FixedShares
+
 section Glove
 
 -- An equal division of the unit is not in the core of the glove game.

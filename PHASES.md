@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8N | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8O | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2260,6 +2260,25 @@ another one.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8n-assignment-games). `[RS92]` §§3.4, 4 and 5.1 (historical: `[SS72]`,
 `[Leo83]`). For matchings without money, see [EconCSLib](https://github.com/gametheoryinlean/EconCSLib).
+
+### 8O Games without transferable utility
+
+- [x] **Drop the transfers.** In an [NTU game](GameTheoryLib/Coalitional/NTU.lean), each coalition has a set of payoffs that it can
+  reach. Payoffs are in the core if all players together can reach them, and no coalition can give more to all of its members.
+- [x] **Prove Scarf's theorem.** The core of a balanced game is not empty (`NTUGame.IsBalanced.core_nonempty`). The proof uses a
+  [theorem on closed covers of a simplex](GameTheoryLib/MathlibExtras/KKMS.lean), which follows from Kakutani's theorem.
+- [x] **Compare with transfers.** A game with transferable utility has the same core as an NTU game (`core_toNTUGame`), and the
+  two notions of a balanced game agree (`isBalanced_toNTUGame_iff`).
+- [x] **Exchange goods.** In an [exchange economy](GameTheoryLib/Coalitional/ExchangeEconomy.lean) with continuous and
+  quasiconcave utilities, the goods can be shared such that no coalition can do better for all of its members with its own goods
+  (`exists_stable_allocation`).
+
+**Example.** Two of three players can share one unit in any way, but all three together have
+[fixed shares](GameTheoryLib/Examples/Coalitional/FixedShares.lean). There is exactly one stable outcome, although the game is not
+balanced. So Scarf's condition is not necessary.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8o-games-without-transferable-utility). `[Kann92]` §§5 and 7 (historical:
+`[Sca67]`, `[Sha73]`).
 
 ---
 

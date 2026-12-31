@@ -83,6 +83,7 @@ GameTheoryLib/
 │   ├── GlobalSolution.lean               global solutions of bounded Lipschitz differential equations
 │   ├── Helmholtz.lean                    three-term complexes and finite simple graph flows
 │   ├── Hoeffding.lean                    exponential moment bounds for real simplex averages
+│   ├── KKMS.lean                         closed covers of a simplex & balanced collections
 │   ├── KKT.lean                          Karush–Kuhn–Tucker theorem without convexity
 │   ├── KakutaniFan.lean                  Kakutani–Fan–Glicksberg & Schauder–Tychonoff fixed points
 │   ├── KyFan.lean                        Ky Fan's inequality & VIs without monotonicity
@@ -414,7 +415,7 @@ GameTheoryLib/
 │   ├── Potential.lean                    potentials on laws: maximizers are equilibria
 │   └── Variational.lean                  convex compact flow set & the variational inequality
 ├── Coalitional.lean                    (umbrella)
-├── Coalitional/                        games with transferable utility
+├── Coalitional/                        games in coalitional form, with and without transferable utility
 │   ├── Assignment.lean                   pairs of buyers and sellers, the core & its best payoffs
 │   ├── AssignmentPrices.lean             competitive prices & marginal contributions
 │   ├── Balanced.lean                     balanced weights & the Bondareva–Shapley theorem
@@ -437,12 +438,14 @@ GameTheoryLib/
 │   ├── Defs.lean                         CoalitionalGame & the module of games
 │   ├── Dividend.lean                     dividends & unanimity games
 │   ├── Domination.lean                   undominated imputations & stable sets
+│   ├── ExchangeEconomy.lean              stable allocations of goods without money
 │   ├── Flow.lean                         flows through the edges of a coalition
 │   ├── HartMasColell.lean                Hart–Mas-Colell potential of a coalition
 │   ├── Kohlberg.lean                     the prenucleolus by balanced collections, null players
 │   ├── LeastCore.lean                    ε-cores, the least core & the nucleolus
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
 │   ├── Market.lean                       games of markets are totally balanced, and conversely
+│   ├── NTU.lean                          games without transferable utility & Scarf's theorem
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
 │   ├── PotentialGames.lean               Shapley values & exact potential games
 │   ├── ReducedGame.lean                  consistency of the core & the prenucleolus
@@ -684,6 +687,9 @@ Active module flow:
   Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market
   MathlibExtras/LinearProgramming + Coalitional/TotallyBalanced ──► Coalitional/Assignment ──► Coalitional/AssignmentPrices
   MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
+  MathlibExtras/KakutaniFan ──► MathlibExtras/KKMS
+  MathlibExtras/KKMS + Coalitional/Balanced ──► Coalitional/NTU
+  Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy
   Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/Core ──► Coalitional/SpanningTree
@@ -746,6 +752,10 @@ library grows.
   an infinite type. The core assumes `[Fintype N]`, because it uses the coalition
   of all players. A subgame is given by a finite set of players, not by a new
   player type (`shapleyValueOn`).
+* **[`NTUGame N`](GameTheoryLib/Coalitional/NTU.lean)** assigns a set of payoffs
+  to every `Finset N`. Such a set contains vectors for all players, but only the
+  payoffs of the members matter. `CoalitionalGame.toNTUGame` is the bridge from
+  games with transferable utility.
 * **Two kinds of convexity.** `CoalitionalGame.IsConvex` says that the worth is
   a supermodular function of the coalition. `CoalitionalGame.convex_core` says
   that the core is a convex set, which holds for every game.

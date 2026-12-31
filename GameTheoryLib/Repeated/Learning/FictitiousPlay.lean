@@ -8,6 +8,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 import GameTheoryLib.MathlibExtras.MultiAffine
 import GameTheoryLib.MathlibExtras.StepSizes
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
@@ -718,6 +719,39 @@ theorem ConvergesInBeliefs.tendsto_of_unique (h : G.ConvergesInBeliefs s)
     Tendsto (G.beliefs s) atTop (𝓝 z) :=
   isCompact_univ.tendsto_nhds_of_unique_mapClusterPt (by simp) fun q _ hq =>
     hz q (h.isNashEquilibrium_of_mapClusterPt hq)
+
+/-- **A limit of fictitious play is an equilibrium.** If the beliefs of a fictitious play converge,
+then the limit is a Nash equilibrium. This holds for all finite games. -/
+theorem IsFictitiousPlay.isNashEquilibrium_of_tendsto (hs : G.IsFictitiousPlay s)
+    {z : G.mixedExtension.Profile} (hz : Tendsto (G.beliefs s) atTop (𝓝 z)) :
+    G.mixedExtension.IsNashEquilibrium z := by
+  classical
+  rw [isNashEquilibrium_mixedExtension_iff]
+  intro i a ha b
+  by_contra! hlt
+  have hpay (c : G.strategy i) : Tendsto (fun t => G.expectedPayoff
+      (deviate (G := G.mixedExtension) (G.beliefs s t) i (.single c)) i) atTop
+      (𝓝 (G.expectedPayoff (deviate (G := G.mixedExtension) z i (.single c)) i)) :=
+    (((continuous_expectedPayoff i).comp (continuous_id.update i continuous_const)).tendsto z).comp
+      hz
+  -- From some round on, the action `a` is worse than `b`, so it is not chosen any more.
+  have hne : ∀ᶠ t in atTop, s (t + 1) i ≠ a :=
+    ((hpay a).eventually_lt (hpay b) hlt).mono fun t ht h =>
+      ht.not_ge (h ▸ isFictitiousPlay_iff.1 hs t i b)
+  let f : G.strategy i → ℝ := fun c => if c = a then 1 else 0
+  have h₀ : Tendsto (fun t => f (s t i)) atTop (𝓝 0) := by
+    rw [← tendsto_add_atTop_iff_nat 1]
+    exact tendsto_const_nhds.congr' (hne.mono fun t ht => (ite_eq_right ht).symm)
+  -- So its frequency tends to zero.
+  have h₁ : Tendsto (fun t => (G.beliefs s t i).weights a) atTop (𝓝 0) := by
+    refine (h₀.cesaro.comp (tendsto_add_atTop_nat 1)).congr fun t => ?_
+    rw [← iConvexComb_weights_single (G.beliefs s t i), beliefs, iConvexComb_empirical]
+    simp only [iConvexComb_single, Function.comp_apply, StdSimplex.weights_single,
+      Finsupp.single_apply, f, inv_mul_eq_div]
+  have h₂ : Tendsto (fun t => (G.beliefs s t i).weights a) atTop (𝓝 ((z i).weights a)) :=
+    ((StdSimplex.continuous_weights_apply ℝ a).tendsto _).comp
+      (((continuous_apply i).tendsto z).comp hz)
+  exact Finsupp.mem_support_iff.1 ha (tendsto_nhds_unique h₂ h₁)
 
 end
 

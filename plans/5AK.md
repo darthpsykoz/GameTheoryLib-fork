@@ -22,4 +22,4 @@ proof. `[LT11]` §5.3.1.2 says that fictitious play does not converge in rock, p
 **Older results.** For zero-sum games with two actions for each player, the library had a direct proof with a bound for the rate. The rate was only inside the proof. Now
 `TwoPlayerGame.hasFictitiousPlayProperty_zeroSum` holds for all finite zero-sum games, and the direct proof is gone.
 
-Not covered: a bound for the number of rounds, and the game of Shapley, where the beliefs do not converge.
+Not covered: a bound for the number of rounds, and the game of Shapley, where the beliefs do not converge. The game is in [5AL](5AL.md).

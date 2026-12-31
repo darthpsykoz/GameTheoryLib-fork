@@ -66,7 +66,7 @@
       "status": "proved",
       "leanDecl": "GameTheoryLib.StrategicGame.HasFictitiousPlayProperty",
       "file": "GameTheoryLib/Repeated/Learning/FictitiousPlay.lean",
-      "line": 282,
+      "line": 283,
       "summary": "Empirical beliefs $f(t) = \\frac{1}{t}\\sum_{s=1}^t y(s)$ and the Fictitious Play Property (FPP); fixes the index typo $y(t)$ in the printed text.",
       "statement": "A finite game has the Fictitious Play Property (FPP) if every fictitious play path $(y(t))_{t \\ge 1}$ has empirical beliefs $f(t) = \\frac{1}{t}\\sum_{s=1}^t y(s)$ that converge in beliefs to the set of mixed Nash equilibria.",
       "usesLibrary": [

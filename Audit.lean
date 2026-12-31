@@ -857,6 +857,13 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.IsFictitiousPlay.tendsto_beliefs
 #print axioms GameTheoryLib.Examples.RockPaperScissorsPlay.tendsto_beliefs
 
+-- Phase 5AL · Fictitious play without a limit
+#print axioms GameTheoryLib.StrategicGame.IsFictitiousPlay.isNashEquilibrium_of_tendsto
+#print axioms GameTheoryLib.Examples.ShapleyCycle.eq_center
+#print axioms GameTheoryLib.Examples.ShapleyCycle.not_tendsto_beliefs
+#print axioms GameTheoryLib.Examples.ShapleyCycle.not_hasFictitiousPlayProperty
+#print axioms GameTheoryLib.Examples.ShapleyCycle.tendsto_beliefs_badPlay
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

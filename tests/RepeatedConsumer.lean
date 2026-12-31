@@ -633,6 +633,13 @@ example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
     G.ConvergesInBeliefs s ↔ G.ConvergesInBeliefsCesaro s :=
   G.convergesInBeliefs_iff_cesaro
 
+-- If the players settle at a profile, then its beliefs are an equilibrium in the limit.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+    [∀ i, Finite (G.strategy i)] {s : ℕ → G.Profile} (hs : G.IsFictitiousPlay s) (a : G.Profile)
+    (h : Filter.Tendsto (G.beliefs s) Filter.atTop (nhds fun i => .single (a i))) :
+    G.mixedExtension.IsNashEquilibrium fun i => .single (a i) :=
+  hs.isNashEquilibrium_of_tendsto h
+
 -- Every nondegenerate 2×2 game has the fictitious play property (Miyasawa's theorem).
 example (G : TwoPlayerGame (Fin 2) (Fin 2) ℝ) (h : G.IsNondegenerate) :
     G.toStrategicGame.HasFictitiousPlayProperty :=

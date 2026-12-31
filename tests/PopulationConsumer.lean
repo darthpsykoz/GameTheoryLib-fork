@@ -263,6 +263,39 @@ example [Finite A] [Nonempty A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A �
   exact ⟨_, fun y hy h₀ => hy.tendsto_loads (d := fun _ s => -s)
     (fun _ _ _ _ _ h => neg_lt_neg h) (fun _ => continuousOn_neg) hw hx fun θ a _ => h₀ θ a⟩
 
+-- Some classes use the excess payoff rule and the others compare two roads. The population rests
+-- exactly at the equilibria, and the loads of the roads converge from each start.
+example [Finite A] [Nonempty A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A → ℝ) (b : Θ → Bool) :
+    let := Fintype.ofFinite A
+    let G := ClassGame.loadGame w fun θ (a : A) s => -s + e θ a
+    let ρ := ClassGame.perClass
+      (fun θ H => if b θ then H.excessPayoffRule else H.comparisonRule 1) G
+    (∀ x, (∀ θ a, ClassGame.drift ρ x θ a = 0) ↔ G.IsNashEquilibrium x) ∧
+      ∃ z : StdSimplex ℝ A, ∀ y, ClassGame.IsRevisionPath ρ y →
+        Tendsto (fun t => w.iConvexComb (y t)) atTop (𝓝 z) := by
+  intro _ G ρ
+  have hG : ∀ θ a, Continuous fun x => G.payoff x θ a :=
+    ClassGame.continuous_payoff_loadGame fun θ a => by fun_prop
+  have hρ : G.HasNashStationarity ρ := ClassGame.hasNashStationarity_perClass fun θ H => by
+    split_ifs
+    · exact hasNashStationarity_excessPayoffRule
+    · exact hasNashStationarity_comparisonRule one_pos
+  have hρ' : G.HasPositiveCorrelation ρ :=
+    ClassGame.hasPositiveCorrelation_perClass fun θ H => by
+      split_ifs
+      · exact hasPositiveCorrelation_excessPayoffRule
+      · exact hasPositiveCorrelation_comparisonRule one_pos
+  have hρc (θ : Θ) (a c : A) : Continuous fun x => ρ x θ a c := by
+    by_cases h : b θ
+    · simpa only [ρ, ClassGame.perClass, h, ite_true] using
+        ClassGame.continuous_excessPayoffRule hG θ a c
+    · simpa only [ρ, ClassGame.perClass, h, Bool.false_eq_true, ite_false] using
+        ClassGame.continuous_comparisonRule hG zero_le_one θ a c
+  obtain ⟨x, hx⟩ := ClassGame.exists_isNashEquilibrium hG
+  exact ⟨hρ, _, fun y hy => hy.tendsto_loads (d := fun _ s => -s)
+    (fun _ _ _ _ _ h => neg_lt_neg h) (fun _ => continuousOn_neg) hw
+    (ClassGame.continuous_drift hρc) hρ' hρ hx⟩
+
 end Classes
 
 section Players

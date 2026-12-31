@@ -64,6 +64,7 @@ public import GameTheoryLib.MathlibExtras.RelativeEntropy
 public import GameTheoryLib.MathlibExtras.Riccati
 public import GameTheoryLib.MathlibExtras.SchurComplement
 public import GameTheoryLib.MathlibExtras.SignalInterpolation
+public import GameTheoryLib.MathlibExtras.SimplexFlow
 public import GameTheoryLib.MathlibExtras.SimplexProduct
 public import GameTheoryLib.MathlibExtras.SimplexProjection
 public import GameTheoryLib.MathlibExtras.SimplexSlice

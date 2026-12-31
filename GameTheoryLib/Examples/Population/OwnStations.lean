@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Examples.Population.BaseStations
+public import GameTheoryLib.Population.ClassRevision
 public import GameTheoryLib.Population.ClassStability
 
 import Mathlib.Tactic.FieldSimp
@@ -26,6 +27,12 @@ Now let there be as many places as stations, with the same number of users in ea
 stations have the same noise, and each place has the best gain to its own station. Then all users
 learn to use their own station. Without a price for the power, this is wrong, because there are many
 equilibria, see `GameTheoryLib.Examples.PowerClasses`.
+
+The replicator dynamics need some users at their own station at the start. If all users of each
+place are together at one station, then they can stay there forever
+(`exists_isReplicatorPath_stay`). This does not happen if the users compare the payoffs of all
+stations. Then they learn to use their own station from each start
+(`exists_forall_tendsto_own`).
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §3.5.3.2 for
 several classes and §8.3.2 for the choice of a base station. The example is our own.
@@ -175,6 +182,51 @@ theorem tendsto_own [Finite B] (hσ₀ : 0 < σ₀) (hK : 0 < K) (hP : 0 < P) (h
     rw [StdSimplex.weights_single, Finsupp.single_eq_of_ne h] at hs
     exact lt_irrefl _ hs
   exact h₀ s
+
+omit α σ₀ g in
+/-- **Imitation can fail.** Let all users of the place `θ` be at the station `a θ` at the start.
+Then there is a path of the replicator dynamics on which nobody ever moves. -/
+theorem exists_isReplicatorPath_stay {σ : B → ℝ} {α : ℝ} {g : B → B → ℝ} {w : StdSimplex ℝ B}
+    (a : B → B) :
+    ∃ y, (game σ K P α g w).IsReplicatorPath y ∧ ∀ t, y t = fun θ => .single (a θ) :=
+  ⟨_, isReplicatorPath_const_single a, fun _ => rfl⟩
+
+/-- **Comparing users learn to use their own station from each start.** Let all stations have the
+same noise, let the same number of users be in each place, and let the gain from each place be best
+to the own station. The users compare the payoffs of two stations and change to the better one. The
+rate is the difference to the power `γ θ ≥ 1` for the place `θ`. Then a path starts at each state,
+and all paths converge to the state where all users are at their own station. -/
+theorem exists_forall_tendsto_own [Fintype B] (hσ₀ : 0 < σ₀) (hK : 0 < K) (hP : 0 < P)
+    (hα : 0 < α) (hg : ∀ θ s, 0 < g θ s) (hown : ∀ θ s, s ≠ θ → g θ s < g θ θ)
+    {w : StdSimplex ℝ B} (hw : ∀ θ ψ, w.weights θ = w.weights ψ) {γ : B → ℝ} (hγ : ∀ θ, 1 ≤ γ θ)
+    (x : B → StdSimplex ℝ B) :
+    let ρ := perClass (fun θ H => H.comparisonRule (γ θ)) (game (fun _ => σ₀) K P α g w)
+    (∃ y, ClassGame.IsRevisionPath ρ y ∧ y 0 = x) ∧
+      ∀ y, ClassGame.IsRevisionPath ρ y → Tendsto y atTop (𝓝 fun θ => .single θ) := by
+  intro ρ
+  have hw₀ (θ : B) : 0 < w.weights θ := by
+    obtain ⟨ψ, hψ⟩ := w.support_weights_nonempty
+    rw [hw θ ψ]
+    exact (w.weights_nonneg ψ).lt_of_ne (Finsupp.mem_support_iff.1 hψ).symm
+  have hσ (s : B) : 0 < (fun _ => σ₀ : B → ℝ) s := hσ₀
+  have hγ₀ (θ : B) : 0 < γ θ := one_pos.trans_le (hγ θ)
+  obtain ⟨C, hC⟩ := exists_lipschitz (B := B) hσ hK hP
+  have hlip := isLipschitzOnStates_payoff_loadGame (w := w)
+    (c := fun θ s z => BaseStations.rate (fun _ => σ₀) K P s z + -(α * (P / g θ s)))
+    fun θ s a ha b hb => by
+      rw [add_sub_add_right_eq_sub]
+      exact hC s a ha b hb
+  refine ⟨exists_isRevisionPath (fun θ => isLipschitzOnStates_comparisonRule hlip (hγ θ) θ)
+    (fun x θ b a => Real.rpow_nonneg (le_max_left _ _) _) x, fun y hy => ?_⟩
+  refine hy.tendsto_of_loadGame (φ := id) (fun s => continuousOn_rate hσ hK hP s) hw₀
+    (continuous_drift fun θ => continuous_comparisonRule (fun θ s => (hlip θ s).continuous)
+      (hγ₀ θ).le θ)
+    (hasPositiveCorrelation_perClass fun θ _ =>
+      PopulationGame.hasPositiveCorrelation_comparisonRule (hγ₀ θ))
+    (hasNashStationarity_comparisonRule hγ₀) continuous_id fun z hz => ?_
+  exact ((isStrictEquilibrium_own hP hα hg hown hw).isGloballyEvolutionarilyStable
+    (fun s => (BaseStations.strictAntiOn_rate hσ hK hP s).antitoneOn) hw₀).eq_of_isNashEquilibrium
+      hw₀ hz
 
 end Own
 

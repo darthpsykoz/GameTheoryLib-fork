@@ -478,6 +478,19 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   Write $F(x) = Ax$. A small step from $x$ in the direction of the drift $V$ stays in the simplex. So $V \cdot AV \le 0$. For the excess payoff rule, let $e_a = (F_a - x \cdot F)_+$. The derivative of $\frac{1}{2} \sum_a e_a^2$ is $V \cdot AV - (\sum_a e_a) (\sum_a e_a^2)$. For the comparison rule, let $d_{ba} = (F_a - F_b)_+$. The derivative of $\frac{1}{2} \sum_{b, a} x_b d_{ba}^2$ is at most $V \cdot AV - \frac{1}{2} \sum_{b, a} x_b d_{ba}^3$. If the last sum is zero, then no action in use can be improved.
 \end{proof}
 
+\begin{theorem}[Paths in a product of simplices]
+  \label{thm:simplex-path}
+  \lean{GameTheoryLib.MathlibExtras.IsLipschitzOnStates, GameTheoryLib.MathlibExtras.exists_simplexPath}
+  \leanok
+  Let $x_\theta$ be a distribution on a finite set $A_\theta$ for each $\theta$ in a finite set. Let the rates $D_{\theta a}(x)$ be Lipschitz in $x$, let $\sum_a D_{\theta a}(x) = 0$ for each $\theta$, and let $D_{\theta a}(x) \ge 0$ if $x_{\theta a} = 0$. Then for each start there is a path with $\dot x_{\theta a} = D_{\theta a}(x)$ for all $t \ge 0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:replicator-exists}
+  For each $\theta$, there is a Lipschitz map from $\mathbb{R}^{A_\theta}$ to the simplex that keeps the points of the simplex. The equation with this map has a solution for all $t \ge 0$. For each $\theta$, its shares add up to one. While a share is not positive, it does not decrease. So the solution stays in the simplices.
+\end{proof}
+
 \begin{theorem}[Existence of paths]
   \label{thm:revision-existence}
   \lean{GameTheoryLib.PopulationGame.IsLipschitzRule, GameTheoryLib.PopulationGame.IsLipschitzRule.exists_isRevisionPath, GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_excessPayoffRule, GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_comparisonRule}
@@ -488,8 +501,8 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 
 \begin{proof}
   \leanok
-  \uses{thm:replicator-exists}
-  There is a Lipschitz map from $\mathbb{R}^A$ to the simplex that keeps the points of the simplex. The equation with this map has a solution for all $t \ge 0$. Its shares add up to one. While a share is not positive, it does not decrease, because no agent leaves an action that nobody uses. So the solution stays in the simplex.
+  \uses{thm:simplex-path}
+  The drift is Lipschitz and adds up to zero. The drift of an action that nobody uses is not negative, because no agent leaves this action. So Theorem~\ref{thm:simplex-path} applies.
 \end{proof}
 
 \begin{definition}[The logit rule]
@@ -870,14 +883,14 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 
 \begin{theorem}[Stability and the replicator dynamics]
   \label{thm:class-stability}
-  \lean{GameTheoryLib.ClassGame.IsEvolutionarilyStable.resistsMutants, GameTheoryLib.ClassGame.ResistsMutants.isNashEquilibrium, GameTheoryLib.ClassGame.IsStrictEquilibrium.isEvolutionarilyStable, GameTheoryLib.ClassGame.IsStrictEquilibrium.isGloballyEvolutionarilyStable, GameTheoryLib.ClassGame.IsGloballyEvolutionarilyStable.tendsto, GameTheoryLib.ClassGame.IsEvolutionarilyStable.eventually_forall_mem, GameTheoryLib.ClassGame.IsEvolutionarilyStable.eventually_tendsto, GameTheoryLib.ClassGame.isNashEquilibrium_of_forall_mem}
+  \lean{GameTheoryLib.ClassGame.IsEvolutionarilyStable.resistsMutants, GameTheoryLib.ClassGame.ResistsMutants.isNashEquilibrium, GameTheoryLib.ClassGame.IsStrictEquilibrium.isEvolutionarilyStable, GameTheoryLib.ClassGame.IsStrictEquilibrium.isGloballyEvolutionarilyStable, GameTheoryLib.ClassGame.IsGloballyEvolutionarilyStable.eq_of_isNashEquilibrium, GameTheoryLib.ClassGame.IsGloballyEvolutionarilyStable.tendsto, GameTheoryLib.ClassGame.IsEvolutionarilyStable.eventually_forall_mem, GameTheoryLib.ClassGame.IsEvolutionarilyStable.eventually_tendsto, GameTheoryLib.ClassGame.isNashEquilibrium_of_forall_mem}
   \leanok
   \uses{def:class-stability, def:class-game}
   Let there be finitely many classes and actions, let the payoffs be continuous, and let $w_\theta > 0$.
   \begin{enumerate}
     \item An evolutionarily stable state resists mutants, and a state that resists mutants is a Nash equilibrium.
     \item A strict equilibrium is evolutionarily stable. In a load game with $c_{\theta b}(s) = d_b(s) + e_{\theta b}$, where $d_b$ does not increase on $[0, 1]$ and $w_\theta$ are the shares of the classes, it is globally evolutionarily stable.
-    \item A globally evolutionarily stable state attracts all paths of the replicator dynamics that use all of its actions at the time $0$.
+    \item A globally evolutionarily stable state is the only Nash equilibrium, and it attracts all paths of the replicator dynamics that use all of its actions at the time $0$.
     \item An evolutionarily stable state is asymptotically stable for the replicator dynamics: paths that start close to it stay close and converge to it.
     \item Suppose that there is a path from each start, and that the paths that start close to $p$ stay close to $p$. Then $p$ is a Nash equilibrium.
   \end{enumerate}
@@ -925,4 +938,70 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \leanok
   \uses{thm:class-loads, thm:class-loads-converge, thm:class-equilibria, thm:class-stability}
   This is a load game with $d_s(z) = \log(1 + P / (\sigma_s + K z P))$ and $e_{\theta s} = - \alpha P / g_{\theta s}$. In the second part, if all users are at their own station, then all rates are equal, and the other stations need more power. So this is a strict equilibrium.
+\end{proof}
+
+\begin{definition}[Rules with several classes]
+  \label{def:class-revision}
+  \lean{GameTheoryLib.ClassGame.oneClass, GameTheoryLib.ClassGame.perClass, GameTheoryLib.ClassGame.drift, GameTheoryLib.ClassGame.IsRevisionPath, GameTheoryLib.ClassGame.HasNashStationarity, GameTheoryLib.ClassGame.HasPositiveCorrelation}
+  \leanok
+  \uses{def:class-game, def:revision-rule}
+  Let each class have finitely many actions. A rule gives the rate $\rho^\theta_{ba}(x)$ at which members of the class $\theta$ switch from $b$ to $a$ in the state $x$. The \emph{drift} is
+  \[ V_{\theta a}(x) = \sum_b x_{\theta b} \rho^\theta_{ba}(x) - x_{\theta a} \sum_b \rho^\theta_{ab}(x), \]
+  and a path follows the rule if $\dot x = V(x)$ for all $t \ge 0$~\cite[(3.56)--(3.58)]{LasaulceTembine2011}. A rule has \emph{Nash stationarity} if all drifts are zero exactly at the Nash equilibria. It has \emph{positive correlation} if $\sum_a V_{\theta a}(x) F_{\theta a}(x) > 0$ for each class whose drift is not zero. Each class can use a rule for one class of agents, applied to the present payoffs $F_\theta(x)$ of this class.
+\end{definition}
+
+\begin{theorem}[Rest points with several classes]
+  \label{thm:class-revision-rules}
+  \lean{GameTheoryLib.ClassGame.hasNashStationarity_perClass, GameTheoryLib.ClassGame.hasPositiveCorrelation_perClass, GameTheoryLib.ClassGame.hasNashStationarity_excessPayoffRule, GameTheoryLib.ClassGame.hasNashStationarity_comparisonRule, GameTheoryLib.ClassGame.isRevisionPath_imitationRule_iff, GameTheoryLib.ClassGame.exists_isRevisionPath, GameTheoryLib.ClassGame.isLipschitzOnStates_excessPayoffRule, GameTheoryLib.ClassGame.isLipschitzOnStates_comparisonRule}
+  \leanok
+  \uses{def:class-revision, def:class-replicator, thm:simplex-path}
+  Let each class have finitely many actions.
+  \begin{enumerate}
+    \item If the rule of each class has Nash stationarity for all games with one class, then the population has it. The same holds for positive correlation. In particular, the population has Nash stationarity if all classes use the excess payoff rule, or if each class uses the comparison rule with its own exponent $\gamma_\theta > 0$~\cite[(3.59) and (3.63)]{LasaulceTembine2011}.
+    \item If all classes use the imitation rule, then the paths are the paths of the replicator dynamics.
+    \item Let there be finitely many classes. If the rates are Lipschitz in the state and not negative, then a path starts at each state. For Lipschitz payoffs, the rates of the excess payoff rule and of the comparison rule with an exponent of at least $1$ are Lipschitz.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:revision-rules}
+  A state is an equilibrium if and only if each class is in equilibrium for the present payoffs. So the first two parts follow from Theorem~\ref{thm:revision-rules}. The third part is Theorem~\ref{thm:simplex-path}.
+\end{proof}
+
+\begin{theorem}[Potential games with several classes]
+  \label{thm:class-potential}
+  \lean{GameTheoryLib.ClassGame.IsPotential, GameTheoryLib.ClassGame.IsRevisionPath.drift_eq_zero_of_mapClusterPt, GameTheoryLib.ClassGame.IsRevisionPath.isNashEquilibrium_of_mapClusterPt, GameTheoryLib.ClassGame.IsRevisionPath.tendsto_of_forall_isNashEquilibrium, GameTheoryLib.ClassGame.isPotential_loadGame, GameTheoryLib.ClassGame.IsRevisionPath.tendsto_of_loadGame, GameTheoryLib.ClassGame.IsRevisionPath.tendsto_loads}
+  \leanok
+  \uses{def:class-revision, def:class-game}
+  Let there be finitely many classes with weights $w_\theta > 0$ and finitely many actions. A function $P$ of the state is a \emph{potential} if, whenever the shares change at the rates $v_{\theta a}$, the function $P$ changes at the rate $\sum_\theta w_\theta \sum_a v_{\theta a} F_{\theta a}$.
+  \begin{enumerate}
+    \item Let the payoffs, the drift and the potential be continuous. If the rule has positive correlation, then all drifts are zero in each limit point of each path. With Nash stationarity, each limit point is a Nash equilibrium.
+    \item Take a load game with $c_{\theta b}(s) = d_b(s) + e_{\theta b}$, where $w_\theta$ are the shares of the classes. If the functions $d_b$ are continuous, then $\sum_b \int_0^{X_b} d_b(s) \, ds + \sum_\theta w_\theta \sum_b x_{\theta b} e_{\theta b}$ is a potential, where $X_b$ is the load of $b$.
+    \item In addition, let each $d_b$ fall strictly on $[0, 1]$. If the drift is continuous and the rule has positive correlation and Nash stationarity, then the loads converge along each path to the loads of the Nash equilibria, for each start.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-advantage, thm:class-loads}
+  Along a path, the potential increases at the rate $D = \sum_\theta w_\theta \sum_a V_{\theta a} F_{\theta a} \ge 0$. The potential is bounded and $D$ is uniformly continuous in time. So $D$ tends to zero, as in the proof of Theorem~\ref{thm:class-advantage}. Hence $D = 0$ in each limit point, and all drifts are zero there. For the third part, all equilibria have the same loads by Theorem~\ref{thm:class-loads}, and the space of states is compact.
+\end{proof}
+
+\begin{theorem}[Imitation and comparison at the base stations]
+  \label{thm:own-stations-rules}
+  \lean{GameTheoryLib.ClassGame.isReplicatorPath_const_single, GameTheoryLib.Examples.OwnStations.exists_isReplicatorPath_stay, GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own}
+  \leanok
+  \uses{thm:own-stations, def:class-replicator, def:class-revision}
+  Take the base stations of Theorem~\ref{thm:own-stations} with one place for each station.
+  \begin{enumerate}
+    \item Let all users of the place $\theta$ be at the station $a_\theta$ at the time $0$. Then there is a path of the replicator dynamics on which nobody ever moves.
+    \item Let all $w_\theta$ and all $\sigma_s$ be equal, let $\alpha > 0$, and let $0 < g_{\theta s} < g_{\theta \theta}$ for $s \ne \theta$. The users of the place $\theta$ use the comparison rule with the exponent $\gamma_\theta \ge 1$. Then a path starts at each state, and each path converges to the state where all users are at their own station.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-potential, thm:class-revision-rules, thm:class-stability}
+  In the first part, the share of each action that nobody uses stays zero. In the second part, the state where all users are at their own station is a strict equilibrium. In a load game, it is then the only equilibrium. So Theorem~\ref{thm:class-potential} gives the convergence.
 \end{proof}

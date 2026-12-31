@@ -75,6 +75,17 @@ theorem isNashEquilibrium_iff_advantage_le [Fintype Θ] {w : Θ → ℝ} (hw : �
   rw [isNashEquilibrium_iff_sum_le hw]
   simp only [advantage, mul_sub, Finset.sum_sub_distrib, sub_nonpos]
 
+/-- If all members of each class use the same action at the start, then nothing changes along one
+path. The replicator dynamics cannot find an action that nobody uses. -/
+theorem isReplicatorPath_const_single (a : ∀ θ, A θ) :
+    G.IsReplicatorPath fun _ θ => .single (a θ) := by
+  intro t _ θ b
+  refine (hasDerivWithinAt_const t _ _).congr_deriv ?_
+  by_cases h : b = a θ
+  · subst h
+    simp
+  · rw [StdSimplex.weights_single, Finsupp.single_eq_of_ne h, zero_mul]
+
 section Continuous
 
 variable [∀ θ, Finite (A θ)]

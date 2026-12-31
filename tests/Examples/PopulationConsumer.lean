@@ -195,6 +195,20 @@ example : ∃ y, (game (fun _ : Fin 3 => 1) 30 2 5 (fun θ s => if s = θ then 2
   rw [hy₀]
   simp [StdSimplex.weights_barycenter_apply]
 
+-- Now all users start at the first station. If they imitate, then they can stay there. If they compare
+-- the stations, then they learn to use their own station.
+example : let G := game (fun _ : Fin 3 => 1) 30 2 5 (fun θ s => if s = θ then 2 else 1) .barycenter
+    (∃ y, G.IsReplicatorPath y ∧ ∀ t, y t = fun _ => .single 0) ∧
+      ∃ y, ClassGame.IsRevisionPath (ClassGame.perClass (fun _ H => H.comparisonRule 1) G) y ∧
+        y 0 = (fun _ => .single 0) ∧ Tendsto y atTop (𝓝 fun θ => .single θ) := by
+  intro G
+  obtain ⟨⟨y, hy, hy₀⟩, h⟩ := exists_forall_tendsto_own (σ₀ := 1) (K := 30) (P := 2) (α := 5)
+    (g := fun θ s : Fin 3 => if s = θ then 2 else 1) (w := .barycenter) (γ := fun _ => 1)
+    one_pos (by norm_num) two_pos (by norm_num) (fun θ s => by split_ifs <;> norm_num)
+    (fun θ s hs => by simp [hs]) (fun θ ψ => by simp [StdSimplex.weights_barycenter_apply])
+    (fun _ => le_rfl) fun _ => .single 0
+  exact ⟨exists_isReplicatorPath_stay fun _ => 0, y, hy, hy₀, h y hy⟩
+
 end OwnStations
 
 section PowerClasses

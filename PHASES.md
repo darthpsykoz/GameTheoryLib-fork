@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9T | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9V | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4036,6 +4036,32 @@ By 9N, a strict equilibrium attracts all paths of the replicator dynamics that s
 all paths that start close to it.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9t-only-strict-equilibria-attract). `[HaSe94]` page 949.
+
+### 9U Averages of the replicator dynamics
+
+A path of the replicator dynamics can go around forever. What does its average over time do? The payoffs are linear in the state, plus a constant, as in all games with two players.
+
+- [x] **[A logit choice](GameTheoryLib/Population/ReplicatorAverage.lean).** If all actions have the same share at the start, then the state at the time $T$ is the logit choice against the average
+  state, with the noise $1/T$ (`ClassGame.IsReplicatorPath.eq_gibbs`). So the average follows best responses with an error that disappears.
+- [x] **[Contractive games](GameTheoryLib/Population/ReplicatorAverage.lean).** The gain in the average state is at most a constant divided by $T$
+  (`ClassGame.IsReplicatorPath.gain_averageState_le`).
+- [x] **[Potential games](GameTheoryLib/Population/ReplicatorAverage.lean).** All limit points of the average state are equilibria
+  (`ClassGame.IsReplicatorPath.isNashEquilibrium_of_isPotential`). This includes the average strategies of [two players](GameTheoryLib/Population/PlayersAverage.lean).
+- [x] **[All games](GameTheoryLib/Population/ReplicatorAverage.lean).** Through each limit point of the average state, there is a path of the best response dynamics that only consists of limit points.
+  If the average state converges, then the limit is an equilibrium.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9u-averages-of-the-replicator-dynamics). `[LT11]` §3.5.4.
+
+### 9V Fictitious play in rounds with several classes
+
+In 9Q, fictitious play is in continuous time. Now there are rounds. In each round, each class chooses a best reply to the average state of the earlier rounds.
+
+- [x] **[Limit points](GameTheoryLib/Population/RoundPlay.lean).** Through each limit point of the play, there is a path of the best response dynamics that only consists of limit points
+  (`ClassGame.IsRoundPlay.exists_forall_mapClusterPt`). The proof works for all [almost best responses](GameTheoryLib/Population/AlmostBestResponse.lean) with an error that disappears.
+- [x] **[Equilibria](GameTheoryLib/Population/RoundPlay.lean).** In the contractive games from 9Q and in potential games, all limit points are equilibria. In load games, the average loads converge
+  (`ClassGame.IsRoundPlay.tendsto_loads`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9v-fictitious-play-in-rounds-with-several-classes). `[LT11]` §3.5.4.
 
 ---
 

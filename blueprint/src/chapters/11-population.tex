@@ -1240,6 +1240,79 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   If a channel is free, then a user can move there without a loss. If two users share a channel, then each of them can move without a loss. So only the assignments with one user on each channel are strict equilibria.
 \end{proof}
 
+\begin{theorem}[Limit points of almost best responses]
+  \label{thm:almost-best-responses}
+  \lean{GameTheoryLib.ClassGame.IsAlmostBestResponsePath, GameTheoryLib.ClassGame.isBestResponsePath_of_tendsto, GameTheoryLib.ClassGame.IsAlmostBestResponsePath.exists_forall_mapClusterPt, GameTheoryLib.ClassGame.IsAlmostBestResponsePath.isNashEquilibrium_of_isContractive, GameTheoryLib.ClassGame.IsAlmostBestResponsePath.tendsto_gain, GameTheoryLib.ClassGame.IsAlmostBestResponsePath.isNashEquilibrium_of_isPotential}
+  \leanok
+  \uses{def:best-response-path, def:class-contractive, def:class-gain, thm:class-potential, thm:simplex-path}
+  Let there be finitely many classes and actions, and let the payoffs be Lipschitz in the state. Let $x(s)$ be continuous for $s \ge 0$. At each time $s$ and for each class $\theta$, let the derivative of $x_\theta$ to the right be $q - x_\theta(s)$, where $q$ is a best reply in the state $x(s)$ up to the error $\delta(s)$. Let $\delta(s) \to 0$, and let $z$ be a limit point of $x$.
+  \begin{enumerate}
+    \item There is a path $y(s)$ for all $s \in \mathbb{R}$ with $y(0) = z$ that follows the best response dynamics from each time on. Each state $y(s)$ is a limit point of $x$.
+    \item If the payoffs are affine and the game is contractive for weights $w_\theta > 0$, then $z$ is a Nash equilibrium.
+    \item If the game has a continuous potential for weights $w_\theta > 0$ and $\delta(s) \le C e^{-s}$, then $z$ is a Nash equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:best-response-rate, thm:class-advantage}
+  For the first part, take times $s_n \to \infty$ with $x(s_n) \to z$, and a limit of the paths $s \mapsto x(s_n + s)$ along an ultrafilter. As in Theorem~\ref{thm:best-response-paths}, the limit follows the best response dynamics: if an action is not a best one at the time $t$, then only few agents choose it for a short time after $t$. For the second part, the gain satisfies $D(z) \le e^{-T} D(y(-T))$ for each $T \ge 0$ by Theorem~\ref{thm:best-response-rate}, and $D$ is bounded. For the third part, the potential minus a multiple of $e^{-s}$ grows at least at the rate of the gain. The potential is bounded, so the gain tends to zero as in the proof of Theorem~\ref{thm:class-advantage}.
+\end{proof}
+
+\begin{theorem}[Averages of the replicator dynamics]
+  \label{thm:replicator-averages-classes}
+  \lean{GameTheoryLib.ClassGame.averageState, GameTheoryLib.ClassGame.IsReplicatorPath.weights_eq, GameTheoryLib.ClassGame.IsReplicatorPath.payoff_averageState, GameTheoryLib.ClassGame.IsReplicatorPath.eq_tilt, GameTheoryLib.ClassGame.IsReplicatorPath.eq_gibbs, GameTheoryLib.ClassGame.IsReplicatorPath.hasDerivAt_averageState, GameTheoryLib.ClassGame.IsReplicatorPath.topPayoff_averageState_le, GameTheoryLib.ClassGame.IsReplicatorPath.gain_averageState_le, GameTheoryLib.ClassGame.IsReplicatorPath.isNashEquilibrium_of_isContractive, GameTheoryLib.ClassGame.IsReplicatorPath.isAlmostBestResponsePath, GameTheoryLib.ClassGame.IsReplicatorPath.exists_forall_mapClusterPt_averageState, GameTheoryLib.ClassGame.IsReplicatorPath.isNashEquilibrium_of_isPotential, GameTheoryLib.ClassGame.IsReplicatorPath.isNashEquilibrium_of_tendsto_averageState}
+  \leanok
+  \uses{def:class-replicator, def:class-contractive, def:class-gain, def:best-response-path, thm:class-potential, thm:almost-best-responses, def:gibbs-law}
+  Let there be finitely many classes and actions, and let the payoffs be affine. Let $y$ be a path of the replicator dynamics with $y_{\theta a}(0) \ge \delta > 0$ for all actions, and let $\bar y(T) = \frac{1}{T} \int_0^T y(t) \, dt$.
+  \begin{enumerate}
+    \item $y_{\theta a}(T)$ is proportional to $y_{\theta a}(0) \, e^{T F_{\theta a}(\bar y(T))}$. So if all shares of a class are equal at the start, then $y_\theta(T)$ is the logit choice for the payoffs in the state $\bar y(T)$, with the noise $1 / T$~\cite[\S3.5.4]{LasaulceTembine2011}.
+    \item On the time scale $s = \log T$, the average state follows almost best responses with the error $\log(1 / \delta) e^{-s}$. So through each limit point of $\bar y$, there is a path of the best response dynamics for all times that only consists of limit points.
+    \item If the game is contractive for weights $w_\theta \ge 0$, then the gain is $D(\bar y(T)) \le \sum_\theta w_\theta \cdot \log(1 / \delta) / T$.
+    \item If the game is contractive or has a continuous potential, for weights $w_\theta > 0$, then all limit points of $\bar y$ are Nash equilibria.
+    \item If $\bar y(T)$ converges, then the limit is a Nash equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:almost-best-responses, thm:class-advantage}
+  The payoffs are affine, so $T F(\bar y(T))$ is the integral of $F(y(t))$. This gives the first part. The relative entropy of $y_\theta(T)$ and $y_\theta(0)$ is not negative, so $y_\theta(T)$ is a best reply in the state $\bar y(T)$ up to the error $\log(1 / \delta) / T$. The average state moves at the rate $(y(T) - \bar y(T)) / T$, and Theorem~\ref{thm:almost-best-responses} applies. For the third part, no action earns more in the state $\bar y(T)$ than the average payoff over time plus $\log(1 / \delta) / T$. The average over $t$ of $A(\bar y(T), y(t)) \le 0$ says that the average payoff over time is at most the average payoff in the state $\bar y(T)$. For the last part, an action that is worse than another one in the limit disappears from $y(T)$, and so it disappears from the average.
+\end{proof}
+
+\begin{theorem}[Average strategies of two players]
+  \label{thm:two-players-averages}
+  \lean{GameTheoryLib.StrategicGame.IsReplicatorPath.eq_gibbs, GameTheoryLib.StrategicGame.IsWeightedPotential.isNashEquilibrium_of_averageStrategy}
+  \leanok
+  \uses{thm:multi-replicator, def:nash-eq, def:gibbs-law, prop:mixed-potential, thm:replicator-averages-classes}
+  In a finite game with two players, let $y$ be a path of the replicator dynamics. If a player starts with the uniform strategy, then the strategy at the time $T$ is the logit choice against the average strategy of the other player until $T$, with the noise $1 / T$. If the game has a weighted potential with positive weights and all actions are in use at the start, then all limit points of the average strategies are Nash equilibria.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:replicator-averages-classes, thm:players-as-classes, thm:players-potential, thm:players-fictitious-play}
+  With two players, the payoffs of the classes are affine by Theorem~\ref{thm:players-fictitious-play}. The expected value of the potential is a potential of the classes by Theorem~\ref{thm:players-potential}.
+\end{proof}
+
+\begin{theorem}[Fictitious play in rounds]
+  \label{thm:round-play}
+  \lean{GameTheoryLib.ClassGame.IsRoundPlay, GameTheoryLib.ClassGame.exists_isRoundPlay, GameTheoryLib.ClassGame.IsRoundPlay.exists_forall_mapClusterPt, GameTheoryLib.ClassGame.IsRoundPlay.isNashEquilibrium_of_isContractive, GameTheoryLib.ClassGame.IsRoundPlay.isNashEquilibrium_of_isPotential, GameTheoryLib.ClassGame.IsRoundPlay.tendsto_of_forall_isNashEquilibrium, GameTheoryLib.ClassGame.IsRoundPlay.tendsto_loads}
+  \leanok
+  \uses{def:best-response-path, def:class-contractive, thm:class-potential, def:class-game}
+  Let there be finitely many classes and actions. A sequence $x_1, x_2, \dots$ of states is \emph{fictitious play} if for each $t \ge 2$ and each class $\theta$ there is a best reply $q$ in the state $x_{t - 1}$ with $x_{t \theta} = (1 - \frac{1}{t}) x_{t - 1, \theta} + \frac{1}{t} q$~\cite[(3.65)]{LasaulceTembine2011}. There is such a sequence for each $x_1$. Let the payoffs be Lipschitz in the state.
+  \begin{enumerate}
+    \item Through each limit point of the sequence, there is a path of the best response dynamics for all times that only consists of limit points.
+    \item If the payoffs are affine and the game is contractive, or if the game has a continuous potential, for weights $w_\theta > 0$, then all limit points are Nash equilibria.
+    \item Take a load game with $c_{\theta b}(s) = d_b(s) + e_{\theta b}$, where all classes have positive shares. Let each $d_b$ be Lipschitz and fall strictly on $[0, 1]$. Then the loads in the states $x_t$ converge to the loads of the Nash equilibria.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:almost-best-responses, thm:class-best-response-potential, thm:class-loads}
+  For $t \le \tau \le t + 1$, let $x(\tau) = (t x_t + (\tau - t) q) / \tau$, where $q$ is the best reply in the state $x_t$ with $x_{t + 1} = x(t + 1)$. On the time scale $s = \log \tau$, the derivative to the right is $q - x$. The states $x(\tau)$ and $x_t$ differ by at most $1 / \tau$ in each share. So $q$ is a best reply in the state $x(\tau)$ up to an error of a constant times $e^{-s}$. Now use Theorem~\ref{thm:almost-best-responses}.
+\end{proof}
+
 \begin{definition}[Logit dynamics with classes]
   \label{def:class-logit}
   \lean{GameTheoryLib.ClassGame.IsLogitState, GameTheoryLib.ClassGame.IsLogitPath, GameTheoryLib.ClassGame.isLogitPath_iff, GameTheoryLib.ClassGame.isLogitPath_const_iff}

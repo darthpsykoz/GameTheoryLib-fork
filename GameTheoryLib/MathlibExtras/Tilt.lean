@@ -146,6 +146,16 @@ theorem log_weights_tilt_sub (p : StdSimplex ℝ A) (S : A → ℝ) {a b : A} (h
   rw [h a ha, h b hb]
   ring
 
+/-- If the weights of `q` are proportional to the weights of `p` times the exponentials of the
+scores, then `q` is the tilted point. -/
+theorem eq_tilt_of_forall {p q : StdSimplex ℝ A} {S : A → ℝ} {k : ℝ}
+    (h : ∀ a, q.weights a = p.weights a * Real.exp (S a) * k) : q = tilt p S := by
+  have h₁ : mass p S * k = 1 := by
+    rw [mass, Finset.sum_mul, ← q.total_of_fintype]
+    exact Finset.sum_congr rfl fun a _ => (h a).symm
+  refine StdSimplex.weights_inj.1 (Finsupp.ext fun a => ?_)
+  rw [h, tilt_weights, eq_div_iff (mass_pos p S).ne', mul_assoc, mul_comm k, h₁, mul_one]
+
 /-- If the scores have the derivative `v`, then the weight of `a` grows with the rate `v a` minus
 the average of `v`. -/
 theorem hasDerivWithinAt_tilt (p : StdSimplex ℝ A) {S : ℝ → A → ℝ} {v : A → ℝ} {s : Set ℝ} {t : ℝ}

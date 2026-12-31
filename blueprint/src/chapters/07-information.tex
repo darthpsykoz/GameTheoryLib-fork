@@ -2046,3 +2046,70 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
   \uses{thm:market-breakdown, thm:possible-sale}
   We have $\mathbb{E}[(\beta s - t) 1_{s \le t}] = (\beta / 2 - 1) t^2$ and $\mathbb{E}[\beta s] = \beta / 2$.
 \end{proof}
+
+\begin{theorem}[One fixed price is enough]
+  \label{thm:fixed-price}
+  \lean{GameTheoryLib.IsPossibleOffer, GameTheoryLib.IsPossibleOffer.monotoneOn, GameTheoryLib.IsPossibleOffer.payment_eq, GameTheoryLib.IsPossibleOffer.integral_le, GameTheoryLib.dateValue, GameTheoryLib.datePrice, GameTheoryLib.integral_discounted_price_le}
+  \leanok
+  A buyer has a value $v \in [a, b]$ with $a \ge 0$, and only the buyer knows $v$. The good has no value for the seller. For the answer $v$, the buyer gets the good with the probability $p(v)$ and pays $x(v)$. Let the buyer never gain from a lie, and let all types take part. Let $t \, \mathbb{P}(v \ge t) \le R$ for all prices $t \in [a, b]$. Then $\mathbb{E}[x(v)] \le R$.
+
+  In particular, let the seller fix a price for each date in advance, and let each type of the buyer select the best date. Then the mean discounted profit is at most $R$. See~\cite[\S3.1.1]{AusubelCramtonDeneckere2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:small-increments}
+  By Lemma~\ref{lem:small-increments}, we have $x(v) = v p(v) - \int_a^v p(t) \, dt - k$, and $k \ge 0$ is the payoff of the type $a$. Let $T_u$ be the lowest value with $p \ge u$. Then
+  \[ v p(v) - \int_a^v p(t) \, dt = \int_0^1 T_u 1_{p(v) \ge u} \, du. \]
+  So the payment is a mixture of fixed prices. The mean of $T_u 1_{p(v) \ge u}$ is at most $T_u \mathbb{P}(v \ge T_u) \le R$. For the list of prices, $p(v)$ is the discount factor of the date that the type $v$ selects.
+\end{proof}
+
+\begin{definition}[A new price at each date]
+  \label{def:repeated-offers}
+  \lean{GameTheoryLib.nextState, GameTheoryLib.stateAfter, GameTheoryLib.ownState, GameTheoryLib.IsStationaryEquilibrium}
+  \leanok
+  At each date, the seller names a price, and the buyer accepts or waits. Payoffs at the date $n$ count $\delta^n$. A buyer with the value $v$ accepts each price up to $A(v)$. The state $w$ is the largest value of a buyer who has not accepted. The seller names the price $\sigma(w)$. These rules are a \emph{simple equilibrium} with the profit $V$ if, for each state $w$, no list of prices gives the seller more than $V(w)$, the own prices give $V(w)$, and for each price, each remaining type of the buyer has a best answer among all dates.
+\end{definition}
+
+\begin{lemma}[It is enough to check one price]
+  \label{lem:one-price}
+  \lean{GameTheoryLib.nextState_mem, GameTheoryLib.le_nextState, GameTheoryLib.accept_lt_of_lt_nextState, GameTheoryLib.stateAfter_mem, GameTheoryLib.sum_le_of_forall_nextState}
+  \leanok
+  \uses{def:repeated-offers}
+  Let $V \ge 0$ and $p \, \mathbb{P}(w' < v \le w) + \delta V(w') \le V(w)$ for each state $w$ and each price $p$, where $w'$ is the state after the price $p$. Then no list of prices gives the seller more than $V(w)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Use the inequality at each date and add. The remaining term $\delta^n V$ is not negative.
+\end{proof}
+
+\begin{theorem}[Patient buyers]
+  \label{thm:patient-buyers}
+  \lean{GameTheoryLib.Examples.PatientBuyers.accept, GameTheoryLib.Examples.PatientBuyers.price, GameTheoryLib.Examples.PatientBuyers.profit, GameTheoryLib.Examples.PatientBuyers.isStationaryEquilibrium_sq, GameTheoryLib.Examples.PatientBuyers.isStationaryEquilibrium, GameTheoryLib.Examples.PatientBuyers.ownState_eq, GameTheoryLib.Examples.PatientBuyers.hasSum_gain, GameTheoryLib.Examples.PatientBuyers.tendsto_firstPrice, GameTheoryLib.Examples.PatientBuyers.tendsto_profit, GameTheoryLib.Examples.PatientBuyers.tendsto_gain}
+  \leanok
+  \uses{def:repeated-offers}
+  Let $v$ be uniform on $[0, 1]$, let $0 \le \delta < 1$ and $s = \sqrt{1 - \delta}$. Then
+  \[ A(v) = s v, \qquad \sigma(w) = \frac{s}{1 + s} w, \qquad V(w) = \frac{s}{2 (1 + s)} w^2 \]
+  is a simple equilibrium. For $\delta \to 1$, the first price and the profit go to $0$, and the discounted mean gain of both players goes to $1/2$. This is the largest possible gain. See~\cite[\S4.1]{AusubelCramtonDeneckere2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:one-price}
+  Let the next state be $w'$. Then the seller gets at most $s w' (w - w') + \delta V(w') = V(w) - \frac{s}{2(1 + s)} (w - (1 + s) w')^2$. So Lemma~\ref{lem:one-price} applies. With the own prices, the state is $w / (1 + s)^n$, and the profits are a geometric series. The price after $n$ more dates, discounted, is $s w' (1 - s)^{n + 1}$ if the state is $w'$ after the present price. A buyer with $v < w'$ is not worse off with the next price. For $v \ge w'$, no later date is better, because $\delta^{n+1} \le 1 - s + s (1 - s)^{n+1}$. The mean gain is $(2 + s) / (4 (1 + s))$.
+\end{proof}
+
+\begin{proposition}[The price of no promise]
+  \label{prop:no-promise}
+  \lean{GameTheoryLib.Examples.PatientBuyers.integral_payment_le_quarter, GameTheoryLib.Examples.PatientBuyers.profit_half, GameTheoryLib.Examples.PatientBuyers.profit_lt_quarter}
+  \leanok
+  \uses{thm:fixed-price}
+  In Theorem~\ref{thm:patient-buyers}, no offer that is fixed in advance gives the seller more than $1/4$, and the price $1/2$ gives $1/4$. The equilibrium with new prices gives less than $1/4$ for $0 < \delta < 1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:fixed-price}
+  We have $t (1 - t) \le 1/4$ and $s / (2 (1 + s)) < 1/4$ for $s < 1$.
+\end{proof}

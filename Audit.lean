@@ -779,6 +779,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.Lemons.eq_zero_of_lt_two
 #print axioms GameTheoryLib.Examples.Lemons.exists_alwaysSell_iff
 
+-- Phase 5AC · Does it help a seller if the price can change?
+#print axioms GameTheoryLib.IsPossibleOffer.integral_le
+#print axioms GameTheoryLib.integral_discounted_price_le
+#print axioms GameTheoryLib.sum_le_of_forall_nextState
+#print axioms GameTheoryLib.Examples.PatientBuyers.isStationaryEquilibrium
+#print axioms GameTheoryLib.Examples.PatientBuyers.tendsto_firstPrice
+#print axioms GameTheoryLib.Examples.PatientBuyers.tendsto_profit
+#print axioms GameTheoryLib.Examples.PatientBuyers.tendsto_gain
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

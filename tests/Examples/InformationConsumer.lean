@@ -130,6 +130,25 @@ example : ∃ x, IsPossibleSale uniform 0 1 (fun s => 3 * s) (fun _ => 1) x :=
 
 end Lemons
 
+section PatientBuyers
+
+open GameTheoryLib.Examples.PatientBuyers UniformAuction MeasureTheory
+
+-- For the discount factor `3 / 4`, the first price is `1 / 3` and the profit is `1 / 6`.
+example : IsStationaryEquilibrium uniform 1 (3 / 4) (accept (1 / 2)) (price (1 / 2))
+    (profit (1 / 2)) ∧ price (1 / 2) 1 = 1 / 3 ∧ profit (1 / 2) 1 = 1 / 6 := by
+  have h₁ := isStationaryEquilibrium_sq (s := 1 / 2) (by norm_num) (by norm_num)
+  have h₂ : (1 : ℝ) - (1 / 2) ^ 2 = 3 / 4 := by norm_num
+  rw [h₂] at h₁
+  exact ⟨h₁, by norm_num [price], by norm_num [profit]⟩
+
+-- If nobody waits, then the seller gets the profit of the best fixed price.
+example : profit 1 1 = 1 / 2 * uniform.real (Set.Ici (1 / 2)) := by
+  rw [profit_half]
+  norm_num [profit]
+
+end PatientBuyers
+
 section PrivateCost
 
 open GameTheoryLib.Examples.PrivateCost

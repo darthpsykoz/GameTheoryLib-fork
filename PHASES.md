@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AL | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AM | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10K | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4007,6 +4007,19 @@ The core of a game can be empty. In a large game, this matters less. There are f
 **Example.** [The odd player](GameTheoryLib/Examples/Coalitional/OddPlayer.lean): players work in pairs. For an odd number $k ≥ 3$ of players, the core is empty. The weak $ε$-core is not empty if and only if $ε ≥ 1/(2k)$.
 
 **Plan & Read.** [Implementation plan](plans/8AL.md). `[Kann92]` §8.
+
+### 8AM Random choices that small groups cannot rig
+
+In 8AG, a group can change the result of a random choice. Two examples show how to make this harder.
+
+- [x] **[An election with a baton](GameTheoryLib/Coalitional/BatonGame.lean).** Each holder passes a baton to a random player who did not have it. The last holder is elected. A group wants that one of its members wins. Its best plan is to pass the baton to players outside of the group
+  (`Coalitional.BatonGame.isGreatest_chance`).
+- [x] **[Small groups have a small chance](GameTheoryLib/Coalitional/BatonGame.lean).** For $t$ members and $s$ other players without the baton, the chance is at least $t/(s+t)$ and at most $`e\,t\log(s+1)/(s+1)`$ for $s ≥ 2$ (`Coalitional.BatonGame.chance_le_log`).
+- [x] **[The equality game](GameTheoryLib/Coalitional/EqualityGame.lean).** Two players compare two random numbers from a set with $m^2$ elements. If one player tells the number in two parts, then a cheating player can raise the probability of equal numbers only from $1/m^2$ to $1/m$
+  (`Coalitional.EqualityGame.card_second_cheats_le`, `Coalitional.EqualityGame.card_first_cheats_le`).
+- [x] **[Two players cannot do better](GameTheoryLib/Coalitional/EqualityGame.lean).** If two players flip coins and an answer has the probability $p$, then one of them can raise it to at least $\sqrt{p}$ (`Coalitional.CoinGame.exists_sqrt_le_best`). This is sharp (`Coalitional.CoinGame.exists_best_eq`).
+
+**Plan & Read.** [Implementation plan](plans/8AM.md). `[Lin94]` §§4.3 and 4.4.
 
 ---
 

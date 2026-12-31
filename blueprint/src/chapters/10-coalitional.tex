@@ -37,7 +37,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
-\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping}. Games without transferable utility
+\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, and an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, and \leanmod{GameTheoryLib.Coalitional.LargeMarket}.
 
@@ -3235,6 +3235,80 @@ Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanm
   \leanok
   \uses{thm:coin-product, thm:coin-game}
   For $p > 0$, we have $q_y(S_j) - p \ge p \log (q_y(S_j) / p)$. Add this over all $j$, and use Theorem~\ref{thm:coin-product}. This gives~(1). For~(2), each player is outside of exactly $\binom{n - 1}{k}$ groups with $k$ players, and $\binom{n}{k} - \binom{n - 1}{k} = \frac{k}{n} \binom{n}{k}$.
+\end{proof}
+
+\begin{theorem}[Two players]
+  \label{thm:coin-two-players}
+  \lean{GameTheoryLib.Coalitional.CoinGame.exists_sqrt_le_best, GameTheoryLib.Coalitional.CoinGame.allHeads, GameTheoryLib.Coalitional.CoinGame.best_allHeads, GameTheoryLib.Coalitional.CoinGame.exists_best_eq}
+  \leanok
+  \uses{def:coin-game}
+  In a coin-flipping game of two players, let an answer have the probability $p$ if all coins are fair. Then one of the players can raise this probability to at least $\sqrt{p}$. For each $k$, there is a game in which $p = 4^{-k}$ and each player alone can raise the probability to exactly $2^{-k}$~\cite[\S4.4]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:coin-product, thm:coin-game}
+  Take the two groups with one player in Theorem~\ref{thm:coin-product}. Then $e = 1$, so the product of the two best probabilities is at least $p$. For the example, each player flips $k$ coins, and the answer is yes if all of them show heads.
+\end{proof}
+
+\begin{theorem}[The equality game]
+  \label{thm:equality-game}
+  \lean{GameTheoryLib.Coalitional.EqualityGame.card_one_step, GameTheoryLib.Coalitional.EqualityGame.card_second_cheats_le, GameTheoryLib.Coalitional.EqualityGame.card_first_cheats_le}
+  \leanok
+  Two players have random elements $x$ and $y$ of the set $A \times B$, for finite sets $A$ and $B$. The first player tells $x_1$, then the second one tells $y$, and then the first one tells $x_2$. The honest result is $x = y$ with the probability $\frac{1}{|A| |B|}$~\cite[Example~4.7]{Linial1994}.
+  \begin{enumerate}
+    \item If the second player cheats and tells a pair that depends on $x_1$, then it is equal to $x$ for at most $|A|$ of all $x$, that is, with a probability of at most $\frac{1}{|B|}$.
+    \item If the first player cheats, tells some $a$ and then a second part that depends on $y$, then the pair is equal to $y$ for at most $|B|$ of all $y$, that is, with a probability of at most $\frac{1}{|A|}$.
+    \item If the first player tells $x$ in one step, then the second player can always make the pairs equal.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In~(1), the reply is fixed by $x_1$, so there is at most one good $x$ for each $x_1$. In~(2), only the $y$ with $y_1 = a$ can be good. In~(3), repeat $x$.
+\end{proof}
+
+\section{An election with a baton}
+
+\begin{definition}[The baton game]
+  \label{def:baton-game}
+  \lean{GameTheoryLib.Coalitional.BatonGame.chance, GameTheoryLib.Coalitional.BatonGame.play, GameTheoryLib.Coalitional.BatonGame.PassesOut}
+  \leanok
+  Finitely many players elect one of them. One player has a baton. Each holder passes it to a player who did not have it before. The last holder is elected. The players outside of a group $B$ choose the next holder at random, with equal probabilities. The members of $B$ follow a plan, which can depend on all earlier holders. If a plan names a player who cannot get the baton, then the group loses. Let $f(0, 0) = 0$ and $f(0, t) = 1$ for $t \ge 1$, and for $s \ge 1$ let
+  \[ f(s, t) = \frac{s}{s + t} f(s - 1, t) + \frac{t}{s + t} f(s - 1, t - 1), \]
+  where the second term is zero for $t = 0$~\cite[Example~4.6]{Linial1994}.
+\end{definition}
+
+\begin{theorem}[The best plan of the group]
+  \label{thm:baton-plan}
+  \lean{GameTheoryLib.Coalitional.BatonGame.play_eq_chance, GameTheoryLib.Coalitional.BatonGame.isGreatest_chance}
+  \leanok
+  \uses{def:baton-game}
+  Let the first holder be outside of $B$. Of the other players, let $s$ be outside of $B$ and $t$ in $B$. Then $f(s, t)$ is the largest probability that a member of $B$ is elected. The group reaches it with each plan that passes the baton to players outside of $B$ as long as there are any.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:baton-bounds}
+  Use induction on the number of steps. After a holder outside of $B$, the next holder is outside with the probability $\frac{s}{s + t}$. If a member has the baton, then passing it out leads to $f(s - 1, t)$, where $t$ is now the number of other members without the baton. Passing it to a member leads at best to $f(s - 1, t - 1)$. This is not better, because $f$ does not decrease in $t$.
+\end{proof}
+
+\begin{theorem}[The chance of a group]
+  \label{thm:baton-bounds}
+  \lean{GameTheoryLib.Coalitional.BatonGame.chance_mem_Icc, GameTheoryLib.Coalitional.BatonGame.chance_mono, GameTheoryLib.Coalitional.BatonGame.chance_one, GameTheoryLib.Coalitional.BatonGame.div_le_chance, GameTheoryLib.Coalitional.BatonGame.chance_le_rpow, GameTheoryLib.Coalitional.BatonGame.chance_le_log}
+  \leanok
+  \uses{def:baton-game}
+  \begin{enumerate}
+    \item The number $f(s, t)$ is between zero and one, and it does not decrease in $t$. Moreover, $f(s, 1) = \frac{1}{s + 1}$.
+    \item If $s + t \ge 1$, then $f(s, t) \ge \frac{t}{s + t}$, the share of the group.
+    \item If $0 < \varepsilon \le 1$, then $f(s, t) \le \frac{t}{\varepsilon (s + 1)^{1 - \varepsilon}}$.
+    \item If $s \ge 2$, then $f(s, t) \le \frac{e\, t \log(s + 1)}{s + 1}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction on $s$. For the monotonicity, $f(s + 1, t) \le f(s, t) \le f(s + 1, t + 1)$, because both sides are averages. For~(3), let $\Phi(s, t)$ be the right side. If $\Phi(s, t) \ge 1$, then there is nothing to show. Otherwise, $t < \varepsilon (s + 1)$. With $(1 + \frac1s)^{1 - \varepsilon} \le 1 + \frac{1 - \varepsilon}{s}$, we get that the average of $\Phi(s - 1, t)$ and $\Phi(s - 1, t - 1)$ is at most $\Phi(s, t)$. For~(4), take $\varepsilon = \frac{1}{\log(s + 1)}$.
 \end{proof}
 
 \section{Market prices in large economies}

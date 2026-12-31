@@ -10,6 +10,7 @@ import GameTheoryLib.Population.Existence
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -37,6 +38,88 @@ open scoped Topology
 
 variable {A : Type*} {G : PopulationGame A} {x : ℝ → StdSimplex ℝ A} {p : StdSimplex ℝ A}
 
+/-- **A path that is attracted by a set of states converges to one of them.** Suppose that a path
+stays in a closed set `S`, and that the states in `Z` earn at least the average payoff everywhere in
+`S`. Let `z₀ ∈ Z` only use actions of the path, and suppose that it earns more than the average
+outside `Z`. Then the path converges to a state in `Z`. This may be another state than `z₀`. -/
+theorem IsReplicatorSolution.exists_tendsto_of_forall_mem [Finite A]
+    (hG : ∀ a, Continuous fun x => G.payoff x a) (h : G.IsReplicatorSolution x)
+    {Z S : Set (StdSimplex ℝ A)} {z₀ : StdSimplex ℝ A} (hz₀ : z₀ ∈ Z)
+    (h₀ : ∀ a, 0 < z₀.weights a → 0 < (x 0).weights a) (hS : IsClosed S)
+    (hxS : ∀ t, 0 ≤ t → x t ∈ S)
+    (hle : ∀ z ∈ Z, ∀ y ∈ S, G.groupPayoff y y ≤ G.groupPayoff z y)
+    (heq : ∀ y ∈ S, G.groupPayoff y y = G.groupPayoff z₀ y → y ∈ Z) :
+    ∃ z ∈ Z, Tendsto x atTop (𝓝 z) := by
+  let := Fintype.ofFinite A
+  have := (StdSimplex.isEmbedding_toFun_comp_weights ℝ A).isInducing.firstCountableTopology
+  have hpos {z : StdSimplex ℝ A} (hz : ∀ a, 0 < z.weights a → 0 < (x 0).weights a) (t : ℝ)
+      (ht : 0 ≤ t) (a : A) (ha : 0 < z.weights a) : 0 < (x t).weights a :=
+    h.weights_pos hG (hz a ha) ht
+  have hanti {z : StdSimplex ℝ A} (hzZ : z ∈ Z)
+      (hz : ∀ a, 0 < z.weights a → 0 < (x 0).weights a) :
+      AntitoneOn (fun t => relEntropy z (x t)) (Ici 0) := by
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
+      (f' := fun t => G.groupPayoff (x t) (x t) - G.groupPayoff z (x t))
+      (fun t ht => (h.hasDerivWithinAt_relEntropy ht (hpos hz t ht)).continuousWithinAt)
+      (fun t ht => ?_) fun t ht => ?_
+    all_goals rw [interior_Ici] at ht
+    · rw [interior_Ici]
+      exact (h.hasDerivWithinAt_relEntropy ht.le (hpos hz t ht.le)).mono Ioi_subset_Ici_self
+    · exact sub_nonpos.mpr (hle z hzZ _ (hxS t ht.le))
+  have hcont : Continuous fun y => G.groupPayoff z₀ y - G.groupPayoff y y := by
+    have hsum (y : StdSimplex ℝ A) : G.groupPayoff z₀ y - G.groupPayoff y y =
+        ∑ a, z₀.weights a * (G.payoff y a - G.groupPayoff y y) := by
+      simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, StdSimplex.total_of_fintype,
+        one_mul, ← groupPayoff_eq_sum]
+    simp only [hsum]
+    exact continuous_finsetSum _ fun a _ =>
+      continuous_const.mul (continuous_payoff_sub_groupPayoff hG a)
+  -- The advantage of `z₀` falls below every `c > 0`. If not, then the relative entropy decreases at
+  -- least at the rate `c`, and becomes negative.
+  have hsmall (c : ℝ) (hc : 0 < c) :
+      ∃ T, 0 ≤ T ∧ G.groupPayoff z₀ (x T) - G.groupPayoff (x T) (x T) < c := by
+    by_contra! hge
+    have hanti' : AntitoneOn (fun t => relEntropy z₀ (x t) + c * t) (Ici 0) := by
+      have hd (t : ℝ) (ht : 0 ≤ t) := (h.hasDerivWithinAt_relEntropy ht (hpos h₀ t ht)).add
+        ((hasDerivAt_id t).const_mul c).hasDerivWithinAt
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
+        (f' := fun t => G.groupPayoff (x t) (x t) - G.groupPayoff z₀ (x t) + c * 1)
+        (fun t ht => (hd t ht).continuousWithinAt) (fun t ht => ?_) fun t ht => ?_
+      all_goals rw [interior_Ici] at ht
+      · rw [interior_Ici]
+        exact (hd t ht.le).mono Ioi_subset_Ici_self
+      · linarith [hge t ht.le]
+    let T := (relEntropy z₀ (x 0) + 1) / c
+    have hT : 0 ≤ T := div_nonneg (by linarith [relEntropy_nonneg (hpos h₀ 0 le_rfl)]) hc.le
+    have h₁ : relEntropy z₀ (x T) + c * T ≤ relEntropy z₀ (x 0) + c * 0 :=
+      hanti' self_mem_Ici hT hT
+    have h₂ : c * T = relEntropy z₀ (x 0) + 1 := mul_div_cancel₀ _ hc.ne'
+    linarith [relEntropy_nonneg (hpos h₀ T hT)]
+  -- So a sequence of states on the path converges to a state in `Z`.
+  choose T hT₀ hT using fun n : ℕ => hsmall (1 / ((n : ℝ) + 1)) (by positivity)
+  obtain ⟨z, hzS, φ, hφ, hlim⟩ := hS.isCompact.tendsto_subseq fun n => hxS (T n) (hT₀ n)
+  have hzZ : z ∈ Z := by
+    refine heq z hzS (le_antisymm (hle z₀ hz₀ z hzS) (sub_nonpos.1 ?_))
+    exact le_of_tendsto_of_tendsto' ((hcont.tendsto z).comp hlim)
+      (tendsto_one_div_add_atTop_nhds_zero_nat.comp hφ.tendsto_atTop) fun n => (hT (φ n)).le
+  have hz (a : A) (ha : 0 < z.weights a) : 0 < (x 0).weights a := by
+    by_contra hne
+    have hzero := le_antisymm (not_lt.1 hne) ((x 0).weights_nonneg a)
+    refine ha.ne' (tendsto_nhds_unique
+      (((StdSimplex.continuous_weights_apply ℝ a).tendsto z).comp hlim) ?_)
+    exact tendsto_const_nhds.congr fun n => (h.weights_eq_zero hG hzero (hT₀ _)).symm
+  -- The relative entropy of this state also decreases, and it is close to zero at these times.
+  refine ⟨z, hzZ, (nhds_basis_weights z).tendsto_right_iff.mpr fun δ hδ => ?_⟩
+  have hent : Tendsto (fun n => relEntropy z (x (T (φ n)))) atTop (𝓝 0) := by
+    have h₁ := (continuousAt_relEntropy (p := z) fun _ => id).tendsto.comp hlim
+    rwa [relEntropy_self] at h₁
+  obtain ⟨n, hn⟩ := (hent.eventually_lt_const (show 0 < δ ^ 2 / 4 by positivity)).exists
+  filter_upwards [eventually_ge_atTop (T (φ n))] with t ht a
+  have ht₀ := (hT₀ _).trans ht
+  have h₁ : relEntropy z (x t) ≤ relEntropy z (x (T (φ n))) := hanti hzZ hz (hT₀ _) ht₀ ht
+  rw [abs_sub_comm]
+  exact abs_lt_of_sq_lt_sq (by linarith [sq_weights_sub_le_relEntropy (hpos hz t ht₀) a]) hδ.le
+
 /-- Suppose that a path stays in a closed set in which `p` earns more than the average payoff in
 every other state. Then the path converges to `p`. -/
 private theorem tendsto_of_forall_mem [Finite A] (hG : ∀ a, Continuous fun x => G.payoff x a)
@@ -44,74 +127,21 @@ private theorem tendsto_of_forall_mem [Finite A] (hG : ∀ a, Continuous fun x =
     {S : Set (StdSimplex ℝ A)} (hS : IsClosed S) (hxS : ∀ t, 0 ≤ t → x t ∈ S)
     (hpS : ∀ y ∈ S, y ≠ p → G.groupPayoff y y < G.groupPayoff p y) :
     Tendsto x atTop (𝓝 p) := by
-  let := Fintype.ofFinite A
-  have hpos (t : ℝ) (ht : 0 ≤ t) (a : A) (ha : 0 < p.weights a) : 0 < (x t).weights a :=
-    h.weights_pos hG (hp a ha) ht
-  have hle (y : StdSimplex ℝ A) (hy : y ∈ S) : G.groupPayoff y y ≤ G.groupPayoff p y := by
-    by_cases hyp : y = p
-    · rw [hyp]
-    · exact (hpS y hy hyp).le
-  have hanti : AntitoneOn (fun t => relEntropy p (x t)) (Ici 0) := by
-    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
-      (f' := fun t => G.groupPayoff (x t) (x t) - G.groupPayoff p (x t))
-      (fun t ht => (h.hasDerivWithinAt_relEntropy ht (hpos t ht)).continuousWithinAt)
-      (fun t ht => ?_) fun t ht => ?_
-    all_goals rw [interior_Ici] at ht
-    · rw [interior_Ici]
-      exact (h.hasDerivWithinAt_relEntropy ht.le (hpos t ht.le)).mono Ioi_subset_Ici_self
-    · exact sub_nonpos.mpr (hle _ (hxS t ht.le))
-  -- The relative entropy falls below every `e > 0`.
-  have hsmall (e : ℝ) (he : 0 < e) : ∃ T, 0 ≤ T ∧ relEntropy p (x T) < e := by
-    by_contra! hge
-    -- Then the path stays away from `p`, where `p` earns at least `c > 0` more than the average.
-    have hev : ∀ᶠ y in 𝓝 p, relEntropy p y < e :=
-      (continuousAt_relEntropy fun _ => id).eventually_lt continuousAt_const (by simpa using he)
-    obtain ⟨U, hU, hUo, hpU⟩ := eventually_nhds_iff.mp hev
-    have hxU (t : ℝ) (ht : 0 ≤ t) : x t ∈ S ∩ Uᶜ :=
-      ⟨hxS t ht, fun hxt => absurd (hU _ hxt) (not_lt.mpr (hge t ht))⟩
-    have hcont : Continuous fun y => G.groupPayoff p y - G.groupPayoff y y := by
-      have hsum (y : StdSimplex ℝ A) : G.groupPayoff p y - G.groupPayoff y y =
-          ∑ a, p.weights a * (G.payoff y a - G.groupPayoff y y) := by
-        simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, StdSimplex.total_of_fintype,
-          one_mul, ← groupPayoff_eq_sum]
-      simp only [hsum]
-      exact continuous_finsetSum _ fun a _ =>
-        continuous_const.mul (continuous_payoff_sub_groupPayoff hG a)
-    obtain ⟨y₀, hy₀, hmin⟩ := (hS.inter hUo.isClosed_compl).isCompact.exists_isMinOn
-      ⟨x 0, hxU 0 le_rfl⟩ hcont.continuousOn
-    let c := G.groupPayoff p y₀ - G.groupPayoff y₀ y₀
-    have hc : 0 < c := sub_pos.mpr (hpS y₀ hy₀.1 fun hy => hy₀.2 (hy ▸ hpU))
-    -- So the relative entropy decreases at least at the rate `c`, and becomes negative.
-    have hanti' : AntitoneOn (fun t => relEntropy p (x t) + c * t) (Ici 0) := by
-      have hd (t : ℝ) (ht : 0 ≤ t) := (h.hasDerivWithinAt_relEntropy ht (hpos t ht)).add
-        ((hasDerivAt_id t).const_mul c).hasDerivWithinAt
-      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
-        (f' := fun t => G.groupPayoff (x t) (x t) - G.groupPayoff p (x t) + c * 1)
-        (fun t ht => (hd t ht).continuousWithinAt) (fun t ht => ?_) fun t ht => ?_
-      all_goals rw [interior_Ici] at ht
-      · rw [interior_Ici]
-        exact (hd t ht.le).mono Ioi_subset_Ici_self
-      · have : c ≤ G.groupPayoff p (x t) - G.groupPayoff (x t) (x t) := hmin (hxU t ht.le)
-        linarith
-    let T := relEntropy p (x 0) / c
-    have hT : 0 ≤ T := div_nonneg (relEntropy_nonneg (hpos 0 le_rfl)) hc.le
-    have h₁ : relEntropy p (x T) + c * T ≤ relEntropy p (x 0) + c * 0 :=
-      hanti' self_mem_Ici hT hT
-    have h₂ : c * T = relEntropy p (x 0) := mul_div_cancel₀ _ hc.ne'
-    linarith [hge T hT]
-  refine (nhds_basis_weights p).tendsto_right_iff.mpr fun δ hδ => ?_
-  obtain ⟨T, hT, hlt⟩ := hsmall (δ ^ 2 / 4) (by positivity)
-  filter_upwards [eventually_ge_atTop T] with t ht a
-  have ht₀ := hT.trans ht
-  have h₁ : relEntropy p (x t) ≤ relEntropy p (x T) := hanti hT ht₀ ht
-  rw [abs_sub_comm]
-  exact abs_lt_of_sq_lt_sq (by linarith [sq_weights_sub_le_relEntropy (hpos t ht₀) a]) hδ.le
+  obtain ⟨z, rfl, hz⟩ := h.exists_tendsto_of_forall_mem hG (Z := {p}) rfl hp hS hxS
+    (fun z hz y hy => by
+      rw [mem_singleton_iff.1 hz]
+      by_cases hyp : y = p
+      · rw [hyp]
+      · exact (hpS y hy hyp).le)
+    fun y hy heq => by_contra fun hyp => (hpS y hy hyp).ne heq
+  exact hz
 
 /-- Suppose that `p` earns at least the average payoff in every state at distance less than `δ`. If
 the relative entropy is small at time `0`, then the path stays at distance less than `δ`. -/
-private theorem abs_sub_lt_of_relEntropy_lt [Fintype A] (hG : ∀ a, Continuous fun x => G.payoff x a)
-    (h : G.IsReplicatorSolution x) (hp : ∀ a, 0 < p.weights a → 0 < (x 0).weights a) {δ : ℝ}
-    (hδ : 0 < δ) (hpδ : ∀ y : StdSimplex ℝ A, (∀ a, |y.weights a - p.weights a| < δ) →
+theorem IsReplicatorSolution.abs_weights_sub_lt_of_relEntropy_lt [Fintype A]
+    (hG : ∀ a, Continuous fun x => G.payoff x a) (h : G.IsReplicatorSolution x)
+    (hp : ∀ a, 0 < p.weights a → 0 < (x 0).weights a) {δ : ℝ} (hδ : 0 < δ)
+    (hpδ : ∀ y : StdSimplex ℝ A, (∀ a, |y.weights a - p.weights a| < δ) →
       G.groupPayoff y y ≤ G.groupPayoff p y)
     (h₀ : relEntropy p (x 0) < δ ^ 2 / 4) {t : ℝ} (ht : 0 ≤ t) (a : A) :
     |(x t).weights a - p.weights a| < δ := by
@@ -167,14 +197,6 @@ theorem IsStrictlyContractive.exists_forall_tendsto [Nonempty A] (h : G.IsStrict
   exact ⟨p, hp, fun x hx hx₀ => (h.isGloballyEvolutionarilyStable hp).tendsto hG hx
     fun a _ => hx₀ a⟩
 
-private theorem eventually_weights_pos (p : StdSimplex ℝ A) :
-    ∀ᶠ y in 𝓝 p, ∀ a, 0 < p.weights a → 0 < y.weights a := by
-  refine eventually_all.mpr fun a => ?_
-  by_cases ha : 0 < p.weights a
-  · exact ((StdSimplex.continuous_weights_apply ℝ a).continuousAt.eventually_const_lt ha).mono
-      fun _ hy _ => hy
-  · exact Eventually.of_forall fun _ h => absurd h ha
-
 /-- Paths of the replicator dynamics that start close to an evolutionarily stable state stay close
 to it.
 
@@ -189,9 +211,10 @@ theorem IsEvolutionarilyStable.eventually_forall_mem (hp : G.IsEvolutionarilySta
   have hev : ∀ᶠ y in 𝓝 p, relEntropy p y < δ ^ 2 / 4 :=
     (continuousAt_relEntropy fun _ => id).eventually_lt continuousAt_const
       (by rw [relEntropy_self]; positivity)
-  filter_upwards [hev, eventually_weights_pos p] with y hy hpos x h hx t ht
+  filter_upwards [hev, eventually_forall_weights_pos p] with y hy hpos x h hx t ht
   subst hx
-  refine (hsub (abs_sub_lt_of_relEntropy_lt hG h hpos hδ (fun y hy => ?_) hy ht)).2
+  refine (hsub (h.abs_weights_sub_lt_of_relEntropy_lt hG hpos hδ (fun y hy => ?_) hy
+    ht)).2
   by_cases hyp : y = p
   · rw [hyp]
   · exact ((hsub hy).1 hyp).le
@@ -214,7 +237,8 @@ theorem IsEvolutionarilyStable.eventually_tendsto (hp : G.IsEvolutionarilyStable
       ((StdSimplex.continuous_weights_apply ℝ a).sub continuous_const).abs continuous_const
   have hSp : S ∈ 𝓝 p := (nhds_basis_weights p).mem_iff.mpr
     ⟨δ / 2, half_pos hδ, fun y hy a => (hy a).le⟩
-  filter_upwards [hp.eventually_forall_mem hG hSp, eventually_weights_pos p] with y hy hpos x h hx
+  filter_upwards [hp.eventually_forall_mem hG hSp, eventually_forall_weights_pos p]
+    with y hy hpos x h hx
   subst hx
   exact tendsto_of_forall_mem hG h hpos hS (hy x h rfl) fun y hy =>
     hsub fun a => (hy a).trans_lt (half_lt_self hδ)

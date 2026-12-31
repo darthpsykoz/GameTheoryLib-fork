@@ -346,6 +346,17 @@ example (K : ℝ) : ¬ RootPayoffs.game.IsLipschitz K := fun h =>
 
 end RootPayoffs
 
+section StableWithoutBarrier
+
+-- A state can attract all paths that use all actions without being evolutionarily stable.
+example : ∃ (u : Fin 3 → Fin 3 → ℝ) (p : StdSimplex ℝ (Fin 3)),
+    (∀ x, (matching u).IsReplicatorSolution x → (∀ a, 0 < (x 0).weights a) →
+      Tendsto x atTop (𝓝 p)) ∧ ¬ (matching u).IsEvolutionarilyStable p :=
+  ⟨_, _, fun _ hx h₀ => StableWithoutBarrier.tendsto_state hx h₀, fun h =>
+    StableWithoutBarrier.not_resistsMutants (isEvolutionarilyStable_matching_iff.1 h)⟩
+
+end StableWithoutBarrier
+
 section TwoRounds
 
 -- The action `1` is not dominated in the whole game, but its share still converges to zero.

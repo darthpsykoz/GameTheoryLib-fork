@@ -17,6 +17,7 @@ public import GameTheoryLib.Examples.Population.PowerCapture
 public import GameTheoryLib.Examples.Population.PowerClasses
 public import GameTheoryLib.Examples.Population.RockPaperScissors
 public import GameTheoryLib.Examples.Population.RootPayoffs
+public import GameTheoryLib.Examples.Population.StableWithoutBarrier
 public import GameTheoryLib.Examples.Population.TwoRounds
 
 /-!

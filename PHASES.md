@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9Z | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9Z, 9AA | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4117,6 +4117,22 @@ Let agents meet at random. A state is *regular* if it uses all best replies to i
   (`PopulationGame.ResistsMutants.isStrictlyPerfectEquilibrium`, `PopulationGame.ResistsMutants.isProperEquilibrium`).
 
 **Plan & Read.** [Implementation plan](plans/9.md#9z-small-changes-and-small-mistakes). `[HaSe94]` §3.4 (historical: `[Oka81]`).
+
+### 9AA Agents with mixed strategies
+
+Agents can also use mixed strategies. Let there be finitely many types, and let all agents of a type use the same mixed strategy. The shares of the types follow the replicator dynamics.
+
+- [x] **[Stability](GameTheoryLib/Population/MixedTypes.lean).** Let a state resist all mutants. If the mean strategy of the population starts close to this state, then it stays close to it
+  (`PopulationGame.ResistsMutants.eventually_forall_mean_mem`). The shares of the types converge, and the mean strategy converges to the state
+  (`PopulationGame.ResistsMutants.eventually_exists_tendsto`).
+- [x] **[Converse](GameTheoryLib/Population/MixedTypes.lean).** If the mean strategy converges to the state for all finite sets of types, then the state resists all mutants
+  (`PopulationGame.resistsMutants_iff_forall_attracts`).
+- [x] **[Other columns](GameTheoryLib/Population/ScaledColumns.lean).** Multiply the columns of a game by positive numbers. If a state is globally evolutionarily stable, then a state with other shares
+  attracts all paths of the new game that use all its actions (`PopulationGame.tendsto_scaledColumns`).
+- [x] **[Only pure actions](GameTheoryLib/Examples/Population/StableWithoutBarrier.lean).** In a variant of rock, paper, scissors, one state attracts all paths that use all actions
+  (`StableWithoutBarrier.tendsto_state`). But it does not resist all mutants (`StableWithoutBarrier.not_resistsMutants`). So agents with mixed strategies are necessary for the converse.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9aa-agents-with-mixed-strategies). `[HaSe94]` §5.1.
 
 ---
 

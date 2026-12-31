@@ -11,6 +11,7 @@ and \leanmod{GameTheoryLib.Population.Stability} contains the notions of stabili
 \leanmod{GameTheoryLib.Population.Contractive}. The replicator dynamics are in
 \leanmod{GameTheoryLib.Population.Replicator}, \leanmod{GameTheoryLib.Population.Existence},
 \leanmod{GameTheoryLib.Population.Dominance} and \leanmod{GameTheoryLib.Population.Convergence}.
+Agents with mixed strategies are in \leanmod{GameTheoryLib.Population.MixedTypes}.
 Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of the payoffs are in
 \leanmod{GameTheoryLib.Population.Essential} and \leanmod{GameTheoryLib.Population.RegularRefinements}, and conflicts with roles are in
 \leanmod{GameTheoryLib.Population.Roles}.
@@ -1550,4 +1551,51 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   \leanok
   \uses{lem:quadratic-growth, thm:revision-rules}
   In one round, the shares change by the drift in continuous time, divided by a positive number. This gives the first part. In the second part, the limit $z$ is a rest point. If $F_a(z) > \bar F(z)$, then the share of $a$ grows from some round on, so $z_a > 0$. But $z$ is a rest point, so $F_a(z) = \bar F(z)$. The third part is Lemma~\ref{lem:quadratic-growth} for the matrix $\kappa + u$. The average payoffs converge, so a limit point and its next state have the same average payoff.
+\end{proof}
+
+\section{Agents with mixed strategies}
+
+\begin{definition}[Types with mixed strategies]
+  \label{def:mixed-types}
+  \lean{GameTheoryLib.PopulationGame.mixedTypes, GameTheoryLib.PopulationGame.payoff_mixedTypes, GameTheoryLib.PopulationGame.groupPayoff_mixedTypes}
+  \leanok
+  \uses{def:population-game, thm:population-matching}
+  Let two agents meet at random, with the payoffs $u(a, b)$. There are finitely many \emph{types}, and all agents of the type $i$ use the mixed strategy $r_i$. For the shares $x$ of the types, the \emph{mean strategy} is $q_x = \sum_i x_i r_i$. The type $i$ earns the payoff of $r_i$ against $q_x$~\cite[(19) and~(20)]{HammersteinSelten1994}.
+\end{definition}
+
+\begin{theorem}[Evolutionary stability means attraction for all sets of types]
+  \label{thm:mixed-types}
+  \lean{GameTheoryLib.PopulationGame.IsReplicatorSolution.exists_tendsto_of_forall_mem, GameTheoryLib.PopulationGame.IsReplicatorSolution.abs_weights_sub_lt_of_relEntropy_lt, GameTheoryLib.PopulationGame.continuous_iConvexComb_types, GameTheoryLib.PopulationGame.ResistsMutants.eventually_forall_mean_mem, GameTheoryLib.PopulationGame.ResistsMutants.eventually_exists_tendsto, GameTheoryLib.PopulationGame.resistsMutants_iff_forall_attracts}
+  \leanok
+  \uses{def:mixed-types, def:replicator, def:evolutionary-stability}
+  Let there be finitely many actions, and let the types follow the replicator dynamics.
+  \begin{enumerate}
+    \item Let $p$ resist all mutants. For all finite sets of types, if the mean strategy starts close to $p$, then it stays close to $p$. The shares of the types converge, and the mean strategy converges to $p$.
+    \item Conversely, suppose that for each finite set of types with $p$ as a mixture, the mean strategy converges to $p$ if it starts close to $p$. Then $p$ resists all mutants~\cite[Result~10]{HammersteinSelten1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ess-matching, thm:replicator-convergence, thm:replicator-exists}
+  Let $Z$ be the set of the states $z$ with $q_z = p$. By compactness, if $q_x$ is close to $p$, then $x$ is close to a state $z \in Z$ that only uses types of $x$, and the relative entropy of $z$ with respect to $x$ is small. It falls along the path as long as $q_x$ is close to $p$, because $z$ earns at least the average payoff. So the path stays close to $z$. The advantage of $z$ is not above a positive number forever, so a sequence of states on the path converges to a state $z' \in Z$. The relative entropy of $z'$ also falls. So the whole path converges to $z'$.
+
+  Conversely, let $q$ be a strategy that can enter the population. Take the two types $p$ and $q$. If the share of $q$ is positive and small, then it does not fall. So it does not converge to zero.
+\end{proof}
+
+\begin{theorem}[Attraction without evolutionary stability]
+  \label{thm:scaled-columns}
+  \lean{GameTheoryLib.PopulationGame.rescale, GameTheoryLib.PopulationGame.weights_rescale, GameTheoryLib.PopulationGame.weights_rescale_pos_iff, GameTheoryLib.PopulationGame.rescale_inv_rescale, GameTheoryLib.PopulationGame.continuous_rescale, GameTheoryLib.PopulationGame.tendsto_scaledColumns, GameTheoryLib.PopulationGame.eventually_forall_mem_scaledColumns, GameTheoryLib.Examples.StableWithoutBarrier.isNashEquilibrium_state, GameTheoryLib.Examples.StableWithoutBarrier.tendsto_state, GameTheoryLib.Examples.StableWithoutBarrier.eventually_forall_mem, GameTheoryLib.Examples.StableWithoutBarrier.not_resistsMutants, GameTheoryLib.Examples.StableWithoutBarrier.exists_not_attracts}
+  \leanok
+  \uses{def:replicator, def:evolutionary-stability, thm:population-matching, thm:mixed-types}
+  \begin{enumerate}
+    \item Let $d_a > 0$ for each of finitely many actions $a$. Let the state with the shares $d_a p_a / \sum_b d_b p_b$ be globally evolutionarily stable for random matching with the payoffs $u(a, b)$. Now take the payoffs $u(a, b) d_b$. Then $p$ attracts all paths of the replicator dynamics that use all actions of $p$, and paths that start close to $p$ stay close to $p$.
+    \item For the payoffs $(0, -1, 6)$, $(2, 0, -3)$ and $(-1, 2, 0)$ in the three rows, the state $p = (\frac{3}{7}, \frac{3}{7}, \frac{1}{7})$ is a Nash equilibrium. It attracts all paths that use all actions, and paths that start close to $p$ stay close to $p$. But it does not resist all mutants. So $p$ does not attract the mean strategies for all sets of types.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:replicator-convergence, thm:haigh-test}
+  The shares $y_a = d_a x_a / \sum_b d_b x_b$ follow the replicator dynamics for $u$, multiplied by the number $\sum_b d_b x_b > 0$. This is a population game in which the same states are globally evolutionarily stable. Use Theorem~\ref{thm:replicator-convergence} for $y$. In the second part, $d = (1, 1, 3)$, and $u$ is the game of rock, paper, scissors, where a win is worth $2$ and a loss costs $1$. There, the state with equal shares is globally evolutionarily stable. The vector $z = (0, 1, -1)$ shows that $p$ does not pass Haigh's test.
 \end{proof}

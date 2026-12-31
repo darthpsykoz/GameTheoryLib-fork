@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8W | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8X | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10H | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2597,6 +2597,20 @@ and Remark 18.59 (historical: `[KS87]`, `[Owe72]`, `[Web88]`).
 different amounts. The Banzhaf value of the majority game does not come from a random order.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8w-probabilistic-values). `[MoSa02]` §§3, 4 and 6 (historical: `[DNW81]`, `[Web88]`).
+
+### 8X Players in unions
+
+- [x] **The Owen value.** Players in [unions](GameTheoryLib/Coalitional/OwenValue.lean) enter together. The Owen value is the expected
+  marginal contribution for a random order of the unions and of their members (`owenValue_eq_sum_marginalVector`).
+- [x] **Axioms.** The Owen value is the only rule with five properties (`satisfiesOwenAxioms_iff`). Two of them are about symmetry, one for
+  the members of a union and one for the unions.
+- [x] **Links to other values.** Each union receives its Shapley value in the game between the unions (`sum_owenValue_eq_shapleyValue`).
+  In a convex game, the Owen value is in the core for all unions (`IsConvex.owenValue_mem_core`).
+
+**Example.** A union of [two allies](GameTheoryLib/Examples/Coalitional/TwoAllies.lean) gains in the majority game, but loses if the unit
+needs all three players.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8x-players-in-unions). `[Win02]` §7 (historical: `[Owe77]`).
 
 ---
 

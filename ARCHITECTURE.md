@@ -498,6 +498,7 @@ GameTheoryLib/
 │   ├── MultilinearExtension.lean         the expected worth of a random coalition
 │   ├── WeightedShapley.lean              weighted Shapley values & the theorem of Kalai and Samet
 │   ├── ProbabilisticValue.lean           expected contributions, Weber's theorem & semivalues
+│   ├── OwenValue.lean                    the Shapley value for players in unions
 │   ├── VotingGame.lean                   winning coalitions, vetoes & power indices
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
@@ -756,6 +757,7 @@ Active module flow:
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley
   Coalitional/{WeberSet, WeightedShapley} ──► Coalitional/ProbabilisticValue
+  Coalitional/WeberSet ──► Coalitional/OwenValue
   Coalitional/Convex ──► Coalitional/CoalitionStructure
   Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet
   Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms

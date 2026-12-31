@@ -302,6 +302,18 @@ example : ![2, 0, 0] ∈ TollRoad.roads.game.core ∧ ![1, 1, 0] ∈ TollRoad.ro
 
 end TollRoad
 
+section TwoAllies
+
+open CoalitionalGame
+
+-- The game between the union and player `2` gives the whole unit to the union.
+example : (unionGame TwoAllies.union (Majority.game : CoalitionalGame (Fin 3) ℚ)).shapleyValue 0 =
+    1 := by
+  rw [← sum_owenValue_eq_shapleyValue, TwoAllies.owenValue_majority]
+  decide +kernel
+
+end TwoAllies
+
 section TwoCelebrities
 
 -- The bargaining set can be a single vector while the core is empty.

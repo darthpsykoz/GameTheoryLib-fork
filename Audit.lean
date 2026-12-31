@@ -2193,8 +2193,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff_eq_single
 #print axioms GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_mixedExtension_iff
 #print axioms GameTheoryLib.Examples.PowerCapture.expectedPayoff_eq_zero
-#print axioms GameTheoryLib.Examples.PowerCapture.isStrictlyContractive_matching
+#print axioms GameTheoryLib.Examples.PowerCapture.isStrictlyContractive_population
 #print axioms GameTheoryLib.Examples.PowerCapture.exists_forall_tendsto
+#print axioms GameTheoryLib.MathlibExtras.lt_quadratic_growth
+#print axioms GameTheoryLib.PopulationGame.replicatorStep_eq_iff
+#print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_of_tendsto_iterate
+#print axioms GameTheoryLib.PopulationGame.groupPayoff_lt_replicatorStep
+#print axioms GameTheoryLib.PopulationGame.replicatorStep_eq_of_mapClusterPt
+#print axioms GameTheoryLib.PopulationGame.excessStep_eq_iff
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own_bestResponse
 #print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule

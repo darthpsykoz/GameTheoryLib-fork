@@ -261,6 +261,12 @@ example {x : StdSimplex ℝ (Fin 2)} (h : (population 1 0).IsNashEquilibrium x) 
     x.weights 0 = 0 := by
   simp [(isNashEquilibrium_zero_iff_eq_single one_ne_zero).1 h]
 
+-- Four mobiles learn the equilibrium with the replicator dynamics, for all costs.
+example (c : Fin 3 → ℝ) : ∃ p, ∀ x, (population 3 c).IsReplicatorSolution x →
+    (∀ a, 0 < (x 0).weights a) → Tendsto x atTop (𝓝 p) := by
+  obtain ⟨p, _, _, h⟩ := exists_forall_tendsto (k := 3) (by norm_num) c
+  exact ⟨p, h⟩
+
 end PowerCapture
 
 section PowerClasses

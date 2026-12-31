@@ -1461,19 +1461,57 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 
 \begin{theorem}[Power levels in equilibrium]
   \label{thm:power-capture}
-  \lean{GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff, GameTheoryLib.Examples.PowerCapture.not_isNashEquilibrium, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_iff, GameTheoryLib.Examples.PowerCapture.groupPayoff_eq_zero, GameTheoryLib.Examples.PowerCapture.existsUnique_isNashEquilibrium, GameTheoryLib.Examples.PowerCapture.below_eq_rpow, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff_eq_single, GameTheoryLib.Examples.PowerCapture.expectedPayoff_deviate, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_mixedExtension_iff, GameTheoryLib.Examples.PowerCapture.expectedPayoff_eq_zero, GameTheoryLib.Examples.PowerCapture.isStrictlyContractive_matching, GameTheoryLib.Examples.PowerCapture.exists_forall_tendsto}
+  \lean{GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff, GameTheoryLib.Examples.PowerCapture.not_isNashEquilibrium, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_iff, GameTheoryLib.Examples.PowerCapture.groupPayoff_eq_zero, GameTheoryLib.Examples.PowerCapture.existsUnique_isNashEquilibrium, GameTheoryLib.Examples.PowerCapture.below_eq_rpow, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff_eq_single, GameTheoryLib.Examples.PowerCapture.expectedPayoff_deviate, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_mixedExtension_iff, GameTheoryLib.Examples.PowerCapture.expectedPayoff_eq_zero, GameTheoryLib.Examples.PowerCapture.isStrictlyContractive_population, GameTheoryLib.Examples.PowerCapture.exists_forall_tendsto}
   \leanok
   \uses{def:power-capture, def:nash-eq, def:strategic-mixed-extension, thm:contractive-games, thm:replicator-convergence}
   Let there be $k + 1 \ge 2$ mobiles.
   \begin{enumerate}
     \item Let $c = 0$. A pure profile is a Nash equilibrium if and only if a mobile uses the level $n$. If all mobiles use the same mixed strategy, then this is an equilibrium if and only if all use the level $n$.
     \item Let $c$ grow strictly, with $c(0) = 0$ and $c(n) < 1$. If $n \ge 2$, then there is no pure equilibrium. A mixed strategy that all mobiles use is an equilibrium if and only if $X_a^k = c(a)$ for each level $a$. There is exactly one such strategy, and the expected payoff of each mobile is zero.
-    \item Let two mobiles meet at random, with any costs. Then there is exactly one equilibrium state. It is globally evolutionarily stable, and all paths of the replicator dynamics that use all levels at the start converge to it.
+    \item Let the mobiles meet at random in a large population, with any $k \ge 1$ and any costs. Then there is exactly one equilibrium state. It is globally evolutionarily stable, and all paths of the replicator dynamics that use all levels at the start converge to it.
   \end{enumerate}
 \end{theorem}
 
 \begin{proof}
   \leanok
   \uses{thm:contractive-games, thm:replicator-convergence}
-  In the second part, take a mixed equilibrium. If a level $a$ is not in use but a higher one is, then the lowest such level wins as often as $a$ and costs more. So the levels in use are $0, \dots, m$, and the payoff is zero, as for the level $0$. If $m < n$, then the level $m + 1$ gives $1 - c(m + 1) > 0$. So all levels are in use and give zero. For the third part, let $d$ be the difference of two states. Since $\sum_a d_a = 0$, we have $\sum_a d_a \sum_{b < a} d_b = -\frac{1}{2} \sum_a d_a^2$. So the game is strictly contractive.
+  In the second part, take a mixed equilibrium. If a level $a$ is not in use but a higher one is, then the lowest such level wins as often as $a$ and costs more. So the levels in use are $0, \dots, m$, and the payoff is zero, as for the level $0$. If $m < n$, then the level $m + 1$ gives $1 - c(m + 1) > 0$. So all levels are in use and give zero. For the third part, let $P_a$ and $X_a$ belong to two states, and let $D_a = P_a - X_a$. Then $P_a^k - X_a^k = h_a D_a$, where $h_a \ge 0$ does not fall with $a$. Since $D$ is zero at both ends, $\sum_a (D_{a + 1} - D_a) h_a D_a = -\frac{1}{2} \sum_a h_a (D_{a + 1} - D_a)^2 - \frac{1}{2} \sum_a (h_{a + 1} - h_a) D_{a + 1}^2$. This is negative for different states, so the game is strictly contractive.
+\end{proof}
+
+\begin{lemma}[A quadratic form grows]
+  \label{lem:quadratic-growth}
+  \lean{GameTheoryLib.MathlibExtras.le_quadratic_growth, GameTheoryLib.MathlibExtras.lt_quadratic_growth}
+  \leanok
+  Let $M$ be a symmetric matrix with nonnegative entries, and let $x$ be a law. Let $F = M x$ have positive entries, and let $m = x \cdot M x$. For the weights $y_a = x_a F_a / m$, we have $y \cdot M y \ge m$. If $F_a \ne m$ for some $a$ with $x_a \ne 0$, then $y \cdot M y > m$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $r_a = F_a / m$. Use $r_a r_b \ge 1 + \log r_a + \log r_b$ in the sum $y \cdot M y = \sum_{a, b} M_{ab} x_a x_b r_a r_b$. By symmetry, it is at least $m + 2 m \sum_a x_a r_a \log r_a$. Now $r \log r \ge r - 1$, with equality only for $r = 1$, and $\sum_a x_a (r_a - 1) = 0$.
+\end{proof}
+
+\begin{definition}[Dynamics in rounds]
+  \label{def:dynamics-in-rounds}
+  \lean{GameTheoryLib.PopulationGame.replicatorStep, GameTheoryLib.PopulationGame.weights_replicatorStep_sub, GameTheoryLib.PopulationGame.excessStep, GameTheoryLib.PopulationGame.weights_excessStep_sub}
+  \leanok
+  \uses{def:population-game, def:revision-rule}
+  Let there be finitely many actions, and let $\bar F(x) = x \cdot F(x)$. Let $\kappa + F_a(x) > 0$ for all $a$ and $x$. One round of the \emph{replicator dynamics} changes the shares to $x_a (\kappa + F_a(x)) / (\kappa + \bar F(x))$~\cite[(3.62)]{LasaulceTembine2011}. For $\kappa > 0$, one round of the \emph{Brown--von Neumann--Nash dynamics} changes the shares to $(\kappa x_a + g_a) / (\kappa + \sum_b g_b)$ with $g_a = \max(0, F_a(x) - \bar F(x))$~\cite[(3.60)]{LasaulceTembine2011}.
+\end{definition}
+
+\begin{theorem}[Rest points and limits in rounds]
+  \label{thm:dynamics-in-rounds}
+  \lean{GameTheoryLib.PopulationGame.replicatorStep_eq_iff, GameTheoryLib.PopulationGame.IsNashEquilibrium.replicatorStep_eq, GameTheoryLib.PopulationGame.isNashEquilibrium_of_tendsto_iterate, GameTheoryLib.PopulationGame.groupPayoff_le_replicatorStep, GameTheoryLib.PopulationGame.groupPayoff_lt_replicatorStep, GameTheoryLib.PopulationGame.replicatorStep_eq_of_mapClusterPt, GameTheoryLib.PopulationGame.excessStep_eq_iff}
+  \leanok
+  \uses{def:dynamics-in-rounds, thm:population-matching}
+  \begin{enumerate}
+    \item A round of the replicator dynamics does not change $x$ if and only if the dynamics in continuous time rest at $x$. A round of the Brown--von Neumann--Nash dynamics does not change $x$ if and only if $x$ is a Nash equilibrium.
+    \item Let the payoffs be continuous, and let all actions be in use at the start. If the states of the replicator dynamics in rounds converge, then the limit is a Nash equilibrium.
+    \item Let two agents meet at random, with $u(a, b) = u(b, a)$ and $\kappa + u(a, b) > 0$. In each round of the replicator dynamics, the average payoff $\bar F$ grows, except if the state does not change. So the replicator dynamics rest at all limit points.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:quadratic-growth, thm:revision-rules}
+  In one round, the shares change by the drift in continuous time, divided by a positive number. This gives the first part. In the second part, the limit $z$ is a rest point. If $F_a(z) > \bar F(z)$, then the share of $a$ grows from some round on, so $z_a > 0$. But $z$ is a rest point, so $F_a(z) = \bar F(z)$. The third part is Lemma~\ref{lem:quadratic-growth} for the matrix $\kappa + u$. The average payoffs converge, so a limit point and its next state have the same average payoff.
 \end{proof}

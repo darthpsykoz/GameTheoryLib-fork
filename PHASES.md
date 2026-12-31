@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AX | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AY | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AU | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1395,6 +1395,20 @@ All users of 2AW send to the same receiver, and each one treats the others as no
   there are many equilibria. If the channel tells the matrices of all users apart, then the matrices converge to the only equilibrium.
 
 **Plan & Read.** [Implementation plan](plans/2AX.md). `[LT11]` §8.2.1.1.
+
+### 2AY Rules that lead almost always to a goal
+
+In 2R, only monotonic goals can be reached exactly. What if the goal only has to be reached with a probability close to one, and the outcome can be a lottery?
+
+- [x] **[Lotteries reveal preferences](GameTheoryLib/NormalForm/FavoriteLottery.lean).** For each utility, there is a favorite lottery. A player strictly prefers the own one to the favorite lottery of any player with other preferences
+  (`expectedUtility_favoriteLottery_lt`).
+- [x] **[Every goal, almost exactly](GameTheoryLib/NormalForm/VirtualImplementation.lean).** Let there be three or more players, let nobody be indifferent between all outcomes, and let no two players have the same preferences. Then for each goal and each
+  $ε > 0$, some rules with finitely many messages lead to the goal up to an error of $ε$. The players only have to remove strictly dominated messages again and again, and one profile is left. This is the theorem of Abreu and Matsushima
+  (`exists_mechanism_isDominanceSolvable`).
+
+**Example.** Three friends choose a [restaurant](GameTheoryLib/Examples/NormalForm/SecondChoice.lean), and the goal depends on the second choice of one friend. No rules reach this goal in every equilibrium, but some rules reach it almost always.
+
+**Plan & Read.** [Implementation plan](plans/2AY.md). `[Palf02]` §2.3 (historical: `[AM92]`).
 
 ---
 

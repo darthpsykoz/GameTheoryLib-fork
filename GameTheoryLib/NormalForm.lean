@@ -21,6 +21,7 @@ public import GameTheoryLib.NormalForm.EliminationOrder
 public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
 public import GameTheoryLib.NormalForm.Experiments
+public import GameTheoryLib.NormalForm.FavoriteLottery
 public import GameTheoryLib.NormalForm.HotellingLine
 public import GameTheoryLib.NormalForm.Implementation
 public import GameTheoryLib.NormalForm.Improvement
@@ -56,6 +57,7 @@ public import GameTheoryLib.NormalForm.TwoPlayer
 public import GameTheoryLib.NormalForm.Undominated
 public import GameTheoryLib.NormalForm.VariationalStability
 public import GameTheoryLib.NormalForm.VetoPower
+public import GameTheoryLib.NormalForm.VirtualImplementation
 public import GameTheoryLib.NormalForm.WeaklyAcyclic
 public import GameTheoryLib.NormalForm.ZeroSum
 

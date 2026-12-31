@@ -1823,6 +1823,12 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.MultipleAntennas.tendsto_covariance_fixed
 #print axioms GameTheoryLib.Examples.MultipleAntennas.tendsto_potential_budget
 
+-- Phase 2AY · Rules that lead almost always to a goal
+#print axioms GameTheoryLib.expectedUtility_favoriteLottery_lt
+#print axioms GameTheoryLib.exists_mechanism_isDominanceSolvable
+#print axioms GameTheoryLib.Examples.SecondChoice.not_implements
+#print axioms GameTheoryLib.Examples.SecondChoice.exists_mechanism
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

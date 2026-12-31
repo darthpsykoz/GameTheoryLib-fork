@@ -61,6 +61,7 @@ GameTheoryLib/
 ├── MathlibExtras.lean                  (umbrella)
 ├── MathlibExtras/                      general math with ZERO game semantics (staged for Mathlib; sorted)
 │   ├── AbsorbingChain.lean               random walks that end in a sink
+│   ├── AverageTracking.lean              sequences in which each object has a given frequency
 │   ├── Berge.lean                        Berge's maximum theorem
 │   ├── Brouwer.lean                      Brouwer's fixed-point theorem
 │   ├── ConcaveEnvelope.lean              concave envelopes & optimal splittings on the simplex
@@ -300,6 +301,10 @@ GameTheoryLib/
 │   │   ├── MixedIncentives.lean            restart after unsupported actions and the minmax bound
 │   │   ├── MixedBlock.lean                 compensation for realized payoffs during punishments
 │   │   └── MixedFolk.lean                  mixed-minmax folk theorem with a fixed punishment length
+│   ├── Finite.lean                     (umbrella)
+│   ├── Finite/                           a fixed number of rounds (Phase 10F)
+│   │   ├── Defs.lean                       average payoffs, plans with punishments & the minmax bound
+│   │   └── FolkTheorem.lean                folk theorem with rewards in the last rounds
 │   ├── IncompleteInformation.lean      (umbrella)
 │   ├── IncompleteInformation/            zero-sum play with one informed player (Phase 5H)
 │   │   ├── Defs.lean                       IncompleteInfoGame, average game & expected average cost
@@ -581,6 +586,8 @@ Active module flow:
   MathlibExtras/{SimplexTracking, ProductLaw} + Repeated/Discounted/PenalCodes
       ──► Repeated/Discounted/Convexification ──► PureMinmax ──► PureFolk
   MathlibExtras/CoordinateSeparation + Repeated/Discounted/PureFolk ──► NonEquivalentUtilities
+  Repeated/Discounted/{OneShot, PureMinmax} ──► Repeated/Finite/Defs
+  MathlibExtras/AverageTracking + Repeated/Finite/Defs ──► Repeated/Finite/FolkTheorem
   MathlibExtras/{DiscountedExpectation, DiscountedTrajectory, ProductLaw} + NormalForm/MixedStrategy
       + Repeated/Discounted/OneShot ──► Behavioral ──► BehavioralGeneration
   NormalForm/ZeroSum/Minimax + Repeated/Discounted/PureMinmax ──► MixedMinmax

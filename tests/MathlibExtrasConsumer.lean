@@ -23,6 +23,20 @@ example {n : ℕ} {P : Fin (n + 1) → Convexity.StdSimplex ℝ (Fin (n + 1))}
 
 end AbsorbingChain
 
+section AverageTracking
+
+-- Two objects with the weights `p` and `1 - p`: the first one can appear about `n * p` times.
+example {p : ℝ} (h₀ : 0 ≤ p) (h₁ : p ≤ 1) : ∃ k : ℕ → Bool, ∀ n : ℕ,
+    |∑ t ∈ Finset.range n, (if k t then 1 else 0 : ℝ) - n * p| ≤ 4 := by
+  obtain ⟨k, hk⟩ := exists_tracking_sequence (fun b : Bool => if b then p else 1 - p)
+    (fun b => by cases b <;> simp [h₀, h₁]) (by simp)
+  refine ⟨k, fun n => ?_⟩
+  have := hk (fun b => if b then 1 else 0) 1 (fun b => by cases b <;> simp) n
+  norm_num at this ⊢
+  exact this
+
+end AverageTracking
+
 section Berge
 
 -- The largest value of a continuous function on a fixed compact set depends continuously on `x`.

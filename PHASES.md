@@ -2552,6 +2552,19 @@ and 3.3, `[MSZ20]` ch. 13 and `[Fri71]` §§III–IV, VI–VII.
 **Plan & Read.** [Implementation and handoff notes](plans/10E2.md).
 `[MS06]` §§5.5 and 5.7, especially Propositions 5.7.3–5.7.5 and p. 199.
 
+### 10F Games with a fixed number of rounds
+
+- [x] Play the same game `T` times, with the average payoff. [In every equilibrium](GameTheoryLib/Repeated/Finite/Defs.lean),
+  each player gets at least the minmax value (`pureMinmax_le_payoff`). If no equilibrium of the stage game gives anybody
+  more than this, then every equilibrium plays an equilibrium of the stage game in each round (`isNashEquilibrium_play`).
+- [x] **The folk theorem for many rounds.** For each player, let the stage game have an equilibrium that is better than the
+  minmax value. If there are enough rounds, then [every feasible payoff that gives everybody at least the minmax value](GameTheoryLib/Repeated/Finite/FolkTheorem.lean)
+  is almost the payoff of an equilibrium (`folk`). One number of rounds is enough for all these payoffs.
+- [x] In the repeated prisoners' dilemma, [nobody ever cooperates](GameTheoryLib/Examples/Repeated/FixedHorizon.lean). In
+  the game of chicken, both players can get almost the payoff of full cooperation.
+
+**Plan & Read.** [Implementation plan](plans/10F.md). `[MSZ20]` §§13.3 and 13.4 (historical: `[BK85]`).
+
 ---
 
 ## Completion checks

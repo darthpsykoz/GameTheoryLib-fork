@@ -1283,6 +1283,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RootPayoffs.not_isEvolutionarilyStable_state
 #print axioms GameTheoryLib.Examples.TwoRounds.tendsto_two
 
+-- Phase 10F · Games with a fixed number of rounds
+#print axioms GameTheoryLib.MathlibExtras.exists_tracking_sequence
+#print axioms GameTheoryLib.FinitelyRepeated.isNashEquilibrium_plan
+#print axioms GameTheoryLib.FinitelyRepeated.pureMinmax_le_payoff
+#print axioms GameTheoryLib.FinitelyRepeated.isNashEquilibrium_play
+#print axioms GameTheoryLib.FinitelyRepeated.folk
+#print axioms GameTheoryLib.Examples.FixedHorizon.prisonersDilemma_play
+#print axioms GameTheoryLib.Examples.FixedHorizon.chicken_cooperation
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

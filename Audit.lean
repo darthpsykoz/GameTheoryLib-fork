@@ -610,6 +610,13 @@ run_cmd do
 #print axioms GameTheoryLib.ExtensiveGame.PerfectInformation.isSequentialEquilibrium_toBehavioral_iff
 #print axioms GameTheoryLib.ExtensiveGame.IsBehavioralNashEquilibrium.isSequentialEquilibrium
 
+-- Phase 6 · The value of information (6G)
+#print axioms GameTheoryLib.StrategicGame.GivesMoreStrategies.expectedPayoff_le_of_zeroSum
+#print axioms GameTheoryLib.ExtensiveGame.Splitting.payoff_ignore
+#print axioms GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.mixedMaxmin_le
+#print axioms GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.mixedMinmax_le
+#print axioms GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.payoff_le_of_zeroSum
+
 -- Phase 7 · Mean field games (7A–7G)
 #print axioms GameTheoryLib.MeanFieldGame.mem_feasibleFlows_iff
 #print axioms GameTheoryLib.MeanFieldGame.IsDecoupled.mem_flowSet_iff
@@ -1108,6 +1115,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.HiddenEntry.threat_eq_zero
 #print axioms GameTheoryLib.Examples.TwoButtons.exists_isSequentialEquilibrium_both
 #print axioms GameTheoryLib.Examples.TwoButtons.not_isPerfectEquilibrium
+#print axioms GameTheoryLib.Examples.UnwelcomeInformation.expectedPayoff_eq_five
+#print axioms GameTheoryLib.Examples.UnwelcomeInformation.expectedPayoff_informed_eq_one
 
 -- Headline worked examples · Information
 #print axioms GameTheoryLib.Examples.TeamEstimation.isTeamOptimal_iff

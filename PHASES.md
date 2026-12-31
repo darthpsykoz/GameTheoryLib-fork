@@ -18,7 +18,7 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3N | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E, 6F | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8S | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
@@ -1767,6 +1767,22 @@ Not pressing is part of a sequential equilibrium. But in a perfect equilibrium o
 
 **Plan & Read.** [Implementation notes](plans/6E.md#phase-6f) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
 [Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` §7.4.
+
+### 6G The value of information
+
+- [x] **Split the information sets of one player.** Then this player [knows more](GameTheoryLib/ExtensiveForm/AddedInformation.lean)
+  when they move, and can still ignore it (`Splitting.payoff_ignore`). So their maxmin and their minmax in mixed strategies do
+  not fall (`Splitting.OnlyFor.mixedMaxmin_le`, `Splitting.OnlyFor.mixedMinmax_le`).
+- [x] **Compare equilibria.** In a two-player zero-sum game, the equilibrium payoff of this player does not fall
+  (`Splitting.OnlyFor.payoff_le_of_zeroSum`). Both results only use that the player gets
+  [more strategies](GameTheoryLib/NormalForm/MoreStrategies.lean).
+
+**Example.** A seeker gets five units in every equilibrium if they do not see where the other player hides. If they
+[see it](GameTheoryLib/Examples/ExtensiveForm/UnwelcomeInformation.lean), then the other player does not hide any more, and the seeker
+gets one unit in every equilibrium.
+
+**Plan & Read.** [Implementation notes](plans/6G.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` §5.7.
 
 ---
 

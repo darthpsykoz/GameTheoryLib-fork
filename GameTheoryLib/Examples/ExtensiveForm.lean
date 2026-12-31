@@ -5,6 +5,7 @@ public import GameTheoryLib.Examples.ExtensiveForm.EntryDeterrence
 public import GameTheoryLib.Examples.ExtensiveForm.HiddenEntry
 public import GameTheoryLib.Examples.ExtensiveForm.ImperfectRecall
 public import GameTheoryLib.Examples.ExtensiveForm.TwoButtons
+public import GameTheoryLib.Examples.ExtensiveForm.UnwelcomeInformation
 
 /-!
 # Extensive-form game examples

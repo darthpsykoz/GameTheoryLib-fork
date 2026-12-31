@@ -25,6 +25,9 @@ and Osborne and Rubinstein~\cite[Chs.~6, 11]{OsborneRubinstein1994}:
         \leanmod{GameTheoryLib.ExtensiveForm.Sequential} defines beliefs and sequential equilibria.
         \leanmod{GameTheoryLib.ExtensiveForm.AgentForm} proves existence.
         \leanmod{GameTheoryLib.ExtensiveForm.SequentialSubgame} compares them with subgame-perfect and Nash equilibria.
+  \item \textbf{The value of information (Phase~6G):}
+        \leanmod{GameTheoryLib.ExtensiveForm.AddedInformation} splits information sets. This gives more strategies
+        to a player, and \leanmod{GameTheoryLib.NormalForm.MoreStrategies} studies the effect.
 \end{itemize}
 Players maximize expected terminal utility. In a zero-sum game, the second
 player's payoff is the cost minimized by the first player.
@@ -724,4 +727,71 @@ of player $i$ from $x$ on.
   \uses{thm:sequential-full-reach, thm:perfect-equilibrium}
   Both profiles are Nash equilibria and reach both information sets, so Theorem~\ref{thm:sequential-full-reach} applies. Not pressing is weakly dominated, so a perfect
   equilibrium does not use it.
+\end{proof}
+
+\section{The value of information}
+
+\begin{lemma}[More strategies for one player]
+  \label{lem:more-strategies}
+  \lean{GameTheoryLib.StrategicGame.mixedMaxmin, GameTheoryLib.StrategicGame.GivesMoreStrategies, GameTheoryLib.StrategicGame.GivesMoreStrategies.expectedPayoff_map, GameTheoryLib.StrategicGame.GivesMoreStrategies.mixedMinmax_le, GameTheoryLib.StrategicGame.GivesMoreStrategies.mixedMaxmin_le, GameTheoryLib.StrategicGame.GivesMoreStrategies.expectedPayoff_le_of_zeroSum}
+  \leanok
+  \uses{def:strategic-mixed-extension, def:nash-eq}
+  Let every strategy of a game $G$ have a copy in a game $G'$ with the same payoffs, and let all strategies of the players other than $i$ be copies.
+  \begin{enumerate}
+    \item If the strategy sets are finite and nonempty, then the maxmin and the minmax of player $i$ in mixed strategies are not lower in $G'$ than in $G$.
+    \item If $G$ is a two-player zero-sum game, then the payoff of player $i$ in a mixed equilibrium of $G'$ is not lower than in a mixed equilibrium
+          of $G$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  A copy of a mixed profile has the same expected payoffs, and every mixed strategy of the others in $G'$ is a copy. This gives part~(1). For part~(2), let
+  $\sigma$ and $\sigma'$ be equilibria of $G$ and $G'$, and let $\tau_j$ be a strategy with the copy $\sigma'_j$. Then player $i$ gets at least
+  $u_i(\sigma_i, \tau_j)$ in $\sigma'$. Since $G$ is a zero-sum game, this is at least $u_i(\sigma)$.
+\end{proof}
+
+\begin{definition}[Splitting information sets]
+  \label{def:splitting}
+  \lean{GameTheoryLib.InformationSets.split, GameTheoryLib.GameTree.merge, GameTheoryLib.ExtensiveGame.Splitting, GameTheoryLib.ExtensiveGame.Splitting.game, GameTheoryLib.ExtensiveGame.Splitting.OnlyFor, GameTheoryLib.ExtensiveGame.Splitting.ignore}
+  \leanok
+  \uses{def:extensive-game}
+  Split information sets of a game $\Gamma$ into parts with the same actions. The result is a game $\Gamma'$ in which the players know
+  more~\cite[\S5.7]{MaschlerSolanZamir2020}. A player \emph{ignores} the new information if they choose the same action in all parts of an information set of $\Gamma$.
+\end{definition}
+
+\begin{theorem}[The value of information]
+  \label{thm:value-of-information}
+  \lean{GameTheoryLib.GameTree.expectedPayoff_merge, GameTheoryLib.ExtensiveGame.Splitting.injective_ignore, GameTheoryLib.ExtensiveGame.Splitting.surjective_ignore, GameTheoryLib.ExtensiveGame.Splitting.payoff_ignore, GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.givesMoreStrategies, GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.mixedMaxmin_le, GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.mixedMinmax_le, GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.payoff_le_of_zeroSum}
+  \leanok
+  \uses{def:splitting, def:extensive-to-normal, def:extensive-mixed-outcome, lem:more-strategies}
+  Let only information sets of player $i$ be split.
+  \begin{enumerate}
+    \item The maxmin and the minmax of player $i$ in mixed strategies do not fall~\cite[Theorem~5.44]{MaschlerSolanZamir2020}.
+    \item If $\Gamma$ is a two-player zero-sum game, then the payoff of player $i$ in mixed equilibria does not fall. In~\cite[Theorem~5.45]{MaschlerSolanZamir2020},
+          this is stated for the value of the game.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A player who ignores the new information gets the same payoff as in $\Gamma$, by induction on the tree. A player without new information has no new strategies. So
+  Lemma~\ref{lem:more-strategies} applies.
+\end{proof}
+
+\begin{proposition}[Unwelcome information]
+  \label{prop:unwelcome-information}
+  \lean{GameTheoryLib.Examples.UnwelcomeInformation.game, GameTheoryLib.Examples.UnwelcomeInformation.informed, GameTheoryLib.Examples.UnwelcomeInformation.onlyFor_informed, GameTheoryLib.Examples.UnwelcomeInformation.expectedPayoff_eq_five, GameTheoryLib.Examples.UnwelcomeInformation.expectedPayoff_informed_eq_one, GameTheoryLib.Examples.UnwelcomeInformation.exists_isMixedNashEquilibrium}
+  \leanok
+  \uses{def:splitting, def:extensive-to-normal, def:extensive-mixed-outcome, def:strategic-mixed-extension}
+  A player hides on the left or on the right, or stays out. After hiding, a seeker chooses a side. The seeker gets $10$ if the side is right, and otherwise the hider gets $10$. If the
+  hider stays out, both get $1$. In every mixed equilibrium, both players get $5$. If the seeker sees the side, then both get $1$ in every mixed
+  equilibrium~\cite[Example~5.47]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-existence}
+  Without the information, the hider can get at least $5$, because one of the sides is found with probability at most $\frac12$. So the hider never stays out, and the payoffs add up to $10$. The seeker can also get at least
+  $5$. With the information, the seeker always finds the hider in equilibrium, so hiding pays nothing.
 \end{proof}

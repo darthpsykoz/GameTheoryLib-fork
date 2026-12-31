@@ -4,10 +4,12 @@ public import GameTheoryLib.Information.Bayesian.Correlated
 public import GameTheoryLib.Information.Bayesian.Defs
 public import GameTheoryLib.Information.Bayesian.Existence
 public import GameTheoryLib.Information.Bayesian.OneSided
+public import GameTheoryLib.Information.Bayesian.Subjective
 
 /-!
 # Bayesian games
 
 Games with incomplete information and a common prior: Nash and Bayesian equilibria, existence,
-correlated equilibria, and private information on one side.
+correlated equilibria, and private information on one side. Games without a common prior are reduced
+to this case.
 -/

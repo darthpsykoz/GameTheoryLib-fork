@@ -246,17 +246,19 @@ GameTheoryLib/
 ├── Information.lean                    (umbrella)
 ├── Information/                        information structures and decentralized decisions
 │   ├── Bayesian.lean                   (umbrella)
-│   ├── Bayesian/                         games with incomplete information (Phase 5L)
+│   ├── Bayesian/                         games with incomplete information (Phases 5L, 5Q)
 │   │   ├── Defs.lean                       BayesianGame, Bayesian equilibria & Harsanyi's equivalence
 │   │   ├── Existence.lean                  agent form & existence for finite games
 │   │   ├── Correlated.lean                 signals and recommendations as correlated equilibria
-│   │   └── OneSided.lean                   two players, only one of whom knows the state
+│   │   ├── OneSided.lean                   two players, only one of whom knows the state
+│   │   └── Subjective.lean                 beliefs without a common prior
 │   ├── Knowledge.lean                  (umbrella)
-│   ├── Knowledge/                        what players know about each other (Phases 5O, 5P)
+│   ├── Knowledge/                        what players know about each other (Phases 5O–5Q)
 │   │   ├── CommonKnowledge.lean            knowledge from partitions & common knowledge
 │   │   ├── Agreement.lean                  the agreement theorem & announcements
 │   │   ├── BeliefSpace.lean                belief spaces, common belief & belief subspaces
-│   │   └── Consistency.lean                consistent distributions & common priors
+│   │   ├── Consistency.lean                consistent distributions & common priors
+│   │   └── Betting.lean                    bets that look good to all players
 │   ├── Statistics.lean                 (umbrella)
 │   ├── Statistics/                       games from information theory & statistics (Phase 5N)
 │   │   ├── Redundancy.lean                 codes against nature, minimax redundancy & capacity
@@ -577,6 +579,8 @@ Active module flow:
   MathlibExtras/StdSimplex + Information/Knowledge/CommonKnowledge ──► Information/Knowledge/Agreement
   MathlibExtras/StdSimplex + Information/Knowledge/CommonKnowledge ──► Information/Knowledge/BeliefSpace
   Information/Knowledge/BeliefSpace ──► Information/Knowledge/Consistency
+  MathlibExtras/LinearProgramming + Information/Knowledge/Consistency ──► Information/Knowledge/Betting
+  Information/Bayesian/Existence + Information/Knowledge/Consistency ──► Information/Bayesian/Subjective
   MathlibExtras/FirstOrder + Information/Teams/Defs ──► Information/Teams/Radner
   MathlibExtras/StdSimplex ──► Information/Experiments/Defs ──► Information/Experiments/{Blackwell, Posterior}
   MathlibExtras/StdSimplex + Information/Experiments/Blackwell ──► Information/Experiments/BlackwellConverse

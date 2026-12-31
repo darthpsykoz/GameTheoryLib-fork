@@ -3,8 +3,8 @@
 These are GameTheoryLib's working notes on Maschler, Solan & Zamir, *Game
 Theory*, 2nd edition, Cambridge University Press (2020). “Proved” refers to the
 Lean statement or counterexample. Numbers and pages follow the printed book.
-Only §§9.4, 14.1–14.8, 16.6, 18.8 and 18.9 and the exercises that these notes and the Lean files cite were read with these
-notes in mind, for the Lean formalizations of [Bayesian games](5L.md), of [approachability](5B.md), of
+Only §§9.4, 10.5, 14.1–14.8, 16.6, 18.8 and 18.9 and the exercises that these notes and the Lean files cite were read with these
+notes in mind, for the Lean formalizations of [Bayesian games](5L.md), of [games without a common prior](5Q.md), of [approachability](5B.md), of
 [repeated games with incomplete information](5H.md), of [bargaining](8.md#8l-the-properties-of-the-nash-solution) and of
 [network games](8.md#8j-network-games).
 
@@ -14,6 +14,7 @@ targets.
 | Finding | Printed book | Status |
 |---|---|---|
 | [Example 9.55](#example-955) | (9.101), p. 371 | Profit corrected in Lean, conclusions stand |
+| [Example 10.41](#example-1041) | p. 420 | Two payoffs corrected in Lean, equilibrium stands |
 | [Target inside a ball](#target-inside-a-ball) | Proof of Theorem 14.14, p. 589 | Missing step, counterexample and repaired theorem proved |
 | [Cross-references](#cross-references) | pp. 588, 597, 602 and 615–627 | Misprints |
 | [Proposition 14.36](#proposition-1436) | p. 603 | Misprints, not in Lean |
@@ -33,6 +34,13 @@ $1/8$, but still more than $1/9=16/144$. So all comparisons in the example stand
 [PrivateCost.lean](../GameTheoryLib/Examples/Information/PrivateCost.lean) proves the value $17/144$
 (`equilibriumPayoff_costs`). It also proves the comparisons for all pairs of costs in $[0,3/2]$
 (`uninformed_le_private` and `private_le_public`). There the firms are exchanged.
+
+## Example 10.41
+
+In the last state, Player 2 gets $56/45$ in the equilibrium, not $70/45$. This is $\tfrac25\cdot\tfrac79\cdot1+\tfrac35\cdot\tfrac79\cdot2$. So the
+second type of Player 2 expects $\tfrac45\cdot\tfrac4{45}+\tfrac15\cdot\tfrac{56}{45}=\tfrac8{25}$, not $86/225$. The equilibrium and the other expected
+payoffs are correct. [IncompatibleBeliefs.lean](../GameTheoryLib/Examples/Information/IncompatibleBeliefs.lean) proves the four values
+(`interimPayoff_profile`).
 
 ## Target inside a ball
 

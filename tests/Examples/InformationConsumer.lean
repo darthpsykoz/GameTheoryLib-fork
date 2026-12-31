@@ -74,6 +74,17 @@ example : ¬ IsLogOptimal coin payout (.single 0) := fun h =>
 
 end DoubleOrNothing
 
+section IncompatibleBeliefs
+
+open IncompatibleBeliefs
+
+-- Both types of the first player expect a positive payoff.
+example : 0 < game.interimPayoff profile 0 0 ∧ 0 < game.interimPayoff profile 0 1 := by
+  rw [interimPayoff_profile, interimPayoff_profile]
+  norm_num
+
+end IncompatibleBeliefs
+
 section PrivateCost
 
 open GameTheoryLib.Examples.PrivateCost

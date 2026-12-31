@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2P | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3N | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5P | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Q | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8S | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1225,7 +1225,7 @@ but $(1,1)$ achieves $0$.
 Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-Phase 5L in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phase 5N in
+Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
@@ -1658,6 +1658,25 @@ No common prior explains this. But it is common belief that there is one.
 
 **Plan and reading.** [Implementation plan](plans/5P.md) · [Consumer tests](tests/InformationConsumer.lean) ·
 `[MSZ20]` §§10.1, 10.2, 10.4 and 10.6.
+
+### 5Q Beliefs without a common prior
+
+- [x] **Bet if and only if the beliefs do not fit together.** A [bet](GameTheoryLib/Information/Knowledge/Betting.lean) moves money between the
+  players, and the amounts depend on the state. For finitely many states, there is a common prior if and only if no bet always looks
+  good to all players (`exists_isConsistent_iff`).
+  - For one state: the bet looks good to all players, and this is common belief (`exists_isConsistent_iff_isCommonBelief`).
+  - For two players, a bet is one random variable (`exists_isConsistent_iff_fin_two`).
+- [x] **Play without a common prior.** In a [subjective game](GameTheoryLib/Information/Bayesian/Subjective.lean), every type has a belief about the
+  state. If there are finitely many states and actions, then there is a Bayesian equilibrium (`exists_isBayesianEquilibrium`).
+  - Any common prior gives the same equilibria if the payoffs are rescaled (`isBayesianEquilibrium_rescaled_iff`).
+  - The equilibria are the Nash equilibria before the players learn their types, also with different priors
+    (`isNashEquilibrium_exAnteGame_iff`).
+
+**Example.** Two players have [beliefs that do not fit together](GameTheoryLib/Examples/Information/IncompatibleBeliefs.lean). There is a
+bet that both of them always like. The game has a Bayesian equilibrium in which all types mix.
+
+**Plan and reading.** [Implementation plan](plans/5Q.md) · [Consumer tests](tests/InformationConsumer.lean) ·
+`[MSZ20]` §10.5, with a [correction](plans/MSZ20-errata.md#example-1041), and Exercise 10.28 · `[AH02]` Proposition 9.2.
 
 ## 6 Extensive-form games
 

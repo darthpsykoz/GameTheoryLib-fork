@@ -16,5 +16,5 @@ Follow `[Mou94]`, §3.2 (pages 1106–1108), for trees in which each vote has tw
 6. The example in [LastWord.lean](../GameTheoryLib/Examples/Coalitional/LastWord.lean) is our own version of a known effect. The voters look ahead, but the
    result is worse for all of them than another option.
 
-Not covered: the iterated elimination of dominated plans, votes with more than two sides, and agendas in which each new option meets the winner so far. For
-the last kind, fewer options can win.
+Not covered: the iterated elimination of dominated plans, votes with more than two sides, a different voting rule for each vote (Theorem 5
+allows this), and agendas in which each new option meets the winner so far. For the last kind, fewer options can win.

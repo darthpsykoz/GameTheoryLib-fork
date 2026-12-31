@@ -4,6 +4,7 @@ public import GameTheoryLib.Examples.NormalForm.AntennaArray
 public import GameTheoryLib.Examples.NormalForm.AverageVote
 public import GameTheoryLib.Examples.NormalForm.BilinearGame
 public import GameTheoryLib.Examples.NormalForm.CMOP11
+public import GameTheoryLib.Examples.NormalForm.ChannelChoice
 public import GameTheoryLib.Examples.NormalForm.ChannelHopping
 public import GameTheoryLib.Examples.NormalForm.ConcavePotentialTies
 public import GameTheoryLib.Examples.NormalForm.Coordination
@@ -51,6 +52,7 @@ public import GameTheoryLib.Examples.NormalForm.Stackelberg
 public import GameTheoryLib.Examples.NormalForm.StatusQuo
 public import GameTheoryLib.Examples.NormalForm.ThreeRoads
 public import GameTheoryLib.Examples.NormalForm.TippingPoint
+public import GameTheoryLib.Examples.NormalForm.TwoChannels
 public import GameTheoryLib.Examples.NormalForm.TwoMistakes
 public import GameTheoryLib.Examples.NormalForm.TwoMothers
 public import GameTheoryLib.Examples.NormalForm.TwoStations

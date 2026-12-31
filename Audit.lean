@@ -95,7 +95,7 @@ run_cmd do
 #print axioms GameTheoryLib.nonempty_iInter_of_convex_iUnion
 #print axioms GameTheoryLib.existsUnique_infDist_eq
 
--- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA–2AB)
+-- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA–2AC)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -1335,6 +1335,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RandomAccess.tendsto_replicator
 #print axioms GameTheoryLib.Examples.RandomAccess.throughput_le
 #print axioms GameTheoryLib.Examples.RandomAccess.exp_neg_one_le_throughput
+
+-- The choice between channels (2AC)
+#print axioms GameTheoryLib.Examples.ChannelChoice.isNashEquilibrium_pure_iff
+#print axioms GameTheoryLib.Examples.ChannelChoice.ncard_pure
+#print axioms GameTheoryLib.Examples.ChannelChoice.sum_payoff_le
+#print axioms GameTheoryLib.Examples.ChannelChoice.exists_sum_payoff_eq
+#print axioms GameTheoryLib.Examples.ChannelChoice.isNashEquilibrium_iff_uniform
+#print axioms GameTheoryLib.Examples.ChannelChoice.expectedPayoff_uniform
+#print axioms GameTheoryLib.Examples.ChannelChoice.isNashEquilibrium_two_iff
+#print axioms GameTheoryLib.Examples.ChannelChoice.exists_isNashEquilibrium_payoff_iff
 
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares

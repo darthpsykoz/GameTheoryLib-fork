@@ -3984,3 +3984,57 @@ outcomes.
   \leanok
   Let $y = (1 - p) \frac{n + 1}{n}$. Then $(n + 1) p = 1 + n (1 - y) \le 1 + n (\frac1y - 1) \le y^{-n}$ by the inequality of Bernoulli. For the second part, $(1 + \frac1n)^n \le e$.
 \end{proof}
+
+\section{The choice between channels}
+
+\begin{definition}[Channel choice]
+  \label{def:channel-choice}
+  \lean{GameTheoryLib.Examples.ChannelChoice.channelGame, GameTheoryLib.Examples.ChannelChoice.free, GameTheoryLib.Examples.ChannelChoice.sum_weights, GameTheoryLib.Examples.ChannelChoice.weights_le_one, GameTheoryLib.Examples.ChannelChoice.free_nonneg, GameTheoryLib.Examples.ChannelChoice.expectedPayoff_deviate_single, GameTheoryLib.Examples.ChannelChoice.expectedPayoff_eq}
+  \leanok
+  \uses{def:strategic-mixed-extension}
+  Finitely many users share some channels. Each user chooses one channel and gets $1$ if nobody else chooses it, and $0$ otherwise~\cite[\S9.3]{LasaulceTembine2011}. Let user $j$ choose the channel $c$ with the probability $x_j(c)$. For user $i$, the channel $c$ is free with the probability $q_i(c) = \prod_{j \ne i} (1 - x_j(c))$, and the expected payoff is $\sum_c x_i(c) q_i(c)$.
+\end{definition}
+
+\begin{theorem}[Pure equilibria]
+  \label{thm:channel-choice-pure}
+  \lean{GameTheoryLib.Examples.ChannelChoice.isNashEquilibrium_pure_iff, GameTheoryLib.Examples.ChannelChoice.ncard_pure, GameTheoryLib.Examples.ChannelChoice.sum_payoff_le, GameTheoryLib.Examples.ChannelChoice.exists_sum_payoff_eq}
+  \leanok
+  \uses{def:channel-choice, def:nash-eq}
+  A choice of channels is an equilibrium if and only if no two users have the same channel or all channels are used. For $K$ users and $m \ge K$ channels, there are $m (m - 1) \cdots (m - K + 1)$ pure equilibria. For $K > m \ge 1$, the sum of the payoffs is at most $m - 1$, and some pure equilibrium has this sum.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A user who is not alone gains if and only if some channel is not used. If there are more users than channels, then some channel has two users, and at most the other $m - 1$ channels are used with success. Put one user on each channel and all other users on one of them. Then all channels are used, and $m - 1$ of them with success.
+\end{proof}
+
+\begin{theorem}[All users choose all channels]
+  \label{thm:channel-choice-uniform}
+  \lean{GameTheoryLib.Examples.ChannelChoice.isNashEquilibrium_iff_free, GameTheoryLib.Examples.ChannelChoice.isNashEquilibrium_iff_uniform, GameTheoryLib.Examples.ChannelChoice.expectedPayoff_uniform}
+  \leanok
+  \uses{def:channel-choice, def:nash-eq}
+  The users are in equilibrium if and only if each of them only chooses channels with the largest $q_i(c)$. Let there be at least two users and $m$ channels, and let $x_i(c) > 0$ for all $i$ and $c$. This is an equilibrium if and only if $x_i(c) = \frac1m$ for all $i$ and $c$. Then each user gets $(1 - \frac1m)^{K - 1}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In an equilibrium, $q_i(c) = q_i$ is the same for all channels. Let $P(c) = \prod_j (1 - x_j(c))$, so $q_i (1 - x_i(c)) = P(c)$. The sum over the channels is $q_i (m - 1) = \sum_c P(c)$, so $q_i$ is also the same for all users. Then $x_i(c)$ does not depend on $i$. Now $q_i = (1 - x_i(c))^{K - 1}$ is the same for all channels, so $x_i(c)$ does not depend on $c$.
+\end{proof}
+
+\begin{theorem}[Two channels]
+  \label{thm:two-channels}
+  \lean{GameTheoryLib.Examples.ChannelChoice.isNashEquilibrium_two_iff, GameTheoryLib.Examples.ChannelChoice.exists_isNashEquilibrium_payoff_iff}
+  \leanok
+  \uses{def:channel-choice, def:nash-eq}
+  Let at least two users share two channels. They are in equilibrium if and only if each channel has a user who always chooses it, or all users choose both channels with the probability $\frac12$.
+
+  For three users, the payoffs of the equilibria are the vectors $v \ge 0$ with $v_1 + v_2 + v_3 = 1$ and $v_i = 0$ for some $i$, and the vector $(\frac14, \frac14, \frac14)$~\cite[(9.36)]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:channel-choice-uniform}
+  Let some user always choose the channel $c$, and assume that nobody always chooses the other channel. Then all other users sometimes choose $c$. But $c$ is never free for them, and the other channel sometimes is. This is not an equilibrium. If nobody always chooses the same channel, then the previous theorem applies.
+
+  For the other direction, let each channel have a user who always chooses it. Then a user who does not always choose the same channel is never successful. A user who always chooses $c$ would never be successful on the other channel.
+\end{proof}

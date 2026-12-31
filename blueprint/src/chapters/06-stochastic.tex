@@ -68,6 +68,9 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{Observed stochastic games (Phase~10E2).}
         \leanmod{GameTheoryLib.Repeated.StochasticFolk} derives statewise
         security limits and folk theorems with public correlation.
+  \item \textbf{A fixed number of rounds (Phase~10F).}
+        \leanmod{GameTheoryLib.Repeated.Finite} shows when cooperation is possible in a
+        repeated game that ends after $T$ rounds.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -3175,4 +3178,97 @@ Throughout this section, each player's stage payoffs are bounded.
   The other player gets three. The target gets
   $1+(2s-1)4(1-\delta)/(2-\delta)$, which tends to one.
   The strict gaps follow from $1/4<1<11/4$ and $1<3$.
+\end{proof}
+
+\section{Games with a fixed number of rounds}
+
+\begin{definition}[A game that is played $T$ times]
+  \label{def:finitely-repeated}
+  \lean{GameTheoryLib.StrategicGame.finitelyRepeated, GameTheoryLib.StrategicGame.play}
+  \leanok
+  \uses{def:repeated-game}
+  The game $S$ is played $T$ times. In each round, all players know the actions of the earlier rounds. The strategies are those of the infinitely repeated game. If
+  $a_0, a_1, \dots$ are the actions, then player $i$ gets $\frac{1}{T} \sum_{t < T} u_i(a_t)$~\cite[Definition~13.5]{MaschlerSolanZamir2020}. Only pure actions are used.
+\end{definition}
+
+\begin{theorem}[Rewards and punishments]
+  \label{thm:finite-plan}
+  \lean{GameTheoryLib.FinitelyRepeated.plan, GameTheoryLib.FinitelyRepeated.play_plan, GameTheoryLib.FinitelyRepeated.isNashEquilibrium_plan, GameTheoryLib.FinitelyRepeated.exists_isNashEquilibrium_of_forall}
+  \leanok
+  \uses{def:finitely-repeated, def:nash-eq}
+  Let $x_0, x_1, \dots$ be actions, and let $C \le T$ be such that $x_t$ is a Nash equilibrium of $S$ for $C \le t < T$. If one player $i$ deviates before round $C$, then the others
+  punish this player from then on, and $i$ gets at most $w_i$ in each later round. If
+  \[
+    u_i(b, x_{t,-i}) + (T - t - 1) w_i \le \sum_{s = t}^{T - 1} u_i(x_s)
+  \]
+  for all players $i$, all $t < C$ and all actions $b$, then this is a Nash equilibrium. In particular, any sequence of Nash equilibria of $S$ can be
+  played~\cite[Theorem~13.6]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Compare the payoffs of a player who deviates for the first time in round $t$. Before $t$ nothing changes. From $t$ on, the assumption applies if $t < C$. If there is no deviation before
+  round $C$, then the player cannot gain in any later round.
+\end{proof}
+
+\begin{theorem}[Without a reward there is no cooperation]
+  \label{thm:finite-no-reward}
+  \lean{GameTheoryLib.FinitelyRepeated.pureMinmax_le_payoff, GameTheoryLib.FinitelyRepeated.isNashEquilibrium_play}
+  \leanok
+  \uses{def:finitely-repeated, def:pure-minmax, def:nash-eq}
+  Let the payoffs be bounded and $T \ge 1$. In every Nash equilibrium, each player $i$ gets at least the minmax value $m_i$~\cite[Theorem~13.8]{MaschlerSolanZamir2020}. Suppose that no Nash
+  equilibrium of $S$ gives any player $i$ more than $m_i$. Then every Nash equilibrium of the repeated game plays a Nash equilibrium of $S$ in each round.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A player can always choose an almost best reply to the actions that the others will play, and gets at least $m_i - \varepsilon$ in each round. For the second part, go backwards from the last round. If all later
+  rounds are equilibria of $S$, then player $i$ gets at most $m_i$ in each of them. A gain in the current round cannot be punished later, so there is no gain.
+\end{proof}
+
+\begin{lemma}[Sequences with given frequencies]
+  \label{lem:average-tracking}
+  \lean{GameTheoryLib.MathlibExtras.exists_tracking_sequence}
+  \leanok
+  Let $w$ be weights on $k$ objects. There is a sequence of objects $j_0, j_1, \dots$ such that
+  $\bigl| \sum_{t < n} f(j_t) - n \sum_j w_j f(j) \bigr| \le k^2 M$ for all $n$ and all functions $f$ with $|f| \le M$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  In each step, take an object whose number of appearances is not larger than its weighted number. So no object appears more than once too often. The deficits of all objects have the sum $0$, so none is larger than $k$.
+\end{proof}
+
+\begin{theorem}[The folk theorem for a fixed number of rounds]
+  \label{thm:finite-folk}
+  \lean{GameTheoryLib.FinitelyRepeated.folk}
+  \leanok
+  \uses{def:finitely-repeated, def:pure-minmax, thm:pure-convexification, def:nash-eq}
+  Let there be finitely many players with bounded payoffs. For each player $i$, let $S$ have a Nash equilibrium that gives $i$ more than $m_i$. Then for each $\varepsilon > 0$ there is a $T_0$ such that for all $T \ge T_0$ and
+  each feasible payoff vector $v$ with $v_i \ge m_i$ for all $i$, the game with $T$ rounds has a Nash equilibrium whose payoffs differ from $v$ by less than
+  $\varepsilon$~\cite[Theorem~13.9 and Remark~13.10]{MaschlerSolanZamir2020}. This is due to~\cite{BenoitKrishna1985}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-plan, lem:average-tracking}
+  Let $\beta^j$ be a good equilibrium for player $j$. Move $v$ a little towards the average payoff of the $\beta^j$. Now $v_i$ is at least the punishment payoff of $i$, up to which the others can hold $i$. By Carath\'eodory's theorem and
+  Lemma~\ref{lem:average-tracking}, there is a path whose total payoffs follow $v$ up to a constant. In the last rounds, the players take turns with the $\beta^j$. Each turn gives each player more than the same number of punishments. After
+  a fixed number of turns this is more than all possible gains, and Theorem~\ref{thm:finite-plan} applies. For large $T$ these rounds have little weight.
+\end{proof}
+
+\begin{proposition}[The prisoners' dilemma and the game of chicken]
+  \label{prop:fixed-horizon}
+  \lean{GameTheoryLib.Examples.FixedHorizon.prisonersDilemma_play, GameTheoryLib.Examples.FixedHorizon.chicken_cooperation}
+  \leanok
+  \uses{def:finitely-repeated, def:nash-eq}
+  In every Nash equilibrium of the prisoners' dilemma with $T$ rounds, both players defect in every round. In the game of chicken, let both players get $6$ if they are careful and $0$ if they are brave. If only one of them is
+  brave, let this player get $7$ and the other one $2$. Then for many rounds there are Nash equilibria in which both players get almost $6$~\cite[Exercise~13.6 and \S13.4.1]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-no-reward, thm:finite-folk}
+  In the prisoners' dilemma, the only equilibrium gives both players exactly the minmax value, so Theorem~\ref{thm:finite-no-reward} applies. In the game of chicken, the minmax value is at most $2$. Each player gets $7$ in one of the two
+  equilibria in which only one player is brave, so Theorem~\ref{thm:finite-folk} applies.
 \end{proof}

@@ -172,6 +172,31 @@ example : StrictMono Examples.FictitiousPlayTransform.transform ∧
 
 end FictitiousPlayTransform
 
+section FixedHorizon
+
+open StrategicGame PotentialPrisonersDilemma
+
+-- The only equilibrium payoff of the repeated prisoners' dilemma is the payoff of defection.
+example {T : ℕ} (hT : T ≠ 0) {σ : ((game (4 : ℝ) 3 1 0).finitelyRepeated T).Profile}
+    (hσ : ((game (4 : ℝ) 3 1 0).finitelyRepeated T).IsNashEquilibrium σ) (i : Bool) :
+    ((game (4 : ℝ) 3 1 0).finitelyRepeated T).payoff σ i = 1 := by
+  have h (t : ℕ) (ht : t ∈ Finset.range T) :
+      (game (4 : ℝ) 3 1 0).payoff ((game (4 : ℝ) 3 1 0).play σ t) i = 1 := by
+    rw [FixedHorizon.prisonersDilemma_play (by norm_num) (by norm_num) (by norm_num) hσ
+      (Finset.mem_range.1 ht)]
+    cases i <;> simp [game, pairPayoff]
+  rw [FinitelyRepeated.payoff_eq, Finset.sum_congr rfl h]
+  simp [hT]
+
+-- In the game of chicken, some equilibrium pays both players more than `5`.
+example : ∃ T σ, (FixedHorizon.chicken.finitelyRepeated T).IsNashEquilibrium σ ∧
+    ∀ i, 5 < (FixedHorizon.chicken.finitelyRepeated T).payoff σ i := by
+  obtain ⟨T, hT⟩ := (FixedHorizon.chicken_cooperation one_pos).2
+  obtain ⟨σ, hσ, h⟩ := hT T le_rfl
+  exact ⟨T, σ, hσ, fun i => by linarith [(abs_lt.1 (h i)).1]⟩
+
+end FixedHorizon
+
 section HiddenState
 
 -- Two equally likely states: the value is one quarter of the cost, or zero if the cost is a gain.

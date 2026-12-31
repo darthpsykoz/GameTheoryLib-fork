@@ -201,6 +201,30 @@ example {φ : S → (∀ i, A i) → ℝ} (hP : ∀ s a, G.transition s a = .sin
     (hφ : ∀ s, (G.stateGame s).IsExactPotential (φ s)) : ∃ Φ, G.IsMarkovPotential Φ :=
   ⟨_, StochasticGame.isMarkovPotential_of_isExactPotential_stateGame hP hφ⟩
 
+section FixedHorizon
+
+open StrategicGame
+
+variable {N : Type*} [DecidableEq N] {S : StrategicGame N ℝ}
+
+-- An equilibrium of the stage game can be played in every round.
+example {a : S.Profile} (ha : S.IsNashEquilibrium a) (T : ℕ) :
+    ∃ σ, (S.finitelyRepeated T).IsNashEquilibrium σ ∧ ∀ t, S.play σ t = a :=
+  FinitelyRepeated.exists_isNashEquilibrium_of_forall fun _ _ => ha
+
+-- If all players can observe mixed actions, then the minmax value in mixed actions is relevant.
+example [Fintype N] [∀ i, Fintype (S.strategy i)] [∀ i, Nonempty (S.strategy i)]
+    (hb : ∀ i, S.mixedExtension.BoundedPayoff i)
+    (hS : ∀ i, ∃ a, S.mixedExtension.IsNashEquilibrium a ∧
+      S.mixedMinmax i < S.mixedExtension.payoff a i) {v : N → ℝ}
+    (hv : v ∈ S.mixedExtension.feasiblePayoffs) (hm : ∀ i, S.mixedMinmax i ≤ v i) :
+    ∃ T σ, (S.mixedExtension.finitelyRepeated T).IsNashEquilibrium σ ∧
+      ∀ i, |(S.mixedExtension.finitelyRepeated T).payoff σ i - v i| < 1 / 100 := by
+  obtain ⟨T, hT⟩ := FinitelyRepeated.folk hb hS (ε := 1 / 100) (by norm_num)
+  exact ⟨T, hT T le_rfl v hv hm⟩
+
+end FixedHorizon
+
 section Gradient
 
 variable [Fintype S] [DecidableEq S] [∀ i, Fintype (A i)] {μ : StdSimplex ℝ S}

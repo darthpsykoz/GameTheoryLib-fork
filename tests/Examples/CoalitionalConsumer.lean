@@ -345,6 +345,15 @@ example : ∃ x ∈ Undominated.game.imputations, x ∉ (Undominated.game (U := 
 
 end Undominated
 
+section VotingCycle
+
+open VotingCycle
+
+-- Condorcet's paradox: with three voters, each of three options is defeated.
+example (b : Fin 3) : ∃ a, (game 1).Defeats (value 1) a b := ⟨_, defeats_add_one 1 b⟩
+
+end VotingCycle
+
 section WeightedGlove
 
 open CoalitionalGame

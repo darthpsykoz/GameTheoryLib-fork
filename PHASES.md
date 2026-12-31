@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Y | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10H | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2641,6 +2641,20 @@ needs all three players.
 thirds.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8y-players-in-a-network). `[MoSa02]` §8 and `[Win02]` §7 (historical: `[Mye77]`).
+
+### 8Z Votes over several options
+
+- [x] **Nakamura's theorem.** An option is [defeated](GameTheoryLib/Coalitional/Nakamura.lean) if a winning coalition likes another option
+  better. The Nakamura number is the smallest number of winning coalitions without a common member. For all preferences, some option is not
+  defeated if and only if there are fewer options than this number (`forall_exists_not_defeats_iff`).
+- [x] **Vetoes.** The Nakamura number is infinite if and only if some player has a veto (`IsVotingGame.nakamuraNumber_eq_top_iff`).
+- [x] **Votes with a quota.** If $n$ players vote and $q$ votes are needed, then $m$ options are safe if and only if $m (n - q) < n$
+  (`forall_exists_not_defeats_majorityGame_iff`).
+
+**Example.** All voters but one have to agree. With as many options as voters, there can be a [cycle](GameTheoryLib/Examples/Coalitional/VotingCycle.lean)
+in which every option is defeated by the next one. For three voters, this is Condorcet's paradox.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8z-votes-over-several-options). `[Mou94]` §1.4 (historical: `[Nak75]`).
 
 ---
 

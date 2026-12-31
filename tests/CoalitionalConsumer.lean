@@ -678,6 +678,26 @@ example [LinearOrder N] [LocallyFiniteOrder N] {time loss : N → ℝ}
 
 end CostsAndSavings
 
+section SeveralOptions
+
+open CoalitionalGame
+
+variable {N : Type*} [Fintype N]
+
+-- If two winning coalitions always have a common member, then a vote over two options is safe.
+example {G : CoalitionalGame N ℝ} (h : (2 : ℕ∞) < G.nakamuraNumber) (u : N → Bool → ℝ) :
+    ∃ b, ∀ a, ¬ G.Defeats u a b := by
+  obtain ⟨b, -, hb⟩ := exists_forall_not_defeats (B := Finset.univ) Finset.univ_nonempty
+    (by simpa using h) u
+  exact ⟨b, fun a => hb a (Finset.mem_univ a)⟩
+
+-- With a veto, no chain of defeats leads back to its start.
+example {G : CoalitionalGame N ℝ} {i : N} (hi : G.HasVeto i) {A : Type*} [Fintype A]
+    (u : N → A → ℝ) (a : A) : ¬ Relation.TransGen (G.Defeats u) a a :=
+  not_transGen_defeats (by rw [hi.nakamuraNumber_eq_top]; exact ENat.natCast_lt_top _) u a
+
+end SeveralOptions
+
 section Links
 
 open CoalitionalGame

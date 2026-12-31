@@ -31,7 +31,8 @@ a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Random orders of the 
 \leanmod{GameTheoryLib.Coalitional.WeberSet}, random coalitions in \leanmod{GameTheoryLib.Coalitional.MultilinearExtension}, and weights in
 \leanmod{GameTheoryLib.Coalitional.WeightedShapley}. The probabilistic values of \leanmod{GameTheoryLib.Coalitional.ProbabilisticValue}
 include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.OwenValue} contains the Owen value. For
-players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Games without transferable utility
+players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Votes over
+several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2687,4 +2688,64 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:myerson}
   Start without links and add one link after the other. Both properties together give linear equations for the payoffs.
+\end{proof}
+
+\section{Votes over several options}
+
+\begin{definition}[Defeated options]
+  \label{def:nakamura-number}
+  \lean{GameTheoryLib.CoalitionalGame.Defeats, GameTheoryLib.CoalitionalGame.nakamuraNumber}
+  \leanok
+  \uses{def:coalitional-game}
+  The players vote over the options in a set $A$. Player $i$ values the option $a$ at $u_i(a)$. A coalition \emph{wins} if it is worth $1$. Option $a$ \emph{defeats} option $b$ if there is a winning coalition $S$ with $u_i(a) > u_i(b)$ for all $i \in S$. The \emph{Nakamura number} $\nu$ is the smallest number of winning
+  coalitions without a common member. If there are no such coalitions, then $\nu = \infty$~\cite[\S1.4]{Moulin1994}.
+\end{definition}
+
+\begin{theorem}[Nakamura's theorem]
+  \label{thm:nakamura}
+  \lean{GameTheoryLib.CoalitionalGame.nakamuraNumber_le, GameTheoryLib.CoalitionalGame.exists_of_nakamuraNumber_le, GameTheoryLib.CoalitionalGame.exists_forall_not_defeats, GameTheoryLib.CoalitionalGame.not_transGen_defeats, GameTheoryLib.CoalitionalGame.exists_forall_exists_defeats, GameTheoryLib.CoalitionalGame.forall_exists_not_defeats_iff}
+  \leanok
+  \uses{def:nakamura-number}
+  Let there be at least one player, and let $A$ be finite and not empty. For all preferences, there is an option that is not defeated, if and only if $|A| < \nu$. In this case, there are also no cycles of defeats. If $|A| \ge \nu$, then for some strict preferences, every option is
+  defeated~\cite[Theorem~2]{Moulin1994}. This is due to~\cite{Nakamura1975}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let every option $b$ be defeated by an option $f(b)$ with the winning coalition $T_b$. A common member of all $T_b$ would have no best option. So $\nu \le |A|$.
+
+  Let $T_1, \ldots, T_k$ be winning coalitions without a common member, with $k \le |A|$. For each player $i$, choose $c(i)$ with $i \notin T_{c(i)}$. Let $i$ like the options $a_{c(i)+1}, a_{c(i)+2}, \ldots, a_{c(i)}$ more and more, where the numbers are taken modulo $k$, and let all other options be worse. Then all members of
+  $T_j$ like $a_{j+1}$ better than $a_j$. So every option is defeated.
+\end{proof}
+
+\begin{proposition}[Vetoes and quotas]
+  \label{prop:nakamura-quota}
+  \lean{GameTheoryLib.CoalitionalGame.HasVeto.nakamuraNumber_eq_top, GameTheoryLib.CoalitionalGame.IsVotingGame.nakamuraNumber_eq_top_iff, GameTheoryLib.CoalitionalGame.nakamuraNumber_majorityGame, GameTheoryLib.CoalitionalGame.forall_exists_not_defeats_majorityGame_iff}
+  \leanok
+  \uses{def:nakamura-number, def:voting-game, def:weighted-majority}
+  \begin{enumerate}
+    \item In a voting game with finitely many players, $\nu = \infty$ if and only if some player has a veto.
+    \item Let $n$ players vote, and let $q$ votes be needed, with $0 < q < n$. Then $\nu = \lceil n / (n - q) \rceil$.
+    \item Let $0 < q \le n$. Some of $m \ge 1$ options is not defeated, for all preferences, if and only if $m (n - q) < n$~\cite[\S1.4]{Moulin1994}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nakamura}
+  Without a veto, all winning coalitions together have no common member. In the second part, winning coalitions have no common member if and only if their complements cover all players. Each complement has at most $n - q$ members, and blocks of this size give the smallest number.
+\end{proof}
+
+\begin{proposition}[A voting cycle]
+  \label{prop:voting-cycle}
+  \lean{GameTheoryLib.Examples.VotingCycle.game, GameTheoryLib.Examples.VotingCycle.value, GameTheoryLib.Examples.VotingCycle.defeats_add_one, GameTheoryLib.Examples.VotingCycle.exists_forall_not_defeats}
+  \leanok
+  \uses{def:nakamura-number, def:weighted-majority}
+  Let there be $n \ge 2$ voters, and let all but one have to agree. With fewer than $n$ options, some option is never defeated. With $n$ options, let voter $i$ value option $a$ at $(a + i) \bmod n$. Then $a + 1$ defeats $a$ for each $a$, where $n$ stands for $0$. For $n = 3$, this is Condorcet's paradox.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:nakamura-quota}
+  Only the voter $i$ with $a + i = n - 1$ does not like $a + 1$ better than $a$.
 \end{proof}

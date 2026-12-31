@@ -4038,3 +4038,47 @@ outcomes.
 
   For the other direction, let each channel have a user who always chooses it. Then a user who does not always choose the same channel is never successful. A user who always chooses $c$ would never be successful on the other channel.
 \end{proof}
+
+\section{A price for power}
+
+\begin{definition}[Power control with prices]
+  \label{def:priced-power}
+  \lean{GameTheoryLib.Examples.PowerControl.pricedGame, GameTheoryLib.Examples.PowerControl.IsConcaveAbove, GameTheoryLib.Examples.PowerControl.isConcaveAbove_exp, GameTheoryLib.Examples.PowerControl.margin, GameTheoryLib.Examples.PowerControl.IsConcaveAbove.margin_le}
+  \leanok
+  \uses{def:strategic-game}
+  In the power control game of Theorem~\ref{thm:power-control}, user $i$ pays the price $c_i$ for each unit of power. So the payoff is $R_i f(\gamma_i) / p_i - c_i p_i$, and the powers satisfy $L_i \le p_i \le P_i$~\cite[\S7.4]{LasaulceTembine2011}. For a ratio $\beta_0 > 0$, let $f$ be differentiable and concave on $[\beta_0, \infty)$. We assume that the limits $L_i$ are so high that
+  $\gamma_i \ge \beta_0$ for all possible powers. Let $m(x) = x f'(x) - f(x)$. This function does not increase for $x \ge \beta_0$. For $f(x) = e^{-c/x}$, one can take $\beta_0 = c / 2$.
+\end{definition}
+
+\begin{theorem}[One equilibrium]
+  \label{thm:priced-power}
+  \lean{GameTheoryLib.Examples.PowerControl.isSupermodular_pricedGame, GameTheoryLib.Examples.PowerControl.exists_isNashEquilibrium_priced, GameTheoryLib.Examples.PowerControl.IsNashEquilibrium.le_of_price_le, GameTheoryLib.Examples.PowerControl.existsUnique_isNashEquilibrium_priced, GameTheoryLib.Examples.PowerControl.isNashEquilibrium_of_price_eq}
+  \leanok
+  \uses{def:priced-power, def:supermodular, def:nash-eq}
+  The game with prices is supermodular, and it has an equilibrium. If all prices are positive, then there is exactly one. If no price goes down and all new prices are positive, then no user uses more power in the new equilibrium. Powers $p$ with $m(\gamma_i) \ge 0$ are an equilibrium for the prices $c_i = R_i m(\gamma_i) / p_i^2$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:supermodular}
+  The derivative of the payoff in the own power is $R_i m(\gamma_i) / p_i^2 - c_i$. If the others use more power, then $\gamma_i$ is lower and the derivative is not lower. So the game is supermodular.
+
+  Let $p$ be an equilibrium for the prices $c$ and $q$ one for $c' \ge c$, and assume that some user has $q_j > p_j$. Take the user $i$ with the largest factor $t = q_i / p_i > 1$. The interference of this user grows at most by the factor $t$, so the ratio $\gamma_i$ is not lower at $q$ than at $p$. The user wants no less power at $q$ and no more power at $p$. So
+  $c'_i q_i^2 \le R_i m(\gamma_i(q)) \le R_i m(\gamma_i(p)) \le c_i p_i^2$, and this is not possible for $c'_i > 0$.
+\end{proof}
+
+\begin{theorem}[The right prices]
+  \label{thm:cooperation-price}
+  \lean{GameTheoryLib.Examples.PowerControl.IsConcaveAbove.margin_eq, GameTheoryLib.Examples.PowerControl.cooperationPrice, GameTheoryLib.Examples.PowerControl.isNashEquilibrium_cooperationPrice_iff, GameTheoryLib.Examples.PowerControl.efficiency_lt_of_isTarget}
+  \leanok
+  \uses{thm:priced-power, def:power-plan, def:grim-plan, thm:power-control, def:nash-eq}
+  Let $K \ge 2$, and let $\gamma \ge \beta_0$ be the best ratio if all users have the same received power. This means that $\gamma$ is the only maximum of $f(x) (1 - (K - 1) x) / x$. Assume that the powers for this ratio are possible. They are the only equilibrium for the prices
+  \[ c_i = \frac{R_i h_i^2 f(\gamma) (K - 1) (1 - (K - 1) \gamma)}{s^2 \gamma}. \]
+  The efficiency $R_i f(\gamma_i) / p_i$ of each user is then higher than in the equilibrium without prices.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:priced-power, thm:power-control}
+  At the maximum, the derivative is zero. This gives $m(\gamma) = f(\gamma) (K - 1) \gamma / (1 - (K - 1) \gamma) > 0$. Insert it into the prices of Theorem~\ref{thm:priced-power}. Without prices, the received powers are also the same for all users, but the ratio is $\beta$. Here $m(\beta) = 0$, so $\beta \ne \gamma$.
+\end{proof}

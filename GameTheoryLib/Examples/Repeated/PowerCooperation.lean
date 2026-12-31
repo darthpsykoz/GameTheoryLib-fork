@@ -88,7 +88,8 @@ theorem signal_equalPowers {g : ℝ} (hg : 0 ≤ g) (hg1 : ((Fintype.card N : �
   ring
 
 include hh in
-private theorem interference_equalPowers {g : ℝ} (hg : 0 ≤ g)
+/-- The noise plus the received powers of the others, if all users have the ratio `g`. -/
+theorem interference_equalPowers {g : ℝ} (hg : 0 ≤ g)
     (hg1 : ((Fintype.card N : ℝ) - 1) * g < 1) (i : N) :
     (interference h s (equalPowers h s g) i : ℝ) =
       s / (1 - ((Fintype.card N : ℝ) - 1) * g) := by

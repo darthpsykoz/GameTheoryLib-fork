@@ -31,9 +31,7 @@ open Convexity MathlibExtras
 
 variable {A : Type*} {u : A → A → ℝ} {x : StdSimplex ℝ A}
 
-/-- In random matching, two states that resist all mutants and use the same actions are equal.
-
-Reference: Hammerstein & Selten, *Game Theory and Evolutionary Biology* (1994), Result 2. -/
+/-- In random matching, two states that resist all mutants and use the same actions are equal. -/
 theorem ResistsMutants.eq_of_support_eq {y : StdSimplex ℝ A} (hx : (matching u).ResistsMutants x)
     (hy : (matching u).ResistsMutants y) (h : y.weights.support = x.weights.support) : y = x := by
   obtain ⟨hx', -⟩ := resistsMutants_matching_iff.1 hx

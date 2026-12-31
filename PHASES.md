@@ -14,10 +14,10 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AT | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AU | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AN | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AO | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1339,6 +1339,18 @@ In 2AO, the law of the play converges to the Gibbs law of the potential. How man
 
 **Plan & Read.** [Implementation plan](plans/2AT.md). `[LT11]` §5.4 with the [errata](plans/LT11-errata.md#the-time-with-mistakes).
 
+### 2AU Leaving an expensive channel
+
+A player who is not drawn does not change the action. So the play of 2AO cannot leave the start very fast, with any noise.
+
+- [x] **[Any game](GameTheoryLib/NormalForm/Potential/LogitTime.lean).** After $n$ steps, player $i$ still uses the first action with a probability of at least $(1-m_i)^n$
+  (`StrategicGame.le_sum_logitLaw_single`), where $m_i$ is the probability that $i$ is drawn.
+- [x] **[Two channels](GameTheoryLib/Examples/NormalForm/ExpensiveChannel.lean).** $K$ users start on an expensive channel, although a cheap one is better for all. It takes at least
+  $(K-1)\log(1/\varepsilon)$ steps until the average share of the users on the expensive channel is at most $\varepsilon$
+  (`Examples.ExpensiveChannel.le_of_average_share_le`). This is a congestion game with increasing costs, as in Example 153 of the book.
+
+**Plan & Read.** [Implementation plan](plans/2AU.md). `[LT11]` §5.4 with the [errata](plans/LT11-errata.md#the-time-with-mistakes).
+
 ---
 
 ## 3 Dynamic games
@@ -1812,7 +1824,7 @@ but $(1,1)$ achieves $0$.
 
 ## 5 Stochastic and repeated games
 
-Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
+Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, 5AO to `NormalForm/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
@@ -2672,6 +2684,19 @@ Regret matching (5M) leads to the set of correlated equilibria, which can be lar
 **Example.** The two links from 5AM also find their [power levels](GameTheoryLib/Examples/Repeated/PowerSteps.lean) with regret matching.
 
 **Plan and reading.** [Implementation plan](plans/5AN.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[LT11]` §§1.4.4.2 and 6.5.
+
+### 5AO The replicator dynamics and rationalizable actions
+
+In 5AI, an action that is always worse than another action disappears in the [replicator dynamics](GameTheoryLib/NormalForm/ReplicatorPaths.lean). What happens next?
+
+- [x] **[Only rationalizable actions remain](GameTheoryLib/NormalForm/ReplicatorRationalizable.lean).** Let a path use all actions at the start. Then the probability of each action that is
+  not rationalizable by correlated beliefs goes to zero (`StrategicGame.IsReplicatorPath.tendsto_weights_zero_of_notMem`).
+- [x] **[One equilibrium](GameTheoryLib/NormalForm/ReplicatorRationalizable.lean).** So each such path converges to the equilibrium if iterated strict dominance solves the finite game, or if the game
+  is supermodular with only one pure equilibrium.
+
+**Example.** The two links from 5AM find their [power levels](GameTheoryLib/Examples/Repeated/PowerSteps.lean) also in this way.
+
+**Plan and reading.** [Implementation plan](plans/5AO.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[LT11]` §6.4.3.
 
 ## 6 Extensive-form games
 

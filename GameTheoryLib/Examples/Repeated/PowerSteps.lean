@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.NormalForm.ReplicatorRationalizable
 public import GameTheoryLib.Repeated.Learning.FictitiousPlayRationalizable
 public import GameTheoryLib.Repeated.NoRegret.RationalizablePlay
 public import Mathlib.Data.Fintype.Order
@@ -22,7 +23,8 @@ some round on (`exists_forall_eq`), and this round does not depend on the first 
 
 There is also no other correlated equilibrium (`isCorrelatedEquilibrium_iff`). So the links find
 these powers in almost all rounds if they use regret matching with inertia
-(`ae_tendsto_empiricalPlay`).
+(`ae_tendsto_empiricalPlay`). The replicator dynamics also lead to these powers
+(`tendsto_replicator`).
 
 This is a version of power control with finitely many levels, compare Lasaulce & Tembine, *Game
 Theory and Learning for Wireless Networks* (2011), Section 7.3. The numbers are our own.
@@ -102,6 +104,13 @@ theorem correlatedRationalizable_subset (i : Fin 2) :
 theorem isCorrelatedEquilibrium_iff {μ : StdSimplex ℝ game.Profile} :
     game.IsCorrelatedEquilibrium μ ↔ μ = .single middle :=
   isCorrelatedEquilibrium_iff_eq_single correlatedRationalizable_subset
+
+/-- **The replicator dynamics find the powers.** Each path that starts with all power levels
+converges to the power `4` for both links. -/
+theorem tendsto_replicator {y : ℝ → game.mixedExtension.Profile} (h : IsReplicatorPath game y)
+    (h₀ : ∀ i b, 0 < (y 0 i).weights b) :
+    Tendsto y atTop (𝓝 (fun i => .single (middle i) : game.mixedExtension.Profile)) :=
+  h.tendsto_of_correlatedRationalizable_subset h₀ correlatedRationalizable_subset
 
 /-! ### Regret matching -/
 

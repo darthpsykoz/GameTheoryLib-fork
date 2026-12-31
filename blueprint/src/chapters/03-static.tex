@@ -4848,6 +4848,24 @@ outcomes.
   With $k$ hunters of the stag, the potential is $4 \max(k - r, 0) + 2 r - k$. The play must pass a profile with $k = r$. There are at most $4^r$ such profiles, and the potential is lower than at the start by $r$. So Theorem~\ref{thm:logit-passage} gives a probability of at most $n 4^r e^{-r / \eta} \le n e^{-2 r}$.
 \end{proof}
 
+\begin{proposition}[Leaving an expensive channel]
+  \label{prop:expensive-channel}
+  \lean{GameTheoryLib.StrategicGame.le_sum_logitLaw_single, GameTheoryLib.Examples.ExpensiveChannel.price, GameTheoryLib.Examples.ExpensiveChannel.all, GameTheoryLib.Examples.ExpensiveChannel.share, GameTheoryLib.Examples.ExpensiveChannel.potential_lt, GameTheoryLib.Examples.ExpensiveChannel.le_average_share, GameTheoryLib.Examples.ExpensiveChannel.le_of_average_share_le}
+  \leanok
+  \uses{def:strategic-game, def:congestion-game, thm:logit-play, prop:shared-channels}
+  Let a play with finitely many players and actions follow Theorem~\ref{thm:logit-play}, with any noise.
+  \begin{enumerate}
+    \item If player $i$ is drawn with the probability $m_i$, then after $n$ steps this player still uses the first action with a probability of at least $(1 - m_i)^n$.
+    \item In the game of Proposition~\ref{prop:shared-channels} with $K$ users, let there be two channels with $q = 0$ and $q = 1$. If $w \ge 0$ and $w K < 1$, then Rosenthal's potential is maximal only if all users are on the first channel.
+    \item In this game, let all users start on the second channel, and let each user be drawn with the probability $1/K$. After $n$ steps, the average share of the users on this channel is at least $(1 - 1/K)^n$. If $K \ge 2$ and this share is at most $\varepsilon > 0$, then $n \ge (K - 1) \log (1 / \varepsilon)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  A player who is not drawn does not change. A user who leaves the second channel pays at least $1$ before and less than $1$ after the change, so the potential grows. For the last part, $1 - 1/K \ge e^{-1/(K - 1)}$.
+\end{proof}
+
 \begin{definition}[Logit equilibrium]
   \label{def:logit-equilibrium}
   \lean{GameTheoryLib.StrategicGame.IsLogitEquilibrium, GameTheoryLib.StrategicGame.IsLogitEquilibrium.weights_pos, GameTheoryLib.StrategicGame.IsLogitEquilibrium.weights_lt_iff}

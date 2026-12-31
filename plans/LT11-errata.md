@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -25,7 +25,7 @@ The time in Proposition 152 is too short for many players.
 | [Costs of a change](#costs-of-a-change) | Theorem 155, §5.5 | Assumption missing, counterexample and repair proved |
 | [Learning to share](#learning-to-share) | Theorem 156 and Example 157, §5.6.2 | Assumption missing and end false in general; counterexamples and repair proved |
 | [Cross learning](#cross-learning) | §6.4.2, after equation (6.10) | False for payoffs between zero and one, the opposite proved |
-| [The time with mistakes](#the-time-with-mistakes) | Proposition 152, used in Example 153, §5.4 | False in general for the distance to the stationary law, two counterexamples and a repair proved |
+| [The time with mistakes](#the-time-with-mistakes) | Proposition 152 and Example 153, §5.4 | False in general: Proposition 152 for the distance to the stationary law, Example 153 for the share of the users who have to change; three counterexamples and a repair proved |
 | [The share of the experiments](#the-share-of-the-experiments) | Theorem 161, §6.3 | Too strong, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
@@ -247,6 +247,11 @@ then this probability is at most $1/4$ during the first $e^K/4$ steps (`exponent
 action, as in the book. The start is an equilibrium, but it does not have the highest potential. The payoffs are not those of a congestion game with increasing costs, as in
 Example 153. But the proof of Proposition 152 does not use such an assumption. So the two examples do not contradict Example 153 as it is stated, but they show that it does not
 follow from the proof of Proposition 152.
+
+**Example 153.** Let two channels cost $wk$ and $1+wk$ with $k$ users, with $w>0$ and $wK<1$. This is a congestion game with increasing costs, and the potential is only maximal if all users
+are on the cheap channel. All start on the other one. Then at least $(K-1)\log(1/\eta)$ steps are needed until the average share of the users on the expensive channel is at most
+$\eta$ (`le_of_average_share_le` in [ExpensiveChannel.lean](../GameTheoryLib/Examples/NormalForm/ExpensiveChannel.lean)). This holds for each noise. So no constant
+$C$ gives the bound $C(K\log\log K+\log(1/\eta))$ for all $K$ and $\eta$: take $K-1>C$ and a small $\eta$. The book does not say how it measures the distance to the maximizer. We use this share.
 
 **Repair.** If the noise is large compared with the influence of the other players, then the order is $K\log(K/\eta)$, where $\eta$ is the error
 (`HasInfluence.abs_sum_logitLaw_sub_le` in [LogitTime.lean](../GameTheoryLib/NormalForm/Potential/LogitTime.lean)).

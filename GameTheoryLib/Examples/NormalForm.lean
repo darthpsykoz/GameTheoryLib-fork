@@ -20,6 +20,7 @@ public import GameTheoryLib.Examples.NormalForm.CyclicCongestion
 public import GameTheoryLib.Examples.NormalForm.CyclicCrowding
 public import GameTheoryLib.Examples.NormalForm.CyclicSubmodular
 public import GameTheoryLib.Examples.NormalForm.EnergyBudget
+public import GameTheoryLib.Examples.NormalForm.ExpensiveChannel
 public import GameTheoryLib.Examples.NormalForm.FillTheChannel
 public import GameTheoryLib.Examples.NormalForm.FrankWolfeZigzag
 public import GameTheoryLib.Examples.NormalForm.HodgeDecomposition

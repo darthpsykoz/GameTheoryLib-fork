@@ -180,6 +180,7 @@ GameTheoryLib/
 │   ├── Replicator.lean                   replicator dynamics for several players (Phase 5AH)
 │   ├── ReplicatorAverages.lean           averages over time of these paths (Phase 5AJ)
 │   ├── ReplicatorPaths.lean              where these paths end, zero-sum games (Phase 5AI)
+│   ├── ReplicatorRationalizable.lean     these paths only keep rationalizable actions (Phase 5AO)
 │   ├── SinglePeaked.lean                 votes over options on a line & the median voter
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
@@ -889,6 +890,7 @@ Active module flow:
   NormalForm/Replicator + Repeated/Learning/Reinforcement ──► Repeated/Learning/SmallSteps
   MathlibExtras/RelativeEntropy ──► MathlibExtras/GrowthRate
   MathlibExtras/GrowthRate + NormalForm/Replicator ──► NormalForm/ReplicatorPaths
+  NormalForm/{CorrelatedRationalizable, ReplicatorPaths} ──► NormalForm/ReplicatorRationalizable
   MathlibExtras/TimeMean + NormalForm/{Correlated, ReplicatorPaths} ──► NormalForm/ReplicatorAverages
   MathlibExtras/MirrorMap ──► Repeated/NoRegret/DualAveraging ──► Repeated/NoRegret/EntropicHedge
   MathlibExtras/MirrorMap ──► MathlibExtras/NegEntropy ──► Repeated/NoRegret/EntropicHedge

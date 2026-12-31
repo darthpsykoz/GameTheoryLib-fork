@@ -1663,6 +1663,12 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OnePlan.patient_cooperation
 #print axioms GameTheoryLib.Examples.OnePlan.long_payoff_iff
 
+-- Phase 10I · Power control again and again
+#print axioms GameTheoryLib.Examples.PowerControl.isSubgamePerfect_grimPlan_iff
+#print axioms GameTheoryLib.Examples.PowerControl.isSubgamePerfect_grimPlan_of_le
+#print axioms GameTheoryLib.Examples.PowerControl.exists_isSubgamePerfect_grimPlan
+#print axioms GameTheoryLib.Examples.PowerControl.grim_but_not_forgetful
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

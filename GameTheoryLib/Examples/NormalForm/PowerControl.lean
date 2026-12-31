@@ -134,7 +134,7 @@ theorem isStandard_bestPower (hh : ∀ i, 0 < h i) (hs : 0 < s) (hβ : 0 < β) :
       _ = α * bestPower h s β p i := by rw [bestPower, mul_left_comm, mul_div_assoc]
 
 /-- The payoff of user `i` as a multiple of the efficiency at the attained ratio. -/
-private theorem efficiency_update (hh : ∀ i, 0 < h i) (hs : 0 < s) (p : N → ℝ≥0) (i : N)
+theorem efficiency_update (hh : ∀ i, 0 < h i) (hs : 0 < s) (p : N → ℝ≥0) (i : N)
     (a : ℝ≥0) :
     efficiency h s R f (update p i a) i = R i * (h i / interference h s p i) *
       (f (h i * a / interference h s p i) / (h i * a / interference h s p i)) := by

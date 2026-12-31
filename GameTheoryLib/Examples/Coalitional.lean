@@ -25,6 +25,7 @@ public import GameTheoryLib.Examples.Coalitional.TollRoad
 public import GameTheoryLib.Examples.Coalitional.TwoAllies
 public import GameTheoryLib.Examples.Coalitional.TwoCelebrities
 public import GameTheoryLib.Examples.Coalitional.Undominated
+public import GameTheoryLib.Examples.Coalitional.VotingCycle
 public import GameTheoryLib.Examples.Coalitional.WeightedGlove
 public import GameTheoryLib.Examples.Coalitional.Windfall
 

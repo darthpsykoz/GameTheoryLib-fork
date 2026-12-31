@@ -727,7 +727,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8X)
+-- Phase 8 · Coalitional games (8A–8Y)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -863,6 +863,9 @@ run_cmd do
 #print axioms GameTheoryLib.CoalitionalGame.satisfiesOwenAxioms_iff
 #print axioms GameTheoryLib.CoalitionalGame.sum_owenValue_eq_shapleyValue
 #print axioms GameTheoryLib.CoalitionalGame.IsConvex.owenValue_mem_core
+#print axioms GameTheoryLib.CoalitionalGame.isFairAllocation_iff
+#print axioms GameTheoryLib.CoalitionalGame.myersonValue_eq_shapleyValueOn_of_complete
+#print axioms GameTheoryLib.CoalitionalGame.IsSuperadditive.myersonValue_le_sup_edge
 #print axioms GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover
 #print axioms GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le
 #print axioms GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff
@@ -1400,6 +1403,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RandomOrders.banzhafValue_notMem_weberSet
 #print axioms GameTheoryLib.Examples.TwoAllies.owenValue_majority
 #print axioms GameTheoryLib.Examples.TwoAllies.owenValue_unanimityGame
+#print axioms GameTheoryLib.Examples.Middleman.myersonValue_twoLinks
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq

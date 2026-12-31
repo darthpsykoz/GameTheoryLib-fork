@@ -30,7 +30,8 @@ the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. D
 a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Random orders of the players are in
 \leanmod{GameTheoryLib.Coalitional.WeberSet}, random coalitions in \leanmod{GameTheoryLib.Coalitional.MultilinearExtension}, and weights in
 \leanmod{GameTheoryLib.Coalitional.WeightedShapley}. The probabilistic values of \leanmod{GameTheoryLib.Coalitional.ProbabilisticValue}
-include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.OwenValue} contains the Owen value. Games without transferable utility
+include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.OwenValue} contains the Owen value. For
+players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2614,4 +2615,76 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:owen-axioms}
   The majority game is the sum of the unanimity games of the three pairs, minus twice the one of all players.
+\end{proof}
+
+\section{Players in a network}
+
+\begin{definition}[Myerson value]
+  \label{def:myerson-value}
+  \lean{GameTheoryLib.CoalitionalGame.linksWithin, GameTheoryLib.CoalitionalGame.groupIn, GameTheoryLib.CoalitionalGame.graphGame, GameTheoryLib.CoalitionalGame.myersonValue}
+  \leanok
+  \uses{def:coalitional-game, def:shapley-value}
+  Let $g$ be a graph with the players as vertices. The members of a coalition $S$ split into groups that are connected by links between members of $S$. In the game for the graph, $S$ is worth the sum of the worths of these groups. The \emph{Myerson value} is the Shapley value of this game~\cite[\S 8]{MondererSamet2002}.
+\end{definition}
+
+\begin{lemma}[Properties of the game for a graph]
+  \label{lem:graph-game}
+  \lean{GameTheoryLib.CoalitionalGame.graphGame_worth_union, GameTheoryLib.CoalitionalGame.graphGame_worth_of_reachable, GameTheoryLib.CoalitionalGame.graphGame_worth_sup_edge}
+  \leanok
+  \uses{def:myerson-value}
+  \begin{enumerate}
+    \item If there are no links between the disjoint coalitions $S$ and $T$, then the worth of $S \cup T$ is the sum of the worths of $S$ and $T$.
+    \item If the members of $S$ are connected by links between them, then $S$ keeps its worth.
+    \item A new link between $i$ and $j$ does not matter for coalitions without $i$ or without $j$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Without links to other members, a group stays the same in a larger coalition. A new link is only used if both of its players are members.
+\end{proof}
+
+\begin{theorem}[Myerson's theorem]
+  \label{thm:myerson}
+  \lean{GameTheoryLib.CoalitionalGame.IsFairAllocation, GameTheoryLib.CoalitionalGame.myersonValue_eq_shapleyValueOn, GameTheoryLib.CoalitionalGame.sum_myersonValue, GameTheoryLib.CoalitionalGame.myersonValue_sub_eq, GameTheoryLib.CoalitionalGame.IsFairAllocation.unique, GameTheoryLib.CoalitionalGame.isFairAllocation_iff}
+  \leanok
+  \uses{def:myerson-value}
+  Fix a game. A rule gives payoffs for every graph. The Myerson value is the only rule with two properties~\cite[Theorem~15]{MondererSamet2002}. Each connected group shares its own worth. If two players add a link between them, then both gain or lose the same amount. The theorem is due to~\cite{Myerson1977}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:graph-game, thm:shapley-axioms, thm:shapley-marginal}
+  The members of a connected group only depend on the game inside of the group, and there the Shapley value shares the worth of the group. The two players of a new link are interchangeable in the difference of the two games. For uniqueness, use induction on the graph. The difference of two rules is constant on each connected group, and its sum is zero.
+\end{proof}
+
+\begin{proposition}[Complete groups and more links]
+  \label{prop:myerson-more}
+  \lean{GameTheoryLib.CoalitionalGame.myersonValue_eq_shapleyValueOn_of_complete, GameTheoryLib.CoalitionalGame.myersonValue_top, GameTheoryLib.CoalitionalGame.IsSuperadditive.graphGame_worth_le, GameTheoryLib.CoalitionalGame.IsSuperadditive.graphGame_worth_mono, GameTheoryLib.CoalitionalGame.IsSuperadditive.myersonValue_le_sup_edge}
+  \leanok
+  \uses{def:myerson-value, def:coalition-structure}
+  \begin{enumerate}
+    \item If all members of a connected group have links with each other, then each member receives the Shapley value of the subgame of the group~\cite[\S 7]{Winter2002}. For the complete graph, the Myerson value is the Shapley value.
+    \item In a superadditive game, more links never reduce the worth of a coalition. Two players never lose by adding a link between them.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:graph-game, thm:shapley-marginal}
+  In the first part, all coalitions inside of the group keep their worths. In the second part, each group for the smaller graph lies in a group for the larger graph. The worths of the coalitions without one of the two players do not change, so the marginal contributions of both players grow.
+\end{proof}
+
+\begin{proposition}[A player in the middle]
+  \label{prop:middleman}
+  \lean{GameTheoryLib.Examples.Middleman.oneLink, GameTheoryLib.Examples.Middleman.twoLinks, GameTheoryLib.Examples.Middleman.fair_eq, GameTheoryLib.Examples.Middleman.myersonValue_twoLinks}
+  \leanok
+  \uses{def:myerson-value}
+  In the majority game of three players, let player $1$ have a link to each of the others, without a link between the players $0$ and $2$. The Myerson value is $(1/6, 2/3, 1/6)$. With only the link between $0$ and $1$, it is $(1/2, 1/2, 0)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:myerson}
+  Start without links and add one link after the other. Both properties together give linear equations for the payoffs.
 \end{proof}

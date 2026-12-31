@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9K | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9L | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3644,6 +3644,19 @@ With two different stations, it can be too low, and a toll for the better statio
 (`BaseStations.exists_welfare_lt`).
 
 **Plan & Read.** [Implementation plan](plans/9.md#9k-the-price-of-anarchy). `[LT11]` §8.3.2.
+
+### 9L Leaving crowded places
+
+Many users share finitely many places, and each place has a limit. In each step, some users leave the places over the limit and choose a place by chance.
+
+- [x] **[Everybody has enough in the end](GameTheoryLib/Population/CrowdedPlaces.lean).** Let there be room for all users. If the number of users who leave a
+  place is between $c$ times its excess and the excess, then the sum of all excesses shrinks by the factor $1-c/n$ in each step
+  (`CrowdedPlaces.excess_step_le`). The loads converge, and in the limit, no place is over its limit (`CrowdedPlaces.exists_tendsto_iterate`).
+
+**Example.** On [crowded channels](GameTheoryLib/Examples/Population/CrowdedChannels.lean), the rule of the book works if the users share the rate of a channel. If
+the rate falls too quickly with the load, then the users can go back and forth forever.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9l-leaving-crowded-places). `[LT11]` §6.8.
 
 ---
 

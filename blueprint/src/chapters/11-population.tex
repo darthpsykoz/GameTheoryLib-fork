@@ -715,3 +715,47 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \uses{thm:population-anarchy}
   Since $1 + t u \le (1 + u)^t$ for $t \ge 1$ and $u \ge 0$, the total rate of a station does not fall if it gets more users. So Theorem~\ref{thm:population-anarchy} applies. For the second part, let $\delta > 0$ be small, $P = \delta^2$ and $K P = 1$. One station has the noise $\delta^2$, and $N > 1 / \delta^2$ others have the noise $1 + \delta^2$. Then all users are at the first station in the equilibrium, and the total rate is at most $P$. If only the share $\delta$ stays there and the others divide equally, then the total rate is at least $(2 - 6 \delta) P$.
 \end{proof}
+
+\begin{definition}[Leaving crowded places]
+  \label{def:crowded-places}
+  \lean{GameTheoryLib.CrowdedPlaces.step, GameTheoryLib.CrowdedPlaces.excess, GameTheoryLib.CrowdedPlaces.IsCautious, GameTheoryLib.CrowdedPlaces.excess_nonneg, GameTheoryLib.CrowdedPlaces.excess_eq_zero_iff, GameTheoryLib.CrowdedPlaces.sum_step}
+  \leanok
+  Let $x_j$ be the number of users at the place $j$, for $n$ places, and let $M_j$ be the limit of this place. These numbers are real. In one step, $w_j(x_j)$ users leave the place $j$, and each place gets $\frac{1}{n} \sum_k w_k(x_k)$ of them. The total number of users does not change. The \emph{excess} is $L(x) = \sum_j \max(0, x_j - M_j)$. It is zero if and only if no place is over its limit. The users are \emph{cautious} up to the load $T$ with the constant $c$ if $w_j(y) = 0$ for $0 \le y \le M_j$ and $c (y - M_j) \le w_j(y) \le y - M_j$ for $M_j \le y \le T$.
+\end{definition}
+
+\begin{theorem}[Everybody has enough in the end]
+  \label{thm:crowded-places}
+  \lean{GameTheoryLib.CrowdedPlaces.step_nonneg, GameTheoryLib.CrowdedPlaces.excess_step_le, GameTheoryLib.CrowdedPlaces.iterate_nonneg_and_sum, GameTheoryLib.CrowdedPlaces.excess_iterate_le, GameTheoryLib.CrowdedPlaces.excess_iterate_le_of_le, GameTheoryLib.CrowdedPlaces.exists_tendsto_iterate}
+  \leanok
+  \uses{def:crowded-places}
+  Let $0 < c \le 1$, let $T$ be the number of users, and let the users be cautious up to $T$ with the constant $c$. Suppose that $x_j \ge 0$ and $M_j \ge 0$ for all $j$, and that $T \le \sum_j M_j$.
+  \begin{enumerate}
+    \item The excess after $t$ steps is at most $(1 - c / n)^t L(x)$.
+    \item If $\eta > 0$ and $t \ge \frac{n}{c} \log(L(x) / \eta)$, then the excess after $t$ steps is at most $\eta$.
+    \item The loads converge. In the limit, no place is over its limit.
+  \end{enumerate}
+  Compare~\cite[Proposition 175]{LasaulceTembine2011}, where the assumption that the users are cautious is missing.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The users who leave lower the excess of their places by $W = \sum_j w_j(x_j)$, and they add at most $W / n$ at each place. There is room for all users, so some place has the free room $L(x) / n$. There, at least $\min(W, L(x)) / n \ge c L(x) / n$ new users do not add to the excess. This gives the first part, and the second part follows with $1 - s \le e^{-s}$. Each load changes by at most $2 L(x)$ in a step. So the changes have a finite sum, and the loads converge.
+\end{proof}
+
+\begin{theorem}[Crowded channels]
+  \label{thm:crowded-channels}
+  \lean{GameTheoryLib.Examples.CrowdedChannels.leaving, GameTheoryLib.Examples.CrowdedChannels.isCautious, GameTheoryLib.Examples.CrowdedChannels.exists_tendsto, GameTheoryLib.Examples.CrowdedChannels.steepRate, GameTheoryLib.Examples.CrowdedChannels.steepRate_pos, GameTheoryLib.Examples.CrowdedChannels.strictAnti_steepRate, GameTheoryLib.Examples.CrowdedChannels.one_le_steepRate_iff, GameTheoryLib.Examples.CrowdedChannels.loads, GameTheoryLib.Examples.CrowdedChannels.step_loads, GameTheoryLib.Examples.CrowdedChannels.excess_iterate}
+  \leanok
+  \uses{def:crowded-places}
+  A user of the channel $j$ with the load $y$ has the rate $f_j(y)$ and needs the rate $U > 0$. If $f_j(y) < U$, then $w_j(y) = y (U - f_j(y)) / (A f_j(y))$ users leave, and otherwise nobody leaves~\cite[\S 6.8]{LasaulceTembine2011}.
+  \begin{enumerate}
+    \item Let $f_j(y) = g_j / y$ with $g_j > 0$, and let $M_j = g_j / U$. Let $T$ be the number of users, $T \le \sum_j M_j$, $A \ge 1$, and $T \le A M_j$ for all $j$. Then the loads converge from each start with nonnegative loads, and in the limit, all users have enough.
+    \item Let $A > 0$, $U = 1$ and $f(y) = (1 + A / 2)^{7 - 14 y}$ on two channels. This rate is positive and falls with the load, and $f(y) \ge 1$ if and only if $y \le 1/2$. From the loads $4/7$ and $3/7$, the two channels change their roles in each step. So the excess is always $1/14$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:crowded-places}
+  In the first part, $w_j(y) = \frac{y}{A M_j} (y - M_j)$ over the limit. So the users are cautious with $c = 1 / A$, and Theorem~\ref{thm:crowded-places} applies. In the second part, $f(4/7) = 1 / (1 + A / 2)$. So half of the $4/7$ users leave, and half of them come back. The new load is $3/7$.
+\end{proof}

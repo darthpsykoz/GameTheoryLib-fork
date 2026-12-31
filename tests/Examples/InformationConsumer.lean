@@ -118,6 +118,17 @@ example (μ : Convexity.StdSimplex ℝ (Fin 2)) (h : μ.weights 1 = 3 / 10) :
 
 end Prosecutor
 
+section SharedMistake
+
+open SharedMistake
+
+-- If it is dry, then the states that matter for the two players are disjoint.
+example : Disjoint (space.minimalFor true .dry) (space.minimalFor false .dry) := by
+  rw [minimalFor_dry, minimalFor_dry, Set.disjoint_singleton]
+  exact fun h => Weather.noConfusion h
+
+end SharedMistake
+
 section SuspiciousReading
 
 open GameTheoryLib.Examples.SuspiciousReading InspectionPayoffs

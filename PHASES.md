@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2P | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3N | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5P | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8S | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1226,7 +1226,7 @@ Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phase 5L in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phase 5N in
-[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phase 5O in
+[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
 constructs the law of infinite sequences from finite prefixes. 5B also uses its
@@ -1639,6 +1639,25 @@ These results are for states of positive probability.
 
 **Plan and reading.** [Implementation plan](plans/5O.md) · [Consumer tests](tests/InformationConsumer.lean) ·
 `[MSZ20]` §§9.1–9.2 (historical: `[Aum76]`, `[GP82]`).
+
+### 5P Belief spaces
+
+- [x] **Let the players be wrong.** In each state of a [belief space](GameTheoryLib/Information/Knowledge/BeliefSpace.lean), every
+  player has a belief about the state, and knows this belief. The beliefs need not come from a common prior.
+  - An event is common belief if and only if it contains every state that can be reached from the true state, if in each step
+    some player considers the next state possible (`isCommonBelief_iff`).
+  - The states that can be reached are the smallest set that the players never leave in their beliefs (`isLeast_minimal`).
+- [x] **Find out if there is a common prior.** A distribution is [consistent](GameTheoryLib/Information/Knowledge/Consistency.lean) if it is the
+  average belief of every player. Then all beliefs are its conditional distributions (`isConsistent_iff`).
+  - If no smaller set of states is enough, then there is at most one consistent distribution (`IsConsistent.eq_of_minimal`).
+  - If the true state is consistent, then this is common belief (`isCommonBelief_consistentStates`). If it is not, then the players can
+    be wrong about it.
+
+**Example.** One player is sure of rain, and the other one is sure of snow, but [it is dry](GameTheoryLib/Examples/Information/SharedMistake.lean).
+No common prior explains this. But it is common belief that there is one.
+
+**Plan and reading.** [Implementation plan](plans/5P.md) · [Consumer tests](tests/InformationConsumer.lean) ·
+`[MSZ20]` §§10.1, 10.2, 10.4 and 10.6.
 
 ## 6 Extensive-form games
 

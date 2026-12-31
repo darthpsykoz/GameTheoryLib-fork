@@ -931,3 +931,137 @@ Logarithms are natural, so lengths and rates are in nats.
   In the first round, the first player hears that the state is not the last one. After this, the first player is certain,
   and announces this in the second round.
 \end{proof}
+
+\section{Belief spaces}
+
+This section follows \leanmod{GameTheoryLib.Information.Knowledge.BeliefSpace} and
+\leanmod{GameTheoryLib.Information.Knowledge.Consistency}. All beliefs have finite support, but the set of states can be infinite.
+
+\begin{definition}[Belief space]
+  \label{def:belief-space}
+  \lean{GameTheoryLib.BeliefSpace, GameTheoryLib.BeliefSpace.possible, GameTheoryLib.BeliefSpace.believes, GameTheoryLib.BeliefSpace.mem_believes_iff, GameTheoryLib.BeliefSpace.IsCommonBelief}
+  \leanok
+  In a \emph{belief space}, every player $i$ has a belief $\pi_i(\omega) \in \Delta(Y)$ in each state $\omega \in Y$, and
+  $\pi_i(\omega') = \pi_i(\omega)$ if $\pi_i(\omega)$ gives $\omega'$ a positive
+  probability~\cite[Definition~10.1]{MaschlerSolanZamir2020}. Player $i$ \emph{believes} in the event $A$ at $\omega$ if
+  $\pi_i(A \mid \omega) = 1$. The event is \emph{common belief} at $\omega$ if every player believes in it, every player believes that every player
+  believes in it, and so on~\cite[Definition~10.9]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Belief operators]
+  \label{thm:belief-operators}
+  \lean{GameTheoryLib.BeliefSpace.believes_mono, GameTheoryLib.BeliefSpace.believes_inter, GameTheoryLib.BeliefSpace.believes_believes, GameTheoryLib.BeliefSpace.believes_compl_believes}
+  \leanok
+  \uses{def:belief-space}
+  Let $B_i A$ be the event that player $i$ believes in $A$. Then $B_i(A \cap C) = B_i A \cap B_i C$, $B_i B_i A = B_i A$ and
+  $B_i\bigl((B_i A)^c\bigr) = (B_i A)^c$. If $A \subseteq C$, then $B_i A \subseteq B_i C$~\cite[Theorems~10.7 and~10.8]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Player $i$ has the same belief in all states that they consider possible.
+\end{proof}
+
+\begin{theorem}[Common belief and belief subspaces]
+  \label{thm:common-belief}
+  \lean{GameTheoryLib.BeliefSpace.Links, GameTheoryLib.BeliefSpace.isCommonBelief_iff, GameTheoryLib.BeliefSpace.IsSubspace, GameTheoryLib.BeliefSpace.IsSubspace.inter, GameTheoryLib.BeliefSpace.IsSubspace.isCommonBelief, GameTheoryLib.BeliefSpace.minimal, GameTheoryLib.BeliefSpace.isLeast_minimal, GameTheoryLib.BeliefSpace.minimalFor, GameTheoryLib.BeliefSpace.isLeast_minimalFor, GameTheoryLib.BeliefSpace.minimalFor_eq}
+  \leanok
+  \uses{def:belief-space}
+  Draw an arrow from $\omega$ to $\omega'$ if some player considers $\omega'$ possible in $\omega$. A \emph{belief subspace} is a set of states that no arrow
+  leaves~\cite[Definition~10.21]{MaschlerSolanZamir2020}.
+  \begin{enumerate}
+    \item The event $A$ is common belief at $\omega$ if and only if $A$ contains the end of every path with at least one arrow that starts in $\omega$.
+          In particular, a belief subspace is common belief in all of its states.
+    \item The states that can be reached from $\omega$, together with $\omega$, form the smallest belief subspace that
+          contains $\omega$~\cite[Theorems~10.25 and~10.35]{MaschlerSolanZamir2020}.
+    \item The smallest belief subspace in which player $i$ believes at $\omega$ is the union of these sets over all states that player $i$ considers
+          possible~\cite[Theorem~10.36]{MaschlerSolanZamir2020}. If $\omega$ is one of these states, then it is the set of part~(2).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction on the length of the list of players, and on the length of the path.
+\end{proof}
+
+\begin{definition}[Consistent distributions]
+  \label{def:consistent-prior}
+  \lean{GameTheoryLib.BeliefSpace.IsConsistent, GameTheoryLib.BeliefSpace.consistentStates}
+  \leanok
+  \uses{def:belief-space}
+  A distribution $p$ is \emph{consistent} if $p = \sum_\omega p(\omega)\, \pi_i(\omega)$ for every
+  player $i$~\cite[Definition~10.49]{MaschlerSolanZamir2020}. A state $\omega$ is \emph{consistent} if $p(\omega) > 0$ for some consistent $p$.
+\end{definition}
+
+\begin{theorem}[Common priors]
+  \label{thm:consistent-prior}
+  \lean{GameTheoryLib.iConvexComb_condOn_class, GameTheoryLib.BeliefSpace.cell, GameTheoryLib.BeliefSpace.isConsistent_iff, GameTheoryLib.BeliefSpace.IsConsistent.mem_possible, GameTheoryLib.BeliefSpace.IsConsistent.isSubspace, GameTheoryLib.BeliefSpace.IsConsistent.eq_of_minimal}
+  \leanok
+  \uses{def:consistent-prior, thm:common-belief}
+  \begin{enumerate}
+    \item The distribution $p$ is consistent if and only if, for each player $i$ and each state with $p(\omega) > 0$, the belief $\pi_i(\omega)$ is the
+          conditional distribution of $p$ given the event that player $i$ has this belief~\cite[Definition~10.46]{MaschlerSolanZamir2020}.
+    \item The support of a consistent distribution is a belief subspace~\cite[Theorem~10.50]{MaschlerSolanZamir2020}.
+    \item If a belief subspace has no smaller nonempty belief subspaces, then it carries at most one consistent
+          distribution~\cite[Theorem~10.52]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For part~(1), split the sum by the different beliefs of player $i$. Part~(2) holds because $p(\omega') \ge p(\omega)\, \pi_i(\omega' \mid \omega)$. For
+  part~(3), let $p$ and $q$ be consistent. By part~(2), both have full support. Let $t$ be the smallest value of $p / q$. Then $p - t q \ge 0$ is also its own average
+  belief, so its support is a belief subspace. It is smaller, so it is empty, and $p = t q$. Then $t = 1$.
+\end{proof}
+
+\begin{theorem}[Beliefs about consistency]
+  \label{thm:belief-consistency}
+  \lean{GameTheoryLib.BeliefSpace.isCommonBelief_consistentStates, GameTheoryLib.BeliefSpace.mem_believes_compl_consistentStates, GameTheoryLib.BeliefSpace.isCommonBelief_compl_consistentStates}
+  \leanok
+  \uses{def:consistent-prior, thm:common-belief}
+  \begin{enumerate}
+    \item If $\omega$ is consistent, then it is common belief at $\omega$ that the state is consistent~\cite[Theorem~10.54]{MaschlerSolanZamir2020}.
+    \item If $\omega$ is not consistent, then each player who considers $\omega$ possible at $\omega$ believes that the state is not
+          consistent~\cite[Theorem~10.55]{MaschlerSolanZamir2020}. If the players always consider the true state possible in the states of the smallest belief
+          subspace, then this is common belief~\cite[Theorem~10.56]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:consistent-prior}
+  All states in the support of a consistent distribution are consistent, and the support is a belief subspace. For part~(2), if player $i$ considers a consistent state
+  $\omega'$ possible, then they also consider $\omega$ possible at $\omega'$. So $\omega$ is in the support as well.
+\end{proof}
+
+\begin{proposition}[Players with a common prior]
+  \label{prop:belief-prior}
+  \lean{GameTheoryLib.BeliefSpace.ofPrior, GameTheoryLib.BeliefSpace.isConsistent_ofPrior, GameTheoryLib.BeliefSpace.believes_ofPrior}
+  \leanok
+  \uses{def:consistent-prior, def:common-knowledge}
+  Let $P$ be a common prior with $P(\omega) > 0$ for all states, and let each player learn a cell of a partition. The conditional distributions of $P$ form a belief
+  space, and $P$ is consistent. Players believe in an event if and only if they know it~\cite[Theorem~10.11]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:consistent-prior}
+  The belief gives a positive probability exactly to the states in the cell. The average of the conditional distributions is $P$.
+\end{proof}
+
+\begin{proposition}[A shared mistake]
+  \label{prop:shared-mistake}
+  \lean{GameTheoryLib.Examples.SharedMistake.space, GameTheoryLib.Examples.SharedMistake.consistentStates_eq, GameTheoryLib.Examples.SharedMistake.isCommonBelief_consistentStates_dry, GameTheoryLib.Examples.SharedMistake.minimalFor_dry}
+  \leanok
+  \uses{def:consistent-prior, thm:common-belief}
+  There are three states: rain, dry and snow. If it rains or snows, then both players are sure of it. If it is dry, then the first player is sure of rain, and
+  the second one is sure of snow. The dry state is not consistent. But in this state, it is common belief that the state is
+  consistent~\cite[Example~10.27 and Exercise~10.80]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:consistent-prior}
+  In a state in the support of a consistent distribution, all players consider the true state possible. Each path from the dry state leads to rain or to snow, which are
+  consistent.
+\end{proof}

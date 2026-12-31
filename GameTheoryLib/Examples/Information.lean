@@ -7,6 +7,7 @@ public import GameTheoryLib.Examples.Information.NonconvexTeam
 public import GameTheoryLib.Examples.Information.PrivateCost
 public import GameTheoryLib.Examples.Information.PrivateMatrix
 public import GameTheoryLib.Examples.Information.Prosecutor
+public import GameTheoryLib.Examples.Information.SharedMistake
 public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation
 public import GameTheoryLib.Examples.Information.TwoAnnouncements

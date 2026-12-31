@@ -11,5 +11,5 @@ public import GameTheoryLib.Information.Teams
 # Information structures
 
 Radner team optimality, Blackwell comparison of experiments, Bayesian persuasion, cheap talk,
-Bayesian games, common knowledge, and games from information theory and statistics.
+Bayesian games, common knowledge, belief spaces, and games from information theory and statistics.
 -/

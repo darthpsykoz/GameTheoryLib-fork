@@ -2,10 +2,10 @@ module
 
 public import GameTheoryLib.Coalitional.MarketPrices
 
+import GameTheoryLib.MathlibExtras.OrthantSeparation
 import GameTheoryLib.MathlibExtras.ShapleyFolkman
 import Mathlib.Algebra.Order.Pi
 import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -264,76 +264,13 @@ private theorem IsStable.exists_prices [Nonempty L] (hE : E.IsMonotone) (hz : E.
     ∃ p : L → ℝ, 0 ≤ p ∧ ∑ l, p l = 1 ∧ ∀ v : N → L → ℝ, (∀ i, v i ∈ changes E z i) →
       -(Fintype.card L * M) ≤ ∑ i, p ⬝ᵥ v i := by
   classical
-  let C : ℝ := Fintype.card L * M
-  let Q : Set (L → ℝ) := {e | ∀ l, e l < -C}
-  have hQ : IsOpen Q := by
-    have : Q = ⋂ l, {e | e l < -C} := by ext e; simp [Q]
-    rw [this]
-    exact isOpen_iInter_of_finite fun l => isOpen_lt (continuous_apply l) continuous_const
-  have hQ' : Convex ℝ Q := by
-    have : Q = ⋂ l, {e | e l < -C} := by ext e; simp [Q]
-    rw [this]
-    exact convex_iInter fun l => convex_halfSpace_lt (LinearMap.proj (R := ℝ) l).isLinear _
-  obtain ⟨f, u, hfQ, hf⟩ := geometric_hahn_banach_open hQ' hQ
-    (convex_convexHull ℝ (∑ i, changes E z i)) (Set.disjoint_left.2 fun v hvQ hv => by
-      obtain ⟨l, hl⟩ := hz.exists_le_of_mem_convexHull hE hM₀ hM hv
-      exact absurd (hvQ l) (not_lt.2 hl))
-  have h₀ : u ≤ 0 := by
-    have := hf 0 (subset_convexHull ℝ _ (Set.mem_fintype_sum _ _ |>.2
-      ⟨0, fun i => Set.mem_insert _ _, by simp⟩))
-    simpa using this
-  have hfx (x : L → ℝ) : f x = (fun l => f (Pi.single l 1)) ⬝ᵥ x := by
-    conv_lhs => rw [pi_eq_sum_univ' x]
-    simp only [map_sum, map_smul, smul_eq_mul, dotProduct]
-    exact sum_congr rfl fun l _ => mul_comm _ _
-  let q : L → ℝ := fun l => f (Pi.single l 1)
-  have hq₀ : 0 ≤ q := fun l => by
-    -- Otherwise, take a very large negative amount of this good.
-    by_contra! hneg
-    change q l < 0 at hneg
-    let t : ℝ := |f (fun _ => -C - 1)| / -q l
-    have ht : 0 ≤ t := div_nonneg (abs_nonneg _) (by linarith)
-    have h₁ := hfQ ((fun _ => -C - 1) - t • Pi.single l 1) fun k => by
-      have : 0 ≤ t * (Pi.single l 1 : L → ℝ) k := mul_nonneg ht (by
-        rw [Pi.single_apply]; split_ifs <;> norm_num)
-      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-      linarith
-    rw [map_sub, map_smul, smul_eq_mul] at h₁
-    change _ - t * q l < u at h₁
-    have h₂ : t * q l = -|f (fun _ => -C - 1)| := by
-      simp only [t]
-      rw [div_mul_eq_mul_div, div_neg, mul_div_cancel_right₀ _ hneg.ne]
-    linarith [neg_abs_le (f fun _ => -C - 1)]
-  have hq₁ : 0 < ∑ l, q l := by
-    refine (sum_nonneg fun l _ => hq₀ l).lt_of_ne fun h => ?_
-    have h₁ : q = 0 := by
-      ext l
-      exact (sum_eq_zero_iff_of_nonneg fun l _ => hq₀ l).1 h.symm l (mem_univ l)
-    have h₂ := hfQ (fun _ => -C - 1) fun _ => by linarith
-    have h₃ := hf 0 (subset_convexHull ℝ _ (Set.mem_fintype_sum _ _ |>.2
-      ⟨0, fun i => Set.mem_insert _ _, by simp⟩))
-    rw [hfx] at h₂ h₃
-    change q ⬝ᵥ _ < u at h₂
-    change u ≤ q ⬝ᵥ _ at h₃
-    rw [h₁, zero_dotProduct] at h₂ h₃
-    linarith
-  refine ⟨(∑ l, q l)⁻¹ • q, smul_nonneg (inv_nonneg.2 hq₁.le) hq₀, ?_, fun v hv => ?_⟩
-  · simp only [Pi.smul_apply, smul_eq_mul, ← mul_sum]
-    exact inv_mul_cancel₀ hq₁.ne'
-  · have h₁ := hf (∑ i, v i) (subset_convexHull ℝ _ (Set.mem_fintype_sum _ _ |>.2 ⟨v, hv, rfl⟩))
-    have h₂ : -C * ∑ l, q l ≤ u := by
-      refine le_of_forall_pos_lt_add fun δ hδ => ?_
-      have h₃ := hfQ (fun _ => -C - δ / (∑ l, q l) / 2) fun _ => by
-        have : 0 < δ / (∑ l, q l) / 2 := by positivity
-        linarith
-      rw [hfx, dotProduct, ← sum_mul] at h₃
-      have h₄ : (∑ l, q l) * (-C - δ / (∑ l, q l) / 2) = -C * ∑ l, q l - δ / 2 := by
-        field_simp
-      change (∑ l, q l) * _ < u at h₃
-      linarith
-    rw [← dotProduct_sum, smul_dotProduct, smul_eq_mul, inv_mul_eq_div, le_div_iff₀ hq₁]
-    rw [hfx] at h₁
-    exact h₂.trans h₁
+  obtain ⟨p, hp₀, hp₁, hp⟩ := MathlibExtras.exists_weights_of_convexHull
+    (X := ∑ i, changes E z i) (C := Fintype.card L * M)
+    ⟨0, (Set.mem_fintype_sum _ _).2 ⟨0, fun i => Set.mem_insert _ _, by simp⟩⟩
+    fun v hv => hz.exists_le_of_mem_convexHull hE hM₀ hM hv
+  refine ⟨p, hp₀, hp₁, fun v hv => ?_⟩
+  rw [← dotProduct_sum]
+  exact hp _ ((Set.mem_fintype_sum _ _).2 ⟨v, hv, rfl⟩)
 
 /-- **Anderson's theorem.** Let the preferences be monotone, and let no player own more than `M` of
 one good. Then for each stable allocation, there are prices such that the price gaps of all players

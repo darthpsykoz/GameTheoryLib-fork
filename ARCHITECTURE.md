@@ -82,6 +82,7 @@ GameTheoryLib/
 │   ├── DiscountedSum.lean                discounted sums and occupancies of a finite Markov chain
 │   ├── DiscountedTrajectory.lean         bounds and identities for history-dependent discounted rewards
 │   ├── Dissipation.lean                  functions that lose energy, Barbalat's lemma
+│   ├── DivisibleMeasure.lean             measures that can be cut into parts of any size
 │   ├── EmpiricalLaw.lean                 expected ℓ¹ error of independent draws
 │   ├── DriftBound.lean                   long-run averages from a function that goes down (Phase 2AR)
 │   ├── Entropy.lean                      Shannon entropy of finitely supported laws
@@ -119,6 +120,7 @@ GameTheoryLib/
 │   ├── MultiAffine.lean                  first-order expansion of averages over players
 │   ├── NegEntropy.lean                   negative entropy on the simplex & its mirror map softmax
 │   ├── OrthantDrift.lean                 random sums that stay close to the nonpositive orthant
+│   ├── OrthantSeparation.lean            weights that separate a set from the negative vectors
 │   ├── PiL2.lean                         feasible displacements in finite Hilbert products
 │   ├── PolynomialBranch.lean             limits of continuous roots of a polynomial in two variables
 │   ├── ProbabilityMeasureFixedPoint.lean fixed points & maximizers for probability measures
@@ -608,6 +610,7 @@ GameTheoryLib/
 │   ├── MarketPrices.lean                 market prices & the theorem of Debreu and Scarf (Phase 8AI)
 │   ├── EqualTreatment.lean               equal bundles for equal players & market prices exist (Phase 8AI)
 │   ├── PriceGap.lean                     stable allocations almost have market prices (Phase 8AJ)
+│   ├── ContinuumEconomy.lean             a continuum of traders & Aumann's theorem (Phase 8AK)
 │   ├── Flow.lean                         flows through the edges of a coalition
 │   ├── HartMasColell.lean                Hart–Mas-Colell potential of a coalition
 │   ├── Kohlberg.lean                     the prenucleolus by balanced collections, null players
@@ -1036,7 +1039,9 @@ Active module flow:
   MathlibExtras/KakutaniFan ──► MathlibExtras/KKMS
   MathlibExtras/KKMS + Coalitional/Balanced ──► Coalitional/NTU
   Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy ──► Coalitional/MarketPrices ──► Coalitional/EqualTreatment
-  MathlibExtras/ShapleyFolkman + Coalitional/MarketPrices ──► Coalitional/PriceGap
+  MathlibExtras/{OrthantSeparation, ShapleyFolkman} + Coalitional/MarketPrices ──► Coalitional/PriceGap
+  MathlibExtras/Atomless ──► MathlibExtras/DivisibleMeasure
+  MathlibExtras/{DivisibleMeasure, OrthantSeparation} + Coalitional/PriceGap ──► Coalitional/ContinuumEconomy
   Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/Core ──► Coalitional/SpanningTree

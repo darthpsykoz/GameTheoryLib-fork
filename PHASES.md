@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AU | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AJ | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3926,6 +3926,20 @@ In 8AI, the players like mixtures of bundles, and there are many copies of each 
 **Example.** [Three traders](GameTheoryLib/Examples/Coalitional/ThreeTraders.lean) can each use only one of two goods. There are no market prices. But there is a stable allocation, and with equal prices, its gaps together are at most $1/2$.
 
 **Plan & Read.** [Implementation plan](plans/8AJ.md). `[And92]` §§2–5.
+
+### 8AK A continuum of traders
+
+In 8AI and 8AJ, there are finitely many players, and market prices only exist in the limit or with a small error. Now there are so many traders that one of them alone has no weight. Then there is no error.
+
+- [x] **[Cutting measures into parts](GameTheoryLib/MathlibExtras/DivisibleMeasure.lean).** If a finite measure has no atoms, then each measurable set has a measurable subset of each smaller size (`exists_subset_measureReal_eq`). This is Sierpiński's theorem. On the real line and similar
+  spaces, a finite measure has no atoms if each point has the measure zero (`noAtoms_of_standardBorelSpace`).
+- [x] **[Aumann's theorem](GameTheoryLib/Coalitional/ContinuumEconomy.lean).** The traders form a finite measure space without atoms. An allocation is *stable* if no set of traders with a positive measure can do better with its own goods. This holds if and only if
+  the allocation is a competitive equilibrium for some positive prices (`PreferenceEconomy.isStableOn_iff_exists_isCompetitiveOn`). The preferences do not need to be convex.
+- [x] **[Weaker assumptions](GameTheoryLib/Coalitional/ContinuumEconomy.lean).** For monotone and measurable preferences, each stable allocation is a *quasi-equilibrium*: no better bundle is cheaper than the own goods (`PreferenceEconomy.IsStableOn.exists_isQuasiCompetitiveOn`).
+
+**Example.** [Many traders](GameTheoryLib/Examples/Coalitional/ManyTraders.lean) of the two kinds from the example in 8AI: one half owns $(3, 1)$, and the other half owns $(1, 3)$. Two traders have several stable allocations. Now only one is left, up to a set of measure zero: everybody gets $(2, 2)$.
+
+**Plan & Read.** [Implementation plan](plans/8AK.md). `[And92]` §6.
 
 ---
 

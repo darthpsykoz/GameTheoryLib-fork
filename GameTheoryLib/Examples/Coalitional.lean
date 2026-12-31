@@ -10,6 +10,7 @@ public import GameTheoryLib.Examples.Coalitional.Investment
 public import GameTheoryLib.Examples.Coalitional.LastWord
 public import GameTheoryLib.Examples.Coalitional.LimitedGain
 public import GameTheoryLib.Examples.Coalitional.Majority
+public import GameTheoryLib.Examples.Coalitional.ManyTraders
 public import GameTheoryLib.Examples.Coalitional.Middleman
 public import GameTheoryLib.Examples.Coalitional.NashAxioms
 public import GameTheoryLib.Examples.Coalitional.NewFamily

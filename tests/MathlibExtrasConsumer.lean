@@ -401,6 +401,19 @@ example {X : Type*} [Finite X] (p : (n : ℕ) → (Fin n → X) → Convexity.St
 
 end DiscountedTrajectories
 
+section DivisibleMeasure
+
+open MeasureTheory
+
+-- Each set of real numbers can be cut into two parts of the same size.
+example {μ : Measure ℝ} [IsFiniteMeasure μ] [NullSingletonClass μ] {A : Set ℝ}
+    (hA : MeasurableSet A) : ∃ S ⊆ A, MeasurableSet S ∧ μ.real S = μ.real A / 2 := by
+  have := noAtoms_of_standardBorelSpace (μ := μ)
+  have h : 0 ≤ μ.real A := measureReal_nonneg
+  exact exists_subset_measureReal_eq hA (by linarith) (by linarith)
+
+end DivisibleMeasure
+
 section DriftBound
 
 open Convexity
@@ -992,6 +1005,18 @@ example (δ : unitInterval) :
   exact ⟨by simpa using h₁, by simpa [U] using h₂⟩
 
 end MultiAffine
+
+section OrthantSeparation
+
+-- One change that needs more of the first good.
+example : ∃ p : Fin 2 → ℝ, 0 ≤ p ∧ ∑ l, p l = 1 ∧ 0 ≤ p ⬝ᵥ ![1, 0] := by
+  obtain ⟨p, h₀, h₁, h⟩ := exists_weights_of_convexHull (X := {![1, 0]}) (C := 0)
+    (Set.singleton_nonempty _) fun v hv => ⟨0, by
+      rw [convexHull_singleton] at hv
+      simp [Set.mem_singleton_iff.1 hv]⟩
+  exact ⟨p, h₀, h₁, by simpa using h _ rfl⟩
+
+end OrthantSeparation
 
 section PartialUniqueness
 

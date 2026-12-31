@@ -1081,7 +1081,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8Z, 8AA–8AJ)
+-- Phase 8 · Coalitional games (8A–8Z, 8AA–8AK)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -2210,6 +2210,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ThreeTraders.not_isCompetitive
 #print axioms GameTheoryLib.Examples.ThreeTraders.isStable_swap
 #print axioms GameTheoryLib.Examples.ThreeTraders.sum_priceGap_le
+
+-- A continuum of traders (8AK)
+#print axioms GameTheoryLib.MathlibExtras.exists_subset_measureReal_eq
+#print axioms GameTheoryLib.MathlibExtras.noAtoms_of_standardBorelSpace
+#print axioms GameTheoryLib.MathlibExtras.exists_disjoint_subsets_measureReal_eq
+#print axioms GameTheoryLib.MathlibExtras.exists_weights_of_convexHull
+#print axioms GameTheoryLib.PreferenceEconomy.IsCompetitiveOn.isStableOn
+#print axioms GameTheoryLib.PreferenceEconomy.IsStableOn.exists_isQuasiCompetitiveOn
+#print axioms GameTheoryLib.PreferenceEconomy.IsQuasiCompetitiveOn.isCompetitiveOn
+#print axioms GameTheoryLib.PreferenceEconomy.isStableOn_iff_exists_isCompetitiveOn
+#print axioms GameTheoryLib.Examples.ManyTraders.isStableOn_iff
+#print axioms GameTheoryLib.Examples.ManyTraders.isStableOn_equal
 
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after

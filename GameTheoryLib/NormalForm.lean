@@ -11,6 +11,7 @@ public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.EliminationOrder
 public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
+public import GameTheoryLib.NormalForm.Implementation
 public import GameTheoryLib.NormalForm.Improvement
 public import GameTheoryLib.NormalForm.MixedStrategy
 public import GameTheoryLib.NormalForm.MoreStrategies
@@ -36,5 +37,6 @@ Strategic, two-player, zero-sum, mixed, correlated, and constrained normal-form
 games, including existence of equilibria, perfect and proper equilibria, rationalizable
 strategies, dominance and its order, improvement dynamics, potential and congestion games,
 weakly acyclic games, supermodular games, smoothness, Stackelberg commitment,
-variational inequalities, Hodge decomposition, and minimax theory.
+variational inequalities, Hodge decomposition, rules of a game that lead to a goal,
+and minimax theory.
 -/

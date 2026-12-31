@@ -146,6 +146,7 @@ GameTheoryLib/
 │   ├── EliminationOrder.lean             orders of elimination & paths of best replies
 │   ├── EquilibriumManifold.lean          all pairs of a game & an equilibrium (Kohlberg–Mertens)
 │   ├── Existence.lean                    Nash equilibria of concave games & finite games
+│   ├── Implementation.lean               rules of a game that lead to a goal (Maskin)
 │   ├── Improvement.lean                  Improves, maximal paths, existence & Nash ↔ no improvement
 │   ├── MoreStrategies.lean               maxmin & minmax with more strategies for one player
 │   ├── Pareto.lean                       Pareto dominance, existence & payoff-sum maximizers
@@ -578,6 +579,7 @@ Active module flow:
   MathlibExtras/StandardFunction + NormalForm/Basic ──► NormalForm/StandardBestResponse
   NormalForm/TwoPlayer ──► NormalForm/Supermodular
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
+  NormalForm/Basic ──► NormalForm/Implementation
   MathlibExtras/SimplexProjection + NormalForm/MixedStrategy ──► NormalForm/EquilibriumManifold
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
   MathlibExtras/KakutaniFan + NormalForm/Perfect ──► NormalForm/Proper

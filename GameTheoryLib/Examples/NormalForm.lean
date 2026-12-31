@@ -35,6 +35,7 @@ public import GameTheoryLib.Examples.NormalForm.SquareRootLoss
 public import GameTheoryLib.Examples.NormalForm.Stackelberg
 public import GameTheoryLib.Examples.NormalForm.TippingPoint
 public import GameTheoryLib.Examples.NormalForm.TwoMistakes
+public import GameTheoryLib.Examples.NormalForm.TwoMothers
 public import GameTheoryLib.Examples.NormalForm.TwoRoute
 public import GameTheoryLib.Examples.NormalForm.UnboundedPotential
 public import GameTheoryLib.Examples.NormalForm.WeakDominance

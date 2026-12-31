@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AP | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AQ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AE | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1277,6 +1277,23 @@ All players know the mixed strategies of the others, but they make mistakes. Bet
 equilibrium, this does not change the behavior of the row player. In the logit equilibrium, the row player shows this side more often.
 
 **Plan & Read.** [Implementation plan](plans/2AP.md). `[LT11]` §1.5.4.4 and §5.4.1.
+
+### 2AQ Costs of changing the action
+
+One player after the other chooses an action, but each change has a cost. The game has an exact potential that is bounded above.
+
+- [x] **[Finite costs](GameTheoryLib/NormalForm/Potential/MovingCosts.lean).** The sum of all costs is at most the increase of the potential
+  (`StrategicGame.IsCostlyPlay.summable_cost`). The payoffs and the costs can depend on the time.
+- [x] **[The play stops](GameTheoryLib/NormalForm/Potential/MovingCosts.lean)** if each change costs at least $\varepsilon>0$
+  (`StrategicGame.IsCostlyPlay.exists_isEquilibriumWithCosts`). At the end, nobody gains more than the cost of the change.
+- [x] **[Limits](GameTheoryLib/NormalForm/Potential/MovingCosts.lean).** If only small changes are cheap, then the same is true for all limits of the play
+  (`StrategicGame.IsCostlyPlay.isEquilibriumWithCosts_of_mapClusterPt`). For payoffs that are concave in the own action and quadratic costs, the limits are
+  Nash equilibria (`ConstrainedGame.isNashEquilibrium_of_mapClusterPt`). Best responses can have ties.
+
+**Example.** Two users [fill a channel](GameTheoryLib/Examples/NormalForm/FillTheChannel.lean) together. Without costs, the first user takes everything. With quadratic
+costs, both users get a share, and the shares are known exactly.
+
+**Plan & Read.** [Implementation plan](plans/2AQ.md). `[LT11]` §5.5.
 
 ---
 

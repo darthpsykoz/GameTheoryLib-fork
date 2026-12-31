@@ -194,6 +194,7 @@ GameTheoryLib/
 │   │   ├── Ordinal.lean                    weak improvement cycles & existence of ordinal potentials
 │   │   ├── BestResponse.lean               best-response & pseudo-potentials, best-response play
 │   │   ├── BestResponsePlay.lean           best replies in turns with a continuous potential
+│   │   ├── MovingCosts.lean                players who pay for each change of their action (Phase 2AQ)
 │   │   ├── LogitPlay.lean                  players who sometimes make mistakes (Phase 2AO)
 │   │   ├── Congestion.lean                 unweighted congestion games & Rosenthal's potential
 │   │   ├── AffineCongestion.lean           social cost & equilibrium bounds for affine congestion games
@@ -673,6 +674,7 @@ Active module flow:
   MathlibExtras/{DiscountedChain, StationaryLaw} ──► MathlibExtras/AbsorbingChain
   MathlibExtras/AbsorbingChain + NormalForm/Potential/BestResponse ──► NormalForm/WeaklyAcyclic
   NormalForm/Potential/BestResponse ──► NormalForm/Potential/BestResponsePlay
+  NormalForm/{Constrained, Potential/Approximate} ──► NormalForm/Potential/MovingCosts
   MathlibExtras/RelativeEntropy ──► MathlibExtras/GibbsLaw
   MathlibExtras/{GibbsLaw, MixingChain} + NormalForm/Potential/Basic ──► NormalForm/Potential/LogitPlay
   NormalForm/Improvement ──► NormalForm/Satisfaction

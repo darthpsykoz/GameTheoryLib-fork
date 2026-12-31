@@ -825,7 +825,7 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \lean{GameTheoryLib.ClassGame.IsReplicatorPath, GameTheoryLib.ClassGame.advantage}
   \leanok
   \uses{def:class-game}
-  Let $\bar F_\theta(x) = \sum_a x_{\theta a} F_{\theta a}(x)$ be the average payoff of the class $\theta$. A path $y(t)$ for $t \ge 0$ follows the \emph{replicator dynamics} if $\dot y_{\theta a} = y_{\theta a} (F_{\theta a}(y) - \bar F_\theta(y))$ for all classes and actions~\cite[(3.61)]{LasaulceTembine2011}. For weights $w_\theta$ and finitely many classes, the \emph{advantage} of a state $p$ in the state $y$ is $D_p(y) = \sum_\theta w_\theta \sum_a (p_{\theta a} - y_{\theta a}) F_{\theta a}(y)$.
+  Let $\bar F_\theta(x) = \sum_a x_{\theta a} F_{\theta a}(x)$ be the average payoff of the class $\theta$. A path $y(t)$ for $t \ge 0$ follows the \emph{replicator dynamics} if $\dot y_{\theta a} = y_{\theta a} (F_{\theta a}(y) - \bar F_\theta(y))$ for all classes and actions~\cite[(3.61)]{LasaulceTembine2011}. The book also gives a mass to each class, and here all masses are one. For weights $w_\theta$ and finitely many classes, the \emph{advantage} of a state $p$ in the state $y$ is $D_p(y) = \sum_\theta w_\theta \sum_a (p_{\theta a} - y_{\theta a}) F_{\theta a}(y)$.
 \end{definition}
 
 \begin{theorem}[The advantage tends to zero]

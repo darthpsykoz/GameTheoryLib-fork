@@ -72,7 +72,8 @@ theorem replicator_eq_zero_of_isNashEquilibrium (h : G.mixedExtension.IsNashEqui
     (c : G.strategy i) : replicator G x i c = 0 :=
   replicator_eq_zero_iff.2 (fun _ _ hc => (h.expectedPayoff_eq_of_pos hc).symm) i c
 
-private theorem continuous_rate [∀ i, Finite (G.strategy i)] (i : N) (c : G.strategy i) :
+/-- The growth rate of an action is continuous in the profile. -/
+theorem continuous_rate [∀ i, Finite (G.strategy i)] (i : N) (c : G.strategy i) :
     Continuous fun x : G.mixedExtension.Profile =>
       G.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) i -
         G.expectedPayoff x i := by
@@ -210,9 +211,9 @@ private theorem sum_expectedPayoff {k : ℝ} (hk : ∀ a, ∑ i, G.payoff a i = 
 
 /-- With two players, the payoff of `p i` against `x` depends on the payoff of the other player who
 uses the strategy from `x` against `p`. -/
-private theorem exists_other (hN : Fintype.card N = 2) {k : ℝ}
+theorem exists_opponent (hN : Fintype.card N = 2) {k : ℝ}
     (hk : ∀ a, ∑ i, G.payoff a i = k) (i : N) :
-    ∃ j, ∀ p x : G.mixedExtension.Profile,
+    ∃ j, (∀ f : N → ℝ, ∑ l, f l = f i + f j) ∧ ∀ p x : G.mixedExtension.Profile,
       G.expectedPayoff p i + G.expectedPayoff p j = k ∧
       G.expectedPayoff (deviate (G := G.mixedExtension) x i (p i)) i =
         k - G.expectedPayoff (deviate (G := G.mixedExtension) p j (x j)) j := by
@@ -225,7 +226,7 @@ private theorem exists_other (hN : Fintype.card N = 2) {k : ℝ}
       exact ⟨a, hab.symm, h.trans (Finset.pair_comm _ _)⟩
   have hsum (p : G.mixedExtension.Profile) : G.expectedPayoff p i + G.expectedPayoff p j = k := by
     rw [← sum_expectedPayoff hk p, huniv, Finset.sum_pair hij]
-  refine ⟨j, fun p x => ⟨hsum p, ?_⟩⟩
+  refine ⟨j, fun f => by rw [huniv, Finset.sum_pair hij], fun p x => ⟨hsum p, ?_⟩⟩
   have h : deviate (G := G.mixedExtension) x i (p i) =
       deviate (G := G.mixedExtension) p j (x j) := by
     funext l
@@ -244,7 +245,7 @@ private theorem expectedPayoff_deviate_eq (hN : Fintype.card N = 2) {k : ℝ}
     (hp : ∀ i c, G.expectedPayoff (deviate (G := G.mixedExtension) p i (StdSimplex.single c)) i =
       G.expectedPayoff p i) (x : G.mixedExtension.Profile) (i : N) :
     G.expectedPayoff (deviate (G := G.mixedExtension) x i (p i)) i = G.expectedPayoff p i := by
-  obtain ⟨j, h⟩ := exists_other hN hk i
+  obtain ⟨j, -, h⟩ := exists_opponent hN hk i
   have h₁ : G.expectedPayoff (deviate (G := G.mixedExtension) p j (x j)) j =
       G.expectedPayoff p j := by
     rw [← iConvexComb_deviate, iConvexComb_congr fun c _ => hp j c, iConvexComb_const]
@@ -253,7 +254,7 @@ private theorem expectedPayoff_deviate_eq (hN : Fintype.card N = 2) {k : ℝ}
 
 /-- If some equilibrium uses all actions, then against each equilibrium, all actions of a player
 give the same payoff. -/
-private theorem expectedPayoff_single_eq [∀ i, Finite (G.strategy i)] (hN : Fintype.card N = 2)
+theorem expectedPayoff_single_eq [∀ i, Finite (G.strategy i)] (hN : Fintype.card N = 2)
     {k : ℝ} (hk : ∀ a, ∑ i, G.payoff a i = k) {p z : G.mixedExtension.Profile}
     (hp : G.mixedExtension.IsNashEquilibrium p) (hp₀ : ∀ i c, 0 < (p i).weights c)
     (hz : G.mixedExtension.IsNashEquilibrium z) (i : N) (c : G.strategy i) :
@@ -312,7 +313,7 @@ theorem antitoneOn_relEntropy (hN : Fintype.card N = 2) (hk : ∀ a, ∑ i, G.pa
   · rw [Finset.sum_sub_distrib, sum_expectedPayoff hk, ← sum_expectedPayoff hk p,
       ← Finset.sum_sub_distrib]
     refine Finset.sum_nonpos fun i _ => ?_
-    obtain ⟨j, hj⟩ := exists_other hN hk i
+    obtain ⟨j, -, hj⟩ := exists_opponent hN hk i
     have h₁ : G.expectedPayoff (deviate (G := G.mixedExtension) p j (y t j)) j ≤
         G.expectedPayoff p j := hp j (y t j)
     rw [(hj p (y t)).2]

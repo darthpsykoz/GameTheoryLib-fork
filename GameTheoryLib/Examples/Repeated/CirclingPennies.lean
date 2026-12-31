@@ -1,6 +1,6 @@
 module
 
-public import GameTheoryLib.NormalForm.ReplicatorPaths
+public import GameTheoryLib.NormalForm.ReplicatorAverages
 public import GameTheoryLib.Repeated.Learning.SmallSteps
 
 import Mathlib.Data.Fintype.Prod
@@ -18,6 +18,9 @@ The replicator dynamics do not converge, except if they start at the equilibrium
 (`not_tendsto`). Cross learning with the step `l` follows these dynamics for a time `T / l`. But in
 the end, it always settles at a pure profile (`exists_far_le`), and this is never an equilibrium.
 So the replicator dynamics do not tell us how the learning rule ends.
+
+But the averages of the strategies over time converge to the equilibrium
+(`tendsto_averageStrategy`).
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §6.4.2. The
 text says that cross learning does not converge in general, since the replicator dynamics may not
@@ -138,6 +141,22 @@ private theorem weights_eq_half (p : MixedStrategy Bool)
     rw [← Fintype.sum_bool, StdSimplex.total_of_fintype]
   cases c <;> linarith
 
+/-- The center is the only equilibrium. -/
+theorem eq_center {z : game.mixedExtension.Profile} (hz : game.mixedExtension.IsNashEquilibrium z) :
+    z = center := by
+  have h (i : Fin 2) (c : game.strategy i) := expectedPayoff_single_eq (by simp) sum_payoff
+    isNashEquilibrium_center (fun i c => by rw [center_weights]; norm_num) hz i c
+  have e₁ := (expectedPayoff_zero z true).symm.trans
+    (((h 0 true).trans (h 0 false).symm).trans (expectedPayoff_zero z false))
+  have e₂ := (expectedPayoff_one z true).symm.trans
+    (((h 1 true).trans (h 1 false).symm).trans (expectedPayoff_one z false))
+  rw [Bool.not_true, Bool.not_false] at e₂
+  refine funext fun i => StdSimplex.weights_inj.1 (Finsupp.ext fun c => ?_)
+  rw [center_weights]
+  fin_cases i
+  · exact weights_eq_half (z 0) e₂.symm c
+  · exact weights_eq_half (z 1) e₁ c
+
 /-- **The replicator dynamics do not converge.** If a path uses both sides at the start and does not
 start at the center, then it does not converge. -/
 theorem not_tendsto {y : ℝ → game.mixedExtension.Profile} (hy : IsReplicatorPath game y)
@@ -148,20 +167,13 @@ theorem not_tendsto {y : ℝ → game.mixedExtension.Profile} (hy : IsReplicator
   have h₂ := hy.eq_of_tendsto (by simp) sum_payoff isNashEquilibrium_center
     (fun i c => by rw [center_weights]; norm_num) h₀ hz le_rfl
   subst h₂
-  have hrow := (h₁.expectedPayoff_eq_of_pos (h₀ 0 true)).symm.trans
-    (h₁.expectedPayoff_eq_of_pos (h₀ 0 false))
-  have hcol := (h₁.expectedPayoff_eq_of_pos (h₀ 1 true)).symm.trans
-    (h₁.expectedPayoff_eq_of_pos (h₀ 1 false))
-  have e₁ := (expectedPayoff_zero (y 0) true).symm.trans
-    (hrow.trans (expectedPayoff_zero (y 0) false))
-  have e₂ := (expectedPayoff_one (y 0) true).symm.trans
-    (hcol.trans (expectedPayoff_one (y 0) false))
-  rw [Bool.not_true, Bool.not_false] at e₂
-  refine hne (funext fun i => StdSimplex.weights_inj.1 (Finsupp.ext fun c => ?_))
-  rw [center_weights]
-  fin_cases i
-  · exact weights_eq_half (y 0 0) e₂.symm c
-  · exact weights_eq_half (y 0 1) e₁ c
+  exact hne (eq_center h₁)
+
+/-- **The averages converge.** If a path uses both sides at the start, then the average strategies
+over time converge to the equilibrium, although the path does not converge. -/
+theorem tendsto_averageStrategy {y : ℝ → game.mixedExtension.Profile} (hy : IsReplicatorPath game y)
+    (h₀ : ∀ i c, 0 < (y 0 i).weights c) : Tendsto (averageStrategy y) atTop (𝓝 center) :=
+  hy.tendsto_averageStrategy (by simp) sum_payoff h₀ fun _ => eq_center
 
 /-- **Cross learning settles** for each step `l`, although no pure profile is an equilibrium. -/
 theorem exists_far_le {l : ℝ} (hl : l ∈ Set.Ioc (0 : ℝ) 1) :

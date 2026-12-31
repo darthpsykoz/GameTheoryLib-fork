@@ -3807,20 +3807,64 @@ Throughout this section, each player's stage payoffs are bounded.
   The derivative of $D$ is $\sum_i (u_i(y) - u_i(p_i, y_{-i}))$. For two players and a constant sum, $u_i(p_i, y_j)$ is this constant minus $u_j(y_j, p_i)$, which is at most $u_j(p)$. So the derivative is at most $0$. If $p$ uses all actions, then there is equality. In the last part, $z$ is an equilibrium by Theorem~\ref{thm:multi-replicator-limits}. Since $p$ uses all actions, each action of a player gives the same payoff against $z$. So the function $D$ for $z$ instead of $p$ is constant, and it converges to $0$.
 \end{proof}
 
+\begin{theorem}[Averages of the replicator dynamics]
+  \label{thm:replicator-averages}
+  \lean{GameTheoryLib.StrategicGame.averagePlay, GameTheoryLib.StrategicGame.IsReplicatorPath.iConvexComb_averagePlay_payoff, GameTheoryLib.StrategicGame.IsReplicatorPath.average_gain_eq, GameTheoryLib.StrategicGame.IsReplicatorPath.isApproxCCE_averagePlay, GameTheoryLib.StrategicGame.IsReplicatorPath.isApproxCCE_of_tendsto}
+  \leanok
+  \uses{thm:multi-replicator, def:coarse-correlated-eq}
+  Take a finite game with finitely many players, and let $y$ be a path of the replicator dynamics. Let $\mu_T$ be the average of the joint laws $\prod_i y_i(t)$ for $0 \le t \le T$, where $T > 0$.
+  \begin{enumerate}
+    \item If $y_i(0)(c) > 0$, then the average gain of the action $c$ under $\mu_T$ is $\frac{1}{T} (\log y_i(T)(c) - \log y_i(0)(c))$.
+    \item If $y_i(0)(c) \ge \delta > 0$ for all $i$ and $c$, then $\mu_T$ is an $\varepsilon$-coarse correlated equilibrium for $\varepsilon = \log(1 / \delta) / T$.
+    \item If all actions are in use at the time $0$, then each limit of $\mu_T$ for $T \to \infty$ is a coarse correlated equilibrium. The limit can be along a sequence of times. For two players, this is stated without a proof in~\cite[\S 3.5.4]{LasaulceTembine2011}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:multi-replicator-limits}
+  The derivative of $\log y_i(c)$ is $u_i(c, y_{-i}) - u_i(y)$. This gives the first part. The first logarithm is at most $0$, and the second one is at least $\log \delta$. In the limit, the error is $0$.
+\end{proof}
+
+\begin{theorem}[Average strategies of two players]
+  \label{thm:replicator-average-strategies}
+  \lean{GameTheoryLib.StrategicGame.averageStrategy, GameTheoryLib.StrategicGame.IsReplicatorPath.expectedPayoff_averageStrategy, GameTheoryLib.StrategicGame.IsReplicatorPath.isNashEquilibrium_of_tendsto_average, GameTheoryLib.StrategicGame.IsReplicatorPath.isApproxNashEquilibrium_average, GameTheoryLib.StrategicGame.IsReplicatorPath.abs_average_payoff_sub_le, GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_averageStrategy}
+  \leanok
+  \uses{thm:multi-replicator, def:nash-eq, thm:replicator-averages}
+  Take a finite game with two players, and let $y$ be a path of the replicator dynamics that uses all actions at the time $0$. Let $\bar y_i(T)$ be the average strategy of the player $i$ for $0 \le t \le T$, where $T > 0$.
+  \begin{enumerate}
+    \item If $\bar y(T)$ converges for $T \to \infty$, then the limit is a Nash equilibrium~\cite[\S 3.5.4]{LasaulceTembine2011}.
+  \end{enumerate}
+  Now let the sum of the payoffs be constant.
+  \begin{enumerate}
+    \setcounter{enumi}{1}
+    \item Let $y_i(0)(c) \ge \delta > 0$ for all $i$ and $c$. Then no player can gain more than $2 \log(1 / \delta) / T$ by a deviation from $\bar y(T)$.
+    \item In addition, let $p$ be a Nash equilibrium. Then the average of $u_i(y(t))$ for $0 \le t \le T$ differs from $u_i(p)$ by at most $\log(1 / \delta) / T$.
+    \item If $p$ is the only Nash equilibrium, then $\bar y(T) \to p$ for $T \to \infty$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:replicator-averages, thm:multi-replicator-limits}
+  With two players, the payoff of an action against $\bar y(T)$ is its average payoff over time. If an action is worse than another one against the limit $z$, then by the first part of Theorem~\ref{thm:replicator-averages} its probability is at most $e^{- \epsilon T}$ for large $T$. So it is not in use in $z$. For a constant sum, the average payoffs $m_1$ and $m_2$ have the same sum as the payoffs of $\bar y(T)$. No strategy gets more than $m_i + \log(1 / \delta) / T$ against $\bar y(T)$. This gives the second and the third part, and the last one follows since the strategies form a compact set.
+\end{proof}
+
 \begin{theorem}[Matching pennies with positive payoffs]
   \label{thm:circling-pennies}
-  \lean{GameTheoryLib.Examples.CirclingPennies.game, GameTheoryLib.Examples.CirclingPennies.sum_payoff, GameTheoryLib.Examples.CirclingPennies.payoff_mem, GameTheoryLib.Examples.CirclingPennies.not_isNashEquilibrium, GameTheoryLib.Examples.CirclingPennies.center, GameTheoryLib.Examples.CirclingPennies.isNashEquilibrium_center, GameTheoryLib.Examples.CirclingPennies.not_tendsto, GameTheoryLib.Examples.CirclingPennies.exists_far_le}
+  \lean{GameTheoryLib.Examples.CirclingPennies.game, GameTheoryLib.Examples.CirclingPennies.sum_payoff, GameTheoryLib.Examples.CirclingPennies.payoff_mem, GameTheoryLib.Examples.CirclingPennies.not_isNashEquilibrium, GameTheoryLib.Examples.CirclingPennies.center, GameTheoryLib.Examples.CirclingPennies.isNashEquilibrium_center, GameTheoryLib.Examples.CirclingPennies.not_tendsto, GameTheoryLib.Examples.CirclingPennies.eq_center, GameTheoryLib.Examples.CirclingPennies.tendsto_averageStrategy, GameTheoryLib.Examples.CirclingPennies.exists_far_le}
   \leanok
-  \uses{thm:multi-replicator, def:small-steps, def:nash-eq}
-  In matching pennies, let the winner get $3/4$ and the other player $1/4$. No pure profile is an equilibrium, and the uniform mixed strategies are an equilibrium.
+  \uses{thm:multi-replicator, def:small-steps, def:nash-eq, thm:replicator-average-strategies}
+  In matching pennies, let the winner get $3/4$ and the other player $1/4$. No pure profile is an equilibrium, and the uniform mixed strategies are the only equilibrium in mixed strategies.
   \begin{enumerate}
     \item If a path of the replicator dynamics uses all actions at the start and does not start at this equilibrium, then it does not converge.
+    \item If a path uses all actions at the start, then its average strategies converge to this equilibrium.
     \item For cross learning with a step $l \in (0, 1]$, there are $C$ and $0 < q < 1$ such that the strategies are $\delta$-close to a pure profile after $t$ rounds, except with a probability of at most $C q^t / \sqrt{\delta}$. This holds for all first strategies, all $t$ and all $0 < \delta \le 1$.
   \end{enumerate}
 \end{theorem}
 
 \begin{proof}
   \leanok
-  \uses{thm:multi-replicator-limits, thm:multi-replicator-zero-sum, thm:reinforcement}
-  If the path converges, then it is constant by Theorem~\ref{thm:multi-replicator-zero-sum}. Then it starts at an equilibrium that uses all actions, and both actions give the same payoff. So it starts at the uniform strategies. The second part is Theorem~\ref{thm:reinforcement}.
+  \uses{thm:multi-replicator-limits, thm:multi-replicator-zero-sum, thm:reinforcement, thm:replicator-average-strategies}
+  If the path converges, then it is constant by Theorem~\ref{thm:multi-replicator-zero-sum}. Then it starts at an equilibrium that uses all actions, and both actions give the same payoff. So it starts at the uniform strategies. The second part is Theorem~\ref{thm:replicator-average-strategies}, and the third part is Theorem~\ref{thm:reinforcement}.
 \end{proof}

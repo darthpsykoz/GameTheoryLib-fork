@@ -837,6 +837,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CirclingPennies.not_tendsto
 #print axioms GameTheoryLib.Examples.CirclingPennies.exists_far_le
 
+-- Phase 5AJ · Averages of the replicator dynamics
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.average_gain_eq
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.isApproxCCE_averagePlay
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.isApproxCCE_of_tendsto
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.isNashEquilibrium_of_tendsto_average
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.isApproxNashEquilibrium_average
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.abs_average_payoff_sub_le
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_averageStrategy
+#print axioms GameTheoryLib.Examples.CirclingPennies.tendsto_averageStrategy
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

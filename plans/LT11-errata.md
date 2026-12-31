@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -10,10 +10,11 @@ The definitions and the uniqueness results that the library uses stand. Three st
 of the equilibrium need more assumptions, and so do six on convergence and one on mixed learning rules. One rule for
 learning converges, although the text says the opposite. Two formulas for
 strategies and two formulas for relays need a correction. One statement on the sign of prices is wrong.
-The words for the noise in §1.5.4.4 and §5.4 are exchanged.
+The words for the noise in §1.5.4.4 and §5.4 are exchanged. In the average joint play on page 108, one index is wrong.
 
 | Finding | Book | Status |
 |---|---|---|
+| [The average joint play](#the-average-joint-play) | §3.5.4, page 108 | Misprint, corrected version proved |
 | [Existence for standard best responses](#existence-for-standard-best-responses) | Theorem 74, §2.3.2 | Assumption missing, counterexample and repair proved |
 | [Submodular games](#submodular-games) | Theorem 59, §2.2.4 | False for three players, counterexample and two-player case proved |
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
@@ -31,6 +32,12 @@ The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 | [Relays that send estimates](#relays-that-send-estimates) | §8.4.2, equation (8.37) | A term is missing; the theorem is proved with and without it |
 | [The factor of a relay](#the-factor-of-a-relay) | §8.4.3, after equation (8.40) | Misprint, corrected version used |
 | [The sign of the prices](#the-sign-of-the-prices) | §8.3.2, before equation (8.28) | Impossible except in one case, proved; repair proved |
+
+## The average joint play
+
+For two players, page 108 defines the average joint play as $`P^T_{s_js_k}:=\frac1T\int_0^Tx_{j,t}(s_j)x_{j,t}(s_k)dt`$. The second factor should be the strategy of the
+other player, $`x_{k,t}(s_k)`$. The book says without a proof that the limits lead to coarse correlated equilibria. This is right for the corrected version, and for
+any finite number of players (`IsReplicatorPath.isApproxCCE_of_tendsto` in [ReplicatorAverages.lean](../GameTheoryLib/NormalForm/ReplicatorAverages.lean)).
 
 ## Existence for standard best responses
 

@@ -924,6 +924,15 @@ example {t : ℝ} (ht : 0 < t) :
 
 end LocationGame
 
+section Satisfaction
+
+-- The payoffs of a profile are possible needs, and then this profile is a satisfaction equilibrium.
+example {N : Type*} [DecidableEq N] (G : StrategicGame N ℝ) (σ : G.Profile) :
+    (G.satisfactionGame (G.payoff σ)).IsNashEquilibrium σ :=
+  StrategicGame.IsSatisfactionEquilibrium.isNashEquilibrium fun _ => le_rfl
+
+end Satisfaction
+
 section PlacesOnLine
 
 -- With seven sellers there is an equilibrium, and nobody is there with more than one other seller.

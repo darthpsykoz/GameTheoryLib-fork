@@ -19,5 +19,5 @@ each user (§9.2.3), and with a cost for collisions only (§9.2.4). One game cov
 7. For the best common rate, the book only gives the value and the limit `1 / e`. Here we prove that no other common rate is better, and that `1 / e` is a
    lower bound for every number of users.
 
-Not covered: costs equal to zero (§9.2.1), more than one power level, the first user as a leader, satisfaction solutions, correlated equilibria,
-regret costs (§9.2.5), and several receivers (§9.3).
+Not covered: costs equal to zero (§9.2.1), more than one power level, the first user as a leader, correlated equilibria, regret costs (§9.2.5), and
+several receivers (§9.3). Satisfaction solutions (§9.2.1.6) are in [2AF](2AF.md).

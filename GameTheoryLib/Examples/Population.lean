@@ -10,6 +10,7 @@ public import GameTheoryLib.Examples.Population.HawksWithRoles
 public import GameTheoryLib.Examples.Population.HelpInACircle
 public import GameTheoryLib.Examples.Population.ManyBaseStations
 public import GameTheoryLib.Examples.Population.NoCommonBarrier
+public import GameTheoryLib.Examples.Population.OwnStations
 public import GameTheoryLib.Examples.Population.PowerClasses
 public import GameTheoryLib.Examples.Population.RockPaperScissors
 public import GameTheoryLib.Examples.Population.RootPayoffs

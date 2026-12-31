@@ -33,8 +33,8 @@ starts at an equilibrium (`IsReplicatorPath.eq_of_tendsto`).
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §6.4.3. The
 text says that the dynamics may not lead to equilibria. The proofs follow the case of one population
-in Sandholm, *Population Games and Deterministic Evolutionary Dynamics* (2015), Sections 13.5.1.3
-and 13.7.5.1.
+in Sandholm, *Population Games and Deterministic Evolutionary Dynamics* (2015), Sections 13.5.1.3,
+13.7.5.1 and 13.8.1.
 -/
 
 namespace GameTheoryLib.StrategicGame

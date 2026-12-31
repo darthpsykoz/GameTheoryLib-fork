@@ -819,3 +819,110 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \uses{thm:class-loads, thm:base-stations}
   All classes prefer the station with the smallest number $\sigma_s + Q z$. So the first part of Theorem~\ref{thm:class-loads} leads to the case of one class, Theorem~\ref{thm:base-stations}. In the third part, each station has half of the power.
 \end{proof}
+
+\begin{definition}[Replicator dynamics with several classes]
+  \label{def:class-replicator}
+  \lean{GameTheoryLib.ClassGame.IsReplicatorPath, GameTheoryLib.ClassGame.advantage}
+  \leanok
+  \uses{def:class-game}
+  Let $\bar F_\theta(x) = \sum_a x_{\theta a} F_{\theta a}(x)$ be the average payoff of the class $\theta$. A path $y(t)$ for $t \ge 0$ follows the \emph{replicator dynamics} if $\dot y_{\theta a} = y_{\theta a} (F_{\theta a}(y) - \bar F_\theta(y))$ for all classes and actions~\cite[(3.61)]{LasaulceTembine2011}. For weights $w_\theta$ and finitely many classes, the \emph{advantage} of a state $p$ in the state $y$ is $D_p(y) = \sum_\theta w_\theta \sum_a (p_{\theta a} - y_{\theta a}) F_{\theta a}(y)$.
+\end{definition}
+
+\begin{theorem}[The advantage tends to zero]
+  \label{thm:class-advantage}
+  \lean{GameTheoryLib.ClassGame.exists_isReplicatorPath, GameTheoryLib.MathlibExtras.tendsto_zero_of_hasDerivWithinAt_neg, GameTheoryLib.ClassGame.IsReplicatorPath.hasDerivWithinAt_relEntropy, GameTheoryLib.ClassGame.IsReplicatorPath.tendsto_advantage, GameTheoryLib.ClassGame.IsReplicatorPath.tendsto_of_advantage}
+  \leanok
+  \uses{def:class-replicator}
+  Let there be finitely many classes and actions.
+  \begin{enumerate}
+    \item If the payoffs are Lipschitz in the state, then a path of the replicator dynamics starts at each state.
+    \item Let the payoffs be continuous, let $w_\theta \ge 0$, and let the path use all actions of $p$ at the time $0$. If $D_p(y(t)) \ge 0$ for all $t \ge 0$, then $D_p(y(t)) \to 0$.
+    \item In addition, let the path stay in a closed set $S$ with $D_p \ge 0$ on $S$. If a continuous function $\varphi$ has the value $c$ in all states of $S$ with $D_p = 0$, then $\varphi(y(t)) \to c$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The first part works with the accumulated payoffs of the actions, as for one class. For the second part, let $V = \sum_\theta w_\theta \sum_a p_{\theta a} \log (p_{\theta a} / y_{\theta a})$. Then $V \ge 0$ and $\dot V = - D_p(y)$. The speed of the path is bounded, so $D_p(y(t))$ is uniformly continuous in $t$. If it does not tend to zero, then $V$ falls by a fixed amount infinitely often. This is a contradiction. For the third part, $D_p$ has a positive minimum on the part of $S$ where $\varphi$ is outside of an open neighborhood of $c$.
+\end{proof}
+
+\begin{theorem}[The loads converge]
+  \label{thm:class-loads-converge}
+  \lean{GameTheoryLib.ClassGame.exists_isReplicatorPath_loadGame, GameTheoryLib.ClassGame.advantage_loadGame_eq, GameTheoryLib.ClassGame.IsReplicatorPath.tendsto_loads}
+  \leanok
+  \uses{def:class-game, def:class-replicator}
+  Take a load game with finitely many classes and places, and let $w_\theta > 0$ be the shares of the classes. Let $c_{\theta b}(s) = d_b(s) + e_{\theta b}$, where each $d_b$ is continuous and falls strictly on $[0, 1]$. Let $p$ be a Nash equilibrium, and let $y$ be a path of the replicator dynamics that uses all actions of $p$ at the time $0$. Then the loads of $y(t)$ converge to the loads of $p$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-advantage, thm:class-equilibria}
+  Let $P$ and $X$ be the loads of $p$ and $y$. Then $D_p(y) \ge \sum_b (P_b - X_b) (d_b(X_b) - d_b(P_b)) \ge 0$, and the sum is zero only if $X = P$. So the third part of Theorem~\ref{thm:class-advantage} applies to the loads.
+\end{proof}
+
+\begin{definition}[Stable states with several classes]
+  \label{def:class-stability}
+  \lean{GameTheoryLib.ClassGame.IsEvolutionarilyStable, GameTheoryLib.ClassGame.IsGloballyEvolutionarilyStable, GameTheoryLib.ClassGame.ResistsMutants, GameTheoryLib.ClassGame.IsStrictEquilibrium}
+  \leanok
+  \uses{def:class-replicator}
+  Let there be finitely many classes with weights $w_\theta$. A state $p$ is \emph{evolutionarily stable} if $D_p(y) > 0$ for all states $y \ne p$ in a neighborhood of $p$, and \emph{globally evolutionarily stable} if this holds for all $y \ne p$. It \emph{resists mutants} if for each $y \ne p$ there is $\bar\varepsilon > 0$ with $\sum_\theta w_\theta \sum_a (y_{\theta a} - p_{\theta a}) F_{\theta a}((1 - \varepsilon) p + \varepsilon y) < 0$ for all $\varepsilon \in (0, \bar\varepsilon)$~\cite[Definition 135]{LasaulceTembine2011}. Actions $a_\theta$ are a \emph{strict equilibrium} if in the state where each class $\theta$ only uses $a_\theta$, all other actions are strictly worse for each class.
+\end{definition}
+
+\begin{theorem}[Stability and the replicator dynamics]
+  \label{thm:class-stability}
+  \lean{GameTheoryLib.ClassGame.IsEvolutionarilyStable.resistsMutants, GameTheoryLib.ClassGame.ResistsMutants.isNashEquilibrium, GameTheoryLib.ClassGame.IsStrictEquilibrium.isEvolutionarilyStable, GameTheoryLib.ClassGame.IsStrictEquilibrium.isGloballyEvolutionarilyStable, GameTheoryLib.ClassGame.IsGloballyEvolutionarilyStable.tendsto, GameTheoryLib.ClassGame.IsEvolutionarilyStable.eventually_forall_mem, GameTheoryLib.ClassGame.IsEvolutionarilyStable.eventually_tendsto, GameTheoryLib.ClassGame.isNashEquilibrium_of_forall_mem}
+  \leanok
+  \uses{def:class-stability, def:class-game}
+  Let there be finitely many classes and actions, let the payoffs be continuous, and let $w_\theta > 0$.
+  \begin{enumerate}
+    \item An evolutionarily stable state resists mutants, and a state that resists mutants is a Nash equilibrium.
+    \item A strict equilibrium is evolutionarily stable. In a load game with $c_{\theta b}(s) = d_b(s) + e_{\theta b}$, where $d_b$ does not increase on $[0, 1]$ and $w_\theta$ are the shares of the classes, it is globally evolutionarily stable.
+    \item A globally evolutionarily stable state attracts all paths of the replicator dynamics that use all of its actions at the time $0$.
+    \item An evolutionarily stable state is asymptotically stable for the replicator dynamics: paths that start close to it stay close and converge to it.
+    \item Suppose that there is a path from each start, and that the paths that start close to $p$ stay close to $p$. Then $p$ is a Nash equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-advantage, thm:class-equilibria, thm:class-loads-converge}
+  In the state $(1 - \varepsilon) p + \varepsilon y$, the advantage of $p$ is $\varepsilon$ times what the mutants lose. This gives the first part, with $\varepsilon \to 0$ for the second claim. Close to a strict equilibrium, the other actions are still worse. In a load game, use the lower bound for the advantage from Theorem~\ref{thm:class-loads-converge}. The third part is Theorem~\ref{thm:class-advantage} for the identity. For the fourth part, the function $V$ from Theorem~\ref{thm:class-advantage} does not grow close to $p$, and a small value of $V$ means that the state is close to $p$. For the last part, if $p$ is not an equilibrium, then close to $p$ the share of a better action grows exponentially.
+\end{proof}
+
+\begin{theorem}[Players as classes]
+  \label{thm:players-as-classes}
+  \lean{GameTheoryLib.StrategicGame.toClassGame, GameTheoryLib.StrategicGame.isNashEquilibrium_toClassGame_iff, GameTheoryLib.StrategicGame.isReplicatorPath_toClassGame_iff, GameTheoryLib.StrategicGame.isStrictEquilibrium_toClassGame_iff, GameTheoryLib.StrategicGame.resistsMutants_toClassGame_iff, GameTheoryLib.StrategicGame.IsStrictNashEquilibrium.eventually_forall_mem, GameTheoryLib.StrategicGame.IsStrictNashEquilibrium.eventually_tendsto, GameTheoryLib.StrategicGame.isNashEquilibrium_of_forall_mem}
+  \leanok
+  \uses{def:class-stability, def:class-replicator, def:class-game, def:nash-eq, thm:multi-replicator}
+  Take a finite game with finitely many players. Let each player $i$ be a class with $F_{ic}(x) = u_i(c, x_{-i})$. The Nash equilibria, the strict equilibria and the paths of the replicator dynamics are the same as those of the game.
+  \begin{enumerate}
+    \item For positive weights of the players, a mixed profile resists mutants if and only if it is a strict equilibrium in pure actions.
+    \item A strict equilibrium is asymptotically stable for the replicator dynamics.
+    \item If the paths of the replicator dynamics that start close to a profile stay close to it, then the profile is a Nash equilibrium.
+  \end{enumerate}
+  For two players, the last two parts are stated without a proof in~\cite[\S 3.5.4]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-stability}
+  For the first part, let only the player $i$ have mutants. The payoffs $u_i(c, x_{-i})$ do not depend on $x_i$. So each pure action other than $x_i$ gives less than $x_i$. But $u_i(x)$ is an average of the payoffs of pure actions, so $x_i$ is pure. The other claims follow from Theorem~\ref{thm:class-stability}.
+\end{proof}
+
+\begin{theorem}[Users learn to use their own station]
+  \label{thm:own-stations}
+  \lean{GameTheoryLib.Examples.OwnStations.game, GameTheoryLib.Examples.OwnStations.exists_isReplicatorPath, GameTheoryLib.Examples.OwnStations.exists_forall_tendsto, GameTheoryLib.Examples.OwnStations.isStrictEquilibrium_own, GameTheoryLib.Examples.OwnStations.tendsto_own}
+  \leanok
+  \uses{def:class-game, def:class-replicator, def:class-stability}
+  There are $K > 0$ users in finitely many places, and each user chooses one of finitely many base stations. The place $\theta$ has the share $w_\theta > 0$ of the users. All signals arrive with the power $P > 0$. If the share $z$ of the users is at the station $s$ with the noise $\sigma_s > 0$, then a user from the place $\theta$ gets $\log(1 + P / (\sigma_s + K z P)) - \alpha P / g_{\theta s}$.
+  \begin{enumerate}
+    \item Let there be at least one station. Then there is a Nash equilibrium, and all of them have the same loads. If a path of the replicator dynamics uses all stations from each place at the time $0$, then its loads converge to these loads.
+    \item Let there be one place for each station. Let all $w_\theta$ and all $\sigma_s$ be equal, let $\alpha > 0$, and let $0 < g_{\theta s} < g_{\theta \theta}$ for $s \ne \theta$. If at the time $0$ some users of each place are at their own station, then the path converges to the state where all users are at their own station.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-loads, thm:class-loads-converge, thm:class-equilibria, thm:class-stability}
+  This is a load game with $d_s(z) = \log(1 + P / (\sigma_s + K z P))$ and $e_{\theta s} = - \alpha P / g_{\theta s}$. In the second part, if all users are at their own station, then all rates are equal, and the other stations need more power. So this is a strict equilibrium.
+\end{proof}

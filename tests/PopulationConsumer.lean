@@ -1,4 +1,5 @@
 import GameTheoryLib.Population
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -253,4 +254,45 @@ example [Finite A] [Nonempty A] (e : Θ → A → ℝ) :
   exact ClassGame.iConvexComb_eq_of_isNashEquilibrium (d := fun _ s => -s)
     (fun _ _ _ _ _ h => neg_lt_neg h) hy hx
 
+-- Under the replicator dynamics, the loads of the roads converge from each start that uses all roads.
+example [Finite A] [Nonempty A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A → ℝ) :
+    ∃ z : StdSimplex ℝ A, ∀ y, (ClassGame.loadGame w fun θ a s => -s + e θ a).IsReplicatorPath y →
+      (∀ θ a, 0 < (y 0 θ).weights a) → Tendsto (fun t => w.iConvexComb (y t)) atTop (𝓝 z) := by
+  obtain ⟨x, hx⟩ := ClassGame.exists_isNashEquilibrium_loadGame (w := w)
+    (c := fun θ a s => -s + e θ a) fun θ a => by fun_prop
+  exact ⟨_, fun y hy h₀ => hy.tendsto_loads (d := fun _ s => -s)
+    (fun _ _ _ _ _ h => neg_lt_neg h) (fun _ => continuousOn_neg) hw hx fun θ a _ => h₀ θ a⟩
+
 end Classes
+
+section Players
+
+/-- Two players want to choose the same side. -/
+private def sameSide : StrategicGame (Fin 2) ℝ where
+  strategy _ := Bool
+  payoff a _ := if a 0 = a 1 then 1 else 0
+
+private instance (i : Fin 2) : Finite (sameSide.strategy i) := inferInstanceAs (Finite Bool)
+
+private theorem isStrict_sameSide (b : Bool) :
+    sameSide.IsStrictNashEquilibrium fun _ => b := by
+  intro i (c : Bool) (hc : c ≠ b)
+  fin_cases i
+  · change (if c = b then (1 : ℝ) else 0) < if b = b then 1 else 0
+    simp [hc]
+  · change (if b = c then (1 : ℝ) else 0) < if b = b then 1 else 0
+    simp [hc.symm]
+
+-- Both sides attract the paths that start close to them.
+example (b : Bool) :
+    ∀ᶠ x in 𝓝 (fun _ => .single b : ∀ i, StdSimplex ℝ (sameSide.strategy i)),
+      ∀ y, sameSide.IsReplicatorPath y → y 0 = x → Tendsto y atTop (𝓝 fun _ => .single b) :=
+  (isStrict_sameSide b).eventually_tendsto
+
+-- A profile in which a player mixes does not resist mutants.
+example {x : sameSide.mixedExtension.Profile} (hx : ∀ b, x 0 ≠ .single b) :
+    ¬sameSide.toClassGame.ResistsMutants (fun _ => 1) x := fun h => by
+  obtain ⟨a, -, rfl⟩ := (StrategicGame.resistsMutants_toClassGame_iff fun _ => one_pos).1 h
+  exact hx (a 0) rfl
+
+end Players

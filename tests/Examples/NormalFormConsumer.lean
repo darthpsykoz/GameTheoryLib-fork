@@ -461,6 +461,40 @@ example : IsAccessEquilibrium (fun _ : Fin 3 => 1 / 4) fun _ => 1 / 2 := by
 
 end RandomAccess
 
+section ChannelChoice
+
+open ChannelChoice
+
+-- Two users and three channels have six pure equilibria.
+example : {p : Fin 2 → Fin 3 | (channelGame (Fin 2) (Fin 3)).IsNashEquilibrium p}.ncard = 6 := by
+  rw [ncard_pure (by simp)]
+  rfl
+
+-- If two of three users always choose the first channel, then the third user has to be alone.
+example (μ : Fin 3 → MixedStrategy Bool) (h₀ : (μ 0).weights true = 1)
+    (h₁ : (μ 1).weights true = 1)
+    (h : (channelGame (Fin 3) Bool).mixedExtension.IsNashEquilibrium μ) :
+    (μ 2).weights false = 1 := by
+  rcases isNashEquilibrium_two_iff.1 h with ⟨-, i, hi⟩ | h
+  · have hsum (i : Fin 3) := sum_weights (μ i)
+    simp only [Fintype.sum_bool] at hsum
+    fin_cases i
+    · have hi : (μ 0).weights false = 1 := hi
+      linarith [hsum 0]
+    · have hi : (μ 1).weights false = 1 := hi
+      linarith [hsum 1]
+    · exact hi
+  · rw [h 0] at h₀
+    norm_num at h₀
+
+-- Three users who toss a coin are successful with probability one quarter.
+example (μ : Fin 3 → MixedStrategy Bool) (h : ∀ i c, (μ i).weights c = 1 / Fintype.card Bool) :
+    (channelGame (Fin 3) Bool).expectedPayoff μ 0 = 1 / 4 := by
+  rw [expectedPayoff_uniform h]
+  norm_num
+
+end ChannelChoice
+
 section SixStations
 
 -- Two different equilibria for six stations.

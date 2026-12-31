@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AB | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AC | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1057,6 +1057,21 @@ collision has a cost.
   `RandomAccess.exp_neg_one_le_throughput`).
 
 **Plan & Read.** [Implementation plan](plans/2AB.md). `[LT11]` §9.2.
+
+### 2AC Which channel to use
+
+Several users share some channels. A user is successful if nobody else chooses the same channel.
+
+- [x] **Pure equilibria.** The users are in [equilibrium](GameTheoryLib/Examples/NormalForm/ChannelChoice.lean) if and only if each user is alone or each
+  channel is used (`ChannelChoice.isNashEquilibrium_pure_iff`). With more users than channels, a pure equilibrium uses all channels but one with
+  success, and this is the best possible number (`ChannelChoice.sum_payoff_le`, `ChannelChoice.exists_sum_payoff_eq`).
+- [x] **All users choose all channels.** There is only one such equilibrium, and all channels have the same probability
+  (`ChannelChoice.isNashEquilibrium_iff_uniform`).
+- [x] **Two channels.** We find [all mixed equilibria](GameTheoryLib/Examples/NormalForm/TwoChannels.lean). Either each channel has a user who always
+  chooses it, or all users toss a coin (`ChannelChoice.isNashEquilibrium_two_iff`). For three users, the payoffs of all equilibria follow
+  (`ChannelChoice.exists_isNashEquilibrium_payoff_iff`).
+
+**Plan & Read.** [Implementation plan](plans/2AC.md). `[LT11]` §9.3.
 
 ---
 

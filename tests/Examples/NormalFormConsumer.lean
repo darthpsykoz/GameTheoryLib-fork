@@ -395,6 +395,18 @@ example : ¬ ∀ G : StrategicGame.{0, 0, 0} (Fin 2) ℝ, (∀ i, Nonempty (G.st
 
 end LargestNumber
 
+section InterferingLinks
+
+open InterferingLinks
+
+-- Three links with half of the power at the other receivers disturb each other too much.
+example : ¬ ∀ s : Fin 3 → ℝ, (∀ i, 0 ≤ s i) →
+    ∃ p : Fin 3 → ℝ, (∀ i, 0 ≤ p i) ∧ (links 2 (1 / 2)).mulVec p = s := by
+  rw [forall_exists_powers_iff 2 (by norm_num)]
+  norm_num
+
+end InterferingLinks
+
 section MatchingPennies
 
 open GameTheoryLib.Examples.MatchingPennies

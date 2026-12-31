@@ -5,8 +5,9 @@ This chapter develops Phase~1 of GameTheoryLib: pure security values and saddle-
 interchangeability (\leanmod{GameTheoryLib.NormalForm.ZeroSum.SaddlePoint}), mixed extensions and
 support optimality (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MixedStrategy}), Sion's and
 von~Neumann's minimax theorems (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Minimax}), probability measures on
-infinite sets of actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MeasureExtension}), and the timing of
-inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}).
+infinite sets of actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MeasureExtension}), the timing of
+inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), and games in which all actions are needed
+(\leanmod{GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed}).
 
 \section{Pure saddle points and security values}
 
@@ -335,4 +336,81 @@ inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}).
   \leanok
   \uses{thm:hidden-inspection, thm:visible-inspections}
   $8 / e < 3$, and the mean of a uniformly random number in $[0, 1]$ is $\frac{1}{2}$.
+\end{proof}
+
+\section{Games in which all actions are needed}
+
+\begin{definition}[Completely mixed games]
+  \label{def:completely-mixed}
+  \lean{GameTheoryLib.MatrixGame.IsOptimalRow, GameTheoryLib.MatrixGame.IsOptimalColumn, GameTheoryLib.MatrixGame.IsCompletelyMixed}
+  \leanok
+  \uses{lem:matrix-value}
+  Let $M \in \mathbb{R}^{U \times W}$ be a cost matrix with the value $v$. A mixture $x$ of the rows is \emph{optimal} if $\sum_u x_u M_{uw} \le v$ for all $w$, and a mixture $y$ of the columns is optimal if $\sum_w M_{uw} y_w \ge v$ for all $u$. The game is \emph{completely mixed} if all optimal
+  mixtures of both players use all actions~\cite[p.~745]{Raghavan1994}.
+\end{definition}
+
+\begin{lemma}[Directions without a loss]
+  \label{lem:completely-mixed-direction}
+  \lean{GameTheoryLib.MatrixGame.IsOptimalRow.sum_eq, GameTheoryLib.MatrixGame.IsOptimalColumn.sum_eq, GameTheoryLib.MatrixGame.eq_zero_of_mulVec_nonneg}
+  \leanok
+  \uses{def:completely-mixed}
+  Let $x$ and $y$ be optimal.
+  \begin{enumerate}
+    \item If $y_w > 0$, then $\sum_u x_u M_{uw} = v$. If $x_u > 0$, then $\sum_w M_{uw} y_w = v$.
+    \item Let all optimal mixtures of the columns use all columns. If $\sum_w z_w = 0$ and $M z \ge 0$, then $z = 0$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The first part follows from $x^T M y = v$. For the second part, let $z \ne 0$. Then some entry of $z$ is negative. Move from $y$ in the direction $z$ until an entry becomes zero. This gives an optimal mixture that does not use all columns.
+\end{proof}
+
+\begin{theorem}[Kaplansky's theorem]
+  \label{thm:kaplansky}
+  \lean{GameTheoryLib.MatrixGame.IsCompletelyMixed.card_eq, GameTheoryLib.MatrixGame.IsCompletelyMixed.column_unique, GameTheoryLib.MatrixGame.IsCompletelyMixed.row_unique, GameTheoryLib.MatrixGame.IsValue.isCompletelyMixed, GameTheoryLib.MatrixGame.IsCompletelyMixed.mul_sum_adjugate, GameTheoryLib.MatrixGame.IsCompletelyMixed.det_ne_zero}
+  \leanok
+  \uses{def:completely-mixed}
+  \begin{enumerate}
+    \item In a completely mixed game, both players have the same number of actions, and each player has only one optimal mixture~\cite[p.~745]{Raghavan1994}. This is due to~\cite{Kaplansky1945}.
+    \item If $U = W$ and all optimal mixtures of the columns use all columns, then the game is completely mixed.
+    \item If $U = W$ and the game is completely mixed, then $v \sum_{u, w} \operatorname{adj}(M)_{uw} = \det M$. For $v \ne 0$, the matrix $M$ is invertible, and the optimal mixture of the columns is $y_u = v \sum_w (M^{-1})_{uw}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:completely-mixed-direction}
+  If $y$ and $y'$ are optimal, then $M y = M y'$, so $y = y'$ by Lemma~\ref{lem:completely-mixed-direction}. Add a constant to $M$ so that the value becomes $1$. If $M z = 0$, then $\sum_w z_w = x^T M z = 0$, so $z = 0$. So there are at most as many columns as rows. The other direction is the same.
+
+  In the second part, let $x$ be optimal with $x_i = 0$. After the shift, $M$ is invertible, so let $M z = e_i$. Then $\sum_w z_w = x^T M z = x_i = 0$, and $z = 0$ by Lemma~\ref{lem:completely-mixed-direction}, which is not possible. The third part follows from $M y = (v, \ldots, v)$.
+\end{proof}
+
+\begin{theorem}[Only the diagonal is positive]
+  \label{thm:z-matrix-game}
+  \lean{GameTheoryLib.MatrixGame.IsValue.isCompletelyMixed_of_offDiag_nonpos, GameTheoryLib.MatrixGame.IsValue.pos_iff_forall_exists_mulVec_eq}
+  \leanok
+  \uses{def:completely-mixed}
+  Let $U = W$ and $M_{uw} \le 0$ for $u \ne w$. If $v > 0$, then the game is completely mixed. The value is positive if and only if $M p = s$ has a solution $p \ge 0$ for each $s \ge 0$~\cite[p.~745]{Raghavan1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kaplansky}
+  If $y_w = 0$, then row $w$ costs at most $0 < v$, so $y$ is not optimal. Let $v > 0$, let $p = M^{-1} s$ and let $t$ be the smallest ratio $p_i / y_i$. If $t < 0$, then row $i$ gives $0 \ge (M (p - t y))_i = s_i - t (M y)_i > 0$. Conversely, let $M p = (1, \ldots, 1)$ with $p \ge 0$. Then $p / \sum_u p_u$
+  secures $1 / \sum_u p_u > 0$.
+\end{proof}
+
+\begin{proposition}[Links that disturb each other]
+  \label{prop:interfering-links}
+  \lean{GameTheoryLib.Examples.InterferingLinks.links, GameTheoryLib.Examples.InterferingLinks.isValue_links, GameTheoryLib.Examples.InterferingLinks.forall_exists_powers_iff}
+  \leanok
+  \uses{lem:matrix-value}
+  There are $n + 1$ radio links. Let $p_i - g \sum_{j \ne i} p_j = s_i$, where $p_i$ is the power of link $i$, $s_i$ is the noise, and $g \ge 0$. The matrix of these equations has the value $(1 - n g) / (n + 1)$. There are powers $p \ge 0$ for each $s \ge 0$ if and only if $n g < 1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:z-matrix-game}
+  All rows and all columns have the sum $1 - n g$, so equal probabilities are optimal.
 \end{proof}

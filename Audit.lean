@@ -52,7 +52,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_affine
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_eq
 
--- Phase 1 · Zero-sum games (1A–1C, 1G)
+-- Phase 1 · Zero-sum games (1A–1C, 1G, 1H)
 #print axioms GameTheoryLib.ZeroSumGame.IsSaddlePoint.interchange
 #print axioms GameTheoryLib.ZeroSumGame.lowerValue_eq_upperValue_iff
 #print axioms GameTheoryLib.ZeroSumGame.minimizes_expectedCost_iff
@@ -63,6 +63,13 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.isSaddlePoint_measureExtension_iff
 #print axioms GameTheoryLib.Timeliness.isSaddlePoint_hiddenGame
 #print axioms GameTheoryLib.Timeliness.isSaddlePoint_visibleGame
+#print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.card_eq
+#print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.column_unique
+#print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.row_unique
+#print axioms GameTheoryLib.MatrixGame.IsValue.isCompletelyMixed
+#print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.mul_sum_adjugate
+#print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.det_ne_zero
+#print axioms GameTheoryLib.MatrixGame.IsValue.pos_iff_forall_exists_mulVec_eq
 
 -- Phase 2 · Static non-zero-sum games (2A–2S)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
@@ -1163,6 +1170,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PotentialClasses.dilemma_not_isExactPotentialGame
 #print axioms GameTheoryLib.Examples.PotentialClasses.indifference_not_isOrdinalPotentialGame
 #print axioms GameTheoryLib.Examples.NightRound.best_round
+#print axioms GameTheoryLib.Examples.InterferingLinks.forall_exists_powers_iff
 #print axioms GameTheoryLib.Examples.NoBestReply.no_best_response_cycle
 #print axioms GameTheoryLib.Examples.NoBestReply.not_isBestResponsePotential
 #print axioms GameTheoryLib.Examples.PseudoPotentialCycle.exists_infinite_best_response_path

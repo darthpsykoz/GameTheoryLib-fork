@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed
 public import GameTheoryLib.NormalForm.ZeroSum.MatrixValue
 public import GameTheoryLib.NormalForm.ZeroSum.MeasureExtension
 public import GameTheoryLib.NormalForm.ZeroSum.Minimax
@@ -15,6 +16,7 @@ public import GameTheoryLib.NormalForm.ZeroSum.Timeliness
 
 Pure saddle points and security values, mixed extensions and support optimality,
 Sion and von Neumann minimax theorems, matrix values as ratios of determinants,
+games in which all actions are needed,
 minimizing-leader Stackelberg values, convex–concave quadratic games, random actions in infinite
 games, and the time until a violation is found.
 -/

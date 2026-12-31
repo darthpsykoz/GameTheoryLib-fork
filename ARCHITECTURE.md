@@ -155,6 +155,7 @@ GameTheoryLib/
 │   ├── MoreStrategies.lean               maxmin & minmax with more strategies for one player
 │   ├── Pareto.lean                       Pareto dominance, existence & payoff-sum maximizers
 │   ├── Partnership.lean                  partners with hidden efforts who share the output
+│   ├── PartnershipShares.lean            shares that make efficient efforts an equilibrium
 │   ├── Perfect.lean                      perturbed games & existence of perfect equilibria
 │   ├── PhantomVoters.lean                all votes on a line without a reason to lie (Moulin)
 │   ├── Proper.lean                       equilibria in which costly mistakes are less likely
@@ -596,7 +597,7 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
   NormalForm/Basic ──► NormalForm/Implementation
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked ──► NormalForm/PhantomVoters
-  NormalForm/Constrained ──► NormalForm/Partnership
+  NormalForm/Constrained ──► NormalForm/Partnership ──► NormalForm/PartnershipShares
   NormalForm/Contract ──► NormalForm/IncentivePay
   MathlibExtras/SimplexProjection + NormalForm/MixedStrategy ──► NormalForm/EquilibriumManifold
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect

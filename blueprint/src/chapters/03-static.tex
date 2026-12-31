@@ -80,7 +80,7 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked} and \leanmod{GameTheoryLib.NormalForm.PhantomVoters}.
   \item \textbf{Hidden actions:}
         \leanmod{GameTheoryLib.NormalForm.Contract}, \leanmod{GameTheoryLib.NormalForm.Partnership},
-        \leanmod{GameTheoryLib.NormalForm.IncentivePay}.
+        \leanmod{GameTheoryLib.NormalForm.PartnershipShares}, \leanmod{GameTheoryLib.NormalForm.IncentivePay}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -3453,4 +3453,75 @@ outcomes.
 \begin{proof}
   \leanok
   For the high power, let $x_s$ be other payments, and let $r = (1, 16, 15)$. Then $x_s \ge \log r_s + 1 - r_s e^{-x_s}$. The expected value of $r_s e^{-x_s}$ is at most $1$. To see this, add $13$ times the condition that the agent accepts and $6$ times the condition that the low power is not better, with suitable scales. For the low power, $x_s \ge 1 - e^{-x_s}$ shows that the principal has less.
+\end{proof}
+
+\section{Shares that work}
+
+\begin{theorem}[Any marginal payments]
+  \label{thm:marginal-shares}
+  \lean{GameTheoryLib.Partnership.HaveDifferentEffects, GameTheoryLib.Partnership.HaveDifferentEffects.exists_share, GameTheoryLib.Partnership.forall_exists_share_iff}
+  \leanok
+  Let there be finitely many partners $i$ and finitely many outputs $s$, at least one of them. Let $d_i(s)$ be real numbers, the marginal effects of the efforts on the probabilities. Two partners $i$ and $j$ have \emph{different effects} if $d_i(s) d_j(t) \ne d_i(t) d_j(s)$ for some outputs $s$ and $t$. The following are equivalent:
+  \begin{enumerate}
+    \item For all numbers $G_s$ and $c_i$ there are shares $S_i(s)$ with $\sum_i S_i(s) = G_s$ for each $s$ and $\sum_s d_i(s) S_i(s) = c_i$ for each $i$.
+    \item Each $d_i$ is not zero, and two partners have different effects.
+  \end{enumerate}
+  If only two partners have different effects, then the shares exist whenever $c_i = 0$ for all $i$ with $d_i = 0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $p$ and $q$ have different effects. For each other partner $i$, choose any $S_i$ with $\sum_s d_i(s) S_i(s) = c_i$. Then $S_p$ must satisfy two linear equations, one for $p$ and one for $q$. They have a solution that is zero except at the outputs $s$ and $t$. Partner $q$ gets the rest.
+
+  Conversely, if some $d_i$ is zero, then $c_i = 1$ is not possible. If all $d_i$ are nonzero and no two of them are different, then $\sum_s d_i(s) S_j(s)$ is a multiple of $c_j$ for all $i$ and $j$. For $c = 0$, it follows that $\sum_s d_i(s) G_s = 0$. This is false for some $G$.
+\end{proof}
+
+\begin{theorem}[Shares that make efficient efforts an equilibrium]
+  \label{thm:shares-that-work}
+  \lean{GameTheoryLib.Partnership.IsEfficient.isNashEquilibrium, GameTheoryLib.Partnership.IsEfficient.exists_isNashEquilibrium}
+  \leanok
+  \uses{def:partnership, def:nash-eq, thm:marginal-shares}
+  Let $a$ be efficient efforts.
+  \begin{enumerate}
+    \item If no partner alone can reduce the expected payment $\sum_s \varphi_s (G_s - S_i(s))$ to all the others, then $a$ is an equilibrium.
+    \item For each partner $i$ and each possible effort $x$ of $i$, let $\varphi_s(x, a_{-i}) = \varphi_s(a) + (x - a_i) d_i(s)$. If two partners have different effects, then there are balanced shares for which $a$ is an equilibrium.
+  \end{enumerate}
+  The second part gives equilibria, and not only the first-order conditions of~\cite[Theorem~5.2(i)]{DuttaRadner1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The payoff of partner $i$ is the welfare minus the payment to the others plus their costs. The partner cannot change these costs. This gives the first part. For the second part, use Theorem~\ref{thm:marginal-shares} with $c_i = \sum_s d_i(s) G_s$. Then the payment to the others does not depend on the effort of partner $i$.
+\end{proof}
+
+\begin{theorem}[Two partners and three outputs]
+  \label{thm:two-partners}
+  \lean{GameTheoryLib.Partnership.IsEfficient.exists_isNashEquilibrium_of_ratio}
+  \leanok
+  \uses{def:partnership, def:nash-eq}
+  Let there be two partners with intervals of efforts, and three outputs $G_1 \le G_2 \le G_3$. Let $a$ be efficient efforts in the interior. Let $\varphi_{s i}(x)$ be the derivative of $\varphi_s$ in the effort $x$ of partner $i$, if the other partner has the efficient effort, and let $\varphi_{1 i} < 0$ and $\varphi_{1 i} + \varphi_{2 i} < 0$. If
+  \begin{enumerate}
+    \item $\varphi_{1 1} \varphi_{2 2} - \varphi_{2 1} \varphi_{1 2} > 0$ at $a$, and
+    \item $\varphi_{2 1} / \varphi_{1 1}$ is increasing in the effort of the first partner, and $\varphi_{2 2} / \varphi_{1 2}$ is decreasing in the effort of the second partner,
+  \end{enumerate}
+  then for each number $k$ there are balanced shares with $S_1(3) = k$ for which $a$ is an equilibrium~\cite[Theorem~5.2(ii)]{DuttaRadner1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shares-that-work}
+  Let $r_i = \varphi_{2 i} / \varphi_{1 i}$ at $a$. Then $-1 < r_1 < r_2$. Let partner $1$ get $k + (-r_2 u, u, 0)$ and partner $2$ get $G_3 - k + (-r_1 t, t, 0)$ for the three outputs. The shares are balanced if $u + t = G_2 - G_3$ and $r_2 u + r_1 t = G_3 - G_1$. The solution has $t \le 0 \le u$. If partner $1$ changes the effort, then the derivative of the expected payment to partner $2$ is $t \varphi_{1 1} (\varphi_{2 1} / \varphi_{1 1} - r_1)$. It is at most zero on the left of $a_1$ and at least zero on the right. So the payment is lowest at $a_1$. The same is true for partner $2$. Use the first part of Theorem~\ref{thm:shares-that-work}.
+\end{proof}
+
+\begin{proposition}[Two senders of a video in layers]
+  \label{prop:layered-video}
+  \lean{GameTheoryLib.Examples.LayeredVideo.senders, GameTheoryLib.Examples.LayeredVideo.same, GameTheoryLib.Examples.LayeredVideo.isEfficient_half, GameTheoryLib.Examples.LayeredVideo.effect, GameTheoryLib.Examples.LayeredVideo.haveDifferentEffects, GameTheoryLib.Examples.LayeredVideo.share, GameTheoryLib.Examples.LayeredVideo.isBalanced_share, GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share, GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares}
+  \leanok
+  \uses{def:partnership, def:nash-eq, thm:marginal-shares}
+  Two senders choose efforts $x, y \in [0, 1]$ with the costs $\frac{x^2}{2}$ and $\frac{y^2}{2}$. The outputs $0$, $1$ and $2$ have the probabilities $\frac{1 - x}{2}$, $\frac{1 + x - y}{2}$ and $\frac{y}{2}$. The efforts have different effects, and $x = y = \frac12$ is efficient. Let the first sender get $1$ for the outputs $1$ and $2$, and let the second sender get $1$ for the output $2$. These shares are balanced, and the efficient efforts are an equilibrium. For equal shares, they are not an equilibrium.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  With these shares, the payoffs are $\frac{1 + x}{2} - \frac{x^2}{2}$ and $\frac{y}{2} - \frac{y^2}{2}$. For equal shares, the effort $x = \frac14$ is better for the first sender than $\frac12$.
 \end{proof}

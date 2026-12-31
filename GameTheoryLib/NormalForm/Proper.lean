@@ -208,17 +208,9 @@ theorem exists_isProperEquilibrium [∀ i, Nonempty (G.strategy i)] :
   let ε (k : ℕ) : ℝ := 1 / ((k : ℝ) + 1)
   have hε (k : ℕ) : 0 < ε k := by positivity
   choose ν hν using fun k => G.exists_isEpsilonProper (hε k)
-  have hcompact : IsCompact (univ.pi fun i : N =>
-      range fun p : MixedStrategy (G.strategy i) => ⇑p.weights) :=
-    isCompact_univ_pi fun i =>
-      isCompact_range (StdSimplex.isEmbedding_toFun_comp_weights ℝ _).continuous
-  obtain ⟨w, hw, φ, hφ, hlim⟩ := hcompact.tendsto_subseq
-    (x := fun k i => ⇑(ν k i).weights) fun k i _ => ⟨ν k i, rfl⟩
-  choose μ hμ using fun i => hw i (mem_univ i)
+  obtain ⟨μ, φ, hφ, hlim⟩ := exists_tendsto_subseq ν
   refine ⟨μ, fun k => ε (φ k), fun k => ν (φ k), fun k => hε _,
-    tendsto_one_div_add_atTop_nhds_zero_nat.comp hφ.tendsto_atTop, fun k => hν _, fun i a => ?_⟩
-  have := tendsto_pi_nhds.1 (tendsto_pi_nhds.1 hlim i) a
-  rwa [← hμ i] at this
+    tendsto_one_div_add_atTop_nhds_zero_nat.comp hφ.tendsto_atTop, fun k => hν _, hlim⟩
 
 end
 

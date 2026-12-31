@@ -65,6 +65,15 @@ example [Fintype A] [Nonempty A] (hu : ∀ a b, u a b = -u b a) :
   refine IsContractive.exists_isNashEquilibrium (fun x y => ?_) (continuous_payoff_matching u)
   linarith [h x x, h y y, h x y]
 
+-- A stable state with all actions in use survives small changes of the payoffs, and it is proper.
+example [Finite A] (h : (matching u).ResistsMutants x) (hx : ∀ a, 0 < x.weights a) :
+    (∀ᶠ v in 𝓝 u, ∃ y, (matching v).ResistsMutants y) ∧
+      (TwoPlayerGame.mk u fun a b => u b a).toStrategicGame.IsProperEquilibrium
+        (fun | .row => x | .col => x) := by
+  have hreg : IsRegular u x := fun a _ => (hx a).ne'
+  exact ⟨(h.eventually_exists_resistsMutants hreg univ_mem).mono fun v ⟨y, _, hy, _⟩ => ⟨y, hy⟩,
+    h.isProperEquilibrium hreg⟩
+
 end Stability
 
 section Replicator

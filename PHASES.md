@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9Y | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9Z | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4101,6 +4101,22 @@ The replicator dynamics and the dynamics of Brown, von Neumann and Nash also hav
   (`PopulationGame.groupPayoff_lt_replicatorStep`). So all limit points are rest points. This also holds for large steps.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9y-dynamics-in-rounds). `[LT11]` §3.5.4.
+
+### 9Z Small changes and small mistakes
+
+Let agents meet at random. A state is *regular* if it uses all best replies to itself. Regular states that resist all mutants also survive other small changes.
+
+- [x] **[Payoffs](GameTheoryLib/Population/Essential.lean).** If the payoffs change a little, then the new game has a regular state close to the old one that resists all mutants
+  (`PopulationGame.ResistsMutants.eventually_exists_resistsMutants`). There is no second equilibrium close to the old state (`PopulationGame.ResistsMutants.exists_forall_eq`).
+- [x] **[A state that is not regular](GameTheoryLib/Examples/Population/IrregularState.lean).** In a game with three actions, one state resists all mutants. After an arbitrarily small change of one payoff,
+  no state resists all mutants (`IrregularState.not_resistsMutants`).
+- [x] **[Mistakes](GameTheoryLib/NormalForm/StrictlyPerfect.lean).** An equilibrium is *strictly perfect* if it is close to equilibria for all small mistakes. The only Nash equilibrium of a finite game
+  has this property (`isStrictlyPerfectEquilibrium_of_forall_eq`). [Some games](GameTheoryLib/Examples/NormalForm/MistakesDecide.lean) have no strictly perfect equilibrium
+  (`MistakesDecide.not_isStrictlyPerfectEquilibrium`).
+- [x] **[Refinements](GameTheoryLib/Population/RegularRefinements.lean).** Let two players both use a regular state that resists all mutants. This is a strictly perfect equilibrium and a proper equilibrium
+  (`PopulationGame.ResistsMutants.isStrictlyPerfectEquilibrium`, `PopulationGame.ResistsMutants.isProperEquilibrium`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9z-small-changes-and-small-mistakes). `[HaSe94]` §3.4 (historical: `[Oka81]`).
 
 ---
 

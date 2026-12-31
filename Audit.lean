@@ -200,6 +200,8 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.exists_isEpsilonProper
 #print axioms GameTheoryLib.StrategicGame.IsProperEquilibrium.isPerfectEquilibrium
 #print axioms GameTheoryLib.StrategicGame.exists_isProperEquilibrium
+#print axioms GameTheoryLib.StrategicGame.IsStrictlyPerfectEquilibrium.isPerfectEquilibrium
+#print axioms GameTheoryLib.StrategicGame.isStrictlyPerfectEquilibrium_of_forall_eq
 #print axioms GameTheoryLib.Mechanism.Implements.isMaskinMonotonic
 #print axioms GameTheoryLib.IsMaskinMonotonic.implements_maskinMechanism
 #print axioms GameTheoryLib.exists_implements_iff_isMaskinMonotonic
@@ -1217,6 +1219,10 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsLipschitz.isNashEquilibrium_of_forall_mem
 #print axioms GameTheoryLib.PopulationGame.finite_setOf_resistsMutants
 #print axioms GameTheoryLib.PopulationGame.IsNashEquilibrium.resistsMutants_iff_sum_mul_lt_zero
+#print axioms GameTheoryLib.PopulationGame.ResistsMutants.exists_forall_eq
+#print axioms GameTheoryLib.PopulationGame.ResistsMutants.eventually_exists_resistsMutants
+#print axioms GameTheoryLib.PopulationGame.ResistsMutants.isStrictlyPerfectEquilibrium
+#print axioms GameTheoryLib.PopulationGame.ResistsMutants.isProperEquilibrium
 #print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage
 #print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage_payoff
@@ -1446,6 +1452,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PotentialPrisonersDilemma.not_isExactPotentialGame_matchingPennies
 #print axioms GameTheoryLib.Examples.MaxCut.exists_isNashEquilibrium
 #print axioms GameTheoryLib.Examples.MaxCut.isNashEquilibrium_iff
+#print axioms GameTheoryLib.Examples.MistakesDecide.not_isStrictlyPerfectEquilibrium
 #print axioms GameTheoryLib.Examples.LargestNumber.not_isNashEquilibrium_mixedExtension
 #print axioms GameTheoryLib.Examples.CyclicCongestion.isNashEquilibrium_neighbours
 #print axioms GameTheoryLib.Examples.CyclicCongestion.socialCost_own_le
@@ -2212,6 +2219,10 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.HawksWithRoles.isEvolutionarilyStable_ownership_iff
 #print axioms GameTheoryLib.Examples.HawksWithRoles.isEvolutionarilyStable_weather_iff
 #print axioms GameTheoryLib.Examples.HawksWithRoles.not_resistsMutants_plans
+#print axioms GameTheoryLib.Examples.IrregularState.resistsMutants_single
+#print axioms GameTheoryLib.Examples.IrregularState.not_isRegular
+#print axioms GameTheoryLib.Examples.IrregularState.not_resistsMutants
+#print axioms GameTheoryLib.Examples.IrregularState.not_eventually_exists_resistsMutants
 #print axioms GameTheoryLib.Examples.HelpInACircle.isPermanent
 #print axioms GameTheoryLib.Examples.HelpInACircle.not_isEvolutionarilyStable
 #print axioms GameTheoryLib.Examples.HelpInACircle.tendsto_timeAverage

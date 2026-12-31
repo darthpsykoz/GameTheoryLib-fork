@@ -273,6 +273,22 @@ theorem IsPerfectEquilibrium.weights_eq_zero (h : G.IsPerfectEquilibrium μ) {i 
   exact Finset.sum_lt_sum (fun τ _ => mul_le_mul_of_nonneg_left (hle τ) (hw τ).le)
     ⟨σ, Finset.mem_univ σ, mul_lt_mul_of_pos_left hσ (hw σ)⟩
 
+/-- Every sequence of mixed profiles has a subsequence that converges to a mixed profile. -/
+theorem exists_tendsto_subseq (ν : ℕ → G.mixedExtension.Profile) :
+    ∃ (μ : G.mixedExtension.Profile) (φ : ℕ → ℕ), StrictMono φ ∧
+      ∀ i a, Tendsto (fun k => (ν (φ k) i).weights a) atTop (𝓝 ((μ i).weights a)) := by
+  let (i : N) := Fintype.ofFinite (G.strategy i)
+  have hcompact : IsCompact (Set.univ.pi fun i : N =>
+      Set.range fun p : MixedStrategy (G.strategy i) => ⇑p.weights) :=
+    isCompact_univ_pi fun i =>
+      isCompact_range (StdSimplex.isEmbedding_toFun_comp_weights ℝ _).continuous
+  obtain ⟨w, hw, φ, hφ, hlim⟩ := hcompact.tendsto_subseq
+    (x := fun k i => ⇑(ν k i).weights) fun k i _ => ⟨ν k i, rfl⟩
+  choose μ hμ using fun i => hw i (Set.mem_univ i)
+  refine ⟨μ, φ, hφ, fun i a => ?_⟩
+  have := tendsto_pi_nhds.1 (tendsto_pi_nhds.1 hlim i) a
+  rwa [← hμ i] at this
+
 variable (G) in
 /-- **Every finite game has a perfect equilibrium.**
 
@@ -290,21 +306,14 @@ theorem exists_isPerfectEquilibrium [∀ i, Nonempty (G.strategy i)] :
     rw [mul_left_comm, mul_inv_cancel₀ (hcard i).ne', mul_one, div_le_one (by positivity)]
     linarith [Nat.cast_nonneg (α := ℝ) k]
   choose ν hν using fun k => G.exists_isPerturbedEquilibrium (fun i a => (hε k i a).le) (hsum k)
-  have hcompact : IsCompact (Set.univ.pi fun i : N =>
-      Set.range fun p : MixedStrategy (G.strategy i) => ⇑p.weights) :=
-    isCompact_univ_pi fun i =>
-      isCompact_range (StdSimplex.isEmbedding_toFun_comp_weights ℝ _).continuous
-  obtain ⟨w, hw, φ, hφ, hlim⟩ := hcompact.tendsto_subseq
-    (x := fun k i => ⇑(ν k i).weights) fun k i _ => ⟨ν k i, rfl⟩
-  choose μ hμ using fun i => hw i (Set.mem_univ i)
+  obtain ⟨μ, φ, hφ, hlim⟩ := exists_tendsto_subseq ν
   refine ⟨μ, fun k => ε (φ k), fun k => ν (φ k), fun k => hε _, fun i a => ?_, fun k => hν _,
     fun i a => ?_⟩
   · have : Tendsto (fun k => ε k i a) atTop (𝓝 (0 * (Fintype.card (G.strategy i) : ℝ)⁻¹)) :=
       tendsto_one_div_add_atTop_nhds_zero_nat.mul_const _
     rw [zero_mul] at this
     exact this.comp hφ.tendsto_atTop
-  · have := tendsto_pi_nhds.1 (tendsto_pi_nhds.1 hlim i) a
-    rwa [← hμ i] at this
+  · exact hlim i a
 
 end Limits
 

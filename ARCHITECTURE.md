@@ -195,6 +195,7 @@ GameTheoryLib/
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
 │   ├── Stackelberg.lean                  leader–follower commitment, tie-breaking & value bounds
 │   ├── StandardBestResponse.lean         unique equilibria & convergence for standard best responses
+│   ├── StrictlyPerfect.lean              equilibria that survive all small mistakes (Phase 9Z)
 │   ├── Supermodular.lean                 greatest & least pure equilibria, two-player submodular games
 │   ├── SupermodularRationalizable.lean   rationalizable actions lie between two equilibria (Phase 5AM)
 │   ├── ConcaveVI.lean                    Hilbert-space concave games & variational inequalities
@@ -633,6 +634,7 @@ GameTheoryLib/
 │   ├── Defs.lean                         PopulationGame, Nash equilibrium & random-matching payoffs
 │   ├── Dominance.lean                    dominated actions & iterated elimination
 │   ├── Equilibrium.lean                  existence of Nash equilibria for continuous payoffs
+│   ├── Essential.lean                    stable states after small changes of the payoffs (Phase 9Z)
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
 │   ├── FictitiousPlay.lean               fictitious play in continuous time (Phase 9Q)
 │   ├── Gain.lean                         the highest payoff & the possible gain (Phase 9Q)
@@ -649,6 +651,7 @@ GameTheoryLib/
 │   ├── PlayersPotential.lean             learning in finite potential games (Phase 9P)
 │   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
 │   ├── PriceOfAnarchy.lean               the total payoff at an equilibrium of a load game (Phase 9K)
+│   ├── RegularRefinements.lean           regular stable states are proper & strictly perfect (Phase 9Z)
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
 │   ├── ReplicatorAverage.lean            averages over time with several classes (Phase 9U)
 │   ├── Revision.lean                     rules for changing the action & their mixtures (Phase 9G)
@@ -740,6 +743,7 @@ Active module flow:
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
   MathlibExtras/{Brouwer, GibbsLaw} + NormalForm/Potential/Mixed ──► NormalForm/LogitEquilibrium
   MathlibExtras/KakutaniFan + NormalForm/Perfect ──► NormalForm/Proper
+  NormalForm/Perfect ──► NormalForm/StrictlyPerfect
   MathlibExtras/LinearProgramming + NormalForm/{EliminationOrder, Perfect} ──► NormalForm/Undominated
   MathlibExtras/{DiscountedChain, StationaryLaw} ──► MathlibExtras/AbsorbingChain
   MathlibExtras/AbsorbingChain + NormalForm/Potential/BestResponse ──► NormalForm/WeaklyAcyclic
@@ -1036,6 +1040,9 @@ Active module flow:
   Population/{BestResponseRate, ClassRevision, Logit} ──► Population/ClassLogit
   Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier
+  Population/{Carrier, Equilibrium} ──► Population/Essential
+  NormalForm/{Proper, StrictlyPerfect} + Population/{Essential, NormalForm}
+      ──► Population/RegularRefinements
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles
 ```
 

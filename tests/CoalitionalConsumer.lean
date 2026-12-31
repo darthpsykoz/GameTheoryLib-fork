@@ -592,3 +592,32 @@ example {N : Type*} [Fintype N] (T : SpanningTreeSystem N) : ∃ y : N → ℝ, 
     exact neg_le.1 (hS S)
 
 end Networks
+
+section VotingGames
+
+open CoalitionalGame
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+-- A dictator has all the power, by both indices.
+example (i : N) : (unanimityGame {i} : CoalitionalGame N ℚ).banzhafValue i = 1 ∧
+    (unanimityGame {i} : CoalitionalGame N ℚ).shapleyValue i = 1 := by
+  refine ⟨by simp [banzhafValue_unanimityGame], ?_⟩
+  have := satisfiesShapleyAxioms_shapleyValue.smul_unanimityGame (K := ℚ) 1 {i} i
+  simpa using this
+
+-- If one member can be replaced, then nobody has a veto, and the core is empty.
+example {G : CoalitionalGame N ℝ} (hG : G.IsVotingGame) (h : G.worth Finset.univ = 1)
+    (hrep : ∀ i, ∃ S, i ∉ S ∧ G.worth S = 1) : G.core = ∅ := by
+  rw [← Set.not_nonempty_iff_eq_empty, hG.core_nonempty_iff h]
+  rintro ⟨i, hi⟩
+  obtain ⟨S, hS, h₁⟩ := hrep i
+  exact zero_ne_one ((hi S hS).symm.trans h₁)
+
+-- The index of Banzhaf does not share one unit: with three players who must agree, each has `1 / 4`.
+example (i : Fin 3) :
+    (unanimityGame Finset.univ : CoalitionalGame (Fin 3) ℚ).banzhafValue i = 1 / 4 := by
+  rw [banzhafValue_unanimityGame]
+  norm_num
+
+end VotingGames

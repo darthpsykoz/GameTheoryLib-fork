@@ -169,6 +169,20 @@ example : smallOffer.alternatives ⊆ richerOffer.alternatives ∧
 
 end RicherOffer
 
+section SecurityCouncil
+
+-- After the reform, the ratio between the power of the two kinds of members is larger.
+example (i : Fin 5) (j : Fin 6) (j' : Fin 10) :
+    (SecurityCouncil.council 5 6 2).shapleyValue (.inl i) /
+        (SecurityCouncil.council 5 6 2).shapleyValue (.inr j) <
+      (SecurityCouncil.council 5 10 4).shapleyValue (.inl i) /
+        (SecurityCouncil.council 5 10 4).shapleyValue (.inr j') := by
+  rw [(SecurityCouncil.shapleyValue_before i j).1, (SecurityCouncil.shapleyValue_before i j).2,
+    (SecurityCouncil.shapleyValue_after i j').1, (SecurityCouncil.shapleyValue_after i j').2]
+  norm_num
+
+end SecurityCouncil
+
 section SquareGame
 
 -- With equal weights, the vector depends on the order, and its average is (3, 3, 3).

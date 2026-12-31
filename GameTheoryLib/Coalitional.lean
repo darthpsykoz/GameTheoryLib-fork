@@ -32,6 +32,7 @@ public import GameTheoryLib.Coalitional.ShapleyMarginal
 public import GameTheoryLib.Coalitional.ShapleyValue
 public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.TotallyBalanced
+public import GameTheoryLib.Coalitional.VotingGame
 
 /-!
 # Coalitional games

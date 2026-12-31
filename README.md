@@ -202,8 +202,9 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   and Mas-Colell, exact potential games as games whose payoffs are Shapley
   values, convex games, the Bondareva–Shapley theorem, the nucleolus with
   Kohlberg's theorem, the bankruptcy rule of the Talmud, coalition structures,
-  the bargaining set, reduced games, market games, network games, and bargaining games with
-  the solutions of Nash and of Kalai and Smorodinsky.
+  the bargaining set, reduced games, market games, network games, voting games and
+  power indices, and bargaining games with the solutions of Nash and of Kalai and
+  Smorodinsky.
 - **[Population](GameTheoryLib/Population.lean)**:
   games in large populations, existence of Nash equilibria, evolutionarily stable states and their
   characterizations, equilibria of contractive games, and the replicator dynamics

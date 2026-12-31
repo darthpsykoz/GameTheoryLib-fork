@@ -562,11 +562,13 @@ GameTheoryLib/
 ├── Population/                         games in large populations
 │   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9E)
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
+│   ├── ContractiveLearning.lean          learning rules in contractive games (Phase 9H)
 │   ├── Convergence.lean                  stable states attract the replicator dynamics
 │   ├── Defs.lean                         PopulationGame, Nash equilibrium & random-matching payoffs
 │   ├── Dominance.lean                    dominated actions & iterated elimination
 │   ├── Equilibrium.lean                  existence of Nash equilibria for continuous payoffs
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
+│   ├── LongRun.lean                      functions that increase along a path (Phase 9H)
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
 │   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
@@ -887,7 +889,9 @@ Active module flow:
   Population/Existence ──► Population/TimeAverage ──► Population/Permanence
   Population/Replicator ──► Population/Revision
   MathlibExtras/GlobalSolution + Population/Revision ──► Population/RevisionExistence
-  Population/{Equilibrium, Revision, Stability} ──► Population/Potential
+  Population/Revision ──► Population/LongRun
+  Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
+  Population/{LongRun, Potential} ──► Population/ContractiveLearning
   Population/Stability ──► Population/Carrier
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles
 ```

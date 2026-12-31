@@ -145,6 +145,18 @@ example {x : ℝ → StdSimplex ℝ (Fin 3)}
   ⟨RockPaperScissors.tendsto_timeAverage one_pos hx h₀,
     RockPaperScissors.not_tendsto_center le_rfl hx h₁⟩
 
+-- A win is worth as much as a loss costs. From the same start, comparing payoffs leads to the
+-- equilibrium, but imitation does not.
+example {x y : ℝ → StdSimplex ℝ (Fin 3)}
+    (hx : IsRevisionPath ((matching (RockPaperScissors.payoffs 1 1)).comparisonRule 1) x)
+    (hy : IsRevisionPath (matching (RockPaperScissors.payoffs 1 1)).imitationRule y)
+    (h₀ : y 0 = x 0) (h₁ : x 0 ≠ RockPaperScissors.center) :
+    Tendsto x atTop (𝓝 RockPaperScissors.center) ∧
+      ¬ Tendsto y atTop (𝓝 RockPaperScissors.center) :=
+  ⟨RockPaperScissors.tendsto_comparisonRule one_pos le_rfl hx,
+    RockPaperScissors.not_tendsto_center le_rfl (isRevisionPath_imitationRule_iff.1 hy)
+      (h₀ ▸ h₁)⟩
+
 end RockPaperScissors
 
 section RootPayoffs

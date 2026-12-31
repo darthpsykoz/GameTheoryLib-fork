@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Population.ContractiveLearning
 public import GameTheoryLib.Population.Convergence
 public import GameTheoryLib.Population.TimeAverage
 
@@ -7,6 +8,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
@@ -18,10 +20,14 @@ uses all actions. If `w ≤ l`, no path converges to it, except the constant one
 all actions, the relative entropy of the equilibrium is constant if `w = l`, and it never decreases
 if `w < l`. For `w = l`, the averages of the shares over time still converge to the equilibrium.
 
+Other learning rules do not go in circles. If agents compare the payoffs of the actions instead of
+imitating each other, then the shares converge to the equilibrium, also for `w = l`.
+
 Reference: Sandholm, *Population Games and Deterministic Evolutionary Dynamics* (2015), Example
 13.20 for the game, Section 13.7.5.1 for `w > l`, Section 13.5.1.4 for `w = l`, and Example 13.26
-for `w < l`. The source also says that this state is always the only Nash equilibrium, and that for
-`w < l` the paths approach a cycle along the edges. Neither is proved here.
+for `w < l`. The source also says that this state is always the only Nash equilibrium. Here, this is
+proved only for `l ≤ w` and `0 < w`. For `w < l`, the source says that the paths approach a cycle
+along the edges. This is not proved here.
 -/
 
 namespace GameTheoryLib.Examples.RockPaperScissors
@@ -217,6 +223,51 @@ theorem tendsto_timeAverage (hw : 0 < w) (hx : (matching (payoffs w w)).IsReplic
   refine StdSimplex.weights_inj.1 (Finsupp.ext fun b => ?_)
   rw [center_weights]
   fin_cases b <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> linarith
+
+/-- If a win is worth at least as much as a loss costs, then the game is contractive. -/
+theorem isContractive (h : l ≤ w) : (matching (payoffs w l)).IsContractive := by
+  intro x y
+  have hx : x.weights 2 = 1 - x.weights 0 - x.weights 1 := by linarith [total x]
+  have hy : y.weights 2 = 1 - y.weights 0 - y.weights 1 := by linarith [total y]
+  simp only [groupPayoff_eq, hx, hy]
+  have h₁ : 0 ≤ (y.weights 0 - x.weights 0) ^ 2 + (y.weights 1 - x.weights 1) ^ 2 +
+      (y.weights 0 - x.weights 0 + (y.weights 1 - x.weights 1)) ^ 2 := by positivity
+  nlinarith [mul_nonneg (sub_nonneg.2 h) h₁]
+
+/-- If a win is worth something and at least as much as a loss costs, then the center is the only
+Nash equilibrium. -/
+theorem isNashEquilibrium_iff (hw : 0 < w) (h : l ≤ w) {x : StdSimplex ℝ (Fin 3)} :
+    (matching (payoffs w l)).IsNashEquilibrium x ↔ x = center := by
+  refine ⟨fun hx => ?_, fun hx => hx ▸ isNashEquilibrium_center⟩
+  rcases h.eq_or_lt with rfl | hlt
+  · have h₀ := hx (.single 0)
+    have h₁ := hx (.single 1)
+    have h₂ := hx (.single 2)
+    simp only [groupPayoff_eq] at h₀ h₁ h₂
+    norm_num at h₀ h₁ h₂
+    have h₃ : x.weights 2 ≤ x.weights 1 := le_of_mul_le_mul_right (by linarith) hw
+    have h₄ : x.weights 0 ≤ x.weights 2 := le_of_mul_le_mul_right (by linarith) hw
+    have h₅ : x.weights 1 ≤ x.weights 0 := le_of_mul_le_mul_right (by linarith) hw
+    have h₆ := total x
+    refine StdSimplex.weights_inj.1 (Finsupp.ext fun b => ?_)
+    rw [center_weights]
+    fin_cases b <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> linarith
+  · exact (isGloballyEvolutionarilyStable_center hlt).eq_of_isNashEquilibrium hx
+
+/-- **Comparing payoffs ends the circles.** If a win is worth something and at least as much as a
+loss costs, then all paths of the comparison rule with the exponent `1` converge to the center. This
+also holds if a win is worth as much as a loss costs. Then the replicator dynamics do not
+converge. -/
+theorem tendsto_comparisonRule (hw : 0 < w) (h : l ≤ w) {x : ℝ → StdSimplex ℝ (Fin 3)}
+    (hx : IsRevisionPath ((matching (payoffs w l)).comparisonRule 1) x) :
+    Tendsto x atTop (𝓝 center) :=
+  (isContractive h).tendsto_comparisonRule hx fun _ => (isNashEquilibrium_iff hw h).1
+
+/-- All paths of the excess payoff rule also converge to the center. -/
+theorem tendsto_excessPayoffRule (hw : 0 < w) (h : l ≤ w) {x : ℝ → StdSimplex ℝ (Fin 3)}
+    (hx : IsRevisionPath (matching (payoffs w l)).excessPayoffRule x) :
+    Tendsto x atTop (𝓝 center) :=
+  (isContractive h).tendsto_excessPayoffRule hx fun _ => (isNashEquilibrium_iff hw h).1
 
 end
 

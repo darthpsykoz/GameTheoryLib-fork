@@ -19,7 +19,9 @@ public import GameTheoryLib.Examples.Coalitional.RandomOrders
 public import GameTheoryLib.Examples.Coalitional.RicherOffer
 public import GameTheoryLib.Examples.Coalitional.Runway
 public import GameTheoryLib.Examples.Coalitional.SecurityCouncil
+public import GameTheoryLib.Examples.Coalitional.SellerAndTwoBuyers
 public import GameTheoryLib.Examples.Coalitional.SquareGame
+public import GameTheoryLib.Examples.Coalitional.StandardsOfBehavior
 public import GameTheoryLib.Examples.Coalitional.Talmud
 public import GameTheoryLib.Examples.Coalitional.ThreeHouses
 public import GameTheoryLib.Examples.Coalitional.TollRoad

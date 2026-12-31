@@ -542,6 +542,7 @@ GameTheoryLib/
 │   ├── VotingChaos.lean                  McKelvey's theorem on chains of votes (Phase 8AA)
 │   ├── Agenda.lean                       sequences of votes & the top cycle (Phase 8AB)
 │   ├── AgendaVoting.lean                 voters who look ahead (Phase 8AB)
+│   ├── StableSet.lean                    the stable sets of von Neumann & Morgenstern (Phase 8AC)
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
@@ -819,6 +820,7 @@ Active module flow:
   Coalitional/{Kohlberg, LeastCore, VotingGame} ──► Coalitional/WeightedMajority
   Coalitional/WeightedMajority ──► Coalitional/Nakamura ──► Coalitional/SpatialVoting ──► Coalitional/VotingChaos
   Coalitional/Nakamura ──► Coalitional/Agenda ──► Coalitional/AgendaVoting
+  Coalitional/{Domination, WeightedMajority} ──► Coalitional/StableSet
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley

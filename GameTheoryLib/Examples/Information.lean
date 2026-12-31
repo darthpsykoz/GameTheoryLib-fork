@@ -17,6 +17,7 @@ public import GameTheoryLib.Examples.Information.TwoAnnouncements
 public import GameTheoryLib.Examples.Information.TwoSources
 public import GameTheoryLib.Examples.Information.UniformAuction
 public import GameTheoryLib.Examples.Information.UnsharedNews
+public import GameTheoryLib.Examples.Information.Warranty
 
 /-!
 # Information and team examples
@@ -27,5 +28,6 @@ garblings, persuasion of a judge, news that no experiment can use, biased
 advice, a matrix that only one player knows, quantity competition with a
 private cost, a code for two sources, repeated bets on a coin, an inspector
 who sees a noisy reading, two players who announce their beliefs, and
-auctions with two buyers, who may avoid risk, and the best reserve price.
+auctions with two buyers, who may avoid risk, the best reserve price, and
+a warranty that shows the quality of a car.
 -/

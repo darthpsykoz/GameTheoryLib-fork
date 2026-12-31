@@ -265,3 +265,17 @@ example : ¬ ∀ (G : PersuasionGame (Fin 2) (Fin 3)) (μ : Convexity.StdSimplex
   exact h.not_ge (expectedSenderPayoff_le_senderValue hP)
 
 end UnsharedNews
+
+section Warranty
+
+open GameTheoryLib GameTheoryLib.Examples.Warranty SignallingGame
+
+-- If more than half of the cars are good, then the warranty is worse for the good cars too.
+example (μ : Convexity.StdSimplex ℝ Bool) (h : 1 / 2 < μ.weights true) :
+    (market quality cost).typePayoff (separatingRule 1) (separatingPrice quality 1) true <
+      (market quality cost).typePayoff (fun _ => .single 0)
+        (fun s => .single (if s = 0 then μ.iConvexComb quality else quality false)) true := by
+  rw [typePayoff_separating.2, typePayoff_pooling]
+  linarith
+
+end Warranty

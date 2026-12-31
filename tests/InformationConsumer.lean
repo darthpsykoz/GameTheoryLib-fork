@@ -65,6 +65,19 @@ example [Nonempty M] : ∃ (σ : Experiment Ω M) (ρ : Experiment M A),
   obtain ⟨a, ha⟩ := G.exists_isBestResponse μ
   exact ⟨_, _, ha.isCheapTalkEquilibrium (.single (Classical.arbitrary M))⟩
 
+-- With the intuitive criterion, the price shows the quality, for each prior.
+example {θ : Bool → ℝ} {c : Bool → NNReal → ℝ} {s₁ : NNReal}
+    (h : SignallingGame.IsRegularMarket θ c s₁) (p : StdSimplex ℝ Bool)
+    (hp : ∀ t, p.weights t ≠ 0) {σ : Experiment Bool NNReal} {ρ : Experiment NNReal ℝ}
+    {β : NNReal → StdSimplex ℝ Bool}
+    (heq : (SignallingGame.market θ c).IsSequentialEquilibrium p σ ρ β)
+    (hint : ¬ (SignallingGame.market θ c).FailsIntuitiveCriterion σ ρ) (t : Bool) :
+    σ.postprocess ρ t = .single (θ t) := by
+  obtain ⟨rfl, h₀, h₁⟩ := h.eq_of_not_failsIntuitiveCriterion hp heq hint
+  cases t
+  · simpa [postprocess, SignallingGame.separatingRule, deterministic] using h₀
+  · simpa [postprocess, SignallingGame.separatingRule, deterministic] using h₁
+
 -- The posterior beliefs average to the prior, for infinitely many signals too.
 example (P : Experiment Ω S) : ∃ q : S → StdSimplex ℝ Ω, (μ.iConvexComb P).iConvexComb q = μ := by
   obtain ⟨q, hq⟩ := exists_isPosterior μ P

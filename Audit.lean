@@ -664,6 +664,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ReservePrice.revenue_secondPriceFee_eq
 #print axioms GameTheoryLib.Examples.ReservePrice.revenueOf_lt
 
+-- Phase 5U · Signals that have a cost
+#print axioms GameTheoryLib.SignallingGame.isNashEquilibrium_iff
+#print axioms GameTheoryLib.SignallingGame.IsNashEquilibrium.le_of_lt
+#print axioms GameTheoryLib.SignallingGame.IsRegularMarket.isSequentialEquilibrium
+#print axioms GameTheoryLib.SignallingGame.IsRegularMarket.not_failsIntuitiveCriterion
+#print axioms GameTheoryLib.SignallingGame.IsRegularMarket.eq_of_not_failsIntuitiveCriterion
+#print axioms GameTheoryLib.SignallingGame.IsRegularMarket.isSequentialEquilibrium_pooling
+#print axioms GameTheoryLib.Examples.Warranty.isRegularMarket
+#print axioms GameTheoryLib.Examples.Warranty.typePayoff_separating
+#print axioms GameTheoryLib.Examples.Warranty.typePayoff_pooling
+#print axioms GameTheoryLib.Examples.Warranty.failsIntuitiveCriterion_pooling
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

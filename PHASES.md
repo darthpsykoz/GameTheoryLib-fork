@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9Z, 9AA–9AB | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4194,6 +4194,19 @@ a number or a vector.
   (`ShareMatters.not_hasUniformInvasionBarrier`).
 
 **Plan & Read.** [Implementation plan](plans/9.md#9ab-competition-with-the-whole-population). `[HaSe94]` §4.
+
+### 9AC Continuously stable strategies
+
+Strategies are numbers. A strategy $p$ is *continuously stable* if small mutations move a population close to $p$ in the direction of $p$. Let $E(q,r)$ be the payoff of a rare mutant $q$ in the population $r$.
+
+- [x] **[Test](GameTheoryLib/Population/ContinuousStability.lean).** If $E_1=0$ and $E_{11}+E_{12}<0$ at $(p,p)$, then $p$ is continuously stable (`FieldGame.isContinuouslyStable_of_deriv_neg`). If $p$
+  is continuously stable, then $E_1=0$ and $`E_{11}+E_{12}\le0`$ (`FieldGame.IsContinuouslyStable.deriv_invasionSlope_nonpos`).
+- [x] **[Moving populations](GameTheoryLib/Population/ContinuousStability.lean).** Let a population move with the speed $E_1(r,r)$. If the first condition holds and the start is close to $p$, then it comes to $p$
+  exponentially fast (`FieldGame.exists_forall_abs_sub_le`). If the payoffs change a little, then it comes to a new continuously stable strategy close to $p$ (`FieldGame.exists_track`).
+- [x] **[Two kinds of stability](GameTheoryLib/Examples/Population/MovingTarget.lean).** A strategy can have a uniform invasion barrier although populations move away from it
+  (`MovingTarget.stable_not_reached`). And populations can move to a strategy that is then the worst one (`MovingTarget.reached_not_stable`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9ac-continuously-stable-strategies). `[HaSe94]` §4.
 
 ---
 

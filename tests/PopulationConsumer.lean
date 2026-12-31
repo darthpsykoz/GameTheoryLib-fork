@@ -518,3 +518,35 @@ example : FieldGame.HasUniformInvasionBarrier (V := ℝ)
   · rcases hr with rfl | rfl <;> simp
 
 end PlayingTheField
+
+section ContinuousStability
+
+/-- Each agent wants to be close to a point between the target `θ` and the mean of the others. -/
+private noncomputable def followers (θ : ℝ) : FieldGame ℝ :=
+  ⟨Set.univ, fun r p q ε => -(r - (θ + ((1 - ε) * p + ε * q)) / 2) ^ 2⟩
+
+private theorem invasionSlope_followers (θ r : ℝ) : (followers θ).invasionSlope r = θ - r := by
+  have h : HasDerivAt (fun q => (followers θ).payoff q r r 0)
+      (-(2 * (r - (θ + r) / 2))) r := by
+    simpa [followers] using (((hasDerivAt_id r).sub_const ((θ + r) / 2)).fun_pow 2).fun_neg
+  rw [FieldGame.invasionSlope, h.deriv]
+  ring
+
+-- If the target moves a little from zero, then the population follows.
+example : ∃ δ > 0, ∀ ε > 0, ∀ᶠ θ in 𝓝 (0 : ℝ), ∃ p, |p| < ε ∧
+    (followers θ).IsContinuouslyStable p ∧
+      ∀ x, (followers θ).IsAdaptivePath x → |x 0| ≤ δ → Tendsto x atTop (𝓝 p) := by
+  obtain ⟨c, hc, δ, hδ, h⟩ := FieldGame.exists_track (F := followers) (θ₀ := 0) (p := 0)
+    (Eventually.of_forall fun _ => Set.mem_univ _)
+    (ContDiff.contDiffAt (by simp only [followers]; fun_prop))
+    (by simp [invasionSlope_followers]) (by simp [funext (invasionSlope_followers 0)])
+  refine ⟨δ, hδ, fun ε hε => (h ε hε).mono fun θ ⟨p, hp, hstable, hpath⟩ =>
+    ⟨p, by simpa using hp, hstable, fun x hx hx₀ => ?_⟩⟩
+  have hexp : Tendsto (fun t => |x 0 - p| * Real.exp (-c * t)) atTop (𝓝 0) := by
+    simpa using (Real.tendsto_exp_atBot.comp
+      (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.2 hc))).const_mul |x 0 - p|
+  refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero' (Eventually.of_forall fun _ => dist_nonneg)
+    ((eventually_ge_atTop 0).mono fun t ht => ?_) hexp)
+  exact hpath x hx (by simpa using hx₀) t ht
+
+end ContinuousStability

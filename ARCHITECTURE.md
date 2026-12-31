@@ -636,6 +636,7 @@ GameTheoryLib/
 │   ├── ClassRevision.lean                rules for changing the action with several classes (Phase 9O)
 │   ├── ClassStability.lean               stable states with several classes (Phase 9N)
 │   ├── Classes.lean                      several classes of agents (Phase 9M)
+│   ├── ContinuousStability.lean          small mutations lead to a strategy (Phase 9AC)
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
 │   ├── ContractiveLearning.lean          learning rules in contractive games (Phase 9H)
 │   ├── Convergence.lean                  stable states attract the replicator dynamics
@@ -1062,6 +1063,7 @@ Active module flow:
       ──► Population/RegularRefinements
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles
   Population/PlayingTheField               (only uses Mathlib)
+  Population/PlayingTheField ──► Population/ContinuousStability
 ```
 
 Four choices keep the pillar and module graphs acyclic and low-coupling as the

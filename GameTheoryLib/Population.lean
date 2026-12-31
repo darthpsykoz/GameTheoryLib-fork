@@ -10,6 +10,7 @@ public import GameTheoryLib.Population.ClassReplicator
 public import GameTheoryLib.Population.ClassRevision
 public import GameTheoryLib.Population.ClassStability
 public import GameTheoryLib.Population.Classes
+public import GameTheoryLib.Population.ContinuousStability
 public import GameTheoryLib.Population.Contractive
 public import GameTheoryLib.Population.ContractiveLearning
 public import GameTheoryLib.Population.Convergence

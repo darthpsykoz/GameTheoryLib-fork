@@ -19,7 +19,11 @@ and Osborne and Rubinstein~\cite[Chs.~6, 11]{OsborneRubinstein1994}:
   \item \textbf{Subgame perfection (Phase~6C).}
         Under perfect information, backward induction constructs a pure
         equilibrium in every subgame, with a saddle value for zero-sum games.
-        The final section also connects Chapter~4 to trees with simultaneous moves.
+        The section also connects Chapter~4 to trees with simultaneous moves.
+  \item \textbf{Sequential equilibria (Phase~6E):}
+        \leanmod{GameTheoryLib.ExtensiveForm.Visits} computes the value of a deviation.
+        \leanmod{GameTheoryLib.ExtensiveForm.Sequential} defines beliefs and sequential equilibria.
+        \leanmod{GameTheoryLib.ExtensiveForm.AgentForm} proves existence.
 \end{itemize}
 Players maximize expected terminal utility. In a zero-sum game, the second
 player's payoff is the cost minimized by the first player.
@@ -557,4 +561,109 @@ feedback criterion in \leanmod{GameTheoryLib.ExtensiveForm.FeedbackNash}.
   to $0$ at the root. Existence gives the unique SPE in each game.
   Changing the last move alone leaves the root profile Nash since Player~2
   cannot affect immediate stopping and would stop after a pass by Player~1.
+\end{proof}
+
+\section{Sequential equilibria}
+
+Let $\Gamma$ be a finite extensive game. For a behavioral profile $b$, let $P_b(x)$ be the probability that play reaches the node
+$x$, let $P_b(h) = \sum_{x \in h} P_b(x)$ for an information set $h$, and let $u_i(b \mid x)$ be the expected payoff
+of player $i$ from $x$ on.
+
+\begin{definition}[Sequential equilibrium]
+  \label{def:sequential-equilibrium}
+  \lean{GameTheoryLib.ExtensiveGame.BeliefSystem, GameTheoryLib.ExtensiveGame.IsBayesian, GameTheoryLib.ExtensiveGame.IsConsistent, GameTheoryLib.ExtensiveGame.IsSequentiallyRational, GameTheoryLib.ExtensiveGame.IsSequentialEquilibrium}
+  \leanok
+  \uses{def:behavioral-perfect-recall}
+  A \emph{belief system} $\mu$ gives a probability distribution $\mu_h$ over the nodes of each information set $h$. The pair
+  $(b, \mu)$ is
+  \begin{enumerate}
+    \item \emph{consistent} if there are $b^n \to b$ and $\mu^n \to \mu$ such that $b^n$ uses all actions and
+          $P_{b^n}(h)\, \mu^n_h(x) = P_{b^n}(x)$ for all $h$ and $x \in h$;
+    \item \emph{sequentially rational} if $\sum_{x \in h} \mu_h(x)\, u_i((\beta, b_{-i}) \mid x) \le
+          \sum_{x \in h} \mu_h(x)\, u_i(b \mid x)$ for each information set $h$ of each player $i$ and each behavioral strategy
+          $\beta$;
+    \item a \emph{sequential equilibrium} if both hold~\cite[Definition~7.52]{MaschlerSolanZamir2020}. The concept is due to~\cite{KrepsWilson1982}.
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}[The value of a deviation]
+  \label{lem:deviation-value}
+  \lean{GameTheoryLib.GameTree.behavioralPayoff_update_sub, GameTheoryLib.GameTree.PerfectRecall.exists_visitSum_update, GameTheoryLib.GameTree.PerfectRecall.exists_visitSum_visitSum_update}
+  \leanok
+  \uses{def:behavioral-perfect-recall}
+  Let $b' = (\beta, b_{-i})$. For a node $x$ of player $i$, let $d(x)$ be the gain of player $i$ from using $\beta$ only
+  at $x$ and $b_i$ afterwards.
+  \begin{enumerate}
+    \item $u_i(b') - u_i(b) = \sum_x P_{b'}(x)\, d(x)$, where $x$ runs over the nodes of player $i$.
+    \item Let player $i$ have perfect recall, and let $b_i$ use all actions. Then for each information set $g$ of player $i$
+          there is a number $c$ with $P_{b'}(x) = c\, P_b(x)$ for all $x \in g$. The same holds if player $i$ uses $\beta$ only from
+          an information set $h$ on, and only plays that go through $h$ count.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:perfect-recall-consequences}
+  Part~(1) is an induction on the tree. For part~(2), the player has made the same own moves on the way to all nodes of $g$. So the
+  own strategy contributes the same factor to all of them.
+\end{proof}
+
+\begin{theorem}[One-shot deviations]
+  \label{thm:one-move-deviation}
+  \lean{GameTheoryLib.ExtensiveGame.IsOneShotRational, GameTheoryLib.ExtensiveGame.IsConsistent.average_visitSum, GameTheoryLib.ExtensiveGame.IsConsistent.isSequentiallyRational_iff, GameTheoryLib.ExtensiveGame.IsBehavioralNashEquilibrium, GameTheoryLib.ExtensiveGame.IsSequentialEquilibrium.isBehavioralNashEquilibrium, GameTheoryLib.ExtensiveGame.IsBehavioralNashEquilibrium.isMixedNashEquilibrium}
+  \leanok
+  \uses{def:sequential-equilibrium, def:extensive-mixed-outcome}
+  Let all players have perfect recall, and let all branches of chance moves have positive probabilities. A consistent
+  assessment is sequentially rational if and only if no player can gain, given the beliefs, by changing one move at one
+  information set. In this case $b$ is a Nash equilibrium in behavioral strategies, and the
+  corresponding mixed strategies are a Nash equilibrium~\cite[Theorem~7.54]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:deviation-value, thm:kuhn-theorem, prop:realization-outcome, lem:behavioral-to-mixed}
+  Let player $i$ use $\beta$ from $h$ on. By Lemma~\ref{lem:deviation-value}, the average gain at $h$ is a sum over
+  the information sets $g$ of player $i$. For strategies that use all actions, the term for $g$ is a nonnegative number times
+  $\sum_{x \in g} \mu_g(x)\, d(x)$, because the conditional probabilities at $g$ do not change. This identity is continuous, so it
+  also holds for consistent beliefs. If no single move helps, then all terms are at most zero. The same argument from the root
+  gives the Nash equilibrium.
+\end{proof}
+
+\begin{theorem}[Existence of sequential equilibria]
+  \label{thm:sequential-existence}
+  \lean{GameTheoryLib.ExtensiveGame.agentForm, GameTheoryLib.GameTree.iConvexComb_expectedPayoff, GameTheoryLib.ExtensiveGame.exists_isSequentialEquilibrium_of_isPerfectEquilibrium, GameTheoryLib.ExtensiveGame.exists_isSequentialEquilibrium}
+  \leanok
+  \uses{def:sequential-equilibrium, def:perfect-equilibrium}
+  In the \emph{agent form} of $\Gamma$, each information set has its own agent, who chooses the action there and gets the payoff of
+  the player. Let all players have perfect recall, and let all branches of chance moves have positive probabilities. Then
+  each perfect equilibrium of the agent form is part of a sequential
+  equilibrium~\cite[Theorem~7.57]{MaschlerSolanZamir2020}. In particular, a game with finitely many players has a
+  sequential equilibrium~\cite[Corollary~7.58]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:one-move-deviation, lem:deviation-value, thm:perfect-equilibrium}
+  A perfect equilibrium $b$ is a limit of profiles $b^n$ that use all actions, and each $b_h$ is a best reply to $b^n$. The beliefs for
+  $b^n$ have a convergent subsequence. If only the move at $h$ changes, then the payoff changes by $P_{b^n}(h)$ times the average
+  gain for the beliefs. Divide by $P_{b^n}(h) > 0$ and let $n \to \infty$. So no player gains with one move, and
+  Theorem~\ref{thm:one-move-deviation} applies.
+\end{proof}
+
+\begin{proposition}[An empty threat that subgames do not reveal]
+  \label{prop:hidden-entry}
+  \lean{GameTheoryLib.Examples.HiddenEntry.isSubgamePerfect_deterrence, GameTheoryLib.Examples.HiddenEntry.threat_eq_zero, GameTheoryLib.Examples.HiddenEntry.exists_isSequentialEquilibrium}
+  \leanok
+  \uses{def:sequential-equilibrium, def:subgame-spe}
+  A firm stays out, with payoffs $(0, 2)$, or enters on a small or a large scale. The incumbent sees the entry but not the
+  scale. If it accommodates, the payoffs are $(1, 1)$ and $(2, 0)$. If it fights, they are $(-1, -1)$. Staying out and the
+  threat to fight are a subgame-perfect equilibrium. But the incumbent fights with probability zero in every sequential
+  equilibrium.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sequential-existence}
+  The two nodes of the incumbent are in one information set, so there is no proper subgame with a move. At both nodes, fighting is
+  worse, so it is worse for every belief.
 \end{proof}

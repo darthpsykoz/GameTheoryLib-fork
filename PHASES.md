@@ -18,7 +18,7 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L, 3M | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8M | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
@@ -1673,6 +1673,27 @@ root Nash but fails subgame perfection.
 
 **Read.** `[MSZ20]` §7.1, Definition 7.2, Theorem 7.9 and Example 7.16,
 and `[BO99]` §§5.2, 5.6 and 6.2.2.
+
+### 6E Sequential equilibria
+
+- [x] **Give the players beliefs.** In an assessment, every player also has a
+  [belief](GameTheoryLib/ExtensiveForm/Sequential.lean) about the node at each information set. It is a sequential
+  equilibrium if nobody can gain from any information set on, and the beliefs are limits of conditional probabilities
+  for strategies that use all actions (`ExtensiveGame.IsSequentialEquilibrium`).
+- [x] **Check one move at a time.** With perfect recall and consistent beliefs, it is enough that nobody can gain by
+  changing one move (`IsConsistent.isSequentiallyRational_iff`). The proof splits the value of a deviation into
+  [single moves](GameTheoryLib/ExtensiveForm/Visits.lean). In particular, a sequential equilibrium is a Nash equilibrium
+  (`IsSequentialEquilibrium.isBehavioralNashEquilibrium`).
+- [x] **Prove existence.** In the [agent form](GameTheoryLib/ExtensiveForm/AgentForm.lean), every information set has its
+  own agent. A perfect equilibrium of this game is part of a sequential equilibrium. So every finite game with perfect
+  recall has one (`exists_isSequentialEquilibrium`). Every branch of a chance move needs a positive probability.
+
+**Example.** A firm can enter a market on a small or a [large scale](GameTheoryLib/Examples/ExtensiveForm/HiddenEntry.lean),
+and the incumbent does not see the scale. The threat to fight is subgame perfect, because there is no proper subgame
+after an entry. But the incumbent never fights in a sequential equilibrium.
+
+**Plan & Read.** [Implementation notes](plans/6E.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` §7.4. Historical: `[KW82]` and `[Sel75]`.
 
 ---
 

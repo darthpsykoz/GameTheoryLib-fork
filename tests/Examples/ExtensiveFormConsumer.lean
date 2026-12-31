@@ -108,3 +108,15 @@ example : ¬ ∃ β, ImperfectRecall.game.RealizationEquivalent () matching β :
   not_exists_realizationEquivalent
 
 end Forgetful
+
+section HiddenScale
+
+open ExtensiveGame
+
+-- The threat is subgame perfect, but no beliefs justify it.
+example : HiddenEntry.game.IsSubgamePerfect HiddenEntry.deterrence ∧
+    ∀ (b : HiddenEntry.game.BehavioralProfile) (μ : HiddenEntry.game.BeliefSystem),
+      IsSequentialEquilibrium b μ → HiddenEntry.threat b = 0 :=
+  ⟨HiddenEntry.isSubgamePerfect_deterrence, fun _ _ h => HiddenEntry.threat_eq_zero h⟩
+
+end HiddenScale

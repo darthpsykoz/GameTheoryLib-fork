@@ -352,3 +352,26 @@ example : ¬game.IsFeedbackNash idle := by
   norm_num at h
 
 end UnreachableState
+
+section SequentialEquilibria
+
+open ExtensiveGame
+
+variable {N : Type} [DecidableEq N] {G : ExtensiveGame N}
+
+-- In a sequential equilibrium, no pure plan is better from the start.
+example {b : G.BehavioralProfile} {μ : G.BeliefSystem} (h : IsSequentialEquilibrium b μ)
+    (hrecall : ∀ i, G.PerfectRecall i) (hchance : G.tree.HasFullChance) (i : N) (s : G.Strategy i) :
+    G.tree.behavioralPayoff (Function.update b i (G.info.toBehavioral s)) i ≤
+      G.tree.behavioralPayoff b i :=
+  h.isBehavioralNashEquilibrium hrecall hchance i _
+
+-- With perfect information and without chance moves of probability zero, a sequential equilibrium
+-- gives a mixed Nash equilibrium of the strategic form.
+example [Fintype N] (hG : G.PerfectInformation) (hchance : G.tree.HasFullChance) :
+    ∃ μ, G.toNormalForm.mixedExtension.IsNashEquilibrium μ :=
+  let ⟨_, _, h⟩ := exists_isSequentialEquilibrium (fun i => hG.perfectRecall i) hchance
+  ⟨_, (G.isMixedNashEquilibrium_iff _).1 ((h.isBehavioralNashEquilibrium
+    (fun i => hG.perfectRecall i) hchance).isMixedNashEquilibrium fun i => hG.perfectRecall i)⟩
+
+end SequentialEquilibria

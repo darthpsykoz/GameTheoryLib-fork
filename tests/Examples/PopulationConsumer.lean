@@ -189,6 +189,16 @@ example : ¬∀ (N : ℕ) (σ : Option (Fin N) → ℝ) (K P : ℝ) (x y : StdSi
 
 end ManyBaseStations
 
+section MovingTarget
+
+-- For `a = -1` and `b = 1`, mutants cannot enter, and small mutations lead to zero.
+example : (MovingTarget.game (-1) 1).HasUniformInvasionBarrier 0 ∧
+    (MovingTarget.game (-1) 1).IsContinuouslyStable 0 :=
+  ⟨MovingTarget.hasUniformInvasionBarrier (by norm_num),
+    MovingTarget.isContinuouslyStable_iff.2 (by norm_num)⟩
+
+end MovingTarget
+
 section NoCommonBarrier
 
 -- The payoffs are not those of random matching. There, both notions of stability agree.

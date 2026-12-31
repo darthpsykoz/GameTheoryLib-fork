@@ -1264,6 +1264,11 @@ run_cmd do
 #print axioms GameTheoryLib.FieldGame.IsStrictEquilibrium.isEvolutionarilyStable
 #print axioms GameTheoryLib.FieldGame.HasUniformInvasionBarrier.isEvolutionarilyStable
 #print axioms GameTheoryLib.FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier
+#print axioms GameTheoryLib.FieldGame.deriv_invasionSlope
+#print axioms GameTheoryLib.FieldGame.isContinuouslyStable_of_deriv_neg
+#print axioms GameTheoryLib.FieldGame.IsContinuouslyStable.deriv_invasionSlope_nonpos
+#print axioms GameTheoryLib.FieldGame.exists_forall_abs_sub_le
+#print axioms GameTheoryLib.FieldGame.exists_track
 #print axioms GameTheoryLib.PopulationGame.IsStrictlyContractive.exists_forall_tendsto
 #print axioms GameTheoryLib.PopulationGame.IsLipschitz.isNashEquilibrium_of_forall_mem
 #print axioms GameTheoryLib.PopulationGame.finite_setOf_resistsMutants
@@ -2283,6 +2288,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SeedDispersal.isStrictEquilibrium
 #print axioms GameTheoryLib.Examples.SeedDispersal.hasUniformInvasionBarrier
 #print axioms GameTheoryLib.Examples.ShareMatters.not_hasUniformInvasionBarrier
+#print axioms GameTheoryLib.Examples.MovingTarget.isContinuouslyStable_iff
+#print axioms GameTheoryLib.Examples.MovingTarget.stable_not_reached
+#print axioms GameTheoryLib.Examples.MovingTarget.reached_not_stable
 #print axioms GameTheoryLib.Examples.StableWithoutBarrier.tendsto_state
 #print axioms GameTheoryLib.Examples.StableWithoutBarrier.eventually_forall_mem
 #print axioms GameTheoryLib.Examples.StableWithoutBarrier.not_resistsMutants

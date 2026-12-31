@@ -13,6 +13,7 @@ and \leanmod{GameTheoryLib.Population.Stability} contains the notions of stabili
 \leanmod{GameTheoryLib.Population.Dominance} and \leanmod{GameTheoryLib.Population.Convergence}.
 Agents with mixed strategies are in \leanmod{GameTheoryLib.Population.MixedTypes}.
 Competition with the whole population is in \leanmod{GameTheoryLib.Population.PlayingTheField}.
+Continuously stable strategies are in \leanmod{GameTheoryLib.Population.ContinuousStability}.
 Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of the payoffs are in
 \leanmod{GameTheoryLib.Population.Essential} and \leanmod{GameTheoryLib.Population.RegularRefinements}, and conflicts with roles are in
 \leanmod{GameTheoryLib.Population.Roles}.
@@ -1639,4 +1640,62 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   \leanok
   \uses{thm:field-barrier}
   Let all others use $x$. The gain of a plant that uses $r$ and not $x$ has the sign of $(r - x) (1 - r + s x - x)$. If $x = p$, then this is $-(r - p)^2$. If $x \ne p$, then it is positive for some $r$ close to $x$. If all plants use $p$, then the number of seeds at each place is $1 - p + s p = p$. So the second derivative of the payoff at $p$ in the direction $v$ is $-2 s v^2 / p^2 < 0$. Use Theorem~\ref{thm:field-barrier}.
+\end{proof}
+
+\section{Continuously stable strategies}
+
+\begin{definition}[Continuous stability]
+  \label{def:continuous-stability}
+  \lean{GameTheoryLib.FieldGame.invasionSlope, GameTheoryLib.FieldGame.IsContinuouslyStable, GameTheoryLib.FieldGame.IsAdaptivePath}
+  \leanok
+  \uses{def:field-game}
+  Let the strategies be numbers, and let $E(q, r)$ be the payoff of a rare mutant $q$ in the population $r$. A strategy $p$ inside the set of strategies is \emph{continuously stable} if for each $r \ne p$ close to $p$ and each $q \ne r$ close to $r$, we have $E(q, r) > E(r, r)$ if and only if $q$ is on the same side of $r$ as $p$. Let $g(r)$ be the derivative of $q \mapsto E(q, r)$ at $q = r$. An \emph{adaptive path} is a solution of $\dot x = g(x)$ for $t \ge 0$~\cite[page~947]{HammersteinSelten1994}.
+\end{definition}
+
+\begin{theorem}[Test for continuous stability]
+  \label{thm:continuous-stability}
+  \lean{GameTheoryLib.FieldGame.deriv_invasionSlope, GameTheoryLib.FieldGame.isContinuouslyStable_of_deriv_neg, GameTheoryLib.FieldGame.IsContinuouslyStable.deriv_invasionSlope_nonpos, GameTheoryLib.FieldGame.IsEvolutionarilyStable.invasionSlope_eq_zero}
+  \leanok
+  \uses{def:continuous-stability}
+  Let $E$ be twice continuously differentiable at $(p, p)$. Then $g'(p) = E_{11}(p, p) + E_{12}(p, p)$.
+  \begin{enumerate}
+    \item If $p$ is inside the set of strategies, $g(p) = 0$ and $g'(p) < 0$, then $p$ is continuously stable.
+    \item If $p$ is continuously stable, then $g(p) = 0$ and $g'(p) \le 0$~\cite[page~947]{HammersteinSelten1994}.
+  \end{enumerate}
+  If $p$ is inside the set of strategies and evolutionarily stable, then also $g(p) = 0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If $g(r) \ne 0$, then the mutants close to $r$ that earn more are exactly those with $(q - r) g(r) > 0$. For~(1), $g(r)$ has the sign of $p - r$ close to $p$. For~(2), $g(r) (p - r) \ge 0$ close to $p$. Take limits from both sides. The last part is Fermat's rule for a maximum.
+\end{proof}
+
+\begin{theorem}[The population follows the payoffs]
+  \label{thm:adaptive-path}
+  \lean{GameTheoryLib.FieldGame.exists_forall_abs_sub_le, GameTheoryLib.FieldGame.exists_track}
+  \leanok
+  \uses{def:continuous-stability}
+  Let $E$ be twice continuously differentiable at $(p, p)$, with $g(p) = 0$ and $g'(p) < 0$. Then there are $c > 0$ and $\delta > 0$ such that $|x(t) - p| \le |x(0) - p| e^{-c t}$ for each adaptive path with $|x(0) - p| \le \delta$.
+
+  Now let $E$ also depend on a parameter $\theta$, let it be twice continuously differentiable in all variables, and let the conditions hold for $\theta_0$. Let all numbers close to $p$ be strategies for all $\theta$ close to $\theta_0$. Then there are $c > 0$ and $\delta > 0$ such that for each $\varepsilon > 0$ and each $\theta$ close to $\theta_0$, there is a continuously stable strategy $p'$ with $|p' - p| < \varepsilon$, and $|x(t) - p'| \le |x(0) - p'| e^{-c t}$ for each adaptive path with $|x(0) - p| \le \delta$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:continuous-stability}
+  Close to $\theta_0$ and $p$, the slope satisfies $g' < -c$. So $(r - p') g(r) \le -c (r - p')^2$ for each zero $p'$ of $g$. Hence an adaptive path does not leave an interval around $p$, and $(x - p')^2 e^{2 c t}$ falls. For $\theta$ close to $\theta_0$, the signs of $g$ at $p \pm \eta$ do not change. So $g$ has a zero between these points.
+\end{proof}
+
+\begin{theorem}[Two kinds of stability]
+  \label{thm:moving-target}
+  \lean{GameTheoryLib.Examples.MovingTarget.game, GameTheoryLib.Examples.MovingTarget.isStrictEquilibrium_iff, GameTheoryLib.Examples.MovingTarget.hasUniformInvasionBarrier, GameTheoryLib.Examples.MovingTarget.invasionSlope_eq, GameTheoryLib.Examples.MovingTarget.isContinuouslyStable_iff, GameTheoryLib.Examples.MovingTarget.isAdaptivePath_exp, GameTheoryLib.Examples.MovingTarget.stable_not_reached, GameTheoryLib.Examples.MovingTarget.reached_not_stable}
+  \leanok
+  \uses{def:continuous-stability}
+  Let the strategies be the numbers in $[-1, 1]$, and let $r$ earn $a r^2 + b r m$ if $m$ is the mean strategy. Then $0$ is a strict equilibrium if and only if $a < 0$, and then it has a uniform invasion barrier. It is continuously stable if and only if $2 a + b < 0$. So a strategy with a uniform invasion barrier need not be continuously stable~\cite[pages~947--948]{HammersteinSelten1994}, and a continuously stable strategy need not be an equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:continuous-stability}
+  The slope is $g(r) = (2 a + b) r$. Use Theorem~\ref{thm:continuous-stability}. If $2 a + b = 0$, then a mutant $q$ gains $a (q - r)^2$, so the two sides of $r$ are equal.
 \end{proof}

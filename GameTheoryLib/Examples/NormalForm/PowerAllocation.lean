@@ -17,8 +17,9 @@ User `i` splits the power budget `P i` over finitely many channels `q`. The rece
 sees the noise `s q` plus the received powers `h i q * p i q` of all users, and the payoff is the
 sum of the rates `log (1 + ratio)` over the channels.
 
-The payoffs differ from one common function, the sum rate, by terms that do not depend on the own
-action. So this is an exact potential game with a concave potential. An allocation is an
+The payoffs differ from one common function by terms that do not depend on the own action. This
+function is the sum rate if the receiver decodes the users one after the other. It is not the sum of
+the payoffs. So this is an exact potential game with a concave potential. An allocation is an
 equilibrium if and only if it maximizes the potential, and if and only if every user fills water
 over the interference of the others.
 -/
@@ -44,7 +45,8 @@ noncomputable def game : ConstrainedGame N (fun _ => Q → ℝ) ℝ where
   actions i := {p | (∀ q, 0 ≤ p q) ∧ ∑ q, p q ≤ P i}
   payoff p i := ∑ q, Real.log (1 + h i q * p i q / interference h s p i q)
 
-/-- The sum rate of all users, up to a constant.
+/-- The sum rate of all users, up to a constant, if the receiver decodes them one after the other.
+It is not the sum of the payoffs of `game`, where each user treats all others as noise.
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011),
 equation (8.23). -/

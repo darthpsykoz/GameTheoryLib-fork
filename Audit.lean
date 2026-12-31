@@ -1518,6 +1518,12 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerAllocation.tendsto_potential
 #print axioms GameTheoryLib.Examples.PowerAllocation.tendsto_received
 
+-- Phase 2AN · One equilibrium for almost all gains
+#print axioms GameTheoryLib.MathlibExtras.ae_hasFewProducts
+#print axioms GameTheoryLib.Examples.PowerAllocation.isNashEquilibrium_unique
+#print axioms GameTheoryLib.Examples.PowerAllocation.ae_existsUnique_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.PowerAllocation.tendsto_of_hasFewProducts
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

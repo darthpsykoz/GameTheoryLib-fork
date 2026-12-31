@@ -13,9 +13,10 @@ import Mathlib.Tactic.LinearCombination
 All users send to the same receiver and split their power budgets over the channels. They fill water
 one after the other, and no user waits longer than a fixed number of steps.
 
-The sum rate converges to its maximum from every start, for all gains. There can be several
-equilibria, but they all have the same received power on each channel. So the received power on each
-channel also converges.
+The potential of `PowerAllocation.lean` converges to its maximum from every start, for all gains. It
+is the sum rate if the receiver decodes the users one after the other, not the sum of the payoffs.
+There can be several equilibria, but they all have the same received power on each channel. So the
+received power on each channel also converges.
 -/
 
 namespace GameTheoryLib.Examples.PowerAllocation
@@ -102,7 +103,9 @@ private theorem continuousOn_potential (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 
 
 variable [Nonempty Q] {p : ℕ → (game h s P).toStrategicGame.Profile} {m : ℕ → N} {B : ℕ}
 
-private theorem tendsto_of_forall_eq (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
+/-- A function that is continuous for nonnegative powers, and has the same value at all equilibria,
+converges to this value if the users fill water one after the other. -/
+theorem tendsto_of_forall_eq (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
     (hP : ∀ i, 0 < P i) (hp : (game h s P).toStrategicGame.IsTurnPlay p m B)
     {g : (N → Q → ℝ) → ℝ}
     (hg : ContinuousOn g {p | ∀ i q, 0 ≤ p i q}) {c : ℝ}
@@ -125,7 +128,7 @@ private theorem tendsto_of_forall_eq (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < 
 
 /-- **The sum rate converges to its maximum.** The users fill water one after the other, and nobody
 waits longer than `B` steps. The number `potential h s x` is the sum rate for the powers `x`, up to
-a constant.
+a constant, if the receiver decodes the users one after the other. It is not the sum of the payoffs.
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §8.2.1.1,
 which refers to Yu et al. (2004). There the users have several antennas and take turns in a fixed

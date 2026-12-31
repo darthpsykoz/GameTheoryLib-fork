@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AM | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AN | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AE | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1222,6 +1222,7 @@ two users and $g=1$, this is no longer true, since there can be infinitely many 
 ### 2AM Repeated water-filling with one receiver
 
 In 2AL, the interference has to be weak. If all users have the same receiver, then this is not necessary, because the sum rate is a potential.
+This is the sum rate if the receiver decodes the users one after the other. It is not the sum of the payoffs, where each user treats the others as noise.
 
 - [x] **Games with a [continuous potential](GameTheoryLib/NormalForm/Potential/BestResponsePlay.lean).** The players change to the best response one after
   the other, and nobody waits longer than a fixed number of steps. If the action sets are compact and best responses are unique, then all limits of
@@ -1231,6 +1232,18 @@ In 2AL, the interference has to be weak. If all users have the same receiver, th
   (`PowerAllocation.received_eq`), and the received powers converge (`PowerAllocation.tendsto_received`).
 
 **Plan & Read.** [Implementation plan](plans/2AM.md). `[LT11]` §8.2.1.1.
+
+### 2AN One equilibrium for almost all gains
+
+The game of 2AM can have several equilibria, for example if all gains are equal. But this is an exception.
+
+- [x] **[Products](GameTheoryLib/MathlibExtras/GenericProducts.lean).** If two equilibria are different, then the gains agree with a product
+  $x_iy_q$ on some special channels. For almost all gains, this is not possible (`ae_hasFewProducts`).
+- [x] **[One equilibrium](GameTheoryLib/Examples/NormalForm/PowerAllocationUnique.lean).** For almost all gains there is exactly one equilibrium, for
+  all noise levels and all positive budgets (`PowerAllocation.ae_existsUnique_isNashEquilibrium`). Then the powers of all users converge to it if they
+  fill water one after the other (`PowerAllocation.tendsto_of_hasFewProducts`).
+
+**Plan & Read.** [Implementation plan](plans/2AN.md). `[LT11]` §8.2.1.1.
 
 ---
 

@@ -755,6 +755,11 @@ example {h : Fin 2 → Fin 3 → ℝ} {s : Fin 3 → ℝ} {P : Fin 2 → ℝ} (h
   le_antisymm (((isNashEquilibrium_iff_isMaxOn hh hs τ).mp hτ) (Subtype.property _))
     (((isNashEquilibrium_iff_isMaxOn hh hs σ).mp hσ) (Subtype.property _))
 
+-- For almost all gains, different budgets also have one equilibrium each.
+example : ∀ᵐ h : Fin 2 → Fin 3 → ℝ, (∀ i q, 0 < h i q) → ∀ P : Fin 2 → ℝ, (∀ i, 0 < P i) →
+    ∃! σ, (game h (fun _ => 1) P).toStrategicGame.IsNashEquilibrium σ :=
+  ae_existsUnique_isNashEquilibrium.mono fun _ h hh => h hh _ fun _ => one_pos
+
 -- If two users take turns, then they reach the best sum rate.
 example {h : Fin 2 → Fin 3 → ℝ} {s : Fin 3 → ℝ} (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
     {p : ℕ → (game h s fun _ => 1).toStrategicGame.Profile}

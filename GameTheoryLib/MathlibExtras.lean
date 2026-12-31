@@ -25,6 +25,7 @@ public import GameTheoryLib.MathlibExtras.FirstOrder
 public import GameTheoryLib.MathlibExtras.FrankWolfe
 public import GameTheoryLib.MathlibExtras.FrozenChain
 public import GameTheoryLib.MathlibExtras.GenericMatrix
+public import GameTheoryLib.MathlibExtras.GenericProducts
 public import GameTheoryLib.MathlibExtras.GlobalSolution
 public import GameTheoryLib.MathlibExtras.Helmholtz
 public import GameTheoryLib.MathlibExtras.Hoeffding

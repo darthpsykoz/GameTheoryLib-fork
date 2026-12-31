@@ -12,9 +12,10 @@ proof is our own.
 3. After `B` steps, each player had a turn close to `σ`. So `σ` is an equilibrium.
 4. Every continuous function with the same value at all equilibria converges to this value along the play.
 5. In [PowerAllocationPlay.lean](../GameTheoryLib/Examples/NormalForm/PowerAllocationPlay.lean), an equilibrium is the same as a maximum of the sum rate
-   (2K). The logarithm is strictly concave, so two maxima have the same received power on each channel.
+   (2K). Here the receiver decodes the users one after the other. So this is not the sum of the payoffs, where each user treats the others as noise.
+   Page 214 makes the same distinction. The logarithm is strictly concave, so two maxima have the same received power on each channel.
 
 We do not prove that the powers of the single users converge. We prove that their limits are equilibria, and that the sum rate and the received powers
-converge. If there is only one equilibrium, then the powers converge to it (`IsTurnPlay.tendsto_of_unique`).
+converge. If there is only one equilibrium, then the powers converge to it (`IsTurnPlay.tendsto_of_unique`). By [2AN](2AN.md), this is the case for almost all gains.
 
 Not covered: several antennas, and users who change at the same time.

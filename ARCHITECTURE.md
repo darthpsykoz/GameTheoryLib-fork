@@ -137,6 +137,9 @@ GameTheoryLib/
 │
 ├── NormalForm.lean                     (umbrella)
 ├── NormalForm/                         normal-form representation & general normal-form theory
+│   ├── ApprovalElection.lean             elections with approval voting & majority winners
+│   ├── ApprovalLevels.lean               honest ballots & the number of levels
+│   ├── ApprovalVoting.lean               ballots with several names that are not dominated (Phase 2X)
 │   ├── Basic.lean                        StrategicGame, Profile, deviate, BestResponse, Nash
 │   ├── TwoPlayer.lean                    TwoPlayer, TwoPlayerGame, ZeroSumGame (def) & bridges
 │   ├── MixedStrategy.lean                MixedStrategy (StdSimplex ℝ) & N-player mixedExtension
@@ -599,6 +602,8 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
   NormalForm/Basic ──► NormalForm/Implementation
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked ──► NormalForm/PhantomVoters
+  NormalForm/ApprovalVoting ──► NormalForm/ApprovalLevels
+  NormalForm/{ApprovalLevels, SinglePeaked} ──► NormalForm/ApprovalElection
   NormalForm/Constrained ──► NormalForm/Partnership ──► NormalForm/PartnershipShares
   NormalForm/Contract ──► NormalForm/IncentivePay
   MathlibExtras/SimplexProjection + NormalForm/MixedStrategy ──► NormalForm/EquilibriumManifold

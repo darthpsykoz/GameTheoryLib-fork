@@ -34,4 +34,6 @@ The buyers use the reservation rule for the utilities at the prices of the selle
 
 For buyers who see several prices at once, see [5AQ](5AQ.md).
 
-Not covered: search with a chosen intensity, advertising (Butters), and the decision of buyers to start the search.
+For sellers who advertise their prices, see [5AR](5AR.md).
+
+Not covered: search with a chosen intensity, and the decision of buyers to start the search.

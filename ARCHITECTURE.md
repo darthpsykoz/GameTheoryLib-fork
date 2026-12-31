@@ -63,6 +63,7 @@ GameTheoryLib/
 │   ├── AbelAverage.lean                  long averages & discounted averages
 │   ├── AbsorbingChain.lean               random walks that end in a sink
 │   ├── AnalyticIntegral.lean             averages of translations of an analytic function
+│   ├── Atomless.lean                     measures on the line without atoms (Phase 5AR)
 │   ├── AverageTracking.lean              sequences in which each object has a given frequency
 │   ├── Berge.lean                        Berge's maximum theorem
 │   ├── Brouwer.lean                      Brouwer's fixed-point theorem
@@ -343,7 +344,8 @@ GameTheoryLib/
 │   │   ├── HypothesisTest.lean             the lemma of Neyman and Pearson & a strategic violator
 │   │   └── Inspection.lean                 equilibria between an inspector and an inspectee
 │   ├── Search.lean                     (umbrella)
-│   ├── Search/                           when to stop the search for a good offer (Phases 5AP, 5AQ)
+│   ├── Search/                           when to stop the search for a good offer (Phases 5AP–5AR)
+│   │   ├── Advertising.lean                prices in messages to random buyers (Butters)
 │   │   ├── ReservationValue.lean           the value that makes a searcher indifferent
 │   │   ├── StoppingRule.lean               accept the first good offer; recall is worth nothing
 │   │   ├── Market.lean                     Diamond's paradox & sellers with different costs
@@ -792,6 +794,7 @@ Active module flow:
   Information/Trade/RepeatedOffers         (only uses Mathlib) ──► Information/Trade/CoaseBounds ──► Information/Trade/CoaseConjecture
   Information/Search/ReservationValue      (only uses Mathlib) ──► Information/Search/{Market, StoppingRule}
   Information/Search/{ReservationValue, SeveralPrices} ──► Information/Search/SampleSize
+  MathlibExtras/Atomless ──► Information/Search/{Advertising, SeveralPrices}
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated

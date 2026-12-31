@@ -571,4 +571,17 @@ example : IsSampleEquilibrium (priceLaw 0 1 (1 / 2)) 0 1 (Real.log 3 - 1) (1 / 2
   norm_num [spreadGain]
   ring
 
+-- A unit is worth `8` to a buyer, and a message costs `1`. Then one buyer out of `8` receives none.
+example {A : Measure ℝ} [IsFiniteMeasure A] (h : IsAdEquilibrium A 8 1 0) :
+    Real.exp (-A.real Set.univ) = 1 / 8 := by
+  rw [h.exp_neg_measureReal_univ one_pos (by norm_num), sub_zero]
+
+-- There are `log 2` messages per buyer with a price of at most `2`, and none below `1`.
+example {A : Measure ℝ} [IsFiniteMeasure A] (h : IsAdEquilibrium A 8 1 0) :
+    A.real (Set.Iic 2) = Real.log 2 ∧ A.real (Set.Iic 1) = 0 := by
+  rw [(isAdEquilibrium_iff one_pos (by norm_num)).1 h, adLaw_real_Iic one_pos (by norm_num),
+    adLaw_real_Iic one_pos (by norm_num)]
+  norm_num
+  exact Real.log_nonneg one_le_two
+
 end Search

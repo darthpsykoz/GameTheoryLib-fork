@@ -5,12 +5,12 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Def
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Real
 
+import GameTheoryLib.MathlibExtras.Atomless
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import Mathlib.Probability.CDF
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import Mathlib.Topology.Order.LeftRightLim
 
 /-!
 # Some buyers see two prices
@@ -151,43 +151,6 @@ private theorem IsPriceEquilibrium.measureReal_singleton [IsProbabilityMeasure �
   have h₃ := measureReal_nonneg (μ := μ) (s := {p'})
   nlinarith
 
-/-- Without atoms, almost all points include points that are just below a given point `p`. -/
-private theorem exists_measureReal_Ioc_lt [IsProbabilityMeasure μ] (h₀ : ∀ p, μ.real {p} = 0)
-    {A : ℝ → Prop} (hA : ∀ᵐ p ∂μ, A p) (hp : 0 < μ.real (Iic p)) {ε : ℝ} (hε : 0 < ε) :
-    ∃ p' ≤ p, A p' ∧ μ.real (Ioc p' p) < ε := by
-  have hcont : Continuous (cdf μ) := by
-    refine continuous_iff_continuousAt.2 fun a => ?_
-    rw [(monotone_cdf μ).continuousAt_iff_leftLim_eq_rightLim, StieltjesFunction.rightLim_eq]
-    have h₁ := (cdf μ).measure_singleton a
-    rw [measure_cdf] at h₁
-    have h₂ := h₀ a
-    rw [measureReal_def, h₁, ENNReal.toReal_ofReal
-      (sub_nonneg.2 ((monotone_cdf μ).leftLim_le le_rfl))] at h₂
-    linarith
-  set d := min ε (μ.real (Iic p)) / 2
-  have hd : 0 < d := half_pos (lt_min hε hp)
-  have hdε : d < ε := (half_lt_self (lt_min hε hp)).trans_le (min_le_left _ _)
-  have hdp : d < μ.real (Iic p) := (half_lt_self (lt_min hε hp)).trans_le (min_le_right _ _)
-  have hF : μ.real (Iic p) = cdf μ p := (cdf_eq_real μ p).symm
-  obtain ⟨t, ht⟩ : cdf μ p - d ∈ range (cdf μ) := by
-    refine mem_range_of_exists_le_of_exists_ge hcont ?_ ⟨p, by linarith⟩
-    exact ((tendsto_cdf_atBot μ).eventually_le_const (show 0 < cdf μ p - d by linarith)).exists
-  have htp : t ≤ p := by
-    by_contra! hlt
-    linarith [monotone_cdf μ hlt.le]
-  have hmass : μ.real (Ioc t p) = d := by
-    rw [← Iic_sdiff_Iic, measureReal_sdiff (Iic_subset_Iic.2 htp) measurableSet_Iic, hF,
-      ← cdf_eq_real, ht]
-    ring
-  have hfreq : ∃ᵐ p' ∂μ, p' ∈ Ioc t p := by
-    rw [frequently_ae_mem_iff]
-    intro h
-    rw [measureReal_def, h, ENNReal.toReal_zero] at hmass
-    exact hd.ne hmass
-  obtain ⟨p', hp', hAp'⟩ := (hfreq.and_eventually hA).exists
-  exact ⟨p', hp'.2, hAp', (measureReal_mono (Ioc_subset_Ioc_left hp'.1.le)).trans_lt
-    (hmass.trans_lt hdε)⟩
-
 /-- **If each buyer sees two prices, then all sellers ask the production cost `c`.** Here we suppose
 that no seller asks less than the cost.
 
@@ -212,7 +175,8 @@ theorem isPriceEquilibrium_zero_iff [IsProbabilityMeasure μ] (hcv : c < v) (hμ
         rw [measureReal_def, (prob_compl_eq_zero_iff measurableSet_Iic).1 (ae_iff.1 hle)]
         rfl
       have hε : 0 < priceProfit μ c v 0 p₀ / (2 * (v - c)) := div_pos hp₀ (by linarith)
-      obtain ⟨p, hpv, ⟨hp, hcp⟩, hsmall⟩ := exists_measureReal_Ioc_lt h₀ (hprofit.and hμ)
+      obtain ⟨p, hpv, ⟨hp, hcp⟩, hsmall⟩ :=
+        MathlibExtras.exists_measureReal_Ioc_lt h₀ (hprofit.and hμ)
         (by rw [hv]; exact one_pos) hε
       have hS : μ.real (Ioi p) = μ.real (Ioc p v) := by
         refine measureReal_congr ?_
@@ -320,7 +284,8 @@ private theorem IsPriceEquilibrium.measureReal_Ioi [IsProbabilityMeasure μ]
     have hv : μ.real (Iic v) = 1 := by
       rw [measureReal_def, (prob_compl_eq_zero_iff measurableSet_Iic).1 (ae_iff.1 hle)]
       rfl
-    obtain ⟨y, hyv, hy, hsmall⟩ := exists_measureReal_Ioc_lt h₀ h (by rw [hv]; exact one_pos)
+    obtain ⟨y, hyv, hy, hsmall⟩ := MathlibExtras.exists_measureReal_Ioc_lt h₀ h
+      (by rw [hv]; exact one_pos)
       (div_pos hε (show 0 < 2 * (1 - q) * (v - c) by
         have := sub_pos.2 hcv
         positivity))
@@ -353,7 +318,8 @@ private theorem IsPriceEquilibrium.measureReal_Ioi [IsProbabilityMeasure μ]
     rw [compl_Ioi] at h₁
     linarith
   -- There is a price just below `p`, and it is too good.
-  obtain ⟨x, hxp, ⟨hx, hxS⟩, hsmall⟩ := exists_measureReal_Ioc_lt h₀ hSeq hIic (sub_pos.2 hlt₂)
+  obtain ⟨x, hxp, ⟨hx, hxS⟩, hsmall⟩ :=
+    MathlibExtras.exists_measureReal_Ioc_lt h₀ hSeq hIic (sub_pos.2 hlt₂)
   rw [hS p hxp] at hxS
   have hrank : priceRank c v q p ≤ priceRank c v q x := by
     have h₁ := mul_priceRank (v := v) hq hp.1

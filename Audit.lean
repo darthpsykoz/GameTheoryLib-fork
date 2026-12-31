@@ -927,6 +927,15 @@ run_cmd do
 #print axioms GameTheoryLib.Search.isSampleEquilibrium_iff
 #print axioms GameTheoryLib.Search.exists_two_isSampleEquilibrium
 
+-- Phase 5AR · Prices that sellers advertise
+#print axioms GameTheoryLib.MathlibExtras.continuous_measureReal_Iic
+#print axioms GameTheoryLib.MathlibExtras.exists_measureReal_Ioc_lt
+#print axioms GameTheoryLib.Search.tendsto_chance_no_message
+#print axioms GameTheoryLib.Search.adLaw_real_Iic
+#print axioms GameTheoryLib.Search.isAdEquilibrium_iff
+#print axioms GameTheoryLib.Search.IsAdEquilibrium.exp_neg_measureReal_univ
+#print axioms GameTheoryLib.Search.IsAdEquilibrium.adSurplus_lt
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

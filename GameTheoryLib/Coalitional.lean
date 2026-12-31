@@ -56,6 +56,7 @@ public import GameTheoryLib.Coalitional.ShapleyValue
 public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.SpatialVoting
 public import GameTheoryLib.Coalitional.StableSet
+public import GameTheoryLib.Coalitional.StrongEpsilonCore
 public import GameTheoryLib.Coalitional.Technology
 public import GameTheoryLib.Coalitional.TotallyBalanced
 public import GameTheoryLib.Coalitional.Tribes

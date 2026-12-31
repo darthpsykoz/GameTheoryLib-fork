@@ -2284,6 +2284,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OddPlayer.core_eq_empty
 #print axioms GameTheoryLib.Examples.OddPlayer.limitWorth_eq
 
+-- Large markets with smooth utilities (8AO)
+#print axioms GameTheoryLib.MathlibExtras.exists_supergradient_of_nonneg
+#print axioms GameTheoryLib.CoalitionalGame.exists_mem_epsilonCore
+#print axioms GameTheoryLib.LargeMarket.IsAverageEquilibrium.mem_core
+#print axioms GameTheoryLib.LargeMarket.IsAverageEquilibrium.eventually_le_worth
+#print axioms GameTheoryLib.LargeMarket.IsAverageEquilibrium.exists_mem_epsilonCore
+#print axioms GameTheoryLib.LargeMarket.exists_mem_epsilonCore_of_concaveOn
+#print axioms GameTheoryLib.Examples.OddPlayer.epsilonCore_nonempty_iff
+#print axioms GameTheoryLib.Examples.OddPlayer.technology_kinkedMarket
+#print axioms GameTheoryLib.Examples.OddPlayer.epsilonCore_kinkedMarket_eq_empty
+
 -- Random choices that small groups cannot rig (8AM)
 #print axioms GameTheoryLib.Coalitional.BatonGame.isGreatest_chance
 #print axioms GameTheoryLib.Coalitional.BatonGame.div_le_chance

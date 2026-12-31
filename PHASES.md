@@ -4043,6 +4043,20 @@ The proof takes a random tree. It shows that good trees exist, but it does not g
 
 **Plan & Read.** [Implementation plan](plans/8AN.md). `[Lin94]` §4.3.
 
+### 8AO Large markets with smooth utilities
+
+In 8AL, each member of a coalition has a small cost $ε$. Now the cost $ε$ is for the whole coalition, for any number of members. This is the $ε$-core of 8M. In a large market, it is not empty if the utilities are smooth.
+
+- [x] **[Average market prices](GameTheoryLib/Coalitional/StrongEpsilonCore.lean).** The utilities do not need to be concave. Players of the same type may take different bundles, but each bundle is a best one for the prices, and the market clears on average (`LargeMarket.IsAverageEquilibrium`).
+  If all players of a type take the same bundle, then the payoffs for the prices are in the core (`LargeMarket.IsAverageEquilibrium.mem_core`).
+- [x] **[Only little is missing](GameTheoryLib/Coalitional/StrongEpsilonCore.lean).** Let the utilities be differentiable along the rays through these bundles. Then for each $ε > 0$ and all large $k$, the market with $k$ players of each type has an element of the $ε$-core. Nobody gets less than the own worth
+  (`LargeMarket.IsAverageEquilibrium.exists_mem_epsilonCore`).
+- [x] **[The theorem of Shapley and Shubik](GameTheoryLib/Coalitional/StrongEpsilonCore.lean).** If all players have the same utility, then a concave cover of the utility gives such prices (`LargeMarket.exists_mem_epsilonCore_of_concaveOn`). The prices are a [supergradient](GameTheoryLib/MathlibExtras/Supergradient.lean) of the cover.
+
+**Example.** [The odd player](GameTheoryLib/Examples/Coalitional/OddPlayer.lean) is important if the utility has kinks: for each odd number of three or more players, the $ε$-core is empty for $ε < 1/3$.
+
+**Plan & Read.** [Implementation plan](plans/8AO.md). `[Kann92]` §8 and the end of §7.
+
 ---
 
 ## 9 Population games

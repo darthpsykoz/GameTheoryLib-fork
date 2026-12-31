@@ -83,6 +83,7 @@ Paper wrappers have their own theorem count and stay outside the root import.
 
 Corrections to other papers and books are listed in the
 [errata of the sources](plans/ERRATA.md). There are notes on
+[Başar and Olsder (1999)](plans/BO99-errata.md), on feedback equilibria,
 [the translation of Bondareva (1963)](plans/Bon63-errata.md), on the core,
 [Christodoulou and Koutsoupias (2005)](plans/CK05-errata.md), on the price of
 anarchy,
@@ -92,6 +93,7 @@ anarchy,
 [Lã, Chew and Soong (2016)](plans/LCS16-errata.md), on potential games,
 [Lasaulce and Tembine (2011)](plans/LT11-errata.md), on power control,
 submodular games and best-response dynamics,
+[LaValle (2006)](plans/LaV06-errata.md), on games in planning,
 [Leonardos et al. (2022)](plans/LOPP22-errata.md), on Markov potential games,
 [Mailath and Samuelson (2006)](plans/MS06-errata.md), on private monitoring,
 [Maschler, Solan and Zamir (2020)](plans/MSZ20-errata.md), on approachability

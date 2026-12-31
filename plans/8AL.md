@@ -12,4 +12,6 @@ Follow `[Kann92]`, §8, pages 385–389: the definitions of the weak and the str
 
 We also complete the list of differences from the source in [the plan of 8AK](8AK.md).
 
-Not covered: the strong `ε`-core (Theorem 8.2), a compact space of types (Theorems 8.4 and 8.5), and games without transferable utility.
+The strong `ε`-core of large markets (Theorem 8.2) is in [8AO](8AO.md).
+
+Not covered: a compact space of types (Theorems 8.4 and 8.5), and games without transferable utility.

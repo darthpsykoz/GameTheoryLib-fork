@@ -9,7 +9,7 @@ The folk theorems that the library uses stand.
 
 | Finding | Book | Status |
 |---|---|---|
-| [Payoffs with a product structure](#payoffs-with-a-product-structure) | Remark 14.1.1, p. 446 | True for two players, false for three, counterexample proved |
+| [Payoffs with a product structure](#payoffs-with-a-product-structure) | Remark 14.1.1, p. 446 | True for two players, false for three, counterexample proved; already corrected by the authors |
 
 ## Payoffs with a product structure
 
@@ -24,6 +24,8 @@ Each player gets a private fair bit in each round and plays it in the next round
 equilibrium for all beliefs. All states are possible. But Players 2 and 3 always have the same continuation payoff, so $V$ is not a
 product. This is proved in [PrivatePayoffRange.lean](../GameTheoryLib/Examples/Repeated/PrivatePayoffRange.lean) (`isBeliefFree`,
 `reachable` and `range_ne_product`).
+
+**Known.** The authors already correct this. Their [list of corrections](https://web.sas.upenn.edu/gmailath/book) restricts the remark to two players.
 
 **Repair.** State the remark for two players. The characterization in §14.2 is for two players.
 

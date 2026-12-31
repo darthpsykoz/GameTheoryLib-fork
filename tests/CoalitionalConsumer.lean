@@ -961,3 +961,20 @@ example : influence (tribes (Fin 2) (Fin 2)) {(0, 0), (0, 1), (1, 0)} = 1 :=
   influence_tribes_eq_one ⟨0, by decide⟩ (by decide)
 
 end Tribes
+
+section StrongEpsilonCore
+
+-- If each good has the same value for everyone, then each player can keep the own goods.
+example {K L : Type*} [Fintype K] [DecidableEq K] [Fintype L] (m : LargeMarket K L) (p : L → ℝ)
+    (hu : ∀ t x, m.utility t x = p ⬝ᵥ x) (k : ℕ) :
+    (fun i : K × Fin k => p ⬝ᵥ m.endowment i.1) ∈ (m.technology.replica k).core := by
+  have h : m.IsAverageEquilibrium (J := Unit) p 0 (fun _ _ => 1) (fun t _ => m.endowment t) :=
+    { weight_nonneg := fun _ _ => zero_le_one
+      sum_weight := by simp
+      bundle_nonneg := fun t _ => m.endowment_nonneg t
+      sum_bundle := by simp
+      utility_le := by simp [hu]
+      utility_eq := by simp [hu] }
+  simpa using h.mem_core k
+
+end StrongEpsilonCore

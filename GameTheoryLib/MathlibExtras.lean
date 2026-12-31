@@ -26,6 +26,7 @@ public import GameTheoryLib.MathlibExtras.FrankWolfe
 public import GameTheoryLib.MathlibExtras.FrozenChain
 public import GameTheoryLib.MathlibExtras.GenericMatrix
 public import GameTheoryLib.MathlibExtras.GenericProducts
+public import GameTheoryLib.MathlibExtras.GibbsLaw
 public import GameTheoryLib.MathlibExtras.GlobalSolution
 public import GameTheoryLib.MathlibExtras.Helmholtz
 public import GameTheoryLib.MathlibExtras.Hoeffding
@@ -42,6 +43,7 @@ public import GameTheoryLib.MathlibExtras.MarkovLimit
 public import GameTheoryLib.MathlibExtras.MaxFlow
 public import GameTheoryLib.MathlibExtras.MetricProjection
 public import GameTheoryLib.MathlibExtras.MirrorMap
+public import GameTheoryLib.MathlibExtras.MixingChain
 public import GameTheoryLib.MathlibExtras.Mixture
 public import GameTheoryLib.MathlibExtras.MonotoneVI
 public import GameTheoryLib.MathlibExtras.MultiAffine

@@ -4616,6 +4616,78 @@ outcomes.
   Let $T_q = s_q + \sum_j h_{jq} p_{jq}$. By Theorem~\ref{thm:water-filling-one-receiver}, it is the same for all equilibria. The level of user $i$ is $\nu_i = \min_q T_q / h_{iq}$, and $h_{iq} = T_q / \nu_i$ on each channel that the user uses. Let $d$ be the difference of two equilibria. Then the matrix $d_{iq} / \nu_i$ has rows and columns with the sum zero. By Lemma~\ref{lem:few-products}, it is zero.
 \end{proof}
 
+\begin{definition}[Gibbs law]
+  \label{def:gibbs-law}
+  \lean{GameTheoryLib.MathlibExtras.gibbs, GameTheoryLib.MathlibExtras.gibbs_weights, GameTheoryLib.MathlibExtras.gibbs_weights_pos}
+  \leanok
+  Let $A$ be finite and not empty. For $u : A \to \mathbb{R}$ and a number $\eta$, the \emph{Gibbs law} gives the point $a$ the probability $e^{u(a) / \eta} / \sum_b e^{u(b) / \eta}$.
+\end{definition}
+
+\begin{lemma}[Little noise]
+  \label{lem:gibbs-limit}
+  \lean{GameTheoryLib.MathlibExtras.tendsto_gibbs_weights}
+  \leanok
+  \uses{def:gibbs-law}
+  For $\eta \to 0$ with $\eta > 0$, the Gibbs law of $u$ converges to the uniform law on the points where $u$ is maximal.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Divide all weights by $e^{\max u / \eta}$. Then the weights at the maximizers are one, and all others tend to zero.
+\end{proof}
+
+\begin{lemma}[Chains that forget the start]
+  \label{lem:mixing-chain}
+  \lean{GameTheoryLib.MathlibExtras.tendsto_iterate_iConvexComb, GameTheoryLib.MathlibExtras.iConvexComb_eq_self_of_reversible}
+  \leanok
+  Let $P$ be the transition law of a Markov chain on a finite set, and let $q$ be a law.
+  \begin{enumerate}
+    \item If $q_s P_{st} = q_t P_{ts}$ for all $s$ and $t$, then $q$ is stationary.
+    \item Let $q$ be stationary. If $P_{ss} > 0$ for each state $s$, and each state can be reached from each other state, then the law of the chain converges to $q$ from every start.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For the second part, some power $P^n$ has only positive entries. Let $\varepsilon$ be the smallest one. If the entries of $v$ have the sum zero, then $\sum_t \lvert \sum_s v_s P^n_{st} \rvert = \sum_t \lvert \sum_s v_s (P^n_{st} - \varepsilon) \rvert \le (1 - \lvert S \rvert \varepsilon) \sum_s \lvert v_s \rvert$.
+\end{proof}
+
+\begin{theorem}[Players who sometimes make mistakes]
+  \label{thm:logit-play}
+  \lean{GameTheoryLib.StrategicGame.logitStep, GameTheoryLib.StrategicGame.logitStep_weights, GameTheoryLib.StrategicGame.logitStep_weights_pos, GameTheoryLib.StrategicGame.IsExactPotential.gibbs_mul_logitStep, GameTheoryLib.StrategicGame.IsExactPotential.gibbs_iConvexComb_logitStep, GameTheoryLib.StrategicGame.logitLaw, GameTheoryLib.StrategicGame.IsExactPotential.tendsto_logitLaw, GameTheoryLib.StrategicGame.IsExactPotential.exists_forall_eventually_lt, GameTheoryLib.StrategicGame.IsExactPotential.isNashEquilibrium_of_forall_le}
+  \leanok
+  \uses{def:strategic-game, def:nash-eq, def:potential-games, def:gibbs-law}
+  Let a game with finitely many players and actions have the exact potential $\Phi$, and let $\eta > 0$. In each step, a law $m$ draws one player, who chooses the action $a$ with a probability proportional to $e^{u_i(a, \sigma_{-i}) / \eta}$~\cite[equation (5.14)]{LasaulceTembine2011}. Each player has a positive probability in $m$.
+  \begin{enumerate}
+    \item The law of the play converges to the Gibbs law of $\Phi$, from every start.
+    \item For each $\varepsilon > 0$ there is an $\eta_0 > 0$ with the following property. If $\eta < \eta_0$, then for every start, after enough steps, the play is at a maximizer of $\Phi$ with a probability of more than $1 - \varepsilon$.
+    \item Each maximizer of $\Phi$ is a pure Nash equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:gibbs-limit, lem:mixing-chain, prop:potential-hierarchy}
+  Let $\tau$ differ from $\sigma$ only in the action of player $i$. Then $\Phi(\sigma) + u_i(\tau) = \Phi(\tau) + u_i(\sigma)$. So in the Gibbs law, steps from $\sigma$ to $\tau$ are as frequent as steps from $\tau$ to $\sigma$. Each player can keep the action, and the players can go from each profile to each other one after the other. So Lemma~\ref{lem:mixing-chain} gives the first part, and Lemma~\ref{lem:gibbs-limit} gives the second part.
+\end{proof}
+
+\begin{theorem}[Hunting together]
+  \label{thm:hunt-together}
+  \lean{GameTheoryLib.Examples.HuntTogether.game, GameTheoryLib.Examples.HuntTogether.isExactPotential, GameTheoryLib.Examples.HuntTogether.isNashEquilibrium_stag, GameTheoryLib.Examples.HuntTogether.isNashEquilibrium_hare, GameTheoryLib.Examples.HuntTogether.exists_eventually_hare, GameTheoryLib.Examples.HuntTogether.exists_eventually_stag}
+  \leanok
+  \uses{def:strategic-game, def:nash-eq, def:potential-games, thm:logit-play}
+  Each of $n$ players hunts a stag or a hare. A hare gives $h > 0$. The stag gives $v$ to each player who hunts it if all players hunt it, and $0$ otherwise. If $h \le v$, then it is an equilibrium that all hunt the stag. If $n \ge 2$, then it is an equilibrium that all hunt hares. Let the players choose as in Theorem~\ref{thm:logit-play}. For each $\varepsilon > 0$, if the noise is small enough, then after enough steps
+  \begin{enumerate}
+    \item all players hunt hares with a probability of more than $1 - \varepsilon$, if $v < n h$;
+    \item all players hunt the stag with a probability of more than $1 - \varepsilon$, if $v > n h$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The number of hares times $h$, plus $v$ if all hunt the stag, is an exact potential. It is $v$ if all hunt the stag, $n h$ if all hunt hares, and less than $n h$ at all other profiles.
+\end{proof}
+
 \begin{theorem}[Relays with full power]
   \label{thm:full-power-relays}
   \lean{GameTheoryLib.Examples.ParallelChannels.fullPowerFactor, GameTheoryLib.Examples.ParallelChannels.fullPowerRate, GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_fullPower}

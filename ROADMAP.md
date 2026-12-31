@@ -363,6 +363,10 @@ rate for all gains. This is a case of [best replies in turns](GameTheoryLib/Norm
 
 In 2AN, this game has [only one equilibrium](GameTheoryLib/Examples/NormalForm/PowerAllocationUnique.lean) for almost all gains.
 
+In 2AO, players [sometimes make mistakes](GameTheoryLib/NormalForm/Potential/LogitPlay.lean). In a finite game with an exact potential, few mistakes lead to
+the profiles with the highest potential. When players [hunt together](GameTheoryLib/Examples/NormalForm/HuntTogether.lean), this is not always the best
+equilibrium for them.
+
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip
 fixed-action finite games and skew-symmetric unilateral-deviation flows with

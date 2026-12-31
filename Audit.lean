@@ -1530,6 +1530,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerAllocation.ae_existsUnique_isNashEquilibrium
 #print axioms GameTheoryLib.Examples.PowerAllocation.tendsto_of_hasFewProducts
 
+-- Phase 2AO · Players who sometimes make mistakes
+#print axioms GameTheoryLib.MathlibExtras.tendsto_iterate_iConvexComb
+#print axioms GameTheoryLib.MathlibExtras.tendsto_gibbs_weights
+#print axioms GameTheoryLib.StrategicGame.IsExactPotential.gibbs_mul_logitStep
+#print axioms GameTheoryLib.StrategicGame.IsExactPotential.tendsto_logitLaw
+#print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_forall_eventually_lt
+#print axioms GameTheoryLib.Examples.HuntTogether.exists_eventually_hare
+#print axioms GameTheoryLib.Examples.HuntTogether.exists_eventually_stag
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

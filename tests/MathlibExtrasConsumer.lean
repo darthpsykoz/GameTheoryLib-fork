@@ -544,6 +544,16 @@ example : ¬ HasFewProducts fun _ _ : Bool => (1 : ℝ) := by
 
 end GenericProducts
 
+section GibbsLaw
+
+-- If one point is better than all others, then the Gibbs law converges to this point.
+example {u : Fin 3 → ℝ} (h : ∀ a ≠ 1, u a < u 1) :
+    Filter.Tendsto (fun η => (gibbs η u).weights 0) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+  have h₀ : ¬∀ b, u b ≤ u 0 := fun h₁ => (h 0 (by decide)).not_ge (h₁ 1)
+  simpa [h₀] using tendsto_gibbs_weights u 0
+
+end GibbsLaw
+
 section GlobalSolutions
 
 -- A Lipschitz function with values in `[-1, 1]` has an integral curve for all nonnegative times.
@@ -562,6 +572,21 @@ example {T : ℝ} (hT : 0 ≤ T) : ∃ y : ℝ → ℝ, y 0 = 1 ∧
     (by fun_prop) 1
 
 end LinearODE
+
+section MixingChain
+
+open Convexity in
+-- If all transitions are possible, then two chains with different starts have the same limit.
+example {P : Bool → StdSimplex ℝ Bool} (h : ∀ s t, 0 < (P s).weights t) (p q : StdSimplex ℝ Bool) :
+    ∃ c, Filter.Tendsto (fun n => ((fun r => r.iConvexComb P)^[n] p).weights true)
+      Filter.atTop (nhds c) ∧
+      Filter.Tendsto (fun n => ((fun r => r.iConvexComb P)^[n] q).weights true)
+        Filter.atTop (nhds c) := by
+  obtain ⟨r, hr⟩ := exists_iConvexComb_eq_self P
+  have H := tendsto_iterate_iConvexComb (fun s => h s s) (fun s t => .single (h s t)) hr
+  exact ⟨_, H p true, H q true⟩
+
+end MixingChain
 
 section Riccati
 

@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AN | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AO | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AE | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1244,6 +1244,22 @@ The game of 2AM can have several equilibria, for example if all gains are equal.
   fill water one after the other (`PowerAllocation.tendsto_of_hasFewProducts`).
 
 **Plan & Read.** [Implementation plan](plans/2AN.md). `[LT11]` §8.2.1.1.
+
+### 2AO Players who sometimes make mistakes
+
+In each step, one player is drawn at random and chooses a new action. Better actions are more likely, but each mistake is possible.
+
+- [x] **[Chains that forget the start](GameTheoryLib/MathlibExtras/MixingChain.lean).** If a finite Markov chain can stay at each state and can reach
+  each state from each other state, then its law converges to the stationary law (`tendsto_iterate_iConvexComb`).
+- [x] **[The law of the play](GameTheoryLib/NormalForm/Potential/LogitPlay.lean).** Let $\Phi$ be an exact potential, and let $\eta>0$ be the noise. The
+  law of the play converges to a law with probabilities proportional to $e^{\Phi/\eta}$ (`StrategicGame.IsExactPotential.tendsto_logitLaw`).
+- [x] **[Little noise](GameTheoryLib/NormalForm/Potential/LogitPlay.lean).** If $\eta$ is small, then after a long time the play is almost always at a
+  profile with the highest potential (`StrategicGame.IsExactPotential.exists_forall_eventually_lt`). Such a profile is a pure equilibrium.
+
+**Example.** Players [hunt together](GameTheoryLib/Examples/NormalForm/HuntTogether.lean) for a stag, or each one hunts a hare. For all players, the stag is
+better, if everybody helps. But with few mistakes, they mostly hunt hares, if the stag is worth less than all hares together.
+
+**Plan & Read.** [Implementation plan](plans/2AO.md). `[LT11]` §5.4.
 
 ---
 

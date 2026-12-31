@@ -1053,3 +1053,14 @@ example : ∃ x : Fin 7 → Set.Icc (0 : ℝ) 1, (placesGame (Fin 7)).IsNashEqui
   exact ⟨x, hx, ((isNashEquilibrium_placesGame_iff x).1 hx).card_le_two fun j => (x j).2⟩
 
 end PlacesOnLine
+
+section StrongEquilibria
+
+open StrategicGame
+
+-- If one player gets the largest possible payoff, then only the other player of two can break it.
+example {G : StrategicGame (Fin 2) ℝ} {p : G.Profile} (h : G.IsNashEquilibrium p)
+    (hmax : ∀ q, G.payoff q 0 ≤ G.payoff p 0) : G.IsStrongEquilibrium p :=
+  (isStrongEquilibrium_iff_of_card_eq_two (by simp)).2 ⟨h, fun q => ⟨0, hmax q⟩⟩
+
+end StrongEquilibria

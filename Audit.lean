@@ -1839,6 +1839,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SecondChoice.not_implements
 #print axioms GameTheoryLib.Examples.SecondChoice.exists_mechanism
 
+-- Phase 2AZ · Equilibria that no group can break
+#print axioms GameTheoryLib.StrategicGame.isStrongUpTo_one_iff
+#print axioms GameTheoryLib.StrategicGame.isStrongUpTo_card_iff
+#print axioms GameTheoryLib.StrategicGame.isStrongEquilibrium_iff_of_card_eq_two
+#print axioms GameTheoryLib.CongestionGame.isStrongEquilibrium_iff
+#print axioms GameTheoryLib.CongestionGame.exists_isStrongEquilibrium
+#print axioms GameTheoryLib.Examples.TwoOfThree.agreement_not_strong
+#print axioms GameTheoryLib.Examples.TwoOfThree.strong_not_paretoOptimal
+#print axioms GameTheoryLib.Examples.ChannelAgreement.isStrongEquilibrium_channelGame_iff
+#print axioms GameTheoryLib.Examples.ChannelAgreement.isStrongEquilibrium_sharedChannels_iff
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

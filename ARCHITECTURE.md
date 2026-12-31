@@ -204,6 +204,7 @@ GameTheoryLib/
 │   ├── Stackelberg.lean                  leader–follower commitment, tie-breaking & value bounds
 │   ├── StandardBestResponse.lean         unique equilibria & convergence for standard best responses
 │   ├── StrictlyPerfect.lean              equilibria that survive all small mistakes (Phase 9Z)
+│   ├── StrongEquilibrium.lean            equilibria that no group can break (Phase 2AZ)
 │   ├── Supermodular.lean                 greatest & least pure equilibria, two-player submodular games
 │   ├── SupermodularRationalizable.lean   rationalizable actions lie between two equilibria (Phase 5AM)
 │   ├── ConcaveVI.lean                    Hilbert-space concave games & variational inequalities
@@ -233,6 +234,7 @@ GameTheoryLib/
 │   │   ├── LogitTime.lean                  how long such players need (Phase 2AT)
 │   │   ├── Congestion.lean                 unweighted congestion games & Rosenthal's potential
 │   │   ├── AffineCongestion.lean           social cost & equilibrium bounds for affine congestion games
+│   │   ├── StrongCongestion.lean           strong equilibria if each player uses one resource (Phase 2AZ)
 │   │   ├── Concave.lean                    compact existence, Nash = maximizer for concave potentials
 │   │   ├── Mixed.lean                      potentials of mixed extensions
 │   │   ├── CrossDerivative.lean            equal cross-derivatives ↔ exact potential
@@ -991,6 +993,8 @@ Active module flow:
   MathlibExtras/MirrorMap ──► Repeated/NoRegret/DualAveraging ──► Repeated/NoRegret/EntropicHedge
   MathlibExtras/MirrorMap ──► MathlibExtras/NegEntropy ──► Repeated/NoRegret/EntropicHedge
   NormalForm/Smoothness + NormalForm/Potential/{Congestion, Concave} ──► NormalForm/Potential/AffineCongestion
+  NormalForm/Pareto ──► NormalForm/StrongEquilibrium
+  NormalForm/StrongEquilibrium + NormalForm/Potential/Congestion ──► NormalForm/Potential/StrongCongestion
   NormalForm/Smoothness + Repeated/NoRegret/CoarseCorrelated ──► Repeated/NoRegret/PriceOfAnarchy
   NormalForm/ZeroSum/SaddlePoint ──► Dynamic/Guarantees
   NormalForm/TwoPlayer ──► Dynamic/SequentialInspection

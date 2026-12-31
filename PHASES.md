@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9V | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9W | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4062,6 +4062,20 @@ In 9Q, fictitious play is in continuous time. Now there are rounds. In each roun
   (`ClassGame.IsRoundPlay.tendsto_loads`).
 
 **Plan & Read.** [Implementation plan](plans/9.md#9v-fictitious-play-in-rounds-with-several-classes). `[LT11]` §3.5.4.
+
+### 9W Target projection dynamics
+
+Each class adds its payoffs, times a step size, to its present shares, and takes the nearest law. This is the target. The shares always move in the direction of the target.
+
+- [x] **[Equilibria](GameTheoryLib/Population/TargetProjection.lean).** A state is an equilibrium if and only if it is its own target (`ClassGame.isNashEquilibrium_iff_targetState_eq`). So the
+  dynamics rest exactly at the equilibria.
+- [x] **[Paths](GameTheoryLib/Population/TargetProjection.lean).** For Lipschitz payoffs, exactly one path starts at each state. In potential games, all limit points are equilibria. In load games, the
+  loads converge (`ClassGame.IsTargetPath.tendsto_loads`).
+- [x] **[Contractive games](GameTheoryLib/Population/TargetProjection.lean).** Let the payoffs be linear in the state, plus a constant. Then the projection gap never grows along a path. If each move
+  becomes strictly less attractive after the move, then all paths converge to the only equilibrium (`ClassGame.IsTargetPath.tendsto_of_isContractive`).
+- [x] **[A circle](GameTheoryLib/Examples/Repeated/CirclingPennies.lean).** The word "strictly" is necessary: in matching pennies, for each step size there is a path that goes around in a circle.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9w-target-projection-dynamics). `[LT11]` §3.5.4.
 
 ---
 

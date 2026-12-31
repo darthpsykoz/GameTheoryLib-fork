@@ -1313,6 +1313,51 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   For $t \le \tau \le t + 1$, let $x(\tau) = (t x_t + (\tau - t) q) / \tau$, where $q$ is the best reply in the state $x_t$ with $x_{t + 1} = x(t + 1)$. On the time scale $s = \log \tau$, the derivative to the right is $q - x$. The states $x(\tau)$ and $x_t$ differ by at most $1 / \tau$ in each share. So $q$ is a best reply in the state $x(\tau)$ up to an error of a constant times $e^{-s}$. Now use Theorem~\ref{thm:almost-best-responses}.
 \end{proof}
 
+\begin{definition}[Target projection dynamics]
+  \label{def:target-projection}
+  \lean{GameTheoryLib.ClassGame.targetState, GameTheoryLib.ClassGame.targetState_eq_iff, GameTheoryLib.ClassGame.IsTargetPath, GameTheoryLib.ClassGame.targetRule, GameTheoryLib.ClassGame.drift_targetRule, GameTheoryLib.ClassGame.projectionGap, GameTheoryLib.ClassGame.le_projectionGap}
+  \leanok
+  \uses{def:class-game, def:class-revision}
+  Let there be finitely many actions, and let $\varsigma_\theta > 0$ be step sizes. The \emph{target} $q_\theta(x)$ is the law that is nearest to the vector $x_\theta + \varsigma_\theta F_\theta(x)$ in the Euclidean norm. A path follows the \emph{target projection dynamics} if $\dot y_\theta(t) = q_\theta(y(t)) - y_\theta(t)$ for all $t \ge 0$~\cite[(3.71)]{LasaulceTembine2011}. For weights $w_\theta \ge 0$, the \emph{projection gap} is
+  \[ g(x) = \max_p \sum_\theta w_\theta \Bigl( \sum_a (p_{\theta a} - x_{\theta a}) F_{\theta a}(x) - \frac{1}{2 \varsigma_\theta} \sum_a (p_{\theta a} - x_{\theta a})^2 \Bigr), \]
+  and the maximum is at $p = q(x)$.
+\end{definition}
+
+\begin{theorem}[The target projection dynamics]
+  \label{thm:target-projection}
+  \lean{GameTheoryLib.ClassGame.isNashEquilibrium_iff_targetState_eq, GameTheoryLib.ClassGame.hasNashStationarity_targetRule, GameTheoryLib.ClassGame.hasPositiveCorrelation_targetRule, GameTheoryLib.ClassGame.exists_isTargetPath, GameTheoryLib.ClassGame.IsTargetPath.eq_of_eq, GameTheoryLib.ClassGame.IsTargetPath.isNashEquilibrium_of_isPotential, GameTheoryLib.ClassGame.IsTargetPath.tendsto_loads, GameTheoryLib.ClassGame.projectionGap_nonneg, GameTheoryLib.ClassGame.projectionGap_eq_zero_iff, GameTheoryLib.ClassGame.IsTargetPath.antitoneOn_projectionGap, GameTheoryLib.ClassGame.IsTargetPath.isNashEquilibrium_of_isContractive, GameTheoryLib.ClassGame.IsTargetPath.tendsto_of_isContractive}
+  \leanok
+  \uses{def:target-projection, def:class-contractive, thm:class-potential}
+  Let there be finitely many classes and actions.
+  \begin{enumerate}
+    \item A state $x$ is a Nash equilibrium if and only if $q(x) = x$~\cite[(3.72)]{LasaulceTembine2011}. If all $w_\theta > 0$, this is the same as $g(x) = 0$.
+    \item If the payoffs are Lipschitz in the state, then exactly one path of the dynamics starts at each state.
+    \item If the payoffs are continuous and the game has a continuous potential for weights $w_\theta > 0$, then all limit points of a path are Nash equilibria. In the load games of Theorem~\ref{thm:class-potential}, the loads converge to the loads of the equilibria.
+    \item Let the payoffs be affine, and let the game be contractive for the weights $w_\theta \ge 0$. Then $g$ does not grow along a path. If $A(x, p) < 0$ for all states $x \ne p$, then each path converges to the only Nash equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-potential, thm:class-revision-rules, thm:class-advantage}
+  The law $q = q_\theta(x)$ is the only one with $\sum_a (x_{\theta a} + \varsigma_\theta F_{\theta a} - q_a)(p_a - q_a) \le 0$ for all laws $p$. For $q = x_\theta$, this says that $x_\theta$ is a best reply. For $p = x_\theta$, it says that $\sum_a (q_a - x_{\theta a})^2 \le \varsigma_\theta \sum_a (q_a - x_{\theta a}) F_{\theta a}$. So the payoffs increase along the dynamics. Let the members of $\theta$ switch to the action $a$ at the rate $q_a$. The drift is then $q - x_\theta$, and Theorem~\ref{thm:class-potential} applies. For the last part, $q$ is the best move, so $g$ changes as if $q$ were fixed. This gives
+  \[ \dot g = A(x, q) - \sum_\theta w_\theta \Bigl( \sum_a (q_{\theta a} - x_{\theta a}) F_{\theta a}(x) - \frac{1}{\varsigma_\theta} \sum_a (q_{\theta a} - x_{\theta a})^2 \Bigr). \]
+  Both parts are at most zero, and $g \ge 0$. So $\dot g$ tends to zero as in the proof of Theorem~\ref{thm:class-advantage}. In a limit point $z$, $A(z, q(z)) = 0$, so $q(z) = z$.
+\end{proof}
+
+\begin{proposition}[A circle in matching pennies]
+  \label{prop:pennies-target-circle}
+  \lean{GameTheoryLib.Examples.CirclingPennies.exists_isTargetPath_forall_not_tendsto}
+  \leanok
+  \uses{thm:circling-pennies, def:target-projection, thm:players-as-classes}
+  In the game of Theorem~\ref{thm:circling-pennies}, for each step size $\varsigma > 0$ there is a path of the target projection dynamics that does not converge.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let $r = 1 / (2 + \varsigma)$. Let the players show the first side with the probabilities $\frac{1}{2} + r \sin(\varsigma t / 2)$ and $\frac{1}{2} + r \cos(\varsigma t / 2)$. The targets are then inside the square, and the path follows the dynamics.
+\end{proof}
+
 \begin{definition}[Logit dynamics with classes]
   \label{def:class-logit}
   \lean{GameTheoryLib.ClassGame.IsLogitState, GameTheoryLib.ClassGame.IsLogitPath, GameTheoryLib.ClassGame.isLogitPath_iff, GameTheoryLib.ClassGame.isLogitPath_const_iff}

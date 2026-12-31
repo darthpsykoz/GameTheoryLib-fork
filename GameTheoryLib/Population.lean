@@ -40,6 +40,7 @@ public import GameTheoryLib.Population.RevisionExistence
 public import GameTheoryLib.Population.Roles
 public import GameTheoryLib.Population.RoundPlay
 public import GameTheoryLib.Population.Stability
+public import GameTheoryLib.Population.TargetProjection
 public import GameTheoryLib.Population.TimeAverage
 public import GameTheoryLib.Population.Tolls
 

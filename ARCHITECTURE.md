@@ -636,6 +636,7 @@ GameTheoryLib/
 │   ├── RevisionExistence.lean            paths of these rules exist for all times (Phase 9G)
 │   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
 │   ├── Stability.lean                    evolutionary stability & contractive games
+│   ├── TargetProjection.lean             move to the nearest law, projection gap (Phase 9W)
 │   ├── TimeAverage.lean                  averages over time, permanent dynamics (Phase 9F)
 │   └── Tolls.lean                        tolls that lead to any state, total payoffs (Phase 9J)
 │
@@ -981,6 +982,8 @@ Active module flow:
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
   Population/Potential ──► Population/Tolls ──► Population/PriceOfAnarchy
+  MathlibExtras/SimplexProjection + Population/{BestResponseRate, ClassRevision}
+      ──► Population/TargetProjection
   MathlibExtras/SimplexProduct + Population/Potential ──► Population/Classes
   MathlibExtras/{Dissipation, GlobalSolution, GrowthRate, Tilt} + Population/Classes ──► Population/ClassReplicator
   MathlibExtras/{Dissipation, SimplexFlow, SimplexFlowStart} + Population/ClassReplicator

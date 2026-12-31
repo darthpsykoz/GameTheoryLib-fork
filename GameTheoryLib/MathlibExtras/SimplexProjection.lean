@@ -105,6 +105,18 @@ theorem continuous_simplexProjection :
       ((lipschitzWith_metricProjection _ _ _).continuous.comp (PiLp.continuous_toLp 2 _))
   exact (EuclideanSpace.proj (𝕜 := ℝ) a).continuous.comp h
 
+/-- Each weight of the projection changes by at most the `ℓ¹` distance of the vectors. -/
+theorem abs_weights_simplexProjection_sub_le (x y : A → ℝ) (a : A) :
+    |(simplexProjection x).weights a - (simplexProjection y).weights a| ≤ ∑ b, |x b - y b| := by
+  have h₁ := (lipschitzWith_metricProjection (nonempty_probabilitySimplex (A := A))
+    isComplete_probabilitySimplex convex_probabilitySimplex).dist_le_mul (WithLp.toLp 2 x)
+      (WithLp.toLp 2 y)
+  rw [NNReal.coe_one, one_mul, Subtype.dist_eq, dist_eq_norm, dist_eq_norm] at h₁
+  refine ((PiLp.norm_apply_le _ a).trans h₁).trans ?_
+  rw [EuclideanSpace.norm_eq]
+  refine Real.sqrt_le_iff.2 ⟨Finset.sum_nonneg fun _ _ => abs_nonneg _, ?_⟩
+  exact Finset.sum_sq_le_sq_sum_of_nonneg fun b _ => abs_nonneg _
+
 end
 
 end GameTheoryLib.MathlibExtras

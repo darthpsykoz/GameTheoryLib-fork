@@ -1104,6 +1104,7 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsStrictlyContractive.existsUnique_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.IsStrictlyContractive.isGloballyEvolutionarilyStable
 #print axioms GameTheoryLib.PopulationGame.IsLipschitz.exists_isReplicatorSolution
+#print axioms GameTheoryLib.PopulationGame.IsLipschitz.exists_abs_sub_le
 #print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.eqOn
 #print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_weights_zero
 #print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_weights_zero_of_isEliminated
@@ -1121,6 +1122,7 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage_payoff
 #print axioms GameTheoryLib.PopulationGame.IsPermanent.existsUnique_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.IsPermanent.tendsto_timeAverage
+#print axioms GameTheoryLib.PopulationGame.isPermanent_of_forall_groupPayoff_lt
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_exists
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_ofGames_iff
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_forall_resistsMutants
@@ -1815,6 +1817,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.HawksWithRoles.isEvolutionarilyStable_ownership_iff
 #print axioms GameTheoryLib.Examples.HawksWithRoles.isEvolutionarilyStable_weather_iff
 #print axioms GameTheoryLib.Examples.HawksWithRoles.not_resistsMutants_plans
+#print axioms GameTheoryLib.Examples.HelpInACircle.isPermanent
+#print axioms GameTheoryLib.Examples.HelpInACircle.not_isEvolutionarilyStable
+#print axioms GameTheoryLib.Examples.HelpInACircle.tendsto_timeAverage
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.resistsMutants_state
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.not_isEvolutionarilyStable_state
 #print axioms GameTheoryLib.Examples.RockPaperScissors.tendsto_center

@@ -568,6 +568,7 @@ GameTheoryLib/
 │   ├── Equilibrium.lean                  existence of Nash equilibria for continuous payoffs
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
+│   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
 │   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
 │   ├── Stability.lean                    evolutionary stability & contractive games
@@ -880,7 +881,7 @@ Active module flow:
   MathlibExtras/MonotoneVI + Population/Stability ──► Population/Contractive
   MathlibExtras/RelativeEntropy ──► Population/Replicator ──► Population/Dominance
   Population/{Contractive, Existence, Replicator, Stability} ──► Population/Convergence
-  Population/Existence ──► Population/TimeAverage
+  Population/Existence ──► Population/TimeAverage ──► Population/Permanence
   Population/Stability ──► Population/Carrier
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles
 ```

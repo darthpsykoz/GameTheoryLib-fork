@@ -74,6 +74,8 @@ private theorem payoff_eq_of_pos {G : PopulationGame A} (h : G.IsNashEquilibrium
 
 /-! ### The averages -/
 
+namespace IsReplicatorSolution
+
 omit [Finite A] in
 private theorem intervalIntegrable_weights {G : PopulationGame A} (hx : G.IsReplicatorSolution x)
     (a : A) {S T : ℝ} (hS : 0 ≤ S) (hST : S ≤ T) :
@@ -82,8 +84,9 @@ private theorem intervalIntegrable_weights {G : PopulationGame A} (hx : G.IsRepl
     (Icc_subset_Ici_self.trans (Ici_subset_Ici.2 hS))).intervalIntegrable_of_Icc hST
 
 open Classical in
-/-- The state with the average shares until the time `T`. -/
-private noncomputable def meanState {G : PopulationGame A} (hx : G.IsReplicatorSolution x) (T : ℝ) :
+/-- The state with the average shares until the time `T`. If `T` is not positive, it is the state at
+time `0`. -/
+noncomputable def meanState {G : PopulationGame A} (hx : G.IsReplicatorSolution x) (T : ℝ) :
     StdSimplex ℝ A :=
   if hT : 0 < T then
     { weights := Finsupp.equivFunOnFinite.symm fun a => T⁻¹ * ∫ t in 0..T, (x t).weights a
@@ -99,34 +102,46 @@ private noncomputable def meanState {G : PopulationGame A} (hx : G.IsReplicatorS
         simp [hT.ne'] }
   else x 0
 
-private theorem meanState_weights {G : PopulationGame A} (hx : G.IsReplicatorSolution x) {T : ℝ}
+/-- The shares in the average state are the averages of the shares over time. -/
+theorem meanState_weights {G : PopulationGame A} (hx : G.IsReplicatorSolution x) {T : ℝ}
     (hT : 0 < T) (a : A) :
-    (meanState hx T).weights a = T⁻¹ * ∫ t in 0..T, (x t).weights a := by
+    (hx.meanState T).weights a = T⁻¹ * ∫ t in 0..T, (x t).weights a := by
   rw [meanState, dite_eq_left hT]
   rfl
 
-private theorem continuousOn_payoff (hx : (matching u).IsReplicatorSolution x) (a : A) :
+/-- In random matching, the payoff of an action changes continuously along a path. -/
+theorem continuousOn_payoff (hx : (matching u).IsReplicatorSolution x) (a : A) :
     ContinuousOn (fun t => (matching u).payoff (x t) a) (Ici 0) := by
   let := Fintype.ofFinite A
   simp only [payoff_matching]
   exact continuousOn_finsetSum _ fun b _ => (hx.continuousOn_weights b).mul continuousOn_const
 
-private theorem continuousOn_groupPayoff (hx : (matching u).IsReplicatorSolution x) :
+/-- In random matching, the average payoff changes continuously along a path. -/
+theorem continuousOn_groupPayoff (hx : (matching u).IsReplicatorSolution x) :
     ContinuousOn (fun t => (matching u).groupPayoff (x t) (x t)) (Ici 0) := by
   let := Fintype.ofFinite A
   simp only [groupPayoff_eq_sum]
   exact continuousOn_finsetSum _ fun a _ =>
     (hx.continuousOn_weights a).mul (continuousOn_payoff hx a)
 
+/-- In random matching, the payoff of an action in the average state is its average payoff over
+time. -/
+theorem payoff_meanState (hx : (matching u).IsReplicatorSolution x) {T : ℝ} (hT : 0 < T) (a : A) :
+    (matching u).payoff (hx.meanState T) a = T⁻¹ * ∫ t in 0..T, (matching u).payoff (x t) a := by
+  let := Fintype.ofFinite A
+  simp only [payoff_matching, meanState_weights hx hT]
+  rw [intervalIntegral.integral_finsetSum fun b _ =>
+    (intervalIntegrable_weights hx b le_rfl hT.le).mul_const _, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun b _ => by rw [intervalIntegral.integral_mul_const, mul_assoc]
+
 /-- Until the time `T`, the average payoff of an action minus the average payoff of the population
-is the average growth rate of the share of this action. -/
-private theorem payoff_meanState_sub (hx : (matching u).IsReplicatorSolution x)
-    (h₀ : ∀ a, 0 < (x 0).weights a) {T : ℝ} (hT : 0 < T) (a : A) :
-    (matching u).payoff (meanState hx T) a -
+is the average growth rate of the share of this action. The action must be in use. -/
+theorem payoff_meanState_sub (hx : (matching u).IsReplicatorSolution x)
+    {T : ℝ} (hT : 0 < T) {a : A} (ha : 0 < (x 0).weights a) :
+    (matching u).payoff (hx.meanState T) a -
         T⁻¹ * ∫ t in 0..T, (matching u).groupPayoff (x t) (x t) =
       T⁻¹ * (Real.log ((x T).weights a) - Real.log ((x 0).weights a)) := by
-  let := Fintype.ofFinite A
-  have hpos (t : ℝ) (ht : 0 ≤ t) := hx.weights_pos (continuous_payoff_matching u) (h₀ a) ht
+  have hpos (t : ℝ) (ht : 0 ≤ t) := hx.weights_pos (continuous_payoff_matching u) ha ht
   have hint {f : ℝ → ℝ} (hf : ContinuousOn f (Ici 0)) :
       IntervalIntegrable f MeasureTheory.volume 0 T :=
     (hf.mono fun t (ht : t ∈ Icc 0 T) => ht.1).intervalIntegrable_of_Icc hT.le
@@ -141,22 +156,20 @@ private theorem payoff_meanState_sub (hx : (matching u).IsReplicatorSolution x)
       rw [mul_div_cancel_left₀ _ (hpos t ht.1.le).ne']
   rw [intervalIntegral.integral_sub (hint (continuousOn_payoff hx a))
     (hint (continuousOn_groupPayoff hx))] at h₁
-  rw [← h₁, mul_sub, sub_left_inj, payoff_matching]
-  simp only [meanState_weights hx hT, payoff_matching]
-  rw [intervalIntegral.integral_finsetSum fun b _ =>
-    (intervalIntegrable_weights hx b le_rfl hT.le).mul_const _, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun b _ => by rw [intervalIntegral.integral_mul_const, mul_assoc]
+  rw [← h₁, mul_sub, payoff_meanState hx hT]
+
+end IsReplicatorSolution
 
 /-- If the shares do not come close to zero, then in the long run each action earns on average as
 much as the population. -/
 private theorem tendsto_payoff_meanState_sub (hx : (matching u).IsReplicatorSolution x)
     (h₀ : ∀ a, 0 < (x 0).weights a) (hε : 0 < ε) (h : ∀ᶠ t in atTop, ∀ a, ε ≤ (x t).weights a)
-    (a : A) : Tendsto (fun T => (matching u).payoff (meanState hx T) a -
+    (a : A) : Tendsto (fun T => (matching u).payoff (hx.meanState T) a -
       T⁻¹ * ∫ t in 0..T, (matching u).groupPayoff (x t) (x t)) atTop (𝓝 0) := by
   have h₁ : ∀ᶠ T in atTop, T⁻¹ * (Real.log ((x T).weights a) - Real.log ((x 0).weights a)) =
-      (matching u).payoff (meanState hx T) a -
+      (matching u).payoff (hx.meanState T) a -
         T⁻¹ * ∫ t in 0..T, (matching u).groupPayoff (x t) (x t) :=
-    (eventually_gt_atTop 0).mono fun T hT => (payoff_meanState_sub hx h₀ hT a).symm
+    (eventually_gt_atTop 0).mono fun T hT => (hx.payoff_meanState_sub hT (h₀ a)).symm
   refine Tendsto.congr' h₁ (tendsto_inv_atTop_zero.zero_mul_isBoundedUnder_le ?_)
   refine isBoundedUnder_of_eventually_le (a := |Real.log ε| + |Real.log ((x 0).weights a)|)
     (h.mono fun T hT => ?_)
@@ -169,21 +182,21 @@ private theorem tendsto_payoff_meanState_sub (hx : (matching u).IsReplicatorSolu
 /-- The averages do not come close to zero. -/
 private theorem eventually_le_meanState {G : PopulationGame A} (hx : G.IsReplicatorSolution x)
     (hε : 0 < ε) (h : ∀ᶠ t in atTop, ∀ a, ε ≤ (x t).weights a) :
-    ∀ᶠ T in atTop, ∀ a, ε / 2 ≤ (meanState hx T).weights a := by
+    ∀ᶠ T in atTop, ∀ a, ε / 2 ≤ (hx.meanState T).weights a := by
   obtain ⟨S, hS⟩ := eventually_atTop.1 h
   let S' := max S 1
   have hS' : 0 < S' := zero_lt_one.trans_le (le_max_right _ _)
   filter_upwards [eventually_ge_atTop (2 * S')] with T hT a
   have hT₀ : 0 < T := by linarith
   have hST : S' ≤ T := by linarith
-  rw [meanState_weights hx hT₀, ← div_eq_inv_mul, le_div_iff₀ hT₀,
+  rw [hx.meanState_weights hT₀, ← div_eq_inv_mul, le_div_iff₀ hT₀,
     ← intervalIntegral.integral_add_adjacent_intervals
-      (intervalIntegrable_weights hx a le_rfl hS'.le) (intervalIntegrable_weights hx a hS'.le hST)]
+      (hx.intervalIntegrable_weights a le_rfl hS'.le) (hx.intervalIntegrable_weights a hS'.le hST)]
   have h₁ : 0 ≤ ∫ t in 0..S', (x t).weights a :=
     intervalIntegral.integral_nonneg hS'.le fun t _ => (x t).weights_nonneg a
   have h₂ : ∫ _t in S'..T, ε ≤ ∫ t in S'..T, (x t).weights a :=
     intervalIntegral.integral_mono_on hST intervalIntegrable_const
-      (intervalIntegrable_weights hx a hS'.le hST)
+      (hx.intervalIntegrable_weights a hS'.le hST)
       fun t ht => hS t ((le_max_left _ _).trans ht.1) a
   rw [intervalIntegral.integral_const, smul_eq_mul] at h₂
   nlinarith
@@ -191,7 +204,7 @@ private theorem eventually_le_meanState {G : PopulationGame A} (hx : G.IsReplica
 /-- Each limit of the averages is an equilibrium that uses all actions. -/
 private theorem isNash_of_tendsto (hx : (matching u).IsReplicatorSolution x)
     (h₀ : ∀ a, 0 < (x 0).weights a) (hε : 0 < ε) (h : ∀ᶠ t in atTop, ∀ a, ε ≤ (x t).weights a)
-    {l : Filter ℝ} [l.NeBot] (hl : l ≤ atTop) (hz : Tendsto (meanState hx) l (𝓝 p)) :
+    {l : Filter ℝ} [l.NeBot] (hl : l ≤ atTop) (hz : Tendsto hx.meanState l (𝓝 p)) :
     (matching u).IsNashEquilibrium p ∧ ∀ a, 0 < p.weights a := by
   constructor
   · rcases isEmpty_or_nonempty A with _ | ⟨⟨b⟩⟩
@@ -214,14 +227,14 @@ long run, then there is an equilibrium that uses all actions. -/
 theorem exists_isNashEquilibrium (hx : (matching u).IsReplicatorSolution x)
     (h₀ : ∀ a, 0 < (x 0).weights a) (hε : 0 < ε) (h : ∀ᶠ t in atTop, ∀ a, ε ≤ (x t).weights a) :
     ∃ p, (matching u).IsNashEquilibrium p ∧ ∀ a, 0 < p.weights a := by
-  obtain ⟨p, -, hp⟩ := isCompact_univ.exists_mapClusterPt (f := atTop) (u := meanState hx) (by simp)
+  obtain ⟨p, -, hp⟩ := isCompact_univ.exists_mapClusterPt (f := atTop) (u := hx.meanState) (by simp)
   obtain ⟨U, hU, hUp⟩ := mapClusterPt_iff_ultrafilter.1 hp
   exact ⟨p, isNash_of_tendsto hx h₀ hε h hU hUp⟩
 
 private theorem tendsto_meanState (hx : (matching u).IsReplicatorSolution x)
     (h₀ : ∀ a, 0 < (x 0).weights a) (hε : 0 < ε) (h : ∀ᶠ t in atTop, ∀ a, ε ≤ (x t).weights a)
     (hp : ∀ q, (matching u).IsNashEquilibrium q → (∀ a, 0 < q.weights a) → q = p) :
-    Tendsto (meanState hx) atTop (𝓝 p) := by
+    Tendsto hx.meanState atTop (𝓝 p) := by
   refine isCompact_univ.tendsto_nhds_of_unique_mapClusterPt (by simp) fun q _ hq => ?_
   obtain ⟨U, hU, hUq⟩ := mapClusterPt_iff_ultrafilter.1 hq
   obtain ⟨h₁, h₂⟩ := isNash_of_tendsto hx h₀ hε h hU hUq

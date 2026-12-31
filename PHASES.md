@@ -3416,9 +3416,14 @@ doves, or the other way around. If both animals see the weather instead, then th
   (`PopulationGame.IsReplicatorSolution.tendsto_timeAverage`). The average payoff converges to its payoff.
 - [x] **Permanent dynamics.** If the shares have one lower bound in the long run for all paths, then there is exactly one equilibrium that uses all actions
   (`PopulationGame.IsPermanent.existsUnique_isNashEquilibrium`).
+- [x] **[Jansen's test](GameTheoryLib/Population/Permanence.lean).** Look at the rest points at the border, where some action is not in use. If one state
+  with all actions earns more against each of them than the rest point earns against itself, then the dynamics are permanent
+  (`PopulationGame.isPermanent_of_forall_groupPayoff_lt`).
 
-**Example.** In [rock, paper, scissors](GameTheoryLib/Examples/Population/RockPaperScissors.lean), let a win be worth as much as a loss costs. Then the
+**Examples.** In [rock, paper, scissors](GameTheoryLib/Examples/Population/RockPaperScissors.lean), let a win be worth as much as a loss costs. Then the
 shares do not converge to the equilibrium, but their averages do (`RockPaperScissors.tendsto_timeAverage`).
+If each type [helps only the next type in a circle](GameTheoryLib/Examples/Population/HelpInACircle.lean), then no type dies out
+(`HelpInACircle.isPermanent`), although no state is evolutionarily stable for four or more types.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9f-averages-over-time). `[HaSe94]` §5.2.
 

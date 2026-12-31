@@ -8,6 +8,7 @@ public import GameTheoryLib.Population.Dominance
 public import GameTheoryLib.Population.Equilibrium
 public import GameTheoryLib.Population.Existence
 public import GameTheoryLib.Population.NormalForm
+public import GameTheoryLib.Population.Permanence
 public import GameTheoryLib.Population.Replicator
 public import GameTheoryLib.Population.Roles
 public import GameTheoryLib.Population.Stability

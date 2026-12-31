@@ -183,12 +183,13 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 
 \begin{theorem}[Existence and uniqueness]
   \label{thm:replicator-exists}
-  \lean{GameTheoryLib.PopulationGame.IsLipschitz.exists_isReplicatorSolution, GameTheoryLib.PopulationGame.IsReplicatorSolution.eqOn, GameTheoryLib.MathlibExtras.exists_forall_hasDerivWithinAt_Ici}
+  \lean{GameTheoryLib.PopulationGame.IsLipschitz.exists_isReplicatorSolution, GameTheoryLib.PopulationGame.IsReplicatorSolution.eqOn, GameTheoryLib.PopulationGame.IsLipschitz.exists_abs_sub_le, GameTheoryLib.MathlibExtras.exists_forall_hasDerivWithinAt_Ici}
   \leanok
   \uses{def:replicator}
   For Lipschitz payoffs, exactly one path of the replicator dynamics starts at every state, and it
   exists for all $t \ge 0$~\cite[Theorem~13.3]{Sandholm2015}. The source covers every mean dynamic with a
-  Lipschitz vector field.
+  Lipschitz vector field. There is a constant $C$ such that, for all paths $x$ and $y$, each share differs at
+  the time $t$ by at most $e^{Ct} \sum_a |x_a(0) - y_a(0)|$.
 \end{theorem}
 
 \begin{proof}
@@ -273,12 +274,14 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 
 \begin{theorem}[Averages over time]
   \label{thm:time-average}
-  \lean{GameTheoryLib.PopulationGame.IsReplicatorSolution.exists_isNashEquilibrium, GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage, GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage_payoff}
+  \lean{GameTheoryLib.PopulationGame.IsReplicatorSolution.exists_isNashEquilibrium, GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage, GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage_payoff, GameTheoryLib.PopulationGame.IsReplicatorSolution.payoff_meanState_sub}
   \leanok
   \uses{def:replicator, def:population-game}
   In random matching with finitely many actions, let $x$ be a path of the replicator dynamics that uses all actions at time zero. Suppose that there is an $\varepsilon > 0$ such that all shares are at least $\varepsilon$ from some time on. Then there is a Nash equilibrium that uses all actions. If $p$ is the only one, then for each action $a$
   \[ \lim_{T \to \infty} \frac{1}{T} \int_0^T x_a(t) \, dt = p_a, \]
   and the average payoff of the population over time converges to the payoff of $p$~\cite[Result 11]{HammersteinSelten1994}.
+
+  The payoff of an action $a$ in the average state until $T$, minus the average payoff of the population until $T$, is $\frac{1}{T} (\log x_a(T) - \log x_a(0))$. This holds on each path for each action that is in use at time zero.
 \end{theorem}
 
 \begin{proof}
@@ -299,6 +302,22 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \leanok
   \uses{thm:time-average, thm:replicator-exists, thm:replicator-limits}
   There is a path, so Theorem~\ref{thm:time-average} gives an equilibrium. If there were two, then all states on the line through them that use all actions would also be equilibria. Some of them have a share of $\varepsilon / 2$, and the constant paths there contradict permanence.
+\end{proof}
+
+\begin{theorem}[Jansen's test]
+  \label{thm:jansen-test}
+  \lean{GameTheoryLib.PopulationGame.isPermanent_of_forall_groupPayoff_lt}
+  \leanok
+  \uses{thm:permanent, def:population-game}
+  In random matching with finitely many actions, let $p$ be a state that uses all actions. A rest point is a state in which all actions in use earn the average payoff. Suppose that $p$ earns more against each rest point $z$ that does not use all actions than $z$ earns against itself. Then the replicator dynamics are permanent~\cite[Result 13]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:time-average, thm:replicator-exists, thm:replicator-limits, thm:replicator-convergence}
+  Let $g(y)$ be the payoff of $p$ in the state $y$ minus the average payoff. First take a path that does not use all actions. We show that the integral of $g$ until some time $T > 0$ is positive, by induction on the set of actions in use. If the path stays close to the states with fewer actions, then the integral grows without bound by the induction hypothesis. If not, then there are times $T$ at which no share of an action in use is close to zero. So a limit of the average states is a rest point $z$, and the average of $g$ converges to $g(z) > 0$.
+
+  The states that do not use all actions are a compact set, and paths depend continuously on their start. So there are an open set $U$ around these states and numbers $R$ and $\delta > 0$ such that, for each path that starts in $U$, the integral of $g$ until some time $T \in (0, R]$ is at least $\delta$. On a path that uses all actions, the relative entropy of $p$ has the derivative $-g$. It is not negative, so the path cannot stay in $U$. Outside $U$ it is bounded. After the path enters $U$, it can grow only by a bounded amount. So it is bounded in the long run, and no share comes close to zero.
 \end{proof}
 
 \section{Conflicts with roles}
@@ -432,4 +451,18 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   If $w \le l$ and all actions are in use, the relative entropy does not decrease, so it cannot tend to
   zero. If an action is not in use at time zero, it never appears. For $w = l$, the relative entropy is
   constant, so no share comes close to zero, and Theorem~\ref{thm:time-average} applies.
+\end{proof}
+
+\begin{theorem}[Help in a circle]
+  \label{thm:help-in-a-circle}
+  \lean{GameTheoryLib.Examples.HelpInACircle.groupPayoff_barycenter, GameTheoryLib.Examples.HelpInACircle.isPermanent, GameTheoryLib.Examples.HelpInACircle.tendsto_timeAverage, GameTheoryLib.Examples.HelpInACircle.not_isEvolutionarilyStable}
+  \leanok
+  \uses{thm:permanent, def:evolutionary-stability}
+  There are $n \ge 1$ types in a circle. An agent receives $1$ if it meets the type before its own, and $0$ otherwise. Then the replicator dynamics are permanent. On each path that uses all types at time zero, the averages of all shares over time converge to $1/n$. If $n \ge 4$, then no state is evolutionarily stable.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:jansen-test}
+  The equal shares earn $1/n$ in each state. Let $z$ be a rest point with a positive average payoff. If a type is in use, then it earns something, so the type before it is in use. So all types are in use. This shows that a rest point that does not use all types earns zero, and Theorem~\ref{thm:jansen-test} applies. It also shows that each Nash equilibrium uses all types, so all shares are $1/n$. For $n \ge 4$, let half of the population have one type and the other half the next type. This group earns $1/4 \ge 1/n$ against itself, so the equal shares are not evolutionarily stable.
 \end{proof}

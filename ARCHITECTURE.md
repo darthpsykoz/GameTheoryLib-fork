@@ -310,6 +310,12 @@ GameTheoryLib/
 │   ├── Teams/                            decentralized teams (Phase 4D)
 │   │   ├── Defs.lean                       StaticTeam, expected cost, policy game and optimality
 │   │   └── Radner.lean                     convexity, differentiability and Radner optimality
+│   ├── Trade.lean                      (umbrella)
+│   ├── Trade/                            trade with private values (Phase 5Z)
+│   │   ├── Defs.lean                       mechanisms, honest reports & payoffs up to a constant
+│   │   ├── Efficient.lean                  when efficient trade is possible & balanced payments
+│   │   ├── TwoTraders.lean                 one seller and one buyer (Myerson–Satterthwaite)
+│   │   └── Partnership.lean                partners who split up
 │   ├── Experiments.lean                (umbrella)
 │   ├── Experiments/                      comparison of experiments (Phase 5D)
 │   │   ├── Defs.lean                       channels, randomized rules, garbling and risk
@@ -652,6 +658,9 @@ Active module flow:
   MathlibExtras/SmallIncrements + Information/Auctions/Symmetric ──► Information/Auctions/RiskAversion
   MathlibExtras/SmallIncrements + Information/Auctions/{RevenueEquivalence, Winning} ──► Information/Auctions/Reserve
   Information/Auctions/{RevenueEquivalence, Reserve} ──► Information/Auctions/EntryFee
+  MathlibExtras/SmallIncrements ──► Information/Trade/Defs
+  MathlibExtras/ProductMeasure + Information/Trade/Defs ──► Information/Trade/Efficient ──► Information/Trade/TwoTraders
+  MathlibExtras/ProductMeasure + Information/{Auctions/Winning, Trade/Efficient} ──► Information/Trade/Partnership
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated

@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1584,7 +1584,8 @@ Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
-[`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phase 5N in
+[`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phase 5Z in
+[`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
@@ -2178,6 +2179,29 @@ mediator.
 others do not know who it was.
 
 **Plan and reading.** [Implementation plan](plans/5Y.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Lin94]` §§3.2.5 and 3.3.
+
+### 5Z Trade with private values
+
+A good should go to the player with the highest value. All players only know their own values. We ask for payments such that nobody wants to lie,
+everybody wants to take part, and no money comes from outside.
+
+- [x] **Payoffs up to a constant.** If two [mechanisms](GameTheoryLib/Information/Trade/Defs.lean) give the same amounts and nobody wants to lie, then
+  the payoffs of a player differ by a constant (`TradingMechanism.IsIncentiveCompatible.exists_payoff_eq_add`).
+- [x] **When is it possible?** For any number of players, there is an [exact condition](GameTheoryLib/Information/Trade/Efficient.lean)
+  (`IsEfficientRule.isEfficientTradePossible_iff`). The payments can balance for all values, not only on average
+  (`TradingMechanism.exists_sum_money_eq`).
+- [x] **One seller and one buyer.** This is the theorem of Myerson and Satterthwaite. If both [orders of the
+  values](GameTheoryLib/Information/Trade/TwoTraders.lean) are possible, then efficient trade is not possible
+  (`isEfficientTradePossible_oneUnit_iff`).
+- [x] **Partners who split up.** Several [partners](GameTheoryLib/Information/Trade/Partnership.lean) own shares of a good. There is an exact condition on
+  the shares (`isEfficientTradePossible_partners_iff`). Equal shares always work (`isEfficientTradePossible_equalShares`), but one owner of everything
+  does not (`not_isEfficientTradePossible_oneOwner`).
+
+**Example.** Two [partners](GameTheoryLib/Examples/Information/TwoPartners.lean) have uniform values on $[0, 1]$. They can split up if and only if no
+share is larger than about $0.79$.
+
+**Plan and reading.** [Implementation plan](plans/5Z.md) · [Consumer tests](tests/InformationConsumer.lean) · `[ACD02]` §2. For the payments of Vickrey,
+Clarke and Groves, see also [EconCSLib](https://github.com/gametheoryinlean/EconCSLib).
 
 ## 6 Extensive-form games
 

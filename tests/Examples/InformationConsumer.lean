@@ -234,6 +234,26 @@ example : posteriorMean prior (info 0) event 2 <
 
 end TwoAnnouncements
 
+section TwoPartners
+
+open TwoPartners UniformAuction
+
+-- Three quarters are not too much for one partner, but four fifths are.
+example : IsEfficientTradePossible (shareChanges ![3 / 4, 1 - 3 / 4]) (fun _ => uniform)
+      (fun _ => 0) (fun _ => 1) ∧
+    ¬ IsEfficientTradePossible (shareChanges ![4 / 5, 1 - 4 / 5]) (fun _ => uniform)
+      (fun _ => 0) (fun _ => 1) := by
+  rw [isEfficientTradePossible_iff (by norm_num), isEfficientTradePossible_iff (by norm_num)]
+  have h₁ : (3 / 2 : ℝ) < √3 := Real.lt_sqrt_of_sq_lt (by norm_num)
+  have h₂ : √3 < (9 / 5 : ℝ) := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
+  constructor
+  · rw [abs_of_nonneg (by norm_num)]
+    linarith
+  · rw [abs_of_nonneg (by norm_num)]
+    linarith
+
+end TwoPartners
+
 section UniformAuction
 
 open GameTheoryLib.Examples.UniformAuction SealedBidAuction

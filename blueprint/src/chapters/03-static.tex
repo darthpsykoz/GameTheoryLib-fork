@@ -4122,10 +4122,10 @@ outcomes.
 
 \begin{theorem}[A fixed fee]
   \label{thm:license-fee}
-  \lean{GameTheoryLib.Examples.Licensing.feeGame, GameTheoryLib.Examples.Licensing.feeValue, GameTheoryLib.Examples.Licensing.isNashEquilibrium_feeGame_iff, GameTheoryLib.Examples.Licensing.feeValue_le_licenseValue}
+  \lean{GameTheoryLib.Examples.Licensing.feeGame, GameTheoryLib.Examples.Licensing.feeValue, GameTheoryLib.Examples.Licensing.feeValue_of_le, GameTheoryLib.Examples.Licensing.isNashEquilibrium_feeGame_iff, GameTheoryLib.Examples.Licensing.feeValue_le_licenseValue}
   \leanok
   \uses{thm:licensed-quantities, def:nash-eq}
-  Each firm can buy a license for the fee $\beta$. Let $v(k)$ be the profit with a license for $k$ licenses, minus the profit without a license for $k - 1$ licenses. It is an equilibrium that exactly the $k$ firms in a set buy, if and only if $\beta \le v(k)$ (for $k > 0$) and $v(k + 1) \le \beta$ (for $k < n$). For each $k$, we have $v(k) \le w(k)$.
+  Each firm can buy a license for the fee $\beta$. Let $v(k)$ be the profit with a license for $k$ licenses, minus the profit without a license for $k - 1$ licenses. It is an equilibrium that exactly the $k$ firms in a set buy, if and only if $\beta \le v(k)$ (for $k > 0$) and $v(k + 1) \le \beta$ (for $k < n$). For each $k$, we have $v(k) \le w(k)$. If $k \le K$, then $v(k) = e^2 n (n + 2 + 2 (K - k)) / (n + 1)^2$.
 \end{theorem}
 
 \begin{proof}

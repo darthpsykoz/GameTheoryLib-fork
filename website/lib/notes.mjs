@@ -73,6 +73,7 @@ export const modules = {
   'GameTheoryLib.ExtensiveForm.FeedbackNash': { order: 280, title: 'Feedback and SPE' },
   'GameTheoryLib.Information.Teams.Defs': { title: 'Static teams' },
   'GameTheoryLib.Information.Auctions.Defs': { title: 'Sealed-bid auctions' },
+  'GameTheoryLib.Information.Trade.Defs': { title: 'Trading mechanisms' },
   'GameTheoryLib.Information.Experiments.Defs': { title: 'Channels and risk' },
   'GameTheoryLib.Repeated.Stochastic.Defs': { title: 'Stochastic games' },
   'GameTheoryLib.Repeated.Stochastic.NPlayer.Defs': { title: 'N-player stochastic games' },

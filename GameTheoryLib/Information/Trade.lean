@@ -1,0 +1,15 @@
+module
+
+public import GameTheoryLib.Information.Trade.Defs
+public import GameTheoryLib.Information.Trade.Efficient
+public import GameTheoryLib.Information.Trade.Partnership
+public import GameTheoryLib.Information.Trade.TwoTraders
+
+/-!
+# Trade with private values
+
+Each player knows only the own value of a good. When can the good go to the player with the highest
+value, such that nobody wants to lie, everybody wants to take part, and no money comes from outside?
+One seller and one buyer cannot do this if both orders of their values are possible. Partners who
+split up can do it if their shares are not too unequal.
+-/

@@ -749,6 +749,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SecretVeto.veto_hidden
 #print axioms GameTheoryLib.Examples.SecretVeto.nothing_after_no
 
+-- Phase 5Z · Trade with private values
+#print axioms GameTheoryLib.TradingMechanism.IsIncentiveCompatible.exists_payoff_eq_add
+#print axioms GameTheoryLib.IsEfficientRule.isEfficientTradePossible_iff
+#print axioms GameTheoryLib.TradingMechanism.exists_sum_money_eq
+#print axioms GameTheoryLib.isEfficientTradePossible_oneUnit_iff
+#print axioms GameTheoryLib.isEfficientTradePossible_partners_iff
+#print axioms GameTheoryLib.convex_setOf_isEfficientTradePossible
+#print axioms GameTheoryLib.isEfficientTradePossible_equalShares
+#print axioms GameTheoryLib.not_isEfficientTradePossible_oneOwner
+#print axioms GameTheoryLib.Examples.TwoPartners.isEfficientTradePossible_iff
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

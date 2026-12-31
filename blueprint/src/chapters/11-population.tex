@@ -11,6 +11,8 @@ and \leanmod{GameTheoryLib.Population.Stability} contains the notions of stabili
 \leanmod{GameTheoryLib.Population.Contractive}. The replicator dynamics are in
 \leanmod{GameTheoryLib.Population.Replicator}, \leanmod{GameTheoryLib.Population.Existence},
 \leanmod{GameTheoryLib.Population.Dominance} and \leanmod{GameTheoryLib.Population.Convergence}.
+Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts with roles are in
+\leanmod{GameTheoryLib.Population.Roles}.
 
 \section{States and equilibria}
 
@@ -267,6 +269,81 @@ and \leanmod{GameTheoryLib.Population.Stability} contains the notions of stabili
   neighborhood, because the relative entropy does not increase there. For the last part, suppose that
   the action $a$ earns more than the average at the state. Take a path that starts nearby and uses $a$.
   If it stayed nearby, the share of $a$ would grow exponentially.
+\end{proof}
+
+\section{Conflicts with roles}
+
+\begin{theorem}[Haigh's test]
+  \label{thm:haigh-test}
+  \lean{GameTheoryLib.PopulationGame.ResistsMutants.eq_of_support_eq, GameTheoryLib.PopulationGame.finite_setOf_resistsMutants, GameTheoryLib.PopulationGame.ResistsMutants.sum_mul_lt_zero, GameTheoryLib.PopulationGame.IsNashEquilibrium.resistsMutants_of_sum_mul_lt_zero, GameTheoryLib.PopulationGame.IsNashEquilibrium.resistsMutants_iff_sum_mul_lt_zero}
+  \leanok
+  \uses{thm:ess-matching}
+  Let finitely many actions have the payoffs $F(x) = Ax$ of random matching.
+  \begin{enumerate}
+    \item Two states that resist all mutants and use the same actions are equal. So only finitely many states resist all mutants.
+    \item Let $x$ be a Nash equilibrium that uses all of its best replies. It resists all mutants if and only if $z \cdot Az < 0$ for all $z \ne 0$ with $\sum_a z_a = 0$ and $z_a = 0$ for each action $a$ that $x$ does not use~\cite[Results~2, 3 and~5]{HammersteinSelten1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For another best reply $y$ to $x$, let $z = y - x$. Then $z \cdot Az = y \cdot Ay - x \cdot Ay$, and this is negative if and only if $x$ is better than $y$ in the state $y$. Conversely, $x + \varepsilon z$ is a state for small $\varepsilon > 0$.
+\end{proof}
+
+\begin{definition}[Asymmetric conflicts]
+  \label{def:asymmetric-conflict}
+  \lean{GameTheoryLib.AsymmetricConflict, GameTheoryLib.AsymmetricConflict.rolePayoff, GameTheoryLib.AsymmetricConflict.expectedPayoff, GameTheoryLib.AsymmetricConflict.IsEvolutionarilyStable, GameTheoryLib.AsymmetricConflict.IsStrict, GameTheoryLib.AsymmetricConflict.IsStrict.isEvolutionarilyStable}
+  \leanok
+  Two members of a population meet in the roles $r$ and $s$ with probability $w_{rs} = w_{sr}$. In each role, there is a set of choices. A \emph{behavior} $b$ gives a mixed choice for each role. Let $E(a, b)$ be the expected payoff of a member with the behavior $a$ if all others have the behavior $b$. The behavior $b$ is \emph{evolutionarily stable} if it is a best reply to itself, and
+  $E(a, a) < E(b, a)$ for each other best reply $a$ to $b$. It is \emph{strict} if there is no other best reply~\cite[\S6]{HammersteinSelten1994}. Strict behaviors are evolutionarily stable.
+\end{definition}
+
+\begin{theorem}[Selten's theorem]
+  \label{thm:selten-roles}
+  \lean{GameTheoryLib.AsymmetricConflict.isStrict_iff, GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_isStrict, GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_exists, GameTheoryLib.AsymmetricConflict.ofGames, GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_ofGames_iff}
+  \leanok
+  \uses{def:asymmetric-conflict, def:strategic-game}
+  Let $w_{rr} = 0$ for each role $r$. A behavior is evolutionarily stable if and only if it is strict. This means that each role has one choice that is better than all others~\cite[Result~17]{HammersteinSelten1994}.
+
+  Suppose that two members play one of finitely many games, and each side is a role. Let each game occur with a positive probability. Then the evolutionarily stable behaviors consist of a strict Nash equilibrium of each game.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $a \ne b$ be a best reply to $b$. Change $b$ to $a$ in one role $r$ where they differ. This is still a best reply to $b$. A member in the role $r$ never meets another one in this role, so the change does not matter for the payoffs in this role. Then the new behavior is as good against itself as $b$, and $b$ is not stable.
+\end{proof}
+
+\begin{theorem}[Plans and behaviors]
+  \label{thm:plans-behaviors}
+  \lean{GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_forall_resistsMutants, GameTheoryLib.AsymmetricConflict.planPayoff, GameTheoryLib.AsymmetricConflict.behavior, GameTheoryLib.AsymmetricConflict.groupPayoff_matching_planPayoff, GameTheoryLib.AsymmetricConflict.behavior_independentProduct, GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_behavior, GameTheoryLib.AsymmetricConflict.eq_of_behavior_eq, GameTheoryLib.AsymmetricConflict.behavior_eq_single_or}
+  \leanok
+  \uses{def:asymmetric-conflict, thm:ess-matching}
+  \begin{enumerate}
+    \item Let $w_{rs} = 0$ for $r \ne s$ and $w_{rr} > 0$. A behavior is evolutionarily stable if and only if its part for each role resists all mutants.
+    \item A plan gives a choice for each role. If a mixture of plans resists all mutants, then its behavior is evolutionarily stable, no other mixture has the same behavior, and at most one role mixes its choices.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The payoff of a mixture of plans only depends on its behavior. So another mixture with the same behavior is a best reply that is as good. If two plans in use differ in two roles, then some members can exchange their choices for one role. This gives another mixture with the same behavior.
+\end{proof}
+
+\begin{proposition}[Hawks and doves with roles]
+  \label{prop:hawks-with-roles}
+  \lean{GameTheoryLib.Examples.HawksWithRoles.fitness, GameTheoryLib.Examples.HawksWithRoles.ownership, GameTheoryLib.Examples.HawksWithRoles.isEvolutionarilyStable_ownership_iff, GameTheoryLib.Examples.HawksWithRoles.balance, GameTheoryLib.Examples.HawksWithRoles.resistsMutants_iff, GameTheoryLib.Examples.HawksWithRoles.weather, GameTheoryLib.Examples.HawksWithRoles.isEvolutionarilyStable_weather_iff, GameTheoryLib.Examples.HawksWithRoles.not_resistsMutants_plans}
+  \leanok
+  \uses{thm:selten-roles, thm:plans-behaviors}
+  Two animals fight over an object with the value $v$, and an injury costs $c > v > 0$. Two hawks get $\frac{v - c}{2}$ each, two doves get $\frac{v}{2}$ each, and a hawk gets $v$ against a dove, who gets nothing.
+  \begin{enumerate}
+    \item Let one animal be the owner and the other the intruder. There are exactly two evolutionarily stable behaviors. Either the owner is a hawk and the intruder is a dove, or the other way around.
+    \item Let both animals see the weather, and let the value depend on the weather. There is exactly one evolutionarily stable behavior. The share of hawks is $\frac{v}{c}$ in each weather. But no mixture of plans resists all mutants~\cite[\S6]{HammersteinSelten1994}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For a share $p$ of hawks, the equilibrium earns $\frac{c}{2} \left(p - \frac{v}{c}\right)^2$ more than the average. In the second part, both roles mix.
 \end{proof}
 
 \section{Examples}

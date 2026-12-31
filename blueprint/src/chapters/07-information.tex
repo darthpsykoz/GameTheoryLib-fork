@@ -21,9 +21,10 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Communication.MarketSignalling} treat signals that show the type of the sender.
   \item \textbf{Buyers who offer contracts (Phase~5V).}
         \leanmod{GameTheoryLib.Information.Communication.Screening} treats the same market if the buyers move first.
-  \item \textbf{Agreement when some players lie (Phase~5W).}
-        \leanmod{GameTheoryLib.Information.Communication.RoundProtocol} and
-        \leanmod{GameTheoryLib.Information.Communication.ByzantineAgreement} treat private messages in rounds.
+  \item \textbf{Agreement when some players lie (Phases~5W and~5X).}
+        \leanmod{GameTheoryLib.Information.Communication.RoundProtocol},
+        \leanmod{GameTheoryLib.Information.Communication.ByzantineAgreement} and
+        \leanmod{GameTheoryLib.Information.Communication.MessageRelay} treat private messages in rounds, also in a network.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
@@ -1677,4 +1678,72 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   \leanok
   \uses{thm:byzantine-impossible, thm:byzantine-agreement}
   Let two good sensors see a danger, and let the third good one see none. If the broken sensor votes for an alarm only in its message to the first sensor, then the first sensor reports an alarm, and the third one does not.
+\end{proof}
+
+\section{Agreement in a network}
+
+\begin{definition}[Protocols in a network]
+  \label{def:network-protocol}
+  \lean{GameTheoryLib.RoundProtocol.UsesOnly, GameTheoryLib.RoundProtocol.usesOnly_top}
+  \leanok
+  \uses{def:round-protocol}
+  Let $G$ be a graph on the set $N$ of players. A protocol \emph{uses only the links of $G$} if each player ignores all messages that are not from neighbors in $G$ or from the own player~\cite[\S2]{Linial1994}.
+\end{definition}
+
+\begin{theorem}[The network needs enough links]
+  \label{thm:network-impossible}
+  \lean{GameTheoryLib.RoundProtocol.ReachesAgreement.preconnected}
+  \leanok
+  \uses{def:network-protocol}
+  Let $V$ have at least two values. Let a protocol use only the links of $G$ and reach agreement against $t$ bad players. If at most $2t$ players leave the network, then all others are still connected~\cite[Theorem~2.1~(iii)]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $S$ be a set with at most $2t$ players, and assume that the network without $S$ is not connected. Let $A$ be one of its connected parts, and let $B$ contain all other players outside of $S$. Split $S$ into two sets $C$ and $D$ with at most $t$ players. As in the proof of Theorem~\ref{thm:byzantine-impossible}, take two copies of each player with the inputs $0$ and $1$. The copies listen to the copies with the same input, but between $A$ and $D$ they listen to the copies with the other input.
+
+  If $D$ is bad, then all others can have the same input. So each copy of a player in $A$ or $B$ decides on its own input. If $C$ is bad, then the players in $A$ can have the input $1$, and those in $B$ and $D$ the input $0$. There are no links between $A$ and $B$. So the copies of $A$ with the input $1$ and the copies of $B$ with the input $0$ decide on the same value. This is a contradiction.
+\end{proof}
+
+\begin{theorem}[A message can pass the network]
+  \label{thm:message-relay}
+  \lean{GameTheoryLib.routeOrigin, GameTheoryLib.IsRoute, GameTheoryLib.exists_isRoute, GameTheoryLib.believedMessage, GameTheoryLib.believedMessage_eq}
+  \leanok
+  Each player sends a message to all neighbors, and all players pass on each message together with the list of players on its route. Let at most $t$ players be bad, and let the others be connected if at most $2t$ players leave the network. A good player $i$ believes that $j$ sent $a$ if, for each set $H$ of at most $t$ other players, a copy with $a$ from $j$ arrived on a route without players in $H$. After $|N| - 1$ steps, player $i$ believes exactly the true message of each good player $j$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $F$ be the set of bad players. For each $H$, the set $F \cup H$ has at most $2t$ members. So there is a route from $j$ to $i$ without players in $F \cup H$, and we can choose it with fewer than $|N|$ steps. The true message arrives on this route. Now let $a$ be believed, and take $H = F$. Then a copy with $a$ arrived on a route with good players only, so $a$ is true.
+\end{proof}
+
+\begin{theorem}[Which networks allow agreement?]
+  \label{thm:network-agreement}
+  \lean{GameTheoryLib.RoundProtocol.ownMessage, GameTheoryLib.RoundProtocol.newCopies, GameTheoryLib.RoundProtocol.relay, GameTheoryLib.RoundProtocol.usesOnly_relay, GameTheoryLib.RoundProtocol.ReachesAgreement.relay, GameTheoryLib.exists_usesOnly_reachesAgreement_iff}
+  \leanok
+  \uses{def:network-protocol, thm:message-relay}
+  \begin{enumerate}
+    \item Let a protocol for linked players reach agreement against $t$ bad players. Let the players of a network be connected whenever at most $2t$ of them leave. Then there is a protocol that uses only the links of the network and reaches agreement against $t$ bad players. It needs $|N|$ rounds for each round of the old protocol.
+    \item Let $|N| \ge 2$, and let $V$ have at least two values. Then some protocol that uses only the links of $G$ reaches agreement against $t$ bad players if and only if $3t < |N|$ and the network without any $2t$ or fewer players is connected~\cite[Theorem~2.1]{Linial1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:network-impossible, thm:byzantine-agreement}
+  In each group of $|N|$ rounds, the players pass on the messages of one round of the old protocol. The good players believe the true messages of all good players. What they believe about a bad player is a possible message of a bad player in the old protocol. So the good players have the same states as in a run of the old protocol. The second part follows with Theorems~\ref{thm:network-impossible} and~\ref{thm:byzantine-agreement}.
+\end{proof}
+
+\begin{proposition}[Six stations, and one of them can be broken]
+  \label{prop:station-ring}
+  \lean{GameTheoryLib.Examples.StationRing.ring, GameTheoryLib.Examples.StationRing.dense, GameTheoryLib.Examples.StationRing.not_exists_ring, GameTheoryLib.Examples.StationRing.exists_dense}
+  \leanok
+  \uses{def:network-protocol}
+  Six stations in a ring cannot agree if one of them can be broken. If each station is linked with all others except the opposite one, then they can agree.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:network-agreement}
+  Two opposite stations cut the ring into two parts. In the second network, let two stations leave. Two others without a link are opposite. So at least two of the other four stations are still there, and both are linked with them.
 \end{proof}

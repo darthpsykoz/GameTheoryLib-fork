@@ -731,6 +731,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.LyingSensor.not_reachesAgreement_oneVote
 #print axioms GameTheoryLib.Examples.LyingSensor.reachesAgreement_four
 
+-- Phase 5X · Agreement in a network
+#print axioms GameTheoryLib.RoundProtocol.ReachesAgreement.preconnected
+#print axioms GameTheoryLib.RoundProtocol.ReachesAgreement.relay
+#print axioms GameTheoryLib.exists_usesOnly_reachesAgreement_iff
+#print axioms GameTheoryLib.Examples.StationRing.not_exists_ring
+#print axioms GameTheoryLib.Examples.StationRing.exists_dense
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

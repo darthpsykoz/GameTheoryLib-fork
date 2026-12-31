@@ -12,6 +12,7 @@ public import GameTheoryLib.Examples.Information.PrivateMatrix
 public import GameTheoryLib.Examples.Information.Prosecutor
 public import GameTheoryLib.Examples.Information.ReservePrice
 public import GameTheoryLib.Examples.Information.SharedMistake
+public import GameTheoryLib.Examples.Information.StationRing
 public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation
 public import GameTheoryLib.Examples.Information.TwoAnnouncements
@@ -31,5 +32,6 @@ advice, a matrix that only one player knows, quantity competition with a
 private cost, a code for two sources, repeated bets on a coin, an inspector
 who sees a noisy reading, two players who announce their beliefs, and
 auctions with two buyers, who may avoid risk, the best reserve price,
-a warranty that shows the quality of a car, and sensors that agree although one is broken.
+a warranty that shows the quality of a car, and sensors and stations in a network that agree
+although one is broken.
 -/

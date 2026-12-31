@@ -297,3 +297,14 @@ example (b : ℕ → Fin 4 → Fin 4 → (reportProtocol (Fin 4) false 1).Messag
   reachesAgreement_four.1.decide_eq (by simp) (fun j hj => by simpa using hj) (by simpa using hi)
 
 end LyingSensor
+
+section StationRing
+
+open GameTheoryLib.Examples.StationRing
+
+-- Two stations can always leave the dense network, and the others are still connected.
+example {S : Finset (Fin 6)} (hS : S.card ≤ 2) : (dense.induce {i | i ∉ S}).Preconnected := by
+  obtain ⟨P, hP, h⟩ := exists_dense
+  exact h.preconnected hP (by simpa using hS)
+
+end StationRing

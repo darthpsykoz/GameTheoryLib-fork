@@ -430,4 +430,13 @@ example : (∃ P : RoundProtocol.{0, 0, 0} (Fin 7) Bool, P.ReachesAgreement 2) �
   · rw [exists_reachesAgreement_iff (N := Fin 7) (V := Bool) (by simp) 3]
     simp
 
+-- If the players of a network can agree, then each player has a neighbor.
+example [Nontrivial V] {P : RoundProtocol N V} {G : SimpleGraph N} (h : P.ReachesAgreement 1)
+    (hG : P.UsesOnly G) {i j : N} (hij : i ≠ j) : ∃ k, G.Adj i k := by
+  have := h.preconnected hG (S := ∅) (by simp)
+  obtain ⟨p⟩ := this ⟨i, by simp⟩ ⟨j, by simp⟩
+  cases p with
+  | nil => exact absurd rfl hij
+  | cons hadj _ => exact ⟨_, hadj⟩
+
 end ByzantineAgreement

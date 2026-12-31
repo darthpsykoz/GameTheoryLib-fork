@@ -14,6 +14,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Partners without marginal costs](#partners-without-marginal-costs) | Ch. 26 `[DR94]`, Proposition 5.1, pp. 888–889 | Assumption missing, corrected version proved |
 | [Shares for two partners](#shares-for-two-partners) | Ch. 26 `[DR94]`, Theorem 5.2 (b), p. 890 | Misprint, corrected version proved |
 | [Patient searchers](#patient-searchers) | Ch. 27 `[McRo94]`, §2, p. 910 | False if all offers are bad, counterexample proved |
+| [One bound for all mutants](#one-bound-for-all-mutants) | Ch. 28 `[HaSe94]`, Result 7, p. 944 | First part false, counterexample and two repairs proved |
 | [The share of the mutants](#the-share-of-the-mutants) | Ch. 28 `[HaSe94]`, Result 8, pp. 945–946 | Assumption missing, counterexample and repair proved |
 | [Voting rules with fixed votes](#voting-rules-with-fixed-votes) | Ch. 31 `[Mou94]`, §2.2, p. 1104 | Two assumptions missing, corrected version proved |
 | [Veto power](#veto-power) | Ch. 31 `[Mou94]`, equation (9), p. 1119 | Misprint, corrected version used |
@@ -84,6 +85,22 @@ $-10$ and costs $1$, then the reservation value is $-2$ for $\delta=\frac12$, bu
 
 On page 920, the chapter says that the two types of agents share a gain in the ratio $N_1:N_2$. It does not say which type gets which
 part. Each type gets a share proportional to the number of agents of the *other* type, see [5AS](5AS.md).
+
+## One bound for all mutants
+
+Result 7 is about mixtures of finitely many pure strategies, where only the average strategy of the population matters and the payoff is
+linear in the own strategy. The first part says that an evolutionarily stable strategy has a uniform invasion barrier if the payoffs are
+continuous. This is false for three pure strategies. Let $`r_1`$ and $`r_2`$ be the probabilities of the second and the third pure strategy, and let
+the payoff in a population with the average $x$ be $`-4r_1x_1^3+r_2(5x_1^2-x_2)`$. In the population $p=0$, all strategies earn zero. The mutants
+$q$ with the share $\varepsilon$ earn less than $p$ if $\varepsilon$ is small, so $p$ is evolutionarily stable. But the mutants
+$(\frac12,\frac\varepsilon2)$ with the share $\varepsilon$ earn $\frac18\varepsilon^3$ more than $p$, so there is no uniform barrier
+(`not_hasUniformInvasionBarrier` in [NoCommonBarrier.lean](../GameTheoryLib/Examples/Population/NoCommonBarrier.lean)). The chapter gives no proof
+and refers to two papers of Crawford. We do not have these papers.
+
+**Repair.** The result is true if the strategy is a strict equilibrium
+(`FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier_ofShort`), or if there are only two pure strategies
+(`FieldGame.IsEvolutionarilyStable.hasUniformInvasionBarrier_Icc`). It is also true for random matching, where the payoff is linear in the
+average strategy (`PopulationGame.isEvolutionarilyStable_matching_iff`). The second part of the result is about strict equilibria, and it is true.
 
 ## The share of the mutants
 

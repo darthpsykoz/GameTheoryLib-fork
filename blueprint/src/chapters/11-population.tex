@@ -14,6 +14,7 @@ and \leanmod{GameTheoryLib.Population.Stability} contains the notions of stabili
 Equilibria with an entropy reward are in \leanmod{GameTheoryLib.Population.Logit}.
 Agents with mixed strategies are in \leanmod{GameTheoryLib.Population.MixedTypes}.
 Competition with the whole population is in \leanmod{GameTheoryLib.Population.PlayingTheField}.
+One bound for all mutants is the topic of \leanmod{GameTheoryLib.Population.CommonBarrier}.
 Continuously stable strategies are in \leanmod{GameTheoryLib.Population.ContinuousStability}.
 Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of the payoffs are in
 \leanmod{GameTheoryLib.Population.Essential} and \leanmod{GameTheoryLib.Population.RegularRefinements}, and conflicts with roles are in
@@ -1677,6 +1678,41 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   Let $q_t = p + t (r - p)$, and let $D(t, r, \varepsilon)$ be the payoff of $p$ minus the payoff of $q_t$, if the share $\varepsilon$ uses $q_t$. By compactness, it is enough to find a neighborhood of each point $(t, r, 0)$ in which $D > 0$ for $t > 0$. If $t > 0$, then use that $D$ is continuous and that $p$ is strict. Now let $t = 0$. The slope of $D$ in $t$ is the slope of $-E(q_t; p, p, \varepsilon)$, so it does not depend on $\varepsilon$ and is not negative. If this slope or its derivative is positive, then $D > 0$ for small $t > 0$.
 
   In the example, mutants with the strategy $\varepsilon / 2$ earn more than zero.
+\end{proof}
+
+\begin{theorem}[One bound for all mutants]
+  \label{thm:common-barrier}
+  \lean{GameTheoryLib.FieldGame.ofShort, GameTheoryLib.FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier_ofShort, GameTheoryLib.FieldGame.IsEvolutionarilyStable.hasUniformInvasionBarrier_ofShort, GameTheoryLib.FieldGame.IsEvolutionarilyStable.hasUniformInvasionBarrier_Icc}
+  \leanok
+  \uses{def:field-game}
+  Let $P$ be a convex set of strategies. Let only the average strategy matter: $E(r; p, q, \varepsilon) = E(r, (1 - \varepsilon) p + \varepsilon q)$. For each $x \in P$, let $r \mapsto E(r, x)$ be convex on $P$, for example linear. For each $r \in P$, let $x \mapsto E(r, x)$ be continuous on $P$ at $p$. Then $p$ has a uniform invasion barrier in each of these cases.
+  \begin{enumerate}
+    \item $P$ is the convex hull of finitely many points, and $p$ is a strict equilibrium.
+    \item $p$ is evolutionarily stable, and there is a finite set $R \subseteq P$ such that each strategy is $p + t (r - p)$ for some $r \in R$ and $t \in [0, 1]$.
+    \item $p$ is evolutionarily stable, and $P = [a, b]$ is an interval of numbers.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For~(1), all pure strategies $v \ne p$ satisfy $E(v, x) < E(p, x)$ for $x$ close to $p$. By convexity, this is also true for all $q \ne p$ in $P$. The set $P$ is bounded, so $x = (1 - \varepsilon) p + \varepsilon q$ is close to $p$ for all $q$ if $\varepsilon$ is small. For~(2), the share $\varepsilon$ of $p + t (r - p)$ gives the same average as the share $\varepsilon t$ of $r$. So a bound for $r$ also works for $p + t (r - p)$. Take the smallest bound for $r \in R$. For~(3), take $R = \{a, b\}$.
+\end{proof}
+
+\begin{theorem}[Stable without a common bound]
+  \label{thm:field-no-common-barrier}
+  \lean{GameTheoryLib.Examples.NoCommonBarrier.strategies_eq, GameTheoryLib.Examples.NoCommonBarrier.isEvolutionarilyStable_field, GameTheoryLib.Examples.NoCommonBarrier.not_hasUniformInvasionBarrier}
+  \leanok
+  \uses{def:field-game, thm:common-barrier}
+  Let $P$ be the triangle with the corners $(0, 0)$, $(1, 0)$ and $(0, 1)$, and let only the average strategy matter, with
+  \[
+    E(r, x) = -4 r_1 x_1^3 + r_2 (5 x_1^2 - x_2).
+  \]
+  Then $0$ is evolutionarily stable, but it has no uniform invasion barrier. This is a counterexample to the first part of~\cite[Result~7]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The share $\varepsilon$ of the mutants $q$ earns $-\varepsilon \bigl(4 \varepsilon^2 q_1^4 + q_2 (q_2 - 5 \varepsilon q_1^2)\bigr)$, and the strategy $0$ earns zero. If $q_2 = 0$, then this is negative for $q \ne 0$. If $q_2 > 0$, then it is negative for $\varepsilon < q_2 / 5$. But for $q = (\frac12, \frac\varepsilon2)$, it is $\frac18 \varepsilon^3 > 0$.
 \end{proof}
 
 \begin{theorem}[Seeds in the wind]

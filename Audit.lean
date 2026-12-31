@@ -1310,6 +1310,9 @@ run_cmd do
 #print axioms GameTheoryLib.FieldGame.IsStrictEquilibrium.isEvolutionarilyStable
 #print axioms GameTheoryLib.FieldGame.HasUniformInvasionBarrier.isEvolutionarilyStable
 #print axioms GameTheoryLib.FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier
+#print axioms GameTheoryLib.FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier_ofShort
+#print axioms GameTheoryLib.FieldGame.IsEvolutionarilyStable.hasUniformInvasionBarrier_ofShort
+#print axioms GameTheoryLib.FieldGame.IsEvolutionarilyStable.hasUniformInvasionBarrier_Icc
 #print axioms GameTheoryLib.FieldGame.deriv_invasionSlope
 #print axioms GameTheoryLib.FieldGame.isContinuouslyStable_of_deriv_neg
 #print axioms GameTheoryLib.FieldGame.IsContinuouslyStable.deriv_invasionSlope_nonpos
@@ -2512,6 +2515,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.HelpInACircle.tendsto_timeAverage
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.resistsMutants_state
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.not_isEvolutionarilyStable_state
+#print axioms GameTheoryLib.Examples.NoCommonBarrier.strategies_eq
+#print axioms GameTheoryLib.Examples.NoCommonBarrier.isEvolutionarilyStable_field
+#print axioms GameTheoryLib.Examples.NoCommonBarrier.not_hasUniformInvasionBarrier
 #print axioms GameTheoryLib.Examples.NoisyThrows.isLogitEquilibrium_iff_eq_center
 #print axioms GameTheoryLib.Examples.RockPaperScissors.tendsto_center
 #print axioms GameTheoryLib.Examples.RockPaperScissors.not_tendsto_center

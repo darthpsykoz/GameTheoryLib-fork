@@ -105,6 +105,15 @@ example : ¬ IsLogOptimal coin payout (.single 0) := fun h =>
 
 end DoubleOrNothing
 
+section ExtraMessage
+
+open GameTheoryLib.Examples.ExtraMessage
+
+-- By the general theorem, somebody can object to each wrong outcome.
+example : domain.IsBayesianMonotonic {goal} := implements_rules.isBayesianMonotonic
+
+end ExtraMessage
+
 section IncompatibleBeliefs
 
 open IncompatibleBeliefs

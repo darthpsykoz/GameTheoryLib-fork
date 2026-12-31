@@ -619,3 +619,23 @@ example {σ : MarketPlan} {w : Bool → ℝ} (h : IsMarketEquilibrium σ (1 / 2)
   norm_num [marketShare]
 
 end Search
+
+section Implementation
+
+open BayesianDomain
+
+-- One good for three players: everybody always wants it. So only the two conditions matter.
+example {T : Fin 3 → Type} [∀ i, Fintype (T i)] [∀ i, DecidableEq (T i)]
+    {D : BayesianDomain (Fin 3) T (Fin 3)} (hD : D.IsDiffuse)
+    (hu : ∀ t i a, D.utility t i a = if a = i then 1 else 0) {f : (∀ i, T i) → Fin 3}
+    (h₁ : D.IsIncentiveCompatible f) (h₂ : D.IsBayesianMonotonic {f}) :
+    ∃ M : Mechanism.{0, 0, 0} (Fin 3) (Fin 3), D.Implements M {f} := by
+  refine ⟨_, h₂.implements_objectionMechanism (by simp) hD (fun i _ => ⟨i, fun t _ a => ?_⟩)
+    (fun t i j hij a => ?_) h₁⟩
+  · simp only [hu]
+    split_ifs <;> simp_all
+  · rcases eq_or_ne a i with rfl | ha
+    · exact ⟨j, .inr (by simp [hu, hij])⟩
+    · exact ⟨i, .inl (by simp [hu, ha])⟩
+
+end Implementation

@@ -33,6 +33,8 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
+  \item \textbf{Goals with private information (Phase~5AV).}
+        \leanmod{GameTheoryLib.Information.Bayesian.Implementation} treats rules of a game whose equilibria all lead to a goal.
   \item \textbf{Auctions (Phases~5R--5T).}
         \leanmod{GameTheoryLib.Information.Auctions} treats sealed bids for one object,
         the revenue equivalence theorem, buyers who avoid risk, reserve prices and entry fees.
@@ -2478,4 +2480,92 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
   \leanok
   \uses{lem:two-groups}
   Divide the players into two groups with at most $t$ players each. For ``or'', let all say yes in $x$ and no in $y$. If only one group changes from $x$ to $y$, then the result is still yes. By Lemma~\ref{lem:two-groups}, the result for $y$ is also yes, a contradiction. For ``and'', exchange yes and no. In the last part, both players tell their answers. The own answer and the result already show the other answer.
+\end{proof}
+
+\section{Goals with private information}
+
+\begin{definition}[Goals and rules]
+  \label{def:bayesian-implementation}
+  \lean{GameTheoryLib.BayesianDomain, GameTheoryLib.BayesianDomain.IsDiffuse, GameTheoryLib.BayesianDomain.interim, GameTheoryLib.BayesianDomain.result, GameTheoryLib.BayesianDomain.IsEquilibrium, GameTheoryLib.BayesianDomain.Implements}
+  \leanok
+  \uses{def:implementation}
+  There are finitely many players and types. The type profile $t$ has the weight $q_i(t) \ge 0$ for player $i$, and the outcome $a$ has the utility $u_i(t, a)$. All types are \emph{possible} if all weights are positive. If the outcome is $x(t)$, then player $i$ with the type $\tau$ expects
+  \[ U_i(x, \tau) = \sum_{t : t_i = \tau} q_i(t) \, u_i(t, x(t)) , \]
+  up to a factor that only depends on the type. A mechanism has messages $M_i$ and an outcome function $g$. Strategies $\sigma_i : T_i \to M_i$ have the result $t \mapsto g(\sigma(t))$. They are a \emph{Bayesian equilibrium} if no type of a player expects more with another message. A mechanism \emph{implements} a set $F$ of functions from type profiles to outcomes if the results of the equilibria are exactly the elements of $F$~\cite[\S 3]{Palfrey2002}. We call these functions \emph{goals}.
+\end{definition}
+
+\begin{definition}[Two conditions]
+  \label{def:bayesian-monotonic}
+  \lean{GameTheoryLib.BayesianDomain.IsIncentiveCompatible, GameTheoryLib.BayesianDomain.deceive, GameTheoryLib.BayesianDomain.MayAsk, GameTheoryLib.BayesianDomain.IsBayesianMonotonic}
+  \leanok
+  \uses{def:bayesian-implementation}
+  A goal $f$ is \emph{incentive compatible} if no type of a player expects more from a wrong report while all others are honest. For functions $\alpha_i : T_i \to T_i$, let $f_\alpha(t) = f(\alpha(t))$. A set $F$ of goals is \emph{Bayesian monotonic} if, for all $f \in F$ and $\alpha$ with $f_\alpha \notin F$, there are a player $i$, a type $\tau$ and a function $y$ from type profiles to outcomes such that
+  \begin{itemize}
+    \item $y(t)$ does not depend on $t_i$, and $U_i(y, \tau') \le U_i(f, \tau')$ for all types $\tau'$ of player $i$,
+    \item $U_i(f_\alpha, \tau) < U_i(y_\alpha, \tau)$~\cite[Definitions~18 and~19]{Palfrey2002}.
+  \end{itemize}
+\end{definition}
+
+\begin{proposition}[Revelation principle]
+  \label{prop:revelation-principle}
+  \lean{GameTheoryLib.BayesianDomain.IsEquilibrium.isIncentiveCompatible, GameTheoryLib.BayesianDomain.isIncentiveCompatible_iff}
+  \leanok
+  \uses{def:bayesian-monotonic}
+  A goal is incentive compatible if and only if it is the result of some equilibrium of some mechanism~\cite[\S 3.2.1]{Palfrey2002}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For the first direction, the players report their types, and the outcome is given by the goal. For the converse, a type can send the message of another type, but does not gain from it.
+\end{proof}
+
+\begin{theorem}[Necessary conditions]
+  \label{thm:bayesian-implementation-necessary}
+  \lean{GameTheoryLib.BayesianDomain.Implements.isIncentiveCompatible, GameTheoryLib.BayesianDomain.Implements.isBayesianMonotonic}
+  \leanok
+  \uses{def:bayesian-monotonic}
+  If a mechanism implements $F$, then each $f \in F$ is incentive compatible, and $F$ is Bayesian monotonic~\cite[Theorem~20]{Palfrey2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:revelation-principle}
+  The first part follows from Proposition~\ref{prop:revelation-principle}. For the second part, let $\sigma$ be an equilibrium with the result $f$, and let $f_\alpha \notin F$. Then the strategies $\sigma_i \circ \alpha_i$ are not an equilibrium. So some type $\tau$ of a player $i$ gains with a message $m$. Let $y(t)$ be the outcome if player $i$ sends $m$ and all others use $\sigma$.
+\end{proof}
+
+\begin{theorem}[Sufficient conditions]
+  \label{thm:bayesian-implementation}
+  \lean{GameTheoryLib.BayesianDomain.objectionMechanism, GameTheoryLib.BayesianDomain.IsBayesianMonotonic.implements_objectionMechanism, GameTheoryLib.BayesianDomain.exists_implements_iff}
+  \leanok
+  \uses{def:bayesian-monotonic}
+  Let there be three or more players, and let all types be possible. For each type of a player, let there be an outcome that is best for this player for all types of the others. For each type profile, let no outcome be best for two players. Then some mechanism implements $\{f\}$ if and only if $f$ is incentive compatible and $\{f\}$ is Bayesian monotonic. This is similar to~\cite[Theorems~21 and~22]{Palfrey2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bayesian-implementation-necessary}
+  Each player reports a type and can object. An objection consists of a number, an outcome and a function $y$.
+  \begin{itemize}
+    \item If nobody objects, then the outcome is $f(t)$ for the reported types $t$.
+    \item If only player $i$ objects, then the outcome is $y(t)$ if $y$ does not depend on $t_i$ and $U_i(y, \cdot) \le U_i(f, \cdot)$. Otherwise it is $f(t)$.
+    \item If two players object, then the outcome of an objection with the highest number is chosen.
+  \end{itemize}
+  Honest reports without objections are an equilibrium, because $f$ is incentive compatible and a function $y$ that is allowed is not better for player $i$.
+
+  Now take any equilibrium, and let some type of player $i$ object. Consider a type profile with this type, and another player $j$. This player could keep the own report and the own function, and ask for the own best outcome with a very high number. If nobody else objects, then this changes nothing. In all other cases, $j$ gets the own best outcome. All types are possible, so in the equilibrium, the outcome is already best for $j$. There are two such players, so this is not possible.
+
+  So nobody objects, and the result is $f_\alpha$ for the reports $\alpha$. If $f_\alpha \ne f$, then by Bayesian monotonicity, some type gains if it objects with the function $y$.
+\end{proof}
+
+\begin{proposition}[An extra message]
+  \label{prop:extra-message}
+  \lean{GameTheoryLib.Examples.ExtraMessage.domain, GameTheoryLib.Examples.ExtraMessage.goal, GameTheoryLib.Examples.ExtraMessage.isIncentiveCompatible_goal, GameTheoryLib.Examples.ExtraMessage.not_implements_direct, GameTheoryLib.Examples.ExtraMessage.implements_rules}
+  \leanok
+  \uses{def:bayesian-monotonic}
+  There are two players with two types each, all pairs of types are equally likely, and there are three outcomes. For some utilities, there is a goal that is incentive compatible, but the mechanism in which the players only report their types does not implement it. If the first player can also say that the report of the second player is wrong, then all equilibria lead to the goal~\cite[Example~5]{Palfrey2002}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  There are finitely many strategies, so this is a calculation. In the bad equilibrium, both players always report the second type.
 \end{proof}

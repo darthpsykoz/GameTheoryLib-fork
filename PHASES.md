@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9N | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9O | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3795,6 +3795,22 @@ In each class, the share of an action grows if it is better than the average of 
 stations converge. If each place has its own station with the best gain, then all users learn to use it.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9n-learning-with-several-classes). `[LT11]` §§3.5.3.2 and 3.5.4.
+
+### 9O Other rules for several classes
+
+The replicator dynamics never find an action that nobody uses. Do other rules help if there are several classes?
+
+- [x] **[Rest points](GameTheoryLib/Population/ClassRevision.lean).** Each class uses its own rule from 9G. With the excess payoff rule and with the comparison
+  rule, the population rests exactly at the equilibria (`ClassGame.hasNashStationarity_excessPayoffRule`,
+  `ClassGame.hasNashStationarity_comparisonRule`). For Lipschitz payoffs, a path starts at each state.
+- [x] **[Potential games](GameTheoryLib/Population/ClassRevision.lean).** If the payoffs come from a potential, then each limit point of a path is an
+  equilibrium (`ClassGame.IsRevisionPath.isNashEquilibrium_of_mapClusterPt`). The load games from 9N have a potential. There, the loads converge
+  from each start (`ClassGame.IsRevisionPath.tendsto_loads`).
+
+**Example.** Users of the [base stations](GameTheoryLib/Examples/Population/OwnStations.lean) from 9N who compare the stations learn to use their own station from each
+start. Users who imitate can stay at a wrong station forever.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9o-other-rules-for-several-classes). `[LT11]` §3.5.4.
 
 ---
 

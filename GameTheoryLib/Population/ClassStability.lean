@@ -80,6 +80,13 @@ theorem IsGloballyEvolutionarilyStable.isEvolutionarilyStable
     (h : G.IsGloballyEvolutionarilyStable w p) : G.IsEvolutionarilyStable w p :=
   eventually_nhdsWithin_of_forall h
 
+/-- A state that is stable for all other states is the only equilibrium. -/
+theorem IsGloballyEvolutionarilyStable.eq_of_isNashEquilibrium
+    (h : G.IsGloballyEvolutionarilyStable w p) (hw : ∀ θ, 0 < w θ) {y : ∀ θ, StdSimplex ℝ (A θ)}
+    (hy : G.IsNashEquilibrium y) : y = p := by
+  by_contra hne
+  exact (h y hne).not_ge ((isNashEquilibrium_iff_advantage_le hw).1 hy p)
+
 /-- The advantage in a mixed state is the share of the mutants times the loss of the mutants. -/
 theorem advantage_mix (y : ∀ θ, StdSimplex ℝ (A θ)) {ε : ℝ} (hε : ε ∈ Icc (0 : ℝ) 1) :
     G.advantage w p (fun ψ => mix (p ψ) (y ψ) ε) =

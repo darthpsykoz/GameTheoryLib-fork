@@ -125,6 +125,7 @@ GameTheoryLib/
 │   ├── SchurComplement.lean              block-matrix Schur complements & invertibility
 │   ├── SignalInterpolation.lean          interpolation under independent probability rows
 │   ├── SimplexProjection.lean            nearest law to a vector on a finite set
+│   ├── SimplexFlow.lean                  differential equations on products of simplices
 │   ├── SimplexProduct.lean               simultaneous maximizers on products of simplices
 │   ├── SimplexSlice.lean                 mass-preserving perturbations & affine dimension
 │   ├── SimplexTopology.lean              neighborhoods in the simplex
@@ -584,6 +585,7 @@ GameTheoryLib/
 ├── Population/                         games in large populations
 │   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9E)
 │   ├── ClassReplicator.lean              replicator dynamics with several classes (Phase 9N)
+│   ├── ClassRevision.lean                rules for changing the action with several classes (Phase 9O)
 │   ├── ClassStability.lean               stable states with several classes (Phase 9N)
 │   ├── Classes.lean                      several classes of agents (Phase 9M)
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
@@ -933,13 +935,15 @@ Active module flow:
   Population/{Contractive, Existence, Replicator, Stability} ──► Population/Convergence
   Population/Existence ──► Population/TimeAverage ──► Population/Permanence
   Population/Replicator ──► Population/Revision
-  MathlibExtras/GlobalSolution + Population/Revision ──► Population/RevisionExistence
+  MathlibExtras/{EmpiricalLaw, GlobalSolution} ──► MathlibExtras/SimplexFlow
+  MathlibExtras/SimplexFlow + Population/Revision ──► Population/RevisionExistence
   Population/Revision ──► Population/LongRun
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
   Population/Potential ──► Population/Tolls ──► Population/PriceOfAnarchy
   MathlibExtras/SimplexProduct + Population/Potential ──► Population/Classes
   MathlibExtras/{Dissipation, GlobalSolution, GrowthRate, Tilt} + Population/Classes ──► Population/ClassReplicator
+  MathlibExtras/{Dissipation, SimplexFlow} + Population/ClassReplicator ──► Population/ClassRevision
   Population/ClassReplicator ──► Population/ClassStability
   NormalForm/Replicator + Population/ClassStability ──► Population/Players
   MathlibExtras/{Brouwer, GibbsLaw} + Population/RevisionExistence ──► Population/Logit

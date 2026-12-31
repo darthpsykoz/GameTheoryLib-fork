@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Population.Carrier
 public import GameTheoryLib.Population.ClassReplicator
+public import GameTheoryLib.Population.ClassRevision
 public import GameTheoryLib.Population.ClassStability
 public import GameTheoryLib.Population.Classes
 public import GameTheoryLib.Population.Contractive

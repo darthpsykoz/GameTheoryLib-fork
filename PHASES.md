@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9Z, 9AA | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9Z, 9AA–9AB | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4133,6 +4133,22 @@ Agents can also use mixed strategies. Let there be finitely many types, and let 
   (`StableWithoutBarrier.tendsto_state`). But it does not resist all mutants (`StableWithoutBarrier.not_resistsMutants`). So agents with mixed strategies are necessary for the converse.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9aa-agents-with-mixed-strategies). `[HaSe94]` §5.1.
+
+### 9AB Competition with the whole population
+
+In a *field game*, an agent does not meet one opponent. The payoff of a strategy depends on the strategy of most agents, on the strategy of the mutants, and on the share of the mutants. A strategy can be
+a number or a vector.
+
+- [x] **[Model](GameTheoryLib/Population/PlayingTheField.lean).** Define strict equilibria, evolutionary stability and uniform invasion barriers (`FieldGame`). Strict equilibria are evolutionarily stable.
+  A strategy with a uniform invasion barrier is evolutionarily stable if the payoffs are continuous in the share of the mutants (`FieldGame.HasUniformInvasionBarrier.isEvolutionarilyStable`).
+- [x] **[Test](GameTheoryLib/Population/PlayingTheField.lean).** Let the payoffs be smooth. A strict equilibrium has a uniform invasion barrier if the first or the second derivative of the payoff is
+  negative in all directions (`FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier`).
+- [x] **[Seeds in the wind](GameTheoryLib/Examples/Population/SeedDispersal.lean).** Plants choose how many seeds fly away. The only equilibrium is $1/(2-s)$, where $s$ is the chance of a seed to survive in the
+  wind (`SeedDispersal.isEquilibrium_iff`). It has a uniform invasion barrier (`SeedDispersal.hasUniformInvasionBarrier`).
+- [x] **[A necessary condition](GameTheoryLib/Examples/Population/ShareMatters.lean).** If mutants use the same strategy as the others, then their share must not matter. Without this condition, the test fails
+  (`ShareMatters.not_hasUniformInvasionBarrier`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9ab-competition-with-the-whole-population). `[HaSe94]` §4.
 
 ---
 

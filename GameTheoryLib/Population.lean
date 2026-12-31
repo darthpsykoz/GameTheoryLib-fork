@@ -33,6 +33,7 @@ public import GameTheoryLib.Population.PlayersAverage
 public import GameTheoryLib.Population.PlayersFictitiousPlay
 public import GameTheoryLib.Population.PlayersLogit
 public import GameTheoryLib.Population.PlayersPotential
+public import GameTheoryLib.Population.PlayingTheField
 public import GameTheoryLib.Population.Potential
 public import GameTheoryLib.Population.PriceOfAnarchy
 public import GameTheoryLib.Population.RegularRefinements

@@ -398,6 +398,7 @@ GameTheoryLib/
 │   ├── AgentForm.lean                    the agent form & existence of sequential equilibria
 │   ├── Subgame.lean                      paths, whole information sets, perfect information & pure SPE
 │   ├── BackwardInduction.lean            maximizing plans, continuation payoffs & pure SPE existence
+│   ├── SequentialSubgame.lean            sequential equilibria with perfect information or full reach
 │   ├── Simultaneous.lean                 shared labels within rounds & subgames after joint actions
 │   ├── FeedbackNash.lean                 history trees and the feedback Nash correspondence
 │   ├── ZeroSum.lean                    (umbrella)
@@ -567,6 +568,7 @@ Active module flow:
   ExtensiveForm/{Behavioral, Subgame} ──► ExtensiveForm/Visits
   ExtensiveForm/{Kuhn, Visits} ──► ExtensiveForm/Sequential
   ExtensiveForm/Sequential + NormalForm/Perfect ──► ExtensiveForm/AgentForm
+  ExtensiveForm/{AgentForm, BackwardInduction} ──► ExtensiveForm/SequentialSubgame
   NormalForm/ZeroSum/SaddlePoint + ExtensiveForm/BackwardInduction ──► ExtensiveForm/ZeroSum/SaddlePoint
   Dynamic/FeedbackNash + ExtensiveForm/Simultaneous ──► ExtensiveForm/FeedbackNash
   MathlibExtras/DiscountedStream + MathlibExtras/TrajectoryMeasure ──► MathlibExtras/DiscountedTrajectory

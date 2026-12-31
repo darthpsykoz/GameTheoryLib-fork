@@ -9,6 +9,7 @@ public import GameTheoryLib.ExtensiveForm.Kuhn
 public import GameTheoryLib.ExtensiveForm.NormalForm
 public import GameTheoryLib.ExtensiveForm.PerfectRecall
 public import GameTheoryLib.ExtensiveForm.Sequential
+public import GameTheoryLib.ExtensiveForm.SequentialSubgame
 public import GameTheoryLib.ExtensiveForm.Simultaneous
 public import GameTheoryLib.ExtensiveForm.Subgame
 public import GameTheoryLib.ExtensiveForm.Visits

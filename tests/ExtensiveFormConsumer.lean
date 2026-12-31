@@ -374,4 +374,24 @@ example [Fintype N] (hG : G.PerfectInformation) (hchance : G.tree.HasFullChance)
   ⟨_, (G.isMixedNashEquilibrium_iff _).1 ((h.isBehavioralNashEquilibrium
     (fun i => hG.perfectRecall i) hchance).isMixedNashEquilibrium fun i => hG.perfectRecall i)⟩
 
+-- With perfect information, a sequential equilibrium in pure strategies exists. Here chance moves can
+-- have probability zero.
+example (hG : G.PerfectInformation) (μ : G.BeliefSystem) :
+    ∃ s : G.Profile, IsSequentialEquilibrium (fun i => G.info.toBehavioral (s i)) μ :=
+  let ⟨s, hs⟩ := G.exists_isSubgamePerfect hG
+  ⟨s, hG.isSequentialEquilibrium_toBehavioral_iff.2 hs⟩
+
+-- With perfect information, the beliefs do not matter.
+example (hG : G.PerfectInformation) {b : G.BehavioralProfile} {μ μ' : G.BeliefSystem}
+    (h : IsSequentialEquilibrium b μ) : IsSequentialEquilibrium b μ' :=
+  hG.isSequentialEquilibrium_iff.2 (hG.isSequentialEquilibrium_iff.1 h)
+
+-- A Nash equilibrium that uses all actions is part of a sequential equilibrium.
+example [Finite N] {b : G.BehavioralProfile} (h : IsBehavioralNashEquilibrium b)
+    (hb : ∀ i h a, 0 < (b i h).weights a) (hrecall : ∀ i, G.PerfectRecall i)
+    (hchance : G.tree.HasFullChance) : ∃ μ, IsSequentialEquilibrium b μ :=
+  let ⟨μ, hμ⟩ := exists_isBayesian hb hchance
+  ⟨μ, h.isSequentialEquilibrium hμ hrecall hchance fun i h =>
+    GameTree.visitSum_one_pos hb hchance (G.occurs i h)⟩
+
 end SequentialEquilibria

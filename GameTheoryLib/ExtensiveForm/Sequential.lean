@@ -336,6 +336,25 @@ theorem IsConsistent.isSequentiallyRational_iff (hμ : IsConsistent b μ)
     · rw [BeliefSystem.average, iConvexComb_sub]
       exact sub_nonpos.2 (h i k β)
 
+/-- What a player gains by changing the mixed action at one information set. The gain is the
+probability to reach it times the average gain for Bayesian beliefs. -/
+theorem IsBayesian.behavioralPayoff_update [DecidableEq (G.info.label i)] (hμ : IsBayesian b μ)
+    (hi : G.tree.NoAbsentMindedness i) (h : G.info.label i)
+    (p : MixedStrategy (G.info.action i h)) :
+    G.tree.behavioralPayoff (Function.update b i (Function.update (b i) h p)) i =
+      G.tree.behavioralPayoff b i + (G.tree.visitSum b i h fun _ => 1) *
+        (μ.average i h (fun t => t.oneShotPayoff
+          (Function.update b i (Function.update (b i) h p)) b i) -
+        μ.average i h fun t => t.behavioralPayoff b i) := by
+  let := Fintype.ofFinite (G.info.label i)
+  rw [← sub_eq_iff_eq_add', mul_sub, hμ.mul_average, hμ.mul_average, ← GameTree.visitSum_sub,
+    ← GameTree.visitSum_update_self hi b p, GameTree.behavioralPayoff_update_sub]
+  refine Finset.sum_eq_single h (fun g _ hg => ?_) fun h' => absurd (Finset.mem_univ h) h'
+  rw [GameTree.visitSum_congr (F' := fun _ => 0 * 0) fun next => ?_, GameTree.visitSum_const_mul,
+    zero_mul]
+  simp only [GameTree.oneShotPayoff, GameTree.behavioralPayoff, Function.update_self,
+    Function.update_of_ne hg, sub_self, zero_mul]
+
 /-- With perfect recall, a consistent assessment in which nobody can gain with one move is a Nash
 equilibrium. -/
 theorem IsConsistent.isBehavioralNashEquilibrium (hμ : IsConsistent b μ)

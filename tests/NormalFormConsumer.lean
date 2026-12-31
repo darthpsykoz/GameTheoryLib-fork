@@ -792,6 +792,20 @@ example {H : A → ℝ} {V : ℝ → ℝ} (h : P.IsSecondBest a pay)
   exact le_antisymm (h.pay_le hU hV hmono one_pos hW' hs ht fun b => by rw [hst, hst])
     (h.pay_le hU hV hmono one_pos hW' ht hs fun b => by rw [hst, hst])
 
+-- With only two outputs, the marginal effects of all efforts are multiples of each other.
+example {N : Type*} {d : N → Bool → ℝ} (h : ∀ i, ∑ s, d i s = 0) :
+    ¬ Partnership.HaveDifferentEffects d := by
+  rintro ⟨i, j, s, t, hst⟩
+  have hi := h i
+  have hj := h j
+  rw [Fintype.sum_bool] at hi hj
+  refine hst ?_
+  cases s <;> cases t
+  · rfl
+  · linear_combination d j true * hi - d i true * hj
+  · linear_combination d i true * hj - d j true * hi
+  · rfl
+
 end HiddenActions
 
 section SinglePeaked

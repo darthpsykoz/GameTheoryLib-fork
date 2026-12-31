@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1L | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2V | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2W | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5U | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -935,6 +935,22 @@ The setting is that of 2T. The principal is neutral to risk, and the agent does 
 more probable, but the best contract pays more for the output in the middle than for the highest one.
 
 **Plan & Read.** [Implementation plan](plans/2V.md). `[DR94]` §3.
+
+### 2W Shares that work
+
+The partners of 2T share the output. There, all efforts have the same effect, and no shares of the whole output work.
+
+- [x] **Different effects.** Partners can choose [balanced shares](GameTheoryLib/NormalForm/PartnershipShares.lean) with any marginal payments if and
+  only if each effort has an effect, and two partners have different effects (`forall_exists_share_iff`).
+- [x] **An equilibrium.** Let the probabilities of the outputs be linear in the effort of each partner. If two partners have different effects, then
+  some way to share the whole output makes efficient efforts an equilibrium (`IsEfficient.exists_isNashEquilibrium`).
+- [x] **Two partners and three outputs.** The probabilities do not have to be linear if the ratios of the marginal probabilities move in the right
+  directions (`IsEfficient.exists_isNashEquilibrium_of_ratio`).
+
+**Example.** One sender works for the basic layer of a [video](GameTheoryLib/Examples/NormalForm/LayeredVideo.lean), and another one for the
+additional layer. If each of them gets the value of the own layer, then the efficient efforts are an equilibrium. With equal shares, they are not.
+
+**Plan & Read.** [Implementation plan](plans/2W.md). `[DR94]` §5.1.
 
 ---
 

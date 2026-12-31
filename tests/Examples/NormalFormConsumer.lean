@@ -438,6 +438,18 @@ example : ¬ ∀ s : Fin 3 → ℝ, (∀ i, 0 ≤ s i) →
 
 end InterferingLinks
 
+section LayeredVideo
+
+open LayeredVideo
+
+-- The theorem also gives shares, without a formula for them.
+example : ∃ q, senders.IsBalanced q ∧ (senders.game q).toStrategicGame.IsNashEquilibrium
+    (same (x := 1 / 2) (by norm_num)) := by
+  refine isEfficient_half.exists_isNashEquilibrium (fun i x _ s => ?_) haveDifferentEffects
+  fin_cases i <;> fin_cases s <;> simp [senders, same, effect] <;> ring
+
+end LayeredVideo
+
 section LuckyOutput
 
 open LuckyOutput

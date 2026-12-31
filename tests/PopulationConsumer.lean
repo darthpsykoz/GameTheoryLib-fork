@@ -1,5 +1,6 @@
 import GameTheoryLib.Population
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 open Convexity GameTheoryLib GameTheoryLib.PopulationGame Filter
@@ -155,5 +156,27 @@ example [Fintype A] {u : A → A → ℝ} {K : ℝ} (hK : ∀ a b, |u a b| ≤ K
   obtain ⟨x, hx, rfl⟩ := (isLipschitz_matching hK).exists_isRevisionPath_comparisonRule le_rfl y
   obtain ⟨z, -, hz⟩ := isCompact_univ.exists_mapClusterPt (f := atTop) (u := x) (by simp)
   exact ⟨x, hx, rfl, z, hz, hu.isNashEquilibrium_of_comparisonRule hx hz⟩
+
+-- With continuous payoffs and little noise, a population of logit users can rest at a state where
+-- nobody gains more than `ε`.
+example [Fintype A] [Nonempty A] {G : PopulationGame A} (hG : ∀ a, Continuous fun x => G.payoff x a)
+    {ε : ℝ} (hε : 0 < ε) : ∃ η > 0, ∃ x, (∀ a, drift (G.logitRule η) x a = 0) ∧
+      ∀ y, G.groupPayoff y x ≤ G.groupPayoff x x + ε := by
+  have hn : 0 ≤ Real.log (Fintype.card A) := Real.log_natCast_nonneg _
+  have hη : 0 < ε / (1 + Real.log (Fintype.card A)) := by positivity
+  obtain ⟨x, hx⟩ := exists_logit_eq hG (ε / (1 + Real.log (Fintype.card A)))
+  refine ⟨_, hη, x, drift_logitRule_eq_zero_iff.2 hx, fun y => ?_⟩
+  refine (groupPayoff_le_of_logit_eq hη hx y).trans (add_le_add_right ?_ _)
+  rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+  nlinarith
+
+-- In a contractive game, two paths of the logit rule come together.
+example [Fintype A] [Nonempty A] {u : A → A → ℝ} (h : (matching u).IsContractive)
+    {x y : ℝ → StdSimplex ℝ A} (hx : IsRevisionPath ((matching u).logitRule 2) x)
+    (hy : IsRevisionPath ((matching u).logitRule 2) y) (a : A) :
+    Tendsto (fun t => (x t).weights a - (y t).weights a) atTop (𝓝 0) := by
+  obtain ⟨z, -, hz⟩ := h.exists_forall_tendsto_logitRule two_pos
+  have hc := (StdSimplex.continuous_weights_apply ℝ a).tendsto z
+  simpa using (hc.comp (hz x hx)).sub (hc.comp (hz y hy))
 
 end Revision

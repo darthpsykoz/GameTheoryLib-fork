@@ -568,6 +568,8 @@ GameTheoryLib/
 │   ├── Dominance.lean                    dominated actions & iterated elimination
 │   ├── Equilibrium.lean                  existence of Nash equilibria for continuous payoffs
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
+│   ├── Logit.lean                        the logit rule, rest points as almost equilibria (Phase 9I)
+│   ├── LogitLearning.lean                the logit rule in potential & contractive games (Phase 9I)
 │   ├── LongRun.lean                      functions that increase along a path (Phase 9H)
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
@@ -892,6 +894,8 @@ Active module flow:
   Population/Revision ──► Population/LongRun
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
+  MathlibExtras/Brouwer + Population/RevisionExistence ──► Population/Logit
+  Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles
 ```

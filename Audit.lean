@@ -53,7 +53,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_affine
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_eq
 
--- Phase 1 · Zero-sum games (1A–1C, 1G–1J)
+-- Phase 1 · Zero-sum games (1A–1C, 1G–1K)
 #print axioms GameTheoryLib.ZeroSumGame.IsSaddlePoint.interchange
 #print axioms GameTheoryLib.ZeroSumGame.lowerValue_eq_upperValue_iff
 #print axioms GameTheoryLib.ZeroSumGame.minimizes_expectedCost_iff
@@ -71,6 +71,14 @@ run_cmd do
 #print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.mul_sum_adjugate
 #print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.det_ne_zero
 #print axioms GameTheoryLib.MatrixGame.IsValue.pos_iff_forall_exists_mulVec_eq
+#print axioms GameTheoryLib.MatrixGame.mem_usefulColumns_iff
+#print axioms GameTheoryLib.MatrixGame.mem_usefulRows_iff
+#print axioms GameTheoryLib.MatrixGame.IsValue.exists_isOptimalColumn_pos
+#print axioms GameTheoryLib.MatrixGame.IsValue.ncard_add_finrank_eq
+#print axioms GameTheoryLib.MatrixGame.finrank_span_eq_one_iff
+#print axioms GameTheoryLib.MatrixGame.IsValue.ncard_usefulColumns_le
+#print axioms GameTheoryLib.MatrixGame.IsValue.unique_column_iff_unique_row
+#print axioms GameTheoryLib.MatrixGame.IsValue.ncard_eq_of_unique
 #print axioms GameTheoryLib.ZeroSumGame.exists_mixture_lt
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixture
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures
@@ -1197,6 +1205,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PotentialClasses.indifference_not_isOrdinalPotentialGame
 #print axioms GameTheoryLib.Examples.NightRound.best_round
 #print axioms GameTheoryLib.Examples.InterferingLinks.forall_exists_powers_iff
+#print axioms GameTheoryLib.Examples.ChannelHopping.isOptimalColumn_iff
+#print axioms GameTheoryLib.Examples.ChannelHopping.finrank_span
 #print axioms GameTheoryLib.Examples.OneAntenna.exists_place
 #print axioms GameTheoryLib.Examples.AntennaArray.average_jammer
 #print axioms GameTheoryLib.Examples.AntennaArray.average_receiver

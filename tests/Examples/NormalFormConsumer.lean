@@ -23,6 +23,21 @@ example (u : Circle) :
 
 end AntennaArray
 
+section ChannelHopping
+
+open ChannelHopping MatrixGame
+
+-- Splitting the power is as good as choosing a channel at random.
+example : IsOptimalColumn arrives (1 / 2) ![0, 0, 1] ∧
+    IsOptimalColumn arrives (1 / 2) ![1 / 2, 1 / 2, 0] := by
+  constructor <;> refine isOptimalColumn_iff.2 ⟨fun w => ?_, ?_, rfl⟩
+  · fin_cases w <;> norm_num
+  · norm_num [Fin.sum_univ_three]
+  · fin_cases w <;> norm_num
+  · norm_num [Fin.sum_univ_three]
+
+end ChannelHopping
+
 section AverageVote
 
 open AverageVote

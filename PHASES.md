@@ -13,7 +13,7 @@ proved results.
 | Milestone / Phase | Subphases | Main question | Target pillar(s) |
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
-| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1J | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
+| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1K | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2T | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
@@ -228,6 +228,21 @@ direction. If all directions are possible, then both choose between $m + 1$ dire
 then $2 m + 1$ directions are enough for each of them.
 
 **Plan & Read.** [Implementation plan](plans/1J.md). `[Rag94]`, page 755.
+
+### 1K How many optimal mixtures there are
+
+- [x] **Useful actions.** An action is [useful](GameTheoryLib/NormalForm/ZeroSum/OptimalDimension.lean) if some optimal mixture uses it. This holds if
+  and only if the action gives the value against each optimal mixture of the other player (`mem_usefulColumns_iff`, `mem_usefulRows_iff`).
+- [x] **Dimension theorem.** The number of useful actions minus the dimension of the span of the optimal mixtures is the same for both players
+  (`IsValue.ncard_add_finrank_eq`).
+- [x] **Unique optimal mixtures.** If both players have only one optimal mixture, then these use the same number of actions
+  (`IsValue.ncard_eq_of_unique`). If both players have the same number of useful actions, then uniqueness for one player gives uniqueness for the
+  other one (`IsValue.unique_column_iff_unique_row`).
+
+**Example.** A jammer blocks one of two channels. The transmitter chooses [a channel, or splits the power](GameTheoryLib/Examples/NormalForm/ChannelHopping.lean)
+between both. The optimal mixture of the jammer is unique, and the transmitter has many of them.
+
+**Plan & Read.** [Implementation plan](plans/1K.md). `[Rag94]`, pages 740–741 and 746.
 
 ---
 

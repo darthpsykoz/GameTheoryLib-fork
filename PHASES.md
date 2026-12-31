@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8O | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8P | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2279,6 +2279,22 @@ balanced. So Scarf's condition is not necessary.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8o-games-without-transferable-utility). `[Kann92]` §§5 and 7 (historical:
 `[Sca67]`, `[Sha73]`).
+
+### 8P New players in assignment games
+
+- [x] **Compare two markets.** A [new buyer](GameTheoryLib/Coalitional/AssignmentEntrants.lean) comes to an
+  [assignment game](#8n-assignment-games). Take one payoff from each core. The larger payoffs for the sellers with the smaller
+  payoffs for the buyers are in the new core, and the other choices are in the old core (`sellerJoin_mem_core_and`).
+- [x] **Compare the best outcomes.** The lowest and the highest payoff of each seller cannot go down, and those of the old buyers
+  cannot go up (`compare_new`). With a new seller, the roles are the other way around (`compare_new_seller`).
+- [x] **Compare all stable outcomes.** The partner of the new buyer cannot lose, the old partner of this seller cannot gain, and
+  so on (`IsAffected.compare`). For these players, the best payoff in one market is the worst one in the other market
+  (`IsAffected.eq`).
+
+**Example.** A [new family](GameTheoryLib/Examples/Coalitional/NewFamily.lean) gets a house whose price was at most $3$. Now it
+is at least $3$. The price of another house can fall.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8p-new-players-in-assignment-games). `[RS92]` §4.3 (historical: `[Mo88]`).
 
 ---
 

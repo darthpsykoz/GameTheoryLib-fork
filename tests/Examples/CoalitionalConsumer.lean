@@ -111,6 +111,18 @@ example : ¬ NashAxioms.game.IsEfficient NashAxioms.game.disagreement :=
 
 end NashAxioms
 
+section NewFamily
+
+open Assignment
+
+-- The second house costs at most `3` before the new family comes, and at least `3` afterwards.
+example {p p' : Fin 3 → ℝ} (h : IsCompetitive (withoutNew NewFamily.value) NewFamily.before p)
+    (h' : IsCompetitive NewFamily.value NewFamily.after p') : p 1 ≤ 3 ∧ 3 ≤ p' 1 :=
+  ⟨by simpa using (NewFamily.price_mem_Icc h h').1.2 1,
+    by simpa using (NewFamily.price_mem_Icc h h').2.1 1⟩
+
+end NewFamily
+
 section PairGame
 
 -- The majority game is the case in which every pair obtains everything.

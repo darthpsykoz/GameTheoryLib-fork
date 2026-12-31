@@ -8,6 +8,7 @@ public import GameTheoryLib.Examples.Coalitional.Investment
 public import GameTheoryLib.Examples.Coalitional.LimitedGain
 public import GameTheoryLib.Examples.Coalitional.Majority
 public import GameTheoryLib.Examples.Coalitional.NashAxioms
+public import GameTheoryLib.Examples.Coalitional.NewFamily
 public import GameTheoryLib.Examples.Coalitional.PairGame
 public import GameTheoryLib.Examples.Coalitional.RicherOffer
 public import GameTheoryLib.Examples.Coalitional.SquareGame

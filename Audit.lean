@@ -637,7 +637,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8O)
+-- Phase 8 · Coalitional games (8A–8P)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -711,6 +711,12 @@ run_cmd do
 #print axioms GameTheoryLib.CoalitionalGame.isBalanced_toNTUGame_iff
 #print axioms GameTheoryLib.ExchangeEconomy.isBalanced_game
 #print axioms GameTheoryLib.ExchangeEconomy.exists_stable_allocation
+#print axioms GameTheoryLib.Assignment.sellerJoin_mem_core_and
+#print axioms GameTheoryLib.Assignment.IsBuyerOptimal.compare_new
+#print axioms GameTheoryLib.Assignment.IsSellerOptimal.compare_new
+#print axioms GameTheoryLib.Assignment.IsBuyerOptimal.compare_new_seller
+#print axioms GameTheoryLib.Assignment.IsAffected.compare
+#print axioms GameTheoryLib.Assignment.IsAffected.eq
 #print axioms GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover
 #print axioms GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le
 #print axioms GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff
@@ -1219,6 +1225,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ThreeHouses.isBuyerOptimal_low
 #print axioms GameTheoryLib.Examples.FixedShares.core_game
 #print axioms GameTheoryLib.Examples.FixedShares.not_isBalanced_game
+#print axioms GameTheoryLib.Examples.NewFamily.price_mem_Icc
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq
 #print axioms GameTheoryLib.Examples.GloveMarket.pairsLose_core_nonempty_and_not_isTotallyBalanced
 #print axioms GameTheoryLib.Examples.TwoCelebrities.coreFor_eq_empty

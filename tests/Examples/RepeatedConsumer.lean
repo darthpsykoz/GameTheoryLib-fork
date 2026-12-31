@@ -37,6 +37,13 @@ example {y : ℝ → game.mixedExtension.Profile} (hy : game.IsReplicatorPath y)
   exact ((Convexity.StdSimplex.continuous_weights_apply ℝ c).tendsto _).comp
     (((continuous_apply i).tendsto _).comp (tendsto_averageStrategy hy h₀))
 
+-- Fictitious play in continuous time has a path from each start, and it always ends at the center.
+example (p : game.mixedExtension.Profile) :
+    ∃ x, game.toClassGame.IsFictitiousPlayPath x ∧ x 1 = p ∧ Tendsto x atTop (nhds center) := by
+  have (i : Fin 2) : Finite (game.strategy i) := Finite.of_fintype _
+  obtain ⟨x, hx, hx₁⟩ := StrategicGame.exists_isFictitiousPlayPath_toClassGame p
+  exact ⟨x, hx, hx₁, tendsto_fictitiousPlay hx⟩
+
 end CirclingPennies
 
 section CoordinationPlay

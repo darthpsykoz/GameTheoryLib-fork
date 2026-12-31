@@ -1,4 +1,5 @@
 import GameTheoryLib.ExtensiveForm
+import GameTheoryLib.Repeated.Discounted.MixedMinmax
 
 open GameTheoryLib GameTheoryLib.MathlibExtras Convexity
 
@@ -395,3 +396,37 @@ example [Finite N] {b : G.BehavioralProfile} (h : IsBehavioralNashEquilibrium b)
     GameTree.visitSum_one_pos hb hchance (G.occurs i h)⟩
 
 end SequentialEquilibria
+
+section AddedInformation
+
+open ExtensiveGame
+
+variable {N : Type} [Fintype N] [DecidableEq N] {G : ExtensiveGame N} {D : G.Splitting} {i : N}
+
+-- What a player can guarantee without the new information, they can guarantee with it.
+example (h : D.OnlyFor i) {c : ℝ} (hc : c ≤ G.toNormalForm.mixedMaxmin i) :
+    c ≤ D.game.toNormalForm.mixedMaxmin i :=
+  hc.trans h.mixedMaxmin_le
+
+-- The minmax is the one that repeated games use for punishments.
+example (h : D.OnlyFor i) : G.toNormalForm.mixedMinmax i ≤ D.game.toNormalForm.mixedMinmax i :=
+  h.mixedMinmax_le
+
+-- New information for the other player does not help in a two-player zero-sum game.
+example {j : N} (h : D.OnlyFor j) (hij : ∀ k, k = j ∨ k = i)
+    (hz : ∀ s, G.toNormalForm.payoff s j + G.toNormalForm.payoff s i = 0)
+    (hz' : ∀ s, D.game.toNormalForm.payoff s j + D.game.toNormalForm.payoff s i = 0)
+    {μ : G.toNormalForm.mixedExtension.Profile}
+    {μ' : D.game.toNormalForm.mixedExtension.Profile}
+    (hμ : G.toNormalForm.mixedExtension.IsNashEquilibrium μ)
+    (hμ' : D.game.toNormalForm.mixedExtension.IsNashEquilibrium μ') :
+    D.game.toNormalForm.expectedPayoff μ' i ≤ G.toNormalForm.expectedPayoff μ i := by
+  have key (S : StrategicGame N ℝ) (hS : ∀ s, S.payoff s j + S.payoff s i = 0)
+      (ν : S.mixedExtension.Profile) : S.expectedPayoff ν i = -S.expectedPayoff ν j := by
+    rw [StrategicGame.expectedPayoff, StrategicGame.expectedPayoff, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun s _ => by
+      rw [← mul_neg, eq_neg_of_add_eq_zero_right (hS s)]
+  rw [key _ hz, key _ hz', neg_le_neg_iff]
+  exact h.givesMoreStrategies.expectedPayoff_le_of_zeroSum hij hz hμ hμ'
+
+end AddedInformation

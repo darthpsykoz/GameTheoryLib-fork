@@ -13,6 +13,7 @@ public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
 public import GameTheoryLib.NormalForm.Improvement
 public import GameTheoryLib.NormalForm.MixedStrategy
+public import GameTheoryLib.NormalForm.MoreStrategies
 public import GameTheoryLib.NormalForm.Pareto
 public import GameTheoryLib.NormalForm.Perfect
 public import GameTheoryLib.NormalForm.Potential

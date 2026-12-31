@@ -145,6 +145,7 @@ GameTheoryLib/
 │   ├── EquilibriumManifold.lean          all pairs of a game & an equilibrium (Kohlberg–Mertens)
 │   ├── Existence.lean                    Nash equilibria of concave games & finite games
 │   ├── Improvement.lean                  Improves, maximal paths, existence & Nash ↔ no improvement
+│   ├── MoreStrategies.lean               maxmin & minmax with more strategies for one player
 │   ├── Pareto.lean                       Pareto dominance, existence & payoff-sum maximizers
 │   ├── Perfect.lean                      perturbed games & existence of perfect equilibria
 │   ├── Rationalizable.lean               rationalizable strategies & dominance by mixed strategies
@@ -406,6 +407,7 @@ GameTheoryLib/
 │   ├── Kuhn.lean                         realization equivalence & Kuhn's theorem
 │   ├── Visits.lean                       probabilities of nodes & the value of a deviation
 │   ├── Sequential.lean                   beliefs, consistency & sequential equilibria
+│   ├── AddedInformation.lean             splitting information sets & the value of information
 │   ├── AgentForm.lean                    the agent form & existence of sequential equilibria
 │   ├── Subgame.lean                      paths, whole information sets, perfect information & pure SPE
 │   ├── BackwardInduction.lean            maximizing plans, continuation payoffs & pure SPE existence
@@ -578,6 +580,8 @@ Active module flow:
   Information/Experiments/Blackwell + Information/Communication/Persuasion ──► Information/Communication/CheapTalk
   NormalForm/MixedStrategy + ExtensiveForm/Basic ──► ExtensiveForm/NormalForm
   ExtensiveForm/NormalForm ──► ExtensiveForm/Behavioral ──► ExtensiveForm/Kuhn
+  NormalForm/MixedStrategy ──► NormalForm/MoreStrategies
+  ExtensiveForm/NormalForm + NormalForm/MoreStrategies ──► ExtensiveForm/AddedInformation
   ExtensiveForm/Basic ──► ExtensiveForm/PerfectRecall ──► ExtensiveForm/Kuhn
   ExtensiveForm/{NormalForm, PerfectRecall} ──► ExtensiveForm/Subgame
   ExtensiveForm/Subgame ──► ExtensiveForm/{BackwardInduction, Simultaneous}

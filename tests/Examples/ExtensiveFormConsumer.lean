@@ -135,3 +135,20 @@ example : (∃ μ : TwoButtons.game.BeliefSystem, IsSequentialEquilibrium
     fun _ => TwoButtons.not_isPerfectEquilibrium⟩
 
 end UnpressedButtons
+
+section UnwelcomeInformation
+
+open ExtensiveGame UnwelcomeInformation
+
+-- In every equilibrium, the seeker gets less after the new information.
+example {μ : game.MixedProfile} {μ' : informed.game.MixedProfile}
+    (h : game.IsMixedNashEquilibrium μ) (h' : informed.game.IsMixedNashEquilibrium μ') :
+    informed.game.toNormalForm.expectedPayoff μ' .row < game.toNormalForm.expectedPayoff μ .row := by
+  rw [expectedPayoff_eq_five h, expectedPayoff_informed_eq_one h']
+  norm_num
+
+-- But the seeker can still guarantee at least as much as before.
+example : game.toNormalForm.mixedMaxmin .row ≤ informed.game.toNormalForm.mixedMaxmin .row :=
+  onlyFor_informed.mixedMaxmin_le
+
+end UnwelcomeInformation

@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.ExtensiveForm.AddedInformation
 public import GameTheoryLib.ExtensiveForm.AgentForm
 public import GameTheoryLib.ExtensiveForm.BackwardInduction
 public import GameTheoryLib.ExtensiveForm.Basic

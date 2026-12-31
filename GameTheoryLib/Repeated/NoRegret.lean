@@ -8,6 +8,7 @@ public import GameTheoryLib.Repeated.NoRegret.EntropicHedge
 public import GameTheoryLib.Repeated.NoRegret.Hedge
 public import GameTheoryLib.Repeated.NoRegret.Inertia
 public import GameTheoryLib.Repeated.NoRegret.PriceOfAnarchy
+public import GameTheoryLib.Repeated.NoRegret.RationalizablePlay
 public import GameTheoryLib.Repeated.NoRegret.RegretMatching
 public import GameTheoryLib.Repeated.NoRegret.ZeroSum
 

@@ -452,6 +452,15 @@ example [∀ i, Nonempty (G.strategy i)] {μ B : N → ℝ} (hB : ∀ i s b, |G.
   choose σ hσ using fun i => exists_isInertialMatching (hB i) (hμ₀ i) (hμ i).le
   exact ⟨σ, ae_tendsto_infDist_of_isInertialMatching hB hμ hσ⟩
 
+-- In a dominance solvable game, vanishing switching regrets lead to the only equilibrium.
+example [Fintype G.Profile] {z : G.Profile} {x : ℕ → G.Profile}
+    (hz₀ : ∀ i n, G.Survives n i (z i))
+    (hz : ∀ s : G.Profile, (∀ i n, G.Survives n i (s i)) → s = z)
+    (hx : Tendsto (fun n => Metric.infDist ((G.empiricalPlay x n).weights : G.Profile → ℝ)
+      G.correlatedWeights) atTop (𝓝 0)) :
+    Tendsto (fun n => (G.empiricalPlay x n).weights z) atTop (𝓝 1) :=
+  tendsto_empiricalPlay_of_subset (correlatedRationalizable_subset_of_survives hz hz₀) hx
+
 end RegretMatching
 
 section PriceOfAnarchy

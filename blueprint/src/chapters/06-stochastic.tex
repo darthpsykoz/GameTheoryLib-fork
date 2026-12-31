@@ -1438,6 +1438,25 @@ Let $B_i$ bound the gains $|u_i\dev{s}{i}{b} - u_i(s)|$ of player $i$.
   are equal. Then use Theorem~\ref{thm:regret-inertia} with $B_i = 1$.
 \end{proof}
 
+\begin{theorem}[Regret matching and rationalizable actions]
+  \label{thm:regret-rationalizable}
+  \lean{GameTheoryLib.StrategicGame.tendsto_empiricalPlay_zero, GameTheoryLib.StrategicGame.tendsto_share_not_rationalizable, GameTheoryLib.StrategicGame.tendsto_empiricalPlay_of_subset, GameTheoryLib.StrategicGame.ae_tendsto_empiricalPlay_of_isInertialMatching}
+  \leanok
+  \uses{thm:regret-correlated, def:regret-matching, def:rationalizable}
+  Take a finite game, and call an action rationalizable if it is rationalizable by correlated beliefs.
+  \begin{enumerate}
+    \item If the empirical law of play converges to the set of correlated equilibria, then the share of the rounds in which a player uses an action that is not rationalizable tends to zero.
+    \item If each player has at most one rationalizable action, then in this case the frequency of the profile of these actions tends to one.
+    \item If all players use regret matching with inertia as in Theorem~\ref{thm:regret-inertia}, and each player has at most one rationalizable action, then almost surely the frequency of the profile of these actions tends to one.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:correlated-rationalizable, thm:regret-inertia}
+  By Theorem~\ref{thm:correlated-rationalizable}, a profile with an action that is not rationalizable has the probability zero in each correlated equilibrium. So its frequency is at most the distance of the empirical law to the set of correlated equilibria. There are finitely many profiles. The last part follows from Theorem~\ref{thm:regret-inertia}.
+\end{proof}
+
 \section{Regularized learning in games}
 
 Let $K$ be a convex subset of a real inner product space, in most cases the
@@ -1961,6 +1980,20 @@ feasible set of a game with continuous actions. All feedback is exact.
   \leanok
   \uses{thm:fictitious-play-rationalizable}
   The gain from more power grows with the power of the other link. The equilibria follow by a check of all pairs. Now use Theorem~\ref{thm:fictitious-play-rationalizable}.
+\end{proof}
+
+\begin{proposition}[Regret matching for two links]
+  \label{prop:power-steps-regret}
+  \lean{GameTheoryLib.Examples.PowerSteps.correlatedRationalizable_subset, GameTheoryLib.Examples.PowerSteps.isCorrelatedEquilibrium_iff, GameTheoryLib.Examples.PowerSteps.ae_tendsto_empiricalPlay}
+  \leanok
+  \uses{prop:power-steps, thm:regret-correlated, def:regret-matching, def:rationalizable, def:cmop-ce}
+  In the game of Proposition~\ref{prop:power-steps}, the power $4$ is the only action that is rationalizable by correlated beliefs. The only correlated equilibrium gives the probability one to $(4, 4)$. If both links use regret matching with inertia and $\mu_i = 1600$, then almost surely the frequency of $(4, 4)$ tends to one.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:power-steps, thm:supermodular-rationalizable, thm:correlated-rationalizable, thm:regret-rationalizable}
+  Use Theorems~\ref{thm:supermodular-rationalizable}, \ref{thm:correlated-rationalizable} and~\ref{thm:regret-rationalizable}. Each gain is at most $225$.
 \end{proof}
 
 \begin{theorem}[Miyasawa's theorem for $2\times 2$ games with the diagonal property]

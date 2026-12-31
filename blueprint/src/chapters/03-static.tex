@@ -2657,6 +2657,25 @@ Selten~\cite{Selten1975}. We follow~\cite[\S\S5.4, 5.8 and 7.3]{MaschlerSolanZam
   Let $x_i$ be the supremum of the rationalizable actions, and let $b_i$ be the greatest best response to $x$. If $a$ is a best reply to a belief on profiles below $x$, then $a \vee b_i$ is a best response to $x$, so $a \le b_i$. So $x_i \le b_i$ for all $i$. The greatest equilibrium is above each profile with this property. The lower bound is similar.
 \end{proof}
 
+\begin{theorem}[Correlated equilibria and rationalizable actions]
+  \label{thm:correlated-rationalizable}
+  \lean{GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium.mem_correlatedRationalizable, GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium.eq_single, GameTheoryLib.StrategicGame.isCorrelatedEquilibrium_iff_eq_single, GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_isCorrelatedEquilibrium_iff, GameTheoryLib.StrategicGame.IsSupermodular.exists_isNashEquilibrium_bounds_correlated, GameTheoryLib.StrategicGame.IsSupermodular.isCorrelatedEquilibrium_iff_eq_single}
+  \leanok
+  \uses{def:rationalizable, def:cmop-ce, def:dominance-solvable, def:supermodular, def:nash-eq}
+  \begin{enumerate}
+    \item If a profile has a positive probability in a correlated equilibrium, then all its actions are correlated rationalizable.
+    \item In a finite game, let each player have at most one correlated rationalizable action, and let $z$ be the profile of these actions. Then the law with the probability one at $z$ is the only correlated equilibrium.
+    \item In a finite game, if only one profile survives the iterated elimination of strictly dominated actions, then it is a Nash equilibrium, and the law with the probability one at this profile is the only correlated equilibrium.
+    \item In a supermodular game as in Theorem~\ref{thm:supermodular-rationalizable}, all profiles with a positive probability in a correlated equilibrium lie between two pure equilibria. If there is only one pure equilibrium, then the law with the probability one at this profile is the only correlated equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:rationalizable, thm:supermodular-rationalizable, prop:cmop-departure, thm:nash-existence, thm:dominance-unique-nash}
+  After the recommendation of an action, the player has a belief, which is the conditional law. The action is a best reply to it, and the belief only uses actions with a positive probability. So these sets of actions satisfy the condition for the correlated rationalizable actions. The other parts follow from this and from the existence of an equilibrium.
+\end{proof}
+
 \begin{proposition}[Correlated opponents]
   \label{prop:correlated-opponents}
   \lean{GameTheoryLib.Examples.CorrelatedOpponents.same_mem_correlatedRationalizable, GameTheoryLib.Examples.CorrelatedOpponents.same_notMem_rationalizable}

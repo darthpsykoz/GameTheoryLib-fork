@@ -589,6 +589,17 @@ example : ∃ s, s 0 = (fun _ => (7 : Fin 8) : game.Profile) ∧ game.IsFictitio
   obtain ⟨T, hT⟩ := exists_forall_eq
   exact ⟨s, h₀, hs, T, fun t ht i => congrFun (hT s hs t ht) i⟩
 
+-- Both links can use regret matching. Then they use the power `4` in almost all rounds.
+example : ∃ σ : ∀ i, game.PlayStrategy i, ∀ᵐ x ∂game.playLaw σ,
+    Filter.Tendsto (fun n => (game.empiricalPlay x n).weights middle) Filter.atTop (nhds 1) := by
+  have h (i : Fin 2) : ∃ σ, game.IsInertialMatching i 1600 σ := by
+    have : Nonempty (game.strategy i) := ⟨(0 : Fin 8)⟩
+    refine exists_isInertialMatching (abs_gain_le i) (by norm_num) ?_
+    change ((Fintype.card (Fin 8) : ℝ) - 1) * 225 ≤ 1600
+    norm_num
+  choose σ hσ using h
+  exact ⟨σ, ae_tendsto_empiricalPlay hσ⟩
+
 end PowerSteps
 
 section PrisonersDilemma

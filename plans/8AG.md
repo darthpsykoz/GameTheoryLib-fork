@@ -9,4 +9,6 @@ Follow `[Lin94]`, §4.3, Theorem 4.6 (pages 1381–1382).
 4. **The average.** Use $x-1\ge\log x$. The constant is $`p\log(1/p)`$. This counts only the change in the direction of one answer.
 5. The theorem is for each $p$. In the source, $p$ is bounded away from zero and one.
 
-Not covered: the second part of Theorem 4.6 (a game in which no small group has a large influence), the baton-passing game (Example 4.6), the reduction of general games to the standard form, and votes at the same time as a special case.
+Not covered: the second part of Theorem 4.6 (a game in which no small group has a large influence), the reduction of general games to the standard form, and votes at the same time as a special case.
+
+The baton-passing game (Example 4.6) and the equality game (Example 4.7) are in [8AM](8AM.md).

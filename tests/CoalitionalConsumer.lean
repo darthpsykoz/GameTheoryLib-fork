@@ -770,6 +770,21 @@ example {β : ℕ → ℝ}
 
 end Weights
 
+section BatonGame
+
+open GameTheoryLib.Coalitional
+
+-- Two of five players work together, and another player starts. Their chance is `3 / 4`.
+example : BatonGame.chance 2 2 = 3 / 4 := by
+  norm_num [BatonGame.chance]
+
+-- If a group cannot win with more than the probability `1 / 2`, then a smaller one cannot either.
+example {s t t' : ℕ} (h : t' ≤ t) (hs : BatonGame.chance s t ≤ 1 / 2) :
+    BatonGame.chance s t' ≤ 1 / 2 :=
+  (BatonGame.chance_mono s h).trans hs
+
+end BatonGame
+
 section CoinFlipping
 
 open GameTheoryLib.Coalitional
@@ -803,6 +818,23 @@ example (T : Finset (Voter 2)) (hT : T.card = 2) : influence (iteratedMajority 2
   exact h
 
 end Committees
+
+section EqualityGame
+
+open GameTheoryLib.Coalitional
+
+-- With numbers from a set with 100 elements, a cheating second player succeeds for at most ten.
+example (reply : Fin 10 → Fin 10 × Fin 10) :
+    Finset.card {x : Fin 10 × Fin 10 | reply x.1 = x} ≤ 10 := by
+  simpa using EqualityGame.card_second_cheats_le reply
+
+-- If yes has the probability `1 / 4`, then one of the two players can raise it to `1 / 2`.
+example (G : CoinGame (Fin 2)) (h : G.best ∅ true = 1 / 4) : ∃ i, 1 / 2 ≤ G.best {i} true := by
+  obtain ⟨i, hi⟩ := CoinGame.exists_sqrt_le_best true G
+  refine ⟨i, le_trans (le_of_eq ?_) hi⟩
+  rw [h, show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
+end EqualityGame
 
 section Influence
 

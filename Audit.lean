@@ -1091,7 +1091,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8Z, 8AA–8AL)
+-- Phase 8 · Coalitional games (8A–8Z, 8AA–8AM)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -2277,6 +2277,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OddPlayer.weakEpsilonCore_nonempty_iff
 #print axioms GameTheoryLib.Examples.OddPlayer.core_eq_empty
 #print axioms GameTheoryLib.Examples.OddPlayer.limitWorth_eq
+
+-- Random choices that small groups cannot rig (8AM)
+#print axioms GameTheoryLib.Coalitional.BatonGame.isGreatest_chance
+#print axioms GameTheoryLib.Coalitional.BatonGame.div_le_chance
+#print axioms GameTheoryLib.Coalitional.BatonGame.chance_le_log
+#print axioms GameTheoryLib.Coalitional.EqualityGame.card_second_cheats_le
+#print axioms GameTheoryLib.Coalitional.EqualityGame.card_first_cheats_le
+#print axioms GameTheoryLib.Coalitional.CoinGame.exists_sqrt_le_best
+#print axioms GameTheoryLib.Coalitional.CoinGame.exists_best_eq
 
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after

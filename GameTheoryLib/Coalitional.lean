@@ -10,6 +10,7 @@ public import GameTheoryLib.Coalitional.BalancedCover
 public import GameTheoryLib.Coalitional.Bankruptcy
 public import GameTheoryLib.Coalitional.Bargaining
 public import GameTheoryLib.Coalitional.BargainingSet
+public import GameTheoryLib.Coalitional.BatonGame
 public import GameTheoryLib.Coalitional.CoalitionStructure
 public import GameTheoryLib.Coalitional.CoinFlipping
 public import GameTheoryLib.Coalitional.Committees
@@ -23,6 +24,7 @@ public import GameTheoryLib.Coalitional.Dividend
 public import GameTheoryLib.Coalitional.Domination
 public import GameTheoryLib.Coalitional.Dual
 public import GameTheoryLib.Coalitional.EqualTreatment
+public import GameTheoryLib.Coalitional.EqualityGame
 public import GameTheoryLib.Coalitional.ExchangeEconomy
 public import GameTheoryLib.Coalitional.Flow
 public import GameTheoryLib.Coalitional.HartMasColell

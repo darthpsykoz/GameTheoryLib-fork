@@ -475,7 +475,8 @@ GameTheoryLib/
 │       ├── Decentralized.lean              own gradients, unknown player weights
 │       ├── Potential.lean                  equilibria of concave potential games
 │       ├── FictitiousPlay.lean             beliefs, Cesàro equivalence & identical-interests FPP
-│       └── FictitiousPlayTwoPlayer.lean    2-player improvement principle & Miyasawa's 2×2 FPP
+│       ├── FictitiousPlayTwoPlayer.lean    2-player improvement principle & Miyasawa's 2×2 FPP
+│       └── SharingGame.lean                two players learn to share (Phase 5AF)
 ├── ExtensiveForm.lean                  (umbrella)
 ├── ExtensiveForm/                      finite trees, strategic reduction, Kuhn's theorem and subgames
 │   ├── Basic.lean                        InformationSets, GameTree, terminal histories & ExtensiveGame
@@ -843,6 +844,7 @@ Active module flow:
   NormalForm/VariationalStability + Repeated/Learning/Convergence ──► Repeated/Learning/Decentralized ──► Repeated/Learning/Potential
   NormalForm/Potential/Mixed + Repeated/NoRegret/Defs ──► Repeated/Learning/FictitiousPlay
   NormalForm/Decomposition/Bimatrix + Repeated/Learning/FictitiousPlay ──► Repeated/Learning/FictitiousPlayTwoPlayer
+  Repeated/Learning/FictitiousPlayTwoPlayer ──► Repeated/Learning/SharingGame
   MathlibExtras/MirrorMap ──► Repeated/NoRegret/DualAveraging ──► Repeated/NoRegret/EntropicHedge
   MathlibExtras/MirrorMap ──► MathlibExtras/NegEntropy ──► Repeated/NoRegret/EntropicHedge
   NormalForm/Smoothness + NormalForm/Potential/{Congestion, Concave} ──► NormalForm/Potential/AffineCongestion

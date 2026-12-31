@@ -730,6 +730,22 @@ example : ∃ τ : Plan, ∃ δ > 0, ∀ᶠ n in atTop, gain (lastAction fun o =
 
 end ServerRequests
 
+section SharedReceiver
+
+open GameTheoryLib.Examples.SharedReceiver
+
+-- Two senders with the power `3` start with the rate `log 2`. In some fictitious play, they never
+-- reach the largest sum of the rates.
+example : ∃ s : ℕ → (rateGame 3 3).toStrategicGame.Profile,
+    (rateGame 3 3).toStrategicGame.IsFictitiousPlay s ∧ s 0 .row = Real.log 2 ∧
+      ∀ t, ∃ d, s t = (rateGame 3 3).profile d d ∧ d + d ≠ Real.log (1 + 3 + 3) := by
+  refine exists_isFictitiousPlay_forall_add_ne (by norm_num)
+    (Real.log_le_log (by norm_num) (by norm_num)) ?_
+  rw [← Real.log_mul (by norm_num) (by norm_num)]
+  exact Real.log_lt_log (by norm_num) (by norm_num)
+
+end SharedReceiver
+
 section StochasticPrisonersDilemma
 
 open StochasticPrisonersDilemma StochasticGame Filter Topology

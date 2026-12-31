@@ -1,13 +1,13 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [5AE](5AE.md), [5AF](5AF.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions, and so do five on convergence and one on mixed learning rules. Two formulas for
+of the equilibrium need more assumptions, and so do six on convergence and one on mixed learning rules. Two formulas for
 strategies and one formula for a relay need a correction. One statement on the sign of prices is wrong.
 The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 
@@ -18,6 +18,7 @@ The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
 | [The temperature](#the-temperature) | Pages 32, 139 and 169, and the set $S^K$ on page 141 | Misprints, no effect on the results |
 | [Costs of a change](#costs-of-a-change) | Theorem 155, §5.5 | Assumption missing, counterexample and repair proved |
+| [Learning to share](#learning-to-share) | Theorem 156 and Example 157, §5.6.2 | Assumption missing and end false in general; counterexamples and repair proved |
 | [The share of the experiments](#the-share-of-the-experiments) | Theorem 161, §6.3 | Too strong, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
@@ -201,6 +202,26 @@ the player moves by $1/2$ in each step. This costs $1/4$ each time, so the sum o
 
 The first line of the last display on page 146 also has a wrong sign. The sum of the costs is at most $`\xi_0-\xi_{T+1}`$, and equality is not true in
 general.
+
+## Learning to share
+
+In §5.6.2, two players share the amount $v$ and use fictitious play. Let $a$ and $b$ be the first demands. Theorem 156 has no proof in the book.
+
+**The second round.** The theorem says that the players ask for $v-b$ and $v-a$ in the second round. This needs $v-b\le\bar a_1$ and $v-a\le\bar a_2$, since no
+player may have more. For the start $(0,0)$, both ask for the highest own demand. This is less than $v$ (`demand_one_of_zero` in
+[SharedReceiver.lean](../GameTheoryLib/Examples/Repeated/SharedReceiver.lean)).
+
+**The result.** The last point says that the agreement has the largest weighted product of the payoffs. But the players only use the demands $a$, $b$, $v-a$ and
+$v-b$, as the theorem itself says. So the result depends on the start. For $v=10$, limits $9$, and payoffs equal to the shares, the start $(1,2)$ leads to
+$(8,2)$, and not to $(5,5)$ (in [RepeatedConsumer.lean](../tests/RepeatedConsumer.lean)). The weights are not a part of the learning rule.
+
+**Time sharing.** Example 157 says that the result is the same as time sharing between $(a,v-a)$ and $(v-b,b)$. But from some round on, the players always
+play one of them if the products are different. If the products are equal, then both can make the same demand in all rounds. Then they never use the whole
+amount (`exists_isFictitiousPlay_forall_ne` in [SharingGame.lean](../GameTheoryLib/Repeated/Learning/SharingGame.lean)).
+
+**Repair.** If $v-b\le\bar a_1$ and $v-a\le\bar a_2$, then the first two points are true (`demand_one` and `demand_eq_or`). If the products of the payoffs at
+$(a,v-a)$ and $(v-b,b)$ are different, then the players always play the one with the larger product from some round on (`exists_forall_eq_left` and
+`exists_forall_eq_right`). For the weighted product, replace each payoff by its power with the weight.
 
 ## The share of the experiments
 

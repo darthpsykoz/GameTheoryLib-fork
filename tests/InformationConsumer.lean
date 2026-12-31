@@ -519,4 +519,9 @@ example {accept : ℝ → ℝ} (h : ∀ v, 1 ≤ accept v) : nextState accept 3 
     eq_empty_of_forall_notMem fun v hv => (h v).not_gt hv.2
   rw [nextState, h₁, insert_empty_eq, csSup_singleton]
 
+-- Nobody accepts a price above the own value.
+example {ν : Measure ℝ} {δ v p : ℝ} {A σ V : ℝ → ℝ} (h : IsStationaryEquilibrium ν 5 δ A σ V)
+    (hv : v ∈ Icc (0 : ℝ) 5) (hp : v < p) : A v < p :=
+  (h.accept_le hv).trans_lt hp
+
 end Trade

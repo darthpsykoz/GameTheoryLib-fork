@@ -147,6 +147,20 @@ example : profit 1 1 = 1 / 2 * uniform.real (Set.Ici (1 / 2)) := by
   rw [profit_half]
   norm_num [profit]
 
+-- For very patient players, each simple equilibrium for uniform values has a low first price.
+example : ∃ δ₀ < 1, ∀ δ ∈ Set.Ioo δ₀ 1, ∀ A σ V : ℝ → ℝ,
+    IsStationaryEquilibrium uniform 1 δ A σ V → MonotoneOn A (Set.Icc 0 1) →
+      (∀ w ∈ Set.Icc 0 1, 0 ≤ σ w) → σ 1 ≤ 1 / 100 := by
+  have hlow : ∀ t > (0 : ℝ), 0 < uniform (Set.Iic t) := fun t ht =>
+    (uniform_Ioo_pos 0 (by simp) (min t 1) ⟨le_min ht.le zero_le_one, min_le_right _ _⟩
+      (lt_min ht zero_lt_one)).trans_le
+        (measure_mono fun v hv => hv.2.le.trans (min_le_left _ _))
+  obtain ⟨δ₀, h₁, -, h⟩ := coase_conjecture (ν := uniform) (b := 1) (l := 0) le_rfl
+    (ae_restrict_mem measurableSet_Icc) hlow (ε := 1 / 100) (by norm_num)
+  refine ⟨δ₀, h₁, fun δ hδ A σ V hE hA hσ => ?_⟩
+  have h₂ := (h δ hδ A σ V hE hA hσ).1 1 ⟨by norm_num, le_rfl⟩
+  linarith
+
 end PatientBuyers
 
 section PrivateCost

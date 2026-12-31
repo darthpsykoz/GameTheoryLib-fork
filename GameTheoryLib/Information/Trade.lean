@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Information.Trade.AdverseSelection
 public import GameTheoryLib.Information.Trade.BestTrade
+public import GameTheoryLib.Information.Trade.CoaseConjecture
 public import GameTheoryLib.Information.Trade.Defs
 public import GameTheoryLib.Information.Trade.Efficient
 public import GameTheoryLib.Information.Trade.FixedPrice
@@ -24,5 +25,6 @@ possible trade with the largest mean gain.
 value of the buyer also depends on it. Then the market can break down.
 
 `FixedPrice` and `RepeatedOffers` treat a seller who names the prices. A seller who can fix all
-offers in advance needs only one price. A seller who can always change the price can get less.
+offers in advance needs only one price. A seller who can always change the price can get less. If
+the players are very patient, then this seller has no power (`CoaseConjecture`).
 -/

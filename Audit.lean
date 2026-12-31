@@ -788,6 +788,11 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PatientBuyers.tendsto_profit
 #print axioms GameTheoryLib.Examples.PatientBuyers.tendsto_gain
 
+-- Phase 5AD · The Coase conjecture
+#print axioms GameTheoryLib.IsStationaryEquilibrium.sweep_le_value
+#print axioms GameTheoryLib.IsStationaryEquilibrium.mul_remaining_le
+#print axioms GameTheoryLib.coase_conjecture
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

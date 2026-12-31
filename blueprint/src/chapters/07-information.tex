@@ -2113,3 +2113,55 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
   \uses{thm:fixed-price}
   We have $t (1 - t) \le 1/4$ and $s / (2 (1 + s)) < 1/4$ for $s < 1$.
 \end{proof}
+
+\begin{lemma}[What a simple equilibrium implies]
+  \label{lem:repeated-offers-bounds}
+  \lean{GameTheoryLib.nextState_le_nextState, GameTheoryLib.nextState_eq_min, GameTheoryLib.stateAfter_eq_min, GameTheoryLib.ownState_eq_stateAfter, GameTheoryLib.ownState_succ, GameTheoryLib.ownState_add, GameTheoryLib.nextState_le_ownState, GameTheoryLib.IsStationaryEquilibrium.value_nonneg, GameTheoryLib.IsStationaryEquilibrium.accept_le, GameTheoryLib.IsStationaryEquilibrium.le_accept, GameTheoryLib.IsStationaryEquilibrium.add_value_nextState_le, GameTheoryLib.IsStationaryEquilibrium.value_eq, GameTheoryLib.IsStationaryEquilibrium.value_le_integral_add, GameTheoryLib.IsStationaryEquilibrium.value_le_integral_add_pow, GameTheoryLib.IsStationaryEquilibrium.mul_le_value, GameTheoryLib.IsStationaryEquilibrium.exists_accept}
+  \leanok
+  \uses{def:repeated-offers}
+  Take a simple equilibrium with $0 \le \delta < 1$, a monotone rule $A$ and prices $\sigma \ge 0$.
+  \begin{enumerate}
+    \item $(1 - \delta) v \le A(v) \le v$ for each type $v$.
+    \item $V(w) \ge (1 - \delta) v \, \mathbb{P}(v < v' \le w)$ for the random type $v'$ and each $v \ge 0$.
+    \item $V(w) \le \mathbb{E}[A(v) 1_{u < v \le w}] + V(u)$ for $0 \le u \le w$.
+    \item Let $w_n$ be the state after $n$ dates. Then $V(w) \le \mathbb{E}[A(v) 1_{w_n < v \le w}] + \delta^n V(w_n)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  A buyer who waits pays at least $0$, so this buyer gains at most $\delta v$. This gives~(1). For~(2), the seller can name the price $(1 - \delta) v$ and then use the own prices. For~(3), the seller can use the prices for the state $w$ also in the state $u$. Then the types up to $u$ buy at the same dates. Each other type pays at most $A(v)$. Part~(4) follows from $V(w) = \sigma(w) \, \mathbb{P}(w_1 < v \le w) + \delta V(w_1)$.
+\end{proof}
+
+\begin{lemma}[Going through all prices]
+  \label{lem:price-sweep}
+  \lean{GameTheoryLib.IsStationaryEquilibrium.sweep_le_value, GameTheoryLib.IsStationaryEquilibrium.mul_remaining_le, GameTheoryLib.IsStationaryEquilibrium.pow_le_of_price_le}
+  \leanok
+  \uses{def:repeated-offers}
+  In Lemma~\ref{lem:repeated-offers-bounds}, let the law have no atoms, and let $x > 0$ and $m \ge 1$. Let $u$ be the state after the price $x$ in the state $w$, and let $R_n = \mathbb{E}[A(v) 1_{u < v \le w_n}] + V(u)$.
+  \begin{enumerate}
+    \item $V(w) \ge \delta^m \big( R_0 - \frac{b}{m} \, \mathbb{P}(u < v \le w) \big)$.
+    \item Let all prices before the date $n + i$ be above $x$. Then $(1 - \delta^i) R_{n + i} \le \big( 1 - \delta^m (1 - \frac{b}{m x}) \big) R_n$.
+    \item Let some type accept the first price, and let it be above $x + e$ with $e > 0$. If the price at the date $n$ is at most $x$, then $\delta^n \le 1 - e / b$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:repeated-offers-bounds}
+  For~(1), the seller names $m$ prices from $x + (m-1) b / m$ down to $x$. Then each type above $u$ pays at least $A(v) - b / m$. For~(2), all types above $u$ accept $x$, so $\mathbb{P}(u < v \le w_n) \le R_n / x$. Use~(1) in the state $w_n$, and compare with part~(4) of Lemma~\ref{lem:repeated-offers-bounds}. Part~(3) compares the two dates for the type that accepts.
+\end{proof}
+
+\begin{theorem}[The Coase conjecture]
+  \label{thm:coase}
+  \lean{GameTheoryLib.coase_conjecture}
+  \leanok
+  \uses{def:repeated-offers}
+  Let the law of the values have no atoms, let all values be in $[l, b]$ with $l \ge 0$, and let $\mathbb{P}(v \le t) > 0$ for all $t > l$. For each $\varepsilon > 0$, there is a $\delta_0 < 1$ with the following property. Let $\delta_0 < \delta < 1$. In each simple equilibrium with a monotone rule $A$ and prices $\sigma \ge 0$, we have $V(w) \le l + \varepsilon$ for all states $w \in [0, b]$, and $\sigma(w) \le l + \varepsilon$ for all states $w \in [l + \varepsilon, b]$. See~\cite[Theorems 6 and 9]{AusubelCramtonDeneckere2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:repeated-offers-bounds, lem:price-sweep}
+  Let $\sigma(w) > l + \varepsilon$ and $x = l + \varepsilon / 2$. Let $\theta = \sqrt{1 - \delta}$. By part~(3) of Lemma~\ref{lem:price-sweep}, the price stays above $x$ for $3 i$ dates, where $1 - \delta^i$ is at least a fixed positive number. Use part~(2) three times with $m \approx 1 / \theta$. Then $R_{3i} \le C \theta^3$ for a constant $C$. But no type below $x$ has accepted, so part~(2) of Lemma~\ref{lem:repeated-offers-bounds} gives $R_{3i} \ge V(w_{3i}) \ge c \, \theta^2$ with a constant $c > 0$. This is a contradiction for small $\theta$. For the profit, note that types below $l + \varepsilon$ never pay more than $l + \varepsilon$.
+\end{proof}

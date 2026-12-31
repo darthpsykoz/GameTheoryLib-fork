@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AX | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AO | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AP | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1870,7 +1870,8 @@ Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, 5AO to `
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
-[`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phase 5N in
+[`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phase 5AP in
+[`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
@@ -2738,6 +2739,25 @@ In 5AI, an action that is always worse than another action disappears in the [re
 **Example.** The two links from 5AM find their [power levels](GameTheoryLib/Examples/Repeated/PowerSteps.lean) also in this way.
 
 **Plan and reading.** [Implementation plan](plans/5AO.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[LT11]` §6.4.3.
+
+### 5AP Search
+
+A searcher pays for each new offer. When is it time to stop? And which prices do sellers ask if buyers have to search?
+
+- [x] **[Reservation value](GameTheoryLib/Information/Search/ReservationValue.lean).** There is exactly one value that makes the searcher indifferent between stopping and one more offer
+  (`Search.existsUnique_isReservationValue`). It falls with the cost of the search and rises if the offers are more dispersed. It rises with the patience, if the search is worth at least the cost of the
+  first offer.
+- [x] **[Best rule](GameTheoryLib/Information/Search/StoppingRule.lean).** Accept the first offer that is at least the reservation value. No stopping rule with a finite expected cost earns more
+  (`Search.IsOfferSequence.integral_payoff_le`), also if old offers stay open (`Search.IsOfferSequence.integral_payoff_bestOffer_le`).
+- [x] **[Equal sellers](GameTheoryLib/Information/Search/Market.lean).** If the search has a positive cost, then the only equilibrium is that all sellers ask the monopoly price
+  (`Search.SearchMarket.isEquilibrium_iff_monopoly`). This is Diamond's paradox.
+- [x] **[Different sellers](GameTheoryLib/Information/Search/Market.lean).** There is an equilibrium in which each seller asks the own monopoly price or the highest price that buyers accept
+  (`Search.SearchMarket.isEquilibrium_min`). If the monopoly prices are different, then these prices are also different.
+
+**Examples.** [Two shops](GameTheoryLib/Examples/Information/PricesWithSearch.lean) with different costs, and [bad offers](GameTheoryLib/Examples/Information/PickySearcher.lean) that make a patient
+searcher less picky.
+
+**Plan and reading.** [Implementation plan](plans/5AP.md) · [Consumer tests](tests/InformationConsumer.lean) · `[McRo94]` §§1–3.
 
 ## 6 Extensive-form games
 

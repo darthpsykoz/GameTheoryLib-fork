@@ -342,6 +342,11 @@ GameTheoryLib/
 │   │   ├── InvestmentContest.lean          who is ahead after one period
 │   │   ├── HypothesisTest.lean             the lemma of Neyman and Pearson & a strategic violator
 │   │   └── Inspection.lean                 equilibria between an inspector and an inspectee
+│   ├── Search.lean                     (umbrella)
+│   ├── Search/                           when to stop the search for a good offer (Phase 5AP)
+│   │   ├── ReservationValue.lean           the value that makes a searcher indifferent
+│   │   ├── StoppingRule.lean               accept the first good offer; recall is worth nothing
+│   │   └── Market.lean                     Diamond's paradox & sellers with different costs
 │   ├── Teams.lean                      (umbrella)
 │   ├── Teams/                            decentralized teams (Phase 4D)
 │   │   ├── Defs.lean                       StaticTeam, expected cost, policy game and optimality
@@ -783,6 +788,7 @@ Active module flow:
   MathlibExtras/SmallIncrements + Information/Trade/BestTrade ──► Information/Trade/AdverseSelection
   MathlibExtras/SmallIncrements ──► Information/Trade/FixedPrice
   Information/Trade/RepeatedOffers         (only uses Mathlib) ──► Information/Trade/CoaseBounds ──► Information/Trade/CoaseConjecture
+  Information/Search/ReservationValue      (only uses Mathlib) ──► Information/Search/{Market, StoppingRule}
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated

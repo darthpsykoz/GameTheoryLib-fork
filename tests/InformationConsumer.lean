@@ -525,3 +525,37 @@ example {ν : Measure ℝ} {δ v p : ℝ} {A σ V : ℝ → ℝ} (h : IsStationa
   (h.accept_le hv).trans_lt hp
 
 end Trade
+
+section Search
+
+open Filter MeasureTheory ProbabilityTheory Search
+
+-- If the search costs more, then the best expected payoff is lower, also if old offers stay open.
+example {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {ν : Measure ℝ}
+    {X : ℕ → Ω → ℝ} (hX : ∀ n, StronglyMeasurable (X n)) (hind : iIndepFun X μ)
+    (hmap : ∀ n, μ.map (X n) = ν) (hν : Integrable id ν) {k k' x x' : ℝ} (hk : 0 < k)
+    (hkk : k < k') (hx : IsReservationValue ν 1 k x) (hx' : IsReservationValue ν 1 k' x') :
+    ∫ ω, payoff 1 k' (bestOffer X) (reservationRule X x') ω ∂μ <
+      ∫ ω, payoff 1 k X (reservationRule X x) ω ∂μ := by
+  have h := isOfferSequence_natural hX hind hmap
+  have := h.isProbabilityMeasure
+  rw [h.integral_payoff_bestOffer_reservationRule hν hx' zero_le_one le_rfl (.inr (hk.trans hkk)),
+    h.integral_payoff_reservationRule hν hx zero_le_one le_rfl (.inr hk)]
+  exact hx'.lt_of_cost_lt hx hν zero_le_one le_rfl (.inr hk) hkk
+
+-- Buyers want one unit and pay at most two dollars, and each unit costs one dollar. Then all stores
+-- ask two dollars, for each positive cost of a visit.
+example {T : Type*} [MeasurableSpace T] {G : Measure T} [IsProbabilityMeasure G] {P : T → ℝ}
+    {k x : ℝ} (hk : 0 < k)
+    (h : (SearchMarket.mk (Set.Iic 2) (fun p => 2 - p) (fun _ : T => fun p => p - 1) k).IsEquilibrium
+      G P x) : P =ᵐ[G] fun _ => 2 := by
+  refine ((SearchMarket.isEquilibrium_iff_monopoly (π := fun p => p - 1) (fun _ => rfl) hk
+    Set.ordConnected_Iic (fun p _ q _ hpq => ?_) (Continuous.continuousOn (by fun_prop))
+    (Set.mem_Iic.2 le_rfl) (fun p _ q _ hpq => ?_) (fun p hp hne => ?_) (by norm_num)).1 h).1
+  · dsimp only
+    linarith
+  · dsimp only
+    linarith
+  · linarith [lt_of_le_of_ne (Set.mem_Iic.1 hp) hne]
+
+end Search

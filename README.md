@@ -152,7 +152,8 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   [Experiments](GameTheoryLib/Information/Experiments.lean),
   [Communication](GameTheoryLib/Information/Communication.lean),
   [Bayesian](GameTheoryLib/Information/Bayesian.lean),
-  [Auctions](GameTheoryLib/Information/Auctions.lean), and
+  [Auctions](GameTheoryLib/Information/Auctions.lean),
+  [Search](GameTheoryLib/Information/Search.lean), and
   [Trade](GameTheoryLib/Information/Trade.lean)):
   static decentralized teams with Radner optimality, statistical experiments
   with Blackwell comparison for Bayes and minimax risk, the converse

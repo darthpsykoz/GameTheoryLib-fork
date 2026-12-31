@@ -40,6 +40,9 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Common knowledge (Phase~5O).}
         \leanmod{GameTheoryLib.Information.Knowledge} treats what players know about each other,
         and the agreement theorem.
+  \item \textbf{Search (Phase~5AP).}
+        \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
+        and the prices in a market where buyers search.
 \end{itemize}
 Consistent with \texttt{ARCHITECTURE.md}, teams and experiments are formulated
 in cost/loss-minimizing form, and so are the zero-sum games of Section~\ref{sec:statistical-games}, whereas strategic communication (persuasion and
@@ -2177,4 +2180,86 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
 \begin{proof}
   \leanok
   The profit in a state $w \ge l$ is $l (w - l) / (b - l)$. If the seller first sells to the types above $z \ge l$, then the profit changes by $-(1 - \delta) (z - l) (z + l - w) / (b - l)$. This is at most $0$, because $w \le 2 l$. For $z \le l$, the price is at most $l$, so nothing is gained.
+\end{proof}
+
+\section{Search for a good offer}
+
+\begin{definition}[Reservation value]
+  \label{def:reservation-value}
+  \lean{GameTheoryLib.Search.expectedGain, GameTheoryLib.Search.IsReservationValue, GameTheoryLib.Search.isReservationValue_iff_integral_max, GameTheoryLib.Search.isReservationValue_one_iff}
+  \leanok
+  Offers have the law $\nu$ with a finite mean. Each offer costs $k$ and comes one period later, and $\delta \in [0, 1]$ is the discount factor. Let $g(x) = \mathbb{E}[\max(y - x, 0)]$ be the \emph{expected gain} from one more offer if the searcher can keep the value $x$. A \emph{reservation value} is a number $x$ with $x = \delta (x + g(x)) - k$. This is the same as $x = \delta \, \mathbb{E}[\max(y, x)] - k$~\cite[(1) and~(5)]{McMillanRothschild1994}.
+\end{definition}
+
+\begin{theorem}[The reservation value is unique]
+  \label{thm:reservation-value}
+  \lean{GameTheoryLib.Search.integrable_gain, GameTheoryLib.Search.expectedGain_nonneg, GameTheoryLib.Search.expectedGain_antitone, GameTheoryLib.Search.expectedGain_lt, GameTheoryLib.Search.integral_max, GameTheoryLib.Search.add_expectedGain_le, GameTheoryLib.Search.continuous_expectedGain, GameTheoryLib.Search.tendsto_expectedGain_atTop, GameTheoryLib.Search.existsUnique_isReservationValue, GameTheoryLib.Search.IsReservationValue.le_of_le, GameTheoryLib.Search.IsReservationValue.lt_of_cost_lt, GameTheoryLib.Search.IsReservationValue.le_of_discount_le, GameTheoryLib.Search.IsReservationValue.le_of_expectedGain_le, GameTheoryLib.Examples.PickySearcher.coin, GameTheoryLib.Examples.PickySearcher.integrable_coin, GameTheoryLib.Examples.PickySearcher.isReservationValue_coin, GameTheoryLib.Examples.PickySearcher.patience_lowers_value}
+  \leanok
+  \uses{def:reservation-value}
+  Let $\delta < 1$ or $k > 0$. Then there is exactly one reservation value $x$~\cite[§2]{McMillanRothschild1994}.
+  \begin{enumerate}
+    \item It falls strictly if $k$ rises.
+    \item It does not fall if $\delta$ rises, for $\delta > 0$ and $x + k \ge 0$. Without the second condition, it can fall: if all offers are worth $-10$ and $k = 1$, then $x = -2$ for $\delta = \frac{1}{2}$ and $x = -3$ for $\delta = \frac{2}{3}$.
+    \item It does not fall if the law changes such that $g(c)$ does not fall for any $c$. This is the case for a mean-preserving spread.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The function $g$ is continuous, falls strictly until it is zero, and goes to zero. The function $x + g(x)$ rises. So $\delta (x + g(x)) - k - x$ is positive or zero for some $x$, negative or zero for some $x$, and it has only one zero. If it is at least zero at $x$, then the reservation value is at least $x$. This gives the three comparisons.
+\end{proof}
+
+\begin{theorem}[Accept the first good offer]
+  \label{thm:search-rule}
+  \lean{GameTheoryLib.Search.IsOfferSequence, GameTheoryLib.Search.isOfferSequence_natural, GameTheoryLib.Search.IsOfferSequence.isProbabilityMeasure, GameTheoryLib.Search.bestOffer, GameTheoryLib.Search.payoff, GameTheoryLib.Search.HasFiniteCost, GameTheoryLib.Search.hasFiniteCost_of_lt_one, GameTheoryLib.Search.reservationRule, GameTheoryLib.Search.IsOfferSequence.isStoppingTime_reservationRule, GameTheoryLib.Search.IsOfferSequence.integrable_payoff_offer, GameTheoryLib.Search.IsOfferSequence.integrable_payoff_bestOffer, GameTheoryLib.Search.IsOfferSequence.integral_payoff_bestOffer_le, GameTheoryLib.Search.IsOfferSequence.integral_payoff_le, GameTheoryLib.Search.IsOfferSequence.hasFiniteCost_reservationRule, GameTheoryLib.Search.IsOfferSequence.integral_payoff_reservationRule, GameTheoryLib.Search.IsOfferSequence.integral_payoff_bestOffer_reservationRule}
+  \leanok
+  \uses{def:reservation-value}
+  Let $X_0, X_1, \dots$ be independent offers with the law $\nu$, and let $\delta < 1$ or $k > 0$. A stopping rule can use the past offers and other information, but it does not know the later offers. Let $x$ be the reservation value.
+  \begin{enumerate}
+    \item No stopping rule with a finite expected cost has an expected payoff above $x$. This is also true with \emph{recall}: the searcher gets the best of all offers up to the last one.
+    \item The rule that accepts the first offer with $X_n \ge x$ has a finite expected cost and the expected payoff $x$, with and without recall~\cite[§2]{McMillanRothschild1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If the searcher stops with offer $n$ and gets $z$, then the payoff is $x + \delta^{n+1} (z - x) - \sum_{i \le n} \delta^{i+1} g(x)$. The searcher decides to pay for offer $i$ before it is known. So the sum of $\delta^{i+1} (\max(X_i - x, 0) - g(x))$ over all paid offers has the mean zero. For $z = \max_{i \le n} X_i$, we have $\delta^{n+1} (z - x) \le \sum_{i \le n} \delta^{i+1} \max(X_i - x, 0)$. This proves~(1). In~(2), there is equality, because all offers before the last one are below $x$. For $\delta = 1$, the reservation rule needs a finite expected number of offers, because $g(x) = k > 0$ gives $\mathbb{P}(X_n < x) < 1$.
+\end{proof}
+
+\begin{definition}[Market with search]
+  \label{def:search-market}
+  \lean{GameTheoryLib.Search.SearchMarket, GameTheoryLib.Search.SearchMarket.visitProfit, GameTheoryLib.Search.SearchMarket.IsEquilibrium, GameTheoryLib.Search.SearchMarket.isReservationValue_map_iff}
+  \leanok
+  \uses{def:reservation-value}
+  A seller of the type $c$ asks the price $P(c)$. The utility of a buyer at the price $p$ is $U(p)$, and the seller earns $\pi_c(p)$ from this buyer. The buyers pay $k$ for each price that they see, and $\delta = 1$. In an \emph{equilibrium}, $x$ is the reservation value for the law of $U(P(c))$, the buyers accept a price $p$ if $U(p) \ge x$, and almost no seller earns more from a visit with another price.
+\end{definition}
+
+\begin{theorem}[Prices in a market with search]
+  \label{thm:search-market}
+  \lean{GameTheoryLib.Search.SearchMarket.isEquilibrium_iff_monopoly, GameTheoryLib.Search.SearchMarket.isEquilibrium_min, GameTheoryLib.Search.SearchMarket.ae_eq_const_of_min_ae_eq_const}
+  \leanok
+  \uses{def:search-market}
+  Let $k > 0$, and let $U$ fall strictly.
+  \begin{enumerate}
+    \item \emph{Diamond's paradox.} Let $U$ be continuous, and let all sellers have the same profit function. It rises strictly up to the monopoly price $p_m$, is lower at all other prices, and is positive at $p_m$. Then the equilibria are exactly the pairs in which almost all sellers ask $p_m$, and $x = U(p_m) - k$~\cite[§§1 and~3]{McMillanRothschild1994}.
+    \item Let each type $c$ have the monopoly price $m(c)$, with a profit that does not fall up to $m(c)$. Let $U(p_s)$ be the reservation value for the prices $m(c)$, and let no seller lose money with the price $\min(m(c), p_s)$. Then these prices are an equilibrium. If almost all sellers ask the same price in it, then almost all of them have the same monopoly price~\cite[§3]{McMillanRothschild1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For~(1), $g(x) = k > 0$, so some sellers offer more than the utility $x$. Below $p_m$, such a seller could ask a slightly higher price. Above $p_m$, the price $p_m$ is also accepted and earns more. So $U(p_m) > x$, and all sellers ask $p_m$. For~(2), the change from $m(c)$ to $\min(m(c), p_s)$ lifts all utilities below $x = U(p_s)$ to $x$. This does not change $\mathbb{E}[\max(U - x, 0)]$. Some sellers have $m(c) < p_s$, and their prices do not change.
+\end{proof}
+
+\begin{example}[Two shops]
+  \label{ex:prices-with-search}
+  \lean{GameTheoryLib.Examples.PricesWithSearch.market, GameTheoryLib.Examples.PricesWithSearch.strictAntiOn_utility, GameTheoryLib.Examples.PricesWithSearch.isEquilibrium_equalSellers_iff, GameTheoryLib.Examples.PricesWithSearch.twoCosts, GameTheoryLib.Examples.PricesWithSearch.half, GameTheoryLib.Examples.PricesWithSearch.isEquilibrium_twoCosts}
+  \leanok
+  \uses{def:search-market, thm:search-market}
+  Let the demand be $1 - p$. If all sellers have the production cost zero, then they ask $\frac{1}{2}$ for each $k > 0$. If half of them have the cost $0$ and the others $\frac{1}{4}$, then for $k = \frac{9}{400}$ there is an equilibrium with the prices $\frac{1}{2}$ and $\frac{3}{5}$. The second price is below the monopoly price $\frac{5}{8}$.
+\end{example}
+
+\begin{proof}
+  \leanok
+  The monopoly price for the cost $c$ is $(1 + c) / 2$. In the second case, $U(\frac{3}{5}) = \frac{2}{25}$, and only the sellers with the price $\frac{1}{2}$ offer more, with $U(\frac{1}{2}) = \frac{1}{8}$. So the expected gain is $\frac{1}{2} (\frac{1}{8} - \frac{2}{25}) = \frac{9}{400}$. Use part~(2) of Theorem~\ref{thm:search-market}.
 \end{proof}

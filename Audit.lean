@@ -1451,6 +1451,12 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SpatialAccess.isNashEquilibrium_of_covers
 #print axioms GameTheoryLib.Examples.SpatialAccess.sum_payoff_le
 
+-- Phase 2AJ · Random access with regret
+#print axioms GameTheoryLib.Examples.RandomAccessRegret.isNashEquilibrium_iff_quiet
+#print axioms GameTheoryLib.Examples.RandomAccessRegret.exists_isNashEquilibrium_regular
+#print axioms GameTheoryLib.Examples.RandomAccessRegret.ncard_isNashEquilibrium_regret
+#print axioms GameTheoryLib.Examples.RandomAccessRegret.payoff_lt_single
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

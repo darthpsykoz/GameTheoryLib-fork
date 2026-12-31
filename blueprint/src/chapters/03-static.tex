@@ -4338,3 +4338,49 @@ outcomes.
   \leanok
   For~(1), a user who starts to transmit is not successful. For~(2), two successful users cannot have the same receiver. For~(3), nobody can be successful.
 \end{proof}
+
+\begin{definition}[Random access with regret]
+  \label{def:random-access-regret}
+  \lean{GameTheoryLib.Examples.RandomAccessRegret.regretGame, GameTheoryLib.Examples.RandomAccessRegret.quiet}
+  \leanok
+  \uses{def:strategic-game}
+  Each user transmits or waits, and some users disturb others. A user who transmits gets $1 - \delta$ if nobody who transmits disturbs this user, and $-\gamma - \delta$ otherwise. A user who waits gets $-\kappa$ if nobody who transmits disturbs this user, and $0$ otherwise~\cite[(9.34)]{LasaulceTembine2011}. If user $j$ transmits with the probability $x_j$, then $q_i = \prod (1 - x_j)$ over all $j$ who disturb $i$.
+\end{definition}
+
+\begin{theorem}[The equilibria with regret]
+  \label{thm:random-access-regret}
+  \lean{GameTheoryLib.Examples.RandomAccessRegret.regretGame_zero, GameTheoryLib.Examples.RandomAccessRegret.expectedPayoff_regretGame, GameTheoryLib.Examples.RandomAccessRegret.isNashEquilibrium_iff_quiet, GameTheoryLib.Examples.RandomAccessRegret.isNashEquilibrium_coin_iff, GameTheoryLib.Examples.RandomAccessRegret.exists_isNashEquilibrium_regular}
+  \leanok
+  \uses{def:random-access-regret, def:spatial-access, def:strategic-mixed-extension, def:nash-eq}
+  Let there be finitely many users, let nobody disturb the own transmission, and let $1 + \gamma + \kappa > 0$ and $\beta = (\gamma + \delta) / (1 + \gamma + \kappa)$.
+  \begin{enumerate}
+    \item The expected payoff is $x_i ((1 + \gamma + \kappa) q_i - (\gamma + \delta)) - \kappa q_i$.
+    \item The probabilities are an equilibrium if and only if $q_i \ge \beta$ for each user with $x_i > 0$, and $q_i \le \beta$ for each user with $x_i < 1$.
+    \item Let $0 < \beta < 1$, and let each user be disturbed by exactly $m \ge 1$ others. Then $x_i = 1 - \beta^{1/m}$ for all $i$ is an equilibrium.
+  \end{enumerate}
+  For $\gamma = \kappa = 0$, this is the game of Definition~\ref{def:spatial-access}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The payoff is a sum of three products over the users, so its mean is a sum of three products. This gives~(1). The term $\kappa q_i$ does not depend on $x_i$, and the rest is linear in $x_i$. This gives~(2) and~(3).
+\end{proof}
+
+\begin{proposition}[All users disturb each other]
+  \label{prop:regret-all}
+  \lean{GameTheoryLib.Examples.RandomAccessRegret.quiet_ne, GameTheoryLib.Examples.RandomAccessRegret.isNashEquilibrium_regret_iff, GameTheoryLib.Examples.RandomAccessRegret.ncard_isNashEquilibrium_regret, GameTheoryLib.Examples.RandomAccessRegret.payoff_lt_single}
+  \leanok
+  \uses{def:random-access-regret, def:random-access, def:strategic-mixed-extension, def:nash-eq}
+  Let each of $K \ge 1$ users disturb all others.
+  \begin{enumerate}
+    \item For $1 + \gamma + \kappa > 0$, the equilibria are those of random access without regret, with the gain $1 - \delta + \kappa$ and the cost $\gamma + \delta$ of a collision.
+    \item For $\gamma + \delta > 0$ and $\delta < 1 + \kappa$, there are exactly $2^K - 1$ equilibria.
+    \item Let $1 + \gamma + \kappa > 0$, $\kappa \ge 0$ and $\delta < 1$. Take an equilibrium in which nobody always transmits. If instead one user always transmits and all others wait, then this user gains, and nobody loses.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:random-access-regret}
+  Both games have the same threshold. For~(3), all payoffs in the equilibrium are at most $-\kappa q_i \le 0$.
+\end{proof}

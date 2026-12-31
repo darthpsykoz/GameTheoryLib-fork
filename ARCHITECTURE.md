@@ -313,14 +313,15 @@ GameTheoryLib/
 │   │   ├── Blackwell.lean                  simulation, risk-set inclusion and optimal risks
 │   │   └── BlackwellConverse.lean          garbling from Bayes risks, finite states and signals
 │   ├── Communication.lean              (umbrella)
-│   └── Communication/                    strategic communication (Phases 5E, 5U–5W)
+│   └── Communication/                    strategic communication (Phases 5E, 5U–5X)
 │       ├── Persuasion.lean                 PersuasionGame, optimal experiments & their value
 │       ├── CheapTalk.lean                  equilibria without commitment & babbling
 │       ├── Signalling.lean                 signals with a cost & the intuitive criterion
 │       ├── MarketSignalling.lean           two qualities & the unique outcome
 │       ├── Screening.lean                  buyers who offer contracts to the informed seller
 │       ├── RoundProtocol.lean              private messages in rounds & players who lie
-│       └── ByzantineAgreement.lean         agreement if fewer than a third of the players lie
+│       ├── ByzantineAgreement.lean         agreement if fewer than a third of the players lie
+│       └── MessageRelay.lean               agreement in networks with enough links
 ├── Repeated.lean                       (umbrella)
 ├── Repeated/                           stochastic games and repeated play
 │   ├── Approachability.lean            (umbrella)
@@ -659,6 +660,7 @@ Active module flow:
   Information/Experiments/Posterior ──► Information/Communication/Signalling ──► Information/Communication/MarketSignalling
   Information/Communication/MarketSignalling ──► Information/Communication/Screening
   Information/Communication/RoundProtocol ──► Information/Communication/ByzantineAgreement
+  Information/Communication/ByzantineAgreement ──► Information/Communication/MessageRelay
   NormalForm/MixedStrategy + ExtensiveForm/Basic ──► ExtensiveForm/NormalForm
   ExtensiveForm/NormalForm ──► ExtensiveForm/Behavioral ──► ExtensiveForm/Kuhn
   NormalForm/MixedStrategy ──► NormalForm/MoreStrategies

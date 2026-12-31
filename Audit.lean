@@ -770,6 +770,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.DoubleAuction.integral_gain_quarter
 #print axioms GameTheoryLib.Examples.DoubleAuction.integral_gain_le
 
+-- Phase 5AB · When does a market break down?
+#print axioms GameTheoryLib.exists_best_trade
+#print axioms GameTheoryLib.exists_payment_iff
+#print axioms GameTheoryLib.exists_alwaysSell_iff
+#print axioms GameTheoryLib.IsPossibleSale.eq_zero
+#print axioms GameTheoryLib.exists_sale_iff
+#print axioms GameTheoryLib.Examples.Lemons.eq_zero_of_lt_two
+#print axioms GameTheoryLib.Examples.Lemons.exists_alwaysSell_iff
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

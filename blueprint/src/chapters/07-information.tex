@@ -1986,3 +1986,63 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
   \uses{thm:second-best}
   Let the buyer offer $2 z / 3 + 1/4$ with $0 \le z \le 1$. Then the sellers with $s < z$ trade, and the mean payoff is $(b - 1/4) z - z^2 / 2$. This is largest for $z = \max(b - 1/4, 0)$. Lower offers never lead to trade, and higher offers only increase the price. The case of the seller is symmetric. For the best trade, use Theorem~\ref{thm:second-best} with $\alpha = 1/3$.
 \end{proof}
+
+\begin{theorem}[The best possible trade exists]
+  \label{thm:best-trade-exists}
+  \lean{GameTheoryLib.HasPositiveDensity.measure_Ioo_pos, GameTheoryLib.integral_buyerValue_Ici, GameTheoryLib.integral_sellerValue_Iic, GameTheoryLib.integral_virtual_pos, GameTheoryLib.exists_best_trade}
+  \leanok
+  \uses{thm:second-best}
+  In Theorem~\ref{thm:second-best}, let $c_1$ and $d_1$ be monotone, and let both orders of the values be possible. Then there is an $\alpha$ with $0 < \alpha < 1$ such that the rule $p_\alpha$ is possible and no possible rule has a larger mean gain.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:second-best, thm:myerson-satterthwaite}
+  Let $h(\alpha) = \mathbb{E}[(d_1(b) - c_1(s)) p_\alpha(s, b)]$. For $\alpha < 1$, the set of pairs with $c_\alpha(s) = d_\alpha(b)$ has the probability zero. For $\alpha = 1$, these pairs do not count, because the integrand is zero. So $h$ is continuous. For $\alpha = 0$, the rule is efficient. By Theorem~\ref{thm:myerson-satterthwaite}, it is not possible, so $h(0) < 0$. For $\alpha = 1$, the rule makes the mean as large as possible. Take two values $x < y$ inside both intervals. If they trade for $s \le x$ and $b \ge y$, then the mean is $(y - x) \, \mathbb{P}(s \le x) \, \mathbb{P}(b \ge y) > 0$. So $h(1) > 0$, and there is an $\alpha$ with $h(\alpha) = 0$.
+\end{proof}
+
+\begin{theorem}[Which sales are possible?]
+  \label{thm:possible-sale}
+  \lean{GameTheoryLib.IsPossibleSale, GameTheoryLib.IsPossibleSale.antitoneOn, GameTheoryLib.qualityRent, GameTheoryLib.IsPossibleSale.payoff_eq, GameTheoryLib.exists_payment_iff, GameTheoryLib.exists_alwaysSell_iff}
+  \leanok
+  \uses{thm:second-best}
+  A seller knows the quality $s$ of a good. It has a distribution function $F$ with a positive density $f$ on $[a, b]$. The good is worth $s$ to the seller and $g(s)$ to the buyer, and $g$ is integrable. For the answer $s$, the good is sold with the probability $p(s)$ for the payment $x(s)$. There is a payment such that the seller does not want to lie, all types of the seller take part, and the buyer does not lose on average, if and only if $p$ does not grow and
+  \[ \mathbb{E}\Big[\Big(g(s) - s - \frac{F(s)}{f(s)}\Big) p(s)\Big] \ge 0. \]
+  For $p = 1$, this is possible if and only if $b \le \mathbb{E}[g(s)]$. See~\cite[Theorem 2]{AusubelCramtonDeneckere2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:small-increments, thm:second-best}
+  By Lemma~\ref{lem:small-increments}, the payoff of the seller is $k + \int_s^b p(t) \, dt$ with a constant $k \ge 0$. Change the order of the integrals in the mean of this payoff. Then the mean gain of the buyer is the mean in the theorem minus $k$. For $p = 1$, the payment does not depend on $s$, so it is at least $b$.
+\end{proof}
+
+\begin{theorem}[When does a market break down?]
+  \label{thm:market-breakdown}
+  \lean{GameTheoryLib.priceGain, GameTheoryLib.isPossibleSale_price, GameTheoryLib.IsPossibleSale.eq_zero, GameTheoryLib.exists_sale_iff}
+  \leanok
+  \uses{thm:possible-sale}
+  In the setting of Theorem~\ref{thm:possible-sale}, there is a possible sale with $p(s) > 0$ for some $s > a$ if and only if there is a price $t \in (a, b]$ with $\mathbb{E}[(g(s) - t) 1_{s \le t}] \ge 0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:possible-sale, thm:best-trade-exists}
+  For the price $t$, exactly the qualities up to $t$ are sold. If the buyer does not lose, then this is a possible sale. For the other direction, write $k(s) = g(s) - s - F(s)/f(s)$. Then $\mathbb{E}[k(s) 1_{s \le t}] = \mathbb{E}[(g(s) - t) 1_{s \le t}]$. Let this be negative for all prices. Since $p$ does not grow, the set of $s$ with $p(s) \ge u$ is an interval up to some $t$, except for a set of measure zero. So
+  \[ \mathbb{E}[k(s) p(s)] = \int_0^1 \mathbb{E}[k(s) 1_{p(s) \ge u}] \, du, \]
+  and this is negative if $p(s) > 0$ for some $s > a$. This contradicts Theorem~\ref{thm:possible-sale}.
+\end{proof}
+
+\begin{proposition}[A market for used cars]
+  \label{prop:lemons}
+  \lean{GameTheoryLib.Examples.Lemons.priceGain_eq, GameTheoryLib.Examples.Lemons.eq_zero_of_lt_two, GameTheoryLib.Examples.Lemons.exists_alwaysSell_iff}
+  \leanok
+  \uses{thm:market-breakdown}
+  Let $s$ be uniform on $[0, 1]$ and $g(s) = \beta s$. For $\beta < 2$, each possible sale has $p(s) = 0$ for all $s > 0$. All cars can be sold with certainty if and only if $\beta \ge 2$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:market-breakdown, thm:possible-sale}
+  We have $\mathbb{E}[(\beta s - t) 1_{s \le t}] = (\beta / 2 - 1) t^2$ and $\mathbb{E}[\beta s] = \beta / 2$.
+\end{proof}

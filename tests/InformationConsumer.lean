@@ -503,4 +503,20 @@ example {ν : Measure ℝ} [IsProbabilityMeasure ν] (h : ∀ᵐ s ∂ν, s ∈ 
     ∃ x, IsPossibleSale ν 0 1 (fun _ => 2) (fun _ => 1) x :=
   (exists_alwaysSell_iff zero_le_one h (integrable_const 2)).2 (by simp)
 
+-- If only buyers with the value `2` pay more than `1`, and they are half of all buyers, then no offer
+-- gives the seller more than `1`.
+example {p x : ℝ → ℝ} {ν : Measure ℝ} [IsProbabilityMeasure ν] (h : IsPossibleOffer 0 2 p x)
+    (hν : ∀ᵐ v ∂ν, v ∈ Icc (0 : ℝ) 2) (hhalf : ∀ t > 1, ν.real (Ici t) ≤ 1 / 2) :
+    ∫ v, x v ∂ν ≤ 1 := by
+  refine h.integral_le le_rfl hν fun t ht => ?_
+  rcases le_or_gt t 1 with h₁ | h₁
+  · exact (mul_le_mul h₁ measureReal_le_one measureReal_nonneg zero_le_one).trans_eq (one_mul 1)
+  · linarith [mul_le_mul ht.2 (hhalf t h₁) measureReal_nonneg zero_le_two]
+
+-- After a price that all remaining buyers accept, nobody is left.
+example {accept : ℝ → ℝ} (h : ∀ v, 1 ≤ accept v) : nextState accept 3 1 = 0 := by
+  have h₁ : {v ∈ Icc (0 : ℝ) 3 | accept v < 1} = ∅ :=
+    eq_empty_of_forall_notMem fun v hv => (h v).not_gt hv.2
+  rw [nextState, h₁, insert_empty_eq, csSup_singleton]
+
 end Trade

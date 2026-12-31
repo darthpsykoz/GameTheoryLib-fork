@@ -311,7 +311,7 @@ GameTheoryLib/
 │   │   ├── Defs.lean                       StaticTeam, expected cost, policy game and optimality
 │   │   └── Radner.lean                     convexity, differentiability and Radner optimality
 │   ├── Trade.lean                      (umbrella)
-│   ├── Trade/                            trade with private values (Phases 5Z, 5AA, 5AB)
+│   ├── Trade/                            trade with private values (Phases 5Z, 5AA–5AC)
 │   │   ├── Defs.lean                       mechanisms, honest reports & payoffs up to a constant
 │   │   ├── Efficient.lean                  when efficient trade is possible & balanced payments
 │   │   ├── TwoTraders.lean                 one seller and one buyer (Myerson–Satterthwaite)
@@ -319,7 +319,9 @@ GameTheoryLib/
 │   │   ├── Possible.lean                   which rules for trade are possible
 │   │   ├── SecondBest.lean                 virtual values & the best possible trade of two traders
 │   │   ├── BestTrade.lean                  the best possible trade exists
-│   │   └── AdverseSelection.lean           only the seller knows the quality; when a market breaks down
+│   │   ├── AdverseSelection.lean           only the seller knows the quality; when a market breaks down
+│   │   ├── FixedPrice.lean                 no offer fixed in advance is better than one price
+│   │   └── RepeatedOffers.lean             a seller who can always name a new price
 │   ├── Experiments.lean                (umbrella)
 │   ├── Experiments/                      comparison of experiments (Phase 5D)
 │   │   ├── Defs.lean                       channels, randomized rules, garbling and risk
@@ -669,6 +671,8 @@ Active module flow:
   MathlibExtras/ProductMeasure + Information/Trade/{Possible, TwoTraders} ──► Information/Trade/SecondBest
   Information/Trade/SecondBest ──► Information/Trade/BestTrade
   MathlibExtras/SmallIncrements + Information/Trade/BestTrade ──► Information/Trade/AdverseSelection
+  MathlibExtras/SmallIncrements ──► Information/Trade/FixedPrice
+  Information/Trade/RepeatedOffers         (only uses Mathlib)
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated

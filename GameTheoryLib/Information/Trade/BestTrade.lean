@@ -352,7 +352,7 @@ trade if and only if the changed value of the buyer is higher, and no possible r
 mean gain.
 
 Reference: Ausubel, Cramton & Deneckere (2002), §2, which refers to Myerson and Satterthwaite
-(1983). There, the existence of `α` is not discussed. -/
+(1983). There, the existence of such an `α` has no proof. -/
 theorem exists_best_trade (hlt : ∀ i, lo i < hi i) (hgain : lo 0 < hi 1) (hcross : lo 1 < hi 0)
     (hf : ∀ i, HasPositiveDensity (μ i) (lo i) (hi i) (f i))
     (hs : MonotoneOn (sellerValue (μ 0) (f 0) 1) (Icc (lo 0) (hi 0)))

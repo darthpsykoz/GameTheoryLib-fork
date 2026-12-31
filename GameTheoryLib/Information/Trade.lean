@@ -4,8 +4,10 @@ public import GameTheoryLib.Information.Trade.AdverseSelection
 public import GameTheoryLib.Information.Trade.BestTrade
 public import GameTheoryLib.Information.Trade.Defs
 public import GameTheoryLib.Information.Trade.Efficient
+public import GameTheoryLib.Information.Trade.FixedPrice
 public import GameTheoryLib.Information.Trade.Partnership
 public import GameTheoryLib.Information.Trade.Possible
+public import GameTheoryLib.Information.Trade.RepeatedOffers
 public import GameTheoryLib.Information.Trade.SecondBest
 public import GameTheoryLib.Information.Trade.TwoTraders
 
@@ -20,4 +22,7 @@ possible trade with the largest mean gain.
 
 `AdverseSelection` treats a different case: only the seller knows the quality of the good, and the
 value of the buyer also depends on it. Then the market can break down.
+
+`FixedPrice` and `RepeatedOffers` treat a seller who names the prices. A seller who can fix all
+offers in advance needs only one price. A seller who can always change the price can get less.
 -/

@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA, 5AB | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AC | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1584,7 +1584,7 @@ Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
-[`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z, 5AA and 5AB in
+[`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AC in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
@@ -2238,6 +2238,24 @@ offers a price must expect to get only the bad qualities.
 to the buyer. For $\beta < 2$, no car with a positive quality is ever sold (`eq_zero_of_lt_two`). For $\beta \ge 2$, all cars can be sold.
 
 **Plan and reading.** [Implementation plan](plans/5AB.md) · [Consumer tests](tests/InformationConsumer.lean) · `[ACD02]` §2.
+
+### 5AC Does it help a seller if the price can change?
+
+A seller names a price, and only the buyer knows what the good is worth. Can the seller earn more with different prices at different dates?
+
+- [x] **All prices fixed in advance.** Then the answer is no. No [list of prices](GameTheoryLib/Information/Trade/FixedPrice.lean) and no lottery has a
+  larger mean profit than the best fixed price (`IsPossibleOffer.integral_le`, `integral_discounted_price_le`). This holds for each law of the values.
+- [x] **A new price at each date.** The seller cannot promise that the price will not fall. We define a [simple
+  equilibrium](GameTheoryLib/Information/Trade/RepeatedOffers.lean) in which both players have a best answer after each history.
+- [x] **The conjecture of Coase, for one example.** The value is uniform on $[0, 1]$. We find such an
+  [equilibrium](GameTheoryLib/Examples/Information/PatientBuyers.lean) for each discount factor $\delta < 1$ (`isStationaryEquilibrium`). For
+  $\delta \to 1$, the first price and the profit go to zero, and nothing is lost for both players together (`tendsto_firstPrice`, `tendsto_profit`,
+  `tendsto_gain`).
+
+**Example.** The best fixed price is $1/2$, and the profit is $1/4$. For $\delta = 3/4$, the first price without a promise is only $1/3$, and the
+profit is $1/6$.
+
+**Plan and reading.** [Implementation plan](plans/5AC.md) · [Consumer tests](tests/InformationConsumer.lean) · `[ACD02]` §§3.1, 4.1.
 
 ## 6 Extensive-form games
 

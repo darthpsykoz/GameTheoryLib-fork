@@ -13,6 +13,7 @@ public import GameTheoryLib.Dynamic.LQ
 public import GameTheoryLib.Dynamic.Minimax
 public import GameTheoryLib.Dynamic.Observation
 public import GameTheoryLib.Dynamic.Reachability
+public import GameTheoryLib.Dynamic.SequentialInspection
 
 /-!
 # Dynamic games
@@ -20,5 +21,6 @@ public import GameTheoryLib.Dynamic.Reachability
 Finite-horizon games with causal observations, worst-case guarantees, minimax DP,
 verification and existence of feedback equilibria, zero-sum and coupled LQ Riccati
 equations, controlled invariance, reachability, invariance covers, games against future
-selves, differential games in continuous time, and bargaining with alternating offers.
+selves, differential games in continuous time, bargaining with alternating offers, and a limited
+number of inspections.
 -/

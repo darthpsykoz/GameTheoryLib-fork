@@ -255,6 +255,17 @@ example : SplitTheUnit.game.weightedNashSolution (fun i => (bif i then 3 else 1 
 
 end SplitTheUnit
 
+section TestBan
+
+open SequentialInspection
+
+-- Nine more possible tests increase the value by `3 / 2`.
+example : value 1 10 2 10 = value 1 10 2 1 + 3 / 2 := by
+  rw [TestBan.value_ten_tests, TestBan.value_one_test]
+  norm_num
+
+end TestBan
+
 section TugOfWar
 
 open DifferentialGame GameTheoryLib.Examples.TugOfWar

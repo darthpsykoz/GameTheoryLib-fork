@@ -15,7 +15,7 @@ proved results.
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2N | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
-| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
+| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L, 3M | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
@@ -944,6 +944,22 @@ for each. If one player is more patient, then the limit is the Nash solution wit
 **Plan & Read.** [Implementation notes](plans/3L.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
 [Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[BOR92]` §§2.1–2.3. Historical: `[Rub82]`
 and `[SS84]`.
+
+### 3M A limited number of inspections
+
+- [x] **Decide when to inspect if there are not enough inspections.** In each of $n$ stages, an inspectee can break
+  the rules, but at most $k$ times. The inspector can inspect $m$ times. An undetected violation is worth one unit,
+  and a detected one costs $b$ and [ends the game](GameTheoryLib/Dynamic/SequentialInspection.lean).
+  - The value and optimal strategies of both players have explicit formulas (`isSaddlePoint`, `cost_optimal`).
+  - The optimal probability of an inspection only depends on the remaining stages and inspections. So the inspector
+    does not need to know about undetected violations (`isSaddlePoint_blindGame`).
+
+**Example.** A treaty [forbids weapon tests](GameTheoryLib/Examples/Dynamic/TestBan.lean). There are ten suspicious
+events and two inspections, and $b=1$. One possible test is worth $9/14$. The inspector looks at the first event
+with probability $5/28$.
+
+**Plan & Read.** [Implementation notes](plans/3M.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
+[Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[ASZ02]` §4.1. Historical: `[Dre62]` and `[vSt91]`.
 
 ---
 

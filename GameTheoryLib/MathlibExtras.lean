@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.MathlibExtras.AbsorbingChain
 public import GameTheoryLib.MathlibExtras.Berge
 public import GameTheoryLib.MathlibExtras.Brouwer
 public import GameTheoryLib.MathlibExtras.ConcaveEnvelope

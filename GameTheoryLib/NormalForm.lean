@@ -23,6 +23,7 @@ public import GameTheoryLib.NormalForm.Supermodular
 public import GameTheoryLib.NormalForm.TwoPlayer
 public import GameTheoryLib.NormalForm.Undominated
 public import GameTheoryLib.NormalForm.VariationalStability
+public import GameTheoryLib.NormalForm.WeaklyAcyclic
 public import GameTheoryLib.NormalForm.ZeroSum
 
 /-!
@@ -31,6 +32,6 @@ public import GameTheoryLib.NormalForm.ZeroSum
 Strategic, two-player, zero-sum, mixed, correlated, and constrained normal-form
 games, including existence of equilibria, perfect equilibria, rationalizable
 strategies, dominance and its order, improvement dynamics, potential and congestion games,
-supermodular games, smoothness, Stackelberg commitment,
+weakly acyclic games, supermodular games, smoothness, Stackelberg commitment,
 variational inequalities, Hodge decomposition, and minimax theory.
 -/

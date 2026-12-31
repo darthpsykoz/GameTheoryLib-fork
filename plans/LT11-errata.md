@@ -1,18 +1,19 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the [Lean formalization](2K.md) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
-for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979), to which the book
-refers for the proofs, were not read.
+for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
+Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions.
+of the equilibrium need more assumptions, and so does one on convergence.
 
 | Finding | Book | Status |
 |---|---|---|
 | [Existence for standard best responses](#existence-for-standard-best-responses) | Theorem 74, §2.3.2 | Assumption missing, counterexample and repair proved |
 | [Submodular games](#submodular-games) | Theorem 59, §2.2.4 | False for three players, counterexample and two-player case proved |
+| [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 
 ## Existence for standard best responses
@@ -38,6 +39,36 @@ allow. This is proved in [CyclicSubmodular.lean](../GameTheoryLib/Examples/Norma
 (`decreasing_differences` and `not_exists_isNashEquilibrium`).
 
 **Repair.** With two players a pure equilibrium exists (`TwoPlayerGame.exists_isNashEquilibrium_of_submodular`).
+
+## Best-response dynamics
+
+Definition 141 calls a game weakly acyclic if a path of improvements by single players leads from every profile to a pure
+Nash equilibrium. Theorem 142 says that sequential best-response dynamics then converge to such an equilibrium with
+probability one. But an improvement does not have to be a best reply.
+
+**Counterexample.** Let the payoffs be
+
+| | Left | Middle | Right |
+|---|---|---|---|
+| Top | 2, 0 | 0, 2 | 0, 1 |
+| Center | 0, 2 | 2, 0 | 0, 1 |
+| Bottom | 1, 0 | 1, 0 | 3, 3 |
+
+Bottom and Right are the only pure equilibrium. The game is weakly acyclic, because the players can improve by choosing
+Bottom and Right one after the other. But as long as nobody has done this, the best replies are Top, Center, Left and
+Middle, as in matching pennies. So best replies never reach the equilibrium from Top and Left. This is
+proved in [SecondBest.lean](../GameTheoryLib/Examples/NormalForm/SecondBest.lean) (`isWeaklyAcyclic`,
+`exists_eq_profile_of_bestResponds` and `ae_forall_not_isNashEquilibrium`).
+
+**Repair.** Assume that the paths to the equilibria consist of best replies. If players only move when they improve, and each
+such move has a positive probability at each time, then the play ends in a Nash equilibrium with probability one
+(`isWeaklyAcyclicUnderBestReplies_iff_ae_eventually`). This includes finite potential games, for which the book states the
+result as Corollary 143. If each improvement has a positive probability, and not only best replies, then
+Definition 141 is enough (`isWeaklyAcyclic_iff_ae_eventually`).
+
+In the book, a player with several best replies chooses one of them at random. Then the play can also leave an
+equilibrium. For example, if a player always gets the same payoff, then all actions are best replies. So the repair needs
+players who stay if they cannot improve.
 
 ## Limited powers
 

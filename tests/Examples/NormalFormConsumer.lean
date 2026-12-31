@@ -599,6 +599,18 @@ example {ρ γ : ℝ} (hρ : 0 < ρ) (x : ℝ) :
 
 end ScalarQuadraticSaddle
 
+section SecondBest
+
+-- Being weakly acyclic is not enough for random best replies.
+example : ∃ P : SecondBest.game.Profile → Convexity.StdSimplex ℝ SecondBest.game.Profile,
+    IsRandomWalkAlong SecondBest.game.BestResponds P ∧ SecondBest.game.IsWeaklyAcyclic ∧
+    ∀ᵐ x ∂chainLaw P (SecondBest.profile 0 0), ∀ n,
+      ¬ SecondBest.game.IsNashEquilibrium (chainState (SecondBest.profile 0 0) n x) :=
+  let ⟨P, hP⟩ := exists_isRandomWalkAlong _
+  ⟨P, hP, SecondBest.isWeaklyAcyclic, SecondBest.ae_forall_not_isNashEquilibrium hP⟩
+
+end SecondBest
+
 section SquareRootLoss
 
 open Examples.SquareRootLoss Set

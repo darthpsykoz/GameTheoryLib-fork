@@ -93,7 +93,7 @@ and references.
 |---|---|---|
 | **[Architecture Refactor & Rename](plans/REFACTOR.md)** | Rename `Lean4Games` → `GameTheoryLib`, migrate Phases 0–3 to representation-first pillars (`NormalForm/` + `NormalForm/ZeroSum/`, `Dynamic/{Observation,Invariance,InvariantCover}`), add directory umbrellas, and update checks/docs/blueprint | **Done** |
 | [1. Zero-sum normal-form games](PHASES.md#1-zero-sum-games) | Characterize pure saddles and mixed best responses, then prove mixed minimax via Sion | **Proved** · 1A, 1B, 1C |
-| [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, monotone best responses, rationalizable strategies, perfect equilibria, the order of elimination, and perfect equilibria of two-player games | **Proved** · 2A–2N |
+| [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, monotone best responses, rationalizable strategies, perfect equilibria, the order of elimination, perfect equilibria of two-player games, and weakly acyclic games | **Proved** · 2A–2O |
 | [3. Dynamic games & information](PHASES.md#3-dynamic-games) | Compare observations, verify minimax DP and feedback Nash policies, characterize safety/reachability & invariance codes, find equilibria between future selves, verify equilibria of differential games, solve bargaining with alternating offers, and use a limited number of inspections | **Proved** · 3A–3F, 3L, 3M |
 | [4. Quadratic (LQ) & decentralized games](PHASES.md#4-quadratic-and-decentralized-games) | Quadratic saddles (4A), Riccati feedback laws & $H_\infty$ bounds (4B), non-zero-sum LQ feedback Nash (4C), and Radner team optimality (4D) | **Proved** · 4A–4D |
 | [5. Repeated, stochastic & communication games](PHASES.md#5-stochastic-and-repeated-games) | Discounted and undiscounted stochastic values, Markov potential games, Blackwell approachability, repeated games with one informed player, no-regret bounds, regret matching, Blackwell experiments, strategic communication, Bayesian games, common knowledge, compression and investment games, inspection games and regularized learning | **Proved** · 5A–5H, 5K–5O |
@@ -241,6 +241,10 @@ finite game that is solved by strict dominance, players who take turns with best
 In 2N, the perfect equilibria of a finite two-player game are the Nash equilibria
 [without weakly dominated strategies](GameTheoryLib/NormalForm/Undominated.lean). With three players this
 [fails](GameTheoryLib/Examples/NormalForm/TwoMistakes.lean).
+
+In 2O, random improvements end in a pure Nash equilibrium with probability one if and only if the finite game is
+[weakly acyclic](GameTheoryLib/NormalForm/WeaklyAcyclic.lean). For random best replies, the paths to the equilibrium have
+to consist of best replies, which is [more](GameTheoryLib/Examples/NormalForm/SecondBest.lean).
 
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip

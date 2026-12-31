@@ -1,13 +1,15 @@
 module
 
 public import GameTheoryLib.NormalForm.ReplicatorAverages
-public import GameTheoryLib.Population.PlayersFictitiousPlay
+public import GameTheoryLib.Population.PlayersLogit
 public import GameTheoryLib.Repeated.Learning.SmallSteps
 
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Cross learning in matching pennies
@@ -26,6 +28,9 @@ But the averages of the strategies over time converge to the equilibrium
 Fictitious play in continuous time does better: each path converges to the equilibrium
 (`tendsto_fictitiousPlay`). At the time `t`, no player can gain more than `1 / (2 * t)`
 (`isApproxNashEquilibrium_fictitiousPlay`).
+
+The same holds for players who make mistakes. In the logit dynamics, each path converges to the
+equilibrium for all levels of the noise (`tendsto_logit`).
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §6.4.2. The
 text says that cross learning does not converge in general, since the replicator dynamics may not
@@ -203,6 +208,32 @@ equilibrium, for each start. -/
 theorem tendsto_fictitiousPlay {x : ℝ → game.mixedExtension.Profile}
     (hx : game.toClassGame.IsFictitiousPlayPath x) : Tendsto x atTop (𝓝 center) :=
   tendsto_of_isFictitiousPlayPath (by simp) sum_payoff hx fun _ => eq_center
+
+/-- The center is a logit equilibrium for each noise, because both sides give the same payoff. -/
+theorem isLogitEquilibrium_center (η : Fin 2 → ℝ) : game.IsLogitEquilibrium η center := by
+  have h₀ (c : Bool) := (expectedPayoff_zero center c).trans
+    (congrArg (fun w : ℝ => 1 / 2 * w + 1 / 4) (center_weights 1 c))
+  have h₁ (c : Bool) := (expectedPayoff_one center c).trans
+    (congrArg (fun w : ℝ => 1 / 2 * w + 1 / 4) (center_weights 0 (!c)))
+  have key (i : Fin 2) (r : ℝ) (u : game.strategy i → ℝ) (hu : u = fun _ => r) :
+      center i = gibbs (η i) u := by
+    refine StdSimplex.weights_inj.1 (Finsupp.ext fun c => ?_)
+    have hcard : Fintype.card (game.strategy i) = 2 := Fintype.card_bool
+    rw [center_weights, gibbs_weights, hu, Finset.sum_const, Finset.card_univ, hcard, two_nsmul]
+    have := Real.exp_pos (r / η i)
+    rw [div_eq_div_iff (by norm_num) (by positivity)]
+    ring
+  intro i
+  fin_cases i
+  · exact key 0 _ _ (funext h₀)
+  · exact key 1 _ _ (funext h₁)
+
+/-- **Mistakes do not matter here.** Each path of the logit dynamics converges to the equilibrium,
+for each start and all positive levels of the noise. -/
+theorem tendsto_logit {η : Fin 2 → ℝ} (hη : ∀ i, 0 < η i) {y : ℝ → game.mixedExtension.Profile}
+    (hy : game.toClassGame.IsLogitPath η y) : Tendsto y atTop (𝓝 center) := by
+  obtain ⟨μ, hμ, h⟩ := exists_forall_tendsto_logitEquilibrium (by simp) sum_payoff hη
+  exact (hμ center).1 (isLogitEquilibrium_center η) ▸ h y hy
 
 /-- **Cross learning settles** for each step `l`, although no pure profile is an equilibrium. -/
 theorem exists_far_le {l : ℝ} (hl : l ∈ Set.Ioc (0 : ℝ) 1) :

@@ -1141,7 +1141,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9Q)
+-- Phase 9 · Population games (9A–9B, 9E–9R)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -2030,6 +2030,19 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.tendsto_of_isFictitiousPlayPath
 #print axioms GameTheoryLib.Examples.CirclingPennies.isApproxNashEquilibrium_fictitiousPlay
 #print axioms GameTheoryLib.Examples.CirclingPennies.tendsto_fictitiousPlay
+#print axioms GameTheoryLib.ClassGame.isLogitPath_const_iff
+#print axioms GameTheoryLib.ClassGame.exists_isLogitState
+#print axioms GameTheoryLib.ClassGame.exists_isLogitPath
+#print axioms GameTheoryLib.ClassGame.gain_le_logitGain_add
+#print axioms GameTheoryLib.ClassGame.isNashEquilibrium_of_tendsto_isLogitState
+#print axioms GameTheoryLib.ClassGame.IsLogitPath.isLogitState_of_mapClusterPt
+#print axioms GameTheoryLib.ClassGame.IsLogitPath.logitGain_le
+#print axioms GameTheoryLib.ClassGame.IsContractive.exists_forall_tendsto_logit
+#print axioms GameTheoryLib.ClassGame.exists_forall_tendsto_logit_loadGame
+#print axioms GameTheoryLib.StrategicGame.IsWeightedPotential.isLogitEquilibrium_of_mapClusterPt
+#print axioms GameTheoryLib.StrategicGame.exists_forall_tendsto_logitEquilibrium
+#print axioms GameTheoryLib.StrategicGame.isApproxNashEquilibrium_of_isLogitPath
+#print axioms GameTheoryLib.Examples.CirclingPennies.tendsto_logit
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto
 #print axioms GameTheoryLib.Examples.OwnStations.tendsto_own
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own

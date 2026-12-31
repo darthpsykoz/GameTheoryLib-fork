@@ -151,7 +151,8 @@ theorem IsWeightedPotential.isPotential_toClassGame (hΦ : G.IsWeightedPotential
     Finset.mul_sum]
   exact Finset.sum_congr rfl fun c _ => by ring
 
-private theorem isLipschitz_expectedValue : IsLipschitzOnStates (G.expectedValue Φ) := by
+/-- The expected value of a function of the profile is Lipschitz in the mixed strategies. -/
+theorem isLipschitzOnStates_expectedValue : IsLipschitzOnStates (G.expectedValue Φ) := by
   let H : StrategicGame N ℝ := ⟨G.strategy, fun σ _ => Φ σ⟩
   let hfin (i : N) : Fintype (H.strategy i) := inferInstanceAs (Fintype (G.strategy i))
   rcases isEmpty_or_nonempty N with hN | ⟨⟨k⟩⟩
@@ -171,7 +172,7 @@ theorem IsWeightedPotential.isNashEquilibrium_of_mapClusterPt [∀ i, Finite (G.
   have := fun i => Fintype.ofFinite (G.strategy i)
   exact isNashEquilibrium_toClassGame_iff.1 (hy.isNashEquilibrium_of_mapClusterPt
     (fun i => inv_pos.2 (hw i)) (hΦ.isPotential_toClassGame fun i => (hw i).ne')
-      isLipschitz_expectedValue continuous_payoff_toClassGame hz)
+      isLipschitzOnStates_expectedValue continuous_payoff_toClassGame hz)
 
 /-- **Comparing players find equilibria in finite potential games.** The players compare the
 expected payoffs of two actions and move probability to the better one. The rate is the difference
@@ -182,7 +183,7 @@ theorem IsWeightedPotential.isNashEquilibrium_of_comparisonRule (hΦ : G.IsWeigh
     (hz : MapClusterPt z atTop y) : G.mixedExtension.IsNashEquilibrium z :=
   isNashEquilibrium_toClassGame_iff.1 (hy.isNashEquilibrium_of_mapClusterPt
     (fun i => inv_pos.2 (hw i)) (hΦ.isPotential_toClassGame fun i => (hw i).ne')
-      isLipschitz_expectedValue.continuous continuous_payoff_toClassGame
+      isLipschitzOnStates_expectedValue.continuous continuous_payoff_toClassGame
         (continuous_drift fun i => continuous_comparisonRule continuous_payoff_toClassGame
           (hγ i).le i)
         (hasPositiveCorrelation_perClass fun i _ =>
@@ -197,7 +198,7 @@ theorem IsWeightedPotential.tendsto_of_unique [∀ i, Finite (G.strategy i)]
     (hz : ∀ x, G.mixedExtension.IsNashEquilibrium x → x = z) : Tendsto y atTop (𝓝 z) := by
   have := fun i => Fintype.ofFinite (G.strategy i)
   exact hy.tendsto_of_forall_isNashEquilibrium (φ := id) (fun i => inv_pos.2 (hw i))
-    (hΦ.isPotential_toClassGame fun i => (hw i).ne') isLipschitz_expectedValue
+    (hΦ.isPotential_toClassGame fun i => (hw i).ne') isLipschitzOnStates_expectedValue
       continuous_payoff_toClassGame continuous_id fun x hx =>
         hz x (isNashEquilibrium_toClassGame_iff.1 hx)
 

@@ -44,6 +44,11 @@ example (p : game.mixedExtension.Profile) :
   obtain ⟨x, hx, hx₁⟩ := StrategicGame.exists_isFictitiousPlayPath_toClassGame p
   exact ⟨x, hx, hx₁, tendsto_fictitiousPlay hx⟩
 
+-- The players can also make mistakes, with different levels of noise.
+example {y : ℝ → game.mixedExtension.Profile} (hy : game.toClassGame.IsLogitPath ![1, 1 / 2] y) :
+    Tendsto y atTop (nhds center) :=
+  tendsto_logit (fun i => by fin_cases i <;> norm_num) hy
+
 end CirclingPennies
 
 section CoordinationPlay

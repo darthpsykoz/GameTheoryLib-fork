@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9Q | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9R | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3847,6 +3847,24 @@ equilibrium, and how fast?
 dynamics do not converge there.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9q-fictitious-play-in-continuous-time). `[LT11]` §3.5.4.
+
+### 9R The logit rule with several classes
+
+Users of different classes do not always choose a best action, but better actions are more likely. This is a smooth form of the best responses in 9P. Where does it lead?
+
+- [x] **[Logit states](GameTheoryLib/Population/ClassLogit.lean).** A path can stay at a state exactly if each class is equal to its logit choice
+  (`ClassGame.isLogitPath_const_iff`). There is such a state for continuous payoffs. If the noise goes to zero, then the limits are Nash equilibria.
+- [x] **[Potential games](GameTheoryLib/Population/ClassLogit.lean).** All limit points of a path are logit states (`ClassGame.IsLogitPath.isLogitState_of_mapClusterPt`). If
+  users choose between base stations, and more users never make a station better, then there is one logit state, and each path converges to it
+  (`ClassGame.exists_forall_tendsto_logit_loadGame`).
+- [x] **[The rate](GameTheoryLib/Population/ClassLogit.lean).** In the contractive games from 9Q, the distance to the logit choice, as a relative entropy, falls at least like
+  $e^{-t}$ (`ClassGame.IsLogitPath.logitGain_le`).
+- [x] **[Finite games](GameTheoryLib/Population/PlayersLogit.lean).** Let two players have payoffs with a constant sum. Then each path converges to the only logit equilibrium
+  (`StrategicGame.exists_forall_tendsto_logitEquilibrium`). In potential games with any number of players, all limit points are logit equilibria.
+
+**Example.** In [matching pennies](GameTheoryLib/Examples/Repeated/CirclingPennies.lean), each path converges to the Nash equilibrium, for all levels of the noise.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9r-the-logit-rule-with-several-classes). `[LT11]` §3.5.4.
 
 ---
 

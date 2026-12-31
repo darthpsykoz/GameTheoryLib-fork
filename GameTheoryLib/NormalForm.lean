@@ -32,6 +32,7 @@ public import GameTheoryLib.NormalForm.PlacesOnLineCount
 public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable
+public import GameTheoryLib.NormalForm.Satisfaction
 public import GameTheoryLib.NormalForm.SinglePeaked
 public import GameTheoryLib.NormalForm.Smoothness
 public import GameTheoryLib.NormalForm.Stackelberg
@@ -53,6 +54,6 @@ its order, improvement dynamics, potential and congestion games, weakly acyclic 
 supermodular games, smoothness, Stackelberg commitment, variational inequalities, Hodge
 decomposition, rules of a game that lead to a goal, votes over options on a line, the veto power
 of groups, sellers who choose places and prices, many sellers on a line,
-contracts and partnerships with hidden actions,
+contracts and partnerships with hidden actions, players who only need a minimum payoff,
 and minimax theory.
 -/

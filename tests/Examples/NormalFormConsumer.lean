@@ -39,6 +39,20 @@ example : IsOptimalColumn arrives (1 / 2) ![0, 0, 1] ∧
 
 end ChannelHopping
 
+section ChannelLoads
+
+open ChannelLoads
+
+-- Two channels are good enough for two users each. So three users can be satisfied, but not five.
+example {rate : Bool → ℕ → ℝ} (hM : ∀ c n, 1 ≤ rate c n ↔ n ≤ 2) :
+    (∃ σ, (loadGame (Fin 3) rate).IsSatisfactionEquilibrium (fun _ => 1) σ) ∧
+      ¬ ∃ σ, (loadGame (Fin 5) rate).IsSatisfactionEquilibrium (fun _ => 1) σ := by
+  rw [exists_isSatisfactionEquilibrium_iff (M := fun _ => 2) hM,
+    exists_isSatisfactionEquilibrium_iff (M := fun _ => 2) hM]
+  decide
+
+end ChannelLoads
+
 section AverageVote
 
 open AverageVote
@@ -896,6 +910,33 @@ example : ∃ P : SecondBest.game.Profile → Convexity.StdSimplex ℝ SecondBes
   ⟨P, hP, SecondBest.isWeaklyAcyclic, SecondBest.ae_forall_not_isNashEquilibrium hP⟩
 
 end SecondBest
+
+section ServiceDemands
+
+open ServiceDemands PowerControl RandomAccess
+open scoped NNReal
+
+-- Two users can both have a ratio of `1 / 2`, but not a ratio of `1`.
+example : (∃ p : Fin 2 → ℝ≥0, ∀ i, ((1 / 2 : ℝ≥0) : ℝ) ≤ (1 : ℝ≥0) * p i /
+      interference (fun _ => 1) 1 p i) ∧
+    ¬ ∃ p : Fin 2 → ℝ≥0, ∀ i, ((1 : ℝ≥0) : ℝ) ≤ (1 : ℝ≥0) * p i /
+      interference (fun _ => 1) 1 p i := by
+  constructor
+  · refine (exists_power_iff (h := fun _ => 1) (β := fun _ => 1 / 2) (fun _ => one_pos)
+      one_pos).2 ?_
+    norm_num [totalDemand]
+  · refine fun h => absurd ((exists_power_iff (h := fun _ => 1) (β := fun _ => 1)
+      (fun _ => one_pos) one_pos).1 h) ?_
+    norm_num [totalDemand]
+
+-- Two users cannot both be successful in more than one quarter of the time slots.
+example {x : Fin 2 → ℝ} (hx : ∀ i, x i ∈ Icc (0 : ℝ) 1) {r : ℝ}
+    (hr : ∀ i, r ≤ x i * silence x i) : r ≤ 1 / 4 := by
+  have h := exists_access_iff.1 ⟨x, hx, hr⟩
+  norm_num [bestRate] at h
+  linarith
+
+end ServiceDemands
 
 section SharedRelays
 

@@ -6,6 +6,7 @@ public import GameTheoryLib.Examples.NormalForm.BilinearGame
 public import GameTheoryLib.Examples.NormalForm.CMOP11
 public import GameTheoryLib.Examples.NormalForm.ChannelChoice
 public import GameTheoryLib.Examples.NormalForm.ChannelHopping
+public import GameTheoryLib.Examples.NormalForm.ChannelLoads
 public import GameTheoryLib.Examples.NormalForm.ConcavePotentialTies
 public import GameTheoryLib.Examples.NormalForm.Coordination
 public import GameTheoryLib.Examples.NormalForm.CorrelatedOpponents
@@ -47,6 +48,7 @@ public import GameTheoryLib.Examples.NormalForm.RandomAccessCount
 public import GameTheoryLib.Examples.NormalForm.RandomAccessStability
 public import GameTheoryLib.Examples.NormalForm.SecondBest
 public import GameTheoryLib.Examples.NormalForm.SensorAndIntruder
+public import GameTheoryLib.Examples.NormalForm.ServiceDemands
 public import GameTheoryLib.Examples.NormalForm.SharedRelays
 public import GameTheoryLib.Examples.NormalForm.SixStations
 public import GameTheoryLib.Examples.NormalForm.SquareRootLoss

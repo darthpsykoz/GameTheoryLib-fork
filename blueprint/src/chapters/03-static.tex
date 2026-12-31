@@ -1427,11 +1427,11 @@ simple graph.
   action sets, the identities of~\cite[\S4.1, Lemmas~4.1--4.4]{CandoganMenacheOzdaglarParrilo2011}
   give
   \begin{align*}
-    Du&=\sum_i D_i u_i, &
-    \Delta_0&=\sum_i\Delta_{0,i}, &
+    Du&=\sum_i D_i u_i, GameTheoryLib.Examples.ChannelLoads.
+    \Delta_0&=\sum_i\Delta_{0,i}, GameTheoryLib.Examples.ChannelLoads.
     \Delta_{0,i}&=D_i^*D_i=h_i\Pi_i,\\
-    D_i^\dagger&=h_i^{-1}D_i^*, &
-    \delta_0^\dagger D_i&=\Delta_0^\dagger\Delta_{0,i}, &
+    D_i^\dagger&=h_i^{-1}D_i^*, GameTheoryLib.Examples.ChannelLoads.
+    \delta_0^\dagger D_i&=\Delta_0^\dagger\Delta_{0,i}, GameTheoryLib.Examples.ChannelLoads.
     DD^\dagger\delta_0&=\delta_0.
   \end{align*}
   Here $\Pi_i$ subtracts the mean on each own-action fiber. Both for
@@ -1978,9 +1978,9 @@ weights are equal and cancel from the harmonicity test.
   In the weighted norm the unique nearest potential and harmonic games
   to $u$ are respectively
   \begin{align*}
-    \widehat u &= u-u_{\mathrm{harm}}, &
+    \widehat u &= u-u_{\mathrm{harm}}, GameTheoryLib.Examples.ChannelLoads.
     \widehat u_i &= \Pi_i\phi+(I-\Pi_i)u_i,\\
-    \widetilde u &= u-u_{\mathrm{pot}}, &
+    \widetilde u &= u-u_{\mathrm{pot}}, GameTheoryLib.Examples.ChannelLoads.
     \widetilde u_i &= u_i-\Pi_i\phi .
   \end{align*}
   Both retain $u_{\mathrm{nonstrat}}$~\cite[Theorems~6.1--6.2]{CandoganMenacheOzdaglarParrilo2011}.
@@ -4145,4 +4145,76 @@ outcomes.
   \leanok
   \uses{thm:license-auction}
   In the first case, take $k = K$. In the second case, take $k = \lfloor (n + 1) / 2 \rfloor$. In the example, the inventor gets about $1.88 e^2$ from the payments, about $1.02 e^2$ for one license, and at most $1.87 e^2$ for more licenses.
+\end{proof}
+
+\section{Users who only need a minimum quality}
+
+\begin{definition}[Satisfaction equilibrium]
+  \label{def:satisfaction}
+  \lean{GameTheoryLib.StrategicGame.IsSatisfactionEquilibrium, GameTheoryLib.StrategicGame.satisfactionGame}
+  \leanok
+  \uses{def:strategic-game}
+  Player $i$ needs the payoff $\gamma_i$. A profile $\sigma$ is a \emph{satisfaction equilibrium} if $u_i(\sigma) \ge \gamma_i$ for all $i$~\cite[Definition 40]{LasaulceTembine2011}. In the \emph{satisfaction game}, a player gets $1$ if $u_i(\sigma) \ge \gamma_i$, and $0$ otherwise.
+\end{definition}
+
+\begin{proposition}[The satisfaction game]
+  \label{prop:satisfaction-game}
+  \lean{GameTheoryLib.StrategicGame.isNashEquilibrium_satisfactionGame_iff, GameTheoryLib.StrategicGame.IsSatisfactionEquilibrium.isNashEquilibrium, GameTheoryLib.StrategicGame.improves_satisfactionGame_iff}
+  \leanok
+  \uses{def:satisfaction, def:nash-eq, def:improvement}
+  A profile is a Nash equilibrium of the satisfaction game if and only if each player is satisfied or cannot become satisfied by an own change. So each satisfaction equilibrium is a Nash equilibrium of the satisfaction game.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The payoffs are only $0$ and $1$.
+\end{proof}
+
+\begin{theorem}[Which signal qualities are possible?]
+  \label{thm:power-demands}
+  \lean{GameTheoryLib.Examples.ServiceDemands.targetPower, GameTheoryLib.Examples.ServiceDemands.totalDemand, GameTheoryLib.Examples.ServiceDemands.leastPower, GameTheoryLib.Examples.ServiceDemands.le_ratio_iff, GameTheoryLib.Examples.ServiceDemands.isStandard_targetPower, GameTheoryLib.Examples.ServiceDemands.isFixedPt_leastPower, GameTheoryLib.Examples.ServiceDemands.totalDemand_lt_one, GameTheoryLib.Examples.ServiceDemands.exists_power_iff, GameTheoryLib.Examples.ServiceDemands.isLeast_leastPower, GameTheoryLib.Examples.ServiceDemands.tendsto_iterate_targetPower}
+  \leanok
+  \uses{def:standard-map}
+  User $i$ has the power $p_i \ge 0$ and the gain $h_i > 0$, and $s > 0$ is the noise. User $i$ needs $h_i p_i \ge \beta_i (s + \sum_{j \ne i} h_j p_j)$ with $\beta_i \ge 0$. Let $\Theta = \sum_i \beta_i / (1 + \beta_i)$. There are powers for which all users are satisfied if and only if $\Theta < 1$. If also all $\beta_i > 0$, then
+  \[ p_i = \frac{\beta_i}{1 + \beta_i} \cdot \frac{s}{(1 - \Theta) h_i} \]
+  are the smallest such powers. If each user always chooses the smallest power that is enough at present, then the powers converge to these powers from each start.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:standard-map}
+  Let $T = s + \sum_j h_j p_j$. User $i$ is satisfied if and only if $h_i p_i \ge T \beta_i / (1 + \beta_i)$. The sum over all users gives $T - s \ge \Theta T$, so $\Theta < 1$. For $T = s / (1 - \Theta)$ and equality for all users, we get the formula. The map to the smallest power that is enough is standard, so Theorem~\ref{thm:standard-map} gives the rest.
+\end{proof}
+
+\begin{theorem}[Which success rates are possible?]
+  \label{thm:access-demands}
+  \lean{GameTheoryLib.Examples.ServiceDemands.bestRate, GameTheoryLib.Examples.ServiceDemands.prod_successRate_le, GameTheoryLib.Examples.ServiceDemands.mul_silence_const, GameTheoryLib.Examples.ServiceDemands.exists_access_iff, GameTheoryLib.Examples.ServiceDemands.successRates, GameTheoryLib.Examples.ServiceDemands.not_convex_successRates}
+  \leanok
+  \uses{def:random-access}
+  Each of $K$ users transmits with an own probability $x_i$ and is successful with the probability $x_i \prod_{j \ne i} (1 - x_j)$. All users can have a success rate of at least $r$ if and only if $r \le \frac{1}{K} (1 - \frac{1}{K})^{K - 1}$. For $K \ge 2$, the set of possible success rates is not convex. See~\cite[\S9.2.1.6]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The product of all success rates is $\prod_i x_i (1 - x_i)^{K - 1}$. Each factor is at most its value for $x_i = 1/K$. So the smallest rate is at most the given number, and $x_i = 1/K$ gives this rate. If the users take turns, each has the mean rate $1/K$. This is not possible for fixed probabilities.
+\end{proof}
+
+\begin{theorem}[A channel that is good enough]
+  \label{thm:channel-loads}
+  \lean{GameTheoryLib.Examples.ChannelLoads.load, GameTheoryLib.Examples.ChannelLoads.loadGame, GameTheoryLib.Examples.ChannelLoads.excess, GameTheoryLib.Examples.ChannelLoads.sum_load, GameTheoryLib.Examples.ChannelLoads.excess_le, GameTheoryLib.Examples.ChannelLoads.isSatisfactionEquilibrium_iff, GameTheoryLib.Examples.ChannelLoads.excess_lt, GameTheoryLib.Examples.ChannelLoads.length_le_excess, GameTheoryLib.Examples.ChannelLoads.isNashEquilibrium_satisfactionGame_iff, GameTheoryLib.Examples.ChannelLoads.isWeaklyAcyclic, GameTheoryLib.Examples.ChannelLoads.exists_isSatisfactionEquilibrium_iff, GameTheoryLib.Examples.ChannelLoads.ae_eventually_isSatisfactionEquilibrium}
+  \leanok
+  \uses{def:satisfaction, def:weakly-acyclic}
+  There are $K$ users and finitely many channels. Channel $c$ is good enough for its users if and only if it has at most $M_c$ users.
+  \begin{enumerate}
+    \item All users can be satisfied if and only if $K \le \sum_c M_c$.
+    \item Let one unsatisfied user at a time move to a channel where this user is satisfied. The number of moves is at most $\sum_c \max(0, n_c - M_c) \le K$, where $n_c$ are the numbers of users at the start.
+    \item Let $K \le \sum_c M_c$. If no such move is possible, then all users are satisfied. If each such move has a positive probability and nothing else can happen, then all users are satisfied after some time, with probability one.
+  \end{enumerate}
+  See~\cite[\S6.8]{LasaulceTembine2011} for a similar procedure.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:satisfaction-game, thm:weakly-acyclic}
+  Each move lowers the sum in~(2) by at least one, because the user leaves a channel with too many users and the new channel still has enough space. If an unsatisfied user has no such move, then all channels are full and one has too many users, so $K > \sum_c M_c$. The rest follows from Theorem~\ref{thm:weakly-acyclic}.
 \end{proof}

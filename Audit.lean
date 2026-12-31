@@ -1417,6 +1417,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.Licensing.auctionRevenue_lt_royaltyRevenue
 #print axioms GameTheoryLib.Examples.Licensing.industryProfit_le
 
+-- Phase 2AF · Users who only need a minimum quality
+#print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_satisfactionGame_iff
+#print axioms GameTheoryLib.Examples.ServiceDemands.exists_power_iff
+#print axioms GameTheoryLib.Examples.ServiceDemands.isLeast_leastPower
+#print axioms GameTheoryLib.Examples.ServiceDemands.tendsto_iterate_targetPower
+#print axioms GameTheoryLib.Examples.ServiceDemands.exists_access_iff
+#print axioms GameTheoryLib.Examples.ServiceDemands.not_convex_successRates
+#print axioms GameTheoryLib.Examples.ChannelLoads.exists_isSatisfactionEquilibrium_iff
+#print axioms GameTheoryLib.Examples.ChannelLoads.length_le_excess
+#print axioms GameTheoryLib.Examples.ChannelLoads.ae_eventually_isSatisfactionEquilibrium
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

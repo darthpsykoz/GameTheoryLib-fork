@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AF | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AD | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1106,6 +1106,24 @@ and then the firms choose their quantities. Let `K` be the number of licensed fi
   have together (`Licensing.industryProfit_le`).
 
 **Plan & Read.** [Implementation plan](plans/2AE.md). `[Kam92]` §§2, 3, 5 and 7.
+
+### 2AF Users who only need a minimum quality
+
+Often, a user of a network does not look for the best quality, but only needs a minimum. A [satisfaction
+equilibrium](GameTheoryLib/NormalForm/Satisfaction.lean) gives each player what this player needs. When does it exist, and how do the users find it?
+
+- [x] **The satisfaction game.** Satisfied players get one, and all others get zero. We compare its Nash equilibria with the satisfaction equilibria
+  (`StrategicGame.isNashEquilibrium_satisfactionGame_iff`).
+- [x] **Power control.** We say [exactly which signal qualities](GameTheoryLib/Examples/NormalForm/ServiceDemands.lean) are possible at the same time
+  (`ServiceDemands.exists_power_iff`). There is a smallest solution (`ServiceDemands.isLeast_leastPower`), and the users find it step by step
+  (`ServiceDemands.tendsto_iterate_targetPower`).
+- [x] **Random access.** For equal needs, we find the largest success rate that all users can have (`ServiceDemands.exists_access_iff`). The set of
+  possible rates is not convex (`ServiceDemands.not_convex_successRates`).
+- [x] **The choice of a channel.** All users can be satisfied if and only if there is [enough space](GameTheoryLib/Examples/NormalForm/ChannelLoads.lean)
+  (`ChannelLoads.exists_isSatisfactionEquilibrium_iff`). Then a few moves by single users are enough (`ChannelLoads.length_le_excess`), and random moves
+  also succeed (`ChannelLoads.ae_eventually_isSatisfactionEquilibrium`).
+
+**Plan & Read.** [Implementation plan](plans/2AF.md). `[LT11]` §§1.5.4.11, 6.8 and 9.2.1.6.
 
 ---
 

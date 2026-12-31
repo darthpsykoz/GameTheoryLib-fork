@@ -806,3 +806,18 @@ example {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (W : Finset (Finset
   ring
 
 end Influence
+
+section Tribes
+
+open GameTheoryLib.Coalitional
+
+-- With two tribes of two members, each player has the influence `3 / 8`.
+example (i : Fin 2 × Fin 2) : influence (tribes (Fin 2) (Fin 2)) {i} = 3 / 8 := by
+  rw [influence_tribes_singleton]
+  norm_num
+
+-- Three of these four players can always decide together.
+example : influence (tribes (Fin 2) (Fin 2)) {(0, 0), (0, 1), (1, 0)} = 1 :=
+  influence_tribes_eq_one ⟨0, by decide⟩ (by decide)
+
+end Tribes

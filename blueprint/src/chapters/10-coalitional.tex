@@ -37,7 +37,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
-\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. Games without transferable utility
+\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -3100,4 +3100,44 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:kkl, thm:influence, lem:cube-variance}
   Take a player with the largest influence and let this player always help yes. This increases the probability of yes by at least one half of the influence. Repeat this $k$ times for the new rule. By Theorem~\ref{thm:kkl}, each step multiplies the probability of no by at most $1 - p \log n / (3 n)$. This gives~(1). For~(2), use~(1) for yes and for no, and take both groups together.
+\end{proof}
+
+\begin{definition}[Tribes]
+  \label{def:tribes}
+  \lean{GameTheoryLib.Coalitional.tribes, GameTheoryLib.Coalitional.addDummies}
+  \leanok
+  The players belong to $m$ tribes with $b$ members each. In the rule of the \emph{tribes}, the answer is yes if all members of some tribe vote yes~\cite[Example~4.3]{Linial1994}. We can add players without a vote to a rule: the new rule only looks at the votes of the old players.
+\end{definition}
+
+\begin{theorem}[Influence in tribes]
+  \label{thm:tribes}
+  \lean{GameTheoryLib.Coalitional.card_tribes, GameTheoryLib.Coalitional.influence_tribes_singleton, GameTheoryLib.Coalitional.influence_tribes_eq_one}
+  \leanok
+  \uses{def:tribes, def:influence}
+  In the rule of the tribes, the following holds.
+  \begin{enumerate}
+    \item The probability of no is $(1 - 2^{-b})^m$.
+    \item Each player has the influence $2 \cdot 2^{-b} (1 - 2^{-b})^{m - 1}$.
+    \item If a group contains a whole tribe and at least one member of each tribe, then it has the influence one.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:influence}
+  The tribes vote independently, and a tribe votes yes without exception with the probability $2^{-b}$. This gives~(1). A player decides if all others in the tribe vote yes, and no other tribe is unanimous. This gives~(2). For~(3), the group reaches yes with its own tribe, and no with one vote in each tribe.
+\end{proof}
+
+\begin{theorem}[The best possible order]
+  \label{thm:tribes-tight}
+  \lean{GameTheoryLib.Coalitional.card_addDummies, GameTheoryLib.Coalitional.influence_addDummies, GameTheoryLib.Coalitional.exists_influence_le_log_div}
+  \leanok
+  \uses{def:tribes, def:influence}
+  Players without a vote have no influence, and they do not change the probability of yes and the influences of the others. For each $n \ge 2$, there is a rule for $n$ players such that yes has a probability between $\frac{1}{2}$ and $\frac{3}{4}$ in a random vote, and each player has at most the influence $12 \log n / n$~\cite[§4.1]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:tribes, thm:influence}
+  Each vote of the old players belongs to the same number of votes of all players. This gives the first part. For the second part, take the largest $b$ with $b 2^b \le n$. Use $2^b$ tribes with $b$ members, and add players without a vote. The probability of no is $(1 - 2^{-b})^{2^b}$, which is at least $\frac{1}{4}$ and at most $e^{-1}$. Each influence is at most $2 \cdot 2^{-b}$. Now $n < (b + 1) 2^{b + 1} \le 4 b 2^b$ and $b \log 2 \le \log n$ give the claim.
 \end{proof}

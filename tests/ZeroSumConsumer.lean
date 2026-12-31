@@ -227,6 +227,26 @@ example : IsValue (fun u w : Bool => if u = w then (1 : ℝ) else 0) (1 / 2) := 
 
 end MatrixValue
 
+section CompletelyMixed
+
+open MatrixGame
+
+variable {U W : Type*} [Fintype U] [Fintype W]
+
+-- With more columns than rows, some player has an optimal mixture that does not use all actions.
+example {M : Matrix U W ℝ} {v : ℝ} (h : Fintype.card U < Fintype.card W) :
+    ¬ IsCompletelyMixed M v := fun hM => h.ne hM.card_eq
+
+-- The value of a completely mixed game is a ratio of the determinant and the sum of the cofactors.
+example [DecidableEq U] {M : Matrix U U ℝ} {v : ℝ} (hM : IsCompletelyMixed M v) (hv : v ≠ 0) :
+    v = M.det / ∑ u, ∑ w, M.adjugate u w := by
+  have h := hM.mul_sum_adjugate
+  have h₀ : ∑ u, ∑ w, M.adjugate u w ≠ 0 := fun h₀ =>
+    (hM.det_ne_zero hv).1 (by rw [← h, h₀, mul_zero])
+  rw [eq_div_iff h₀, h]
+
+end CompletelyMixed
+
 section MeasureExtension
 
 open MeasureTheory

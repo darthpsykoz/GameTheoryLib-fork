@@ -17,6 +17,7 @@ public import GameTheoryLib.NormalForm.MoreStrategies
 public import GameTheoryLib.NormalForm.Pareto
 public import GameTheoryLib.NormalForm.Perfect
 public import GameTheoryLib.NormalForm.Potential
+public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable
 public import GameTheoryLib.NormalForm.Smoothness
 public import GameTheoryLib.NormalForm.Stackelberg
@@ -32,7 +33,7 @@ public import GameTheoryLib.NormalForm.ZeroSum
 # Normal-form games
 
 Strategic, two-player, zero-sum, mixed, correlated, and constrained normal-form
-games, including existence of equilibria, perfect equilibria, rationalizable
+games, including existence of equilibria, perfect and proper equilibria, rationalizable
 strategies, dominance and its order, improvement dynamics, potential and congestion games,
 weakly acyclic games, supermodular games, smoothness, Stackelberg commitment,
 variational inequalities, Hodge decomposition, and minimax theory.

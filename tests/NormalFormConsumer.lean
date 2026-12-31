@@ -692,6 +692,15 @@ example {A B : Type} [Finite A] [Finite B] {G : TwoPlayerGame A B ℝ}
   · simpa using hν.not_weaklyDominates .row p
   · simpa [StrategicGame.deviate] using hμ.not_weaklyDominates .col p
 
+-- A proper equilibrium never uses an action that is strictly dominated by another one.
+example {μ : G.mixedExtension.Profile} (h : G.IsProperEquilibrium μ)
+    {i : N} {a b : G.strategy i} (hab : ∀ σ : G.Profile,
+      G.payoff (G.deviate σ i a) i < G.payoff (G.deviate σ i b) i) (σ : G.Profile) :
+    (μ i).weights a = 0 :=
+  h.isPerfectEquilibrium.weights_eq_zero (.single b)
+    (fun σ => by rw [Convexity.iConvexComb_single]; exact (hab σ).le)
+    ⟨σ, by rw [Convexity.iConvexComb_single]; exact hab σ⟩
+
 end Refinements
 
 section EliminationOrders

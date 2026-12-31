@@ -5,6 +5,7 @@ public import GameTheoryLib.Examples.NormalForm.CMOP11
 public import GameTheoryLib.Examples.NormalForm.ConcavePotentialTies
 public import GameTheoryLib.Examples.NormalForm.Coordination
 public import GameTheoryLib.Examples.NormalForm.CorrelatedOpponents
+public import GameTheoryLib.Examples.NormalForm.CostlyMistake
 public import GameTheoryLib.Examples.NormalForm.CoupledQuadratic
 public import GameTheoryLib.Examples.NormalForm.Cournot
 public import GameTheoryLib.Examples.NormalForm.CyclicCongestion

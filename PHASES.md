@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2P | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Q | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Q | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -769,6 +769,18 @@ contradicts a theorem in the textbook.
 every profile is an equilibrium. For each $t > 0$, only two of them are left.
 
 **Plan & Read.** [Implementation plan](plans/2P.md). `[MSZ20]` §5.10 and Exercise 5.86 (historical: `[KM86]`).
+
+### 2Q Proper equilibria
+
+- [x] **Compare mistakes.** In a [proper equilibrium](GameTheoryLib/NormalForm/Proper.lean), players can make mistakes, but a worse
+  action is much less likely than a better one. Every proper equilibrium is perfect
+  (`IsProperEquilibrium.isPerfectEquilibrium`).
+- [x] **Myerson's theorem.** Every finite game has a proper equilibrium (`exists_isProperEquilibrium`).
+
+**Example.** Two players can agree to a deal, refuse it, or [do harm to both](GameTheoryLib/Examples/NormalForm/CostlyMistake.lean). If they
+fear this harm, it is a perfect equilibrium that both refuse. In the only proper equilibrium, both agree.
+
+**Plan & Read.** [Implementation plan](plans/2Q.md). `[BO99]` §3.5.5 (historical: `[Mye78]`).
 
 ---
 

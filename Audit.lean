@@ -331,6 +331,15 @@ run_cmd do
 #print axioms GameTheoryLib.SequentialInspection.isStackelbergEquilibrium_announcement
 #print axioms GameTheoryLib.SequentialInspection.IsSubgamePerfect.payoff_lt_announcement
 
+-- Phase 3 · Infinite games of perfect information (3O)
+#print axioms GameTheoryLib.MathlibExtras.exists_injective_forall_mem
+#print axioms GameTheoryLib.InfiniteGame.canForce_or_of_isClosed
+#print axioms GameTheoryLib.InfiniteGame.canForce_or_of_isOpen
+#print axioms GameTheoryLib.InfiniteGame.iSup_iInf_play_eq
+#print axioms GameTheoryLib.InfiniteGame.iSup_iInf_play_eq_of_finite
+#print axioms GameTheoryLib.InfiniteGame.canForce_compl_of_countable
+#print axioms GameTheoryLib.InfiniteGame.exists_not_canForce
+
 -- Phase 4 · Quadratic games (4A)
 #print axioms GameTheoryLib.MathlibExtras.posDef_schurComplement_right
 #print axioms GameTheoryLib.MathlibExtras.isUnit_fromBlocks_neg
@@ -1122,6 +1131,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_weightedNashSolution
 #print axioms GameTheoryLib.Examples.TestBan.cost_le
 #print axioms GameTheoryLib.Examples.SpotCheck.isStackelbergEquilibrium_published
+#print axioms GameTheoryLib.Examples.IrrationalNumber.not_canForce_periodic
 
 -- Headline worked examples · ExtensiveForm
 #print axioms GameTheoryLib.Examples.EntryDeterrence.isNashEquilibrium_iff

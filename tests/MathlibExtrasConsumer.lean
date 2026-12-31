@@ -573,6 +573,17 @@ example (X : EdgeFlow G) :
 
 end Graph
 
+section InjectiveChoice
+
+-- If two sets have at least two elements each, then we can choose different elements.
+example {α : Type} {A B : Set α} (hA : 2 ≤ Cardinal.mk A) (hB : 2 ≤ Cardinal.mk B) :
+    ∃ a ∈ A, ∃ b ∈ B, a ≠ b := by
+  obtain ⟨f, hf, h⟩ := exists_injective_forall_mem (S := fun i : Bool => cond i A B) fun i => by
+    cases i <;> simpa
+  exact ⟨f true, h true, f false, h false, fun h' => Bool.noConfusion (hf h')⟩
+
+end InjectiveChoice
+
 section KKMS
 
 -- The theorem of Knaster, Kuratowski and Mazurkiewicz: one closed set for each vertex.

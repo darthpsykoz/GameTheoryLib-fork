@@ -25,6 +25,7 @@ public import GameTheoryLib.MathlibExtras.GenericMatrix
 public import GameTheoryLib.MathlibExtras.GlobalSolution
 public import GameTheoryLib.MathlibExtras.Helmholtz
 public import GameTheoryLib.MathlibExtras.Hoeffding
+public import GameTheoryLib.MathlibExtras.InjectiveChoice
 public import GameTheoryLib.MathlibExtras.KKMS
 public import GameTheoryLib.MathlibExtras.KKT
 public import GameTheoryLib.MathlibExtras.KakutaniFan

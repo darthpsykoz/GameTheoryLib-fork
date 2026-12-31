@@ -85,6 +85,7 @@ GameTheoryLib/
 │   ├── GlobalSolution.lean               global solutions of bounded Lipschitz differential equations
 │   ├── Helmholtz.lean                    three-term complexes and finite simple graph flows
 │   ├── Hoeffding.lean                    exponential moment bounds for real simplex averages
+│   ├── InjectiveChoice.lean              different elements from large sets
 │   ├── KKMS.lean                         closed covers of a simplex & balanced collections
 │   ├── KKT.lean                          Karush–Kuhn–Tucker theorem without convexity
 │   ├── KakutaniFan.lean                  Kakutani–Fan–Glicksberg & Schauder–Tychonoff fixed points
@@ -207,6 +208,7 @@ GameTheoryLib/
 │   ├── AnnouncedInspection.lean          inspections with a loss for both players (Phase 3N)
 │   ├── Defs.lean                         DynamicGame, History, JointRule, trajectory, totalCost, costToGo
 │   ├── Observation.lean                  causal observations, policies & refinement decoders
+│   ├── InfiniteGame.lean                 infinite games of perfect information & open targets (Phase 3O)
 │   ├── Invariance.lean                   stationary controlledPre, IsControlledInvariant, safetySet, reachSet (`Invariance` ns)
 │   ├── InvariantCover.lean               noiseless memoryless invariance covers (`Invariance` ns)
 │   ├── Differential.lean               (umbrella)
@@ -228,6 +230,7 @@ GameTheoryLib/
 │   ├── Existence.lean                    feedback equilibria from equilibria of the stage games
 │   ├── Reachability.lean                 CanStaySafe, CanReachSafely & invariant-code trajectories
 │   ├── SequentialInspection.lean         a limited number of inspections (Phase 3M)
+│   ├── UndeterminedGame.lean             a game in which no player can always win (Phase 3O)
 │   ├── LQ.lean                         (umbrella)
 │   └── LQ/                               finite-horizon linear-quadratic games
 │       ├── ZeroSum.lean                  (umbrella)
@@ -694,6 +697,7 @@ Active module flow:
   NormalForm/ZeroSum/SaddlePoint ──► Dynamic/Guarantees
   NormalForm/TwoPlayer ──► Dynamic/SequentialInspection
   Dynamic/SequentialInspection + NormalForm/Stackelberg ──► Dynamic/AnnouncedInspection
+  MathlibExtras/InjectiveChoice + Dynamic/InfiniteGame ──► Dynamic/UndeterminedGame
   Dynamic/Defs ──► Dynamic/Observation ──► Dynamic/{Guarantees, FeedbackNash}
   Dynamic/Guarantees ──► Dynamic/{Minimax, Reachability}
   Dynamic/{FeedbackNash, Minimax} ──► Dynamic/Existence

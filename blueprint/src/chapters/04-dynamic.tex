@@ -24,6 +24,9 @@ This chapter develops Phase~3 of GameTheoryLib:
   \item \textbf{A limited number of inspections:}
         \leanmod{GameTheoryLib.Dynamic.SequentialInspection},
         \leanmod{GameTheoryLib.Dynamic.AnnouncedInspection}.
+  \item \textbf{Infinite games of perfect information:}
+        \leanmod{GameTheoryLib.Dynamic.InfiniteGame},
+        \leanmod{GameTheoryLib.Dynamic.UndeterminedGame}.
 \end{itemize}
 
 \section{Finite-horizon dynamics and causal observations}
@@ -1041,4 +1044,106 @@ game in which the players can agree on every division of one unit.
   \leanok
   \uses{thm:announced-inspection-equilibrium, thm:announced-inspection}
   $s(2, 1) = 3$ for $b = 1$, and $s(2, 1) = \frac{3}{2}$ for $-\frac{1}{2}$ in place of $b$.
+\end{proof}
+
+\section{Infinite games of perfect information}
+
+This section follows~\cite[Sections~2--4]{Mycielski1992}.
+
+\begin{definition}[Infinite games]
+  \label{def:infinite-game}
+  \lean{GameTheoryLib.InfiniteGame.history, GameTheoryLib.InfiniteGame.Strategy, GameTheoryLib.InfiniteGame.Follows, GameTheoryLib.InfiniteGame.CanForce, GameTheoryLib.InfiniteGame.playHistory, GameTheoryLib.InfiniteGame.play}
+  \leanok
+  Let $P$ be a set and $T \subseteq \mathbb{N}$. At each time $n \in T$, the first player chooses $p_n \in P$. At all other times, the second player does. Both
+  players see all earlier choices. In the usual order, $T$ is the set of even numbers. Let $X \subseteq P^{\mathbb{N}}$ be the \emph{target}. The first
+  player \emph{can force} $X$ if they have a strategy such that $p \in X$ for all sequences $p$ that follow it.
+\end{definition}
+
+\begin{proposition}[Strategies and outcomes]
+  \label{prop:infinite-game-play}
+  \lean{GameTheoryLib.InfiniteGame.follows_play_left, GameTheoryLib.InfiniteGame.follows_play_right, GameTheoryLib.InfiniteGame.eq_play, GameTheoryLib.InfiniteGame.exists_eq_play_left, GameTheoryLib.InfiniteGame.exists_eq_play_right, GameTheoryLib.InfiniteGame.CanForce.not_canForce_compl}
+  \leanok
+  \uses{def:infinite-game}
+  Two strategies $a$ and $b$ determine one sequence $p(a, b)$ that follows both. So it is not possible that the first player can force $X$ and the second player can
+  force the complement of $X$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Use induction on the time.
+\end{proof}
+
+\begin{theorem}[Gale and Stewart]
+  \label{thm:gale-stewart}
+  \lean{GameTheoryLib.InfiniteGame.canForce_or_of_isClosed, GameTheoryLib.InfiniteGame.canForce_or_of_isOpen}
+  \leanok
+  \uses{def:infinite-game}
+  Take the product topology for the discrete topology on $P$. If $X$ is closed or open, then the first player can force $X$, or the second player can force the
+  complement of $X$~\cite[Proposition~3.2]{Mycielski1992}, after~\cite{GaleStewart1953}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $X$ be closed, and let the second player be unable to force the complement. The first player can always move such that this stays true. Then each finite
+  part of the sequence $p$ is the start of a sequence in $X$. As $X$ is closed, $p \in X$. For open targets, exchange the players.
+\end{proof}
+
+\begin{theorem}[Games with a value]
+  \label{thm:infinite-game-value}
+  \lean{GameTheoryLib.InfiniteGame.iSup_iInf_play_eq, GameTheoryLib.InfiniteGame.iSup_iInf_play_eq_of_finite}
+  \leanok
+  \uses{def:infinite-game}
+  Let $f$ be a payoff with values in $[-\infty, \infty]$. For each $x$, let $\{f < x\}$ or $\{f \le x\}$ be open or closed. Then
+  $\sup_a \inf_b f(p(a, b)) = \inf_b \sup_a f(p(a, b))$~\cite[Corollary~3.3]{Mycielski1992}. This holds in particular if $f$ only depends on the first $n$
+  choices~\cite[Proposition~2.1]{Mycielski1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:gale-stewart, prop:infinite-game-play}
+  If the left side is smaller, then choose $x$ between both sides. By Theorem~\ref{thm:gale-stewart}, the first player can guarantee at least $x$, or the
+  second player can guarantee at most $x$. Both are impossible.
+\end{proof}
+
+\begin{theorem}[Countable targets]
+  \label{thm:infinite-game-countable}
+  \lean{GameTheoryLib.InfiniteGame.canForce_compl_of_countable}
+  \leanok
+  \uses{def:infinite-game}
+  Let $P$ have at least two elements. A player who moves infinitely often can avoid every countable set.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Enumerate the set. At the move number $k$, choose something else than the sequence number $k$.
+\end{proof}
+
+\begin{theorem}[A game without a winner]
+  \label{thm:undetermined-game}
+  \lean{GameTheoryLib.MathlibExtras.exists_injective_forall_mem, GameTheoryLib.InfiniteGame.exists_not_canForce}
+  \leanok
+  \uses{def:infinite-game}
+  Let $P$ be countable with at least two elements, and let both players move infinitely often. Then there is a target $X$ such that the first player cannot
+  force $X$, and the second player cannot force the complement~\cite[Proposition~3.1]{Mycielski1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:infinite-game-play}
+  There are at most as many strategies as real numbers, and at least as many sequences follow each of them. By transfinite recursion, choose a
+  sequence for each strategy of each player, such that all these sequences are different. Let $X$ contain the sequences for the strategies of the second player.
+\end{proof}
+
+\begin{proposition}[Writing an irrational number]
+  \label{prop:irrational-number}
+  \lean{GameTheoryLib.Examples.IrrationalNumber.periodic, GameTheoryLib.Examples.IrrationalNumber.countable_periodic, GameTheoryLib.Examples.IrrationalNumber.canForce_compl_periodic, GameTheoryLib.Examples.IrrationalNumber.not_canForce_periodic}
+  \leanok
+  \uses{def:infinite-game}
+  Two players write decimal digits, one after the other. The second player can always prevent that the digits are periodic from some place on.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:infinite-game-countable, prop:infinite-game-play}
+  There are countably many such sequences, because finitely many digits determine all others.
 \end{proof}

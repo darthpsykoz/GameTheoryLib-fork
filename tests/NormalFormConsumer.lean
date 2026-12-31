@@ -759,6 +759,23 @@ example : ∃ P : G.Profile → Convexity.StdSimplex ℝ G.Profile, IsRandomWalk
 
 end WeaklyAcyclic
 
+section Experiments
+
+open StrategicGame
+
+-- In a finite game with an exact potential, rare experiments lead to an equilibrium in at least 99
+-- percent of the steps.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+    [∀ i, Fintype (G.strategy i)] [∀ i, Nonempty (G.strategy i)] {Φ : G.Profile → ℝ}
+    (hΦ : G.IsExactPotential Φ) : ∃ ε > 0, ∃ T₀ : ℕ, ∀ T ≥ T₀, ∀ x, (1 - 1 / 100) * T ≤
+      ∑ t ∈ Finset.range T,
+        G.equilibriumChance (fun i => uniformExperiment (G.strategy i) ε) x t := by
+  have h := hΦ.isOrdinalPotential.isGeneralizedOrdinalPotential.isWeaklyAcyclicUnderBestReplies
+  obtain ⟨ε, hε, h⟩ := h.isWeaklyAcyclic.exists_forall_share_le (δ := 1 / 100) (by norm_num)
+  exact ⟨ε, hε, h ε hε le_rfl⟩
+
+end Experiments
+
 section Implementation
 
 variable {N A Θ : Type*} [Fintype N] [DecidableEq N] {v : Θ → N → A → ℝ} {F : Θ → Set A}

@@ -15,6 +15,7 @@ public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.EliminationOrder
 public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
+public import GameTheoryLib.NormalForm.Experiments
 public import GameTheoryLib.NormalForm.HotellingLine
 public import GameTheoryLib.NormalForm.Implementation
 public import GameTheoryLib.NormalForm.Improvement

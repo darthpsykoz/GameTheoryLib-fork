@@ -4826,6 +4826,59 @@ outcomes.
   The best choice of a user against $y$ is $(1 - y + \alpha x) / (1 + \alpha)$, where $x$ is the old load. The formulas follow by induction.
 \end{proof}
 
+\begin{lemma}[Drift bound]
+  \label{lem:drift-bound}
+  \lean{GameTheoryLib.MathlibExtras.sum_iterate_iConvexComb_le}
+  \leanok
+  Let a Markov chain have finitely many outcomes in each step. Let $V \ge 0$ and $b$ be real functions of the state, and let $C$ be a number. At each state $x$, let the average of $V$ after one step be at most $V(x) - b(x) + C$. Then the sum of the averages of $b$ in the first $n$ steps is at most the average of $V$ at the start plus $n C$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Add the inequalities for the first $n$ steps.
+\end{proof}
+
+\begin{definition}[Learning by experiments]
+  \label{def:experiments}
+  \lean{GameTheoryLib.StrategicGame.tryOut, GameTheoryLib.StrategicGame.remember, GameTheoryLib.StrategicGame.experimentLaw, GameTheoryLib.StrategicGame.equilibriumChance, GameTheoryLib.StrategicGame.uniformExperiment, GameTheoryLib.StrategicGame.uniformExperiment_none, GameTheoryLib.StrategicGame.uniformExperiment_some}
+  \leanok
+  \uses{def:strategic-game, def:nash-eq, def:mixed-strategy}
+  Each player remembers an action and a payoff. In each step, the players independently repeat this action or try an action by chance. A player who tries an action remembers it and its payoff if this payoff is higher than the remembered one. Otherwise, this player does not change the memory. A player who repeats the action remembers the new payoff~\cite[\S 6.3]{LasaulceTembine2011}. A \emph{uniform experiment} has the probability $\varepsilon \in [0, 1]$, and then each action has the same probability.
+\end{definition}
+
+\begin{theorem}[Rare experiments]
+  \label{thm:experiments}
+  \lean{GameTheoryLib.StrategicGame.IsWeaklyAcyclic.exists_le_sum_equilibriumChance, GameTheoryLib.StrategicGame.IsWeaklyAcyclic.exists_le_sum_equilibriumChance_uniform, GameTheoryLib.StrategicGame.IsWeaklyAcyclic.exists_forall_share_le}
+  \leanok
+  \uses{def:experiments, def:weakly-acyclic}
+  Let a weakly acyclic game have finitely many players and actions.
+  \begin{enumerate}
+    \item Let $c > 0$. There is a number $K$ such that the following holds for all $0 < \varepsilon \le 1$. Let each player repeat the action with a probability of at least $1 - \varepsilon$, and try each action with a probability of at least $c \varepsilon$. Then for each start and each $T$, the expected number of steps with a pure Nash equilibrium in the first $T$ steps is at least $T - K (\varepsilon T + 1 / \varepsilon)$.
+    \item The same is true for uniform experiments, and then $K$ only depends on the game.
+    \item Let $\delta > 0$. If $\varepsilon > 0$ is small enough, then for uniform experiments and all large $T$, the expected share of the steps with a pure Nash equilibrium is at least $1 - \delta$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:drift-bound}
+  Let $\rho$ be the number of improvements to the closest pure Nash equilibrium, and let $n$ be the number of players. Let $V = 1 - \beta^\rho$, plus $2 (n + 1) \varepsilon$ if somebody remembers a wrong payoff. For a small $\beta$, the average of $V$ goes down by at least $\kappa \varepsilon$ in each step, except at equilibria with correct memories. There, one experiment does not change the actions, so $V$ goes up by at most $C \varepsilon^2$ on average. Use Lemma~\ref{lem:drift-bound}. The third part follows from the second one.
+\end{proof}
+
+\begin{theorem}[The share of the experiments]
+  \label{thm:keep-trying}
+  \lean{GameTheoryLib.Examples.KeepTrying.game, GameTheoryLib.Examples.KeepTrying.start, GameTheoryLib.Examples.KeepTrying.isNashEquilibrium_iff, GameTheoryLib.Examples.KeepTrying.isWeaklyAcyclic, GameTheoryLib.Examples.KeepTrying.remember_start, GameTheoryLib.Examples.KeepTrying.equilibriumChance_eq, GameTheoryLib.Examples.KeepTrying.equilibriumChance_lt}
+  \leanok
+  \uses{def:experiments, def:nash-eq, def:weakly-acyclic}
+  Each of $n$ players has a good action with the payoff $1$ and a bad action with the payoff $0$. The game is weakly acyclic, and in the only pure Nash equilibrium, everybody chooses the good action. If the players start there, then they never remember the bad action. With uniform experiments, they play the equilibrium with the probability $(1 - \varepsilon / 2)^n$ in each step. For $n = 3$ and $0 < \varepsilon \le 1 / 2$, this is less than $1 - \varepsilon$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{def:potential-games, thm:weakly-acyclic}
+  The number of good actions is an exact potential. A player tries the bad action with the probability $\varepsilon / 2$, and the players are independent.
+\end{proof}
+
 \begin{theorem}[Relays with full power]
   \label{thm:full-power-relays}
   \lean{GameTheoryLib.Examples.ParallelChannels.fullPowerFactor, GameTheoryLib.Examples.ParallelChannels.fullPowerRate, GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_fullPower}

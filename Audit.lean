@@ -799,6 +799,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ServerRequests.value_zero
 #print axioms GameTheoryLib.Examples.ServerRequests.exists_gain_le_of_lastAction
 
+-- Phase 5AF · Two players learn to share
+#print axioms GameTheoryLib.TwoPlayerGame.isFictitiousPlay_iff_sum_le
+#print axioms GameTheoryLib.SharingGame.demand_eq_or
+#print axioms GameTheoryLib.SharingGame.exists_forall_eq_left
+#print axioms GameTheoryLib.SharingGame.exists_forall_eq_right
+#print axioms GameTheoryLib.SharingGame.exists_isFictitiousPlay
+#print axioms GameTheoryLib.SharingGame.exists_isFictitiousPlay_forall_ne
+#print axioms GameTheoryLib.Examples.SharedReceiver.exists_forall_eq_of_lt
+#print axioms GameTheoryLib.Examples.SharedReceiver.demand_one_of_zero
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

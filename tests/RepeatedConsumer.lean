@@ -638,6 +638,22 @@ example (G : TwoPlayerGame (Fin 2) (Fin 2) ℝ) (h : G.IsNondegenerate) :
     G.toStrategicGame.HasFictitiousPlayProperty :=
   h.hasFictitiousPlayProperty
 
+-- Two players share `10`, and nobody may have more than `9`. If they first ask for `1` and `2`, then
+-- they always share `8` and `2` in the end. This is not the Nash solution `(5, 5)`.
+example : ∃ s : ℕ → (SharingGame.game id id 9 9 10).toStrategicGame.Profile,
+    (SharingGame.game id id 9 9 10).toStrategicGame.IsFictitiousPlay s ∧
+      ∃ T, ∀ t ≥ T, s t .row = (8 : ℝ) ∧ s t .col = (2 : ℝ) := by
+  have h₁ : SharingGame.IsStart id 9 9 10 1 2 :=
+    ⟨strictMono_id.strictMonoOn _, rfl, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num⟩
+  have h₂ : SharingGame.IsStart id 9 9 10 2 1 :=
+    ⟨strictMono_id.strictMonoOn _, rfl, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num⟩
+  obtain ⟨s, hs, ha, hb⟩ := SharingGame.exists_isFictitiousPlay h₁ h₂
+  obtain ⟨T, hT⟩ := SharingGame.exists_forall_eq_right h₁ h₂ hs ha hb (by norm_num)
+  have h : (10 : ℝ) - 2 = 8 := by norm_num
+  exact ⟨s, hs, T, fun t ht => ⟨(hT t ht).1.trans h, (hT t ht).2⟩⟩
+
 end FictitiousPlay
 
 section Discounted

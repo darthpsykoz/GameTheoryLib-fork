@@ -3546,3 +3546,66 @@ Throughout this section, each player's stage payoffs are bounded.
   Let $T \ge 1/2$. The second user sends a request. Then the server is free with a probability $r$, and it waits for the second user with a probability $p$. If $r \le 4 p$, then the second user sends a packet now. If not, then it sends another request before the packet. After the packet, it starts again.
   By induction, $g_n(\sigma, \tau) \le 2 (9/10)^n - 1/10$.
 \end{proof}
+
+\begin{definition}[The sharing game]
+  \label{def:sharing-game}
+  \lean{GameTheoryLib.TwoPlayerGame.isFictitiousPlay_iff_sum_le, GameTheoryLib.SharingGame.IsFeasible, GameTheoryLib.SharingGame.share, GameTheoryLib.SharingGame.game, GameTheoryLib.SharingGame.IsStart}
+  \leanok
+  \uses{thm:fictitious-play}
+  Two players share the amount $v$. They choose the demands $x$ and $y$. If $0 \le x \le m_1$, $0 \le y \le m_2$ and $x + y \le v$, then the payoffs are $u_1(x)$ and $u_2(y)$. Otherwise, both payoffs are zero~\cite[\S 5.6.2]{LasaulceTembine2011}. The players use fictitious play. So each new demand has the largest sum of the payoffs against all past demands of the other player.
+
+  Let $a$ and $b$ be the first demands. In the following results, $u_1$ and $u_2$ are strictly increasing on $[0, \infty)$ with $u_1(0) = u_2(0) = 0$, and $a, b \ge 0$, $a + b \le v$, $a, b < v$, $v - b \le m_1$ and $v - a \le m_2$.
+\end{definition}
+
+\begin{theorem}[Two players learn to share]
+  \label{thm:sharing-game}
+  \lean{GameTheoryLib.SharingGame.demand_one, GameTheoryLib.SharingGame.demand_eq_or, GameTheoryLib.SharingGame.exists_forall_eq_left, GameTheoryLib.SharingGame.exists_forall_eq_right, GameTheoryLib.SharingGame.exists_isFictitiousPlay}
+  \leanok
+  \uses{def:sharing-game}
+  There is a fictitious play for these first demands. Take any such play.
+  \begin{enumerate}
+    \item In the second round, the demands are $v - b$ and $v - a$.
+    \item The first player only uses the demands $a$ and $v - b$, and the second one only $b$ and $v - a$.
+    \item If $u_1(a) u_2(v - a) > u_1(v - b) u_2(b)$, then from some round on, the players always play $(a, v - a)$.
+    \item If $u_1(a) u_2(v - a) < u_1(v - b) u_2(b)$, then from some round on, the players always play $(v - b, b)$.
+  \end{enumerate}
+  Compare~\cite[Theorem 156]{LasaulceTembine2011}, which states the first two parts without $v - b \le m_1$ and $v - a \le m_2$, and which says that the result is a weighted Nash solution.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A demand up to $a$ works against $b$ and $v - a$. A demand above $a$ and up to $v - b$ works only against $b$. So the best demand is $a$ or $v - b$, and it is $a$ if the share of $b$ in the past rounds is below $\alpha = u_1(a) / u_1(v - b)$. In the same way, the second player asks for $b$ if the share of $a$ is below $\beta = u_2(b) / u_2(v - a)$. In the third part, $\alpha > \beta$. As long as both players do the same, both shares are equal. They move towards the interval between $\beta$ and $\alpha$, and the change in one round goes to zero. So they reach the interval. From then on, the first player always asks for $a$, and the second one for $v - a$.
+\end{proof}
+
+\begin{theorem}[No agreement]
+  \label{thm:sharing-no-agreement}
+  \lean{GameTheoryLib.SharingGame.exists_isFictitiousPlay_forall_ne}
+  \leanok
+  \uses{def:sharing-game}
+  Let $u_1 = u_2$, $m_1 = m_2$ and $a = b < v / 2$. Then there is a fictitious play in which both players make the same demand in each round, and the sum of the demands is never $v$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sharing-game}
+  Both players ask for $a$ if this is one of the best demands. Then they do the same in each round, and the demands are $a$ or $v - a$.
+\end{proof}
+
+\begin{theorem}[Two senders and one receiver]
+  \label{thm:shared-receiver}
+  \lean{GameTheoryLib.Examples.SharedReceiver.rateGame, GameTheoryLib.Examples.SharedReceiver.isStart, GameTheoryLib.Examples.SharedReceiver.exists_forall_eq_of_lt, GameTheoryLib.Examples.SharedReceiver.exists_forall_eq_of_gt, GameTheoryLib.Examples.SharedReceiver.exists_isFictitiousPlay_forall_add_ne, GameTheoryLib.Examples.SharedReceiver.demand_one_of_zero}
+  \leanok
+  \uses{def:sharing-game}
+  Two senders with the powers $p, q > 0$ choose their rates. The payoffs are the rates, $m_1 = \log(1 + p)$, $m_2 = \log(1 + q)$ and $v = \log(1 + p + q)$~\cite[Example 157]{LasaulceTembine2011}. The assumptions of Definition~\ref{def:sharing-game} hold if $a \ge \log(1 + p / (1 + q))$, $b \ge \log(1 + q / (1 + p))$ and $a + b \le v$.
+  \begin{enumerate}
+    \item Let these assumptions hold with $a + b < v$. If $a < b$, then from some round on, the senders always play $(v - b, b)$. If $a > b$, then they always play $(a, v - a)$.
+    \item Let $p = q$ and $\log(1 + p / (1 + p)) \le a < v / 2$. For the start $(a, a)$, there is a fictitious play in which the sum of the rates is never $v$.
+    \item For the start $(0, 0)$, the demands in the second round are $m_1$ and $m_2$, and both numbers are less than $v$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sharing-game, thm:sharing-no-agreement}
+  For the first part, $a (v - a) - (v - b) b = (a - b)(v - a - b)$. In the third part, all demands up to the own limit work.
+\end{proof}

@@ -3,6 +3,7 @@ module
 public import GameTheoryLib.NormalForm.Decomposition.Bimatrix
 public import GameTheoryLib.Repeated.Learning.FictitiousPlay
 
+import GameTheoryLib.MathlibExtras.EmpiricalLaw
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
@@ -83,64 +84,23 @@ private theorem iConvexComb_eq_sum_univ {ι : Type*} [Fintype ι] (p : StdSimple
 
 end General
 
-section GeneralFinite
+section Deviations
 
-variable {A B : Type u} [Finite A] [Finite B] (G : TwoPlayerGame A B ℝ)
+variable {A B : Type u} (G : TwoPlayerGame A B ℝ)
 
 /-- Row's expected payoff from playing pure action `a` against mixed beliefs `μ`. -/
 theorem expectedPayoff_deviate_row (μ : G.toStrategicGame.mixedExtension.Profile) (a : A) :
     G.toStrategicGame.expectedPayoff (deviate μ .row (.single a)) .row =
-      (μ .col : StdSimplex ℝ B).iConvexComb (G.payoff₁ a) := by
-  let _ : Fintype A := Fintype.ofFinite A
-  let _ : Fintype B := Fintype.ofFinite B
-  classical
-  let μcol : StdSimplex ℝ B := μ .col
-  rw [G.expectedPayoff_row]
-  change _ = μcol.iConvexComb (G.payoff₁ a)
-  rw [iConvexComb_eq_sum_univ]
-  have hrow (a' : A) :
-      (deviate μ .row (.single a) .row).weights a' = if a' = a then 1 else 0 := by
-    change (StdSimplex.single (R := ℝ) a).weights a' = _
-    by_cases h : a' = a
-    · simp [h]
-    · simp [h, StdSimplex.weights_single]
-  have hcol (b : B) :
-      (deviate μ .row (.single a) .col).weights b = μcol.weights b := rfl
-  simp_rw [hrow, hcol]
-  rw [sum_eq_single a]
-  · simp
-  · intro a' _ hne
-    simp [hne]
-  · intro h
-    exact absurd (mem_univ a) h
+      (μ .col : StdSimplex ℝ B).iConvexComb (G.payoff₁ a) :=
+  (G.toStrategicGame.iConvexComb_independentProduct_deviate μ .row a).symm.trans
+    (iConvexComb_independentProduct_apply μ TwoPlayer.col (G.payoff₁ a))
 
 /-- Column's expected payoff from playing pure action `b` against mixed beliefs `μ`. -/
 theorem expectedPayoff_deviate_col (μ : G.toStrategicGame.mixedExtension.Profile) (b : B) :
     G.toStrategicGame.expectedPayoff (deviate μ .col (.single b)) .col =
-      (μ .row : StdSimplex ℝ A).iConvexComb fun a => G.payoff₂ a b := by
-  let _ : Fintype A := Fintype.ofFinite A
-  let _ : Fintype B := Fintype.ofFinite B
-  classical
-  let μrow : StdSimplex ℝ A := μ .row
-  rw [G.expectedPayoff_col]
-  change _ = μrow.iConvexComb fun a => G.payoff₂ a b
-  rw [iConvexComb_eq_sum_univ]
-  have hrow (a : A) :
-      (deviate μ .col (.single b) .row).weights a = μrow.weights a := rfl
-  have hcol (b' : B) :
-      (deviate μ .col (.single b) .col).weights b' = if b' = b then 1 else 0 := by
-    change (StdSimplex.single (R := ℝ) b).weights b' = _
-    by_cases h : b' = b
-    · simp [h]
-    · simp [h, StdSimplex.weights_single]
-  simp_rw [hrow, hcol]
-  refine sum_congr rfl fun a _ => ?_
-  rw [sum_eq_single b]
-  · simp
-  · intro b' _ hne
-    simp [hne]
-  · intro h
-    exact absurd (mem_univ b) h
+      (μ .row : StdSimplex ℝ A).iConvexComb fun a => G.payoff₂ a b :=
+  (G.toStrategicGame.iConvexComb_independentProduct_deviate μ .col b).symm.trans
+    (iConvexComb_independentProduct_apply μ TwoPlayer.row fun a => G.payoff₂ a b)
 
 /-- Row's expected payoff from pure action `a` against the empirical beliefs after round `t`. -/
 theorem expectedPayoff_beliefs_row (s : ℕ → G.toStrategicGame.Profile) (t : ℕ) (a : A) :
@@ -169,6 +129,28 @@ theorem expectedPayoff_beliefs_col (s : ℕ → G.toStrategicGame.Profile) (t : 
   simp_rw [iConvexComb_single]
   push_cast
   rfl
+
+/-- In a fictitious play of a two-player game, each new action is best against the list of the past
+actions of the other player. The sets of actions can be infinite. -/
+theorem isFictitiousPlay_iff_sum_le {s : ℕ → G.toStrategicGame.Profile} :
+    G.toStrategicGame.IsFictitiousPlay s ↔ ∀ t,
+      (∀ a : A, ∑ k ∈ range (t + 1), G.payoff₁ a (s k .col) ≤
+        ∑ k ∈ range (t + 1), G.payoff₁ (s (t + 1) .row) (s k .col)) ∧
+      ∀ b : B, ∑ k ∈ range (t + 1), G.payoff₂ (s k .row) b ≤
+        ∑ k ∈ range (t + 1), G.payoff₂ (s k .row) (s (t + 1) .col) := by
+  have hr (t : ℕ) (a : A) := G.expectedPayoff_beliefs_row s t a
+  have hc (t : ℕ) (b : B) := G.expectedPayoff_beliefs_col s t b
+  rw [isFictitiousPlay_iff]
+  refine forall_congr' fun t => ⟨fun h => ⟨fun a => ?_, fun b => ?_⟩, fun h i => ?_⟩
+  · have := ((hr t a).symm.trans_le (h .row a)).trans_eq (hr t (s (t + 1) .row))
+    rwa [div_le_div_iff_of_pos_right (by positivity)] at this
+  · have := ((hc t b).symm.trans_le (h .col b)).trans_eq (hc t (s (t + 1) .col))
+    rwa [div_le_div_iff_of_pos_right (by positivity)] at this
+  · cases i with
+    | row => exact fun a => ((hr t a).trans_le (div_le_div_of_nonneg_right (h.1 a)
+        (by positivity))).trans_eq (hr t (s (t + 1) .row)).symm
+    | col => exact fun b => ((hc t b).trans_le (div_le_div_of_nonneg_right (h.2 b)
+        (by positivity))).trans_eq (hc t (s (t + 1) .col)).symm
 
 /-- Two-player improvement principle (row player): under Footnote 6's tie-breaking rule,
 whenever the row player switches to a new pure action, it strictly improves their payoff
@@ -246,7 +228,8 @@ equilibrium.
 
 Reference: Monderer & Shapley, *Fictitious Play Property for Games with Identical
 Interests* (1996), §2, Remark 3. -/
-theorem eventually_const_of_no_simultaneous_switch {s : ℕ → G.toStrategicGame.Profile}
+theorem eventually_const_of_no_simultaneous_switch [Finite A] [Finite B]
+    {s : ℕ → G.toStrategicGame.Profile}
     (hid : G.payoff₁ = G.payoff₂)
     (hs : G.toStrategicGame.IsFictitiousPlay s)
     (hstay : G.toStrategicGame.StaysOnBestResponse s)
@@ -368,7 +351,7 @@ theorem eventually_const_of_no_simultaneous_switch {s : ℕ → G.toStrategicGam
     push_cast at hbr
     nlinarith only [hbr, hm', hsum_sub, hδ]
 
-end GeneralFinite
+end Deviations
 
 section TwoByTwo
 

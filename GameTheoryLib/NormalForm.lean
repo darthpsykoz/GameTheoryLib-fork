@@ -20,6 +20,7 @@ public import GameTheoryLib.NormalForm.Perfect
 public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable
+public import GameTheoryLib.NormalForm.SinglePeaked
 public import GameTheoryLib.NormalForm.Smoothness
 public import GameTheoryLib.NormalForm.Stackelberg
 public import GameTheoryLib.NormalForm.StandardBestResponse
@@ -38,5 +39,5 @@ games, including existence of equilibria, perfect and proper equilibria, rationa
 strategies, dominance and its order, improvement dynamics, potential and congestion games,
 weakly acyclic games, supermodular games, smoothness, Stackelberg commitment,
 variational inequalities, Hodge decomposition, rules of a game that lead to a goal,
-and minimax theory.
+votes over options on a line, and minimax theory.
 -/

@@ -153,6 +153,7 @@ GameTheoryLib/
 │   ├── Perfect.lean                      perturbed games & existence of perfect equilibria
 │   ├── Proper.lean                       equilibria in which costly mistakes are less likely
 │   ├── Rationalizable.lean               rationalizable strategies & dominance by mixed strategies
+│   ├── SinglePeaked.lean                 votes over options on a line & the median voter
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
 │   ├── Stackelberg.lean                  leader–follower commitment, tie-breaking & value bounds
 │   ├── StandardBestResponse.lean         unique equilibria & convergence for standard best responses
@@ -581,6 +582,7 @@ Active module flow:
   NormalForm/TwoPlayer ──► NormalForm/Supermodular
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
   NormalForm/Basic ──► NormalForm/Implementation
+  NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked
   MathlibExtras/SimplexProjection + NormalForm/MixedStrategy ──► NormalForm/EquilibriumManifold
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
   MathlibExtras/KakutaniFan + NormalForm/Perfect ──► NormalForm/Proper

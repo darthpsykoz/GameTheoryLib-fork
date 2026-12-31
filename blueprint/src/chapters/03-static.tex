@@ -76,6 +76,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.Proper}.
   \item \textbf{Rules that lead to a goal:}
         \leanmod{GameTheoryLib.NormalForm.Implementation}.
+  \item \textbf{Votes over options on a line:}
+        \leanmod{GameTheoryLib.NormalForm.SinglePeaked}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -3171,4 +3173,72 @@ outcomes.
   \leanok
   \uses{thm:maskin-necessary}
   Let the other woman be the mother instead. Then no woman starts to like a decision better than to give the child to the first one. So this decision would have to stay good.
+\end{proof}
+
+\section{Votes over options on a line}
+
+\begin{definition}[Single peaks and medians]
+  \label{def:single-peaked}
+  \lean{GameTheoryLib.IsSinglePeaked, GameTheoryLib.IsMedian, GameTheoryLib.IsWeakCondorcetWinner, GameTheoryLib.IsKthPeak}
+  \leanok
+  Let the options $A$ be linearly ordered, and let there be $n$ voters. Voter $i$ has a \emph{single peak} $p_i$ if the payoff $u_i$ is strictly increasing up to $p_i$ and strictly decreasing after it~\cite[\S1.3]{Moulin1994}. An option $m$ is a \emph{median} if at least $n / 2$ peaks satisfy $p_i \le m$ and at least $n / 2$ peaks satisfy $p_i \ge m$.
+  An option $a$ is a \emph{weak Condorcet winner} if, for each $b$, at least as many voters like $a$ better than $b$ as the other way round. The $k$-th smallest peak counts equal peaks several times.
+\end{definition}
+
+\begin{theorem}[Black's theorem]
+  \label{thm:black-median}
+  \lean{GameTheoryLib.isWeakCondorcetWinner_iff_isMedian, GameTheoryLib.exists_isKthPeak, GameTheoryLib.IsKthPeak.isMedian, GameTheoryLib.exists_isMedian, GameTheoryLib.IsMedian.eq_of_odd}
+  \leanok
+  \uses{def:single-peaked}
+  Let all voters have single peaks. The weak Condorcet winners are exactly the medians~\cite[\S1.3]{Moulin1994}. If there is at least one voter, then there is a median. For an odd number of voters, it is unique.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $m$ be a median and $b < m$. All voters with $p_i \ge m$ like $m$ better than $b$, and these are at least $n / 2$. The case $b > m$ is similar. If $a$ is not a median, then more than $n / 2$ peaks lie on one side of $a$. Let $b$ be the closest of them. All these voters like $b$ better than $a$.
+
+  The $k$-th smallest peak exists for $1 \le k \le n$, and it is a median for $n \le 2 k \le n + 2$. If $m < m'$ are two medians, then no voter has $p_i \le m$ and $p_i \ge m'$, so exactly half of the voters belong to each side, and $n$ is even.
+\end{proof}
+
+\begin{theorem}[No reason to lie]
+  \label{thm:kth-peak-truth}
+  \lean{GameTheoryLib.IsKthPeak.exists_le_of_group, GameTheoryLib.kthPeakMechanism, GameTheoryLib.isKthPeak_outcome, GameTheoryLib.isBestResponse_kthPeakMechanism, GameTheoryLib.isNashEquilibrium_kthPeakMechanism}
+  \leanok
+  \uses{def:single-peaked, def:implementation, def:nash-eq}
+  The voters report peaks, and the $k$-th smallest report is chosen. If the members of a group report something else than their peaks, then at least one of them does not gain. So for each voter, the truth is a best reply to all reports of the others, and the true reports are a Nash equilibrium~\cite[\S2.2]{Moulin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:black-median}
+  Let the outcome change from $m$ to $m' > m$. If all members of the group had $p_i > m$, then the reports up to $m$ would still be there, and at least $k$ reports would be smaller than $m'$. So some member has $p_i \le m < m'$ and does not gain. The case $m' < m$ is similar.
+\end{proof}
+
+\begin{theorem}[Two parties]
+  \label{thm:median-voter}
+  \lean{GameTheoryLib.partyGame, GameTheoryLib.isSaddlePoint_partyGame_iff}
+  \leanok
+  \uses{def:single-peaked, def:saddle-point}
+  Two parties choose options, and each voter votes for the party with the better one. Each party wants to have as many votes more than the other one as possible. If all voters have single peaks, then the saddle points are exactly the pairs of medians. For two shops and a continuous distribution of customers,
+  see~\cite[Proposition~5]{GabszewiczThisse1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:black-median}
+  Both parties can copy the other one, so the value is zero. An option guarantees this value if and only if it is a weak Condorcet winner.
+\end{proof}
+
+\begin{proposition}[The average invites lies]
+  \label{prop:average-vote}
+  \lean{GameTheoryLib.Examples.AverageVote.isSinglePeaked_value, GameTheoryLib.Examples.AverageVote.not_isNashEquilibrium_average, GameTheoryLib.Examples.AverageVote.isNashEquilibrium_median}
+  \leanok
+  \uses{def:single-peaked, def:implementation, def:nash-eq}
+  Three people report numbers, and their payoffs are $-|x|$, $-|x|$ and $-|x - 1|$ for the outcome $x$. If $x$ is the average of the reports, then the true peaks are not an equilibrium. If $x$ is the median, then they are one.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kth-peak-truth}
+  With the average, the truth gives $x = \frac13$. The third person can report $3$ and get $x = 1$.
 \end{proof}

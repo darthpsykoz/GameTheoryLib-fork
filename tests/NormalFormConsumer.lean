@@ -763,6 +763,23 @@ example [Nonempty N] (h3 : 3 ≤ Fintype.card N) (θ : Θ)
 
 end Implementation
 
+section SinglePeaked
+
+variable {N A : Type*} [Fintype N] [LinearOrder A] {u : N → A → ℝ} {p : N → A}
+
+-- With an odd number of voters, two parties cannot be different in an equilibrium.
+example (hN : Odd (Fintype.card N)) (hu : ∀ i, IsSinglePeaked (u i) (p i)) {a b : A}
+    (h : (partyGame u).IsSaddlePoint a b) : a = b := by
+  rw [isSaddlePoint_partyGame_iff hu] at h
+  exact h.1.eq_of_odd hN h.2
+
+-- Some option never loses a direct vote.
+example [Nonempty N] (hu : ∀ i, IsSinglePeaked (u i) (p i)) : ∃ a, IsWeakCondorcetWinner u a := by
+  obtain ⟨m, hm⟩ := exists_isMedian p
+  exact ⟨m, (isWeakCondorcetWinner_iff_isMedian hu).2 hm⟩
+
+end SinglePeaked
+
 section EquilibriumManifold
 
 open Convexity Filter StrategicGame Topology

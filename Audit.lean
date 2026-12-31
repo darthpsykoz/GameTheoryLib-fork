@@ -64,7 +64,7 @@ run_cmd do
 #print axioms GameTheoryLib.Timeliness.isSaddlePoint_hiddenGame
 #print axioms GameTheoryLib.Timeliness.isSaddlePoint_visibleGame
 
--- Phase 2 · Static non-zero-sum games (2A–2R)
+-- Phase 2 · Static non-zero-sum games (2A–2S)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -173,6 +173,11 @@ run_cmd do
 #print axioms GameTheoryLib.IsMaskinMonotonic.implements_maskinMechanism
 #print axioms GameTheoryLib.exists_implements_iff_isMaskinMonotonic
 #print axioms GameTheoryLib.implements_weaklyEfficient
+#print axioms GameTheoryLib.isWeakCondorcetWinner_iff_isMedian
+#print axioms GameTheoryLib.exists_isMedian
+#print axioms GameTheoryLib.IsKthPeak.exists_le_of_group
+#print axioms GameTheoryLib.isBestResponse_kthPeakMechanism
+#print axioms GameTheoryLib.isSaddlePoint_partyGame_iff
 #print axioms GameTheoryLib.StrategicGame.exists_isPerfectEquilibrium
 #print axioms GameTheoryLib.StrategicGame.exists_survives_subset
 #print axioms GameTheoryLib.StrategicGame.IsStrictEliminationResult.eq_survives
@@ -1144,6 +1149,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CostlyMistake.isPerfectEquilibrium_refuse
 #print axioms GameTheoryLib.Examples.CostlyMistake.isProperEquilibrium_iff_eq
 #print axioms GameTheoryLib.Examples.TwoMothers.not_implements
+#print axioms GameTheoryLib.Examples.AverageVote.not_isNashEquilibrium_average
+#print axioms GameTheoryLib.Examples.AverageVote.isNashEquilibrium_median
 #print axioms GameTheoryLib.Examples.WeakDominance.not_unique_weakEliminationResult
 #print axioms GameTheoryLib.Examples.TwoMistakes.not_weaklyDominates
 #print axioms GameTheoryLib.Examples.TwoMistakes.not_isPerfectEquilibrium

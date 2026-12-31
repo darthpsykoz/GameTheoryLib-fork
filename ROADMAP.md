@@ -93,7 +93,7 @@ and references.
 |---|---|---|
 | **[Architecture Refactor & Rename](plans/REFACTOR.md)** | Rename `Lean4Games` → `GameTheoryLib`, migrate Phases 0–3 to representation-first pillars (`NormalForm/` + `NormalForm/ZeroSum/`, `Dynamic/{Observation,Invariance,InvariantCover}`), add directory umbrellas, and update checks/docs/blueprint | **Done** |
 | [1. Zero-sum normal-form games](PHASES.md#1-zero-sum-games) | Characterize pure saddles and mixed best responses, prove mixed minimax via Sion, and find the best random time for an inspection | **Proved** · 1A–1C, 1G |
-| [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, monotone best responses, rationalizable strategies, perfect equilibria, the order of elimination, perfect equilibria of two-player games, weakly acyclic games, equilibria as the payoffs change, proper equilibria, and rules of a game that lead to a goal | **Proved** · 2A–2R |
+| [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, monotone best responses, rationalizable strategies, perfect equilibria, the order of elimination, perfect equilibria of two-player games, weakly acyclic games, equilibria as the payoffs change, proper equilibria, rules of a game that lead to a goal, and votes over options on a line | **Proved** · 2A–2S |
 | [3. Dynamic games & information](PHASES.md#3-dynamic-games) | Compare observations, verify minimax DP and feedback Nash policies, characterize safety/reachability & invariance codes, find equilibria between future selves, verify equilibria of differential games, solve bargaining with alternating offers, use a limited number of inspections, and find winners of infinite games | **Proved** · 3A–3F, 3L–3O |
 | [4. Quadratic (LQ) & decentralized games](PHASES.md#4-quadratic-and-decentralized-games) | Quadratic saddles (4A), Riccati feedback laws & $H_\infty$ bounds (4B), non-zero-sum LQ feedback Nash (4C), and Radner team optimality (4D) | **Proved** · 4A–4D |
 | [5. Repeated, stochastic & communication games](PHASES.md#5-stochastic-and-repeated-games) | Discounted and undiscounted stochastic values, Markov potential games, Blackwell approachability, repeated games with one informed player, no-regret bounds, regret matching, Blackwell experiments, strategic communication, Bayesian games, auctions, common knowledge, belief spaces, compression and investment games, inspection games and regularized learning | **Proved** · 5A–5H, 5K–5T |
@@ -262,6 +262,10 @@ much less likely than others. Every finite game has one. Not every perfect equil
 In 2R, a planner writes the [rules of a game](GameTheoryLib/NormalForm/Implementation.lean) without knowing the payoffs. By
 Maskin's theorem, the equilibria can lead to a goal only if the goal is monotonic. With three or more players and without a
 veto, this is also enough. King Solomon has a goal that is [not monotonic](GameTheoryLib/Examples/NormalForm/TwoMothers.lean).
+
+In 2S, voters choose between [options on a line](GameTheoryLib/NormalForm/SinglePeaked.lean). The median of their favorite options does
+not lose any direct vote, invites no lies, and is the choice of two competing parties. The
+[average](GameTheoryLib/Examples/NormalForm/AverageVote.lean) invites lies.
 
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip

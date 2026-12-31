@@ -1861,6 +1861,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.NoLargestPayoff.not_isNashEquilibrium
 #print axioms GameTheoryLib.Examples.NoLargestPayoff.isBetterReplySecure
 
+-- Phase 2BB · Mixed equilibria if the payoffs can jump
+#print axioms GameTheoryLib.MathlibExtras.eventually_le_integral_of_measure_le
+#print axioms GameTheoryLib.StrategicGame.exists_isNashEquilibrium_measureExtension_of_isMixedBetterReplySecure
+#print axioms GameTheoryLib.StrategicGame.HasSafeReplies.exists_isNashEquilibrium_measureExtension
+#print axioms GameTheoryLib.sum_nearestShare
+#print axioms GameTheoryLib.exists_isNashEquilibrium_measureExtension_placesGame
+#print axioms GameTheoryLib.Examples.NoMixedEquilibrium.isBetterReplySecure
+#print axioms GameTheoryLib.Examples.NoMixedEquilibrium.not_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.NoMixedEquilibrium.not_isMixedBetterReplySecure
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

@@ -775,6 +775,17 @@ example : game.IsBetterReplySecure ∧ ¬ ∃ σ, game.toStrategicGame.IsNashEqu
 
 end NoLargestPayoff
 
+section NoMixedEquilibrium
+
+open GameTheoryLib.Examples.NoMixedEquilibrium
+
+-- It is not enough for a mixed equilibrium that the pure game is better-reply secure.
+example : game.IsBetterReplySecure ∧
+    ¬ ∃ μ, game.toStrategicGame.measureExtension.IsNashEquilibrium μ :=
+  ⟨isBetterReplySecure, fun ⟨μ, hμ⟩ => not_isNashEquilibrium μ hμ⟩
+
+end NoMixedEquilibrium
+
 section NothingToLose
 
 -- Not every equilibrium is perfect.

@@ -157,7 +157,8 @@ GameTheoryLib/
 │   ├── TimeMean.lean                     averages of distributions over time
 │   ├── TrajectoryMeasure.lean            Ionescu–Tulcea laws and integration over finite prefixes
 │   ├── VariationalInequality.lean        VIs, monotonicity, stable sets & contracting projected steps
-│   └── WaterFilling.lean                 optimal split of a budget over logarithmic returns
+│   ├── WaterFilling.lean                 optimal split of a budget over logarithmic returns
+│   └── WeakLowerBound.lean               integrals if the measure and the function change (Phase 2BB)
 │
 ├── NormalForm.lean                     (umbrella)
 ├── NormalForm/                         normal-form representation & general normal-form theory
@@ -178,6 +179,7 @@ GameTheoryLib/
 │   ├── CorrelatedConcave.lean            concave games with only one correlated equilibrium (Phase 2AV)
 │   ├── CorrelatedRationalizable.lean     correlated equilibria use rationalizable actions (Phase 5AN)
 │   ├── DiscontinuousExistence.lean       pure equilibria without continuous payoffs (Phase 2BA)
+│   ├── DiscontinuousMixed.lean           mixed equilibria without continuous payoffs (Phase 2BB)
 │   ├── Dominance.lean                    strict dominance, IESDS, dominance-solvable uniqueness
 │   ├── EliminationOrder.lean             orders of elimination & paths of best replies
 │   ├── EquilibriumManifold.lean          all pairs of a game & an equilibrium (Kohlberg–Mertens)
@@ -219,6 +221,7 @@ GameTheoryLib/
 │   ├── PlacesOnLine.lean                 many sellers who only choose a place (Phase 2AA)
 │   ├── PlacesOnLineCount.lean            numbers of sellers with stable places (Phase 2AA)
 │   ├── PlacesOnLineMarkets.lean          left and right markets of these sellers (Phase 2AA)
+│   ├── PlacesOnLineMixed.lean            sellers with random places (Phase 2BB)
 │   ├── VirtualImplementation.lean       rules that lead almost always to a goal (Phase 2AY)
 │   ├── WeaklyAcyclic.lean                weakly acyclic games & random improvements
 │   ├── Experiments.lean                  players who learn by trying other actions (Phase 2AR)
@@ -776,6 +779,9 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/RecursiveUpset
   MathlibExtras/KyFan ──► MathlibExtras/KakutaniFan ──► MathlibExtras/ProbabilityMeasureFixedPoint
   MathlibExtras/{ProbabilityMeasureFixedPoint, ProductMeasure} + NormalForm/Basic ──► NormalForm/ContinuousGames
+  MathlibExtras/{ProbabilityMeasureFixedPoint, ProductMeasure, WeakLowerBound}
+    + NormalForm/{ContinuousGames, DiscontinuousExistence} ──► NormalForm/DiscontinuousMixed
+  NormalForm/{DiscontinuousMixed, PlacesOnLineMarkets} ──► NormalForm/PlacesOnLineMixed
   MathlibExtras/{KyFan, StdSimplex} ──► MathlibExtras/SimplexProduct
   MathlibExtras/SimplexProduct + MeanField/Basic ──► MeanField/Existence
   NormalForm/ConcaveVI ──► NormalForm/VariationalStability

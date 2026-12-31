@@ -1566,3 +1566,22 @@ example {f : ℝ → ℝ} (h : ∀ x y, x ≤ y → f y - f x ≤ (y - x) ^ 2) :
   le_of_sub_le_sub_mul_sub (F := id) hab fun x _ y _ hxy => by simpa [sq] using h x y hxy
 
 end SmallIncrements
+
+section WeakLowerBound
+
+-- The probability of an open set cannot jump down in the limit.
+example {U : Set ℝ} (hU : IsOpen U) (μ : MeasureTheory.ProbabilityMeasure ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ ν : MeasureTheory.ProbabilityMeasure ℝ in nhds μ,
+      ∫ x, U.indicator 1 x ∂(μ : MeasureTheory.Measure ℝ) - ε ≤
+        ∫ x, U.indicator 1 x ∂(ν : MeasureTheory.Measure ℝ) := by
+  have hm : Measurable (U.indicator (1 : ℝ → ℝ)) := measurable_one.indicator hU.measurableSet
+  have hb (x : ℝ) : |U.indicator (1 : ℝ → ℝ) x| ≤ 1 := by
+    by_cases hx : x ∈ U <;> simp [hx]
+  refine eventually_le_integral hm hm hb hb (fun x => ?_) μ hε
+  by_cases hx : x ∈ U
+  · filter_upwards [hU.mem_nhds hx] with y hy
+    simp [hx, hy]
+  · refine .of_forall fun y => ?_
+    by_cases hy : y ∈ U <;> simp [hx, hy]
+
+end WeakLowerBound

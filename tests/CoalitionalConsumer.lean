@@ -791,6 +791,19 @@ example {N : Type*} [Fintype N] [DecidableEq N] (S : Finset N) (G : CoinGame N) 
 
 end CoinFlipping
 
+section Committees
+
+open GameTheoryLib.Coalitional
+
+-- With nine voters in three committees, two voters have at most the influence `1 / 2`.
+example (T : Finset (Voter 2)) (hT : T.card = 2) : influence (iteratedMajority 2) T ≤ 1 / 2 := by
+  have h := influence_iteratedMajority_le 2 T
+  rw [hT] at h
+  norm_num at h ⊢
+  exact h
+
+end Committees
+
 section Influence
 
 open GameTheoryLib.Coalitional

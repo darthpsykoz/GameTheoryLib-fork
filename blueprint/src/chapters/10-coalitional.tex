@@ -37,7 +37,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
-\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping}. Games without transferable utility
+\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -3104,17 +3104,17 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
 
 \begin{definition}[Tribes]
   \label{def:tribes}
-  \lean{GameTheoryLib.Coalitional.tribes, GameTheoryLib.Coalitional.addDummies}
+  \lean{GameTheoryLib.Coalitional.tribes, GameTheoryLib.Coalitional.blockVotes, GameTheoryLib.Coalitional.addDummies}
   \leanok
-  The players belong to $m$ tribes with $b$ members each. In the rule of the \emph{tribes}, the answer is yes if all members of some tribe vote yes~\cite[Example~4.3]{Linial1994}. We can add players without a vote to a rule: the new rule only looks at the votes of the old players.
+  The players belong to $m$ tribes with $b$ members each. A vote is one set of yes-voters for each tribe. In the rule of the \emph{tribes}, the answer is yes if all members of some tribe vote yes~\cite[Example~4.3]{Linial1994}. We can add players without a vote to a rule: the new rule only looks at the votes of the old players.
 \end{definition}
 
 \begin{theorem}[Influence in tribes]
   \label{thm:tribes}
-  \lean{GameTheoryLib.Coalitional.card_tribes, GameTheoryLib.Coalitional.influence_tribes_singleton, GameTheoryLib.Coalitional.influence_tribes_eq_one}
+  \lean{GameTheoryLib.Coalitional.mem_blockVotes, GameTheoryLib.Coalitional.card_forall_blockVotes, GameTheoryLib.Coalitional.card_tribes, GameTheoryLib.Coalitional.influence_tribes_singleton, GameTheoryLib.Coalitional.influence_tribes_eq_one}
   \leanok
   \uses{def:tribes, def:influence}
-  In the rule of the tribes, the following holds.
+  If there is one condition for the votes in each tribe, then the number of votes with all conditions is a product. In the rule of the tribes, the following holds.
   \begin{enumerate}
     \item The probability of no is $(1 - 2^{-b})^m$.
     \item Each player has the influence $2 \cdot 2^{-b} (1 - 2^{-b})^{m - 1}$.
@@ -3140,6 +3140,42 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:tribes, thm:influence}
   Each vote of the old players belongs to the same number of votes of all players. This gives the first part. For the second part, take the largest $b$ with $b 2^b \le n$. Use $2^b$ tribes with $b$ members, and add players without a vote. The probability of no is $(1 - 2^{-b})^{2^b}$, which is at least $\frac{1}{4}$ and at most $e^{-1}$. Each influence is at most $2 \cdot 2^{-b}$. Now $n < (b + 1) 2^{b + 1} \le 4 b 2^b$ and $b \log 2 \le \log n$ give the claim.
+\end{proof}
+
+\begin{definition}[Committees of committees]
+  \label{def:committees}
+  \lean{GameTheoryLib.Coalitional.IsNeutral, GameTheoryLib.Coalitional.committees, GameTheoryLib.Coalitional.Voter, GameTheoryLib.Coalitional.iteratedMajority}
+  \leanok
+  \uses{def:tribes}
+  A rule is \emph{neutral} if the opposite votes always give the opposite answer. For a rule $W$, take three committees that use $W$, and let the majority of the committees decide. In the \emph{iterated majority of three}, start with a single voter who decides, and take three committees $d$ times. Then there are $3^d$ voters~\cite[§4.2]{Linial1994}.
+\end{definition}
+
+\begin{theorem}[Three committees]
+  \label{thm:committees}
+  \lean{GameTheoryLib.Coalitional.IsNeutral.card_eq, GameTheoryLib.Coalitional.IsNeutral.influence_eq, GameTheoryLib.Coalitional.IsNeutral.committees, GameTheoryLib.Coalitional.influence_committees}
+  \leanok
+  \uses{def:committees, def:influence, def:tribes}
+  With a neutral rule, yes has the probability $\frac{1}{2}$ in a random vote. If $W$ is neutral, then the rule for three committees is neutral, too. If a group has the influences $x$, $y$ and $z$ in the three committees, then its influence is $\frac{1}{2} (x + y + z - x y z)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:influence, thm:tribes}
+  With a neutral rule, a group reaches yes and no with the same probability $r$, and its influence is $2 r - 1$. The group can reach yes in three committees if it can reach yes in at least two of them. The committees vote independently. So insert $r = \frac{1}{2}(1 + x)$, and the same for $y$ and $z$, in the probability that at least two of three independent events happen.
+\end{proof}
+
+\begin{theorem}[The iterated majority]
+  \label{thm:iterated-majority}
+  \lean{GameTheoryLib.Coalitional.card_voter, GameTheoryLib.Coalitional.isNeutral_iteratedMajority, GameTheoryLib.Coalitional.influence_iteratedMajority_le, GameTheoryLib.Coalitional.exists_influence_iteratedMajority_eq_one, GameTheoryLib.Coalitional.card_voter_rpow}
+  \leanok
+  \uses{def:committees, def:influence}
+  Take the iterated majority with $d$ levels and $n = 3^d$ voters. The rule is neutral. A group of $k$ voters has at most the influence $k / 2^d$, and some group of $2^d$ voters has the influence one. Moreover, $2^d = n^{\log 2 / \log 3}$~\cite[Theorem~4.5]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:committees, thm:influence}
+  Use induction on $d$ and Theorem~\ref{thm:committees}. The influence is at most half of the sum of the influences in the committees. If the group has the influence one in two committees, then it has the influence one.
 \end{proof}
 
 \section{Coin-flipping games}

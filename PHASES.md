@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AT | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AG | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AH | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3863,6 +3863,17 @@ Some players want to find a random answer. They flip coins one after the other, 
   (`Coalitional.CoinGame.mul_log_le_average`).
 
 **Plan & Read.** [Implementation plan](plans/8AG.md). `[Lin94]` §4.3.
+
+### 8AH Committees of committees
+
+A rule is neutral if the opposite votes give the opposite answer. In the iterated majority of three, the majority of three committees decides, and each committee uses the same rule for three smaller committees. After $d$ levels, there are $n=3^d$ voters.
+
+- [x] **[Three committees](GameTheoryLib/Coalitional/Committees.lean).** If a group has the influences $x$, $y$ and $z$ in three committees with the same neutral rule, then its influence on their majority is $\frac{1}{2}(x+y+z-xyz)$
+  (`Coalitional.influence_committees`).
+- [x] **[Small groups](GameTheoryLib/Coalitional/Committees.lean).** After $d$ levels, a group of $k$ voters has at most the influence $k/2^d$ (`Coalitional.influence_iteratedMajority_le`). Some group of $2^d$ voters always decides
+  (`Coalitional.exists_influence_iteratedMajority_eq_one`). Here $`2^d=n^{\log 2/\log 3}`$ (`Coalitional.card_voter_rpow`).
+
+**Plan & Read.** [Implementation plan](plans/8AH.md). `[Lin94]` §4.2.
 
 ---
 

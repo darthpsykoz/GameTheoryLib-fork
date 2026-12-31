@@ -55,43 +55,46 @@ Reference: Linial, *Game-Theoretic Aspects of Computing* (1994), Example 4.3. -/
   {S | ∃ j, ∀ k, (j, k) ∈ S}
 
 /-- The members of the tribe `j` that vote yes. -/
-private def part (S : Finset (M × B)) (j : M) : Finset B := {k | (j, k) ∈ S}
+@[expose] def blockVotes (S : Finset (M × B)) (j : M) : Finset B := {k | (j, k) ∈ S}
 
 omit [Fintype M] in
-private theorem mem_part {S : Finset (M × B)} {j : M} {k : B} : k ∈ part S j ↔ (j, k) ∈ S := by
-  simp [part]
+/-- A member belongs to the yes-voters of the tribe if the pair votes yes. -/
+theorem mem_blockVotes {S : Finset (M × B)} {j : M} {k : B} : k ∈ blockVotes S j ↔ (j, k) ∈ S := by
+  simp [blockVotes]
 
-private theorem mem_tribes {S : Finset (M × B)} : S ∈ tribes M B ↔ ∃ j, part S j = univ := by
-  simp [tribes, eq_univ_iff_forall, mem_part]
+private theorem mem_tribes {S : Finset (M × B)} : S ∈ tribes M B ↔ ∃ j, blockVotes S j = univ := by
+  simp [tribes, eq_univ_iff_forall, mem_blockVotes]
 
-/-- The tribes vote independently. -/
-private theorem card_forall_part (F : M → Finset (Finset B)) :
-    #({S | ∀ j, part S j ∈ F j} : Finset (Finset (M × B))) = ∏ j, #(F j) := by
+/-- The tribes vote independently. So the number of votes with one condition for each tribe is a
+product. -/
+theorem card_forall_blockVotes (F : M → Finset (Finset B)) :
+    #({S | ∀ j, blockVotes S j ∈ F j} : Finset (Finset (M × B))) = ∏ j, #(F j) := by
   rw [← Fintype.card_piFinset]
-  refine card_nbij' part (fun g => ({p | p.2 ∈ g p.1} : Finset (M × B))) (fun S hS => ?_)
+  refine card_nbij' blockVotes (fun g => ({p | p.2 ∈ g p.1} : Finset (M × B))) (fun S hS => ?_)
     (fun g hg => ?_) (fun S _ => ?_) fun g _ => ?_
   · simpa using hS
-  · have h (j : M) : part ({p | p.2 ∈ g p.1} : Finset (M × B)) j = g j := by
+  · have h (j : M) : blockVotes ({p | p.2 ∈ g p.1} : Finset (M × B)) j = g j := by
       ext k
-      simp [mem_part]
+      simp [mem_blockVotes]
     simpa [h] using hg
   · ext ⟨j, k⟩
-    simp [mem_part]
+    simp [mem_blockVotes]
   · funext j
     ext k
-    simp [mem_part]
+    simp [mem_blockVotes]
 
 /-- There are `(2 ^ b - 1) ^ m` votes for which no tribe is unanimous. So the probability of no is
 `(1 - 1 / 2 ^ b) ^ m`. -/
 theorem card_tribes : (#(tribes M B) : ℝ) / 2 ^ Fintype.card (M × B) =
     1 - (1 - 1 / 2 ^ Fintype.card B) ^ Fintype.card M := by
   have h₁ : (tribes M B)ᶜ =
-      ({S | ∀ j, part S j ∈ (univ.erase univ : Finset (Finset B))} : Finset (Finset (M × B))) := by
+      ({S | ∀ j, blockVotes S j ∈ (univ.erase univ : Finset (Finset B))} :
+        Finset (Finset (M × B))) := by
     ext S
     simp [mem_tribes]
   have h₂ : #(tribes M B)ᶜ = (2 ^ Fintype.card B - 1) ^ Fintype.card M := by
-    rw [h₁, card_forall_part, prod_const, card_erase_of_mem (mem_univ _), card_univ, card_univ,
-      Fintype.card_finset]
+    rw [h₁, card_forall_blockVotes, prod_const, card_erase_of_mem (mem_univ _), card_univ,
+      card_univ, Fintype.card_finset]
   have h₃ := card_add_card_compl (tribes M B)
   rw [Fintype.card_finset, h₂] at h₃
   have h₄ : (#(tribes M B) : ℝ) + (2 ^ Fintype.card B - 1) ^ Fintype.card M =
@@ -115,31 +118,32 @@ theorem influence_tribes_singleton (i : M × B) : influence (tribes M B) {i} =
   let F : M → Finset (Finset B) := fun j =>
     if j = j₀ then {univ, univ.erase k₀} else univ.erase univ
   have hset : ({S | ¬(S.erase (j₀, k₀) ∈ tribes M B ↔ insert (j₀, k₀) S ∈ tribes M B)} :
-      Finset (Finset (M × B))) = ({S | ∀ j, part S j ∈ F j} : Finset (Finset (M × B))) := by
+      Finset (Finset (M × B))) = ({S | ∀ j, blockVotes S j ∈ F j} : Finset (Finset (M × B))) := by
     ext S
-    have h₁ : part (S.erase (j₀, k₀)) j₀ ≠ univ := fun h => by
-      have := mem_part.1 (h ▸ mem_univ k₀)
+    have h₁ : blockVotes (S.erase (j₀, k₀)) j₀ ≠ univ := fun h => by
+      have := mem_blockVotes.1 (h ▸ mem_univ k₀)
       simp at this
-    have h₂ : part (insert (j₀, k₀) S) j₀ = insert k₀ (part S j₀) := by
+    have h₂ : blockVotes (insert (j₀, k₀) S) j₀ = insert k₀ (blockVotes S j₀) := by
       ext k
-      simp [mem_part]
-    have h₃ {j : M} (hj : j ≠ j₀) : part (S.erase (j₀, k₀)) j = part S j := by
+      simp [mem_blockVotes]
+    have h₃ {j : M} (hj : j ≠ j₀) : blockVotes (S.erase (j₀, k₀)) j = blockVotes S j := by
       ext k
-      simp [mem_part, hj]
-    have h₄ {j : M} (hj : j ≠ j₀) : part (insert (j₀, k₀) S) j = part S j := by
+      simp [mem_blockVotes, hj]
+    have h₄ {j : M} (hj : j ≠ j₀) : blockVotes (insert (j₀, k₀) S) j = blockVotes S j := by
       ext k
-      simp [mem_part, hj]
-    have h₅ : insert k₀ (part S j₀) = univ ↔ part S j₀ = univ ∨ part S j₀ = univ.erase k₀ := by
+      simp [mem_blockVotes, hj]
+    have h₅ : insert k₀ (blockVotes S j₀) = univ ↔
+        blockVotes S j₀ = univ ∨ blockVotes S j₀ = univ.erase k₀ := by
       constructor
       · intro h
-        by_cases hk : k₀ ∈ part S j₀
+        by_cases hk : k₀ ∈ blockVotes S j₀
         · exact Or.inl (insert_eq_of_mem hk ▸ h)
         · exact Or.inr (by rw [← h, erase_insert hk])
       · rintro (h | h) <;> simp [h]
     simp only [mem_filter, mem_univ, true_and]
     constructor
     · intro h j
-      have hno (j : M) (hj : j ≠ j₀) : part S j ≠ univ := fun hu => h
+      have hno (j : M) (hj : j ≠ j₀) : blockVotes S j ≠ univ := fun hu => h
         ⟨fun _ => mem_tribes.2 ⟨j, (h₄ hj).trans hu⟩, fun _ => mem_tribes.2 ⟨j, (h₃ hj).trans hu⟩⟩
       by_cases hj : j = j₀
       · subst hj
@@ -181,7 +185,7 @@ theorem influence_tribes_singleton (i : M × B) : influence (tribes M B) {i} =
     rw [Fintype.card_prod, mul_comm, pow_mul, ← pow_succ', Nat.sub_add_cancel hM]
   have h₆ : (1 - 1 / 2 ^ Fintype.card B : ℝ) = (2 ^ Fintype.card B - 1) / 2 ^ Fintype.card B := by
     field_simp
-  rw [influence_singleton, hset, card_forall_part, hF, h₅, h₆, div_pow, div_mul_div_comm]
+  rw [influence_singleton, hset, card_forall_blockVotes, hF, h₅, h₆, div_pow, div_mul_div_comm]
   push_cast [Nat.cast_sub (Nat.one_le_two_pow (n := Fintype.card B))]
   rfl
 

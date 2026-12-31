@@ -1,0 +1,173 @@
+# HGT · Errata and proof notes for the Handbook of Game Theory
+
+These are GameTheoryLib's working notes on the chapters of the *Handbook of Game Theory with Economic Applications*, volumes 1 to 3
+(Elsevier, 1992, 1994 and 2002), that the library uses. For the chapter of Sandholm in volume 4, see [San15](San15-errata.md).
+“Proved” refers to the Lean statement or counterexample. Numbers and pages follow the printed chapters. Only the sections that the
+plans cite were read. The papers to which the chapters refer were not compared, so a mistake here can be a mistake of the survey only.
+
+| Finding | Chapter | Status |
+|---|---|---|
+| [Six and more sellers](#six-and-more-sellers) | Ch. 9 `[GT92]`, §4.1, p. 300 | Conditions necessary but not enough, counterexample proved |
+| [Licenses for a fixed fee](#licenses-for-a-fixed-fee) | Ch. 11 `[Kam92]`, equation (22), p. 343 | Factor missing, correct formula proved |
+| [Payments for each unit](#payments-for-each-unit) | Ch. 11 `[Kam92]`, Proposition 3, p. 347 | False for some whole numbers of licenses, counterexample and repair proved |
+| [The best action of a concave function](#the-best-action-of-a-concave-function) | Ch. 26 `[DR94]`, before Proposition 3.2, p. 877 | False step, Proposition 3.2 proved in another way for finitely many actions |
+| [Partners without marginal costs](#partners-without-marginal-costs) | Ch. 26 `[DR94]`, Proposition 5.1, pp. 888–889 | Assumption missing, corrected version proved |
+| [Shares for two partners](#shares-for-two-partners) | Ch. 26 `[DR94]`, Theorem 5.2 (b), p. 890 | Misprint, corrected version proved |
+| [Patient searchers](#patient-searchers) | Ch. 27 `[McRo94]`, §2, p. 910 | False if all offers are bad, counterexample proved |
+| [The share of the mutants](#the-share-of-the-mutants) | Ch. 28 `[HaSe94]`, Result 8, pp. 945–946 | Assumption missing, counterexample and repair proved |
+| [Voting rules with fixed votes](#voting-rules-with-fixed-votes) | Ch. 31 `[Mou94]`, §2.2, p. 1104 | Two assumptions missing, corrected version proved |
+| [Veto power](#veto-power) | Ch. 31 `[Mou94]`, equation (9), p. 1119 | Misprint, corrected version used |
+| [Costs that grow](#costs-that-grow) | Ch. 34 `[You94]`, proof of Theorem 4, p. 1211 | One step of the proof is wrong, theorem stands, repair proved |
+| [Points for a shared secret](#points-for-a-shared-secret) | Ch. 38 `[Lin94]`, §3, p. 1367 | Condition missing, counterexample and repair proved |
+| [The start of the baton game](#the-start-of-the-baton-game) | Ch. 38 `[Lin94]`, Example 4.6, p. 1383 | Misprint, corrected version proved |
+| [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
+| [The mean loss of a buyer](#the-mean-loss-of-a-buyer) | Ch. 50 `[ACD02]`, §2, p. 1906 | Wrong formula, conclusion stands |
+| [Objections that depend on the own type](#objections-that-depend-on-the-own-type) | Ch. 61 `[Palf02]`, proof of Theorem 21, p. 2308 | Step not clear, repaired version proved |
+| [Best outcomes for two players](#best-outcomes-for-two-players) | Ch. 61 `[Palf02]`, Theorem 22, p. 2309 | Gap in the proof, version with a stronger assumption proved |
+
+## Six and more sellers
+
+For at least six sellers on a line, the chapter says that four conditions characterize the equilibria: (i) at most two sellers have the same
+place, (ii) the sellers at the borders are in pairs, (iii) sellers in pairs have equal sales, and (iv) sellers who are alone have at
+least these sales, and at most two times these sales. The conditions are necessary. But the places $\frac14,\frac14,\frac13,\frac23,\frac34,\frac34$
+satisfy all of them with the sales $\frac7{48}$ and $\frac5{24}$, and a seller who goes a little to the left of $\frac14$ gets nearly
+$\frac14$ (`conditions_not_enough` in [SixStations.lean](../GameTheoryLib/Examples/NormalForm/SixStations.lean)).
+
+**Repair.** Also ask that no left or right market is larger than the sales of a seller in a pair. See [2AA](2AA.md).
+
+## Licenses for a fixed fee
+
+From (20) and (21), the most that a firm pays for one of $k\le K$ licenses is
+$`\varepsilon^2n[n+2+2(K-k)]/(n+1)^2`$. The factor $n$ is missing in (22) (`feeValue_of_le` in
+[Licensing.lean](../GameTheoryLib/Examples/NormalForm/Licensing.lean)).
+
+## Payments for each unit
+
+The last sentence of Proposition 3 says that the inventor earns less with a payment for each unit than with an auction, if the invention is
+not drastic and there are finitely many firms. This is right if the number of licenses can be any real number. For whole numbers it can be
+false: for $n=100$ firms and $K=19/10$, every auction gives less (`auctionRevenue_lt_royaltyRevenue` in
+[Licensing.lean](../GameTheoryLib/Examples/NormalForm/Licensing.lean)).
+
+**Repair.** The comparison holds if $K$ is a whole number or if $2K\ge n+1$ (`royaltyRevenue_lt_auctionRevenue`, for $K\ge1$).
+
+## The best action of a concave function
+
+The text before Proposition 3.2 says: if the payoff of the agent is concave in the action and $\hat a$ is better than all lower actions, then
+$\hat a$ is better than all other actions. This is false. If the payoff always grows, then $\hat a$ is better than all lower actions, but higher actions are
+better still.
+
+**Repair.** The step is right if some lower action is equally good, and this is the case that matters: otherwise the cheapest contract is constant, and
+a higher effort only costs more. The library proves Proposition 3.2 in this way, for finitely many actions, see [2V](2V.md).
+
+## Partners without marginal costs
+
+The proof adds up the equations (5.5) and (5.6) over all partners and says that the two sums differ, because there is more than one partner. They
+only differ if they are not zero. If the marginal costs of all partners are zero at the efficient efforts, then there is no contradiction.
+
+**Repair.** Assume that some marginal cost is not zero. The library proves that all of them are zero if such shares exist
+(`IsEfficient.marginal_cost_eq_zero` in [Partnership.lean](../GameTheoryLib/NormalForm/Partnership.lean)).
+
+## Shares for two partners
+
+Condition (b) of Theorem 5.2 has the ratio $\varphi_{22}(\hat a_1,\cdot)/\varphi_{21}(\hat a_1,\cdot)$. It should be
+$\varphi_{22}/\varphi_{12}$. This is the ratio of the effects of the second partner on the second and on the first output, as for the
+first partner. The proof needs this ratio (`IsEfficient.exists_isNashEquilibrium_of_ratio` in
+[PartnershipShares.lean](../GameTheoryLib/NormalForm/PartnershipShares.lean)).
+
+## Patient searchers
+
+The chapter says that $`dx^*/d\delta>0`$: a more patient searcher is pickier. This is false if all offers are bad. If each offer is worth
+$-10$ and costs $1$, then the reservation value is $-2$ for $\delta=\frac12$, but $-3$ for $\delta=\frac23$ (`patience_lowers_value` in
+[PickySearcher.lean](../GameTheoryLib/Examples/Information/PickySearcher.lean)). A patient searcher values the later costs more.
+
+**Repair.** It is enough that $`x^*+k\ge0`$. See [5AP](5AP.md).
+
+On page 920, the chapter says that the two types of agents share a gain in the ratio $N_1:N_2$. It does not say which type gets which
+part. Each type gets a share proportional to the number of agents of the *other* type, see [5AS](5AS.md).
+
+## The share of the mutants
+
+Result 8 says when a strict equilibrium has a uniform invasion barrier. Equation (14) in the proof uses that the share $\varepsilon$ of the mutants
+does not matter if the mutants use the same strategy $p$ as the others. The proof refers to condition (iii) of Definition 2, but this
+condition is only about $\varepsilon=0$. Without the assumption, the result is false: for strategies in $[-1,1]$ and the payoff
+$\varepsilon r-r^2$, all other conditions hold for $p=0$, but there is no uniform barrier (`not_hasUniformInvasionBarrier` in
+[ShareMatters.lean](../GameTheoryLib/Examples/Population/ShareMatters.lean)).
+
+**Repair.** Assume that $E(r;p,p,\varepsilon)$ does not depend on $\varepsilon$. The library proves this version
+(`FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier`), with slightly different conditions on the derivatives, see [9](9.md).
+
+## Voting rules with fixed votes
+
+The chapter says that all strategyproof voting rules for preferences with a single peak are medians of the $n$ votes and $n-1$ fixed votes.
+This is not true for all of them. If one voter always decides, then the rule is strategyproof, but the voters are not equal. If
+the outcome is always the same, then the rule is also strategyproof, but with $n-1$ fixed votes the voters could change the outcome.
+
+**Repair.** Assume that all voters are treated in the same way and that each option can win
+(`isStrategyproof_and_isAnonymous_and_surjective_iff` in [PhantomVoters.lean](../GameTheoryLib/NormalForm/PhantomVoters.lean), for
+rules in which the voters report their favorite options). Without the second assumption, one needs $n+1$ fixed votes
+(`isStrategyproof_and_isAnonymous_iff`).
+
+## Veto power
+
+On the right side of (9), $n$ should be $p$. This is the number of options, and the sum of all veto powers is $p-1$. The text below (9) says that a
+coalition needs a veto power of at least the size of $N\setminus B$. It should be $A\setminus B$, because $B$ is a set of options. The same misprint is in the
+text after the additive effectivity functions. The library uses the number of options (`vetoCore_eq_effectivityCore` in
+[VetoCore.lean](../GameTheoryLib/ExtensiveForm/VetoCore.lean)).
+
+## Costs that grow
+
+Theorem 4 says that no rule for five or more players can always choose from the core and also be monotone for coalitions. In the proof, a coalition pays for the
+cheapest of six sets that contain it. Then the costs of $`\{1,2,4,5\}`$ and of all players grow to $12$, and all other costs stay the same. The
+text says that the core is now $(3,0,0,6,3)$. But $`\{1,4,5\}`$ still costs $9$, and it would pay $12$. In fact this core is empty.
+
+**Repair.** The numbers work for profits: a coalition earns the most profitable of the sets that it contains. Then the two cores are as in the
+text, and the theorem follows (`core_gameBefore`, `core_gameAfter` and `not_isCoalitionallyMonotone` in
+[Windfall.lean](../GameTheoryLib/Examples/Coalitional/Windfall.lean)).
+
+## Points for a shared secret
+
+In the method of Shamir, each player gets the value of a polynomial at an own point of a finite field. The secret is the value at zero. The
+chapter asks for a field with at least $n$ elements and for different points. But a player with the point zero sees the secret
+(`secretShare_of_eq_zero` in [SecretSharing.lean](../GameTheoryLib/Information/Communication/SecretSharing.lean)).
+
+**Repair.** The points must be different and not zero. So the field needs more than $n$ elements (`card_secretShare_eq`).
+
+## The start of the baton game
+
+For the probability $f(s,t)$ that the baton ends at one of the $t$ members of the group, the chapter has the initial condition
+$f(s,s+1)=0$. This cannot be right: for $s=0$ it gives $f(0,1)=0$, but the other condition $f(s,1)=1/(s+1)$ gives $f(0,1)=1$. Probably
+$f(s,0)=0$ is meant. The library uses $f(s,0)=0$ and $f(0,t)=1$ for $t\ge1$, and proves that the result is the probability in the game
+(`chance_one` and `isGreatest_chance` in [BatonGame.lean](../GameTheoryLib/Coalitional/BatonGame.lean)).
+
+## The best rule for trade
+
+In the formula for $p^\alpha(s,b)$, the seller's side is written as $c(b,\alpha)$ two times. It should be $c(s,\alpha)$, as in the line before. See
+[5AA](5AA.md).
+
+## The mean loss of a buyer
+
+For a uniform quality $v$ and the value $\beta v$ for the buyer, the chapter has $E[\beta v-s\mid v\le s]=(\beta/2-1)s^2$. The
+conditional mean is $(\beta/2-1)s$. With the factor $s^2$, it is the mean over all qualities, where the qualities above $s$ count as zero. The
+condition $\beta<2$ is the same, so the conclusion stands. See [5AB](5AB.md).
+
+## Objections that depend on the own type
+
+In the mechanism of Theorem 21, a player objects with an outcome $y$ that must not depend on the own type. Definition 19 does not ask for this. The
+proof says that it is easy to change $y$ in this way and to keep all inequalities. We do not see how to do this for all types. The proof cites a
+book of Palfrey and Srivastava, which was not read.
+
+**Repair.** Put the condition into Definition 19. It is still a necessary condition (`Implements.isBayesianMonotonic` in
+[Implementation.lean](../GameTheoryLib/Information/Bayesian/Implementation.lean)). We do not claim that Theorem 21 is false as printed.
+
+## Best outcomes for two players
+
+Theorem 22 replaces the good $w$ in the proof of Theorem 21 by a best outcome $b_i$ for each player. It asks that each player likes the own $b_i$ more
+than the $b_j$ of all others. But another outcome can still be a best outcome for two players at the same time. Then these players have no reason to win the game with the highest number, and
+the proof does not work.
+
+**Repair.** Assume that no outcome is a best outcome for two players (`exists_implements_iff` in
+[Implementation.lean](../GameTheoryLib/Information/Bayesian/Implementation.lean)). We do not know if the theorem is false as printed.
+
+## Author follow-up
+
+No correspondence is recorded.

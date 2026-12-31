@@ -8,7 +8,7 @@ Follow `[LT11]`, §9.4 (pages 265–267). The book lists results of Altman et al
 2. A TDM policy (Definition 193) is our `schedule`. The budgets can be any real numbers. The book asks for natural numbers.
 3. In a strong equilibrium, no group has a change for which each of its users gains. This is the definition of the book.
 4. The book says that the number of TDM policies is the Stirling number $S(T, K)$. This counts partitions without names. But here it matters which user
-   gets which part, so there are $K! S(T, K)$ policies in which each user has a slot, and $K^T$ policies in total.
+   gets which part, so there are $K! S(T, K)$ policies in which each user has a slot, and $K^T$ policies in total. See the [errata](LT11-errata.md#the-number-of-schedules).
 5. The book gives $\sum_{i=1}^K i T! S(T, i)$ as an upper bound for the number of equilibria that are Pareto efficient. We do not prove this. We
    only prove that $K^T$ is a lower bound if each user has enough energy for all slots. For $K \le T$, as in the book, this is not above its bound.
 6. For equal budgets, the book has the equilibrium $x = E / T$ for $E < T < K E$. The condition $T < K E$ is not necessary.

@@ -15,6 +15,6 @@ Follow `[ACD02]`, §2 (pages 1904–1906). The first item completes [5AA](5AA.md
    multiplication. The conditional mean is $(\beta/2 - 1) s$. The condition $\beta < 2$ is the same.
 5. At the worst quality, the probability of trade can be positive, because this quality has the probability zero. So we only state $p(s) = 0$ for
    better qualities.
-6. The formula for $p^\alpha$ on page 1904 has $c(b, \alpha)$, but it must be $c(s, \alpha)$.
+6. The formula for $p^\alpha$ on page 1904 has $c(b, \alpha)$, but it must be $c(s, \alpha)$. For both points see the [errata](HGT-errata.md#the-best-rule-for-trade).
 
 Not covered: many sellers and buyers, buyers who also have private information, and the best possible sale if not everything can be sold.

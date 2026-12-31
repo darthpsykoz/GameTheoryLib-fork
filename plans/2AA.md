@@ -18,5 +18,5 @@ have at least these sales, and at most two times these sales. The conditions are
 `5/24`. But a seller who goes a little to the left of `1/4` gets nearly `1/4` (`SixStations.conditions_not_enough`). What is missing is that no left
 or right market is larger than the sales of a seller in a pair.
 
-Not covered: other distributions of the customers (for two sellers, see [2S](2S.md)), equilibria with random places, and sellers who come one after
+Not covered: infinitely many equilibria for more than six sellers, other distributions of the customers (for two sellers, see [2S](2S.md)), equilibria with random places, and sellers who come one after
 the other (§4.2).

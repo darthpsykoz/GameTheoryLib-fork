@@ -444,6 +444,23 @@ example : ¬ ∃ p q, IsPriceEquilibrium (marketShare (fun d => 1 * d) (1 / 3) (
 
 end TwoStations
 
+section RandomAccess
+
+open RandomAccess
+
+-- Three users, a reward of three quarters and a cost of one quarter: there are seven equilibria.
+example : {μ : Fin 3 → MixedStrategy Bool | (accessGame (fun _ => 3 / 4)
+    fun _ => 1 / 4).mixedExtension.IsNashEquilibrium μ}.ncard = 7 := by
+  rw [ncard_isNashEquilibrium (by norm_num) (by norm_num)]
+  rfl
+
+-- In one of them, everybody transmits with the probability one half.
+example : IsAccessEquilibrium (fun _ : Fin 3 => 1 / 4) fun _ => 1 / 2 := by
+  refine (isAccessEquilibrium_iff fun _ => by constructor <;> norm_num).2 (Or.inr
+    ⟨Finset.univ, by simp, 1 / 8, by norm_num, by norm_num, by norm_num, by simp⟩)
+
+end RandomAccess
+
 section SixStations
 
 -- Two different equilibria for six stations.

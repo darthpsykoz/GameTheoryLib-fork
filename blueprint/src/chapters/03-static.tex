@@ -3898,3 +3898,89 @@ outcomes.
   \uses{thm:places-equilibrium}
   In the first case, all left and right markets are at most $a$, and all shares are at least $a$. In the second case, the stations in pairs have the share $\frac{7}{48}$, and the others have $\frac{5}{24}$. But the left market of the first station is $\frac14$.
 \end{proof}
+
+\section{Random access to one channel}
+
+\begin{definition}[Random access]
+  \label{def:random-access}
+  \lean{GameTheoryLib.Examples.RandomAccess.accessGame, GameTheoryLib.Examples.RandomAccess.silence, GameTheoryLib.Examples.RandomAccess.accessPayoff, GameTheoryLib.Examples.RandomAccess.IsAccessEquilibrium, GameTheoryLib.Examples.RandomAccess.expectedPayoff_accessGame}
+  \leanok
+  \uses{def:strategic-mixed-extension}
+  Users $1, \ldots, K$ share a channel. In a time slot, each user transmits or waits. A user who transmits alone gets $a_i$, a user in a collision gets $-b_i$, and a user who waits gets zero~\cite[\S9.2]{LasaulceTembine2011}. If user $i$ transmits with the probability $x_i$, then all others wait with the
+  probability $q_i = \prod_{j \ne i} (1 - x_j)$, and the expected payoff is $x_i ((a_i + b_i) q_i - b_i)$.
+
+  For thresholds $t_i$, the probabilities are an \emph{access equilibrium} if $q_i \ge t_i$ for all $i$ with $x_i > 0$, and $q_i \le t_i$ for all $i$ with $x_i < 1$.
+\end{definition}
+
+\begin{theorem}[All equilibria of random access]
+  \label{thm:random-access}
+  \lean{GameTheoryLib.Examples.RandomAccess.isNashEquilibrium_iff_threshold, GameTheoryLib.Examples.RandomAccess.isAccessEquilibrium_single, GameTheoryLib.Examples.RandomAccess.isAccessEquilibrium_iff}
+  \leanok
+  \uses{def:random-access, def:nash-eq}
+  Let $a_i + b_i > 0$. The mixed Nash equilibria are the access equilibria for $t_i = b_i / (a_i + b_i)$. Let all thresholds be in $(0, 1)$. Then there are two kinds of equilibria.
+  \begin{enumerate}
+    \item One user always transmits, and all others wait.
+    \item A group $S$ of at least two users transmits by chance, and the others wait. Let $\omega > 0$ with $\omega^{|S| - 1} = \prod_{i \in S} t_i$. Then $x_i = 1 - \omega / t_i$ for $i \in S$~\cite[(9.32)]{LasaulceTembine2011}. This is an equilibrium if and only if $\omega < t_i$ for all $i \in S$, and $\omega \le t_i$ for all $i \notin S$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The payoff is linear in $x_i$, and this gives the first claim. If $x_i = 1$, then $q_j = 0$ for all others, so $x_j = 0$. Otherwise let $\omega = \prod_j (1 - x_j) > 0$, so $\omega = q_i (1 - x_i)$. For the users in the group, $q_i = t_i$. For the others, $q_i = \omega$. The product over the group gives $\omega^{|S|} = \omega \prod_{i \in S} t_i$. The group has at least two
+  users, because a user who is alone has $q_i = 1 > t_i$.
+\end{proof}
+
+\begin{theorem}[Equal users]
+  \label{thm:random-access-count}
+  \lean{GameTheoryLib.Examples.RandomAccess.groupRate, GameTheoryLib.Examples.RandomAccess.groupProfile, GameTheoryLib.Examples.RandomAccess.isAccessEquilibrium_equal_iff, GameTheoryLib.Examples.RandomAccess.groupProfile_injOn, GameTheoryLib.Examples.RandomAccess.ncard_isAccessEquilibrium, GameTheoryLib.Examples.RandomAccess.ncard_isNashEquilibrium}
+  \leanok
+  \uses{def:random-access, def:nash-eq}
+  Let all users have the same reward $a > 0$ and the same cost $b > 0$, and let $c = b / (a + b)$. Each nonempty group gives exactly one equilibrium. In a group of $k \ge 2$ users, each user transmits with the probability $1 - c^{1 / (k - 1)}$. So there are exactly $2^K - 1$ equilibria~\cite[\S9.2.4.1]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:random-access}
+  For equal thresholds, $\omega = c \cdot c^{1 / (k - 1)} < c$, so both conditions are always true.
+\end{proof}
+
+\begin{theorem}[The payoffs]
+  \label{thm:random-access-payoff}
+  \lean{GameTheoryLib.Examples.RandomAccess.payoff_eq_zero, GameTheoryLib.Examples.RandomAccess.accessPayoff_le, GameTheoryLib.Examples.RandomAccess.single_is_strong, GameTheoryLib.Examples.RandomAccess.sum_accessPayoff_le, GameTheoryLib.Examples.RandomAccess.isParetoOptimal_iff}
+  \leanok
+  \uses{def:random-access, def:nash-eq, def:cmop-pareto}
+  In an equilibrium, a user who does not always transmit gets zero. So if a group of at least two users transmits by chance, then all users get zero. The sum of the payoffs is never larger than the largest reward. If one user always transmits and all others wait, then no group of users can change its behavior so that all its members gain. An equilibrium is Pareto optimal if and only if it is
+  of this kind~\cite[\S\S9.2.2.1, 9.2.4.1]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:random-access}
+  If $0 < x_i < 1$, then $q_i = t_i$, and the payoff is zero. For the sum, $\sum_i x_i q_i$ is the probability that exactly one user transmits. If user $i$ always transmits, then a group without $i$ only has collisions, and in a group with $i$, user $i$ cannot gain.
+\end{proof}
+
+\begin{theorem}[The stable rate]
+  \label{thm:random-access-stable}
+  \lean{GameTheoryLib.Examples.RandomAccess.populationAccess, GameTheoryLib.Examples.RandomAccess.isGloballyEvolutionarilyStable, GameTheoryLib.Examples.RandomAccess.isEvolutionarilyStable_iff, GameTheoryLib.Examples.RandomAccess.tendsto_replicator}
+  \leanok
+  \uses{def:evolutionary-stability, def:population-game, def:replicator}
+  In a large population of equal users, each user meets $n \ge 1$ others at random. There is exactly one evolutionarily stable state. A user waits there with the probability $c^{1/n}$~\cite[(9.25)]{LasaulceTembine2011}. If some users transmit and some wait at the start, then the replicator dynamics converge to this state.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:evolutionary-stability, thm:replicator-convergence}
+  Let $y$ be the part of the users who wait. To transmit is better than to wait if and only if $y^n > c$. So the state with $y^n = c$ does better than each other state, in that other state. A stable state is a Nash equilibrium, and all states with $y^n \ne c$ are not.
+\end{proof}
+
+\begin{proposition}[The best common rate]
+  \label{prop:slotted-aloha}
+  \lean{GameTheoryLib.Examples.RandomAccess.throughput_le, GameTheoryLib.Examples.RandomAccess.exp_neg_one_le_throughput}
+  \leanok
+  Let $n + 1$ users transmit with the same probability $p$. The probability of a successful transmission is $(n + 1) p (1 - p)^n \le \bigl(\frac{n}{n + 1}\bigr)^n$, with equality for $p = \frac{1}{n + 1}$. The right side is at least $\frac1e$~\cite[\S9.2.1.1]{LasaulceTembine2011}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let $y = (1 - p) \frac{n + 1}{n}$. Then $(n + 1) p = 1 + n (1 - y) \le 1 + n (\frac1y - 1) \le y^{-n}$ by the inequality of Bernoulli. For the second part, $(1 + \frac1n)^n \le e$.
+\end{proof}

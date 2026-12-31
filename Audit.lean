@@ -52,7 +52,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_affine
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_eq
 
--- Phase 1 · Zero-sum games (1A–1C, 1G–1I)
+-- Phase 1 · Zero-sum games (1A–1C, 1G–1J)
 #print axioms GameTheoryLib.ZeroSumGame.IsSaddlePoint.interchange
 #print axioms GameTheoryLib.ZeroSumGame.lowerValue_eq_upperValue_iff
 #print axioms GameTheoryLib.ZeroSumGame.minimizes_expectedCost_iff
@@ -72,6 +72,8 @@ run_cmd do
 #print axioms GameTheoryLib.MatrixGame.IsValue.pos_iff_forall_exists_mulVec_eq
 #print axioms GameTheoryLib.ZeroSumGame.exists_mixture_lt
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixture
+#print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures
+#print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension
 
 -- Phase 2 · Static non-zero-sum games (2A–2S)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
@@ -1174,6 +1176,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.NightRound.best_round
 #print axioms GameTheoryLib.Examples.InterferingLinks.forall_exists_powers_iff
 #print axioms GameTheoryLib.Examples.OneAntenna.exists_place
+#print axioms GameTheoryLib.Examples.AntennaArray.average_jammer
+#print axioms GameTheoryLib.Examples.AntennaArray.average_receiver
+#print axioms GameTheoryLib.Examples.AntennaArray.exists_directions
 #print axioms GameTheoryLib.Examples.NoBestReply.no_best_response_cycle
 #print axioms GameTheoryLib.Examples.NoBestReply.not_isBestResponsePotential
 #print axioms GameTheoryLib.Examples.PseudoPotentialCycle.exists_infinite_best_response_path

@@ -13,7 +13,7 @@ proved results.
 | Milestone / Phase | Subphases | Main question | Target pillar(s) |
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
-| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1I | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
+| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1J | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2S | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
@@ -211,6 +211,19 @@ $n$ other receivers with the share $g$ of its power, then there are suitable pow
 plane, some three users already need the same range as all users together.
 
 **Plan & Read.** [Implementation plan](plans/1I.md). `[Rag94]`, pages 755–756.
+
+### 1J Costs that depend on a few numbers
+
+- [x] **A few actions for both players.** The sets of actions are compact and can be infinite. The cost is an
+  [affine function](GameTheoryLib/NormalForm/ZeroSum/Separable.lean) of $n$ numbers that depend on the action of the minimizer. For example, it is a
+  polynomial of degree $n$. Then both players have optimal mixtures of $n + 1$ actions (`exists_optimal_mixtures`).
+- [x] **Saddle points.** These mixtures are a saddle point of the game with all random choices (`exists_isSaddlePoint_measureExtension`).
+
+**Example.** A receiver has [an array](GameTheoryLib/Examples/NormalForm/AntennaArray.lean) of $m + 1$ antennas, and a jammer disturbs it from some
+direction. If all directions are possible, then both choose between $m + 1$ directions at equal distances. If only some directions are possible,
+then $2 m + 1$ directions are enough for each of them.
+
+**Plan & Read.** [Implementation plan](plans/1J.md). `[Rag94]`, page 755.
 
 ---
 

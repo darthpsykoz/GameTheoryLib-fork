@@ -8,6 +8,7 @@ public import GameTheoryLib.NormalForm.ZeroSum.Minimax
 public import GameTheoryLib.NormalForm.ZeroSum.MixedStrategy
 public import GameTheoryLib.NormalForm.ZeroSum.Quadratic
 public import GameTheoryLib.NormalForm.ZeroSum.SaddlePoint
+public import GameTheoryLib.NormalForm.ZeroSum.Separable
 public import GameTheoryLib.NormalForm.ZeroSum.Stackelberg
 public import GameTheoryLib.NormalForm.ZeroSum.StateQuadratic
 public import GameTheoryLib.NormalForm.ZeroSum.Timeliness

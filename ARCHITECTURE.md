@@ -179,6 +179,7 @@ GameTheoryLib/
 │   ├── EliminationOrder.lean             orders of elimination & paths of best replies
 │   ├── EquilibriumManifold.lean          all pairs of a game & an equilibrium (Kohlberg–Mertens)
 │   ├── Existence.lean                    Nash equilibria of concave games & finite games
+│   ├── FavoriteLottery.lean             a choice between lotteries that reveals the preferences
 │   ├── Implementation.lean               rules of a game that lead to a goal (Maskin)
 │   ├── Improvement.lean                  Improves, maximal paths, existence & Nash ↔ no improvement
 │   ├── IncentivePay.lean                 best contracts & pay that increases with the output
@@ -212,6 +213,7 @@ GameTheoryLib/
 │   ├── PlacesOnLine.lean                 many sellers who only choose a place (Phase 2AA)
 │   ├── PlacesOnLineCount.lean            numbers of sellers with stable places (Phase 2AA)
 │   ├── PlacesOnLineMarkets.lean          left and right markets of these sellers (Phase 2AA)
+│   ├── VirtualImplementation.lean       rules that lead almost always to a goal (Phase 2AY)
 │   ├── WeaklyAcyclic.lean                weakly acyclic games & random improvements
 │   ├── Experiments.lean                  players who learn by trying other actions (Phase 2AR)
 │   ├── Potential.lean                  (umbrella)
@@ -768,6 +770,7 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/Implementation
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked ──► NormalForm/PhantomVoters
   NormalForm/Implementation ──► NormalForm/VetoPower
+  NormalForm/{Implementation, FavoriteLottery, EliminationOrder, CorrelatedRationalizable} ──► NormalForm/VirtualImplementation
   NormalForm/TwoPlayer ──► NormalForm/LocationGame ──► NormalForm/HotellingLine
   NormalForm/Basic ──► NormalForm/PlacesOnLineMarkets ──► NormalForm/PlacesOnLine ──► NormalForm/PlacesOnLineCount
   NormalForm/BallotDominance           (only uses Mathlib) ──► NormalForm/ApprovalVoting ──► NormalForm/ApprovalLevels

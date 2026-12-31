@@ -83,7 +83,7 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{Proper equilibria:}
         \leanmod{GameTheoryLib.NormalForm.Proper} and \leanmod{GameTheoryLib.NormalForm.StrictlyPerfect}.
   \item \textbf{Rules that lead to a goal:}
-        \leanmod{GameTheoryLib.NormalForm.Implementation}.
+        \leanmod{GameTheoryLib.NormalForm.Implementation}, \leanmod{GameTheoryLib.NormalForm.FavoriteLottery} and \leanmod{GameTheoryLib.NormalForm.VirtualImplementation}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -5313,4 +5313,81 @@ outcomes.
   \leanok
   \uses{thm:parallel-channels, thm:estimate-ratio}
   By the inequality of Cauchy and Schwarz, $\lvert m \rvert^2 < I B$. So the rate is the logarithm of a concave function of the own power.
+\end{proof}
+
+\section{Rules that lead almost always to a goal}
+
+The outcome can now be a lottery over a finite set $A$, and players compare lotteries by the expected utility. We write $u(x)$ for the expected utility of the lottery $x$.
+
+\begin{definition}[Favorite lotteries]
+  \label{def:favorite-lottery}
+  \lean{GameTheoryLib.SamePreferences, GameTheoryLib.expectedUtility, GameTheoryLib.favoriteLottery}
+  \leanok
+  Two utilities $u, v : A \to \mathbb{R}$ give \emph{the same preferences} if $v = c u + d$ with $c > 0$. For a utility $u$, let $\bar u$ be $u$ minus its mean, and $n_u = \bar u / \lVert \bar u \rVert$, or $n_u = 0$ if $u$ is constant. The \emph{favorite lottery} $h(u)$ has the probabilities $(1 + n_u(a)) / \lvert A \rvert$.
+\end{definition}
+
+\begin{theorem}[Lotteries reveal preferences]
+  \label{thm:favorite-lottery}
+  \lean{GameTheoryLib.expectedUtility_favoriteLottery_lt, GameTheoryLib.expectedUtility_favoriteLottery_zero_lt}
+  \leanok
+  \uses{def:favorite-lottery}
+  Let $u$ be not constant, and let $u$ and $v$ not give the same preferences. Then $u(h(v)) < u(h(u))$. In particular, $u(h(0)) < u(h(u))$, where $h(0)$ has equal probabilities. The source states that such lotteries exist~\cite[\S2.3.2]{Palfrey2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  We have $u(h(v)) = u(h(0)) + \lVert \bar u \rVert \langle n_u, n_v \rangle / \lvert A \rvert$. If $v$ is constant, then the inner product is zero. Otherwise, $n_u$ and $n_v$ have length one, and they are different, because $u$ and $v$ do not give the same preferences. So the inner product is less than one.
+\end{proof}
+
+\begin{definition}[The rules of Abreu and Matsushima]
+  \label{def:virtual-mechanism}
+  \lean{GameTheoryLib.VirtualCase, GameTheoryLib.VirtualMessage, GameTheoryLib.VirtualMessage.first, GameTheoryLib.VirtualMessage.LiesFirst, GameTheoryLib.VirtualMessage.NearlyAgree, GameTheoryLib.VirtualMessage.lottery, GameTheoryLib.virtualMechanism, GameTheoryLib.lotteryValue}
+  \leanok
+  \uses{def:implementation, def:favorite-lottery}
+  Each player $i$ has a type $\theta_i \in T_i$ and the utility $u_{i, \theta_i}$. The goal $f$ gives a lottery for each profile of types. A message of player $i$ is a type $t_i$ and a list of $K$ profiles of types $q_i^1, \dots, q_i^K$. Player $i$ \emph{lies} in round $k$ if $q_i^k \ne t$, where $t = (t_j)_j$. The planner chooses one of these cases at random, with given probabilities.
+  \begin{itemize}
+    \item For a player $i$, the outcome is $h(u_{i, t_i})$.
+    \item For a player $i$ and a round $k$, it is $h(u_{i, t_i})$ if $i$ does not lie in round $k$, and $h(0)$ otherwise.
+    \item For players $j$ and $l$, it is $h(u_{l, t_l})$ if $j$ lies in some round and $l$ does not lie before this round. Otherwise it is $h(u_{j, t_j})$.
+    \item For a round $k$, it is $f(\psi)$ if all players but at most one report $\psi$ in round $k$, and $h(0)$ if there is no such $\psi$.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[Abreu and Matsushima]
+  \label{thm:abreu-matsushima}
+  \lean{GameTheoryLib.exists_mechanism_isDominanceSolvable}
+  \leanok
+  \uses{def:implementation, def:virtual-mechanism, def:dominance-solvable, def:nash-eq, def:cmop-ce}
+  Let there be finitely many and at least three players, finitely many types, and a finite set $A$ of outcomes that is not empty. Let no utility be constant, and let different types of a player have different preferences. Let $D$ be a set of profiles of types, such that no two players have the same preferences in a profile in $D$. Then for each goal $f$ and each $\varepsilon > 0$, there is a mechanism with finitely many messages such that for each $\theta \in D$:
+  \begin{enumerate}
+    \item Exactly one profile $m$ of messages survives the iterated elimination of strictly dominated messages. It is a Nash equilibrium, and the law with the probability one at $m$ is the only correlated equilibrium.
+    \item The probability of each outcome after $m$ differs by at most $\varepsilon$ from its probability in $f(\theta)$.
+  \end{enumerate}
+  See~\cite[\S2.3.2]{Palfrey2002}. This is due to~\cite{AbreuMatsushima1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:favorite-lottery, thm:elimination-order, thm:correlated-rationalizable}
+  Use the rules from Definition~\ref{def:virtual-mechanism}. There are finitely many types, so all gains in Theorem~\ref{thm:favorite-lottery} are at least some $c > 0$, and two lotteries differ by at most $B$ for each player. Give the first case the probability $\alpha$ in total, and the second and third case the probability $\beta$ each, with $\alpha + 2 \beta \le \varepsilon$ and $\beta$ much smaller than $\alpha$. The last case has the rest, and $K$ is very large. By Theorem~\ref{thm:elimination-order}, we can choose the order of the elimination.
+
+  A false type $t_i \ne \theta_i$ is dominated by $\theta_i$: the loss in the first case is larger than all gains in the second and third case, and nothing changes in the last case.
+
+  Now let all types be true, and let nobody lie before round $k$. Compare a message of player $i$ with a lie in round $k$ and the same message without this lie. In the second case, $i$ avoids a fine. In the third case, $i$ is a first liar less often, which is good for $i$. The others are first liars more often, and this is also good for $i$, because then the outcome is $h(u_{i, \theta_i})$. If nobody else lies in round $k$, then nothing changes in the last case, because one lie does not matter. If player $l$ also lies in round $k$, then $i$ is no longer a first liar compared with $l$. This gain is larger than all losses in round $k$, because $K$ is large. So lies in round $k$ are dominated.
+
+  At the end, only the true message is left, and then the last case gives $f(\theta)$.
+\end{proof}
+
+\begin{proposition}[Which restaurant?]
+  \label{prop:second-choice}
+  \lean{GameTheoryLib.Examples.SecondChoice.points, GameTheoryLib.Examples.SecondChoice.utility, GameTheoryLib.Examples.SecondChoice.goal, GameTheoryLib.Examples.SecondChoice.not_implements, GameTheoryLib.Examples.SecondChoice.exists_mechanism}
+  \leanok
+  \uses{def:implementation, def:virtual-mechanism, def:dominance-solvable}
+  Three friends choose one of the restaurants $0, 1, 2$. Friend $i$ likes restaurant $i$ best, and the type of a friend says which restaurant is the second choice. The goal is restaurant $0$ if friend $0$ likes $1$ better than $2$, and restaurant $1$ otherwise. No mechanism implements this goal, also with lotteries as outcomes. But for each $\varepsilon > 0$, there is a mechanism such that in each state, exactly one profile survives the iterated elimination of strictly dominated messages, and it leads to the goal with a probability of at least $1 - \varepsilon$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:maskin-necessary, thm:abreu-matsushima}
+  If only the type of friend $0$ changes, then restaurant $0$ is still the best one for this friend, and nothing changes for the others. But the goal changes. So it is not monotonic. The six types of the three friends have the six different orders of the restaurants, so Theorem~\ref{thm:abreu-matsushima} applies.
 \end{proof}

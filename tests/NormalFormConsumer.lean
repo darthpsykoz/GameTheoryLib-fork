@@ -819,6 +819,21 @@ example [Nonempty N] (h3 : 3 ≤ Fintype.card N) (θ : Θ)
 
 end Implementation
 
+section VirtualImplementation
+
+open Convexity
+
+-- If the preferences are known, then the favorite lottery of the own utility is the best choice.
+example {A : Type*} [Fintype A] [Nonempty A] {n : ℕ} (u : Fin n → A → ℝ)
+    (hu : ∀ i, ∃ a b, u i a ≠ u i b) (h : ∀ i j, i ≠ j → ¬SamePreferences (u i) (u j)) (i j : Fin n) :
+    expectedUtility (u i) (favoriteLottery (u j)) ≤
+      expectedUtility (u i) (favoriteLottery (u i)) := by
+  rcases eq_or_ne i j with rfl | hij
+  · exact le_rfl
+  · exact (expectedUtility_favoriteLottery_lt (hu i) (h i j hij)).le
+
+end VirtualImplementation
+
 section HiddenActions
 
 variable {A S : Type*} [Fintype S] {P : ContractProblem A S} {a : A} {pay : S → ℝ}

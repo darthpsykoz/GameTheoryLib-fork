@@ -1143,6 +1143,18 @@ example : ∃ P : SecondBest.game.Profile → Convexity.StdSimplex ℝ SecondBes
 
 end SecondBest
 
+section SecondChoice
+
+open SecondChoice
+
+-- Some rules lead to the restaurant that the planner wants with a probability of at least 99%.
+example : ∃ M : Mechanism.{0, 0, 0} (Fin 3) (Convexity.StdSimplex ℝ (Fin 3)), ∀ θ, ∃ m,
+    0.99 ≤ (M.outcome m).weights (goal θ) := by
+  obtain ⟨M, hM⟩ := exists_mechanism (ε := 0.01) (by norm_num)
+  exact ⟨M, fun θ => (hM θ).imp fun m hm => by linarith [hm.2]⟩
+
+end SecondChoice
+
 section ServiceDemands
 
 open ServiceDemands PowerControl RandomAccess

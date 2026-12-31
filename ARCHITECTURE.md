@@ -641,6 +641,7 @@ GameTheoryLib/
 │   ├── Logit.lean                        the logit rule, rest points as almost equilibria (Phase 9I)
 │   ├── LogitLearning.lean                the logit rule in potential & contractive games (Phase 9I)
 │   ├── LongRun.lean                      functions that increase along a path (Phase 9H)
+│   ├── MixedTypes.lean                   replicator dynamics of agents with mixed strategies (Phase 9AA)
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
 │   ├── Players.lean                      the players of a game as classes, folk theorem (Phase 9N)
@@ -659,6 +660,7 @@ GameTheoryLib/
 │   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
 │   ├── RoundPlay.lean                    fictitious play in rounds (Phase 9V)
 │   ├── Rounds.lean                       replicator dynamics in rounds (Phase 9Y)
+│   ├── ScaledColumns.lean                attraction after a change of the columns (Phase 9AA)
 │   ├── Stability.lean                    evolutionary stability & contractive games
 │   ├── TargetProjection.lean             move to the nearest law, projection gap (Phase 9W)
 │   ├── TimeAverage.lean                  averages over time, permanent dynamics (Phase 9F)
@@ -1003,6 +1005,8 @@ Active module flow:
   MathlibExtras/MonotoneVI + Population/Stability ──► Population/Contractive
   MathlibExtras/GrowthRate ──► Population/Replicator ──► Population/Dominance
   Population/{Contractive, Existence, Replicator, Stability} ──► Population/Convergence
+  Population/{Convergence, Existence} ──► Population/MixedTypes
+  Population/Convergence ──► Population/ScaledColumns
   Population/Existence ──► Population/TimeAverage ──► Population/Permanence
   Population/Replicator ──► Population/Revision
   MathlibExtras/{EmpiricalLaw, GlobalSolution} ──► MathlibExtras/SimplexFlow

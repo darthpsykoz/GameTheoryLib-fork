@@ -46,7 +46,8 @@ def payoffs (w l : ℝ) : Fin 3 → Fin 3 → ℝ := ![![0, -l, w], ![w, 0, -l],
 /-- All three actions are equally frequent. -/
 noncomputable def center : StdSimplex ℝ (Fin 3) := .barycenter
 
-private theorem center_weights (a : Fin 3) : center.weights a = 1 / 3 := by
+/-- The shares of the center. -/
+theorem weights_center (a : Fin 3) : center.weights a = 1 / 3 := by
   simp [center, StdSimplex.weights_barycenter_apply]
 
 private theorem total (x : StdSimplex ℝ (Fin 3)) :
@@ -71,14 +72,14 @@ theorem groupPayoff_center_sub (y : StdSimplex ℝ (Fin 3)) :
         (y.weights 2 - 1 / 3) ^ 2) := by
   have h : y.weights 2 = 1 - y.weights 0 - y.weights 1 := by linarith [total y]
   rw [groupPayoff_eq, groupPayoff_eq]
-  simp only [center_weights, h]
+  simp only [weights_center, h]
   ring
 
 /-- The center is a Nash equilibrium for all payoffs of a win and a loss. -/
 theorem isNashEquilibrium_center : (matching (payoffs w l)).IsNashEquilibrium center := by
   intro y
   rw [groupPayoff_eq, groupPayoff_eq]
-  simp only [center_weights]
+  simp only [weights_center]
   exact le_of_eq (by linear_combination (w - l) / 3 * total y)
 
 private theorem sq_dist_pos {y : StdSimplex ℝ (Fin 3)} (hy : y ≠ center) :
@@ -88,7 +89,7 @@ private theorem sq_dist_pos {y : StdSimplex ℝ (Fin 3)} (hy : y ≠ center) :
   have h₀ := sq_nonneg (y.weights 0 - 1 / 3)
   have h₁ := sq_nonneg (y.weights 1 - 1 / 3)
   have h₂ := sq_nonneg (y.weights 2 - 1 / 3)
-  rw [center_weights, ← sub_eq_zero, ← sq_eq_zero_iff]
+  rw [weights_center, ← sub_eq_zero, ← sq_eq_zero_iff]
   fin_cases a
   · change (y.weights 0 - 1 / 3) ^ 2 = 0
     linarith
@@ -177,7 +178,7 @@ theorem not_tendsto_center (h : w ≤ l) (hx : (matching (payoffs w l)).IsReplic
         (hx.weights_eq_zero (continuous_payoff_matching _)
           (le_antisymm ha ((x 0).weights_nonneg a)) ht).symm)
     have h₃ := tendsto_nhds_unique h₁ h₂
-    rw [center_weights] at h₃
+    rw [weights_center] at h₃
     norm_num at h₃
 
 /-- If a win is worth as much as a loss costs, then no share comes close to zero along a path that
@@ -195,7 +196,7 @@ theorem exists_forall_le_weights (hx : (matching (payoffs w w)).IsReplicatorSolu
   have h₁ : relEntropy center (x 0) = 1 / 3 * (-3 * Real.log 3 - Real.log ((x t).weights 0) -
       Real.log ((x t).weights 1) - Real.log ((x t).weights 2)) := by
     rw [← relEntropy_eq hx h₀ ht, relEntropy, Fin.sum_univ_three]
-    simp only [center_weights, hdiv]
+    simp only [weights_center, hdiv]
     ring
   rw [← Real.le_log_iff_exp_le (hpos a), h₁]
   have h₂ := hlog 0
@@ -210,7 +211,7 @@ theorem tendsto_timeAverage (hw : 0 < w) (hx : (matching (payoffs w w)).IsReplic
     (h₀ : ∀ a, 0 < (x 0).weights a) (a : Fin 3) :
     Tendsto (fun T => T⁻¹ * ∫ t in 0..T, (x t).weights a) atTop (𝓝 (1 / 3)) := by
   obtain ⟨ε, hε, h⟩ := exists_forall_le_weights hx h₀
-  rw [← center_weights a]
+  rw [← weights_center a]
   refine hx.tendsto_timeAverage h₀ hε ((eventually_ge_atTop 0).mono h) (fun q hq hq₀ => ?_) a
   -- All actions have the same payoff at such an equilibrium.
   have key (b : Fin 3) := hq.payoff_eq (Finsupp.mem_support_iff.2 (hq₀ b).ne')
@@ -224,7 +225,7 @@ theorem tendsto_timeAverage (hw : 0 < w) (hx : (matching (payoffs w w)).IsReplic
   have h₅ : q.weights 1 + q.weights 2 = 2 * q.weights 0 :=
     mul_left_cancel₀ hw.ne' (by linarith)
   refine StdSimplex.weights_inj.1 (Finsupp.ext fun b => ?_)
-  rw [center_weights]
+  rw [weights_center]
   fin_cases b <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> linarith
 
 /-- If a win is worth at least as much as a loss costs, then the game is contractive. -/
@@ -253,7 +254,7 @@ theorem isNashEquilibrium_iff (hw : 0 < w) (h : l ≤ w) {x : StdSimplex ℝ (Fi
     have h₅ : x.weights 1 ≤ x.weights 0 := le_of_mul_le_mul_right (by linarith) hw
     have h₆ := total x
     refine StdSimplex.weights_inj.1 (Finsupp.ext fun b => ?_)
-    rw [center_weights]
+    rw [weights_center]
     fin_cases b <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> linarith
   · exact (isGloballyEvolutionarilyStable_center hlt).eq_of_isNashEquilibrium hx
 
@@ -275,10 +276,10 @@ theorem tendsto_excessPayoffRule (hw : 0 < w) (h : l ≤ w) {x : ℝ → StdSimp
 /-- At the center, all actions earn the same. So the logit rule rests there, for each noise. -/
 theorem logit_center (η : ℝ) : logit η ((matching (payoffs w l)).payoff center) = center := by
   have h (a : Fin 3) : (matching (payoffs w l)).payoff center a = (w - l) / 3 := by
-    simp only [matching, iConvexComb_eq_univ_sum, Fin.sum_univ_three, center_weights]
+    simp only [matching, iConvexComb_eq_univ_sum, Fin.sum_univ_three, weights_center]
     fin_cases a <;> simp [payoffs] <;> ring
   refine StdSimplex.weights_inj.mp (Finsupp.ext fun a => ?_)
-  rw [logit_weights, center_weights]
+  rw [logit_weights, weights_center]
   simp only [h, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have := Real.exp_pos ((w - l) / 3 / η)
   field_simp

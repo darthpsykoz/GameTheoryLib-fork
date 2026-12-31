@@ -46,6 +46,15 @@ theorem nhds_basis_weights_pi {Θ : Type*} [Finite Θ] {A : Θ → Type*} [∀ �
   ext y
   simp [dist_pi_lt_iff hδ, Real.dist_eq]
 
+/-- The weights that are positive in one point are positive in all points close to it. -/
+theorem eventually_forall_weights_pos [Finite ι] (p : StdSimplex ℝ ι) :
+    ∀ᶠ y in 𝓝 p, ∀ a, 0 < p.weights a → 0 < y.weights a := by
+  refine eventually_all.mpr fun a => ?_
+  by_cases ha : 0 < p.weights a
+  · exact ((StdSimplex.continuous_weights_apply ℝ a).continuousAt.eventually_const_lt ha).mono
+      fun _ hy _ => hy
+  · exact Eventually.of_forall fun _ h => absurd h ha
+
 /-- A mixture with a small weight on `y` is close to `x`. -/
 theorem tendsto_mix (x y : StdSimplex ℝ ι) : Tendsto (mix x y) (𝓝[>] 0) (𝓝 x) := by
   have h : ContinuousOn (mix x y) (Icc 0 1) := by

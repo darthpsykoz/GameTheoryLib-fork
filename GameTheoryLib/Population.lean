@@ -24,6 +24,7 @@ public import GameTheoryLib.Population.Gain
 public import GameTheoryLib.Population.Logit
 public import GameTheoryLib.Population.LogitLearning
 public import GameTheoryLib.Population.LongRun
+public import GameTheoryLib.Population.MixedTypes
 public import GameTheoryLib.Population.NormalForm
 public import GameTheoryLib.Population.Permanence
 public import GameTheoryLib.Population.Players
@@ -42,6 +43,7 @@ public import GameTheoryLib.Population.RevisionExistence
 public import GameTheoryLib.Population.Roles
 public import GameTheoryLib.Population.RoundPlay
 public import GameTheoryLib.Population.Rounds
+public import GameTheoryLib.Population.ScaledColumns
 public import GameTheoryLib.Population.Stability
 public import GameTheoryLib.Population.TargetProjection
 public import GameTheoryLib.Population.TimeAverage

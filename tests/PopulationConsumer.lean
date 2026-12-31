@@ -138,6 +138,14 @@ example (hK : G.IsLipschitz K) {a : A}
       Tendsto x atTop (𝓝 (.single a)) :=
   (isEvolutionarilyStable_single hK.continuous_payoff h).eventually_tendsto hK.continuous_payoff
 
+-- Let a state be stable. Agents with a mixed strategy `q` meet agents with pure
+-- actions. If the mean strategy starts close to the stable state, then it converges to it.
+example {u : A → A → ℝ} (h : (matching u).ResistsMutants p) (q : StdSimplex ℝ A) :
+    ∀ᶠ m in 𝓝 p, ∀ x, (mixedTypes u fun i : Option A => i.elim q .single).IsReplicatorSolution x →
+      (x 0).iConvexComb (fun i : Option A => i.elim q .single) = m →
+        ∃ z, z.iConvexComb (fun i : Option A => i.elim q .single) = p ∧ Tendsto x atTop (𝓝 z) :=
+  h.eventually_exists_tendsto _
+
 end Replicator
 
 section Revision

@@ -578,6 +578,19 @@ example (h₀ : (0 : ℝ) ≤ 9 / 10) (h₁ : (9 / 10 : ℝ) < 1) :
 
 end PowerFading
 
+section PowerSteps
+
+open GameTheoryLib.Examples.PowerSteps StrategicGame
+
+-- The links find the power `4`, also if they start with the highest power.
+example : ∃ s, s 0 = (fun _ => (7 : Fin 8) : game.Profile) ∧ game.IsFictitiousPlay s ∧
+    ∃ T, ∀ t ≥ T, ∀ i, s t i = (4 : Fin 8) := by
+  obtain ⟨s, h₀, hs⟩ := exists_isFictitiousPlay (G := game) fun _ => (7 : Fin 8)
+  obtain ⟨T, hT⟩ := exists_forall_eq
+  exact ⟨s, h₀, hs, T, fun t ht i => congrFun (hT s hs t ht) i⟩
+
+end PowerSteps
+
 section PrisonersDilemma
 
 open RepeatedPrisonersDilemma

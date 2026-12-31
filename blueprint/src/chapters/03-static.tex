@@ -2610,13 +2610,15 @@ Selten~\cite{Selten1975}. We follow~\cite[\S\S5.4, 5.8 and 7.3]{MaschlerSolanZam
 
 \begin{theorem}[Rationalizable strategies and elimination]
   \label{thm:rationalizable}
-  \lean{GameTheoryLib.StrategicGame.independentBestReplies_rationalizable, GameTheoryLib.StrategicGame.IsNashEquilibrium.mem_rationalizable, GameTheoryLib.StrategicGame.rationalizable_nonempty, GameTheoryLib.StrategicGame.exists_iterate_independentBestReplies_eq, GameTheoryLib.StrategicGame.mem_correlatedRationalizable_iff, GameTheoryLib.StrategicGame.exists_mixedSurvivors_eq, GameTheoryLib.StrategicGame.mem_mixedSurvivors_of_mem_rationalizable, GameTheoryLib.TwoPlayerGame.mem_rationalizable_iff}
+  \lean{GameTheoryLib.StrategicGame.independentBestReplies_rationalizable, GameTheoryLib.StrategicGame.correlatedBestReplies_correlatedRationalizable, GameTheoryLib.StrategicGame.survives_of_mem_correlatedRationalizable, GameTheoryLib.StrategicGame.IsNashEquilibrium.mem_rationalizable, GameTheoryLib.StrategicGame.rationalizable_nonempty, GameTheoryLib.StrategicGame.exists_iterate_independentBestReplies_eq, GameTheoryLib.StrategicGame.mem_correlatedRationalizable_iff, GameTheoryLib.StrategicGame.exists_mixedSurvivors_eq, GameTheoryLib.StrategicGame.mem_mixedSurvivors_of_mem_rationalizable, GameTheoryLib.TwoPlayerGame.mem_rationalizable_iff}
   \leanok
-  \uses{def:rationalizable, def:nash-eq}
+  \uses{def:rationalizable, def:nash-eq, def:dominance-solvable}
   Let there be finitely many players.
   \begin{enumerate}
     \item The rationalizable strategies are exactly the best replies to independent beliefs on them. They
-          contain all strategies that are used in a mixed Nash equilibrium.
+          contain all strategies that are used in a mixed Nash equilibrium. The correlated rationalizable strategies
+          are exactly the best replies to beliefs on them. They also survive the iterated elimination of strategies
+          that are strictly dominated by another pure strategy.
   \end{enumerate}
   Let every player also have finitely many strategies, and at least one.
   \begin{enumerate}
@@ -2639,6 +2641,20 @@ Selten~\cite{Selten1975}. We follow~\cite[\S\S5.4, 5.8 and 7.3]{MaschlerSolanZam
   optimal strategy of the opponent is a belief to which $a$ is a best reply in $D_i$. A best reply in $A_i$ to this belief is
   never discarded, so $a$ is also a best reply in $A_i$. With two players, only the law of the strategy of the other
   player matters, so every belief can be made independent.
+\end{proof}
+
+\begin{theorem}[Rationalizable actions in supermodular games]
+  \label{thm:supermodular-rationalizable}
+  \lean{GameTheoryLib.StrategicGame.IsSupermodular.sup_isBestResponse_of_belief, GameTheoryLib.StrategicGame.IsSupermodular.inf_isBestResponse_of_belief, GameTheoryLib.StrategicGame.IsSupermodular.exists_isNashEquilibrium_bounds_rationalizable, GameTheoryLib.StrategicGame.IsSupermodular.correlatedRationalizable_subset}
+  \leanok
+  \uses{def:rationalizable, def:supermodular, def:nash-eq}
+  Take a supermodular game as in Theorem~\ref{thm:supermodular}: the actions of each player form a complete lattice with a compact topology in which the sets $\{b \mid b \ge a\}$ and $\{b \mid b \le a\}$ are closed, and each payoff is upper semicontinuous in the own action. Then there are pure equilibria $\sigma$ and $\tau$ such that $\sigma_i \le a \le \tau_i$ for each action $a$ of a player $i$ that is rationalizable by correlated beliefs. So if there is only one pure equilibrium, then no other action is rationalizable.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:rationalizable, thm:supermodular}
+  Let $x_i$ be the supremum of the rationalizable actions, and let $b_i$ be the greatest best response to $x$. If $a$ is a best reply to a belief on profiles below $x$, then $a \vee b_i$ is a best response to $x$, so $a \le b_i$. So $x_i \le b_i$ for all $i$. The greatest equilibrium is above each profile with this property. The lower bound is similar.
 \end{proof}
 
 \begin{proposition}[Correlated opponents]

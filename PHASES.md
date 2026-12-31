@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AL | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AM | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1796,7 +1796,7 @@ but $(1,1)$ achieves $0$.
 
 ## 5 Stochastic and repeated games
 
-Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AL belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
+Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AM belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
@@ -2625,6 +2625,22 @@ Fictitious play finds an equilibrium in zero-sum games (5AK) and in potential ga
 - [x] **The start matters.** If the players start badly, they can get nothing in each round, and the beliefs converge to the equilibrium (`ShapleyCycle.tendsto_beliefs_badPlay`).
 
 **Plan and reading.** [Implementation plan](plans/5AL.md) · [Consumer tests](tests/Examples/RepeatedConsumer.lean) · `[Rag02]` §12.
+
+### 5AM Fictitious play and rationalizable actions
+
+A player who thinks about the reasons of the others can remove actions step by step. Do players also find this if they only look at the past?
+
+- [x] **Only rationalizable actions remain.** In each finite game, there is a round after which
+  [fictitious play](GameTheoryLib/Repeated/Learning/FictitiousPlayRationalizable.lean) uses only rationalizable actions (`StrategicGame.exists_forall_mem_rationalizable`). The round
+  does not depend on the play.
+- [x] **Dominance solvable games.** If iterated strict dominance leaves only one profile, then each fictitious play is equal to it from some round on
+  (`StrategicGame.IsDominanceSolvable.exists_forall_eq_fictitiousPlay`).
+- [x] **[Supermodular games](GameTheoryLib/NormalForm/SupermodularRationalizable.lean).** All rationalizable actions lie between two pure equilibria. So in a finite supermodular game with
+  only one pure equilibrium, each fictitious play is equal to it from some round on (`StrategicGame.IsSupermodular.exists_forall_eq_fictitiousPlay`).
+
+**Example.** Two links [choose power levels](GameTheoryLib/Examples/Repeated/PowerSteps.lean) and disturb each other. They always find the only equilibrium.
+
+**Plan and reading.** [Implementation plan](plans/5AM.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[Rag02]` §12 · `[LT11]` Table 6.2 · `[MSZ20]` §5.8.
 
 ## 6 Extensive-form games
 

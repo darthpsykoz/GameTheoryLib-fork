@@ -1898,14 +1898,14 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
 
 \begin{theorem}[Partners who split up]
   \label{thm:partnership}
-  \lean{GameTheoryLib.shareChanges, GameTheoryLib.highestGetsAll, GameTheoryLib.isEfficientRule_highestGetsAll, GameTheoryLib.meanHighest, GameTheoryLib.isEfficientTradePossible_partners_iff, GameTheoryLib.convex_setOf_isEfficientTradePossible, GameTheoryLib.isEfficientTradePossible_equalShares, GameTheoryLib.not_isEfficientTradePossible_oneOwner}
+  \lean{GameTheoryLib.shareChanges, GameTheoryLib.highestGetsAll, GameTheoryLib.isEfficientRule_highestGetsAll, GameTheoryLib.meanHighest, GameTheoryLib.isEfficientTradePossible_partners_iff, GameTheoryLib.convex_setOf_isEfficientTradePossible, GameTheoryLib.isEfficientTradePossible_comp_perm, GameTheoryLib.isEfficientTradePossible_equalShares, GameTheoryLib.not_isEfficientTradePossible_oneOwner}
   \leanok
   \uses{def:trading-mechanism, def:sealed-bid-auction}
   Let $n \ge 2$. Player $i$ owns the share $r_i$ of the good, and the whole good should go to the player with the highest value. Let $Y_i$ be the highest value of the others. This is possible if and only if
   \[ (n - 1) \, \mathbb{E}[\max_j v_j] \le \sum_i \inf_v \left( \mathbb{E}[\max(v, Y_i)] - r_i v \right). \]
   \begin{enumerate}
     \item The shares for which this is possible form a convex set.
-    \item If all values have the same law, then it is possible for equal shares.
+    \item If all values have the same law, then it is possible for equal shares. Also the players can exchange their shares, and the answer does not change.
     \item Let all values lie in the same interval $[a, b]$ with $a < b$, and let each open interval in it have a positive probability for each player. If one player owns everything, then it is not possible.
   \end{enumerate}
   These results are due to Cramton, Gibbons and Klemperer~\cite[Theorem~3 and Corollary~2]{AusubelCramtonDeneckere2002}.
@@ -1933,4 +1933,56 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
   \leanok
   \uses{thm:partnership, thm:myerson-satterthwaite}
   We have $\mathbb{E}[\max(v, Y_i)] = (1 + v^2) / 2$. The smallest value of $(1 + v^2) / 2 - r v$ is $(1 - r^2) / 2$, for $v = r$. The condition is $2/3 \le (1 - x^2) / 2 + (1 - (1 - x)^2) / 2$.
+\end{proof}
+
+\begin{theorem}[Which trades are possible?]
+  \label{thm:possible-trade}
+  \lean{GameTheoryLib.meanShare, GameTheoryLib.rent, GameTheoryLib.mul_meanShare_le_rent_sub, GameTheoryLib.TradingMechanism.IsIncentiveCompatible.payoff_eq_add_rent, GameTheoryLib.exists_money_iff_rent}
+  \leanok
+  \uses{def:trading-mechanism}
+  Let $q$ be a measurable and bounded rule, not necessarily efficient. Let $Q_i(v)$ be the mean amount of player $i$ with the value $v$, and let $R_i(v) = \int_{l_i}^v Q_i(t) \, dt$. There is a mechanism with this rule and the three conditions if and only if all $Q_i$ are monotone and
+  \[ \sum_i \left( \mathbb{E}[R_i(v_i)] - \inf_v R_i(v) \right) \le \mathbb{E}\Big[\sum_i v_i q_i\Big]. \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:small-increments, lem:payoff-equivalence}
+  If nobody gains from a lie, then $Q_i$ is monotone, and the increments of the payoff and of $R_i$ have the same bounds. By Lemma~\ref{lem:small-increments}, the payoff is $R_i(v) + c_i$. Everybody takes part if and only if $c_i \ge -\inf_v R_i(v)$. The sum of all payoffs is the gain plus the money. This gives the inequality. For the other direction, player $i$ gets the money $R_i(v) + c_i - v Q_i(v)$ for the answer $v$.
+\end{proof}
+
+\begin{theorem}[The best possible trade]
+  \label{thm:second-best}
+  \lean{GameTheoryLib.HasPositiveDensity, GameTheoryLib.buyerValue, GameTheoryLib.sellerValue, GameTheoryLib.tradeAmounts, GameTheoryLib.IsPossibleTrade, GameTheoryLib.IsTradeRule, GameTheoryLib.isPossibleTrade_iff, GameTheoryLib.changedValueTrade, GameTheoryLib.isPossibleTrade_changedValueTrade_iff, GameTheoryLib.integral_gain_le_of_isPossibleTrade}
+  \leanok
+  \uses{def:trading-mechanism, thm:possible-trade}
+  A seller has the value $s$ with the distribution function $F$ and a buyer has the value $b$ with the distribution function $G$. Both have positive densities $f$ and $g$ on their intervals. They trade with the probability $p(s, b)$. Let
+  \[ c_\alpha(s) = s + \alpha \frac{F(s)}{f(s)}, \qquad d_\alpha(b) = b - \alpha \frac{1 - G(b)}{g(b)}. \]
+  \begin{enumerate}
+    \item The rule $p$ is possible if and only if the mean probability of trade does not grow with $s$ and does not fall with $b$, and $\mathbb{E}[(d_1(b) - c_1(s)) p(s, b)] \ge 0$.
+    \item Let $c_1$ and $d_1$ be monotone, and let $0 \le \alpha \le 1$. Let $p_\alpha$ be the rule to trade if and only if $c_\alpha(s) < d_\alpha(b)$. It is possible if and only if $\mathbb{E}[(d_1(b) - c_1(s)) p_\alpha(s, b)] \ge 0$.
+    \item Let $0 \le \alpha < 1$ and $\mathbb{E}[(d_1(b) - c_1(s)) p_\alpha(s, b)] = 0$. Then no possible rule has a larger mean gain than $p_\alpha$.
+  \end{enumerate}
+  This is the result of Myerson and Satterthwaite in~\cite[\S2]{AusubelCramtonDeneckere2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:possible-trade}
+  For part~(1), use Theorem~\ref{thm:possible-trade}. The smallest $R_i$ belongs to the highest value of the seller and the lowest value of the buyer. Change the order of the integrals in $\mathbb{E}[R_i(v_i)]$. For part~(2), $c_\alpha$ and $d_\alpha$ are also monotone. For part~(3), note that
+  \[ d_\alpha(b) - c_\alpha(s) = (1 - \alpha)(b - s) + \alpha (d_1(b) - c_1(s)). \]
+  The rule $p_\alpha$ maximizes the mean of the left side times $p$. For a possible rule, the mean of the last term times $p$ is not negative, and for $p_\alpha$ it is zero.
+\end{proof}
+
+\begin{proposition}[A double auction]
+  \label{prop:double-auction}
+  \lean{GameTheoryLib.Examples.DoubleAuction.IsEquilibrium, GameTheoryLib.Examples.DoubleAuction.isEquilibrium_linear, GameTheoryLib.Examples.DoubleAuction.sellerOffer_lt_buyerOffer_iff, GameTheoryLib.Examples.DoubleAuction.integral_gain_quarter, GameTheoryLib.Examples.DoubleAuction.integral_gain_zero, GameTheoryLib.Examples.DoubleAuction.isPossibleTrade_changedValueTrade, GameTheoryLib.Examples.DoubleAuction.integral_gain_le}
+  \leanok
+  \uses{thm:second-best}
+  Both values are uniform on $[0, 1]$. The seller and the buyer make an offer at the same time. If the offer of the seller is lower, then they trade for the mean of the two offers. It is an equilibrium that the seller offers $2 s / 3 + 1/4$ and the buyer offers $2 b / 3 + 1/12$. They trade if and only if $b > s + 1/4$. The mean gain is $9/64$, and no possible rule gives more. The mean gain of efficient trade is $1/6$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:second-best}
+  Let the buyer offer $2 z / 3 + 1/4$ with $0 \le z \le 1$. Then the sellers with $s < z$ trade, and the mean payoff is $(b - 1/4) z - z^2 / 2$. This is largest for $z = \max(b - 1/4, 0)$. Lower offers never lead to trade, and higher offers only increase the price. The case of the seller is symmetric. For the best trade, use Theorem~\ref{thm:second-best} with $\alpha = 1/3$.
 \end{proof}

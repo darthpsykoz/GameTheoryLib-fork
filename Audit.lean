@@ -760,6 +760,16 @@ run_cmd do
 #print axioms GameTheoryLib.not_isEfficientTradePossible_oneOwner
 #print axioms GameTheoryLib.Examples.TwoPartners.isEfficientTradePossible_iff
 
+-- Phase 5AA · The best possible trade
+#print axioms GameTheoryLib.isEfficientTradePossible_comp_perm
+#print axioms GameTheoryLib.exists_money_iff_rent
+#print axioms GameTheoryLib.isPossibleTrade_iff
+#print axioms GameTheoryLib.isPossibleTrade_changedValueTrade_iff
+#print axioms GameTheoryLib.integral_gain_le_of_isPossibleTrade
+#print axioms GameTheoryLib.Examples.DoubleAuction.isEquilibrium_linear
+#print axioms GameTheoryLib.Examples.DoubleAuction.integral_gain_quarter
+#print axioms GameTheoryLib.Examples.DoubleAuction.integral_gain_le
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

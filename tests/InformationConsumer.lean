@@ -484,4 +484,13 @@ example {μ : Fin 2 → Measure ℝ} [∀ i, IsProbabilityMeasure (μ i)]
     IsEfficientTradePossible oneUnitTrades μ ![1, 4] ![3, 5] :=
   isEfficientTradePossible_oneUnit h (.inl (show (3 : ℝ) ≤ 4 by norm_num))
 
+-- If two mechanisms have the same amounts and the same payoffs for the lowest types, then all payoffs
+-- are the same.
+omit [∀ i, IsProbabilityMeasure (μ i)] in
+example {q m m' : (N → ℝ) → N → ℝ} (h : IsIncentiveCompatible ⟨q, m⟩ μ lo hi)
+    (h' : IsIncentiveCompatible ⟨q, m'⟩ μ lo hi) (i : N)
+    (hlo : payoff ⟨q, m⟩ μ i (lo i) (lo i) = payoff ⟨q, m'⟩ μ i (lo i) (lo i)) {v : ℝ}
+    (hv : v ∈ Icc (lo i) (hi i)) : payoff ⟨q, m⟩ μ i v v = payoff ⟨q, m'⟩ μ i v v := by
+  rw [h.payoff_eq_add_rent hv, h'.payoff_eq_add_rent hv, hlo]
+
 end Trade

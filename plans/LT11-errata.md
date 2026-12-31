@@ -1,13 +1,13 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [10I](10I.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [9G](9.md#9g-rules-for-changing-the-action), [10I](10I.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions, and so do two on convergence. One formula for a strategy
+of the equilibrium need more assumptions, and so do two on convergence and one on mixed learning rules. One formula for a strategy
 needs a correction.
 
 | Finding | Book | Status |
@@ -17,6 +17,7 @@ needs a correction.
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
+| [Mixed learning rules](#mixed-learning-rules) | Proposition 174, §6.7 | False in general, counterexample and repair proved |
 | [Convergence in random access](#random-access) | §9.2.1.6, after equation (9.16) | False for some starts, counterexample and repair proved |
 
 ## Existence for standard best responses
@@ -127,6 +128,11 @@ two actions exchanged. Each rule rests only at the equilibrium. If each rule is 
 $1/2$ do not change. This is not an equilibrium (`CancellingRules.not_hasNashStationarity_mixture` in
 [CancellingRules.lean](../GameTheoryLib/Examples/Population/CancellingRules.lean)).
 
+**The reading.** Page 173 describes the flows of the whole population as a weighted combination of the rules. So we take the weighted sum of the
+movements, and the population rests if this sum is zero. One could also give each part of the population its own state and ask that each part rests.
+Then the proof in the book can work. But the remark after the proposition would be false, because a part that only imitates can rest at an action that
+is not a best one.
+
 **Repair.** Assume also that agents move to better actions on average, for each rule. Then the movements cannot cancel each other
 (`PopulationGame.hasNashStationarity_mixture`). The rules (6.28) and (6.29) and the pairwise comparison have this property. So the remark after the
-proposition is right: a few players who compare are enough if all others imitate.
+proposition is right for the weighted sum: a few players who compare are enough if all others imitate.

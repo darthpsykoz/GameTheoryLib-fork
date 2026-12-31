@@ -24,6 +24,7 @@ public import GameTheoryLib.Coalitional.Kohlberg
 public import GameTheoryLib.Coalitional.LeastCore
 public import GameTheoryLib.Coalitional.MarginalVector
 public import GameTheoryLib.Coalitional.Market
+public import GameTheoryLib.Coalitional.MultilinearExtension
 public import GameTheoryLib.Coalitional.NTU
 public import GameTheoryLib.Coalitional.Nucleolus
 public import GameTheoryLib.Coalitional.PotentialGames
@@ -36,7 +37,9 @@ public import GameTheoryLib.Coalitional.ShapleyValue
 public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.TotallyBalanced
 public import GameTheoryLib.Coalitional.VotingGame
+public import GameTheoryLib.Coalitional.WeberSet
 public import GameTheoryLib.Coalitional.WeightedMajority
+public import GameTheoryLib.Coalitional.WeightedShapley
 
 /-!
 # Coalitional games
@@ -45,7 +48,7 @@ Games with transferable utility in coalitional form, their imputations, the core
 Shapley value, its link to exact potential games, convex games, balanced games and covers, the least
 core, the nucleolus, bankruptcy problems, coalition structures, the bargaining set, reduced games,
 market games, assignment games, flow games, spanning tree games, voting games, weighted majority
-games, dual games, cost sharing, and sequencing games.
+games, dual games, cost sharing, sequencing games, the Weber set, and weighted Shapley values.
 
 Games without transferable utility, their core, and exchange economies. Bargaining games, in which
 only all players together can reach an agreement, with the solutions of Nash and of Kalai and

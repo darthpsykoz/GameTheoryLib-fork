@@ -27,7 +27,9 @@ They include the assignment games of \leanmod{GameTheoryLib.Coalitional.Assignme
 \leanmod{GameTheoryLib.Coalitional.Flow} and \leanmod{GameTheoryLib.Coalitional.SpanningTree} study games on networks, with
 the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. Dual games are in
 \leanmod{GameTheoryLib.Coalitional.Dual}. They help to share costs in \leanmod{GameTheoryLib.Coalitional.CostSharing} and the savings in
-a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Games without transferable utility
+a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Random orders of the players are in
+\leanmod{GameTheoryLib.Coalitional.WeberSet}, random coalitions in \leanmod{GameTheoryLib.Coalitional.MultilinearExtension}, and weights in
+\leanmod{GameTheoryLib.Coalitional.WeightedShapley}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -146,11 +148,12 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
 
 \begin{lemma}[Dividends determine the game]
   \label{lem:dividend}
-  \lean{GameTheoryLib.CoalitionalGame.sum_powerset_dividend, GameTheoryLib.CoalitionalGame.eq_dividend, GameTheoryLib.CoalitionalGame.sum_dividend_smul_unanimityGame}
+  \lean{GameTheoryLib.CoalitionalGame.sum_powerset_dividend, GameTheoryLib.CoalitionalGame.eq_dividend, GameTheoryLib.CoalitionalGame.sum_dividend_smul_unanimityGame, GameTheoryLib.CoalitionalGame.dividend_unanimityGame}
   \leanok
   \uses{def:dividend}
   The dividends are the only function with $\sum_{T \subseteq S} d(T) = v(S)$ for every coalition
   $S$. If $N$ is finite, $v$ is the sum of the unanimity games with coefficients $d(R)$.
+  In the unanimity game of a nonempty set $R$, the only dividend is $d(R) = 1$.
 \end{lemma}
 
 \begin{proof}
@@ -2317,4 +2320,122 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:sequencing-shares}
   Here $g_{12} = 0$, $g_{13} = 5000$ and $g_{23} = 9000$.
+\end{proof}
+
+\section{Random orders and weights}
+
+\begin{definition}[Weber set]
+  \label{def:weber-set}
+  \lean{GameTheoryLib.CoalitionalGame.weberSet, GameTheoryLib.CoalitionalGame.marginalVector_mem_weberSet, GameTheoryLib.CoalitionalGame.marginalVector_mem_weberSet_of_injective, GameTheoryLib.CoalitionalGame.mem_weberSet_iff, GameTheoryLib.CoalitionalGame.sum_eq_of_mem_weberSet, GameTheoryLib.CoalitionalGame.convex_weberSet, GameTheoryLib.CoalitionalGame.isCompact_weberSet}
+  \leanok
+  \uses{def:marginal-vector}
+  The \emph{Weber set} is the convex hull of the marginal vectors, for all orders of the players~\cite[\S 18.7]{MaschlerSolanZamir2020}. So it contains the expected marginal contributions for each random order. All its vectors share $v(N)$, and it is convex and compact.
+\end{definition}
+
+\begin{theorem}[Weber's theorem]
+  \label{thm:weber-core}
+  \lean{GameTheoryLib.CoalitionalGame.core_subset_weberSet, GameTheoryLib.CoalitionalGame.shapleyValue_mem_weberSet, GameTheoryLib.CoalitionalGame.IsConvex.core_eq_weberSet, GameTheoryLib.CoalitionalGame.isConvex_iff_core_eq_weberSet}
+  \leanok
+  \uses{def:weber-set, def:core, def:convex-game, def:shapley-value}
+  The Weber set contains the core~\cite{Weber1988} and the Shapley value. The core is equal to the Weber set if and only if the game is convex~\cite[Theorem~18.58 and Remark~18.59]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-average, thm:convex-core}
+  Let $x$ be in the core but not in the Weber set. Some $y$ satisfies $y \cdot x < y \cdot w$ for all marginal vectors $w$. Let the players enter with decreasing $y_i$. The first $k$ players get at least as much from $x$ as from $w$, with equality for $k = n$. So $y \cdot w \le y \cdot x$, a contradiction. The convex games are the games whose marginal
+  vectors are all in the core.
+\end{proof}
+
+\begin{definition}[Multilinear extension]
+  \label{def:multilinear-extension}
+  \lean{GameTheoryLib.CoalitionalGame.multilinearExtension, GameTheoryLib.CoalitionalGame.expectedMarginal}
+  \leanok
+  \uses{def:coalitional-game}
+  Let each player $i$ join a random coalition with probability $q_i$, independently of the others. The \emph{multilinear extension} is the expected worth $f(q) = \sum_S \prod_{i \in S} q_i \prod_{i \notin S} (1 - q_i)\, v(S)$~\cite{Owen1972}. The \emph{expected marginal contribution} $D_i(q)$ is the expected value of $v(S \cup \{i\}) - v(S)$ for a random coalition $S$ of the
+  others.
+\end{definition}
+
+\begin{lemma}[A polynomial with the dividends as coefficients]
+  \label{lem:multilinear-extension}
+  \lean{GameTheoryLib.CoalitionalGame.multilinearExtension_eq_sum_dividend, GameTheoryLib.CoalitionalGame.multilinearExtension_indicator, GameTheoryLib.CoalitionalGame.multilinearExtension_update, GameTheoryLib.CoalitionalGame.hasDerivAt_multilinearExtension, GameTheoryLib.CoalitionalGame.expectedMarginal_eq_sum_dividend}
+  \leanok
+  \uses{def:multilinear-extension, def:dividend}
+  We have $f(q) = \sum_T d(T) \prod_{i \in T} q_i$, and $f(q) = v(S)$ if $q$ is the indicator of $S$. The partial derivative of $f$ in the direction of $i$ is $D_i(q) = \sum_{T \ni i} d(T) \prod_{j \in T \setminus \{i\}} q_j$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:dividend}
+  Write $v(S)$ as a sum of dividends. All members of $T$ join with probability $\prod_{i \in T} q_i$. For fixed probabilities of the others, $f$ is affine in $q_i$ with the slope $D_i(q)$.
+\end{proof}
+
+\begin{theorem}[Values as derivatives]
+  \label{thm:owen-formula}
+  \lean{GameTheoryLib.CoalitionalGame.shapleyValue_eq_integral, GameTheoryLib.CoalitionalGame.expectedMarginal_half}
+  \leanok
+  \uses{def:multilinear-extension, def:shapley-value, def:banzhaf}
+  The Shapley value of player $i$ is $\int_0^1 D_i(t, \ldots, t)\, dt$~\cite[\S 4]{MondererSamet2002}. The index of Banzhaf is $D_i(1/2, \ldots, 1/2)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:multilinear-extension}
+  The integral of $t^{|T| - 1}$ is $1/|T|$, so each member of $T$ receives an equal share of $d(T)$. At one half, all coalitions of the others have the same probability.
+\end{proof}
+
+\begin{definition}[Weighted Shapley value]
+  \label{def:weighted-shapley}
+  \lean{GameTheoryLib.CoalitionalGame.weightedShapleyValue, GameTheoryLib.CoalitionalGame.weightedPotential}
+  \leanok
+  \uses{def:dividend}
+  Let $w_i$ be the weight of player $i$, and $w(T) = \sum_{j \in T} w_j$. The \emph{weighted Shapley value} of player $i$ is $\sum_{T \ni i} \frac{w_i}{w(T)} d(T)$. The \emph{potential} of $A$ is $P(A) = \sum_{T \subseteq A} d(T) / w(T)$~\cite[\S 5]{MondererSamet2002}.
+\end{definition}
+
+\begin{theorem}[Properties of the weighted values]
+  \label{thm:weighted-shapley}
+  \lean{GameTheoryLib.CoalitionalGame.weightedShapleyValue_add, GameTheoryLib.CoalitionalGame.weightedShapleyValue_smul, GameTheoryLib.CoalitionalGame.IsNullPlayer.dividend_eq_zero, GameTheoryLib.CoalitionalGame.IsNullPlayer.weightedShapleyValue_eq_zero, GameTheoryLib.CoalitionalGame.weightedShapleyValue_mul_left, GameTheoryLib.CoalitionalGame.weightedShapleyValue_const, GameTheoryLib.CoalitionalGame.weightedShapleyValue_unanimityGame, GameTheoryLib.CoalitionalGame.weightedShapleyValue_eq_weightedPotential_sub, GameTheoryLib.CoalitionalGame.sum_mul_weightedPotential_sub, GameTheoryLib.CoalitionalGame.sum_weightedShapleyValue, GameTheoryLib.CoalitionalGame.weightedShapleyValue_eq_integral, GameTheoryLib.CoalitionalGame.le_weightedShapleyValue, GameTheoryLib.CoalitionalGame.weightedShapleyValue_le, GameTheoryLib.CoalitionalGame.weightedShapleyValue_pos}
+  \leanok
+  \uses{def:weighted-shapley, def:shapley-value, def:multilinear-extension}
+  \begin{enumerate}
+    \item The value is linear in the game. It gives nothing to null players. Only the ratios of the weights matter, and equal weights give the Shapley value. In the unanimity game of $R$, the members share one unit in proportion to their weights.
+    \item The value of player $i$ is $w_i (P(N) - P(N \setminus \{i\}))$. If all weights are positive, then $\sum_{i \in A} w_i (P(A) - P(A \setminus \{i\})) = v(A)$. In particular, the value shares $v(N)$~\cite[Theorem~6]{MondererSamet2002}.
+    \item If all weights are positive, then the value of player $i$ is $\int_0^1 D_i(t^{w_1}, \ldots, t^{w_n})\, w_i t^{w_i - 1}\, dt$.
+    \item If all weights are positive, then the value of player $i$ lies between all lower and upper bounds for the marginal contributions of $i$. In a monotone game, it is positive unless $i$ is a null player.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:dividend, lem:multilinear-extension}
+  A coalition with a null player has no dividend. For the second part, the coalitions with $i$ remain in the difference. The integrand is the sum of $d(T) w_i t^{w(T) - 1}$ over all $T \ni i$, and its integral gives the third part. It is an average of marginal contributions with positive weights, which gives the fourth part.
+\end{proof}
+
+\begin{theorem}[Theorem of Kalai and Samet]
+  \label{thm:kalai-samet}
+  \lean{GameTheoryLib.CoalitionalGame.ArePartners, GameTheoryLib.CoalitionalGame.ArePartners.dividend_eq_zero, GameTheoryLib.CoalitionalGame.ArePartners.weightedShapleyValue_eq, GameTheoryLib.CoalitionalGame.SatisfiesKalaiSametAxioms, GameTheoryLib.CoalitionalGame.satisfiesKalaiSametAxioms_iff}
+  \leanok
+  \uses{def:weighted-shapley}
+  The members of $S$ are \emph{partners} if a proper part of $S$ never adds anything to a coalition of the others. A linear rule $\varphi$ is a weighted Shapley value with positive weights if and only if it satisfies three conditions~\cite[Theorem~4]{MondererSamet2002}. Null players receive nothing. In a monotone game without null players, everybody receives a positive amount. If the members of $S$ are partners in $v$, then
+  $\varphi_i(v) = \varphi_i(\varphi(v)(S)\, u_S)$ for all $i \in S$, where $u_S$ is the unanimity game of $S$. The theorem is due to~\cite{KalaiSamet1987}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:weighted-shapley, lem:dividend}
+  If $T$ has some of the partners in $S$ but not all, then $d(T) = 0$. So the partners share all dividends in proportion to their weights. Conversely, let $w = \varphi(u_N)$. All coalitions consist of partners in $u_N$, so $\varphi_i(u_R) = w_i / w(R)$ for all $i \in R$. The unanimity games generate all games.
+\end{proof}
+
+\begin{proposition}[Weights in the glove game]
+  \label{prop:weighted-glove}
+  \lean{GameTheoryLib.Examples.Glove.core_ssubset_weberSet, GameTheoryLib.Examples.Glove.not_isConvex, GameTheoryLib.Examples.Glove.multilinearExtension_eq, GameTheoryLib.Examples.Glove.weightedShapleyValue_eq, GameTheoryLib.Examples.Glove.weightedShapleyValue_one_one_two}
+  \leanok
+  \uses{def:weber-set, def:convex-game, def:weighted-shapley, def:multilinear-extension, prop:majority-glove, prop:glove-value}
+  In the glove game, the Weber set is strictly larger than the core, so the game is not convex. Let the owner of the left glove be player $0$. Then $f(q) = q_0 (1 - (1 - q_1)(1 - q_2))$. With the weights $(1, 1, 2)$, the weighted Shapley value is $(7/12, 1/4, 1/6)$. So player $2$ has a larger weight than player $1$ but receives less.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:weber-core, thm:weighted-shapley, lem:multilinear-extension}
+  The Shapley value is in the Weber set but not in the core. The other parts follow from the unanimity games of the two pairs and of all players.
 \end{proof}

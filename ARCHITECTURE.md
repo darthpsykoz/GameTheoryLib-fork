@@ -494,6 +494,9 @@ GameTheoryLib/
 │   ├── Dual.lean                         dual games & the core of a cost game
 │   ├── CostSharing.lean                  sharing the cost of runways, roads & other facilities
 │   ├── Sequencing.lean                   savings of customers who change places in a queue
+│   ├── WeberSet.lean                     random orders of the players & the core
+│   ├── MultilinearExtension.lean         the expected worth of a random coalition
+│   ├── WeightedShapley.lean              weighted Shapley values & the theorem of Kalai and Samet
 │   ├── VotingGame.lean                   winning coalitions, vetoes & power indices
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
@@ -749,6 +752,8 @@ Active module flow:
   MathlibExtras/LinearProgramming + Coalitional/{Balanced, Nucleolus} ──► Coalitional/Kohlberg ──► Coalitional/Bankruptcy
   Coalitional/{Kohlberg, LeastCore, VotingGame} ──► Coalitional/WeightedMajority
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
+  Coalitional/Convex ──► Coalitional/WeberSet
+  Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley
   Coalitional/Convex ──► Coalitional/CoalitionStructure
   Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet
   Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms

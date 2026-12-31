@@ -94,6 +94,13 @@ theorem sum_dividend_smul_unanimityGame [Fintype N] [Ring U] (G : CoalitionalGam
     · simp
     · simp [unanimityGame, hne, Finset.mem_powerset.mp hR]
 
+/-- The only dividend in the unanimity game of a nonempty coalition `R` is the one of `R`. -/
+theorem dividend_unanimityGame [Ring U] {R : Finset N} (hR : R.Nonempty) (T : Finset N) :
+    (unanimityGame R : CoalitionalGame N U).dividend T = if T = R then 1 else 0 := by
+  refine (congrFun (eq_dividend (d := fun T => if T = R then (1 : U) else 0) fun S => ?_) T).symm
+  rw [Finset.sum_ite_eq']
+  simp [unanimityGame, hR]
+
 end Unanimity
 
 end

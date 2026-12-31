@@ -177,6 +177,19 @@ example (u : Fin 3 → Fin 3 → ℝ) : NoCommonBarrier.game ≠ matching u := b
 
 end NoCommonBarrier
 
+section PowerClasses
+
+open PowerClasses
+
+-- The users of the first class are at one of two equal stations, and the others are at the other
+-- station. This is an equilibrium for all powers of the single users.
+example {P : Bool → ℝ} (hP : ∀ θ, 0 < P θ) : (ClassGame.loadGame .barycenter
+    (rate (fun _ : Bool => 1) P 3)).IsNashEquilibrium fun θ => .single θ := by
+  rw [isNashEquilibrium_equal_iff one_pos three_pos hP]
+  simp
+
+end PowerClasses
+
 section RockPaperScissors
 
 -- If a win is worth as much as a loss costs, then the equilibrium is not globally evolutionarily

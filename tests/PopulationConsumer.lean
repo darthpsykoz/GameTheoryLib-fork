@@ -236,3 +236,21 @@ example {M x : Bool → ℝ} (hx : ∀ j, 0 ≤ x j) (hM : ∑ j, x j ≤ ∑ j,
   simpa using excess_step_le hw zero_le_one le_rfl hx rfl hM
 
 end CrowdedPlaces
+
+section Classes
+
+variable {Θ : Type*} [Finite Θ] {w : StdSimplex ℝ Θ}
+
+-- Finitely many classes choose between finitely many roads. The time on a road is its load plus a
+-- number for the class and the road. There is an equilibrium, and the loads are always the same.
+example [Finite A] [Nonempty A] (e : Θ → A → ℝ) :
+    ∃! z : StdSimplex ℝ A, ∃ x : Θ → StdSimplex ℝ A,
+      (ClassGame.loadGame w fun θ a s => -s + e θ a).IsNashEquilibrium x ∧ w.iConvexComb x = z := by
+  obtain ⟨x, hx⟩ := ClassGame.exists_isNashEquilibrium_loadGame (w := w)
+    (c := fun θ a s => -s + e θ a) fun θ a => by fun_prop
+  refine ⟨_, ⟨x, hx, rfl⟩, ?_⟩
+  rintro _ ⟨y, hy, rfl⟩
+  exact ClassGame.iConvexComb_eq_of_isNashEquilibrium (d := fun _ s => -s)
+    (fun _ _ _ _ _ h => neg_lt_neg h) hy hx
+
+end Classes

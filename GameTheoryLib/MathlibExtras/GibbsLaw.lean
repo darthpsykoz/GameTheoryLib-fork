@@ -149,6 +149,41 @@ theorem sum_gibbs_sub_mul_nonneg (hη : 0 < η) (u v : A → ℝ) :
   simp only [sub_mul, mul_sub, Finset.sum_sub_distrib]
   linarith
 
+/-- **Two Gibbs laws are close** if `u - v` is almost constant. Let the values of `u - v` differ by
+at most `D`, and the values of `f` by at most `C`. Then the averages of `f` for the two laws differ
+by at most `D / η * C`. -/
+theorem iConvexComb_gibbs_sub_le (hη : 0 < η) {u v f : A → ℝ} {D C : ℝ}
+    (hD : ∀ a b, (u a - v a) - (u b - v b) ≤ D) (hC : ∀ a b, f a - f b ≤ C) :
+    (gibbs η u).iConvexComb f - (gibbs η v).iConvexComb f ≤ D / η * C := by
+  obtain ⟨a₀⟩ := ‹Nonempty A›
+  have hC₀ : 0 ≤ C := by simpa using hC a₀ a₀
+  set p := gibbs η u
+  set q := gibbs η v
+  set κ := Real.exp (-(D / η))
+  have hκ (a : A) : κ * q.weights a ≤ p.weights a := by
+    simp only [p, q, gibbs_weights]
+    rw [← mul_div_assoc, div_le_div_iff₀ (sum_exp_pos η v) (sum_exp_pos η u), Finset.mul_sum,
+      Finset.mul_sum]
+    refine Finset.sum_le_sum fun b _ => ?_
+    rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add, Real.exp_le_exp, ← neg_div, ← add_div,
+      ← add_div, ← add_div]
+    exact div_le_div_of_nonneg_right (by linarith [hD b a]) hη.le
+  have hf (a : A) : f a ≤ q.iConvexComb f + C := by
+    have := iConvexComb_mono (p := q) (f := fun _ => f a) (g := fun b => f b + C)
+      fun b _ => by linarith [hC a b]
+    rwa [iConvexComb_const, iConvexComb_add_const] at this
+  have hsum : ∑ a, (p.weights a - κ * q.weights a) = 1 - κ := by
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, p.total_of_fintype, q.total_of_fintype, mul_one]
+  have h₁ : p.iConvexComb f - κ * q.iConvexComb f ≤ (1 - κ) * (q.iConvexComb f + C) := by
+    rw [← hsum, Finset.sum_mul, iConvexComb_eq_univ_sum p, iConvexComb_eq_univ_sum q f,
+      Finset.mul_sum, ← Finset.sum_sub_distrib]
+    refine Finset.sum_le_sum fun a _ => ?_
+    rw [← mul_assoc, ← sub_mul, ← iConvexComb_eq_univ_sum q f]
+    exact mul_le_mul_of_nonneg_left (hf a) (sub_nonneg.2 (hκ a))
+  have h₂ : (1 - κ) * C ≤ D / η * C :=
+    mul_le_mul_of_nonneg_right (by linarith [Real.add_one_le_exp (-(D / η))]) hC₀
+  linarith
+
 /-- If the Gibbs law does not move in the direction of the change, then it does not move. -/
 theorem gibbs_eq_of_sum_nonpos (hη : 0 < η) {u v : A → ℝ}
     (h : ∑ a, ((gibbs η u).weights a - (gibbs η v).weights a) * (u a - v a) ≤ 0) :

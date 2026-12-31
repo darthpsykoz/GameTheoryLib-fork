@@ -277,3 +277,24 @@ example {N : Type*} [DecidableEq N] [Fintype N] {G : StrategicGame N ℝ}
   exact ⟨h.isNashEquilibrium_of_forall_le hσ, h.tendsto_logitLaw 1 hm p τ⟩
 
 end LogitPlay
+
+section LogitTime
+
+open Convexity StrategicGame
+
+-- If nobody has an influence on the others, then `K * log (K / ε)` steps are enough.
+example {N : Type*} [DecidableEq N] [Fintype N] {G : StrategicGame N ℝ}
+    [∀ i, Fintype (G.strategy i)] [∀ i, Nonempty (G.strategy i)]
+    (hG : ∀ i j, j ≠ i → ∀ (σ : G.Profile) (b : G.strategy j),
+      G.payoff (deviate σ j b) i = G.payoff σ i)
+    {m : StdSimplex ℝ N} (hm : ∀ i, m.weights i = 1 / Fintype.card N) {η ε : ℝ} (hη : 0 < η)
+    (hε : 0 < ε) {n : ℕ} (hn : Fintype.card N * Real.log (Fintype.card N / ε) ≤ n)
+    (p q : StdSimplex ℝ G.Profile) (s : Finset G.Profile) :
+    |∑ σ ∈ s, (G.logitLaw η m p n).weights σ - ∑ σ ∈ s, (G.logitLaw η m q n).weights σ| ≤ ε := by
+  have h : G.HasInfluence 0 := fun i j hij σ b a a' => by
+    have h (a : G.strategy i) : deviate (deviate σ j b) i a = deviate (deviate σ i a) j b :=
+      Function.update_comm hij b a σ
+    simp [h, hG i j hij]
+  exact h.abs_sum_logitLaw_sub_le hη (c := 0) (by simp) one_pos hm hε (by simpa using hn) p q s
+
+end LogitTime

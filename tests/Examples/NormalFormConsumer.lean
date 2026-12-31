@@ -588,6 +588,27 @@ example : ¬ ∀ G : StrategicGame.{0, 0, 0} (Fin 2) ℝ, (∀ i, Nonempty (G.st
 
 end LargestNumber
 
+section LargeHunt
+
+open LargeHunt
+
+-- There are 20 players. After 1000 steps, a successful hunt is still very unlikely, but in the long
+-- run it is likely.
+example (m : Convexity.StdSimplex ℝ (Fin 20)) :
+    3 / 4 ≤ ∑ σ ∈ success (Fin 20) 10, (gibbs (1 / 4) (potential 10)).weights σ ∧
+      ∑ σ ∈ success (Fin 20) 10, ((game (Fin 20) 10).logitLaw (1 / 4) m
+        (.single (hares (Fin 20) 10)) 1000).weights σ ≤ 1 / 4 := by
+  obtain ⟨h₁, h₂⟩ := exponential_time (N := Fin 20) (r := 10) (by simp) (by norm_num)
+    (by norm_num : (0 : ℝ) < 1 / 4) le_rfl m
+  refine ⟨h₁, h₂ 1000 ?_⟩
+  have h : (2 : ℝ) ^ 20 ≤ Real.exp 1 ^ 20 :=
+    pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp (1 : ℝ)]) 20
+  rw [← Real.exp_nat_mul] at h
+  norm_num at h ⊢
+  linarith
+
+end LargeHunt
+
 section LayeredVideo
 
 open LayeredVideo

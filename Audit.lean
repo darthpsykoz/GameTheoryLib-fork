@@ -1661,6 +1661,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ParallelChannels.interferenceRate_le
 #print axioms GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_estimated
 
+-- Phase 2AT · How long players with mistakes need
+#print axioms GameTheoryLib.MathlibExtras.sum_weights_iterate_le
+#print axioms GameTheoryLib.MathlibExtras.iConvexComb_gibbs_sub_le
+#print axioms GameTheoryLib.StrategicGame.HasInfluence.abs_logitLaw_sub_le
+#print axioms GameTheoryLib.StrategicGame.HasInfluence.abs_sum_logitLaw_sub_le
+#print axioms GameTheoryLib.StrategicGame.HasInfluence.existsUnique_iConvexComb_logitStep
+#print axioms GameTheoryLib.StrategicGame.IsExactPotential.abs_sum_logitLaw_sub_gibbs_le
+#print axioms GameTheoryLib.StrategicGame.IsExactPotential.logitLaw_single_le
+#print axioms GameTheoryLib.StrategicGame.IsExactPotential.sum_logitLaw_single_le
+#print axioms GameTheoryLib.Examples.SharedChannels.abs_sum_logitLaw_sub_gibbs_le
+#print axioms GameTheoryLib.Examples.CoinsOneByOne.exists_le_sum_logitLaw_sub
+#print axioms GameTheoryLib.Examples.LargeHunt.exponential_time
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

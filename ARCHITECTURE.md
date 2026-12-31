@@ -130,6 +130,7 @@ GameTheoryLib/
 │   ├── SimplexSlice.lean                 mass-preserving perturbations & affine dimension
 │   ├── SimplexTopology.lean              neighborhoods in the simplex
 │   ├── SimplexTracking.lean              exact discounted frequencies and uniform tail bounds
+│   ├── SlowChain.lean                    finite Markov chains that need a long time (Phase 2AT)
 │   ├── SmallIncrements.lean              functions with small increments are constant
 │   ├── SmallSupport.lean                 nonnegative combinations with few terms
 │   ├── SortedValues.lean                 values in decreasing order, compared lexicographically
@@ -208,6 +209,7 @@ GameTheoryLib/
 │   │   ├── BestResponsePlay.lean           best replies in turns with a continuous potential
 │   │   ├── MovingCosts.lean                players who pay for each change of their action (Phase 2AQ)
 │   │   ├── LogitPlay.lean                  players who sometimes make mistakes (Phase 2AO)
+│   │   ├── LogitTime.lean                  how long such players need (Phase 2AT)
 │   │   ├── Congestion.lean                 unweighted congestion games & Rosenthal's potential
 │   │   ├── AffineCongestion.lean           social cost & equilibrium bounds for affine congestion games
 │   │   ├── Concave.lean                    compact existence, Nash = maximizer for concave potentials
@@ -711,6 +713,7 @@ Active module flow:
   NormalForm/{Constrained, Potential/Approximate} ──► NormalForm/Potential/MovingCosts
   MathlibExtras/RelativeEntropy ──► MathlibExtras/GibbsLaw
   MathlibExtras/{GibbsLaw, MixingChain} + NormalForm/Potential/Basic ──► NormalForm/Potential/LogitPlay
+  MathlibExtras/{SlowChain, StationaryLaw} + NormalForm/Potential/LogitPlay ──► NormalForm/Potential/LogitTime
   NormalForm/Improvement ──► NormalForm/Satisfaction
   NormalForm/TwoPlayer ──► NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/Timeliness
   NormalForm/{Dominance, Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable

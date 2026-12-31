@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -12,6 +12,7 @@ learning converges, although the text says the opposite. Two formulas for
 strategies and two formulas for relays need a correction. One statement on the sign of prices is wrong.
 The words for the noise in §1.5.4.4 and §5.4 are exchanged. In the average joint play on page 108, one index is wrong.
 Fictitious play converges in rock, paper, scissors, although the book says the opposite.
+The time in Proposition 152 is too short for many players.
 
 | Finding | Book | Status |
 |---|---|---|
@@ -24,6 +25,7 @@ Fictitious play converges in rock, paper, scissors, although the book says the o
 | [Costs of a change](#costs-of-a-change) | Theorem 155, §5.5 | Assumption missing, counterexample and repair proved |
 | [Learning to share](#learning-to-share) | Theorem 156 and Example 157, §5.6.2 | Assumption missing and end false in general; counterexamples and repair proved |
 | [Cross learning](#cross-learning) | §6.4.2, after equation (6.10) | False for payoffs between zero and one, the opposite proved |
+| [The time with mistakes](#the-time-with-mistakes) | Proposition 152 and Example 153, §5.4 | False in general, two counterexamples and a repair proved |
 | [The share of the experiments](#the-share-of-the-experiments) | Theorem 161, §6.3 | Too strong, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
@@ -226,6 +228,27 @@ equilibrium. The actions themselves do not settle. But this is not what Definiti
 
 In the game of Shapley, the sum of the payoffs is not constant: the players get $(2,1)$, $(1,2)$ or $(0,0)$ (*Handbook of Game Theory*, vol. 3, ch. 44, §12). There, the
 frequencies do not converge for a good start (`not_tendsto_beliefs` in [ShapleyCycle.lean](../GameTheoryLib/Examples/Repeated/ShapleyCycle.lean)). His paper was not read.
+
+## The time with mistakes
+
+In §5.4, one of $K$ players chooses again in each step and sometimes makes a mistake. Proposition 152 says that the time to an $\eta$-equilibrium is of the order
+$K\log\log K+\log(1/\eta)$ if the players make few mistakes. The proof compares the law of the play with the stationary law. Example 153 says the same for the time to come
+close to the highest potential, from every start. Here $\epsilon$ is the noise.
+
+**The order is too small.** Let all payoffs be zero, and let each player have two actions. Then each player throws a fair coin in turn. If all start with the same action, then
+after $\frac{K-1}{2}\log(\delta K/8)$ steps there still is a set of profiles whose probability is wrong by at least $1-\delta$ (`exists_le_sum_logitLaw_sub` in
+[CoinsOneByOne.lean](../GameTheoryLib/Examples/NormalForm/CoinsOneByOne.lean)). This holds for each noise, and the set only depends on how many players choose each action, as
+in the book. The formula in the proof also gives a larger order: the smallest stationary probability is $2^{-K}$ here, so $\log\log$ of its inverse is about $\log K$.
+And $1/\lambda$ is of the order $K$ here, so it also multiplies $\log(1/\eta)$. This example is about the stationary law. All its profiles are equilibria.
+
+**Little noise can make the play slow.** In [LargeHunt.lean](../GameTheoryLib/Examples/NormalForm/LargeHunt.lean), $K$ players hunt a stag or hares. The payoffs are between
+$0$ and $4$, and the noise is at most $1/4$. In the long run, more than half of the players hunt the stag with a probability of at least $3/4$. But if all start with hares,
+then this probability is at most $1/4$ during the first $e^K/4$ steps (`exponential_time`). The payoff only depends on the own action and on the share of the players for each
+action, as in the book. The start is an equilibrium, but it does not have the highest potential. The payoffs are not those of a congestion game with increasing costs, as in
+Example 153. But the proof of Proposition 152 does not use such an assumption.
+
+**Repair.** If the noise is large compared with the influence of the other players, then the order is $K\log(K/\eta)$, where $\eta$ is the error
+(`HasInfluence.abs_sum_logitLaw_sub_le` in [LogitTime.lean](../GameTheoryLib/NormalForm/Potential/LogitTime.lean)).
 
 ## Costs of a change
 

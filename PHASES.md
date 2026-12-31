@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BB | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1436,6 +1436,19 @@ The existence theorem in 2J needs continuous payoffs. But if a seller passes ano
 **Examples.** Two [base stations on a street](GameTheoryLib/Examples/NormalForm/StationsOnStreet.lean) have an equilibrium for every continuous distribution of the users. A game with [no largest payoff](GameTheoryLib/Examples/NormalForm/NoLargestPayoff.lean) shows that Reny's theorem needs bounded payoffs.
 
 **Plan & Read.** [Implementation plan](plans/2BA.md). `[LT11]` §§2.2.1, 2.2.2 and 2.2.5 with the [errata](plans/LT11-errata.md#better-reply-secure-games) (historical: `[Ren99]`, `[Tia15]`).
+
+### 2BB Mixed equilibria if the payoffs can jump
+
+In 2AA, three sellers on a street have no stable places. Is there an equilibrium if they choose their places at random? The shares jump if two sellers meet, so Glicksberg's theorem from 2J does not help.
+
+- [x] **[Reny's theorem for mixed strategies](GameTheoryLib/NormalForm/DiscontinuousMixed.lean).** Let the actions be compact metrizable spaces, and let the payoffs be measurable and bounded. If the game with mixed strategies is better-reply secure, then it has an equilibrium
+  (`StrategicGame.exists_isNashEquilibrium_measureExtension_of_isMixedBetterReplySecure`). The actions do not need to be convex.
+- [x] **[A condition on the payoffs](GameTheoryLib/NormalForm/DiscontinuousMixed.lean).** It is enough that the sum of the payoffs is continuous and that each player has [safe replies](GameTheoryLib/NormalForm/DiscontinuousMixed.lean): instead of an action, a player can use a mixed strategy that is almost as good, also if the others move a little
+  (`StrategicGame.HasSafeReplies.exists_isNashEquilibrium_measureExtension`). A small set of exceptions is allowed.
+- [x] **[Random places](GameTheoryLib/NormalForm/PlacesOnLineMixed.lean).** For every number of sellers on a line, there is an equilibrium with random places, also for three sellers (`exists_isNashEquilibrium_measureExtension_placesGame`).
+- [x] **[A game without a mixed equilibrium](GameTheoryLib/Examples/NormalForm/NoMixedEquilibrium.lean).** The game of Sion and Wolfe is better-reply secure in pure strategies, but it has no equilibrium, also not in mixed strategies. So the condition has to hold for the game with mixed strategies.
+
+**Plan & Read.** [Implementation plan](plans/2BB.md). `[LT11]` §2.2.6 with the [errata](plans/LT11-errata.md#mixed-equilibria-and-better-replies), `[BO99]` §4.3, `[GT92]` §4.1 (historical: `[Ren99]`, `[SW57]`).
 
 ---
 

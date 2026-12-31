@@ -1,12 +1,12 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [2AZ](2AZ.md), [2BA](2BA.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [9X](9.md#9x-the-strongest-signal-wins), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [2AZ](2AZ.md), [2BA](2BA.md), [2BB](2BB.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [9X](9.md#9x-the-strongest-signal-wins), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
-The definitions and the uniqueness results that the library uses stand. Four statements on existence or on the form
+The definitions and the uniqueness results that the library uses stand. Five statements on existence or on the form
 of the equilibrium need more assumptions, and so do six on convergence and one on mixed learning rules. One rule for
 learning converges, although the text says the opposite. Two formulas for
 strategies and two formulas for relays need a correction. One statement on the sign of prices is wrong.
@@ -23,6 +23,7 @@ Strong equilibria are not the same as Pareto-optimal Nash equilibria.
 | [The stable state without costs](#the-stable-state-without-costs) | Table 3.1, §3.5.6.1, page 113 | Not an interior state, the correct state proved |
 | [Strong equilibria](#strong-equilibria) | Theorem 33, §1.5.4.2 | False in both directions, two counterexamples and a version for two players proved |
 | [Better-reply secure games](#better-reply-secure-games) | Theorem 49, §2.2.1 | Assumption missing, counterexample and repair proved |
+| [Mixed equilibria and better replies](#mixed-equilibria-and-better-replies) | Theorem 66, §2.2.6 | False if the condition is meant for the given game, counterexample and repair proved |
 | [Existence for standard best responses](#existence-for-standard-best-responses) | Theorem 74, §2.3.2 | Assumption missing, counterexample and repair proved |
 | [Submodular games](#submodular-games) | Theorem 59, §2.2.4 | False for three players, counterexample and two-player case proved |
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
@@ -72,6 +73,13 @@ Theorem 49 does not say that the payoffs are bounded. Without this, it is false.
 [NoLargestPayoff.lean](../GameTheoryLib/Examples/NormalForm/NoLargestPayoff.lean)).
 
 **Repair.** The theorem holds for bounded payoffs (`exists_isNashEquilibrium_of_isBetterReplySecure` in [DiscontinuousExistence.lean](../GameTheoryLib/NormalForm/DiscontinuousExistence.lean)).
+
+## Mixed equilibria and better replies
+
+Theorem 66 says that a compact convex game that is better-reply secure has a mixed equilibrium. The game of Sion and Wolfe satisfies this condition, with payoffs from $-1$ to $1$. But it has no mixed equilibrium (`isBetterReplySecure` and `not_isNashEquilibrium` in
+[NoMixedEquilibrium.lean](../GameTheoryLib/Examples/NormalForm/NoMixedEquilibrium.lean)).
+
+**Repair.** The game with mixed strategies has to be better-reply secure, and the payoffs have to be measurable and bounded (`exists_isNashEquilibrium_measureExtension_of_isMixedBetterReplySecure` in [DiscontinuousMixed.lean](../GameTheoryLib/NormalForm/DiscontinuousMixed.lean)). Then the strategy sets do not need to be convex.
 
 ## Existence for standard best responses
 

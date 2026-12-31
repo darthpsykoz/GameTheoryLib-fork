@@ -1085,3 +1085,30 @@ example {G : StrategicGame (Fin 2) ℝ} [∀ i, TopologicalSpace (G.strategy i)]
   exact ⟨y, fun w hw => h w hw z (mem_of_mem_nhds hV)⟩
 
 end DiscontinuousPayoffs
+
+section DiscontinuousMixed
+
+-- Three sellers have no stable places, but an equilibrium with random places.
+example : (¬ ∃ x, (placesGame (Fin 3)).IsNashEquilibrium x) ∧
+    ∃ μ, (placesGame (Fin 3)).measureExtension.IsNashEquilibrium μ :=
+  ⟨fun h => by simpa using (exists_isNashEquilibrium_places_iff 3).1 h,
+    exists_isNashEquilibrium_measureExtension_placesGame (Fin 3)⟩
+
+-- If all payoffs are continuous, then the same action is a safe reply.
+example {G : StrategicGame (Fin 2) ℝ} [∀ i, MeasurableSpace (G.strategy i)]
+    [∀ i, TopologicalSpace (G.strategy i)] [∀ i, OpensMeasurableSpace (G.strategy i)]
+    [∀ i, MeasurableSingletonClass (G.strategy i)]
+    (hG : ∀ i, Continuous fun x : (∀ i, G.strategy i) => G.payoff x i) : G.HasSafeReplies := by
+  intro μ i a ε hε
+  refine ⟨⟨.dirac a, inferInstance⟩, le_of_eq_of_le ?_ hε.le⟩
+  convert! MeasureTheory.measureReal_empty
+  refine iff_of_false (fun hx => hx ?_) id
+  rename_i x
+  have h : Continuous fun y : (∀ i, G.strategy i) => G.payoff (StrategicGame.deviate y i a) i :=
+    (hG i).comp (continuous_id.update i continuous_const)
+  simp only [MeasureTheory.ProbabilityMeasure.coe_mk, MeasureTheory.integral_dirac]
+  have hlt : G.payoff (StrategicGame.deviate x i a) i - ε <
+      G.payoff (StrategicGame.deviate x i a) i := sub_lt_self _ hε
+  exact (h.continuousAt.eventually (eventually_gt_nhds hlt)).mono fun y hy => hy.le
+
+end DiscontinuousMixed

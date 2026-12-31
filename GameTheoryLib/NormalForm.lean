@@ -18,6 +18,7 @@ public import GameTheoryLib.NormalForm.CorrelatedConcave
 public import GameTheoryLib.NormalForm.CorrelatedRationalizable
 public import GameTheoryLib.NormalForm.Decomposition
 public import GameTheoryLib.NormalForm.DiscontinuousExistence
+public import GameTheoryLib.NormalForm.DiscontinuousMixed
 public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.EliminationOrder
 public import GameTheoryLib.NormalForm.EquilibriumManifold
@@ -40,6 +41,7 @@ public import GameTheoryLib.NormalForm.PhantomVoters
 public import GameTheoryLib.NormalForm.PlacesOnLine
 public import GameTheoryLib.NormalForm.PlacesOnLineCount
 public import GameTheoryLib.NormalForm.PlacesOnLineMarkets
+public import GameTheoryLib.NormalForm.PlacesOnLineMixed
 public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable

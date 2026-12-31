@@ -88,6 +88,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.StrongEquilibrium} and \leanmod{GameTheoryLib.NormalForm.Potential.StrongCongestion}.
   \item \textbf{Pure equilibria if the payoffs can jump:}
         \leanmod{GameTheoryLib.NormalForm.BetterReplySecure}, \leanmod{GameTheoryLib.NormalForm.DiscontinuousExistence} and \leanmod{GameTheoryLib.NormalForm.RecursiveUpset}.
+  \item \textbf{Mixed equilibria if the payoffs can jump:}
+        \leanmod{GameTheoryLib.NormalForm.DiscontinuousMixed} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineMixed}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -5556,4 +5558,97 @@ In this section, each player $i$ has a set $A_i$ of actions in a real topologica
 \begin{proof}
   \leanok
   Every choice can be improved. For $x \to 1$ with $x < 1$, the payoffs have no finite limit. So the only limit of payoffs at a point $x$ is the payoff at $x$, and the player can secure more.
+\end{proof}
+
+\section{Mixed equilibria if the payoffs can jump}
+
+Let there be finitely many players. In the first three statements, the set of actions of each player is a compact metrizable space, and the payoffs $u_i$ are measurable and bounded. As in Definition~\ref{def:measure-extension}, a mixed strategy is a probability measure on the actions, and $U_i(\mu)$ is the expected payoff for the mixed profile $\mu$. The mixed profiles have the weak topology.
+
+\begin{definition}[Safe replies]
+  \label{def:mixed-better-reply-secure}
+  \lean{GameTheoryLib.StrategicGame.IsMixedBetterReplySecure, GameTheoryLib.StrategicGame.HasSafeReplies}
+  \leanok
+  \uses{def:measure-extension, def:nash-eq}
+  \begin{enumerate}
+    \item The game with mixed strategies is \emph{better-reply secure} if the following holds for each $\mu$ that is not a Nash equilibrium: if $(\mu, v)$ is in the closure of the set of all $(\rho, U(\rho))$, then there are a player $i$, a mixed strategy $\nu$ and a number $\alpha > v_i$ with $U_i(\nu, \rho_{-i}) \ge \alpha$ for all $\rho$ near $\mu$.
+    \item The players have \emph{safe replies} if for each mixed profile $\mu$, each player $i$, each action $a$ and each $\varepsilon > 0$, there is a mixed strategy $\nu$ of $i$ such that the following set of profiles $x$ has at least the probability $1 - \varepsilon$ under $\mu$: for all $y$ near $x$, $\int u_i(b, y_{-i}) \, \nu(\mathrm{d} b) \ge u_i(a, x_{-i}) - \varepsilon$. (In Lean, the complement of this set has at most the outer measure $\varepsilon$.)
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}[Lower bounds for integrals]
+  \label{lem:weak-lower-bound}
+  \lean{GameTheoryLib.MathlibExtras.eventually_le_integral, GameTheoryLib.MathlibExtras.eventually_le_integral_of_measure_le}
+  \leanok
+  Let $X$ be a separable pseudometrizable space, let $f$ and $g$ be measurable functions on $X$ with $|f|, |g| \le M$, and let $\mu$ be a probability measure on $X$. Let $f(x) \le g(y)$ for all $y$ near $x$, except for a set of points $x$ with a measure of at most $\delta$. Then for each $\varepsilon > 0$, $\int g \, \mathrm{d}\nu \ge \int f \, \mathrm{d}\mu - 2 M \delta - \varepsilon$ for all probability measures $\nu$ near $\mu$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Without exceptions, for each number $t$, the points with $f > t$ lie in the interior $O_t$ of the set of points with $g > t - \eta$, for each $\eta > 0$. The probability of an open set cannot jump down in the limit. The integrals are integrals of these probabilities over $t$, and Fatou's lemma gives the claim. With exceptions, replace $f$ by $-M$ there. This changes the integral by at most $2 M \delta$.
+\end{proof}
+
+\begin{theorem}[Reny, for mixed strategies]
+  \label{thm:reny-mixed}
+  \lean{GameTheoryLib.StrategicGame.exists_isNashEquilibrium_measureExtension_of_isMixedBetterReplySecure, GameTheoryLib.StrategicGame.HasSafeReplies.exists_isNashEquilibrium_measureExtension}
+  \leanok
+  \uses{def:mixed-better-reply-secure, def:nash-eq}
+  Let the sets of actions be nonempty compact metrizable spaces, and let the payoffs be measurable and bounded.
+  \begin{enumerate}
+    \item If the game with mixed strategies is better-reply secure, then there is a Nash equilibrium in mixed strategies. This is due to~\cite{Reny1999}, see~\cite[Theorem~66]{LasaulceTembine2011}.
+    \item If $\sum_i u_i$ is continuous and the players have safe replies, then there is a Nash equilibrium in mixed strategies.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reny, prop:better-reply-secure, lem:weak-lower-bound}
+  Describe a mixed strategy $\mu_i$ by the numbers $\int h \, \mathrm{d}\mu_i$ for all continuous functions $h$. So the mixed strategies become a compact convex set in a vector space. The payoff $U_i$ is linear in $\mu_i$, and hence quasi-concave. So the first part follows from Theorem~\ref{thm:reny}.
+
+  For the second part, $\sum_i U_i$ is continuous. By Proposition~\ref{prop:better-reply-secure}, it is enough that each player can secure almost the own payoff. Some action $a$ of $i$ gives at least $U_i(\mu)$ against $\mu$. Take a safe reply $\nu$ for $a$. By Lemma~\ref{lem:weak-lower-bound}, the payoff of $\nu$ is at least $U_i(\mu) - \varepsilon$ for all mixed profiles near $\mu$.
+\end{proof}
+
+\begin{lemma}[Shares of the customers]
+  \label{lem:places-shares}
+  \lean{GameTheoryLib.nearestShare_nonneg, GameTheoryLib.nearestShare_le_one, GameTheoryLib.measurable_nearestShare, GameTheoryLib.sum_nearestShare}
+  \leanok
+  \uses{def:places-game}
+  In the game of Definition~\ref{def:places-game}, each share is a measurable function of the places, with values from $0$ to $1$. If there is a seller, then the shares add up to $1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Leave out the finitely many customers in the middle between two places. For each other customer, all nearest sellers are at the same place, and each of them gets the same part of this customer.
+\end{proof}
+
+\begin{theorem}[Random places on a line]
+  \label{thm:random-places}
+  \lean{GameTheoryLib.exists_isNashEquilibrium_measureExtension_placesGame}
+  \leanok
+  \uses{def:places-game, def:measure-extension, def:nash-eq}
+  Finitely many sellers choose places on the line $[0, 1]$, and each customer goes to the nearest seller. Then there is a Nash equilibrium in mixed strategies. By Theorem~\ref{thm:places-count}, three sellers have no equilibrium in pure strategies.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reny-mixed, lem:places-shares}
+  We use the second part of Theorem~\ref{thm:reny-mixed}. By Lemma~\ref{lem:places-shares}, the sum of the shares is constant. Let $a$ be a place with $0 < a < 1$. The safe reply is to go to $a - d$ or to $a + d$, each with probability $\frac12$, for a small $d$. With a high probability, no other seller is closer than $2d$ to $a$ but not at $a$. Let $L$ and $R$ be the left and the right market at $a$. At $a - d$, the seller gets at least $L - d$, and at $a + d$ at least $R - d$, also if the others move a little. If nobody else is at $a$, then both
+  places even give at least $L + R - d$. Otherwise the share at $a$ is at most $\frac{L + R}{2}$. So the safe reply is almost as good as $a$. For $a = 0$, go to $d$, and for $a = 1$, go to $1 - d$.
+\end{proof}
+
+\begin{theorem}[A game without a mixed equilibrium]
+  \label{thm:no-mixed-equilibrium}
+  \lean{GameTheoryLib.Examples.NoMixedEquilibrium.win, GameTheoryLib.Examples.NoMixedEquilibrium.game, GameTheoryLib.Examples.NoMixedEquilibrium.isBetterReplySecure, GameTheoryLib.Examples.NoMixedEquilibrium.not_isNashEquilibrium, GameTheoryLib.Examples.NoMixedEquilibrium.not_isMixedBetterReplySecure}
+  \leanok
+  \uses{def:better-reply-secure, def:mixed-better-reply-secure, def:nash-eq}
+  Two players choose $x, y \in [0, 1]$. The first player loses one unit to the second one if $x < y < x + \frac12$. There is a draw if $y = x$ or $y = x + \frac12$. In all other cases, the first player wins one unit. Then the game is better-reply secure in pure strategies. But it has no Nash equilibrium in mixed strategies. So the game with mixed strategies is not better-reply secure. This is the game of~\cite{SionWolfe1957}, see~\cite[\S4.3]{BasarOlsder1999}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reny-mixed}
+  In pure strategies, the first player can always secure $1$: choose $1$ if $y < 1$, and $0$ if $y = 1$. The second player can always secure $0$: choose $y$ a little above $x$ if $x < 1$, and $y = 1$ if $x = 1$. The payoffs add up to zero, so in each limit $v$, $v_1 < 1$ or $v_2 < 0$.
+
+  Let the first player choose $x$ at random. If $x < \frac12$ has at most the probability $\frac13$, then $y = 1$ holds the first player to at most $\frac13$. Otherwise there is some $t < \frac12$ such that $x < t$ has more than the probability $\frac13$, and then $y = t$ holds the first player to at most $\frac13$.
+
+  Now let the second player choose $y$ at random, and let $p$ be the probability of $y < 1$. If $p > \frac13$, then the first player gets $p$ with $x = 1$. Let $p \le \frac13$. If $y < \frac12$ has the probability zero, then $x = 0$ gives at least $1 - p$. Otherwise there is some $t < \frac12$ such that $y < t$ has a positive probability, and $x = t$ gives more than $1 - 2p \ge \frac13$. So the first player can always get more than $\frac13$. In an equilibrium, the payoff of the first player would be more than $\frac13$ and at most $\frac13$.
 \end{proof}

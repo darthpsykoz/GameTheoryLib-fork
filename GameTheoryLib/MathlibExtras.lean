@@ -98,6 +98,7 @@ public import GameTheoryLib.MathlibExtras.TimeMean
 public import GameTheoryLib.MathlibExtras.TrajectoryMeasure
 public import GameTheoryLib.MathlibExtras.VariationalInequality
 public import GameTheoryLib.MathlibExtras.WaterFilling
+public import GameTheoryLib.MathlibExtras.WeakLowerBound
 
 /-!
 # Mathlib extras

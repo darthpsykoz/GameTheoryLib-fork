@@ -11,4 +11,4 @@ Follow `[LT11]`, §§2.2.1, 2.2.2 and 2.2.5. The source gives no proofs. The pap
 **Differences from the source.** Theorem 49 does not mention bounded payoffs, see the [errata](LT11-errata.md#better-reply-secure-games). The condition with payoff-secure games is not in the source. Theorem 65 is stated for strategies; we allow all compact topological spaces, also without the Hausdorff property. In the example of the
 stations, one can also find the equilibrium directly: both stations go to a point with half of the users on each side.
 
-Not covered: mixed equilibria if the payoffs can jump (Theorem 66 of the source).
+For mixed equilibria if the payoffs can jump (Theorem 66 of the source), see [2BB](2BB.md).

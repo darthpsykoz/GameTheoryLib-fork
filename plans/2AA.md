@@ -20,3 +20,5 @@ or right market is larger than the sales of a seller in a pair.
 
 Not covered: infinitely many equilibria for more than six sellers, other distributions of the customers (for two sellers, see [2S](2S.md)), equilibria with random places, and sellers who come one after
 the other (§4.2).
+
+For mixed strategies, see [2BB](2BB.md).

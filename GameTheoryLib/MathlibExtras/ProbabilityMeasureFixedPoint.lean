@@ -26,7 +26,8 @@ In the second result, `F i μ a` can be the expected payoff of player `i` for th
 players use the mixed strategies `μ`. With one space, it can be the payoff in a large population
 with the distribution `μ` of actions.
 
-Both proofs describe a probability measure by the integrals of all continuous functions.
+Both proofs describe a probability measure by the integrals of all continuous functions
+(`integrals`).
 -/
 
 namespace GameTheoryLib.MathlibExtras
@@ -71,39 +72,51 @@ section Embedding
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
 
-/-- The integrals of all continuous functions. -/
-private noncomputable def integrals (μ : ProbabilityMeasure X) (f : C(X, ℝ)) : ℝ :=
+/-- A probability measure is described by the integrals of all continuous functions. -/
+@[expose]
+noncomputable def integrals (μ : ProbabilityMeasure X) (f : C(X, ℝ)) : ℝ :=
   ∫ x, f x ∂(μ : Measure X)
 
 variable [CompactSpace X] [BorelSpace X]
 
-private theorem continuous_integrals : Continuous (integrals (X := X)) :=
+/-- The integrals depend continuously on the measure. -/
+theorem continuous_integrals : Continuous (integrals (X := X)) :=
   continuous_pi fun f => continuous_integral_continuousMap.comp (Continuous.prodMk_right f)
 
 omit [CompactSpace X] in
-private theorem injective_integrals [TopologicalSpace.MetrizableSpace X] :
+/-- Different measures have different integrals. -/
+theorem injective_integrals [TopologicalSpace.MetrizableSpace X] :
     Injective (integrals (X := X)) := fun μ ν h =>
   Subtype.ext (ext_of_forall_integral_eq_of_IsFiniteMeasure (μ := (μ : Measure X))
     (ν := (ν : Measure X)) fun f => congrFun h f.toContinuousMap)
 
-private theorem isClosedEmbedding_integrals [TopologicalSpace.MetrizableSpace X] :
+/-- The probability measures are a closed set of functions. -/
+theorem isClosedEmbedding_integrals [TopologicalSpace.MetrizableSpace X] :
     Topology.IsClosedEmbedding (integrals (X := X)) :=
   continuous_integrals.isClosedEmbedding injective_integrals
 
-private theorem convex_range_integrals : Convex ℝ (range (integrals (X := X))) := by
+/-- The integrals for a mixture of two measures are the averages of the integrals. -/
+theorem integrals_mixture {μ ν ρ : ProbabilityMeasure X} {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hρ : (ρ : Measure X) = ENNReal.ofReal a • (μ : Measure X) +
+      ENNReal.ofReal b • (ν : Measure X)) :
+    integrals ρ = a • integrals μ + b • integrals ν := by
+  funext f
+  have hint (μ : ProbabilityMeasure X) (c : ℝ) :
+      Integrable f (ENNReal.ofReal c • (μ : Measure X)) :=
+    ((BoundedContinuousFunction.mkOfCompact f).integrable _).smul_measure ENNReal.ofReal_ne_top
+  simp only [integrals, hρ]
+  rw [integral_add_measure (hint μ a) (hint ν b), integral_smul_measure, integral_smul_measure,
+    ENNReal.toReal_ofReal ha, ENNReal.toReal_ofReal hb]
+  rfl
+
+/-- The probability measures are a convex set of functions. -/
+theorem convex_range_integrals : Convex ℝ (range (integrals (X := X))) := by
   rintro _ ⟨μ, rfl⟩ _ ⟨ν, rfl⟩ a b ha hb hab
   have hprob : IsProbabilityMeasure
       (ENNReal.ofReal a • (μ : Measure X) + ENNReal.ofReal b • (ν : Measure X)) := by
     refine ⟨?_⟩
     simp [← ENNReal.ofReal_add ha hb, hab]
-  refine ⟨⟨_, hprob⟩, funext fun f => ?_⟩
-  have hint (μ : ProbabilityMeasure X) (c : ℝ) :
-      Integrable f (ENNReal.ofReal c • (μ : Measure X)) :=
-    ((BoundedContinuousFunction.mkOfCompact f).integrable _).smul_measure ENNReal.ofReal_ne_top
-  simp only [integrals, ProbabilityMeasure.coe_mk]
-  rw [integral_add_measure (hint μ a) (hint ν b), integral_smul_measure, integral_smul_measure,
-    ENNReal.toReal_ofReal ha, ENNReal.toReal_ofReal hb]
-  rfl
+  exact ⟨⟨_, hprob⟩, integrals_mixture ha hb rfl⟩
 
 end Embedding
 

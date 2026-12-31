@@ -11,6 +11,7 @@ public import GameTheoryLib.Coalitional.BargainingSet
 public import GameTheoryLib.Coalitional.CoalitionStructure
 public import GameTheoryLib.Coalitional.Convex
 public import GameTheoryLib.Coalitional.Core
+public import GameTheoryLib.Coalitional.CoreAxioms
 public import GameTheoryLib.Coalitional.Defs
 public import GameTheoryLib.Coalitional.Dividend
 public import GameTheoryLib.Coalitional.Domination

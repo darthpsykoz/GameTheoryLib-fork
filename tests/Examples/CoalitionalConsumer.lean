@@ -8,6 +8,17 @@ open GameTheoryLib GameTheoryLib.Examples
 
 -- Keep sections sorted alphabetically by topic.
 
+section CoreAxioms
+
+open CoalitionalSolution
+
+-- The other four properties do not give superadditivity.
+example : ∃ σ : CoalitionalSolution (Fin 3), IsFeasible σ ∧ IsNonempty σ ∧
+    IsIndividuallyRational σ ∧ IsWeaklyConsistent σ ∧ ¬ IsSuperadditive σ :=
+  ⟨_, CoreAxioms.without_superadditive⟩
+
+end CoreAxioms
+
 section ExpensivePair
 
 open CoalitionalGame

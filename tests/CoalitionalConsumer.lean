@@ -414,6 +414,26 @@ example {x : N → ℝ} (hx : ∑ i, x i = G.worth Finset.univ) :
 
 end CoalitionStructures
 
+section CoreAxioms
+
+open CoalitionalSolution
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+-- An efficient payoff vector gives the reduced game of Davis and Maschler.
+example {G : CoalitionalGame N ℝ} {x : N → ℝ} (hx : x ∈ G.core) (S : Finset N) :
+    (fun i : S => x i) ∈ (G.reducedAlong (Function.Embedding.subtype (· ∈ S)) x).core := by
+  rw [CoalitionalGame.reducedAlong_subtype hx.1]
+  exact CoalitionalGame.restrict_mem_core_reducedGame hx S
+
+-- For infinitely many people, two solutions with these properties agree.
+example {σ τ : CoalitionalSolution ℕ} (hσ : SatisfiesCoreAxioms σ) (hτ : SatisfiesCoreAxioms τ)
+    {N : Finset ℕ} {G : CoalitionalGame N ℝ} (hG : G.core.Nonempty) : σ N G = τ N G := by
+  have hU : ∃ T : Finset ℕ, T.card = 3 := ⟨Finset.range 3, by simp⟩
+  rw [(satisfiesCoreAxioms_iff hU).1 hσ N G hG, (satisfiesCoreAxioms_iff hU).1 hτ N G hG]
+
+end CoreAxioms
+
 section Markets
 
 open CoalitionalGame

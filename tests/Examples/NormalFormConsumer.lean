@@ -765,6 +765,16 @@ example : Countable NoBestReply.game.Profile ∧
 
 end NoBestReply
 
+section NoLargestPayoff
+
+open GameTheoryLib.Examples.NoLargestPayoff
+
+-- Without a bound for the payoffs, a better-reply secure game may have no equilibrium.
+example : game.IsBetterReplySecure ∧ ¬ ∃ σ, game.toStrategicGame.IsNashEquilibrium σ :=
+  ⟨isBetterReplySecure, fun ⟨σ, hσ⟩ => not_isNashEquilibrium σ hσ⟩
+
+end NoLargestPayoff
+
 section NothingToLose
 
 -- Not every equilibrium is perfect.
@@ -1247,6 +1257,16 @@ example (x : Icc (0 : ℝ) 1) (hx : SolvesVI (Icc 0 1) field x) : (x : ℝ) = 0 
   isVariationallyStable.mem_of_solvesVI hx
 
 end SquareRootLoss
+
+section StationsOnStreet
+
+open GameTheoryLib.Examples.StationsOnStreet
+
+-- The users can be spread evenly over the street.
+example : ∃ σ, (game fun t => t).toStrategicGame.IsNashEquilibrium σ :=
+  exists_isNashEquilibrium continuous_id monotone_id rfl rfl
+
+end StationsOnStreet
 
 section StatusQuo
 

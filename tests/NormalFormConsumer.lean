@@ -1064,3 +1064,24 @@ example {G : StrategicGame (Fin 2) ℝ} {p : G.Profile} (h : G.IsNashEquilibrium
   (isStrongEquilibrium_iff_of_card_eq_two (by simp)).2 ⟨h, fun q => ⟨0, hmax q⟩⟩
 
 end StrongEquilibria
+
+section DiscontinuousPayoffs
+
+-- With continuous payoffs that are quasi-concave in the own action, two intervals are enough.
+example {G : ConstrainedGame (Fin 2) (fun _ => ℝ) ℝ} (hA : ∀ i, G.actions i = Set.Icc 0 1)
+    (hc : ∀ i, Continuous fun x => G.payoff x i)
+    (hq : ∀ x i, QuasiconcaveOn ℝ (Set.Icc 0 1) (G.ownPayoff x i)) :
+    ∃ σ, G.toStrategicGame.IsNashEquilibrium σ :=
+  G.exists_isNashEquilibrium_of_quasiconcaveOn (fun i => by simp [hA])
+    (fun i => by rw [hA]; exact isCompact_Icc) (fun i => (hc i).continuousOn)
+    fun x _ i => by rw [hA]; exact hq x i
+
+-- Every game with finitely many strategies satisfies Tian's condition if it has an equilibrium.
+example {G : StrategicGame (Fin 2) ℝ} [∀ i, TopologicalSpace (G.strategy i)]
+    [∀ i, Finite (G.strategy i)] [∀ i, Nonempty (G.strategy i)] {x : G.Profile}
+    (hx : G.IsNashEquilibrium x) (z : G.Profile) (hz : ¬ G.IsNashEquilibrium z) :
+    ∃ y : G.Profile, ∀ w, Relation.TransGen G.Upsets w y → G.Upsets w z := by
+  obtain ⟨y, V, hV, h⟩ := StrategicGame.exists_isNashEquilibrium_iff_upsets.1 ⟨x, hx⟩ z hz
+  exact ⟨y, fun w hw => h w hw z (mem_of_mem_nhds hV)⟩
+
+end DiscontinuousPayoffs

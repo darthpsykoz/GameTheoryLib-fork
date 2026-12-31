@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1422,6 +1422,20 @@ In a Nash equilibrium, no single player gains from a change. But a group of play
 **Examples.** [Two of three](GameTheoryLib/Examples/NormalForm/TwoOfThree.lean): a Pareto-optimal Nash equilibrium of three players that two of them can break. [Channels](GameTheoryLib/Examples/NormalForm/ChannelAgreement.lean): no group of users can agree on better channels than in an equilibrium.
 
 **Plan & Read.** [Implementation plan](plans/2AZ.md). `[LT11]` §1.5.4.2 (historical: `[HL97]`).
+
+### 2BA Pure equilibria if the payoffs can jump
+
+The existence theorem in 2J needs continuous payoffs. But if a seller passes another one on a street, then the payoffs jump. When is there still a pure equilibrium?
+
+- [x] **[Reny's theorem](GameTheoryLib/NormalForm/DiscontinuousExistence.lean).** Let the actions be compact convex sets, and let the payoffs be bounded and quasi-concave in the own action. If the game is [better-reply secure](GameTheoryLib/NormalForm/BetterReplySecure.lean), then it has a pure equilibrium
+  (`ConstrainedGame.exists_isNashEquilibrium_of_isBetterReplySecure`).
+- [x] **[Two simple conditions](GameTheoryLib/NormalForm/BetterReplySecure.lean).** A game is better-reply secure if the payoffs are continuous. It is also enough that their sum is continuous and that each player can secure almost the own payoff (`ConstrainedGame.IsPayoffSecure.isBetterReplySecure`).
+- [x] **[Quasi-concave payoffs](GameTheoryLib/NormalForm/DiscontinuousExistence.lean).** For continuous payoffs, we get the theorem of Debreu, Fan and Glicksberg (`ConstrainedGame.exists_isNashEquilibrium_of_quasiconcaveOn`). In 2J, the payoffs had to be concave.
+- [x] **[An exact condition](GameTheoryLib/NormalForm/RecursiveUpset.lean).** Tian's theorem says exactly when a game with compact strategy sets has a pure equilibrium (`StrategicGame.exists_isNashEquilibrium_iff_upsets`). It needs no convexity.
+
+**Examples.** Two [base stations on a street](GameTheoryLib/Examples/NormalForm/StationsOnStreet.lean) have an equilibrium for every continuous distribution of the users. A game with [no largest payoff](GameTheoryLib/Examples/NormalForm/NoLargestPayoff.lean) shows that Reny's theorem needs bounded payoffs.
+
+**Plan & Read.** [Implementation plan](plans/2BA.md). `[LT11]` §§2.2.1, 2.2.2 and 2.2.5 with the [errata](plans/LT11-errata.md#better-reply-secure-games) (historical: `[Ren99]`, `[Tia15]`).
 
 ---
 

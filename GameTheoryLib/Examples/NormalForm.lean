@@ -46,6 +46,7 @@ public import GameTheoryLib.Examples.NormalForm.MultipleAntennasFixed
 public import GameTheoryLib.Examples.NormalForm.MultipleAntennasPlay
 public import GameTheoryLib.Examples.NormalForm.NightRound
 public import GameTheoryLib.Examples.NormalForm.NoBestReply
+public import GameTheoryLib.Examples.NormalForm.NoLargestPayoff
 public import GameTheoryLib.Examples.NormalForm.NothingToLose
 public import GameTheoryLib.Examples.NormalForm.OneAntenna
 public import GameTheoryLib.Examples.NormalForm.ParallelChannels
@@ -77,6 +78,7 @@ public import GameTheoryLib.Examples.NormalForm.SixStations
 public import GameTheoryLib.Examples.NormalForm.SpatialAccess
 public import GameTheoryLib.Examples.NormalForm.SquareRootLoss
 public import GameTheoryLib.Examples.NormalForm.Stackelberg
+public import GameTheoryLib.Examples.NormalForm.StationsOnStreet
 public import GameTheoryLib.Examples.NormalForm.StatusQuo
 public import GameTheoryLib.Examples.NormalForm.ThreeRoads
 public import GameTheoryLib.Examples.NormalForm.TippingPoint

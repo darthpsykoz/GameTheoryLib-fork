@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AK | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AL | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AE | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1200,6 +1200,24 @@ which also hears the other users. There can also be relays.
 many, and for $2$ there are three.
 
 **Plan & Read.** [Implementation plan](plans/2AK.md). `[LT11]` §8.4.
+
+### 2AL Repeated water-filling
+
+In 2AK, two users with two bands reach an equilibrium if they take turns. Now there are finitely many users and channels, and the
+[interference is weak](GameTheoryLib/Examples/NormalForm/WeakInterference.lean).
+
+- [x] **Distances.** Water-filling does not increase distances (`norm_waterFill_sub_le`).
+- [x] **Convergence.** Users change their powers again and again to the best response. They can take turns, change at the same time, or follow any other
+  schedule. For weak interference, the powers converge to an equilibrium from every start (`ParallelChannels.tendsto_of_isBestResponse`), and there is
+  only one equilibrium (`ParallelChannels.existsUnique_isNashEquilibrium_of_isWeak`). If all users change at the same time, then the distance shrinks
+  geometrically (`ParallelChannels.powerDist_le_pow_mul`).
+- [x] **Relays with full power.** Without direct links, an equilibrium exists for relays that amplify and always use their whole power
+  (`ParallelChannels.exists_isNashEquilibrium_fullPower`).
+
+**Example.** For $K$ users, it is enough that all cross gains are at most $g$ times the own gain, with $(K-1)g<1$ (`ParallelChannels.isWeak_of_le`). For
+two users and $g=1$, this is no longer true, since there can be infinitely many equilibria (2AK).
+
+**Plan & Read.** [Implementation plan](plans/2AL.md). `[LT11]` §§5.2 and 8.4.3.
 
 ---
 

@@ -154,6 +154,43 @@ theorem exists_isNashEquilibrium_interferenceRate (hh : ∀ i j q, 0 ≤ h i j q
   exists_isNashEquilibrium hP (continuousOn_interferenceRate hh hs)
     fun i q _ hx => concaveOn_interferenceRate hh hs i q hx
 
+/-- **The best response is water-filling.** User `i` raises the noise plus interference, divided by
+the own gain `h i i q`, to a common level and spends the whole budget.
+
+Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011),
+§8.2.1.1, for one receiver. -/
+theorem isBestResponse_iff_waterFill [Nonempty Q] (hh : ∀ i j q, 0 ≤ h i j q)
+    (hd : ∀ i q, 0 < h i i q) (hs : ∀ i q, 0 < s i q) (hP : ∀ i, 0 < P i)
+    (σ : (game P (interferenceRate h s)).toStrategicGame.Profile) (i : N)
+    (a : (game P (interferenceRate h s)).actions i) :
+    (game P (interferenceRate h s)).toStrategicGame.IsBestResponse σ i a ↔
+      ∃ ν, a.val = waterFill (fun q => interference h s i q (fun j => (σ j).val q) / h i i q) ν ∧
+        ∑ q, a.val q = P i := by
+  rw [ConstrainedGame.isBestResponse_iff_isMaxOn]
+  have hI (q : Q) := interference_pos hh hs (x := fun j => (σ j).val q)
+    (fun j => (σ j).property.1 q) i q
+  rw [← isMaxOn_sum_log_iff_exists (fun q => div_pos (hI q) (hd i q)) (hP i)
+    a.property.1 a.property.2]
+  -- The two objectives differ by a constant.
+  let c : ℝ := ∑ q, Real.log (h i i q / interference h s i q fun j => (σ j).val q)
+  have hobj {b : Q → ℝ} (hb : b ∈ (game P (interferenceRate h s)).actions i) :
+      (game P (interferenceRate h s)).ownPayoff
+          ((game P (interferenceRate h s)).profileEquiv σ).val i b =
+        ∑ q, Real.log (interference h s i q (fun j => (σ j).val q) / h i i q + b q) + c := by
+    change ∑ q, interferenceRate h s i q (fun j => update (fun j => (σ j).val) i b j q) = _
+    simp only [update_apply_channel, interferenceRate, interference_update, update_self]
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun q _ => ?_
+    have h₁ := hI q
+    have h₂ := hd i q
+    have h₃ := hb.1 q
+    rw [← Real.log_mul (by positivity) (by positivity)]
+    congr 1
+    field_simp
+  simp only [isMaxOn_iff]
+  refine forall₂_congr fun b hb => ?_
+  rw [hobj hb, hobj a.property, add_le_add_iff_right]
+
 /-- **At an equilibrium every user fills water.** User `i` raises the noise plus interference,
 divided by the own gain `h i i q`, to a common level and spends the whole budget.
 
@@ -165,32 +202,9 @@ theorem isNashEquilibrium_iff_waterFill [Nonempty Q] (hh : ∀ i j q, 0 ≤ h i 
     (game P (interferenceRate h s)).toStrategicGame.IsNashEquilibrium σ ↔
       ∀ i, ∃ ν, (σ i).val =
         waterFill (fun q => interference h s i q (fun j => (σ j).val q) / h i i q) ν ∧
-          ∑ q, (σ i).val q = P i := by
-  rw [ConstrainedGame.isNashEquilibrium_iff_isMaxOn]
-  refine forall_congr' fun i => ?_
-  have hI (q : Q) := interference_pos hh hs (x := fun j => (σ j).val q)
-    (fun j => (σ j).property.1 q) i q
-  rw [← isMaxOn_sum_log_iff_exists (fun q => div_pos (hI q) (hd i q)) (hP i)
-    (σ i).property.1 (σ i).property.2]
-  -- The two objectives differ by a constant.
-  let c : ℝ := ∑ q, Real.log (h i i q / interference h s i q fun j => (σ j).val q)
-  have hobj {a : Q → ℝ} (ha : a ∈ (game P (interferenceRate h s)).actions i) :
-      (game P (interferenceRate h s)).ownPayoff
-          ((game P (interferenceRate h s)).profileEquiv σ).val i a =
-        ∑ q, Real.log (interference h s i q (fun j => (σ j).val q) / h i i q + a q) + c := by
-    change ∑ q, interferenceRate h s i q (fun j => update (fun j => (σ j).val) i a j q) = _
-    simp only [update_apply_channel, interferenceRate, interference_update, update_self]
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun q _ => ?_
-    have h₁ := hI q
-    have h₂ := hd i q
-    have h₃ := ha.1 q
-    rw [← Real.log_mul (by positivity) (by positivity)]
-    congr 1
-    field_simp
-  simp only [isMaxOn_iff]
-  refine forall₂_congr fun a ha => ?_
-  rw [hobj ha, hobj (σ i).property, add_le_add_iff_right]
+          ∑ q, (σ i).val q = P i :=
+  StrategicGame.isNashEquilibrium_iff_isBestResponse.trans
+    (forall_congr' fun i => isBestResponse_iff_waterFill hh hd hs hP σ i (σ i))
 
 end
 

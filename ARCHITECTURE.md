@@ -132,6 +132,7 @@ GameTheoryLib/
 │   ├── StdSimplexPMF.lean                PMF conversion & Bochner integral for real simplices
 │   ├── StepSizes.lean                    limits along steps with infinite sum
 │   ├── StrongConvexity.lean              quadratic growth at minimizers
+│   ├── TakingTurns.lean                  errors that shrink when their owners take turns
 │   ├── TrajectoryMeasure.lean            Ionescu–Tulcea laws and integration over finite prefixes
 │   ├── VariationalInequality.lean        VIs, monotonicity, stable sets & contracting projected steps
 │   └── WaterFilling.lean                 optimal split of a budget over logarithmic returns

@@ -355,6 +355,9 @@ In 2AK, users split their power over several channels, and each user has an [own
 [Relays](GameTheoryLib/Examples/NormalForm/ChannelsWithRelays.lean) can help. For two users and
 [two bands](GameTheoryLib/Examples/NormalForm/TwoBands.lean), there are one, two, three or infinitely many equilibria.
 
+In 2AL, users repeat [water-filling](GameTheoryLib/Examples/NormalForm/WeakInterference.lean) in any order. For weak interference, this leads to the only
+equilibrium.
+
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip
 fixed-action finite games and skew-symmetric unilateral-deviation flows with

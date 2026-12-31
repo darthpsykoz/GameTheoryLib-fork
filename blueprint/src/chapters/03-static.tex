@@ -4506,3 +4506,62 @@ outcomes.
   \uses{thm:two-bands, thm:clamped-affine}
   Both slopes are $g$. For $g = 1$ and equal noise, the affine function is the identity, with the bounds $0$ and $1$. For $g = 2$ and equal noise, its fixed point is $\frac{1}{2}$, between the bounds $0$ and $1$. In the last case, its fixed point is the lower bound $0$, and the upper bound is $\frac{1}{2}$.
 \end{proof}
+
+\begin{lemma}[Water-filling does not increase distances]
+  \label{lem:water-filling-distance}
+  \lean{GameTheoryLib.MathlibExtras.norm_waterFill_sub_le}
+  \leanok
+  Let $x_i = \max(\nu - \alpha_i, 0)$ and $y_i = \max(\mu - \beta_i, 0)$ for finitely many $i$. If $\sum_i x_i = \sum_i y_i$, then $\lVert x - y \rVert \le \lVert \alpha - \beta \rVert$ for the Euclidean norm.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For each $i$, $(x_i - y_i)^2 \le (x_i - y_i) \bigl( (\nu - \mu) - (\alpha_i - \beta_i) \bigr)$. In the sum, the levels cancel. Use the inequality of Cauchy and Schwarz.
+\end{proof}
+
+\begin{lemma}[Errors that shrink in turns]
+  \label{lem:taking-turns}
+  \lean{GameTheoryLib.MathlibExtras.error_le_pow_mul, GameTheoryLib.MathlibExtras.tendsto_error_zero}
+  \leanok
+  Finitely many players have errors $d_t^i \ge 0$ at the times $t = 0, 1, \dots$, and $0 \le \kappa < 1$. At each time, some players update. If all errors at time $t$ are at most $M$, then the errors at time $t + 1$ of the players who update are at most $\kappa M$. The errors of the others do not grow. If every player updates infinitely often, then all errors converge to $0$. If all players update at each time and $d_0^i \le M$ for all $i$, then $d_t^i \le \kappa^t M$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  A bound for all errors stays a bound. After every player has updated once, $\kappa M$ is a bound.
+\end{proof}
+
+\begin{theorem}[Repeated water-filling]
+  \label{thm:repeated-water-filling}
+  \lean{GameTheoryLib.Examples.ParallelChannels.isBestResponse_iff_waterFill, GameTheoryLib.Examples.ParallelChannels.IsWeak, GameTheoryLib.Examples.ParallelChannels.powerDist, GameTheoryLib.Examples.ParallelChannels.powerDist_le_of_isBestResponse, GameTheoryLib.Examples.ParallelChannels.tendsto_of_isBestResponse, GameTheoryLib.Examples.ParallelChannels.powerDist_le_pow_mul, GameTheoryLib.Examples.ParallelChannels.existsUnique_isNashEquilibrium_of_isWeak, GameTheoryLib.Examples.ParallelChannels.isWeak_of_le}
+  \leanok
+  \uses{def:parallel-channels, def:nash-eq}
+  Let finitely many users share at least one channel with interference, with $P_i > 0$, $h_{jiq} \ge 0$, $h_{iiq} > 0$ and $s_{iq} > 0$. Let $h_{jiq} \le c_{ji} h_{iiq}$ for all $i, j, q$. Suppose that the interference is \emph{weak}: there are weights $w_i > 0$ and a number $\kappa < 1$ with
+  \[ \sum_{j \ne i} c_{ji} w_j \le \kappa w_i \quad \text{for all } i. \]
+  \begin{enumerate}
+    \item There is exactly one equilibrium.
+    \item At each time, some users change their powers to a best response, and the others do not change. If every user changes infinitely often, then the powers converge to the equilibrium from every start.
+    \item If all users change at each time, then the distances $\lVert p_i - p_i^* \rVert / w_i$ to the equilibrium are at most $\kappa^t M$ at time $t$, where $M$ is a bound at time $0$.
+  \end{enumerate}
+  For $K \ge 1$ users with $h_{jiq} \le g h_{iiq}$ for all $j \ne i$ and $q$, the interference is weak if $(K - 1) g < 1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:parallel-channels, thm:water-filling, lem:water-filling-distance, lem:taking-turns}
+  A best response is water-filling over $\alpha_q = I_{iq} / h_{iiq}$. If all distances are at most $M$, then $\alpha$ changes by at most $\sum_{j \ne i} c_{ji} M w_j \le \kappa M w_i$. By Lemma~\ref{lem:water-filling-distance}, the best response changes by at most this number. So~(2) and~(3) follow from Lemma~\ref{lem:taking-turns}. An equilibrium exists by Theorem~\ref{thm:parallel-channels}. A second equilibrium does not change under best responses, so it is equal to the first one by~(2).
+\end{proof}
+
+\begin{theorem}[Relays with full power]
+  \label{thm:full-power-relays}
+  \lean{GameTheoryLib.Examples.ParallelChannels.fullPowerFactor, GameTheoryLib.Examples.ParallelChannels.fullPowerRate, GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_fullPower}
+  \leanok
+  \uses{def:relays, def:parallel-channels, def:nash-eq}
+  In Definition~\ref{def:relays}, let each relay amplify with its whole power $W_q \ge 0$. So the factor is $A_q = \sqrt{W_q / (\sum_j \lvert u_{jq} \rvert^2 p_{jq} + r_q)}$. Let there be finitely many users with $P_i \ge 0$, and let $r_q > 0$ and $s_{iq} > 0$. If there are no direct links, so $g_{jiq} = 0$ for all $i, j, q$, then there is an equilibrium~\cite[Theorem~191]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:parallel-channels}
+  For fixed powers of the others, the rate is $\log(1 + a t / (b + c t))$ for the own power $t$, with $a, c \ge 0$ and $b > 0$. The fraction is concave in $t$, since every tangent is above it.
+\end{proof}

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 import Mathlib.Algebra.BigOperators.Field
@@ -14,6 +15,9 @@ The solution raises every `α i` below a common level `ν` up to that level, so
 
 The proof compares the logarithm with its tangent at the solution. It uses no Lagrange multiplier
 theorem.
+
+If the numbers `α i` change and the budget does not, then the allocation changes at most by the same
+Euclidean distance.
 -/
 
 namespace GameTheoryLib.MathlibExtras
@@ -149,6 +153,36 @@ theorem isMaxOn_sum_log_iff_exists [Nonempty ι] (hα : ∀ i, 0 < α i) (hP : 0
     exact ⟨ν, hxν, hxν ▸ hν⟩
   · rintro ⟨ν, rfl, hν⟩
     exact (isMaxOn_sum_log_iff hα (hpos hν) hν hx hsum).mpr rfl
+
+/-- **Water-filling does not increase distances.** Take two water-filling allocations with the same
+budget. Their Euclidean distance is at most the distance of the numbers `α` and `β`. -/
+theorem norm_waterFill_sub_le (α β : ι → ℝ) {ν μ : ℝ}
+    (h : ∑ i, waterFill α ν i = ∑ i, waterFill β μ i) :
+    ‖WithLp.toLp 2 (waterFill α ν - waterFill β μ)‖ ≤ ‖WithLp.toLp 2 (α - β)‖ := by
+  set x := waterFill α ν with hx
+  set y := waterFill β μ with hy
+  have h₁ (i : ι) : (x i - y i) ^ 2 ≤ (x i - y i) * ((ν - μ) - (α i - β i)) := by
+    simp only [hx, hy, waterFill]
+    rcases max_cases (ν - α i) 0 with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩ <;>
+      rcases max_cases (μ - β i) 0 with ⟨h₃, h₄⟩ | ⟨h₃, h₄⟩ <;> rw [h₁, h₃] <;> nlinarith
+  have h₂ : ∑ i, (x i - y i) * ((ν - μ) - (α i - β i)) = ∑ i, (y i - x i) * (α i - β i) := by
+    have : ∑ i, (x i - y i) * (ν - μ) = 0 := by
+      rw [← Finset.sum_mul, Finset.sum_sub_distrib, h, sub_self, zero_mul]
+    rw [← sub_eq_zero, ← Finset.sum_sub_distrib, ← this]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have h₃ := (Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => h₁ i).trans_eq h₂
+  have h₄ := Real.sum_mul_le_sqrt_mul_sqrt Finset.univ (fun i => y i - x i) fun i => α i - β i
+  simp only [EuclideanSpace.norm_eq, Real.norm_eq_abs, sq_abs, Pi.sub_apply]
+  have h₅ : ∑ i, (y i - x i) ^ 2 = ∑ i, (x i - y i) ^ 2 :=
+    Finset.sum_congr rfl fun i _ => by ring
+  rw [h₅] at h₄
+  have h₆ : 0 ≤ ∑ i, (x i - y i) ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+  rcases (Real.sqrt_nonneg (∑ i, (x i - y i) ^ 2)).eq_or_lt with h₀ | h₀
+  · rw [← h₀]
+    exact Real.sqrt_nonneg _
+  · refine le_of_mul_le_mul_left ?_ h₀
+    rw [Real.mul_self_sqrt h₆]
+    exact h₃.trans h₄
 
 end
 

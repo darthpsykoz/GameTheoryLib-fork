@@ -27,5 +27,5 @@ here are our own.
 - The book says that there can be one, two, three or infinitely many equilibria. We also give an example for each case.
 - The condition for one equilibrium (the product of the two slopes is below one) is not in the book.
 
-Not covered: Theorem 190 for relays that estimate the signal, cases (i) and (ii) of Theorem 191, where the factor of the relay depends on the powers, and
-convergence for more than two users or bands.
+Not covered: Theorem 190 for relays that estimate the signal. Case (i) of Theorem 191, where the factor of the relay depends on the powers, and convergence for
+more users and bands follow in [2AL](2AL.md).

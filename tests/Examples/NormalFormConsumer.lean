@@ -934,6 +934,24 @@ example : ∃ P : SecondBest.game.Profile → Convexity.StdSimplex ℝ SecondBes
 
 end SecondBest
 
+section EnergyBudget
+
+open EnergyBudget
+
+-- Three slots, and two users who can transmit once and twice. Then no slot is lost.
+example : ∃ x : Fin 3 → Bool → ℝ, IsStrongEquilibrium (fun i => if i then 2 else 1) x ∧
+    ∑ i, payoff x i = 3 := by
+  obtain ⟨f, hf⟩ := (exists_isFeasible_schedule_iff (T := 3) (N := Bool)
+    (E := fun i => if i then 2 else 1) (by simp)).2 (by simp)
+  exact ⟨_, isStrongEquilibrium_schedule hf, (sum_payoff_eq_iff hf.1).2 ⟨f, rfl⟩⟩
+
+-- Half a unit of energy is not enough to fill a slot alone.
+example : ¬ ∃ f : Fin 1 → Bool, IsFeasible (fun _ => 1 / 2) (schedule f) := by
+  rw [exists_isFeasible_schedule_iff (fun _ => by norm_num)]
+  norm_num [Nat.floor_eq_zero.2 (show (1 / 2 : ℝ) < 1 by norm_num)]
+
+end EnergyBudget
+
 section ServiceDemands
 
 open ServiceDemands PowerControl RandomAccess

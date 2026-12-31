@@ -4250,3 +4250,46 @@ outcomes.
   \leanok
   We have $\sqrt{\rho_1} \le \frac{1}{2} (x_1 + 1 - x_2)$ and $\sqrt{\rho_2} \le \frac{1}{2} (x_2 + 1 - x_1)$. The sum gives one direction. For the other direction, take $x_1 = \sqrt{\rho_1}$ and $x_2 = 1 - \sqrt{\rho_1}$.
 \end{proof}
+
+\begin{definition}[Random access with a limited amount of energy]
+  \label{def:energy-budget}
+  \lean{GameTheoryLib.Examples.EnergyBudget.payoff, GameTheoryLib.Examples.EnergyBudget.IsFeasible, GameTheoryLib.Examples.EnergyBudget.IsEquilibrium, GameTheoryLib.Examples.EnergyBudget.IsStrongEquilibrium, GameTheoryLib.Examples.EnergyBudget.IsParetoEfficient, GameTheoryLib.Examples.EnergyBudget.schedule}
+  \leanok
+  \uses{def:random-access}
+  There are $K$ users and $T$ slots. User $i$ transmits in slot $t$ with the probability $x_{t i}$, where $\sum_t x_{t i} \le E_i$. The payoff is $v_i(x) = \sum_t x_{t i} \prod_{j \ne i} (1 - x_{t j})$. In an \emph{equilibrium}, no user gains by an own change within the budget. In a \emph{strong equilibrium}, no group has a change within the budgets for which each user of the group gains. In a \emph{schedule}, exactly one user transmits in each slot, with probability one. See~\cite[\S9.4]{LasaulceTembine2011}.
+\end{definition}
+
+\begin{theorem}[Schedules]
+  \label{thm:energy-schedules}
+  \lean{GameTheoryLib.Examples.EnergyBudget.IsStrongEquilibrium.isEquilibrium, GameTheoryLib.Examples.EnergyBudget.sum_success_add_le, GameTheoryLib.Examples.EnergyBudget.sum_success_eq_one_iff, GameTheoryLib.Examples.EnergyBudget.sum_payoff_le, GameTheoryLib.Examples.EnergyBudget.sum_payoff_eq_iff, GameTheoryLib.Examples.EnergyBudget.payoff_schedule, GameTheoryLib.Examples.EnergyBudget.isFeasible_schedule_iff, GameTheoryLib.Examples.EnergyBudget.payoff_le_energy, GameTheoryLib.Examples.EnergyBudget.exists_isFeasible_schedule_iff, GameTheoryLib.Examples.EnergyBudget.isStrongEquilibrium_schedule, GameTheoryLib.Examples.EnergyBudget.isParetoEfficient_schedule}
+  \leanok
+  \uses{def:energy-budget}
+  \begin{enumerate}
+    \item $\sum_i v_i(x) \le T$, with equality if and only if $x$ is a schedule.
+    \item Each schedule within the budgets is a strong equilibrium and Pareto efficient. No other choice gives the same payoffs with less energy.
+    \item For $E_i \ge 0$, there is a schedule within the budgets if and only if $T \le \sum_i \lfloor E_i \rfloor$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In each slot, the probability of a success plus the probability of an empty slot is at most one. If a success is certain, then some user transmits with probability one, and all others are silent. This gives~(1). If a group leaves a schedule, then it still has no success in the slots of the others. So the sum of its payoffs does not grow. In a schedule, each transmission is successful, and $v_i(x) \le \sum_t x_{t i}$ in general. For~(3), give each user at most $\lfloor E_i \rfloor$ slots.
+\end{proof}
+
+\begin{proposition}[Other equilibria]
+  \label{prop:energy-equilibria}
+  \lean{GameTheoryLib.Examples.EnergyBudget.isEquilibrium_const, GameTheoryLib.Examples.EnergyBudget.sum_payoff_const_lt, GameTheoryLib.Examples.EnergyBudget.IsEquilibrium.eq_one_or, GameTheoryLib.Examples.EnergyBudget.schedule_injective, GameTheoryLib.Examples.EnergyBudget.exists_many_equilibria}
+  \leanok
+  \uses{def:energy-budget}
+  \begin{enumerate}
+    \item Let $E_i = e$ for all $i$ with $0 \le e \le T$. Then $x_{t i} = e / T$ is an equilibrium. For $K \ge 2$ and $T \ge 1$, its sum of payoffs is less than $T$.
+    \item Let $x$ be an equilibrium and $E_i \ge T$. Then in each slot, user $i$ transmits with probability one, or another user does.
+    \item Let $E_i \ge T$ for all $i$. Then at least $K^T$ strong equilibria are Pareto efficient.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:energy-schedules}
+  In~(1), the silence of the others is the same in each slot, so only the used energy matters. For~(2), user $i$ has enough energy to transmit always. For~(3), take all schedules.
+\end{proof}

@@ -1435,6 +1435,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.AccessAdjustment.adjust_iterate_crowded
 #print axioms GameTheoryLib.Examples.AccessAdjustment.exists_two_users_iff
 
+-- Phase 2AH · Users of a shared channel with a limited amount of energy
+#print axioms GameTheoryLib.Examples.EnergyBudget.sum_payoff_eq_iff
+#print axioms GameTheoryLib.Examples.EnergyBudget.exists_isFeasible_schedule_iff
+#print axioms GameTheoryLib.Examples.EnergyBudget.isStrongEquilibrium_schedule
+#print axioms GameTheoryLib.Examples.EnergyBudget.isEquilibrium_const
+#print axioms GameTheoryLib.Examples.EnergyBudget.IsEquilibrium.eq_one_or
+#print axioms GameTheoryLib.Examples.EnergyBudget.exists_many_equilibria
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

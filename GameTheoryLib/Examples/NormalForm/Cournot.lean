@@ -136,6 +136,37 @@ theorem existsUnique_isNashEquilibrium [DecidableEq N] (hb : 0 < b)
     isExactPotential.isOrdinalPotential (strictConcaveOn_potential hb hC)
     (differentiableOn_potential hd) (fun i => nonempty_Icc.mpr (hcap i)) fun _ => isCompact_Icc
 
+/-- Each firm has its own constant marginal cost. Feasible quantities `x` are the only equilibrium
+if no firm wants to move away from them. -/
+theorem isNashEquilibrium_linear_iff [DecidableEq N] {cost x : N → ℝ} (hb : 0 < b)
+    (hx : ∀ i, x i ∈ Icc 0 (capacity i))
+    (h : ∀ i, ∀ y ∈ Icc 0 (capacity i),
+      (y - x i) * (a - cost i - b * ∑ j, x j - b * x i) ≤ 0)
+    (σ : (game a b (fun i t => cost i * t) capacity).toStrategicGame.Profile) :
+    (game a b (fun i t => cost i * t) capacity).toStrategicGame.IsNashEquilibrium σ ↔
+      ∀ i, (σ i).val = x i := by
+  let τ : (game a b (fun i t => cost i * t) capacity).toStrategicGame.Profile :=
+    fun i => ⟨x i, hx i⟩
+  have hτ : (game a b (fun i t => cost i * t) capacity).toStrategicGame.IsNashEquilibrium τ := by
+    intro i y
+    have hsum : ∑ j, (StrategicGame.deviate τ i y j).val = ∑ j, x j + (y.val - x i) :=
+      sum_deviate τ i y fun _ t => t
+    have hgap : 0 ≤ b * (y.val - x i) ^ 2 := by positivity
+    change (a - b * ∑ j, (StrategicGame.deviate τ i y j).val) *
+        (StrategicGame.deviate τ i y i).val -
+      cost i * (StrategicGame.deviate τ i y i).val ≤ (a - b * ∑ j, x j) * x i - cost i * x i
+    rw [hsum, deviate_val_self]
+    linear_combination hgap + h i y.val y.2
+  have hunique := existsUnique_isNashEquilibrium (a := a) (C := fun i t => cost i * t) hb
+    (fun i => (LinearMap.mulLeft ℝ (cost i)).convexOn (convex_Icc 0 (capacity i)))
+    (fun i => (differentiable_id.const_mul (cost i)).differentiableOn)
+    fun i => (hx i).1.trans (hx i).2
+  constructor
+  · intro hσ i
+    rw [hunique.unique hσ hτ]
+  · intro hσ
+    rwa [show σ = τ from funext fun i => Subtype.ext (hσ i)]
+
 /-- With a common constant marginal cost `c` and enough capacity, the only
 equilibrium has each of the `n` firms produce `(a - c) / (b * (n + 1))`. -/
 theorem isNashEquilibrium_iff [DecidableEq N] {c : ℝ} (hb : 0 < b) (hca : c ≤ a)

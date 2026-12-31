@@ -13,6 +13,7 @@ Follow `[LT11]`, §7.4 (pages 190–191). The source describes the model of Sara
    responses of 2K. We did not look for a proof in the later literature.
 5. The source says that the price can be tuned to reach a higher sum of the payoffs. We give explicit prices for the best powers with equal received
    powers, which are also the agreement in the repeated game of [10I](10I.md). For users with the same rate and the same gain, this is one price for all.
-6. In the comparison with the game without prices, we count the successful transmissions per unit of power, but not the payments.
+6. In the comparison with the game without prices, we count the successful transmissions per unit of power, but not the payments. That game has no
+   limits on the powers. So it is not the game with the price zero, where the limits $L_i$ and $P_i$ still apply.
 
 Not covered: the sum of the payoffs for users with different rates, and prices when a user can choose any power.

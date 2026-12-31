@@ -95,7 +95,7 @@ run_cmd do
 #print axioms GameTheoryLib.nonempty_iInter_of_convex_iUnion
 #print axioms GameTheoryLib.existsUnique_infDist_eq
 
--- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA–2AD)
+-- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA–2AE)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -1359,6 +1359,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerControl.existsUnique_isNashEquilibrium_priced
 #print axioms GameTheoryLib.Examples.PowerControl.isNashEquilibrium_cooperationPrice_iff
 #print axioms GameTheoryLib.Examples.PowerControl.efficiency_lt_of_isTarget
+
+-- Licenses for a patent (2AE)
+#print axioms GameTheoryLib.Examples.Cournot.isNashEquilibrium_linear_iff
+#print axioms GameTheoryLib.Examples.Licensing.isNashEquilibrium_iff
+#print axioms GameTheoryLib.Examples.Licensing.payoff_eq_sq
+#print axioms GameTheoryLib.Examples.Licensing.auctionRevenue_eq_iff
+#print axioms GameTheoryLib.Examples.Licensing.auctionRevenue_eq_sq_iff
+#print axioms GameTheoryLib.Examples.Licensing.auctionRevenue_lt_all
+#print axioms GameTheoryLib.Examples.Licensing.auctionRevenue_lt_one
+#print axioms GameTheoryLib.Examples.Licensing.isNashEquilibrium_feeGame_iff
+#print axioms GameTheoryLib.Examples.Licensing.royaltyRevenue_lt_auctionRevenue
+#print axioms GameTheoryLib.Examples.Licensing.auctionRevenue_lt_royaltyRevenue
+#print axioms GameTheoryLib.Examples.Licensing.industryProfit_le
 
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares

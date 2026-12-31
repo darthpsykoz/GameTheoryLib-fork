@@ -308,6 +308,11 @@ run_cmd do
 #print axioms GameTheoryLib.AlternatingOffers.value_equilibrium
 #print axioms GameTheoryLib.AlternatingOffers.tendsto_proposerShare
 
+-- Phase 3 · A limited number of inspections (3M)
+#print axioms GameTheoryLib.SequentialInspection.isSaddlePoint
+#print axioms GameTheoryLib.SequentialInspection.cost_optimal
+#print axioms GameTheoryLib.SequentialInspection.isSaddlePoint_blindGame
+
 -- Phase 4 · Quadratic games (4A)
 #print axioms GameTheoryLib.MathlibExtras.posDef_schurComplement_right
 #print axioms GameTheoryLib.MathlibExtras.isUnit_fromBlocks_neg
@@ -1013,6 +1018,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SplitTheUnit.nashSolution_eq
 #print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_nashSolution
 #print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_weightedNashSolution
+#print axioms GameTheoryLib.Examples.TestBan.cost_le
 
 -- Headline worked examples · ExtensiveForm
 #print axioms GameTheoryLib.Examples.EntryDeterrence.isNashEquilibrium_iff

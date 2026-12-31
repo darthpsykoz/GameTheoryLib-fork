@@ -140,7 +140,7 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   Nash verification, controlled invariance, reachability, invariance covers,
   zero-sum / coupled non-zero-sum LQ Riccati feedback laws with solvability
   conditions, games against future selves, differential games in continuous time,
-  and bargaining with alternating offers.
+  bargaining with alternating offers, and a limited number of inspections.
 - **[ExtensiveForm](GameTheoryLib/ExtensiveForm.lean)** (including
   [ZeroSum](GameTheoryLib/ExtensiveForm/ZeroSum.lean)):
   finite game trees with chance moves and information sets, normal-form

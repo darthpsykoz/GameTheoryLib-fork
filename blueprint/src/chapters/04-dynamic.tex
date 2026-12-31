@@ -21,6 +21,8 @@ This chapter develops Phase~3 of GameTheoryLib:
         \leanmod{GameTheoryLib.Dynamic.Differential}.
   \item \textbf{Bargaining with alternating offers:}
         \leanmod{GameTheoryLib.Dynamic.AlternatingOffers}.
+  \item \textbf{A limited number of inspections:}
+        \leanmod{GameTheoryLib.Dynamic.SequentialInspection}.
 \end{itemize}
 
 \section{Finite-horizon dynamics and causal observations}
@@ -854,3 +856,93 @@ This chapter develops Phase~3 of GameTheoryLib:
 
 For equal discount rates, the limit is one half for each player. This is also the Nash solution of the bargaining
 game in which the players can agree on every division of one unit.
+
+\section{A limited number of inspections}
+
+\begin{definition}[Inspections over several stages]
+  \label{def:sequential-inspection}
+  \lean{GameTheoryLib.SequentialInspection.Stage, GameTheoryLib.SequentialInspection.Strategy, GameTheoryLib.SequentialInspection.cost, GameTheoryLib.SequentialInspection.game, GameTheoryLib.SequentialInspection.blindGame}
+  \leanok
+  \uses{def:saddle-point}
+  There are $n$ stages. At each stage, the inspector decides whether to inspect, at most $m$ times. At the same time, the
+  inspectee decides whether to break the rules, at most $k$ times. A violation without an inspection gives one unit to
+  the inspectee. If the inspector catches a violation, the game ends and the inspectee pays $b \ge 0$. The inspectee keeps the
+  units from before. A strategy gives a probability for each history. The inspector minimizes the expected payoff of the
+  inspectee~\cite[\S4.1, Figure~4]{AvenhausVonStengelZamir2002}.
+
+  In the \emph{blind} game, the inspector only sees at which stages there was an inspection.
+\end{definition}
+
+\begin{definition}[Value and optimal probabilities]
+  \label{def:inspection-value}
+  \lean{GameTheoryLib.SequentialInspection.weight, GameTheoryLib.SequentialInspection.value, GameTheoryLib.SequentialInspection.inspectProb, GameTheoryLib.SequentialInspection.violateProb, GameTheoryLib.SequentialInspection.inspector, GameTheoryLib.SequentialInspection.inspectee, GameTheoryLib.SequentialInspection.blindInspector}
+  \leanok
+  \uses{def:sequential-inspection}
+  Let
+  \[
+    s(n, m) = \sum_{i=0}^m \binom{n}{i} b^{m-i}, \qquad
+    v(n, m, k) = \frac{\binom{n}{m+1} - \binom{n-k}{m+1}}{s(n, m)},
+  \]
+  where $n - k$ is replaced by $0$ if it is negative. For $0 < m < n$, inspect with the probability $p = s(n-1, m-1) / s(n, m)$.
+  If $m \ge n$, always inspect. The inspectee chooses the probability $q$ of a violation such that both actions of the inspector give
+  the same, and $q = 1$ if $m = 0$. The numbers $n$, $m$ and $k$ always count what is left.
+\end{definition}
+
+\begin{lemma}[Properties of the value]
+  \label{lem:inspection-value}
+  \lean{GameTheoryLib.SequentialInspection.weight_succ_succ, GameTheoryLib.SequentialInspection.weight_succ_right, GameTheoryLib.SequentialInspection.value_of_le, GameTheoryLib.SequentialInspection.value_no_inspection, GameTheoryLib.SequentialInspection.value_one, GameTheoryLib.SequentialInspection.value_eq_of_le, GameTheoryLib.SequentialInspection.value_succ_le}
+  \leanok
+  \uses{def:inspection-value}
+  \begin{enumerate}
+    \item $v(n, m, k) = 0$ if $m \ge n$, and $v(n, 0, k) = \min(n, k)$.
+    \item $v(n, m, 1) = \binom{n-1}{m} / s(n, m)$ for $n \ge 1$. For $b = 1$, this is the formula of Dresher~\cite{Dresher1962}.
+    \item $v(n, m, k)$ is the same for all $k \ge n - m$.
+    \item $v(n, m + 1, k) \le v(n, m, k)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Pascal's rule gives $s(n+1, m+1) = s(n, m) + s(n, m+1)$, and $s(n, m+1) = b\,s(n, m) + \binom{n}{m+1}$ is clear. So for
+  $p = s(n, m) / s(n+1, m+1)$,
+  \begin{align*}
+    p\,v(n, m, k) + (1 - p)\,v(n, m+1, k) &= v(n+1, m+1, k), \\
+    -p\,b + (1 - p) (1 + v(n, m+1, k-1)) &= v(n+1, m+1, k).
+  \end{align*}
+  For~(4), use induction on $n$. By the induction hypothesis, there is a $q \in [0, 1]$ that makes the inspector indifferent
+  with $m + 1$ inspections. With the same $q$ and $m$ inspections, each action of the inspector is at least as good for the
+  inspectee. The other parts follow from the definition.
+\end{proof}
+
+\begin{theorem}[Optimal inspections]
+  \label{thm:sequential-inspection}
+  \lean{GameTheoryLib.SequentialInspection.isSaddlePoint, GameTheoryLib.SequentialInspection.cost_optimal, GameTheoryLib.SequentialInspection.isSaddlePoint_blindGame, GameTheoryLib.SequentialInspection.cost_optimal_blindGame}
+  \leanok
+  \uses{def:inspection-value}
+  The strategies form a saddle point, and the value is $v(n, m, k)$. The same holds in the blind
+  game~\cite[Theorem~4.2]{AvenhausVonStengelZamir2002},~\cite{VonStengel1991}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:inspection-value}
+  Use induction on $n$. For $0 < m < n$, the two equations in the proof of Lemma~\ref{lem:inspection-value} show that with the
+  probability $p$ the inspectee gets $v(n, m, k)$ for both actions at the first stage. If the inspectee uses $q$, then both
+  actions of the inspector give the same number, which is $v(n, m, k)$ by the same equations. The cases $m = 0$ and $m \ge n$
+  are direct. The probability $p$ does not depend on $k$ or on violations, so the inspector can use it in the blind game.
+\end{proof}
+
+\begin{proposition}[A test ban]
+  \label{prop:test-ban}
+  \lean{GameTheoryLib.Examples.TestBan.value_one_test, GameTheoryLib.Examples.TestBan.value_ten_tests, GameTheoryLib.Examples.TestBan.inspectProb_first, GameTheoryLib.Examples.TestBan.cost_le}
+  \leanok
+  \uses{def:inspection-value}
+  Let $n = 10$, $m = 2$ and $b = 1$. The value is $\frac{9}{14}$ for $k = 1$ and $\frac{15}{7}$ for $k = 10$. The inspector
+  inspects at the first stage with the probability $\frac{5}{28}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sequential-inspection}
+  $s(10, 2) = 56$ and $s(9, 1) = 10$.
+\end{proof}

@@ -715,3 +715,20 @@ example {d : ℝ} (hd₀ : 0 ≤ d) (hd : d < 1) (σ : Profile)
   rfl
 
 end AlternatingOffers
+
+section SequentialInspection
+
+open SequentialInspection
+
+-- With at least one inspection less than stages, one violation is worth something.
+example {b : ℝ} (hb : 0 ≤ b) {n m : ℕ} (h : m ≤ n) : 0 < value b (n + 1) m 1 := by
+  rw [value_one]
+  exact div_pos (Nat.cast_pos.2 (Nat.choose_pos h)) (weight_pos hb (Nat.le_succ_of_le h))
+
+-- The probability of an inspection does not depend on the number of possible violations.
+example {b : ℝ} (hb : 0 ≤ b) (n m : ℕ) : ∃ σ : List Bool → unitInterval, ∀ k τ,
+    (blindGame b n m k).cost σ τ ≤ value b n m k :=
+  ⟨blindInspector b n m, fun k τ => (isSaddlePoint_blindGame hb n m k _ τ).trans_eq
+    (cost_optimal_blindGame hb n m k)⟩
+
+end SequentialInspection

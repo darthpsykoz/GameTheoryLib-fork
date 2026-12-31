@@ -217,6 +217,7 @@ GameTheoryLib/
 │   ├── FeedbackNash.lean                 stage games, subgames & feedback Nash verification
 │   ├── Existence.lean                    feedback equilibria from equilibria of the stage games
 │   ├── Reachability.lean                 CanStaySafe, CanReachSafely & invariant-code trajectories
+│   ├── SequentialInspection.lean         a limited number of inspections (Phase 3M)
 │   ├── LQ.lean                         (umbrella)
 │   └── LQ/                               finite-horizon linear-quadratic games
 │       ├── ZeroSum.lean                  (umbrella)
@@ -635,6 +636,7 @@ Active module flow:
   NormalForm/Smoothness + NormalForm/Potential/{Congestion, Concave} ──► NormalForm/Potential/AffineCongestion
   NormalForm/Smoothness + Repeated/NoRegret/CoarseCorrelated ──► Repeated/NoRegret/PriceOfAnarchy
   NormalForm/ZeroSum/SaddlePoint ──► Dynamic/Guarantees
+  NormalForm/TwoPlayer ──► Dynamic/SequentialInspection
   Dynamic/Defs ──► Dynamic/Observation ──► Dynamic/{Guarantees, FeedbackNash}
   Dynamic/Guarantees ──► Dynamic/{Minimax, Reachability}
   Dynamic/{FeedbackNash, Minimax} ──► Dynamic/Existence

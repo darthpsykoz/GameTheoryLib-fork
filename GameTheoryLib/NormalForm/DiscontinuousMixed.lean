@@ -21,7 +21,8 @@ not need to be continuous. The mixed strategies are probability measures.
   (`exists_isNashEquilibrium_measureExtension_of_isMixedBetterReplySecure`).
 * To check this, let the sum of the payoffs be continuous. It is enough that a player who wants to
   play `a` has a mixed strategy that is almost as good and does not suffer if the others move a
-  little. A small set of exceptions is allowed (`exists_isNashEquilibrium_measureExtension_of_sum`).
+  little. A small set of exceptions is allowed
+  (`HasSafeReplies.exists_isNashEquilibrium_measureExtension`).
 -/
 
 namespace GameTheoryLib.StrategicGame

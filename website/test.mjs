@@ -575,7 +575,7 @@ test('both graph views distinguish static teams from Blackwell experiments', () 
     Knowledge: ['CommonKnowledge', 'Agreement'],
     Statistics: ['Redundancy', 'Investment', 'HorseRace', 'InvestmentContest', 'HypothesisTest', 'Inspection'],
     Teams: ['Defs', 'Radner'],
-    Trade: ['Defs', 'Efficient', 'Partnership', 'TwoTraders'],
+    Trade: ['Defs', 'Efficient', 'Partnership', 'Possible', 'SecondBest', 'TwoTraders'],
   }
   assert.deepEqual(arch.subgroups, Object.keys(groups))
   const labels = new Set()

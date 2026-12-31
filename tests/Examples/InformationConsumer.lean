@@ -77,6 +77,24 @@ example : powerBid (1 / 2) (fun _ : Fin 2 => uniform) 0 1 = 2 / 3 ∧
 
 end CautiousBidders
 
+section DoubleAuction
+
+open MeasureTheory DoubleAuction UniformAuction
+
+-- A seller with the value `0` offers `1 / 4`, and a buyer with the value `1` offers `3 / 4`.
+example : sellerOffer 0 = 1 / 4 ∧ buyerOffer 1 = 3 / 4 := by
+  norm_num [sellerOffer, buyerOffer]
+
+-- Efficient trade has the mean gain `1 / 6`, so it is not possible.
+example (hp : IsTradeRule (fun _ => 0) (fun _ => 1) (tradeAbove 0)) :
+    ¬ IsPossibleTrade (fun _ => uniform) (fun _ => 0) (fun _ => 1) (tradeAbove 0) := by
+  intro h
+  have h₁ := integral_gain_le hp h
+  rw [integral_gain_zero] at h₁
+  norm_num at h₁
+
+end DoubleAuction
+
 section DoubleOrNothing
 
 open GameTheoryLib.Examples.DoubleOrNothing

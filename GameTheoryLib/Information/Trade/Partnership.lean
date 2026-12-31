@@ -208,6 +208,11 @@ theorem meanHighest_const (ν : Measure ℝ) [IsProbabilityMeasure ν] (i : N) (
   (integral_map (measurable_rivalMax i).aemeasurable
     (measurable_const.max measurable_id).aestronglyMeasurable).symm
 
+/-- If all values have the same law, then this mean is the same for all partners. -/
+theorem meanHighest_const_eq (ν : Measure ℝ) [IsProbabilityMeasure ν] (i j : N) (v : ℝ) :
+    meanHighest (fun _ : N => ν) i v = meanHighest (fun _ => ν) j v := by
+  rw [meanHighest_const, meanHighest_const, SealedBidAuction.rivalLaw_const_eq ν i j]
+
 /-- **When can partners split up?** The partner with the highest value can get the whole good if and
 only if the shares satisfy this inequality.
 
@@ -276,6 +281,22 @@ theorem convex_setOf_isEfficientTradePossible [DecidableEq N] (h : AreValuesBetw
   linear_combination h₂ + mul_le_mul_of_nonneg_left hr' ha + mul_le_mul_of_nonneg_left hs' hb -
     ((Fintype.card N : ℝ) - 1) * (∫ w, ⨆ j, w j ∂Measure.pi μ) * hab
 
+/-- **Only the sizes of the shares matter.** If all values have the same law, then the partners can
+exchange their shares.
+
+Reference: Ausubel, Cramton & Deneckere (2002), after Theorem 3. -/
+theorem isEfficientTradePossible_comp_perm [DecidableEq N] {ν : Measure ℝ}
+    [IsProbabilityMeasure ν] {a b : ℝ}
+    (h : AreValuesBetween (fun _ : N => ν) (fun _ => a) fun _ => b) (σ : Equiv.Perm N) :
+    IsEfficientTradePossible (shareChanges (r ∘ σ)) (fun _ => ν) (fun _ => a) (fun _ => b) ↔
+      IsEfficientTradePossible (shareChanges r) (fun _ => ν) (fun _ => a) fun _ => b := by
+  have h₁ : ∑ i, ⨅ v : Icc a b, (meanHighest (fun _ : N => ν) i v - r i * v) =
+      ∑ i, ⨅ v : Icc a b, (meanHighest (fun _ : N => ν) i v - (r ∘ σ) i * v) := by
+    rw [← Equiv.sum_comp σ]
+    refine Finset.sum_congr rfl fun i _ => iInf_congr fun v => ?_
+    rw [meanHighest_const_eq ν (σ i) i, comp_apply]
+  rw [isEfficientTradePossible_partners_iff h, isEfficientTradePossible_partners_iff h, h₁]
+
 /-- **Equal partners can split up.** All partners have the same share, and their values have the
 same law.
 
@@ -288,14 +309,11 @@ theorem isEfficientTradePossible_equalShares [DecidableEq N] {ν : Measure ℝ}
   rw [isEfficientTradePossible_partners_iff h]
   have hn : (0 : ℝ) < Fintype.card N := by exact_mod_cast Fintype.card_pos
   have hne : Nonempty (Icc a b) := ⟨⟨a, le_rfl, h.le (Classical.arbitrary N)⟩⟩
-  have hlaw (i j : N) (v : ℝ) :
-      meanHighest (fun _ : N => ν) i v = meanHighest (fun _ => ν) j v := by
-    rw [meanHighest_const, meanHighest_const, SealedBidAuction.rivalLaw_const_eq ν i j]
   let k : N := Classical.arbitrary N
   have hsum : ∑ i : N, ⨅ v : Icc a b, (meanHighest (fun _ : N => ν) i v -
       (Fintype.card N : ℝ)⁻¹ * v) = Fintype.card N *
         ⨅ v : Icc a b, (meanHighest (fun _ : N => ν) k v - (Fintype.card N : ℝ)⁻¹ * v) := by
-    simp only [hlaw _ k]
+    simp only [meanHighest_const_eq ν _ k]
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [hsum, ← div_le_iff₀' hn]
   refine le_ciInf fun v => ?_
@@ -304,7 +322,7 @@ theorem isEfficientTradePossible_equalShares [DecidableEq N] {ν : Measure ℝ}
       ∫ w, ∑ i, max (v : ℝ) (rivalMax i w) ∂Measure.pi fun _ : N => ν := by
     rw [integral_finsetSum _ fun i _ => integrable_max h i v]
     have h₃ (i : N) : ∫ w, max (v : ℝ) (rivalMax i w) ∂Measure.pi (fun _ : N => ν) =
-        meanHighest (fun _ : N => ν) k v := hlaw i k v
+        meanHighest (fun _ : N => ν) k v := meanHighest_const_eq ν i k v
     simp only [h₃]
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   -- For all values, the partners without the highest value see the highest value.

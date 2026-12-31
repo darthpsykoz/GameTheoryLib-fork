@@ -311,11 +311,13 @@ GameTheoryLib/
 │   │   ├── Defs.lean                       StaticTeam, expected cost, policy game and optimality
 │   │   └── Radner.lean                     convexity, differentiability and Radner optimality
 │   ├── Trade.lean                      (umbrella)
-│   ├── Trade/                            trade with private values (Phase 5Z)
+│   ├── Trade/                            trade with private values (Phases 5Z, 5AA)
 │   │   ├── Defs.lean                       mechanisms, honest reports & payoffs up to a constant
 │   │   ├── Efficient.lean                  when efficient trade is possible & balanced payments
 │   │   ├── TwoTraders.lean                 one seller and one buyer (Myerson–Satterthwaite)
-│   │   └── Partnership.lean                partners who split up
+│   │   ├── Partnership.lean                partners who split up
+│   │   ├── Possible.lean                   which rules for trade are possible
+│   │   └── SecondBest.lean                 virtual values & the best possible trade of two traders
 │   ├── Experiments.lean                (umbrella)
 │   ├── Experiments/                      comparison of experiments (Phase 5D)
 │   │   ├── Defs.lean                       channels, randomized rules, garbling and risk
@@ -661,6 +663,8 @@ Active module flow:
   MathlibExtras/SmallIncrements ──► Information/Trade/Defs
   MathlibExtras/ProductMeasure + Information/Trade/Defs ──► Information/Trade/Efficient ──► Information/Trade/TwoTraders
   MathlibExtras/ProductMeasure + Information/{Auctions/Winning, Trade/Efficient} ──► Information/Trade/Partnership
+  MathlibExtras/{ProductMeasure, SmallIncrements} + Information/Trade/Efficient ──► Information/Trade/Possible
+  MathlibExtras/ProductMeasure + Information/Trade/{Possible, TwoTraders} ──► Information/Trade/SecondBest
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated

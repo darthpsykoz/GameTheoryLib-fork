@@ -532,6 +532,18 @@ example (hK : Convex ℝ K) (l : E →ₗ[ℝ] ℝ)
 
 end FrankWolfe
 
+section GenericProducts
+
+-- A constant matrix with two rows and two columns is an exception.
+example : ¬ HasFewProducts fun _ _ : Bool => (1 : ℝ) := by
+  intro h
+  have h₁ := h (fun i q => if i = q then 1 else -1) (fun _ => 1) (fun _ => 1)
+    (fun i => by cases i <;> simp) (fun q => by cases q <;> simp) (fun _ => one_pos)
+    (fun _ => one_pos) fun _ _ _ => (one_mul 1).symm
+  simpa using congrFun (congrFun h₁ true) true
+
+end GenericProducts
+
 section GlobalSolutions
 
 -- A Lipschitz function with values in `[-1, 1]` has an integral curve for all nonnegative times.

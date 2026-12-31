@@ -85,6 +85,7 @@ GameTheoryLib/
 │   ├── FrankWolfe.lean                   curvature bounds & Frank–Wolfe rates for value and gap
 │   ├── FrozenChain.lean                  slowly changing chains and chains with fixed transitions
 │   ├── GenericMatrix.lean                Haar-null singular sets in linear matrix families
+│   ├── GenericProducts.lean              almost all matrices agree with products only on few places
 │   ├── GlobalSolution.lean               global solutions of bounded Lipschitz differential equations
 │   ├── Helmholtz.lean                    three-term complexes and finite simple graph flows
 │   ├── Hoeffding.lean                    exponential moment bounds for real simplex averages

@@ -4590,6 +4590,32 @@ outcomes.
   The equilibria are the maxima of the sum in~(2). Since the logarithm is strictly concave, the mean of two maxima with different received powers would have a higher sum. This gives~(1). The sum is a potential, and water-filling is the only best response. So~(2) and~(3) follow from Theorem~\ref{thm:turn-play}.
 \end{proof}
 
+\begin{lemma}[Products on few places]
+  \label{lem:few-products}
+  \lean{GameTheoryLib.MathlibExtras.HasFewProducts, GameTheoryLib.MathlibExtras.ae_hasFewProducts}
+  \leanok
+  Let $N$ and $Q$ be finite. Almost all matrices $h \in \mathbb{R}^{N \times Q}$ with positive entries have the following property. Let $e$ be a matrix whose rows and columns have the sum zero, and let $x_i > 0$ and $y_q > 0$ with $h_{iq} = x_i y_q$ for all $i$ and $q$ with $e_{iq} \ne 0$. Then $e = 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  If $e \ne 0$, then $\sum_{i,q} e'_{iq} \log h_{iq} = 0$ for each matrix $e'$ with zero sums that is zero wherever $e$ is zero. For each set of places, choose one such matrix $e' \ne 0$, if there is one. Then the logarithms of the exceptions are in a finite union of proper subspaces, which has measure zero. The exponential function is differentiable, so it maps this set to a set of measure zero.
+\end{proof}
+
+\begin{theorem}[One equilibrium for almost all gains]
+  \label{thm:almost-all-gains}
+  \lean{GameTheoryLib.Examples.PowerAllocation.isNashEquilibrium_unique, GameTheoryLib.Examples.PowerAllocation.ae_existsUnique_isNashEquilibrium, GameTheoryLib.Examples.PowerAllocation.tendsto_of_hasFewProducts}
+  \leanok
+  \uses{def:nash-eq, thm:turn-play, lem:few-products}
+  In the game of Theorem~\ref{thm:power-allocation}, let there be finitely many users and at least one channel. For almost all gains $h$ with $h_{iq} > 0$, there is exactly one equilibrium for all $s_q > 0$ and all $P_i > 0$~\cite[\S8.2.1.1]{LasaulceTembine2011}. This is true for all $h$ with the property of Lemma~\ref{lem:few-products}. If the users then change to the best response one after the other, and each user has a turn in every $B$ steps, then the powers converge to the equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:power-allocation, thm:water-filling-one-receiver, lem:few-products}
+  Let $T_q = s_q + \sum_j h_{jq} p_{jq}$. By Theorem~\ref{thm:water-filling-one-receiver}, it is the same for all equilibria. The level of user $i$ is $\nu_i = \min_q T_q / h_{iq}$, and $h_{iq} = T_q / \nu_i$ on each channel that the user uses. Let $d$ be the difference of two equilibria. Then the matrix $d_{iq} / \nu_i$ has rows and columns with the sum zero. By Lemma~\ref{lem:few-products}, it is zero.
+\end{proof}
+
 \begin{theorem}[Relays with full power]
   \label{thm:full-power-relays}
   \lean{GameTheoryLib.Examples.ParallelChannels.fullPowerFactor, GameTheoryLib.Examples.ParallelChannels.fullPowerRate, GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_fullPower}

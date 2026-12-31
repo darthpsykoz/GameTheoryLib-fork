@@ -888,8 +888,7 @@ section VetoPower
 
 variable {N A : Type*} [Fintype N] [Fintype A] [Nonempty A]
 
--- If more than half of the members like `b` better than the option `a` of the minority principle,
--- then fewer than half of the options are unanimously better for them.
+-- For some option `a`, no majority agrees that at least half of the options are better than `a`.
 example (u : N → A → ℕ) : ∃ a, ∀ T : Finset N, Fintype.card N < 2 * T.card →
     2 * ({b | ∀ i ∈ T, u i a < u i b} : Finset A).card < Fintype.card A := by
   obtain ⟨a, ha⟩ := exists_minority_principle u

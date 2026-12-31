@@ -724,6 +724,13 @@ run_cmd do
 #print axioms GameTheoryLib.SignallingGame.not_exists_isScreeningEquilibrium
 #print axioms GameTheoryLib.Examples.Warranty.exists_isScreeningEquilibrium_iff_le
 
+-- Phase 5W · Agreement when some players lie
+#print axioms GameTheoryLib.RoundProtocol.not_reachesAgreement
+#print axioms GameTheoryLib.reachesAgreement_reportProtocol
+#print axioms GameTheoryLib.exists_reachesAgreement_iff
+#print axioms GameTheoryLib.Examples.LyingSensor.not_reachesAgreement_oneVote
+#print axioms GameTheoryLib.Examples.LyingSensor.reachesAgreement_four
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

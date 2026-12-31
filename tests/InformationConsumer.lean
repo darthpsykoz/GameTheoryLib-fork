@@ -413,3 +413,21 @@ example {N : Type*} [Finite N] [DecidableEq N] [Nontrivial N] {θ : Bool → ℝ
   rfl
 
 end Screening
+
+section ByzantineAgreement
+
+variable {N V : Type} [Fintype N]
+
+-- A protocol against more bad players also works against fewer bad players.
+example {P : RoundProtocol N V} {s t : ℕ} (hst : s ≤ t) (h : P.ReachesAgreement t) :
+    P.ReachesAgreement s := fun F x b hF => h F x b (hF.trans hst)
+
+-- Seven players can agree if two of them are bad, but not if three of them are bad.
+example : (∃ P : RoundProtocol.{0, 0, 0} (Fin 7) Bool, P.ReachesAgreement 2) ∧
+    ¬ ∃ P : RoundProtocol.{0, 0, 0} (Fin 7) Bool, P.ReachesAgreement 3 := by
+  constructor
+  · exact (exists_reachesAgreement_iff (N := Fin 7) (V := Bool) (by simp) 2).2 (by simp)
+  · rw [exists_reachesAgreement_iff (N := Fin 7) (V := Bool) (by simp) 3]
+    simp
+
+end ByzantineAgreement

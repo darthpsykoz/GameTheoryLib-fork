@@ -29,6 +29,14 @@ example (x : game.mixedExtension.Profile) (h₀ : ∀ i c, 0 < (x i).weights c) 
   obtain ⟨y, hy, rfl⟩ := StrategicGame.exists_isReplicatorPath x
   exact ⟨y, hy, rfl, not_tendsto hy h₀ hx⟩
 
+-- In the long run, both players use each side half of the time on average.
+example {y : ℝ → game.mixedExtension.Profile} (hy : game.IsReplicatorPath y)
+    (h₀ : ∀ i c, 0 < (y 0 i).weights c) (i : Fin 2) (c : game.strategy i) :
+    Tendsto (fun T => (StrategicGame.averageStrategy y T i).weights c) atTop (nhds (1 / 2)) := by
+  rw [← center_weights i c]
+  exact ((Convexity.StdSimplex.continuous_weights_apply ℝ c).tendsto _).comp
+    (((continuous_apply i).tendsto _).comp (tendsto_averageStrategy hy h₀))
+
 end CirclingPennies
 
 section CoordinationPlay

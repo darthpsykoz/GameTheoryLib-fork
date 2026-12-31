@@ -140,6 +140,7 @@ GameTheoryLib/
 │   ├── StrongConvexity.lean              quadratic growth at minimizers
 │   ├── TakingTurns.lean                  errors that shrink when their owners take turns
 │   ├── Tilt.lean                         exponential weights & their derivative
+│   ├── TimeMean.lean                     averages of distributions over time
 │   ├── TrajectoryMeasure.lean            Ionescu–Tulcea laws and integration over finite prefixes
 │   ├── VariationalInequality.lean        VIs, monotonicity, stable sets & contracting projected steps
 │   └── WaterFilling.lean                 optimal split of a budget over logarithmic returns
@@ -174,6 +175,7 @@ GameTheoryLib/
 │   ├── Proper.lean                       equilibria in which costly mistakes are less likely
 │   ├── Rationalizable.lean               rationalizable strategies & dominance by mixed strategies
 │   ├── Replicator.lean                   replicator dynamics for several players (Phase 5AH)
+│   ├── ReplicatorAverages.lean           averages over time of these paths (Phase 5AJ)
 │   ├── ReplicatorPaths.lean              where these paths end, zero-sum games (Phase 5AI)
 │   ├── SinglePeaked.lean                 votes over options on a line & the median voter
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
@@ -860,6 +862,7 @@ Active module flow:
   NormalForm/Replicator + Repeated/Learning/Reinforcement ──► Repeated/Learning/SmallSteps
   MathlibExtras/RelativeEntropy ──► MathlibExtras/GrowthRate
   MathlibExtras/GrowthRate + NormalForm/Replicator ──► NormalForm/ReplicatorPaths
+  MathlibExtras/TimeMean + NormalForm/{Correlated, ReplicatorPaths} ──► NormalForm/ReplicatorAverages
   MathlibExtras/MirrorMap ──► Repeated/NoRegret/DualAveraging ──► Repeated/NoRegret/EntropicHedge
   MathlibExtras/MirrorMap ──► MathlibExtras/NegEntropy ──► Repeated/NoRegret/EntropicHedge
   NormalForm/Smoothness + NormalForm/Potential/{Congestion, Concave} ──► NormalForm/Potential/AffineCongestion

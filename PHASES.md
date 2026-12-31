@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AI | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AJ | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1796,7 +1796,7 @@ but $(1,1)$ achieves $0$.
 
 ## 5 Stochastic and repeated games
 
-Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AI belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
+Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AJ belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
@@ -2577,6 +2577,24 @@ profile for each step. So the replicator dynamics do not tell us how the learnin
 
 **Plan and reading.** [Implementation plan](plans/5AI.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[LT11]` §6.4.3 with the
 [errata](plans/LT11-errata.md#cross-learning).
+
+### 5AJ Averages of the replicator dynamics
+
+The [paths of the replicator dynamics](GameTheoryLib/NormalForm/ReplicatorAverages.lean) do not have to converge. What can we say about their averages over time?
+
+- [x] **No regret.** Let each action have a probability of at least $\delta>0$ at the start. Until the time $T$, no fixed action would have been better on average
+  by more than $\log(1/\delta)/T$ (`IsReplicatorPath.isApproxCCE_averagePlay`). So each limit of the average joint play is a coarse correlated equilibrium
+  (`IsReplicatorPath.isApproxCCE_of_tendsto`). This holds for any finite number of players.
+- [x] **Two players.** If the average strategies converge, then the limit is an equilibrium (`IsReplicatorPath.isNashEquilibrium_of_tendsto_average`).
+- [x] **Two players with opposite interests.** The average strategies are an equilibrium up to the error $2\log(1/\delta)/T$
+  (`IsReplicatorPath.isApproxNashEquilibrium_average`), and the average payoffs converge (`IsReplicatorPath.abs_average_payoff_sub_le`). If there is only one
+  equilibrium, then the average strategies converge to it (`IsReplicatorPath.tendsto_averageStrategy`).
+
+**Example.** In [matching pennies](GameTheoryLib/Examples/Repeated/CirclingPennies.lean), the paths go on without a limit, but the average strategies converge to the
+equilibrium.
+
+**Plan and reading.** [Implementation plan](plans/5AJ.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[LT11]` §3.5.4 with the
+[errata](plans/LT11-errata.md#the-average-joint-play).
 
 ## 6 Extensive-form games
 

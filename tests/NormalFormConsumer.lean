@@ -976,6 +976,14 @@ example [∀ i, Finite (G.strategy i)] {y : ℝ → G.mixedExtension.Profile} (h
     Filter.Tendsto (fun t => (y t i).weights b) Filter.atTop (nhds 0) :=
   hy.tendsto_weights_zero (h₀ i c) h
 
+-- With two actions for each player and equal probabilities at the start, no fixed action would have
+-- been better on average by more than `log 2 / T` until the time `T`.
+example {G : StrategicGame (Fin 3) ℝ} [∀ i, Finite (G.strategy i)]
+    {y : ℝ → G.mixedExtension.Profile} (hy : G.IsReplicatorPath y)
+    (h₀ : ∀ i c, (y 0 i).weights c = 1 / 2) {T : ℝ} (hT : 0 < T) :
+    G.IsApproxCCE (G.averagePlay y T) (Real.log 2 / T) := by
+  simpa using hy.isApproxCCE_averagePlay hT one_half_pos fun i c => (h₀ i c).ge
+
 end Replicator
 
 section Satisfaction

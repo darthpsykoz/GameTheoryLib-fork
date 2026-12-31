@@ -80,6 +80,7 @@ public import GameTheoryLib.MathlibExtras.StepSizes
 public import GameTheoryLib.MathlibExtras.StrongConvexity
 public import GameTheoryLib.MathlibExtras.TakingTurns
 public import GameTheoryLib.MathlibExtras.Tilt
+public import GameTheoryLib.MathlibExtras.TimeMean
 public import GameTheoryLib.MathlibExtras.TrajectoryMeasure
 public import GameTheoryLib.MathlibExtras.VariationalInequality
 public import GameTheoryLib.MathlibExtras.WaterFilling

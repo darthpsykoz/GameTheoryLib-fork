@@ -52,7 +52,7 @@ variable {Θ : Type*} {A : Θ → Type*} {G : ClassGame Θ A}
 an action grows with its payoff minus the average payoff of the class.
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), equation
-(3.61), where all classes have the mass one. -/
+(3.61). The book gives a mass to each class. Here all classes have the mass one. -/
 @[expose] def IsReplicatorPath (G : ClassGame Θ A) (y : ℝ → ∀ θ, StdSimplex ℝ (A θ)) : Prop :=
   ∀ t, 0 ≤ t → ∀ θ a, HasDerivWithinAt (fun s => (y s θ).weights a)
     ((y t θ).weights a * (G.payoff (y t) θ a - (y t θ).iConvexComb (G.payoff (y t) θ))) (Ici 0) t

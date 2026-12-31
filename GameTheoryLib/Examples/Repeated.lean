@@ -28,6 +28,7 @@ public import GameTheoryLib.Examples.Repeated.PlanarTargets
 public import GameTheoryLib.Examples.Repeated.PowerCooperation
 public import GameTheoryLib.Examples.Repeated.PowerFading
 public import GameTheoryLib.Examples.Repeated.PowerForgiveness
+public import GameTheoryLib.Examples.Repeated.PowerSteps
 public import GameTheoryLib.Examples.Repeated.PrisonersDilemma
 public import GameTheoryLib.Examples.Repeated.PrivatePayoffRange
 public import GameTheoryLib.Examples.Repeated.PrivatePrisonersDilemma

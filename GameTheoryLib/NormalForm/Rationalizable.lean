@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.MixedStrategy
 
 import GameTheoryLib.NormalForm.Existence
@@ -222,6 +223,19 @@ theorem mixedUndominated_eq [Finite N] [∀ i, Finite (G.strategy i)] (hD : ∀ 
     have h₁ := iConvexComb_lt q fun σ hσ => hp σ (hq σ hσ)
     rw [iConvexComb_comm] at h₁
     exact h₁.not_ge ((iConvexComb_mono fun b _ => h b).trans_eq (iConvexComb_const p _))
+
+/-- A rationalizable strategy survives the iterated elimination of strategies that are strictly
+dominated by another strategy. The beliefs can be correlated. -/
+theorem survives_of_mem_correlatedRationalizable (n : ℕ) {i : N} {a : G.strategy i}
+    (ha : a ∈ G.correlatedRationalizable i) : G.Survives n i a := by
+  induction n generalizing i a with
+  | zero => trivial
+  | succ n ih =>
+    refine ⟨ih ha, ?_⟩
+    rintro ⟨b, -, hb⟩
+    rw [← correlatedBestReplies_correlatedRationalizable] at ha
+    obtain ⟨q, hq, h⟩ := ha
+    exact (h b).not_gt (iConvexComb_lt q fun σ hσ => hb σ fun j => ih (hq σ hσ j))
 
 end
 

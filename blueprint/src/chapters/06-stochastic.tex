@@ -1929,6 +1929,40 @@ feasible set of a game with continuous actions. All feedback is exact.
   If an action is not a best response to the limit, then it is not chosen from some round on, so its frequency tends to zero. This gives the first part. For the second part, check that a pair with positive payoffs is followed by such a pair. In these pairs, the sum of the payoffs is three. So the sum of the best payoffs against the beliefs is always at least three, but it is two at the equilibrium. For the third part, repeat the three pairs with the payoffs $(0,0)$. After three rounds, all actions have the same total payoff.
 \end{proof}
 
+\begin{theorem}[Fictitious play only keeps rationalizable actions]
+  \label{thm:fictitious-play-rationalizable}
+  \lean{GameTheoryLib.StrategicGame.exists_forall_mem_rationalizable, GameTheoryLib.StrategicGame.exists_forall_eq_of_rationalizable_subset, GameTheoryLib.StrategicGame.hasFictitiousPlayProperty_of_rationalizable_subset, GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_eq_fictitiousPlay, GameTheoryLib.StrategicGame.IsSupermodular.exists_forall_mem_Icc_fictitiousPlay, GameTheoryLib.StrategicGame.IsSupermodular.exists_forall_eq_fictitiousPlay}
+  \leanok
+  \uses{thm:fictitious-play, thm:fictitious-play-identical-interests, def:rationalizable, def:dominance-solvable, def:supermodular}
+  Take a finite game. There is a round $T$, which does not depend on the play, with the following properties.
+  \begin{enumerate}
+    \item Each fictitious play uses only rationalizable actions after the round $T$.
+    \item If each player has only one rationalizable action, then each fictitious play is equal to this profile after the round $T$. So the game has the fictitious play property.
+    \item If only one profile survives the iterated elimination of strictly dominated actions, then it is an equilibrium, and each fictitious play is equal to it after the round $T$. The convergence is stated in~\cite[\S 12]{Raghavan2002}.
+    \item If the actions of each player form a complete lattice and the game is supermodular, then there are pure equilibria $\sigma$ and $\tau$ such that each fictitious play stays between them after the round $T$. If there is only one pure equilibrium, then each fictitious play is equal to it after the round $T$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:rationalizable, thm:supermodular-rationalizable, thm:dominance-unique-nash, thm:fictitious-play-shapley}
+  Let all plays stay in a set $D$ of actions after some round. Then the frequencies of all other actions tend to zero. If an action is used in later and later rounds, then it is a best response to a limit point of the beliefs, which only uses $D$. So after some later round, all plays only use best replies to beliefs on $D$. Repeat this. After finitely many steps, only the rationalizable actions are left. The other parts follow from Theorems~\ref{thm:rationalizable} and~\ref{thm:supermodular-rationalizable}.
+\end{proof}
+
+\begin{proposition}[Two links with eight power levels]
+  \label{prop:power-steps}
+  \lean{GameTheoryLib.Examples.PowerSteps.isSupermodular, GameTheoryLib.Examples.PowerSteps.eq_middle, GameTheoryLib.Examples.PowerSteps.exists_forall_eq}
+  \leanok
+  \uses{thm:fictitious-play, def:supermodular}
+  Two links choose powers $a, b \in \{0, \dots, 7\}$, and the first one has the payoff $-(3a - (8 + b))^2$. The second one has the same payoff with $a$ and $b$ exchanged. The game is supermodular, and $(4, 4)$ is the only pure equilibrium. There is a round after which each fictitious play is equal to $(4, 4)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:fictitious-play-rationalizable}
+  The gain from more power grows with the power of the other link. The equilibria follow by a check of all pairs. Now use Theorem~\ref{thm:fictitious-play-rationalizable}.
+\end{proof}
+
 \begin{theorem}[Miyasawa's theorem for $2\times 2$ games with the diagonal property]
   \label{thm:miyasawa-2x2}
   \lean{GameTheoryLib.TwoPlayerGame.IsNondegenerate, GameTheoryLib.TwoPlayerGame.IsNondegenerate.identicalInterests_or_zeroSum, GameTheoryLib.TwoPlayerGame.IsNondegenerate.hasFictitiousPlayProperty}

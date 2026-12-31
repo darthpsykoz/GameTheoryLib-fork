@@ -184,6 +184,7 @@ GameTheoryLib/
 │   ├── Stackelberg.lean                  leader–follower commitment, tie-breaking & value bounds
 │   ├── StandardBestResponse.lean         unique equilibria & convergence for standard best responses
 │   ├── Supermodular.lean                 greatest & least pure equilibria, two-player submodular games
+│   ├── SupermodularRationalizable.lean   rationalizable actions lie between two equilibria (Phase 5AM)
 │   ├── ConcaveVI.lean                    Hilbert-space concave games & variational inequalities
 │   ├── Undominated.lean                  perfect equilibria of two-player games
 │   ├── VariationalStability.lean         stable sets, Nash equilibria & concave potentials
@@ -483,6 +484,7 @@ GameTheoryLib/
 │       ├── Decentralized.lean              own gradients, unknown player weights
 │       ├── Potential.lean                  equilibria of concave potential games
 │       ├── FictitiousPlay.lean             beliefs, Cesàro equivalence & identical-interests FPP
+│       ├── FictitiousPlayRationalizable.lean  only rationalizable actions remain (Phase 5AM)
 │       ├── FictitiousPlayTwoPlayer.lean    2-player improvement principle & Miyasawa's 2×2 FPP
 │       ├── FictitiousPlayZeroSum.lean      fictitious play with opposite interests (Phase 5AK)
 │       ├── Reinforcement.lean              players who only know their own payoffs (Phase 5AG)
@@ -709,7 +711,8 @@ Active module flow:
   MathlibExtras/{GibbsLaw, MixingChain} + NormalForm/Potential/Basic ──► NormalForm/Potential/LogitPlay
   NormalForm/Improvement ──► NormalForm/Satisfaction
   NormalForm/TwoPlayer ──► NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/Timeliness
-  NormalForm/{Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
+  NormalForm/{Dominance, Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
+  NormalForm/{Rationalizable, Supermodular} ──► NormalForm/SupermodularRationalizable
   MathlibExtras/VariationalInequality + MeanField/Flow ──► MeanField/Variational
   MathlibExtras/MonotoneVI + MeanField/Variational ──► MeanField/Monotone
   MathlibExtras/Mixture + MeanField/Monotone ──► MeanField/Potential
@@ -871,6 +874,8 @@ Active module flow:
       ──► Repeated/Learning/FictitiousPlayZeroSum
   NormalForm/Decomposition/Bimatrix + Repeated/Learning/{FictitiousPlay, FictitiousPlayZeroSum}
       ──► Repeated/Learning/FictitiousPlayTwoPlayer
+  NormalForm/SupermodularRationalizable + Repeated/Learning/FictitiousPlay
+      ──► Repeated/Learning/FictitiousPlayRationalizable
   Repeated/Learning/FictitiousPlayTwoPlayer ──► Repeated/Learning/SharingGame
   MathlibExtras/Mixture + NormalForm/MixedStrategy ──► Repeated/Learning/Reinforcement
   MathlibExtras/{GlobalSolution, Tilt} + NormalForm/MixedStrategy ──► NormalForm/Replicator

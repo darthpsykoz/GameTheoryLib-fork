@@ -864,6 +864,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ShapleyCycle.not_hasFictitiousPlayProperty
 #print axioms GameTheoryLib.Examples.ShapleyCycle.tendsto_beliefs_badPlay
 
+-- Phase 5AM · Fictitious play and rationalizable actions
+#print axioms GameTheoryLib.StrategicGame.survives_of_mem_correlatedRationalizable
+#print axioms GameTheoryLib.StrategicGame.IsSupermodular.exists_isNashEquilibrium_bounds_rationalizable
+#print axioms GameTheoryLib.StrategicGame.IsSupermodular.correlatedRationalizable_subset
+#print axioms GameTheoryLib.StrategicGame.exists_forall_mem_rationalizable
+#print axioms GameTheoryLib.StrategicGame.hasFictitiousPlayProperty_of_rationalizable_subset
+#print axioms GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_eq_fictitiousPlay
+#print axioms GameTheoryLib.StrategicGame.IsSupermodular.exists_forall_mem_Icc_fictitiousPlay
+#print axioms GameTheoryLib.StrategicGame.IsSupermodular.exists_forall_eq_fictitiousPlay
+#print axioms GameTheoryLib.Examples.PowerSteps.exists_forall_eq
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

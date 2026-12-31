@@ -21,4 +21,4 @@
    for all directions. So the difference $A$ of two equilibria satisfies $Au=0$ if $Hu=0$. With $`HAH^*=0`$, this gives $A^3=0$, and so $A=0$.
    See [MultipleAntennasFixed.lean](../GameTheoryLib/Examples/NormalForm/MultipleAntennasFixed.lean).
 
-Not covered: the approximations for many antennas in (8.12) to (8.15), and the convergence of water-filling.
+Not covered: the approximations for many antennas in (8.12) to (8.15). The convergence of water-filling follows in [2AX](2AX.md).

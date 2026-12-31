@@ -2,9 +2,12 @@ module
 
 public import GameTheoryLib.NormalForm.ReplicatorAverages
 public import GameTheoryLib.Population.PlayersLogit
+public import GameTheoryLib.Population.TargetProjection
 public import GameTheoryLib.Repeated.Learning.SmallSteps
 
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Data.Fintype.Prod
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -31,6 +34,9 @@ Fictitious play in continuous time does better: each path converges to the equil
 
 The same holds for players who make mistakes. In the logit dynamics, each path converges to the
 equilibrium for all levels of the noise (`tendsto_logit`).
+
+The target projection dynamics are like the replicator dynamics. For each step size, there is a path
+that goes around the equilibrium in a circle (`exists_isTargetPath_forall_not_tendsto`).
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §6.4.2. The
 text says that cross learning does not converge in general, since the replicator dynamics may not
@@ -234,6 +240,130 @@ theorem tendsto_logit {η : Fin 2 → ℝ} (hη : ∀ i, 0 < η i) {y : ℝ → 
     (hy : game.toClassGame.IsLogitPath η y) : Tendsto y atTop (𝓝 center) := by
   obtain ⟨μ, hμ, h⟩ := exists_forall_tendsto_logitEquilibrium (by simp) sum_payoff hη
   exact (hμ center).1 (isLogitEquilibrium_center η) ▸ h y hy
+
+private noncomputable def law (s : ℝ) (hs : |s| ≤ 1 / 2) : MixedStrategy Bool :=
+  .duple true false (s := 1 / 2 + s) (t := 1 / 2 - s) (by linarith [(abs_le.1 hs).1])
+    (by linarith [(abs_le.1 hs).2]) (by ring)
+
+private theorem law_true (s : ℝ) (hs : |s| ≤ 1 / 2) : (law s hs).weights true = 1 / 2 + s := by
+  simp [law, StdSimplex.duple]
+
+private theorem law_false (s : ℝ) (hs : |s| ≤ 1 / 2) : (law s hs).weights false = 1 / 2 - s := by
+  simp [law, StdSimplex.duple]
+
+private theorem targetState_eq {ς : Fin 2 → ℝ} {x : game.mixedExtension.Profile} {i : Fin 2}
+    {p : MixedStrategy Bool} {u : Bool → ℝ} {c : ℝ}
+    (hu : ∀ b : Bool, game.toClassGame.payoff x i b = u b)
+    (h : ∀ b : Bool, (x i).weights b + ς i * u b - p.weights b = c) :
+    game.toClassGame.targetState ς x i = p := by
+  refine (ClassGame.targetState_eq_iff (G := game.toClassGame) i p).2 fun q => le_of_eq ?_
+  change ∑ b : Bool, ((x i).weights b + ς i * game.toClassGame.payoff x i b - p.weights b) *
+    ((id q : StdSimplex ℝ Bool).weights b - p.weights b) = 0
+  have hq : ∑ b : Bool, (id q : StdSimplex ℝ Bool).weights b = 1 := StdSimplex.total_of_fintype _
+  simp only [hu, h]
+  rw [← Finset.mul_sum, Finset.sum_sub_distrib, hq, StdSimplex.total_of_fintype, sub_self, mul_zero]
+
+/-- **The target projection dynamics can go around in a circle.** For each step size `ς > 0`, there
+is a path of these dynamics that does not converge. -/
+theorem exists_isTargetPath_forall_not_tendsto {ς : ℝ} (hς : 0 < ς) :
+    ∃ y : ℝ → game.mixedExtension.Profile, game.toClassGame.IsTargetPath (fun _ => ς) y ∧
+      ∀ z, ¬Tendsto y atTop (𝓝 z) := by
+  let r : ℝ := 1 / (2 + ς)
+  have hr : 0 < r := by positivity
+  have hrς : r * (1 + ς / 2) = 1 / 2 := by
+    simp only [r]
+    field_simp
+  have hs (t : ℝ) : |r * Real.sin (ς / 2 * t)| ≤ r := by
+    rw [abs_mul, abs_of_pos hr]
+    exact mul_le_of_le_one_right hr.le (Real.abs_sin_le_one _)
+  have hc (t : ℝ) : |r * Real.cos (ς / 2 * t)| ≤ r := by
+    rw [abs_mul, abs_of_pos hr]
+    exact mul_le_of_le_one_right hr.le (Real.abs_cos_le_one _)
+  have hr₁ : r ≤ 1 / 2 := by nlinarith
+  have hb {a b : ℝ} (ha : |a| ≤ r) (hb : |b| ≤ r) : |a + ς / 2 * b| ≤ 1 / 2 := by
+    refine (abs_add_le _ _).trans ?_
+    rw [abs_mul, abs_of_pos (half_pos hς)]
+    nlinarith
+  let y (t : ℝ) : Fin 2 → MixedStrategy Bool
+    | 0 => law (r * Real.sin (ς / 2 * t)) ((hs t).trans hr₁)
+    | 1 => law (r * Real.cos (ς / 2 * t)) ((hc t).trans hr₁)
+  have hlin (t : ℝ) : HasDerivAt (fun s => ς / 2 * s) (ς / 2) t := by
+    simpa using (hasDerivAt_id t).const_mul (ς / 2)
+  have hsin (t : ℝ) := ((hlin t).sin).const_mul r
+  have hcos (t : ℝ) := ((hlin t).cos).const_mul r
+  refine ⟨y, fun t _ i => ?_, fun z hz => ?_⟩
+  · fin_cases i
+    · have h₁ : game.toClassGame.targetState (fun _ => ς) (y t) 0 = law _ (hb (hs t) (hc t)) :=
+        targetState_eq (c := ς / 2) (fun b => expectedPayoff_zero (y t) b) fun b => by
+          cases b
+          · change (law _ _).weights false + ς * (1 / 2 * (law _ _).weights false + 1 / 4) -
+              (law _ _).weights false = _
+            rw [law_false, law_false, law_false]
+            ring
+          · change (law _ _).weights true + ς * (1 / 2 * (law _ _).weights true + 1 / 4) -
+              (law _ _).weights true = _
+            rw [law_true, law_true, law_true]
+            ring
+      intro a
+      refine HasDerivAt.hasDerivWithinAt ?_
+      change HasDerivAt _ ((game.toClassGame.targetState (fun _ => ς) (y t) 0).weights a - _) t
+      rw [h₁]
+      cases a
+      · refine ((hsin t).const_sub (1 / 2)).congr_of_eventuallyEq
+          (.of_forall fun s => law_false _ _) |>.congr_deriv ?_
+        change _ = (law _ _).weights false - (law _ _).weights false
+        rw [law_false, law_false]
+        ring
+      · refine ((hsin t).const_add (1 / 2)).congr_of_eventuallyEq
+          (.of_forall fun s => law_true _ _) |>.congr_deriv ?_
+        change _ = (law _ _).weights true - (law _ _).weights true
+        rw [law_true, law_true]
+        ring
+    · have hs' : |-(r * Real.sin (ς / 2 * t))| ≤ r := (abs_neg _).trans_le (hs t)
+      have h₁ : game.toClassGame.targetState (fun _ => ς) (y t) 1 = law _ (hb (hc t) hs') :=
+        targetState_eq (c := ς / 2) (fun b => expectedPayoff_one (y t) b) fun b => by
+          cases b
+          · change (law _ _).weights false + ς * (1 / 2 * (law _ _).weights true + 1 / 4) -
+              (law _ _).weights false = _
+            rw [law_false, law_true, law_false]
+            ring
+          · change (law _ _).weights true + ς * (1 / 2 * (law _ _).weights false + 1 / 4) -
+              (law _ _).weights true = _
+            rw [law_true, law_false, law_true]
+            ring
+      intro a
+      refine HasDerivAt.hasDerivWithinAt ?_
+      change HasDerivAt _ ((game.toClassGame.targetState (fun _ => ς) (y t) 1).weights a - _) t
+      rw [h₁]
+      cases a
+      · refine ((hcos t).const_sub (1 / 2)).congr_of_eventuallyEq
+          (.of_forall fun s => law_false _ _) |>.congr_deriv ?_
+        change _ = (law _ _).weights false - (law _ _).weights false
+        rw [law_false, law_false]
+        ring
+      · refine ((hcos t).const_add (1 / 2)).congr_of_eventuallyEq
+          (.of_forall fun s => law_true _ _) |>.congr_deriv ?_
+        change _ = (law _ _).weights true - (law _ _).weights true
+        rw [law_true, law_true]
+        ring
+  · have h₁ : Tendsto (fun t => 1 / 2 + r * Real.cos (ς / 2 * t)) atTop
+        (𝓝 ((id (z 1) : StdSimplex ℝ Bool).weights true)) := by
+      refine Tendsto.congr (fun t => law_true _ ((hc t).trans hr₁)) ?_
+      exact ((StdSimplex.continuous_weights_apply ℝ (M := Bool) true).tendsto (z 1)).comp
+        (((continuous_apply (1 : Fin 2)).tendsto z).comp hz)
+    have hn : Tendsto (fun n : ℕ => (n : ℝ) * (2 * Real.pi) / (ς / 2)) atTop atTop :=
+      ((tendsto_natCast_atTop_atTop (R := ℝ)).atTop_mul_const Real.two_pi_pos).atTop_div_const
+        (half_pos hς)
+    have h₂ := h₁.comp hn
+    have h₃ := h₁.comp (tendsto_atTop_add_const_right atTop (Real.pi / (ς / 2)) hn)
+    have e₁ (n : ℕ) : Real.cos (ς / 2 * ((n : ℝ) * (2 * Real.pi) / (ς / 2))) = 1 := by
+      rw [mul_div_cancel₀ _ (half_pos hς).ne', Real.cos_nat_mul_two_pi]
+    have e₂ (n : ℕ) : Real.cos (ς / 2 * ((n : ℝ) * (2 * Real.pi) / (ς / 2) + Real.pi / (ς / 2))) =
+        -1 := by
+      rw [← add_div, mul_div_cancel₀ _ (half_pos hς).ne', Real.cos_add_pi, Real.cos_nat_mul_two_pi]
+    simp only [Function.comp_def, e₁] at h₂
+    simp only [Function.comp_def, e₂] at h₃
+    linarith [tendsto_nhds_unique h₂ tendsto_const_nhds, tendsto_nhds_unique h₃ tendsto_const_nhds]
 
 /-- **Cross learning settles** for each step `l`, although no pure profile is an equilibrium. -/
 theorem exists_far_le {l : ℝ} (hl : l ∈ Set.Ioc (0 : ℝ) 1) :

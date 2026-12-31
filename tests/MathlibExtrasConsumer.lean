@@ -1082,6 +1082,21 @@ example {ι : Type*} [Fintype ι] {p x : StdSimplex ℝ ι}
 
 end RelativeEntropy
 
+section ShearFlow
+
+open MeasureTheory
+
+-- All points move with the same velocity `c`. If the points of `B` are in the compact set `C` at the
+-- time `T`, then `C` is not smaller than `B`.
+example {c : Fin 2 → ℝ} {T : ℝ} (hT : 0 ≤ T) {B C : Set (Fin 2 → ℝ)} (hC : IsCompact C)
+    (h : ∀ x ∈ B, x + T • c ∈ C) : volume B ≤ volume C :=
+  volume_le_of_forall_mem (v := fun _ => c) (K := 0) (M := ‖c‖₊) (.const c) (fun _ => le_rfl)
+    (fun _ _ _ _ => rfl) hT hC fun x hx => ⟨fun t => x + t • c, fun t _ => by
+      simpa using (((hasDerivAt_id t).smul_const c).const_add x).hasDerivWithinAt,
+        by simp, h x hx⟩
+
+end ShearFlow
+
 section SignalInterpolation
 
 open Convexity

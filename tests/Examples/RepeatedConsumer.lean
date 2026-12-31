@@ -49,6 +49,11 @@ example {y : ℝ → game.mixedExtension.Profile} (hy : game.toClassGame.IsLogit
     Tendsto y atTop (nhds center) :=
   tendsto_logit (fun i => by fin_cases i <;> norm_num) hy
 
+-- The target projection dynamics do not find the center from each start.
+example : ∃ y, game.toClassGame.IsTargetPath (fun _ => 1) y ∧ ¬Tendsto y atTop (nhds center) := by
+  obtain ⟨y, hy, h⟩ := exists_isTargetPath_forall_not_tendsto one_pos
+  exact ⟨y, hy, h center⟩
+
 end CirclingPennies
 
 section CoordinationPlay

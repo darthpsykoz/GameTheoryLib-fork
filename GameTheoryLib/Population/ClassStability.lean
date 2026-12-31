@@ -130,19 +130,6 @@ section Topology
 
 variable [∀ θ, Finite (A θ)]
 
-omit [Fintype Θ] in
-private theorem nhds_basis_class [Finite Θ] (p : ∀ θ, StdSimplex ℝ (A θ)) :
-    (𝓝 p).HasBasis (fun δ : ℝ => 0 < δ)
-      fun δ => {y | ∀ θ a, |(y θ).weights a - (p θ).weights a| < δ} := by
-  have := Fintype.ofFinite Θ
-  have := fun θ => Fintype.ofFinite (A θ)
-  have hind : Topology.IsInducing fun (y : ∀ θ, StdSimplex ℝ (A θ)) θ => ⇑(y θ).weights :=
-    .piMap fun θ => (StdSimplex.isEmbedding_toFun_comp_weights ℝ (A θ)).isInducing
-  rw [hind.nhds_eq_comap]
-  refine (Metric.nhds_basis_ball.comap _).congr (fun _ => Iff.rfl) fun δ hδ => ?_
-  ext y
-  simp [dist_pi_lt_iff hδ, Real.dist_eq]
-
 omit [Fintype Θ] [∀ θ, Finite (A θ)] in
 private theorem tendsto_mix_class (p y : ∀ θ, StdSimplex ℝ (A θ)) :
     Tendsto (fun ε ψ => mix (p ψ) (y ψ) ε) (𝓝[>] 0) (𝓝 p) :=
@@ -276,7 +263,7 @@ theorem IsEvolutionarilyStable.eventually_forall_mem (hp : G.IsEvolutionarilySta
     ∀ᶠ x in 𝓝 p, ∀ y, G.IsReplicatorPath y → y 0 = x → ∀ t, 0 ≤ t → y t ∈ U := by
   have := fun θ => Fintype.ofFinite (A θ)
   rw [IsEvolutionarilyStable, eventually_nhdsWithin_iff] at hp
-  obtain ⟨δ, hδ, hsub⟩ := (nhds_basis_class p).eventually_iff.1 (hp.and hU)
+  obtain ⟨δ, hδ, hsub⟩ := (nhds_basis_weights_pi p).eventually_iff.1 (hp.and hU)
   obtain ⟨m, hm, hmw⟩ : ∃ m > 0, ∀ θ, m ≤ w θ := by
     rcases isEmpty_or_nonempty Θ with _ | _
     · exact ⟨1, one_pos, fun θ => isEmptyElim θ⟩
@@ -338,9 +325,9 @@ theorem IsEvolutionarilyStable.eventually_tendsto (hp : G.IsEvolutionarilyStable
     ∀ᶠ x in 𝓝 p, ∀ y, G.IsReplicatorPath y → y 0 = x → Tendsto y atTop (𝓝 p) := by
   have hp' := hp
   rw [IsEvolutionarilyStable, eventually_nhdsWithin_iff] at hp'
-  obtain ⟨δ, hδ, hsub'⟩ := (nhds_basis_class p).eventually_iff.1 hp'
+  obtain ⟨δ, hδ, hsub'⟩ := (nhds_basis_weights_pi p).eventually_iff.1 hp'
   let S : Set (∀ θ, StdSimplex ℝ (A θ)) := {y | ∀ θ a, |(y θ).weights a - (p θ).weights a| ≤ δ / 2}
-  have hS : S ∈ 𝓝 p := (nhds_basis_class p).mem_iff.2
+  have hS : S ∈ 𝓝 p := (nhds_basis_weights_pi p).mem_iff.2
     ⟨δ / 2, half_pos hδ, fun y hy θ a => (hy θ a).le⟩
   have hSc : IsClosed S := by
     simp only [S, ofPred_forall]

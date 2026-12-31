@@ -1,5 +1,6 @@
 import GameTheoryLib.NormalForm.Potential.Congestion
 import GameTheoryLib.Population
+import GameTheoryLib.Repeated.Learning.FictitiousPlay
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -382,6 +383,80 @@ example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : Congestio
   (StrategicGame.isWeightedPotential_one_iff.2
     G.isExactPotential_rosenthalPotential).isNashEquilibrium_of_isFictitiousPlayPath
       (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hx hz
+
+-- A finite game without an equilibrium in pure actions has no asymptotically stable profile.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+    [∀ i, Finite (G.strategy i)] (h : ∀ a, ¬G.IsNashEquilibrium a) (p : G.mixedExtension.Profile) :
+    ¬G.IsAsymptoticallyStable p := fun hp => by
+  obtain ⟨a, ha, -⟩ := StrategicGame.isAsymptoticallyStable_iff.1 hp
+  exact h a ha.isNashEquilibrium
+
+-- A path that is at an equilibrium at some time was always there.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+    [∀ i, Finite (G.strategy i)] {y : ℝ → G.mixedExtension.Profile} (hy : G.IsReplicatorPath y)
+    {p : G.mixedExtension.Profile} (hp : G.IsReplicatorPath fun _ => p) {s t : ℝ} (hs : 0 ≤ s)
+    (ht : 0 ≤ t) (h : y s = p) : y t = p :=
+  hy.eq_of_eq hp hs ht h
+
+-- In a congestion game with two users, the average strategies of the replicator dynamics come close
+-- to equilibria.
+example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : CongestionGame N R ℝ)
+    [∀ i, Finite (G.toStrategicGame.strategy i)] (hN : Fintype.card N = 2)
+    {y : ℝ → G.toStrategicGame.mixedExtension.Profile} (hy : G.toStrategicGame.IsReplicatorPath y)
+    (h₀ : ∀ i c, 0 < (y 0 i).weights c) {z : G.toStrategicGame.mixedExtension.Profile}
+    (hz : MapClusterPt z atTop (StrategicGame.averageStrategy y)) :
+    G.toStrategicGame.mixedExtension.IsNashEquilibrium z :=
+  (StrategicGame.isWeightedPotential_one_iff.2
+    G.isExactPotential_rosenthalPotential).isNashEquilibrium_of_averageStrategy
+      (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hN hy h₀ hz
+
+-- The beliefs in fictitious play of a finite game are fictitious play of the classes. So their limit
+-- points are invariant for the best response dynamics.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+    [∀ i, Fintype (G.strategy i)] {s : ℕ → G.Profile} (hs : G.IsFictitiousPlay s)
+    {z : G.mixedExtension.Profile} (hz : MapClusterPt z atTop (G.beliefs s)) :
+    ∃ y : ℝ → G.mixedExtension.Profile, y 0 = z ∧ (∀ r, MapClusterPt (y r) atTop (G.beliefs s)) ∧
+      ∀ r, G.toClassGame.IsBestResponsePath fun t => y (t + r) := by
+  have h : G.toClassGame.IsRoundPlay (G.beliefs s) := fun t i =>
+    ⟨.single (s (t + 1) i), fun q => by
+      rw [StrategicGame.iConvexComb_payoff_toClassGame,
+        StrategicGame.iConvexComb_payoff_toClassGame]
+      exact hs t i q, fun a => by
+      have h₁ := StrategicGame.iConvexComb_beliefs_succ s t i fun b =>
+        (StdSimplex.single b : StdSimplex ℝ (G.strategy i)).weights a
+      simpa only [MathlibExtras.iConvexComb_weights_single] using h₁⟩
+  exact h.exists_forall_mapClusterPt StrategicGame.isLipschitzOnStates_payoff_toClassGame hz
+
+-- One group chooses between actions, and more users make an action worse. Then the target projection
+-- dynamics converge to the only equilibrium.
+example {B : Type*} [Fintype B] [Nonempty B] (r : B → ℝ) {y : ℝ → Unit → StdSimplex ℝ B}
+    (hy : (ClassGame.mk fun x (_ : Unit) (b : B) => r b - (x ()).weights b).IsTargetPath
+      (fun _ => 1) y) : ∃ p, Tendsto y atTop (𝓝 p) := by
+  let G : ClassGame Unit fun _ => B := ⟨fun x _ b => r b - (x ()).weights b⟩
+  have hG : G.HasAffinePayoffs := fun _ b =>
+    ⟨r b, fun _ a => -(StdSimplex.single a : StdSimplex ℝ B).weights b, fun x => by
+      simp only [Finset.univ_unique, Finset.sum_singleton, MathlibExtras.iConvexComb_eq_univ_sum,
+        mul_neg, Finset.sum_neg_distrib]
+      rw [← MathlibExtras.iConvexComb_eq_univ_sum, MathlibExtras.iConvexComb_weights_single]
+      rfl⟩
+  obtain ⟨p, hp⟩ := G.exists_isNashEquilibrium fun θ a => (hG.isLipschitzOnStates θ a).continuous
+  refine ⟨p, hy.tendsto_of_isContractive (w := fun _ => 1) hG (fun _ => one_pos)
+    (fun _ => zero_le_one) (fun x q hxq => ?_) hp⟩
+  have h : ∃ b, (q ()).weights b ≠ (x ()).weights b := by
+    by_contra! h
+    exact hxq (funext fun _ => StdSimplex.weights_inj.1 (Finsupp.ext fun b => (h b).symm))
+  obtain ⟨b, hb⟩ := h
+  have h₁ : G.attraction (fun _ => 1) x q =
+      -∑ b, ((q ()).weights b - (x ()).weights b) ^ 2 := by
+    simp only [ClassGame.attraction, MathlibExtras.iConvexComb_eq_univ_sum, Finset.univ_unique,
+      Finset.sum_singleton, one_mul, G]
+    simp only [← Finset.sum_sub_distrib, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun b _ => by
+      change _ * (r b - (q ()).weights b) - _ - _ = _
+      ring
+  rw [h₁, neg_lt_zero]
+  exact Finset.sum_pos' (fun _ _ => sq_nonneg _)
+    ⟨b, Finset.mem_univ b, (sq_pos_of_ne_zero (sub_ne_zero.2 hb))⟩
 
 -- With mistakes, the players of a congestion game come close to logit equilibria.
 example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : CongestionGame N R ℝ)

@@ -125,9 +125,11 @@ GameTheoryLib/
 │   ├── RelativeEntropy.lean              relative entropy of finite distributions
 │   ├── Riccati.lean                      existence for the Riccati differential equation
 │   ├── SchurComplement.lean              block-matrix Schur complements & invertibility
+│   ├── ShearFlow.lean                    motions that cannot shrink volume (Phase 9T)
 │   ├── SignalInterpolation.lean          interpolation under independent probability rows
 │   ├── SimplexProjection.lean            nearest law to a vector on a finite set
 │   ├── SimplexFlow.lean                  differential equations on products of simplices
+│   ├── SimplexFlowStart.lean             one path from each start, continuity in the start (Phase 9S)
 │   ├── SimplexProduct.lean               simultaneous maximizers on products of simplices
 │   ├── SimplexSlice.lean                 mass-preserving perturbations & affine dimension
 │   ├── SimplexTopology.lean              neighborhoods in the simplex
@@ -595,9 +597,11 @@ GameTheoryLib/
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
+│   ├── AlmostBestResponse.lean           limit points of almost best responses (Phase 9V)
 │   ├── BestResponse.lean                 best response dynamics with several classes (Phase 9P)
 │   ├── BestResponseRate.lean             best responses in contractive & zero-sum games (Phase 9Q)
 │   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9E)
+│   ├── ClassAttraction.lean              which states attract the replicator dynamics (Phases 9S, 9T)
 │   ├── ClassLogit.lean                   the logit rule with several classes (Phase 9R)
 │   ├── ClassReplicator.lean              replicator dynamics with several classes (Phase 9N)
 │   ├── ClassRevision.lean                rules for changing the action with several classes (Phase 9O)
@@ -619,16 +623,20 @@ GameTheoryLib/
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
 │   ├── Players.lean                      the players of a game as classes, folk theorem (Phase 9N)
+│   ├── PlayersAttraction.lean            only strict equilibria attract all close paths (Phase 9T)
+│   ├── PlayersAverage.lean               average strategies of two players (Phase 9U)
 │   ├── PlayersFictitiousPlay.lean        fictitious play in finite games (Phase 9Q)
 │   ├── PlayersLogit.lean                 the logit dynamics in finite games (Phase 9R)
 │   ├── PlayersPotential.lean             learning in finite potential games (Phase 9P)
 │   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
 │   ├── PriceOfAnarchy.lean               the total payoff at an equilibrium of a load game (Phase 9K)
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
+│   ├── ReplicatorAverage.lean            averages over time with several classes (Phase 9U)
 │   ├── Revision.lean                     rules for changing the action & their mixtures (Phase 9G)
 │   ├── RevisionExistence.lean            paths of these rules exist for all times (Phase 9G)
 │   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
 │   ├── Stability.lean                    evolutionary stability & contractive games
+│   ├── TargetProjection.lean             move to the nearest law, projection gap (Phase 9W)
 │   ├── TimeAverage.lean                  averages over time, permanent dynamics (Phase 9F)
 │   └── Tolls.lean                        tolls that lead to any state, total payoffs (Phase 9J)
 │
@@ -968,23 +976,34 @@ Active module flow:
   Population/Existence ──► Population/TimeAverage ──► Population/Permanence
   Population/Replicator ──► Population/Revision
   MathlibExtras/{EmpiricalLaw, GlobalSolution} ──► MathlibExtras/SimplexFlow
+  MathlibExtras/{SimplexFlow, SimplexTopology} ──► MathlibExtras/SimplexFlowStart
   MathlibExtras/SimplexFlow + Population/Revision ──► Population/RevisionExistence
   Population/Revision ──► Population/LongRun
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
   Population/Potential ──► Population/Tolls ──► Population/PriceOfAnarchy
+  MathlibExtras/SimplexProjection + Population/{BestResponseRate, ClassRevision}
+      ──► Population/TargetProjection
   MathlibExtras/SimplexProduct + Population/Potential ──► Population/Classes
   MathlibExtras/{Dissipation, GlobalSolution, GrowthRate, Tilt} + Population/Classes ──► Population/ClassReplicator
-  MathlibExtras/{Dissipation, SimplexFlow} + Population/ClassReplicator ──► Population/ClassRevision
+  MathlibExtras/{Dissipation, SimplexFlow, SimplexFlowStart} + Population/ClassReplicator
+      ──► Population/ClassRevision
   MathlibExtras/SimplexFlow + Population/ClassReplicator ──► Population/Gain
   MathlibExtras/Dissipation + Population/{ClassRevision, Gain} ──► Population/BestResponse
   MathlibExtras/Dissipation + Population/BestResponse ──► Population/FictitiousPlay
   MathlibExtras/Dissipation + Population/FictitiousPlay ──► Population/BestResponseRate
+  MathlibExtras/Dissipation + Population/BestResponseRate ──► Population/AlmostBestResponse
+  MathlibExtras/{GibbsLaw, Tilt, TimeMean} + Population/AlmostBestResponse ──► Population/ReplicatorAverage
+  Population/AlmostBestResponse ──► Population/RoundPlay
   Population/ClassReplicator ──► Population/ClassStability
+  MathlibExtras/{ShearFlow, SimplexFlowStart, Tilt} + Population/ClassStability ──► Population/ClassAttraction
   NormalForm/Replicator + Population/ClassStability ──► Population/Players
   NormalForm/Potential/Mixed + Population/{BestResponse, Players} ──► Population/PlayersPotential
+  Population/{ClassAttraction, PlayersPotential} ──► Population/PlayersAttraction
   NormalForm/{Potential/Approximate, ReplicatorPaths} + Population/{BestResponseRate, PlayersPotential}
       ──► Population/PlayersFictitiousPlay
+  NormalForm/ReplicatorAverages + Population/{PlayersFictitiousPlay, ReplicatorAverage}
+      ──► Population/PlayersAverage
   NormalForm/LogitEquilibrium + Population/{ClassLogit, PlayersFictitiousPlay} ──► Population/PlayersLogit
   MathlibExtras/{Brouwer, GibbsLaw} + Population/RevisionExistence ──► Population/Logit
   Population/{BestResponseRate, ClassRevision, Logit} ──► Population/ClassLogit

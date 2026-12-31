@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Examples.Population.BaseStations
 public import GameTheoryLib.Examples.Population.CancellingRules
+public import GameTheoryLib.Examples.Population.ChannelChoiceDynamics
 public import GameTheoryLib.Examples.Population.ChannelLearning
 public import GameTheoryLib.Examples.Population.CrowdedBar
 public import GameTheoryLib.Examples.Population.CrowdedChannels
@@ -11,6 +12,7 @@ public import GameTheoryLib.Examples.Population.HelpInACircle
 public import GameTheoryLib.Examples.Population.ManyBaseStations
 public import GameTheoryLib.Examples.Population.NoCommonBarrier
 public import GameTheoryLib.Examples.Population.OwnStations
+public import GameTheoryLib.Examples.Population.PowerCapture
 public import GameTheoryLib.Examples.Population.PowerClasses
 public import GameTheoryLib.Examples.Population.RockPaperScissors
 public import GameTheoryLib.Examples.Population.RootPayoffs

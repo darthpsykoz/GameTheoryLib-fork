@@ -19,5 +19,5 @@ and Sarin (1993). This paper was not read. The proofs here are our own.
 
 The points 3 and 4 answer different questions. For a fixed $l$, the players always settle in the end, although the replicator dynamics can go in circles.
 
-Not covered: uniqueness of the paths for several players, Arthur's rule (6.11)–(6.13) with its own normalization, steps that go to zero with the time, and Theorem
+The paths for several players are unique, see [9S](9.md#9s-one-path-from-each-start). Not covered: Arthur's rule (6.11)–(6.13) with its own normalization, steps that go to zero with the time, and Theorem
 168.

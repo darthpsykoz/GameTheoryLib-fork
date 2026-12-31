@@ -783,6 +783,18 @@ example (h : Fin 2 → Matrix (Fin 1) (Fin 2) ℂ) (hh : ∀ i, h i ≠ 0) :
     (fun b => by cases b <;> intro i j hij <;> fin_cases i <;> fin_cases j <;> simp_all)
     hh fun _ => zero_le_one
 
+-- Two users take turns. The channels are fixed and not zero. Then the sum rate converges, although
+-- the matrices of the equilibria need not be unique.
+example {h : ∀ _ : Fin 2, Matrix (Fin 1) (Fin 2) ℂ} (hh : ∀ i, h i ≠ 0)
+    {x : ℕ → (sameTime (MeasureTheory.Measure.dirac ()) (fun _ : Unit => h) (fun _ : Unit => 1)
+      fun _ => budget (fun _ => 1) 1).toStrategicGame.Profile}
+    (hx : (sameTime (MeasureTheory.Measure.dirac ()) (fun _ : Unit => h) (fun _ : Unit => 1)
+      fun _ => budget (fun _ => 1) 1).toStrategicGame.IsTurnPlay x (fun t => Fin.ofNat 2 t) 2) :
+    ∃ c, Filter.Tendsto (fun t => sumRate (MeasureTheory.Measure.dirac ()) (fun _ : Unit => h)
+      (fun _ : Unit => 1) fun j => (x t j).val) Filter.atTop (nhds c) := by
+  obtain ⟨c, -, hc⟩ := tendsto_potential_budget (P := fun _ => 1) hh hx
+  exact ⟨c, hc⟩
+
 end MultipleAntennas
 
 section ParallelChannels

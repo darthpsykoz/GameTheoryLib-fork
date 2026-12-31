@@ -46,6 +46,22 @@ example : CancellingRules.game.HasNashStationarity CancellingRules.first ∧
 
 end CancellingRules
 
+section ChannelChoice
+
+open ChannelChoice
+
+-- Three users share two channels. In each assignment, some user can move without a loss. So no
+-- profile attracts all paths that start close to it.
+example (μ : Fin 3 → MixedStrategy (Fin 2)) :
+    ¬(channelGame (Fin 3) (Fin 2)).IsAsymptoticallyStable μ :=
+  not_isAsymptoticallyStable (by simp) μ
+
+-- With as many channels as users, one channel for each user is stable.
+example : (channelGame (Fin 3) (Fin 3)).IsAsymptoticallyStable fun i => .single i :=
+  isAsymptoticallyStable_iff.2 ⟨id, Function.bijective_id, rfl⟩
+
+end ChannelChoice
+
 section ChannelLearning
 
 -- All users start on the second channel and compare the rates. In the long run, more than 60
@@ -210,6 +226,42 @@ example : let G := game (fun _ : Fin 3 => 1) 30 2 5 (fun θ s => if s = θ then 
   exact ⟨exists_isReplicatorPath_stay fun _ => 0, y, hy, hy₀, h y hy⟩
 
 end OwnStations
+
+section PowerCapture
+
+open PowerCapture
+
+-- Two mobiles with the levels zero, low and high. A low level costs a quarter, and a high level costs
+-- a half. Then a mobile waits with the probability one quarter.
+example {x : StdSimplex ℝ (Fin 3)} (h : (PowerCapture.game (Fin 2)
+    ![0, 1 / 4, 1 / 2]).mixedExtension.IsNashEquilibrium (fun _ => x)) :
+    x.weights 0 = 1 / 4 ∧ x.weights 1 = 1 / 4 ∧ x.weights 2 = 1 / 2 := by
+  have hc : StrictMono (![0, 1 / 4, 1 / 2] : Fin 3 → ℝ) := by
+    rw [Fin.strictMono_iff_lt_succ]
+    intro i
+    fin_cases i <;> norm_num
+  have h₀ := isNashEquilibrium_mixedExtension_iff.1 h
+  rw [Fintype.card_fin, show 2 - 1 = 1 from rfl] at h₀
+  have h₁ := (isNashEquilibrium_iff one_ne_zero hc (by simp) (by
+    rw [show (Fin.last 2) = 2 from rfl]
+    norm_num)).1 h₀
+  have h₂ := StdSimplex.total_of_fintype x
+  rw [Fin.sum_univ_three] at h₂
+  have e₁ : x.weights 0 = 1 / 4 := by
+    have := h₁ 1
+    rwa [pow_one, below, show Finset.Iio (1 : Fin 3) = {0} from rfl, Finset.sum_singleton] at this
+  have e₂ : x.weights 0 + x.weights 1 = 1 / 2 := by
+    have := h₁ 2
+    rwa [pow_one, below, show Finset.Iio (2 : Fin 3) = {0, 1} from rfl,
+      Finset.sum_pair (by decide)] at this
+  exact ⟨e₁, by linarith, by linarith⟩
+
+-- With one level above zero and no costs, all mobiles transmit, so this is not an interior state.
+example {x : StdSimplex ℝ (Fin 2)} (h : (population 1 0).IsNashEquilibrium x) :
+    x.weights 0 = 0 := by
+  simp [(isNashEquilibrium_zero_iff_eq_single one_ne_zero).1 h]
+
+end PowerCapture
 
 section PowerClasses
 

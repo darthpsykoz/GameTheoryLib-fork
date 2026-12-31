@@ -75,10 +75,11 @@ theorem tendsto_zero_of_hasDerivWithinAt_neg {V g : ℝ → ℝ}
     csInf_le hbdd ⟨t + d / 2, add_nonneg ht₀ (by linarith), rfl⟩
   linarith
 
-/-- **Barbalat's lemma with a bound.** Let `V` be a nonnegative function on `[0, ∞)` that falls at
-least at the rate `g`. If `g` is nonnegative and uniformly continuous, then `g` tends to zero. -/
-theorem tendsto_zero_of_hasDerivWithinAt_le {V r g : ℝ → ℝ}
-    (hV : ∀ t, 0 ≤ t → HasDerivWithinAt V (r t) (Ici 0) t) (hr : ∀ t, 0 ≤ t → r t ≤ -g t)
+/-- **Barbalat's lemma for derivatives to the right.** Let `V` be a continuous nonnegative function
+on `[0, ∞)` that falls at least at the rate `g`. If `g` is nonnegative and uniformly continuous,
+then `g` tends to zero. Here `V` only needs a derivative to the right. -/
+theorem tendsto_zero_of_hasDerivWithinAt_right_le {V r g : ℝ → ℝ} (hVc : ContinuousOn V (Ici 0))
+    (hV : ∀ t, 0 ≤ t → HasDerivWithinAt V (r t) (Ici t) t) (hr : ∀ t, 0 ≤ t → r t ≤ -g t)
     (hV₀ : ∀ t, 0 ≤ t → 0 ≤ V t) (hg₀ : ∀ t, 0 ≤ t → 0 ≤ g t)
     (hg : UniformContinuousOn g (Ici 0)) : Tendsto g atTop (𝓝 0) := by
   have hg' : Continuous fun s => g (max s 0) :=
@@ -90,16 +91,25 @@ theorem tendsto_zero_of_hasDerivWithinAt_le {V r g : ℝ → ℝ}
     have h := ((hg'.integral_hasStrictDerivAt 0 t).hasDerivAt.const_sub (V 0)).hasDerivWithinAt
       (s := Ici 0)
     rwa [max_eq_left ht] at h
-  have hanti : AntitoneOn (fun t => V t - W t) (Ici 0) :=
-    antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
-      (fun t ht => ((hV t ht).fun_sub (hW t ht)).continuousWithinAt)
-      (fun t ht => ((hV t (interior_subset ht)).fun_sub
-        (hW t (interior_subset ht))).mono interior_subset)
-      fun t ht => by linarith [hr t (interior_subset ht)]
   refine tendsto_zero_of_hasDerivWithinAt_neg hW (fun t ht => ?_) hg₀ hg
-  have h := hanti self_mem_Ici ht ht
-  simp only [W, intervalIntegral.integral_same, sub_zero, sub_self] at h
+  have h := image_le_of_deriv_right_le_deriv_boundary (a := 0) (b := t) (f := fun t => V t - W t)
+    (f' := fun t => r t - -g t) (B := fun _ => 0) (B' := 0)
+    ((hVc.sub fun t ht => (hW t ht).continuousWithinAt).mono Icc_subset_Ici_self)
+    (fun t ht => (hV t ht.1).fun_sub ((hW t ht.1).mono (Ici_subset_Ici.2 ht.1)))
+    (by simp [W]) continuousOn_const (fun _ _ => hasDerivWithinAt_const _ _ _)
+    (fun t ht => by
+      change r t - -g t ≤ 0
+      linarith [hr t ht.1]) (right_mem_Icc.2 ht)
   linarith [hV₀ t ht]
+
+/-- **Barbalat's lemma with a bound.** Let `V` be a nonnegative function on `[0, ∞)` that falls at
+least at the rate `g`. If `g` is nonnegative and uniformly continuous, then `g` tends to zero. -/
+theorem tendsto_zero_of_hasDerivWithinAt_le {V r g : ℝ → ℝ}
+    (hV : ∀ t, 0 ≤ t → HasDerivWithinAt V (r t) (Ici 0) t) (hr : ∀ t, 0 ≤ t → r t ≤ -g t)
+    (hV₀ : ∀ t, 0 ≤ t → 0 ≤ V t) (hg₀ : ∀ t, 0 ≤ t → 0 ≤ g t)
+    (hg : UniformContinuousOn g (Ici 0)) : Tendsto g atTop (𝓝 0) :=
+  tendsto_zero_of_hasDerivWithinAt_right_le (fun t ht => (hV t ht).continuousWithinAt)
+    (fun t ht => (hV t ht).mono (Ici_subset_Ici.2 ht)) hr hV₀ hg₀ hg
 
 /-- Let the weights of a path in a product of simplices be Lipschitz in time. Then every continuous
 function of the path is uniformly continuous in time. -/

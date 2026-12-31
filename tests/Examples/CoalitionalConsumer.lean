@@ -249,3 +249,12 @@ example : ∃ x ∈ Undominated.game.imputations, x ∉ (Undominated.game (U := 
   ⟨_, Undominated.undominated.1, by simp [Undominated.core_eq_empty], Undominated.undominated.2⟩
 
 end Undominated
+
+section Windfall
+
+-- The Shapley value does not always choose from the core, because it is monotone.
+example : ¬ ∀ G : CoalitionalGame (Fin 5) ℝ, G.core.Nonempty → G.shapleyValue ∈ G.core := fun h =>
+  Windfall.not_isCoalitionallyMonotone h
+    CoalitionalGame.isMonotoneInMarginals_shapleyValue.isCoalitionallyMonotone
+
+end Windfall

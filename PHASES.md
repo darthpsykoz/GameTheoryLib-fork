@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E, 6F | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Q | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8R | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2329,6 +2329,25 @@ is at least $3$. The price of another house can fall.
 properties except superadditivity, and the set of all imputations satisfies all except the one about reduced games.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8q-the-properties-of-the-core). `[Pel92]` §§2.1 and 2.2 (historical: `[Pel86]`).
+
+### 8R Two more ways to single out the Shapley value
+
+- [x] **Look only at marginal contributions.** The Shapley value depends only on what a player adds to the coalitions of others,
+  and [it grows with these contributions](GameTheoryLib/Coalitional/ShapleyMarginal.lean)
+  (`isMonotoneInMarginals_shapleyValue`). By Young's theorem, no other efficient and symmetric rule depends only on them
+  (`satisfiesYoungAxioms_iff`). Additivity is not assumed.
+- [x] **Compare what players lose when others leave.** Player $i$ loses as much if $j$ leaves as $j$ loses if $i$ leaves. Only the
+  [Shapley values of the subgames](GameTheoryLib/Coalitional/ShapleyConsistency.lean) share the worth of each coalition in this way
+  (`eq_shapleyValueOn_of_balanced`).
+- [x] **Let some players leave with their payoffs.** In the reduced game of Hart and Mas-Colell, the other players get the same
+  Shapley value as before (`shapleyValueOn_hartMasColellReduced`). No other efficient, symmetric and covariant rule has this
+  property (`SatisfiesConsistencyAxioms.eq_shapleyValueOn`).
+
+**Example.** Two coalitions of five players become [worth more](GameTheoryLib/Examples/Coalitional/Windfall.lean), and two players who
+belong to both of them get less in the core. So no rule that always chooses from the core is monotone.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8r-two-more-ways-to-single-out-the-shapley-value). `[MSZ20]` §§19.5 and 19.8,
+`[Win02]` §5 and `[You94]` §7 (historical: `[HMC89]`, `[Mye77]`, `[You85]`).
 
 ---
 

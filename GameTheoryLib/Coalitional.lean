@@ -27,6 +27,8 @@ public import GameTheoryLib.Coalitional.Nucleolus
 public import GameTheoryLib.Coalitional.PotentialGames
 public import GameTheoryLib.Coalitional.ReducedGame
 public import GameTheoryLib.Coalitional.ShapleyAxioms
+public import GameTheoryLib.Coalitional.ShapleyConsistency
+public import GameTheoryLib.Coalitional.ShapleyMarginal
 public import GameTheoryLib.Coalitional.ShapleyValue
 public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.TotallyBalanced

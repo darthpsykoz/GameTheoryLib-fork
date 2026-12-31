@@ -774,6 +774,19 @@ example (x : Icc (0 : ℝ) 1) (hx : SolvesVI (Icc 0 1) field x) : (x : ℝ) = 0 
 
 end SquareRootLoss
 
+section ThreeRoads
+
+open ThreeRoads
+
+-- No other distance than `1` has the property of the theorem.
+example {v : ℝ} {x : Place} (hx : ∀ i, Metric.infDist x (road i) = v)
+    (h : ∀ y, ∃ i, v ≤ Metric.infDist y (road i)) : v = 1 := by
+  obtain ⟨i, hi⟩ := h relay
+  obtain ⟨j, hj⟩ := exists_le_infDist x
+  exact (hi.trans_eq (infDist_relay i)).antisymm (hj.trans_eq (hx j))
+
+end ThreeRoads
+
 section TippingPoint
 
 open Convexity StrategicGame

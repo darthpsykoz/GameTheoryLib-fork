@@ -13,7 +13,7 @@ proved results.
 | Milestone / Phase | Subphases | Main question | Target pillar(s) |
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
-| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1L | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
+| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2X | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
@@ -256,6 +256,21 @@ between both. The optimal mixture of the jammer is unique, and the transmitter h
 probability $e^{-(u - w)^2}$. On a short border, the sensor is in the middle, and the intruder uses both ends with the same probability.
 
 **Plan & Read.** [Implementation plan](plans/1L.md). `[Rag94]`, pages 749–750 and 757.
+
+### 1M Only one player has finitely many actions
+
+- [x] **The value.** Let the maximizer have $m$ actions, and let the minimizer have [any set of actions](GameTheoryLib/NormalForm/ZeroSum/SemiInfinite.lean).
+  If the costs are bounded below, then the game has a value (`exists_value_of_bddBelow`). If the convex hull of the cost vectors is also closed, then
+  the minimizer has an optimal random choice of at most $m$ actions (`exists_isSaddlePoint_card_support_le`).
+- [x] **Common points of convex sets.** One player chooses a point, and the other one chooses a set. This game proves
+  [Berge's theorem](GameTheoryLib/NormalForm/ZeroSum/CommonPoint.lean) (`nonempty_iInter_of_convex_iUnion`).
+- [x] **The same distance to all sets.** If the sets have no common point, then the smallest sphere that meets all of them touches all of them
+  (`existsUnique_infDist_eq`).
+
+**Example.** A relay serves [three roads](GameTheoryLib/Examples/NormalForm/ThreeRoads.lean) that form a triangle. The best place is the center of the
+circle that touches all roads.
+
+**Plan & Read.** [Implementation plan](plans/1M.md). `[Rag94]`, pages 747–748.
 
 ---
 

@@ -467,7 +467,8 @@ GameTheoryLib/
 │   ├── ShapleyMarginal.lean              Young's theorem on marginal contributions
 │   ├── ShapleyValue.lean                 values of a game & its subgames, efficiency
 │   ├── SpanningTree.lean                 sharing the cost of a network
-│   └── TotallyBalanced.lean              cores of all subgames & minima of additive games
+│   ├── TotallyBalanced.lean              cores of all subgames & minima of additive games
+│   └── VotingGame.lean                   winning coalitions, vetoes & power indices
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
@@ -697,6 +698,7 @@ Active module flow:
   NormalForm/Potential/{Constructions, Exact} ──► NormalForm/Potential/Interaction
   NormalForm/Potential/Interaction + Coalitional/ShapleyValue ──► Coalitional/PotentialGames
   Coalitional/ShapleyAxioms ──► Coalitional/MarginalVector
+  Coalitional/{Core, MarginalVector} ──► Coalitional/VotingGame
   Coalitional/ShapleyAxioms ──► Coalitional/ShapleyMarginal ──► Coalitional/ShapleyConsistency
   Coalitional/{Domination, MarginalVector} ──► Coalitional/Convex
   NormalForm/ZeroSum/Minimax + Coalitional/Core ──► Coalitional/Balanced

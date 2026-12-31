@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E, 6F | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8R | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8S | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2348,6 +2348,24 @@ belong to both of them get less in the core. So no rule that always chooses from
 
 **Plan & Read.** [Implementation plan](plans/8.md#8r-two-more-ways-to-single-out-the-shapley-value). `[MSZ20]` §§19.5 and 19.8,
 `[Win02]` §5 and `[You94]` §7 (historical: `[HMC89]`, `[Mye77]`, `[You85]`).
+
+### 8S Voting games and power
+
+- [x] **Who can block a decision?** In a [voting game](GameTheoryLib/Coalitional/VotingGame.lean), each coalition wins or loses. If
+  all players together win, then the core consists of the ways to share one unit among the players with a veto
+  (`IsVotingGame.mem_core_iff`).
+- [x] **Who has power?** The index of Shapley and Shubik is the probability that a player turns a losing coalition into a winning one, if
+  the players enter in a random order (`IsVotingGame.shapleyValue_eq_card_isPivot`). The index of Banzhaf uses a random
+  coalition of the others.
+- [x] **Dubey's theorem.** The sum of two voting games is usually not a voting game. Instead of additivity, use the union and the intersection of two games.
+  With efficiency, symmetry and null players, only the index of Shapley and Shubik is left (`SatisfiesDubeyAxioms.eq_shapleyValue`).
+  With other values in unanimity games, only the index of Banzhaf is left (`HasTransfer.eq_banzhafValue`).
+
+**Example.** The [Security Council](GameTheoryLib/Examples/Coalitional/SecurityCouncil.lean) got four more members without a veto in 1965. Each
+of these members had the power $1/462$ before, and $4/2145$ after it, which is less.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8s-voting-games-and-power). `[MSZ20]` §19.6 and Exercise 18.12, `[Str94]` §§1 and 3, and
+`[Win02]` §6 (historical: `[DS79]`, `[Dub75]`, `[SS54]`).
 
 ---
 

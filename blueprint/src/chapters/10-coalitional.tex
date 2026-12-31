@@ -7,7 +7,8 @@ model, and \leanmod{GameTheoryLib.Coalitional.Core} the imputations and the core
 \leanmod{GameTheoryLib.Coalitional.Domination} relates the core to domination.
 The Shapley value is in \leanmod{GameTheoryLib.Coalitional.ShapleyValue} and
 \leanmod{GameTheoryLib.Coalitional.ShapleyAxioms}, two more characterizations in
-\leanmod{GameTheoryLib.Coalitional.ShapleyMarginal} and \leanmod{GameTheoryLib.Coalitional.ShapleyConsistency}, and its link to exact potential games in
+\leanmod{GameTheoryLib.Coalitional.ShapleyMarginal} and \leanmod{GameTheoryLib.Coalitional.ShapleyConsistency}, its use as a power index in
+\leanmod{GameTheoryLib.Coalitional.VotingGame}, and its link to exact potential games in
 \leanmod{GameTheoryLib.Coalitional.PotentialGames}. Convex games are in
 \leanmod{GameTheoryLib.Coalitional.MarginalVector} and \leanmod{GameTheoryLib.Coalitional.Convex}, and
 balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}, with their covers in
@@ -2026,4 +2027,89 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   the best of these coalitions that it contains. The sum of the five inequalities for the core is $3x(N) \ge 33$, so all are equations. The only core payoff is
   $(0, 1, 2, 7, 1)$. Now let $\{0, 1, 3, 4\}$ and $N$ be worth $12$. In the same way, the only core payoff is $(3, 0, 0, 6, 3)$. Player $1$ gets less, although only coalitions with
   this player are worth more.
+\end{proof}
+
+\section{Voting games and power}
+
+\begin{definition}[Voting games]
+  \label{def:voting-game}
+  \lean{GameTheoryLib.CoalitionalGame.IsVotingGame, GameTheoryLib.CoalitionalGame.HasVeto, GameTheoryLib.CoalitionalGame.IsPivot, GameTheoryLib.CoalitionalGame.isVotingGame_unanimityGame}
+  \leanok
+  \uses{def:coalitional-game, def:dividend}
+  In a \emph{voting game}, each coalition is worth $1$ and \emph{wins}, or is worth $0$ and \emph{loses}. Every coalition that contains a winning coalition wins~\cite[Definition~17.2 and \S19.6]{MaschlerSolanZamir2020}. A player
+  has a \emph{veto} if every winning coalition contains this player. If the players enter one after the other, then the \emph{pivot} is the player who turns a losing coalition into a winning one.
+\end{definition}
+
+\begin{proposition}[The core of a voting game]
+  \label{prop:voting-core}
+  \lean{GameTheoryLib.CoalitionalGame.IsVotingGame.mem_core_iff, GameTheoryLib.CoalitionalGame.IsVotingGame.core_nonempty_iff}
+  \leanok
+  \uses{def:voting-game, def:core}
+  Let all players together win. Then the core consists of all $x \ge 0$ with $\sum_i x_i = 1$ and $x_i = 0$ for each player $i$ without a veto. It is not empty if and only if some player has a
+  veto~\cite[Exercise~18.12]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  If $S$ wins without player $i$, then $x(S) \ge 1 = x(N)$, so $x_i = 0$. Conversely, a winning coalition contains all players with a veto.
+\end{proof}
+
+\begin{theorem}[The index of Shapley and Shubik]
+  \label{thm:shapley-shubik-index}
+  \lean{GameTheoryLib.CoalitionalGame.IsVotingGame.marginalVector_eq, GameTheoryLib.CoalitionalGame.IsVotingGame.existsUnique_isPivot, GameTheoryLib.CoalitionalGame.IsVotingGame.shapleyValue_eq_card_isPivot, GameTheoryLib.CoalitionalGame.shapleyValue_eq_sum_erase, GameTheoryLib.CoalitionalGame.IsVotingGame.shapleyValue_eq}
+  \leanok
+  \uses{def:voting-game, def:shapley-value, def:marginal-vector}
+  If all players together win, then each order of the players has exactly one pivot. In every voting game, the Shapley value of player $i$ is the share of the orders in which $i$ is the
+  pivot~\cite[Definition~19.31]{MaschlerSolanZamir2020}. It is the sum of $\frac{|S|!\,(n - |S| - 1)!}{n!}$ over the losing coalitions $S$ for which $S \cup \{i\}$ wins. This power index is due
+  to~\cite{ShapleyShubik1954}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-average}
+  The marginal contribution of a player is $1$ for the pivot and $0$ for the others. The marginal contributions add up to $v(N) = 1$, and the Shapley value is their average.
+\end{proof}
+
+\begin{definition}[The index of Banzhaf]
+  \label{def:banzhaf}
+  \lean{GameTheoryLib.CoalitionalGame.banzhafValue, GameTheoryLib.CoalitionalGame.IsVotingGame.banzhafValue_eq, GameTheoryLib.CoalitionalGame.banzhafValue_add, GameTheoryLib.CoalitionalGame.banzhafValue_unanimityGame}
+  \leanok
+  \uses{def:coalitional-game, def:voting-game, def:dividend}
+  The \emph{index of Banzhaf} of player $i$, without a normalization, is $2^{-(n - 1)} \sum_{S \not\ni i} \bigl( v(S \cup \{i\}) - v(S) \bigr)$~\cite[\S1]{Straffin1994}. In a voting game, it is the share of the
+  coalitions of the others that need player $i$ to win. In the unanimity game of $R$, each member of $R$ has the index $2^{-(|R| - 1)}$.
+\end{definition}
+
+\begin{theorem}[Dubey's theorem]
+  \label{thm:dubey}
+  \lean{GameTheoryLib.CoalitionalGame.maxGame, GameTheoryLib.CoalitionalGame.minGame, GameTheoryLib.CoalitionalGame.HasTransfer, GameTheoryLib.CoalitionalGame.HasTransfer.eq_of_unanimityGame, GameTheoryLib.CoalitionalGame.SatisfiesDubeyAxioms, GameTheoryLib.CoalitionalGame.satisfiesDubeyAxioms_shapleyValue, GameTheoryLib.CoalitionalGame.SatisfiesDubeyAxioms.eq_shapleyValue, GameTheoryLib.CoalitionalGame.HasTransfer.eq_banzhafValue}
+  \leanok
+  \uses{def:voting-game, def:shapley-value, thm:shapley-axioms, def:banzhaf}
+  A rule $\varphi$ for voting games has the \emph{transfer property} if $\varphi(\max(v, w)) + \varphi(\min(v, w)) = \varphi(v) + \varphi(w)$.
+  \begin{enumerate}
+    \item A rule with the transfer property is determined by its values in unanimity games.
+    \item The index of Shapley and Shubik is the only efficient and symmetric rule for voting games that has the transfer property and gives nothing to null players~\cite[\S6]{Winter2002}. This is due to~\cite{Dubey1975}.
+    \item The index of Banzhaf is the only rule with the transfer property that gives $2^{-(|R| - 1)}$ to the members of $R$ in the unanimity game of $R$, and nothing to the others~\cite[Theorem~3.2]{Straffin1994}. This is due
+    to~\cite{DubeyShapley1979}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction on the number of winning coalitions. Let $R$ be a minimal winning coalition of $v$, and let $w$ be the voting game in which $R$ loses, but nothing else changes. Then $v = \max(u_R, w)$ for the unanimity game $u_R$, and fewer
+  coalitions win in $w$ and in $\min(u_R, w)$. Since $\max(v, w) + \min(v, w) = v + w$, additive rules have the transfer property.
+\end{proof}
+
+\begin{proposition}[The Security Council]
+  \label{prop:security-council}
+  \lean{GameTheoryLib.Examples.SecurityCouncil.isVotingGame_council, GameTheoryLib.Examples.SecurityCouncil.shapleyValue_inr, GameTheoryLib.Examples.SecurityCouncil.shapleyValue_inl, GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before, GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after}
+  \leanok
+  \uses{def:voting-game, def:shapley-value}
+  A resolution of the Security Council needs all $5$ permanent members. Before 1965, it also needed $2$ of $6$ other members. By the index of Shapley and Shubik, each permanent member had the power $\frac{76}{385}$, and each other member
+  $\frac{1}{462}$. Since 1965, it needs $4$ of $10$ other members. Now these numbers are $\frac{421}{2145}$ and $\frac{4}{2145}$~\cite[\S19.6.1]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-shubik-index, thm:shapley-axioms}
+  Let $k$ of $r$ other members be necessary. A member without a veto is needed by exactly $\binom{r - 1}{k - 1}$ losing coalitions, and all of them have $5 + k - 1$ members. The power of the permanent members follows from efficiency and symmetry.
 \end{proof}

@@ -145,7 +145,7 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   [ZeroSum](GameTheoryLib/ExtensiveForm/ZeroSum.lean)):
   finite game trees with chance moves and information sets, normal-form
   reduction, behavioral strategies, perfect recall and Kuhn's theorem, backward
-  induction, subgame-perfect equilibria, pure saddle values, and the history-tree
+  induction, subgame-perfect and sequential equilibria, pure saddle values, and the history-tree
   bridge to feedback Nash.
 - **[Information](GameTheoryLib/Information.lean)** (including
   [Teams](GameTheoryLib/Information/Teams.lean),

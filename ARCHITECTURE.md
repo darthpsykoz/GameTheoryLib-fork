@@ -389,6 +389,9 @@ GameTheoryLib/
 │   ├── Behavioral.lean                   behavioral strategies, terminal laws & realization weights
 │   ├── PerfectRecall.lean                own-move records, perfect recall & plans reaching an information set
 │   ├── Kuhn.lean                         realization equivalence & Kuhn's theorem
+│   ├── Visits.lean                       probabilities of nodes & the value of a deviation
+│   ├── Sequential.lean                   beliefs, consistency & sequential equilibria
+│   ├── AgentForm.lean                    the agent form & existence of sequential equilibria
 │   ├── Subgame.lean                      paths, whole information sets, perfect information & pure SPE
 │   ├── BackwardInduction.lean            maximizing plans, continuation payoffs & pure SPE existence
 │   ├── Simultaneous.lean                 shared labels within rounds & subgames after joint actions
@@ -551,6 +554,9 @@ Active module flow:
   ExtensiveForm/Basic ──► ExtensiveForm/PerfectRecall ──► ExtensiveForm/Kuhn
   ExtensiveForm/{NormalForm, PerfectRecall} ──► ExtensiveForm/Subgame
   ExtensiveForm/Subgame ──► ExtensiveForm/{BackwardInduction, Simultaneous}
+  ExtensiveForm/{Behavioral, Subgame} ──► ExtensiveForm/Visits
+  ExtensiveForm/{Kuhn, Visits} ──► ExtensiveForm/Sequential
+  ExtensiveForm/Sequential + NormalForm/Perfect ──► ExtensiveForm/AgentForm
   NormalForm/ZeroSum/SaddlePoint + ExtensiveForm/BackwardInduction ──► ExtensiveForm/ZeroSum/SaddlePoint
   Dynamic/FeedbackNash + ExtensiveForm/Simultaneous ──► ExtensiveForm/FeedbackNash
   MathlibExtras/DiscountedStream + MathlibExtras/TrajectoryMeasure ──► MathlibExtras/DiscountedTrajectory

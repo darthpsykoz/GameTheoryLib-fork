@@ -7,6 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import GameTheoryLib.Population.Contractive
 import GameTheoryLib.Population.Players
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Fin.SuccPred
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Linarith
@@ -31,9 +32,10 @@ equilibrium. In a game with `k + 1` mobiles, a mobile uses a level below `a` wit
 the probability `c 1 ^ (1 / k)`. The mobiles pay for power as much as they gain: the expected payoff
 is zero (`expectedPayoff_eq_zero`).
 
-If two mobiles meet at random, then the game is strictly contractive for all costs
-(`isStrictlyContractive_matching`). So the only equilibrium state is globally evolutionarily stable,
-and the replicator dynamics converge to it (`exists_forall_tendsto`).
+If the mobiles meet at random in a large population, then the game is strictly contractive for all
+costs and all numbers of mobiles (`isStrictlyContractive_population`). So the only equilibrium state
+is globally evolutionarily stable, and the replicator dynamics converge to it
+(`exists_forall_tendsto`).
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §3.5.6 and
 Tables 3.1–3.3. The book has the pure equilibria of two mobiles with at most two levels above zero.
@@ -462,6 +464,142 @@ theorem expectedPayoff_eq_zero [Nontrivial N] (hc : StrictMono c) (hc₀ : c 0 =
 
 end Finite
 
+/-! ### Evolution -/
+
+/-- The share of the levels below the number `i`. -/
+private def cum (x : StdSimplex ℝ (Fin (n + 1))) (i : ℕ) : ℝ :=
+  ∑ b : Fin (n + 1), if b.val < i then x.weights b else 0
+
+private theorem cum_eq_below (x : StdSimplex ℝ (Fin (n + 1))) (a : Fin (n + 1)) :
+    cum x a = below x a := by
+  rw [cum, below, ← Finset.sum_filter]
+  exact Finset.sum_congr (by ext; simp) fun _ _ => rfl
+
+private theorem cum_zero (x : StdSimplex ℝ (Fin (n + 1))) : cum x 0 = 0 := by simp [cum]
+
+private theorem cum_last (x : StdSimplex ℝ (Fin (n + 1))) : cum x (n + 1) = 1 := by
+  simp only [cum, Fin.is_lt, ite_true]
+  exact StdSimplex.total_of_fintype x
+
+private theorem cum_mono (x : StdSimplex ℝ (Fin (n + 1))) : Monotone (cum x) := by
+  refine fun i j h => Finset.sum_le_sum fun b _ => ?_
+  split_ifs with h₁ h₂
+  · rfl
+  · exact absurd (h₁.trans_le h) h₂
+  · exact x.weights_nonneg b
+  · rfl
+
+private theorem cum_succ_sub (x : StdSimplex ℝ (Fin (n + 1))) (a : Fin (n + 1)) :
+    cum x (a + 1) - cum x a = x.weights a := by
+  rw [cum, cum, ← Finset.sum_sub_distrib, Finset.sum_eq_single a]
+  · simp
+  · intro b _ hb
+    have : b.val ≠ a.val := fun h => hb (Fin.ext h)
+    by_cases h : b.val < a.val
+    · simp [h, h.trans (Nat.lt_succ_self _)]
+    · rw [ite_eq_right h, ite_eq_right (by omega), sub_self]
+  · simp
+
+/-- Two sequences `p` and `q` grow from `0` to the same number. If the moves `d` of their difference
+are weighted with the difference of the powers, then the sum is negative. -/
+private theorem sum_mul_pow_sub_neg {p q : ℕ → ℝ} {m : ℕ} (hk : k ≠ 0) (hp : Monotone p)
+    (hq : Monotone q) (hp₀ : p 0 = 0) (hq₀ : q 0 = 0) (hm : p m = q m)
+    (hne : ∃ i ≤ m, p i ≠ q i) :
+    ∑ i ∈ Finset.range m, (p (i + 1) - q (i + 1) - (p i - q i)) * (p i ^ k - q i ^ k) < 0 := by
+  have hp' (i : ℕ) : 0 ≤ p i := hp₀ ▸ hp i.zero_le
+  have hq' (i : ℕ) : 0 ≤ q i := hq₀ ▸ hq i.zero_le
+  -- The slope `h i` of the power between `q i` and `p i` grows with `i`.
+  let h (i : ℕ) : ℝ := ∑ l ∈ Finset.range k, p i ^ l * q i ^ (k - 1 - l)
+  have hh (i : ℕ) : h i * (p i - q i) = p i ^ k - q i ^ k := geom_sum₂_mul _ _ _
+  have hh₀ (i : ℕ) : 0 ≤ h i :=
+    Finset.sum_nonneg fun l _ => mul_nonneg (pow_nonneg (hp' i) _) (pow_nonneg (hq' i) _)
+  have hmono (i : ℕ) : h i ≤ h (i + 1) := Finset.sum_le_sum fun l _ =>
+    mul_le_mul (pow_le_pow_left₀ (hp' i) (hp i.le_succ) _)
+      (pow_le_pow_left₀ (hq' i) (hq i.le_succ) _) (pow_nonneg (hq' i) _) (pow_nonneg (hp' _) _)
+  let T (i : ℕ) : ℝ := h i * (p i - q i) ^ 2 / 2
+  let r (i : ℕ) : ℝ := h i * (p (i + 1) - q (i + 1) - (p i - q i)) ^ 2 / 2 +
+    (h (i + 1) - h i) * (p (i + 1) - q (i + 1)) ^ 2 / 2
+  have hr (i : ℕ) : 0 ≤ r i := by
+    have h₁ := hh₀ i
+    have h₂ := sub_nonneg.2 (hmono i)
+    positivity
+  have hterm (i : ℕ) : (p (i + 1) - q (i + 1) - (p i - q i)) * (p i ^ k - q i ^ k) =
+      T (i + 1) - T i - r i := by
+    rw [← hh]
+    simp only [T, r]
+    ring
+  rw [Finset.sum_congr rfl fun i _ => hterm i, Finset.sum_sub_distrib, Finset.sum_range_sub]
+  have hT₀ : T 0 = 0 := by simp [T, hp₀, hq₀]
+  have hTm : T m = 0 := by simp [T, hm]
+  rw [hT₀, hTm, sub_zero, zero_sub, neg_lt_zero]
+  refine lt_of_le_of_ne (Finset.sum_nonneg fun i _ => hr i) fun h₀ => ?_
+  have hzero := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => hr i).1 h₀.symm
+  obtain ⟨i, him, hi⟩ := hne
+  refine hi ?_
+  -- If the sum were zero, then the sequences would be equal, one number after the other.
+  induction i with
+  | zero => rw [hp₀, hq₀]
+  | succ i ih =>
+    have heq : p i = q i := by
+      by_contra hc
+      exact hc (ih (by omega) hc)
+    have h₁ := hzero i (Finset.mem_range.2 (by omega))
+    have h₂ := hh₀ i
+    have h₃ := sub_nonneg.2 (hmono i)
+    have h₄ : h (i + 1) * (p (i + 1) - q (i + 1)) ^ 2 = 0 := by
+      simp only [r, heq, sub_self, sub_zero] at h₁
+      linarith
+    rcases mul_eq_zero.1 h₄ with h₅ | h₅
+    · -- Then both numbers are zero.
+      have h₆ := (Finset.sum_eq_zero_iff_of_nonneg fun l _ =>
+        mul_nonneg (pow_nonneg (hp' (i + 1)) _) (pow_nonneg (hq' (i + 1)) _)).1 h₅
+      have h₇ := h₆ (k - 1) (Finset.mem_range.2 (by omega))
+      have h₈ := h₆ 0 (Finset.mem_range.2 (by omega))
+      simp only [Nat.sub_self, pow_zero, mul_one, one_mul, Nat.sub_zero] at h₇ h₈
+      rw [eq_zero_of_pow_eq_zero h₇, eq_zero_of_pow_eq_zero h₈]
+    · exact sub_eq_zero.1 (eq_zero_of_pow_eq_zero h₅)
+
+/-- **Each move becomes less attractive after the move.** This holds for any number `k ≥ 1` of other
+mobiles and for all costs. -/
+theorem isStrictlyContractive_population (hk : k ≠ 0) (c : Fin (n + 1) → ℝ) :
+    (population k c).IsStrictlyContractive := by
+  intro x y hxy
+  have h₁ : (population k c).groupPayoff y y - (population k c).groupPayoff x y -
+      ((population k c).groupPayoff y x - (population k c).groupPayoff x x) =
+        ∑ i ∈ Finset.range (n + 1), (cum y (i + 1) - cum x (i + 1) - (cum y i - cum x i)) *
+          (cum y i ^ k - cum x i ^ k) := by
+    rw [← Fin.sum_univ_eq_sum_range (fun i => (cum y (i + 1) - cum x (i + 1) -
+      (cum y i - cum x i)) * (cum y i ^ k - cum x i ^ k))]
+    simp only [PopulationGame.groupPayoff_eq_sum, population, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [← cum_succ_sub y, ← cum_succ_sub x, cum_eq_below, cum_eq_below]
+    ring
+  rw [← sub_neg, h₁]
+  refine sum_mul_pow_sub_neg hk (cum_mono y) (cum_mono x) (cum_zero y) (cum_zero x)
+    ((cum_last y).trans (cum_last x).symm) ?_
+  by_contra! h
+  refine hxy (StdSimplex.weights_inj.1 (Finsupp.ext fun a => ?_))
+  rw [← cum_succ_sub, ← cum_succ_sub, h _ (by omega), h _ (by omega)]
+
+private theorem continuous_payoff (c : Fin (n + 1) → ℝ) (a : Fin (n + 1)) :
+    Continuous fun x => (population k c).payoff x a :=
+  ((continuous_finsetSum _ fun b _ => StdSimplex.continuous_weights_apply ℝ b).pow k).sub
+    continuous_const
+
+/-- **The replicator dynamics find the equilibrium.** Each mobile meets `k ≥ 1` other mobiles at
+random. The only equilibrium state is globally evolutionarily stable, and each path that uses all
+levels at the start converges to it. This holds for all costs. -/
+theorem exists_forall_tendsto (hk : k ≠ 0) (c : Fin (n + 1) → ℝ) :
+    ∃ p, (∀ x, (population k c).IsNashEquilibrium x ↔ x = p) ∧
+      (population k c).IsGloballyEvolutionarilyStable p ∧
+      ∀ x, (population k c).IsReplicatorSolution x → (∀ a, 0 < (x 0).weights a) →
+        Tendsto x atTop (𝓝 p) := by
+  have h := isStrictlyContractive_population hk c
+  obtain ⟨p, hp, hlim⟩ := h.exists_forall_tendsto (continuous_payoff c)
+  obtain ⟨q, _, hq⟩ := h.existsUnique_isNashEquilibrium (continuous_payoff c)
+  exact ⟨p, fun x => ⟨fun hx => (hq x hx).trans (hq p hp).symm, fun hx => hx ▸ hp⟩,
+    h.isGloballyEvolutionarilyStable hp, hlim⟩
+
 /-! ### Two mobiles that meet at random -/
 
 /-- The payoff of the level `a` against the level `b`. -/
@@ -477,73 +615,6 @@ theorem matching_duel (c : Fin (n + 1) → ℝ) :
   rw [← Finset.sum_mul, StdSimplex.total_of_fintype, one_mul, ← Finset.sum_filter]
   congr 1
   exact Finset.sum_congr (by ext; simp) fun _ _ => rfl
-
-private theorem two_mul_sum (d : Fin (n + 1) → ℝ) :
-    2 * ∑ a, d a * ∑ b ∈ Finset.Iio a, d b = (∑ a, d a) ^ 2 - ∑ a, d a ^ 2 := by
-  have h₁ : ∑ a, d a * ∑ b ∈ Finset.Iio a, d b = ∑ a, ∑ b, if b < a then d a * d b else 0 := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Finset.mul_sum, ← Finset.sum_filter]
-    exact Finset.sum_congr (by ext; simp) fun _ _ => rfl
-  have h₂ : ∑ a, ∑ b, (if b < a then d a * d b else 0) =
-      ∑ a, ∑ b, if a < b then d a * d b else 0 := by
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by rw [mul_comm]
-  have h₃ : ∑ a, d a ^ 2 = ∑ a, ∑ b, if a = b then d a * d b else 0 := by
-    simp [sq]
-  rw [two_mul]
-  nth_rw 2 [h₁]
-  rw [h₁, h₂, ← h₂, h₂, sq, Finset.sum_mul_sum, h₃, ← Finset.sum_sub_distrib]
-  nth_rw 1 [← h₂]
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rcases lt_trichotomy a b with h | rfl | h
-  · simp [h, h.not_gt, h.ne]
-  · simp
-  · simp [h, h.not_gt, h.ne']
-
-/-- **Each move becomes less attractive after the move.** This holds for all costs. -/
-theorem isStrictlyContractive_matching (c : Fin (n + 1) → ℝ) :
-    (PopulationGame.matching (duel c)).IsStrictlyContractive := by
-  intro x y hxy
-  rw [matching_duel]
-  let d (a : Fin (n + 1)) : ℝ := y.weights a - x.weights a
-  have hd : ∑ a, d a = 0 := by
-    simp only [d]
-    rw [Finset.sum_sub_distrib, StdSimplex.total_of_fintype, StdSimplex.total_of_fintype, sub_self]
-  have h₁ : (population 1 c).groupPayoff y y - (population 1 c).groupPayoff x y -
-      ((population 1 c).groupPayoff y x - (population 1 c).groupPayoff x x) =
-        ∑ a, d a * ∑ b ∈ Finset.Iio a, d b := by
-    simp only [PopulationGame.groupPayoff_eq_sum, population, ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    simp only [d, below, pow_one, Finset.sum_sub_distrib]
-    ring
-  have h₂ := two_mul_sum d
-  have h₃ : 0 < ∑ a, d a ^ 2 := by
-    by_contra! h
-    refine hxy (StdSimplex.weights_inj.1 (Finsupp.ext fun a => ?_))
-    have h₄ := (Finset.sum_eq_zero_iff_of_nonneg fun a _ => sq_nonneg (d a)).1
-      (h.antisymm (Finset.sum_nonneg fun a _ => sq_nonneg (d a))) a (Finset.mem_univ a)
-    exact (sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h₄)).symm
-  rw [hd] at h₂
-  linarith
-
-/-- **The replicator dynamics find the equilibrium.** Two mobiles meet at random. The only
-equilibrium state is globally evolutionarily stable, and each path that uses all levels at the start
-converges to it. This holds for all costs. -/
-theorem exists_forall_tendsto (c : Fin (n + 1) → ℝ) :
-    ∃ p, (∀ x, (population 1 c).IsNashEquilibrium x ↔ x = p) ∧
-      (population 1 c).IsGloballyEvolutionarilyStable p ∧
-      ∀ x, (population 1 c).IsReplicatorSolution x → (∀ a, 0 < (x 0).weights a) →
-        Tendsto x atTop (𝓝 p) := by
-  have h := isStrictlyContractive_matching c
-  have hG := PopulationGame.continuous_payoff_matching (duel c)
-  rw [← matching_duel]
-  obtain ⟨p, hp, hlim⟩ := h.exists_forall_tendsto hG
-  obtain ⟨q, _, hq⟩ := h.existsUnique_isNashEquilibrium hG
-  exact ⟨p, fun x => ⟨fun hx => (hq x hx).trans (hq p hp).symm, fun hx => hx ▸ hp⟩,
-    h.isGloballyEvolutionarilyStable hp, hlim⟩
 
 end
 

@@ -427,6 +427,18 @@ example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
       simpa only [MathlibExtras.iConvexComb_weights_single] using h₁⟩
   exact h.exists_forall_mapClusterPt StrategicGame.isLipschitzOnStates_payoff_toClassGame hz
 
+-- Two agents want to use the same channel. The average payoff never falls in rounds, and if the states
+-- converge from a start with all channels in use, then the limit is an equilibrium.
+example [Fintype A] [DecidableEq A] {x z : StdSimplex ℝ A} (hx : ∀ a, 0 < x.weights a) :
+    let u : A → A → ℝ := fun a b => if a = b then 1 else 0
+    have hκ : ∀ a b, 0 < 1 + u a b := fun a b => by simp only [u]; split_ifs <;> norm_num
+    let S := (matching u).replicatorStep 1 (add_payoff_matching_pos hκ)
+    (matching u).groupPayoff x x ≤ (matching u).groupPayoff (S x) (S x) ∧
+      (Tendsto (fun t => S^[t] x) atTop (𝓝 z) → (matching u).IsNashEquilibrium z) := by
+  intro u hκ S
+  exact ⟨groupPayoff_le_replicatorStep hκ (fun a b => by simp only [u, eq_comm]) x,
+    isNashEquilibrium_of_tendsto_iterate _ (continuous_payoff_matching u) hx⟩
+
 -- One group chooses between actions, and more users make an action worse. Then the target projection
 -- dynamics converge to the only equilibrium.
 example {B : Type*} [Fintype B] [Nonempty B] (r : B → ℝ) {y : ℝ → Unit → StdSimplex ℝ B}

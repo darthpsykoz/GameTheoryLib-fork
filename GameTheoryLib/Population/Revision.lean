@@ -246,7 +246,9 @@ theorem hasPositiveCorrelation_imitationRule : G.HasPositiveCorrelation G.imitat
 
 /-! ### Excess payoffs -/
 
-private theorem drift_excessPayoffRule (x : StdSimplex ℝ A) (a : A) :
+/-- The drift of the excess payoff rule. The first part is the inflow from all agents, and the
+second part is the outflow. -/
+theorem drift_excessPayoffRule (x : StdSimplex ℝ A) (a : A) :
     drift G.excessPayoffRule x a = max 0 (G.payoff x a - G.groupPayoff x x) -
       x.weights a * ∑ b, max 0 (G.payoff x b - G.groupPayoff x x) := by
   simp only [drift, excessPayoffRule, ← Finset.sum_mul, x.total_of_fintype, one_mul]

@@ -91,6 +91,7 @@ GameTheoryLib/
 │   ├── GibbsLaw.lean                     laws with exponential weights & their limits
 │   ├── GlobalSolution.lean               global solutions of bounded Lipschitz differential equations
 │   ├── GrowthRate.lean                   functions with a growth rate, relative entropy
+│   ├── GrowthTransform.lean              a quadratic form grows with its weights (Phase 9Y)
 │   ├── Helmholtz.lean                    three-term complexes and finite simple graph flows
 │   ├── Hoeffding.lean                    exponential moment bounds for real simplex averages
 │   ├── InjectiveChoice.lean              different elements from large sets
@@ -653,6 +654,8 @@ GameTheoryLib/
 │   ├── Revision.lean                     rules for changing the action & their mixtures (Phase 9G)
 │   ├── RevisionExistence.lean            paths of these rules exist for all times (Phase 9G)
 │   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
+│   ├── RoundPlay.lean                    fictitious play in rounds (Phase 9V)
+│   ├── Rounds.lean                       replicator dynamics in rounds (Phase 9Y)
 │   ├── Stability.lean                    evolutionary stability & contractive games
 │   ├── TargetProjection.lean             move to the nearest law, projection gap (Phase 9W)
 │   ├── TimeAverage.lean                  averages over time, permanent dynamics (Phase 9F)
@@ -1002,6 +1005,7 @@ Active module flow:
   MathlibExtras/{SimplexFlow, SimplexTopology} ──► MathlibExtras/SimplexFlowStart
   MathlibExtras/SimplexFlow + Population/Revision ──► Population/RevisionExistence
   Population/Revision ──► Population/LongRun
+  MathlibExtras/GrowthTransform + Population/Revision ──► Population/Rounds
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
   Population/Potential ──► Population/Tolls ──► Population/PriceOfAnarchy

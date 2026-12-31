@@ -13,4 +13,4 @@ Follow `[Lin94]`, §4.1, Theorems 4.1 and 4.2 and Corollary 4.1 (pages 1375–13
 
 The example "tribes" in [8AF](8AF.md) shows that the order $\log n/n$ is the best possible one.
 
-Not covered: votes with more than two options for each player (Theorem 4.3), and games in which the players vote one after the other (§4.3).
+Not covered: votes with more than two options for each player (Theorem 4.3). Games in which the players act one after the other (§4.3) are in [8AG](8AG.md).

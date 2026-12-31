@@ -770,6 +770,27 @@ example {β : ℕ → ℝ}
 
 end Weights
 
+section CoinFlipping
+
+open GameTheoryLib.Coalitional
+
+-- Two players flip one coin each, and the answer is yes if both coins show heads. Player 0 can
+-- change the probability of yes from `1 / 4` to `1 / 2`.
+private def twoCoins : CoinGame (Fin 2) :=
+  .node 0 (.node 1 (.leaf true) (.leaf false)) (.leaf false)
+
+example : twoCoins.best ∅ true = 1 / 4 ∧ twoCoins.best {0} true = 1 / 2 := by
+  constructor <;> norm_num [twoCoins, CoinGame.best]
+
+-- For two complementary groups, the product of the best probabilities is at least `p`.
+example {N : Type*} [Fintype N] [DecidableEq N] (S : Finset N) (G : CoinGame N) :
+    G.best ∅ true ≤ G.best S true * G.best Sᶜ true := by
+  have h := CoinGame.pow_le_prod_best (fun b : Bool => if b then S else Sᶜ) one_ne_zero
+    (fun i => by by_cases hi : i ∈ S <;> simp [Finset.card_filter, hi]) true G
+  simpa using h
+
+end CoinFlipping
+
 section Influence
 
 open GameTheoryLib.Coalitional

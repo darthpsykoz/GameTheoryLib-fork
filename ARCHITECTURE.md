@@ -637,6 +637,7 @@ GameTheoryLib/
 │   ├── InfluenceBound.lean               not all influences are small (Hart, Phase 8AD)
 │   ├── InfluenceLogBound.lean            some influence is of the order log n / n (Phase 8AE)
 │   ├── Tribes.lean                       a rule for which all influences have this order (Phase 8AF)
+│   ├── CoinFlipping.lean                 groups that change the result of a coin-flipping game (Phase 8AG)
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
@@ -1009,6 +1010,7 @@ Active module flow:
   Coalitional/VotingGame ──► Coalitional/Influence ──► Coalitional/InfluenceBound
   MathlibExtras/CubeVariance + Coalitional/InfluenceBound ──► Coalitional/InfluenceLogBound
   Coalitional/Influence ──► Coalitional/Tribes
+  Coalitional/CoinFlipping                 (only uses Mathlib)
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley

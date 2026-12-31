@@ -727,7 +727,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8T)
+-- Phase 8 · Coalitional games (8A–8U)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -829,6 +829,16 @@ run_cmd do
 #print axioms GameTheoryLib.CoalitionalGame.IsStrongVotingGame.isRepresentation_of_mem_nucleolus
 #print axioms GameTheoryLib.CoalitionalGame.IsStrongVotingGame.mem_nucleolus_of_isHomogeneous
 #print axioms GameTheoryLib.CoalitionalGame.IsStrongVotingGame.isHomogeneous_of_mem_nucleolus
+#print axioms GameTheoryLib.CoalitionalGame.shapleyValue_dual
+#print axioms GameTheoryLib.CoalitionalGame.mem_core_dual_iff
+#print axioms GameTheoryLib.CoalitionalGame.shapleyValue_costGame
+#print axioms GameTheoryLib.CoalitionalGame.sum_shapleyValue_costGame_le
+#print axioms GameTheoryLib.CoalitionalGame.shapleyValue_costGame_road
+#print axioms GameTheoryLib.CoalitionalGame.isLeast_costGame_road
+#print axioms GameTheoryLib.CoalitionalGame.isGreatest_saving
+#print axioms GameTheoryLib.CoalitionalGame.isConvex_sequencingGame
+#print axioms GameTheoryLib.CoalitionalGame.shapleyValue_sequencingGame
+#print axioms GameTheoryLib.CoalitionalGame.equalGainSplit_mem_core
 #print axioms GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover
 #print axioms GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le
 #print axioms GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff
@@ -1356,6 +1366,10 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CoreAxioms.without_weaklyConsistent
 #print axioms GameTheoryLib.Examples.Windfall.not_isCoalitionallyMonotone
 #print axioms GameTheoryLib.Examples.Parliament.nucleolus_six
+#print axioms GameTheoryLib.Examples.Queue.worth_eq
+#print axioms GameTheoryLib.Examples.Queue.shapleyValue_eq
+#print axioms GameTheoryLib.Examples.Runway.shapleyValue_eq
+#print axioms GameTheoryLib.Examples.Runway.core_shared_eq_empty_and_dual_nonempty
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq

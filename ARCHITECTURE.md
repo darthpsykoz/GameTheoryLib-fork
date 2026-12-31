@@ -491,6 +491,9 @@ GameTheoryLib/
 │   ├── ShapleyValue.lean                 values of a game & its subgames, efficiency
 │   ├── SpanningTree.lean                 sharing the cost of a network
 │   ├── TotallyBalanced.lean              cores of all subgames & minima of additive games
+│   ├── Dual.lean                         dual games & the core of a cost game
+│   ├── CostSharing.lean                  sharing the cost of runways, roads & other facilities
+│   ├── Sequencing.lean                   savings of customers who change places in a queue
 │   ├── VotingGame.lean                   winning coalitions, vetoes & power indices
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
@@ -745,6 +748,7 @@ Active module flow:
   MathlibExtras/SortedValues + Coalitional/MarginalVector ──► Coalitional/Nucleolus
   MathlibExtras/LinearProgramming + Coalitional/{Balanced, Nucleolus} ──► Coalitional/Kohlberg ──► Coalitional/Bankruptcy
   Coalitional/{Kohlberg, LeastCore, VotingGame} ──► Coalitional/WeightedMajority
+  Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   Coalitional/Convex ──► Coalitional/CoalitionStructure
   Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet
   Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms

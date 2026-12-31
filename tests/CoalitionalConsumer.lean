@@ -656,3 +656,24 @@ example {G : CoalitionalGame N ℝ} (hG : G.IsStrongVotingGame) {p q : ℝ} {x y
     (hG.mem_nucleolus_of_isHomogeneous hy hy' (fun i hi => (hn i hi).2) hy₁)
 
 end WeightedMajority
+
+section CostsAndSavings
+
+open CoalitionalGame
+
+variable {N : Type*} [Fintype N]
+
+-- If everybody uses all parts, then all pay the same.
+example {E : Type*} [Fintype E] [DecidableEq N] (cost : E → ℝ) (i : N) :
+    (costGame cost fun _ => Finset.univ).shapleyValue i = (∑ e, cost e) / Fintype.card N := by
+  simp [shapleyValue_costGame, Finset.sum_div]
+
+-- If the queue is already sorted by loss divided by time, then nobody can save anything.
+example [LinearOrder N] [LocallyFiniteOrder N] {time loss : N → ℝ}
+    (h : ∀ i j, i < j → loss j * time i ≤ loss i * time j) : sequencingGame time loss = 0 := by
+  ext S
+  rw [sequencingGame_worth, worth_zero]
+  refine Finset.sum_eq_zero fun q hq => max_eq_left (sub_nonpos.2 (h _ _ ?_))
+  exact (Finset.mem_filter.1 hq).2.1
+
+end CostsAndSavings

@@ -7,6 +7,7 @@ public import GameTheoryLib.Repeated.Learning.FictitiousPlayTwoPlayer
 public import GameTheoryLib.Repeated.Learning.Potential
 public import GameTheoryLib.Repeated.Learning.Reinforcement
 public import GameTheoryLib.Repeated.Learning.SharingGame
+public import GameTheoryLib.Repeated.Learning.SmallSteps
 
 /-!
 # Convergence of learning in games
@@ -14,5 +15,5 @@ public import GameTheoryLib.Repeated.Learning.SharingGame
 Dual averaging approaches variationally stable sets and the equilibria of concave potential games.
 Fictitious play has approximate equilibrium beliefs in finite potential games. Two players who share
 an amount learn one of two efficient agreements. Players who only know their own payoffs settle at a
-profile in which nobody is disappointed.
+profile in which nobody is disappointed. Small steps follow the replicator dynamics for a while.
 -/

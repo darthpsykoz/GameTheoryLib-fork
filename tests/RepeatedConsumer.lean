@@ -696,6 +696,16 @@ example {u : (N → Bool) → N → ℝ} {M : N → ℝ} (h : ∀ a i, M i < u a
     CanSettle (A := fun _ => Bool) (goal u M) :=
   canSettle_of_low fun i => ⟨true, fun a _ => h a i⟩
 
+-- Cross learning with small steps stays close to the replicator dynamics, for each first strategy.
+example {G : StrategicGame N ℝ} [∀ i, Finite (G.strategy i)]
+    (hG : ∀ a i, G.payoff a i ∈ Set.Icc (0 : ℝ) 1) (x : G.mixedExtension.Profile) :
+    ∃ y, G.IsReplicatorPath y ∧ y 0 = x ∧ ∃ C : ℝ, ∀ l ∈ Set.Ioc (0 : ℝ) 1, ∀ t : ℕ, l * t ≤ 1 →
+      ∀ i c, (crossLaw G l x t).iConvexComb
+        (fun z => ((z i).weights c - (y (l * t) i).weights c) ^ 2) ≤ C * l := by
+  obtain ⟨y, hy, rfl⟩ := StrategicGame.exists_isReplicatorPath x
+  obtain ⟨C, hC⟩ := exists_sq_le_mul hG 1
+  exact ⟨y, hy, rfl, C, fun l hl => hC l hl y hy⟩
+
 end Reinforcement
 
 section Discounted

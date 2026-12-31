@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AR | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1785,7 +1785,7 @@ but $(1,1)$ achieves $0$.
 
 ## 5 Stochastic and repeated games
 
-Subphases 5A–5C, 5F–5H, 5K, 5M, 5AF and 5AG belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
+Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AH belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
@@ -2527,6 +2527,27 @@ disappointed player moves towards the other action.
 equilibrium. If they are content with less, then they can also end with the high power.
 
 **Plan and reading.** [Implementation plan](plans/5AG.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[LT11]` §6.4 with the
+[errata](plans/LT11-errata.md#cross-learning).
+
+### 5AH Small steps in cross learning
+
+In cross learning, let each step be multiplied by a small number $l$. This phase compares the rule with the replicator dynamics of the game, in which the share
+of an action grows if its payoff is larger than the average.
+
+- [x] **[Replicator dynamics](GameTheoryLib/NormalForm/Replicator.lean).** For each finite game and each start, there is a path for all times
+  (`StrategicGame.exists_isReplicatorPath`).
+- [x] **[One round](GameTheoryLib/Repeated/Learning/SmallSteps.lean).** On average, one round moves the strategies by $l$ times the replicator dynamics
+  (`Reinforcement.iConvexComb_revise_cross`).
+- [x] **[A fixed time](GameTheoryLib/Repeated/Learning/SmallSteps.lean).** For the first $T/l$ rounds, the strategies stay close to the replicator dynamics.
+  The mean square of the distance is at most a constant times $l$ (`Reinforcement.exists_sq_le_mul`).
+- [x] **[Actions that are always better](GameTheoryLib/Repeated/Learning/SmallSteps.lean).** The player learns such an action, and the probability of a mistake
+  goes to zero exponentially with $1/l$ (`Reinforcement.exists_lt_le_of_dominant`). If each player has such an action, then the players learn the equilibrium
+  (`Reinforcement.exists_not_close_le_of_dominant`).
+
+**Example.** The two [radio links](GameTheoryLib/Examples/Repeated/SmallStepLinks.lean) from 5AG now learn the high power, with a probability of more than 99 percent. It
+is the equilibrium, but the low power is better for both.
+
+**Plan and reading.** [Implementation plan](plans/5AH.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[LT11]` §§6.4.2–6.4.3 with the
 [errata](plans/LT11-errata.md#cross-learning).
 
 ## 6 Extensive-form games

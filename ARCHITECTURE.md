@@ -86,6 +86,7 @@ GameTheoryLib/
 │   ├── FrozenChain.lean                  slowly changing chains and chains with fixed transitions
 │   ├── GenericMatrix.lean                Haar-null singular sets in linear matrix families
 │   ├── GenericProducts.lean              almost all matrices agree with products only on few places
+│   ├── GibbsLaw.lean                     laws with exponential weights & their limits
 │   ├── GlobalSolution.lean               global solutions of bounded Lipschitz differential equations
 │   ├── Helmholtz.lean                    three-term complexes and finite simple graph flows
 │   ├── Hoeffding.lean                    exponential moment bounds for real simplex averages
@@ -102,6 +103,7 @@ GameTheoryLib/
 │   ├── MaxFlow.lean                      maximal flows & minimal cuts
 │   ├── MetricProjection.lean             Hilbert metric projection & nonexpansiveness
 │   ├── MirrorMap.lean                    mirror maps, Fenchel coupling & products of regularizers
+│   ├── MixingChain.lean                  finite Markov chains that forget the start
 │   ├── Mixture.lean                      mixtures of two laws as paths in the simplex
 │   ├── MonotoneVI.lean                   Minty's lemma & monotone existence on compact sets
 │   ├── MultiAffine.lean                  first-order expansion of averages over players
@@ -191,6 +193,7 @@ GameTheoryLib/
 │   │   ├── Ordinal.lean                    weak improvement cycles & existence of ordinal potentials
 │   │   ├── BestResponse.lean               best-response & pseudo-potentials, best-response play
 │   │   ├── BestResponsePlay.lean           best replies in turns with a continuous potential
+│   │   ├── LogitPlay.lean                  players who sometimes make mistakes (Phase 2AO)
 │   │   ├── Congestion.lean                 unweighted congestion games & Rosenthal's potential
 │   │   ├── AffineCongestion.lean           social cost & equilibrium bounds for affine congestion games
 │   │   ├── Concave.lean                    compact existence, Nash = maximizer for concave potentials
@@ -668,6 +671,7 @@ Active module flow:
   MathlibExtras/{DiscountedChain, StationaryLaw} ──► MathlibExtras/AbsorbingChain
   MathlibExtras/AbsorbingChain + NormalForm/Potential/BestResponse ──► NormalForm/WeaklyAcyclic
   NormalForm/Potential/BestResponse ──► NormalForm/Potential/BestResponsePlay
+  MathlibExtras/{GibbsLaw, MixingChain} + NormalForm/Potential/Basic ──► NormalForm/Potential/LogitPlay
   NormalForm/Improvement ──► NormalForm/Satisfaction
   NormalForm/TwoPlayer ──► NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/Timeliness
   NormalForm/{Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
@@ -904,7 +908,7 @@ Active module flow:
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
   Population/Potential ──► Population/Tolls ──► Population/PriceOfAnarchy
-  MathlibExtras/Brouwer + Population/RevisionExistence ──► Population/Logit
+  MathlibExtras/{Brouwer, GibbsLaw} + Population/RevisionExistence ──► Population/Logit
   Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles

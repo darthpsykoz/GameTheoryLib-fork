@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.MathlibExtras.GibbsLaw
 public import GameTheoryLib.Population.Revision
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -51,27 +52,21 @@ private theorem total_pos [Nonempty A] (η : ℝ) (u : A → ℝ) : 0 < total η
   Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
 
 /-- The logit choice for the payoffs `u` and the noise `η`. -/
-noncomputable def logit [Nonempty A] (η : ℝ) (u : A → ℝ) : StdSimplex ℝ A where
-  weights := Finsupp.equivFunOnFinite.symm fun a => Real.exp (u a / η) / total η u
-  nonneg a := div_nonneg (Real.exp_pos _).le (total_pos η u).le
-  total := by
-    rw [Finsupp.sum_fintype _ _ fun _ => rfl]
-    change ∑ a, Real.exp (u a / η) / total η u = 1
-    rw [← Finset.sum_div]
-    exact div_self (total_pos η u).ne'
+noncomputable def logit [Nonempty A] (η : ℝ) (u : A → ℝ) : StdSimplex ℝ A :=
+  gibbs η u
 
 /-- The probabilities of the logit choice.
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), equation
 (6.30). -/
 theorem logit_weights [Nonempty A] (η : ℝ) (u : A → ℝ) (a : A) :
-    (logit η u).weights a = Real.exp (u a / η) / ∑ b, Real.exp (u b / η) := by
-  rfl
+    (logit η u).weights a = Real.exp (u a / η) / ∑ b, Real.exp (u b / η) :=
+  gibbs_weights η u a
 
 /-- All actions have a positive probability in the logit choice. -/
 theorem logit_weights_pos [Nonempty A] (η : ℝ) (u : A → ℝ) (a : A) :
-    0 < (logit η u).weights a := by
-  exact div_pos (Real.exp_pos _) (total_pos η u)
+    0 < (logit η u).weights a :=
+  gibbs_weights_pos η u a
 
 /-- The payoffs are, up to a constant, `η` times the logarithms of the probabilities. -/
 theorem logit_payoff_eq [Nonempty A] (hη : η ≠ 0) (u : A → ℝ) (a : A) :
@@ -188,6 +183,7 @@ theorem continuous_logitRule [Nonempty A] (hG : ∀ a, Continuous fun x => G.pay
     Continuous fun x => G.logitRule η x b a := by
   have h (a : A) : Continuous fun x => Real.exp (G.payoff x a / η) :=
     Real.continuous_exp.comp ((hG a).div_const η)
+  simp only [logitRule, logit_weights]
   exact (h a).div (continuous_finsetSum _ fun b _ => h b) fun x => (total_pos η (G.payoff x)).ne'
 
 /-- **Existence.** If the payoffs are continuous, then the logit rule has a rest point. -/
@@ -269,6 +265,7 @@ private theorem exp_mul_logit_le [Nonempty A] {u v : A → ℝ} {d : ℝ}
     refine Finset.sum_le_sum fun b _ => ?_
     rw [← Real.exp_add]
     exact Real.exp_le_exp.2 (by linarith [(abs_le.1 (h b)).1])
+  rw [logit_weights, logit_weights]
   change Real.exp (u a / η) / total η u ≤ Real.exp (2 * d) * (Real.exp (v a / η) / total η v)
   have hu := total_pos η u
   have hv := total_pos η v

@@ -224,3 +224,20 @@ example {w : N → ℝ} (h : ∃ U, G.mixedExtension.IsWeightedPotential w U) :
   StrategicGame.exists_isWeightedPotential_mixedExtension_iff.mp h
 
 end MixedPotential
+
+section LogitPlay
+
+open Convexity StrategicGame
+
+-- If all players get the same payoff, then the best profile is an equilibrium, and the law of the play
+-- with mistakes has a limit.
+example {N : Type*} [DecidableEq N] [Fintype N] {G : StrategicGame N ℝ}
+    [∀ i, Fintype (G.strategy i)] [∀ i, Nonempty (G.strategy i)] {f : G.Profile → ℝ}
+    (hf : ∀ σ i, G.payoff σ i = f σ) {σ : G.Profile} (hσ : ∀ τ, f τ ≤ f σ) {m : StdSimplex ℝ N}
+    (hm : ∀ i, 0 < m.weights i) (p : StdSimplex ℝ G.Profile) (τ : G.Profile) :
+    G.IsNashEquilibrium σ ∧ Filter.Tendsto (fun n => (G.logitLaw 1 m p n).weights τ) Filter.atTop
+      (nhds ((gibbs 1 f).weights τ)) := by
+  have h : G.IsExactPotential f := fun σ i a => by rw [hf, hf]
+  exact ⟨h.isNashEquilibrium_of_forall_le hσ, h.tendsto_logitLaw 1 hm p τ⟩
+
+end LogitPlay

@@ -496,7 +496,7 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \label{def:logit-rule}
   \lean{GameTheoryLib.PopulationGame.logit, GameTheoryLib.PopulationGame.logit_weights, GameTheoryLib.PopulationGame.logitRule, GameTheoryLib.PopulationGame.drift_logitRule, GameTheoryLib.PopulationGame.drift_logitRule_eq_zero_iff}
   \leanok
-  \uses{def:revision-rule}
+  \uses{def:revision-rule, def:gibbs-law}
   Let there be finitely many actions, and at least one. For the noise $\eta > 0$, the \emph{logit choice} in the state $x$ is
   \[ L_a(x) = \frac{e^{F_a(x) / \eta}}{\sum_b e^{F_b(x) / \eta}}. \]
   In the \emph{logit rule}, agents switch to the action $a$ at the rate $L_a(x)$~\cite[equation (6.30)]{LasaulceTembine2011}. The drift is $L(x) - x$. So $x$ is a rest point if and only if $L(x) = x$.

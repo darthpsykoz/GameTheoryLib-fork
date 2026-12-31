@@ -508,6 +508,21 @@ example : ∃ S, electionWinners S = {Candidate.x} ∧ ∀ i, IsHigh (value i) (
 
 end HonestBallots
 
+section HuntTogether
+
+open HuntTogether Convexity
+
+-- Three players prefer a stag with the value 2 to a hare with the value 1. But if they make few
+-- mistakes, then after a long time all of them hunt hares with a probability of more than 1 / 2.
+example {m : StdSimplex ℝ (Fin 3)} (hm : ∀ i, 0 < m.weights i) : ∃ η > 0,
+    ∀ p, ∀ᶠ n in Filter.atTop,
+      1 / 2 < ((game (Fin 3) 2 1).logitLaw η m p n).weights (all (Fin 3) 2 1 false) := by
+  obtain ⟨η₀, hη₀, h⟩ := exists_eventually_hare (v := 2) one_pos (by norm_num) hm one_half_pos
+  exact ⟨η₀ / 2, half_pos hη₀, fun p => by
+    simpa only [sub_half] using h _ (half_pos hη₀) (half_lt_self hη₀) p⟩
+
+end HuntTogether
+
 section InfiniteLine
 
 -- Neighbours who prefer to agree have an exact potential, although it is not the sum over all pairs.

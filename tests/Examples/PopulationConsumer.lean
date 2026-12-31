@@ -346,6 +346,27 @@ example (K : ℝ) : ¬ RootPayoffs.game.IsLipschitz K := fun h =>
 
 end RootPayoffs
 
+section SeedDispersal
+
+-- If half of the seeds in the wind survive, then two thirds of all seeds should fly away.
+example : ∃ ε₀ > 0, ∀ q ∈ Set.Icc (0 : ℝ) 1, q ≠ 2 / 3 → ∀ ε ∈ Set.Ioo 0 ε₀,
+    (SeedDispersal.game (1 / 2)).payoff q (2 / 3) q ε <
+      (SeedDispersal.game (1 / 2)).payoff (2 / 3) (2 / 3) q ε := by
+  have h := SeedDispersal.hasUniformInvasionBarrier (s := 1 / 2) (by norm_num) (by norm_num)
+  rwa [show SeedDispersal.fraction (1 / 2) = 2 / 3 by norm_num [SeedDispersal.fraction]] at h
+
+end SeedDispersal
+
+section ShareMatters
+
+-- A strict equilibrium is evolutionarily stable, but it can lack a uniform invasion barrier.
+example : ∃ (G : FieldGame ℝ) (p : ℝ),
+    G.IsEvolutionarilyStable p ∧ ¬ G.HasUniformInvasionBarrier p :=
+  ⟨_, _, ShareMatters.isStrictEquilibrium_zero.isEvolutionarilyStable,
+    ShareMatters.not_hasUniformInvasionBarrier⟩
+
+end ShareMatters
+
 section StableWithoutBarrier
 
 -- A state can attract all paths that use all actions without being evolutionarily stable.

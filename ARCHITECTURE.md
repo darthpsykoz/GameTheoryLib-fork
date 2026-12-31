@@ -650,6 +650,7 @@ GameTheoryLib/
 │   ├── PlayersFictitiousPlay.lean        fictitious play in finite games (Phase 9Q)
 │   ├── PlayersLogit.lean                 the logit dynamics in finite games (Phase 9R)
 │   ├── PlayersPotential.lean             learning in finite potential games (Phase 9P)
+│   ├── PlayingTheField.lean              competition with the whole population (Phase 9AB)
 │   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
 │   ├── PriceOfAnarchy.lean               the total payoff at an equilibrium of a load game (Phase 9K)
 │   ├── RegularRefinements.lean           regular stable states are proper & strictly perfect (Phase 9Z)
@@ -1048,6 +1049,7 @@ Active module flow:
   NormalForm/{Proper, StrictlyPerfect} + Population/{Essential, NormalForm}
       ──► Population/RegularRefinements
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles
+  Population/PlayingTheField               (only uses Mathlib)
 ```
 
 Four choices keep the pillar and module graphs acyclic and low-coupling as the

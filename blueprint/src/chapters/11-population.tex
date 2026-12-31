@@ -12,6 +12,7 @@ and \leanmod{GameTheoryLib.Population.Stability} contains the notions of stabili
 \leanmod{GameTheoryLib.Population.Replicator}, \leanmod{GameTheoryLib.Population.Existence},
 \leanmod{GameTheoryLib.Population.Dominance} and \leanmod{GameTheoryLib.Population.Convergence}.
 Agents with mixed strategies are in \leanmod{GameTheoryLib.Population.MixedTypes}.
+Competition with the whole population is in \leanmod{GameTheoryLib.Population.PlayingTheField}.
 Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of the payoffs are in
 \leanmod{GameTheoryLib.Population.Essential} and \leanmod{GameTheoryLib.Population.RegularRefinements}, and conflicts with roles are in
 \leanmod{GameTheoryLib.Population.Roles}.
@@ -1598,4 +1599,44 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   \leanok
   \uses{thm:replicator-convergence, thm:haigh-test}
   The shares $y_a = d_a x_a / \sum_b d_b x_b$ follow the replicator dynamics for $u$, multiplied by the number $\sum_b d_b x_b > 0$. This is a population game in which the same states are globally evolutionarily stable. Use Theorem~\ref{thm:replicator-convergence} for $y$. In the second part, $d = (1, 1, 3)$, and $u$ is the game of rock, paper, scissors, where a win is worth $2$ and a loss costs $1$. There, the state with equal shares is globally evolutionarily stable. The vector $z = (0, 1, -1)$ shows that $p$ does not pass Haigh's test.
+\end{proof}
+
+\section{Competition with the whole population}
+
+\begin{definition}[Field game]
+  \label{def:field-game}
+  \lean{GameTheoryLib.FieldGame, GameTheoryLib.FieldGame.IsStrictEquilibrium, GameTheoryLib.FieldGame.IsEvolutionarilyStable, GameTheoryLib.FieldGame.HasUniformInvasionBarrier}
+  \leanok
+  In a \emph{field game}, each agent competes with the whole population. The number $E(r; p, q, \varepsilon)$ is the payoff of the strategy $r$ if the share $1 - \varepsilon$ of the population uses $p$ and the share $\varepsilon$ uses $q$. A \emph{strict equilibrium} $p$ satisfies $E(q; p, p, 0) < E(p; p, p, 0)$ for all $q \ne p$. A \emph{uniform invasion barrier} is a number $\varepsilon_0 > 0$ such that $E(q; p, q, \varepsilon) < E(p; p, q, \varepsilon)$ for all $q \ne p$ and $0 < \varepsilon < \varepsilon_0$~\cite[Definitions~2--4]{HammersteinSelten1994}.
+\end{definition}
+
+\begin{theorem}[Strict equilibria with a uniform invasion barrier]
+  \label{thm:field-barrier}
+  \lean{GameTheoryLib.FieldGame.IsStrictEquilibrium.isEvolutionarilyStable, GameTheoryLib.FieldGame.HasUniformInvasionBarrier.isEvolutionarilyStable, GameTheoryLib.FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier, GameTheoryLib.Examples.ShareMatters.isStrictEquilibrium_zero, GameTheoryLib.Examples.ShareMatters.payoff_zero, GameTheoryLib.Examples.ShareMatters.contDiff_payoff, GameTheoryLib.Examples.ShareMatters.deriv_deriv_payoff_neg, GameTheoryLib.Examples.ShareMatters.not_hasUniformInvasionBarrier}
+  \leanok
+  \uses{def:field-game}
+  Let $p$ be a strict equilibrium, and let the set of strategies be convex. Let $R$ be a compact set of strategies without $p$, such that each strategy is on a line between $p$ and a point of $R$. Let $E(r; p, q, 0)$ not depend on $q$, and let $E(r; p, p, \varepsilon)$ not depend on $\varepsilon$. Let $E(r; p, q, \varepsilon)$ be twice continuously differentiable in $(r, q, \varepsilon)$ at $\varepsilon = 0$. For each $r \in R$, let the first or the second derivative of $t \mapsto E(p + t (r - p); p, p, 0)$ at $t = 0$ be negative. Then $p$ has a uniform invasion barrier~\cite[Result~8]{HammersteinSelten1994}.
+
+  The condition on $E(r; p, p, \varepsilon)$ is necessary: for $E = \varepsilon r - r^2$ on $[-1, 1]$ and $p = 0$, all other conditions hold, but there is no uniform invasion barrier.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $q_t = p + t (r - p)$, and let $D(t, r, \varepsilon)$ be the payoff of $p$ minus the payoff of $q_t$, if the share $\varepsilon$ uses $q_t$. By compactness, it is enough to find a neighborhood of each point $(t, r, 0)$ in which $D > 0$ for $t > 0$. If $t > 0$, then use that $D$ is continuous and that $p$ is strict. Now let $t = 0$. The slope of $D$ in $t$ is the slope of $-E(q_t; p, p, \varepsilon)$, so it does not depend on $\varepsilon$ and is not negative. If this slope or its derivative is positive, then $D > 0$ for small $t > 0$.
+
+  In the example, mutants with the strategy $\varepsilon / 2$ earn more than zero.
+\end{proof}
+
+\begin{theorem}[Seeds in the wind]
+  \label{thm:seed-dispersal}
+  \lean{GameTheoryLib.Examples.SeedDispersal.game, GameTheoryLib.Examples.SeedDispersal.fraction, GameTheoryLib.Examples.SeedDispersal.one_half_lt_fraction, GameTheoryLib.Examples.SeedDispersal.fraction_lt_one, GameTheoryLib.Examples.SeedDispersal.isEquilibrium_iff, GameTheoryLib.Examples.SeedDispersal.isStrictEquilibrium, GameTheoryLib.Examples.SeedDispersal.hasUniformInvasionBarrier}
+  \leanok
+  \uses{def:field-game}
+  Each plant owns one place and chooses the fraction $r$ of its seeds that fly away. A seed in the wind survives with the probability $s \in (0, 1)$ and falls down at a random place. One seed grows at each place. Then the only equilibrium is $p = 1 / (2 - s) > \frac{1}{2}$. It is strict and has a uniform invasion barrier~\cite[page~942]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:field-barrier}
+  Let all others use $x$. The gain of a plant that uses $r$ and not $x$ has the sign of $(r - x) (1 - r + s x - x)$. If $x = p$, then this is $-(r - p)^2$. If $x \ne p$, then it is positive for some $r$ close to $x$. If all plants use $p$, then the number of seeds at each place is $1 - p + s p = p$. So the second derivative of the payoff at $p$ in the direction $v$ is $-2 s v^2 / p^2 < 0$. Use Theorem~\ref{thm:field-barrier}.
 \end{proof}

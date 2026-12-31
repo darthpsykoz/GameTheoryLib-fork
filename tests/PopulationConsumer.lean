@@ -499,3 +499,22 @@ example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : Congestio
       (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hη hy hμ
 
 end Players
+
+section PlayingTheField
+
+-- Strategies are numbers from `-1` to `1`, and each agent wants to use the mean of the population,
+-- divided by two. Then mutants cannot enter if all others use zero.
+example : FieldGame.HasUniformInvasionBarrier (V := ℝ)
+    ⟨Set.Icc (-1) 1, fun r p q ε => -(r - ((1 - ε) * p + ε * q) / 2) ^ 2⟩ 0 := by
+  refine FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier ⟨by simp, fun q _ hq => ?_⟩
+    (convex_Icc _ _) (R := {-1, 1}) (Set.toFinite _).isCompact ?_ (by simp) (fun q hq => ?_)
+    (fun r q => by simp) (fun r ε => by simp) (fun r _ q _ => ?_) fun r hr => Or.inr ?_
+  · simpa using pow_pos (abs_pos.2 hq) 2
+  · rintro r (rfl | rfl) <;> norm_num
+  · rcases le_total q 0 with h | h
+    · exact ⟨-1, by simp, -q, ⟨by linarith, by linarith [hq.1]⟩, by simp⟩
+    · exact ⟨1, by simp, q, ⟨h, hq.2⟩, by simp⟩
+  · exact ContDiff.contDiffAt (by fun_prop)
+  · rcases hr with rfl | rfl <;> simp
+
+end PlayingTheField

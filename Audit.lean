@@ -1093,7 +1093,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9I)
+-- Phase 9 · Population games (9A–9B, 9E–9J)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1149,6 +1149,11 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsRevisionPath.logit_eq_of_isPotential
 #print axioms GameTheoryLib.PopulationGame.exists_forall_tendsto_logitRule_loadGame
 #print axioms GameTheoryLib.PopulationGame.IsContractive.exists_forall_tendsto_logitRule
+#print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_loadGame_unique
+#print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_withTolls_iff
+#print axioms GameTheoryLib.PopulationGame.IsNashEquilibrium.withTolls_iff
+#print axioms GameTheoryLib.PopulationGame.exists_tolls_welfare
+#print axioms GameTheoryLib.PopulationGame.exists_toll_neg_and_pos
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_exists
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_ofGames_iff
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_forall_resistsMutants
@@ -1871,6 +1876,12 @@ run_cmd do
 
 -- Headline worked examples · Population
 #print axioms GameTheoryLib.Examples.CancellingRules.not_hasNashStationarity_mixture
+#print axioms GameTheoryLib.Examples.BaseStations.isNashEquilibrium_iff_waterFill
+#print axioms GameTheoryLib.Examples.BaseStations.isNashEquilibrium_iff_formula
+#print axioms GameTheoryLib.Examples.BaseStations.existsUnique_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.BaseStations.welfare_le_of_equal_noise
+#print axioms GameTheoryLib.Examples.BaseStations.isNashEquilibrium_tolls_iff
+#print axioms GameTheoryLib.Examples.BaseStations.welfare_single_lt
 #print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_few_compare

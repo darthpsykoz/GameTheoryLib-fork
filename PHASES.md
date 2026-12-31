@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9I | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9J | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3552,6 +3552,20 @@ a loss costs at most as much as a win is worth. With [two channels](GameTheoryLi
 that are almost an equilibrium: nobody can gain more than $\eta \log 2$.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9i-the-logit-rule). `[LT11]` §6.7.
+
+### 9J Tolls
+
+- [x] **[Tolls lead to any state](GameTheoryLib/Population/Tolls.lean).** Let the payoff of an action fall strictly with its share. For each state, there
+  are tolls that make it the only equilibrium (`PopulationGame.isNashEquilibrium_withTolls_iff`). For continuous payoffs, tolls that are not negative lead
+  to the highest total payoff (`PopulationGame.exists_tolls_welfare`). This total does not count the tolls.
+- [x] **[Negative tolls](GameTheoryLib/Population/Tolls.lean).** Take the difference of the payoffs in the new state and in the old one as the toll. If the
+  two states are different, then some tolls are negative (`PopulationGame.exists_toll_neg_and_pos`).
+
+**Example.** Many users choose one of several [base stations](GameTheoryLib/Examples/Population/BaseStations.lean). At the only equilibrium, the shares fill
+water over the noise (`BaseStations.isNashEquilibrium_iff_waterFill`). If all stations have the same noise, then the total rate is as high as possible.
+With two different stations, it can be too low, and a toll for the better station helps.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9j-tolls). `[LT11]` §8.3.2.
 
 ---
 

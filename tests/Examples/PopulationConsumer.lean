@@ -8,6 +8,24 @@ open scoped Topology
 
 -- Keep sections sorted alphabetically by topic.
 
+section BaseStations
+
+open GameTheoryLib.Examples.BaseStations
+
+-- If all three stations have the same noise, then each one gets a third of the users.
+example {x : Convexity.StdSimplex ℝ (Fin 3)}
+    (hx : (PopulationGame.loadGame (rate (fun _ => 1) 100 2)).IsNashEquilibrium x) (s : Fin 3) :
+    x.weights s = 1 / 3 := by
+  simpa using (isNashEquilibrium_iff_formula (fun _ => one_pos) (by norm_num) (by norm_num)
+    (fun _ => by simp)).1 hx s
+
+-- Without a toll, two stations with different noise do not get the highest total rate.
+example : ∃ y, (PopulationGame.loadGame (rate noise 4 (1 / 2))).welfare (.single 0) <
+    (PopulationGame.loadGame (rate noise 4 (1 / 2))).welfare y :=
+  ⟨equalSplit, welfare_single_lt (by norm_num) (by norm_num)⟩
+
+end BaseStations
+
 section CancellingRules
 
 -- Both rules rest only at the equilibrium, but a population that uses both rests at another state.

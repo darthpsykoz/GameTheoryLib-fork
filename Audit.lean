@@ -957,6 +957,16 @@ run_cmd do
 #print axioms GameTheoryLib.RoundProtocol.ReachesAgreement.lt_rounds
 #print axioms GameTheoryLib.isLeast_rounds
 
+-- Phase 5AV · Goals with private information
+#print axioms GameTheoryLib.BayesianDomain.isIncentiveCompatible_iff
+#print axioms GameTheoryLib.BayesianDomain.Implements.isIncentiveCompatible
+#print axioms GameTheoryLib.BayesianDomain.Implements.isBayesianMonotonic
+#print axioms GameTheoryLib.BayesianDomain.IsBayesianMonotonic.implements_objectionMechanism
+#print axioms GameTheoryLib.BayesianDomain.exists_implements_iff
+#print axioms GameTheoryLib.Examples.ExtraMessage.isIncentiveCompatible_goal
+#print axioms GameTheoryLib.Examples.ExtraMessage.not_implements_direct
+#print axioms GameTheoryLib.Examples.ExtraMessage.implements_rules
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

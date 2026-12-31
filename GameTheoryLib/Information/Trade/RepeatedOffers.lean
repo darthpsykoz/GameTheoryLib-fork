@@ -18,8 +18,9 @@ We only look at simple strategies. A buyer with the value `v` accepts each price
 If no price was accepted so far, then the seller believes that the value is at most `w`. We call `w`
 the state. The next price `price w` depends only on the state.
 
-`IsStationaryEquilibrium` says that both players have a best answer after each history. The buyer
-and the seller compare with all other plans, not only with simple ones.
+`IsStationaryEquilibrium` says that the seller has a best answer in each state, and each remaining
+type of the buyer has a best answer for each price. Both compare with all other plans, not only with
+simple ones. We say nothing about a buyer with a value above `w`, who must have made a mistake.
 
 ## References
 
@@ -46,10 +47,10 @@ noncomputable def ownState (accept price : ℝ → ℝ) (w : ℝ) : ℕ → ℝ
   | 0 => w
   | n + 1 => nextState accept (ownState accept price w n) (price (ownState accept price w n))
 
-/-- **A simple equilibrium.** After each history, both players have a best answer. The function
-`value` is the best discounted profit of the seller. It counts a buyer only with the probability of
-the type, so it is not divided by the probability of the state. The law `ν` has no atoms, and all
-values are between `0` and `b`.
+/-- **A simple equilibrium.** In each state, the seller has a best answer. For each price, each type
+of the buyer up to the state `w` has a best answer. The function `value` is the best discounted
+profit of the seller. It counts a buyer only with the probability of the type, so it is not divided
+by the probability of the state. The law `ν` has no atoms, and all values are between `0` and `b`.
 
 Reference: Ausubel, Cramton & Deneckere (2002), §3, stationary equilibrium. -/
 structure IsStationaryEquilibrium (ν : Measure ℝ) (b δ : ℝ) (accept price value : ℝ → ℝ) :

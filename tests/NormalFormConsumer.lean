@@ -794,7 +794,25 @@ example [Nonempty N] (hu : ∀ i, IsSinglePeaked (u i) (p i)) : ∃ a, IsWeakCon
   obtain ⟨m, hm⟩ := exists_isMedian p
   exact ⟨m, (isWeakCondorcetWinner_iff_isMedian hu).2 hm⟩
 
+-- For an odd number of voters who are never indifferent, the majority puts all options in an order.
+example (hN : Odd (Fintype.card N)) (hu : ∀ i, IsSinglePeaked (u i) (p i))
+    (hi : ∀ i, Function.Injective (u i)) {a b c : A} (hac : a ≠ c)
+    (h : ¬ MajorityPrefers u a c) (hab : MajorityPrefers u a b) : MajorityPrefers u c b :=
+  ((majorityPrefers_or_majorityPrefers hN hi hac).resolve_left h).trans hu hab
+
 end SinglePeaked
+
+section PhantomVoters
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+-- A rule that ignores all votes is also a median, with equal fixed votes.
+example (a : Fin 5) : ∃ b : Fin (Fintype.card N + 1) → Fin 5, ∀ p : N → Fin 5,
+    IsMedian (Sum.elim p b) a :=
+  (isStrategyproof_and_isAnonymous_iff (f := fun _ => a) (e := fun k => ((k : ℕ) : ℝ))
+    fun _ _ h => Nat.cast_lt.2 h).1 ⟨fun _ _ _ _ _ => le_rfl, fun _ _ => rfl⟩
+
+end PhantomVoters
 
 section EquilibriumManifold
 

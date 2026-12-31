@@ -85,7 +85,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures_of_connected
 
--- Phase 2 · Static non-zero-sum games (2A–2T)
+-- Phase 2 · Static non-zero-sum games (2A–2U)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -199,6 +199,12 @@ run_cmd do
 #print axioms GameTheoryLib.IsKthPeak.exists_le_of_group
 #print axioms GameTheoryLib.isBestResponse_kthPeakMechanism
 #print axioms GameTheoryLib.isSaddlePoint_partyGame_iff
+#print axioms GameTheoryLib.MajorityPrefers.trans
+#print axioms GameTheoryLib.majorityPrefers_or_majorityPrefers
+#print axioms GameTheoryLib.isStrategyproof_iff_exists_eq_sup
+#print axioms GameTheoryLib.IsStrategyproof.exists_le_of_group
+#print axioms GameTheoryLib.isStrategyproof_and_isAnonymous_iff
+#print axioms GameTheoryLib.isStrategyproof_and_isAnonymous_and_surjective_iff
 #print axioms GameTheoryLib.ContractProblem.IsFirstBest.isSecondBest_fee
 #print axioms GameTheoryLib.ContractProblem.IsFirstBest.pay_eq
 #print axioms GameTheoryLib.ContractProblem.IsSecondBest.principalPayoff_lt
@@ -1189,6 +1195,10 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoMothers.not_implements
 #print axioms GameTheoryLib.Examples.AverageVote.not_isNashEquilibrium_average
 #print axioms GameTheoryLib.Examples.AverageVote.isNashEquilibrium_median
+#print axioms GameTheoryLib.Examples.StatusQuo.isOutcome_self
+#print axioms GameTheoryLib.Examples.StatusQuo.isOutcome_of_forall_ge
+#print axioms GameTheoryLib.Examples.StatusQuo.isOutcome_of_forall_le
+#print axioms GameTheoryLib.Examples.StatusQuo.isStrategyproof
 #print axioms GameTheoryLib.Examples.SharedRelays.isEfficient_half
 #print axioms GameTheoryLib.Examples.SharedRelays.isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.SharedRelays.not_isNashEquilibrium_half

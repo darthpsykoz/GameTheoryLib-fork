@@ -523,6 +523,20 @@ example : ∃ μ, NothingToLose.game.mixedExtension.IsNashEquilibrium μ ∧
 
 end NothingToLose
 
+section StatusQuo
+
+open StatusQuo
+
+-- Three voters want `2`, `3` and `4`, and the present state is `1`. The outcome is `2`.
+example : IsOutcome 1 ![2, 3, 4] 2 :=
+  isOutcome_of_forall_ge (i := (0 : Fin 3)) (by decide) (by decide)
+
+-- If one of them wants `0` instead, then nothing changes.
+example : IsOutcome 1 ![0, 3, 4] 1 :=
+  isOutcome_self (i := (0 : Fin 3)) (j := 1) (by decide) (by decide)
+
+end StatusQuo
+
 section OneAntenna
 
 -- In the plane, three users already need the same range as all users.

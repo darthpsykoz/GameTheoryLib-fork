@@ -19,6 +19,7 @@ public import GameTheoryLib.NormalForm.MoreStrategies
 public import GameTheoryLib.NormalForm.Pareto
 public import GameTheoryLib.NormalForm.Partnership
 public import GameTheoryLib.NormalForm.Perfect
+public import GameTheoryLib.NormalForm.PhantomVoters
 public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable

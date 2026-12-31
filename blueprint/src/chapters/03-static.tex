@@ -66,6 +66,9 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.EliminationOrder}.
   \item \textbf{Perfect equilibria of two-player games:}
         \leanmod{GameTheoryLib.NormalForm.Undominated}.
+  \item \textbf{Weakly acyclic games:}
+        \leanmod{GameTheoryLib.MathlibExtras.AbsorbingChain},
+        \leanmod{GameTheoryLib.NormalForm.WeaklyAcyclic}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -2841,4 +2844,81 @@ Selten~\cite{Selten1975}. We follow~\cite[\S\S5.4, 5.8 and 7.3]{MaschlerSolanZam
   \uses{thm:perfect-equilibrium}
   If the opponents use their second actions independently with the probabilities $r$ and $s$, then the first action of player~0 is
   better by $r + s - 3rs$, which is positive for $0 < r, s < \frac13$.
+\end{proof}
+
+\section{Weakly acyclic games}
+
+\begin{definition}[Weakly acyclic games]
+  \label{def:weakly-acyclic}
+  \lean{GameTheoryLib.StrategicGame.IsWeaklyAcyclic, GameTheoryLib.StrategicGame.IsWeaklyAcyclicUnderBestReplies}
+  \leanok
+  \uses{def:nash-eq, def:improvement, def:best-response-potential}
+  A game is \emph{weakly acyclic} if a finite path leads from every profile to a pure Nash equilibrium, on which in each
+  step one player improves~\cite[Definition~141]{LasaulceTembine2011}. It is \emph{weakly acyclic under best replies} if in
+  each step the player can also be required to move to a best reply.
+\end{definition}
+
+\begin{lemma}[Random walks along arrows]
+  \label{lem:absorbing-walk}
+  \lean{GameTheoryLib.MathlibExtras.IsRandomWalkAlong, GameTheoryLib.MathlibExtras.exists_isRandomWalkAlong, GameTheoryLib.MathlibExtras.forall_ae_eventually_sink_iff}
+  \leanok
+  Let there be arrows between the elements of a finite set. In each step, a random walk follows an arrow or stays where it
+  is, and each arrow has a positive probability. Then the walk ends in an element without outgoing arrows with
+  probability one from every start if and only if a path leads from every element to such an element.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $h_n(s)$ be the probability that the walk from $s$ is not in a sink after $n$ steps. It falls in $n$. Let $h$ be the
+  limit. It satisfies $h = P h$. Take an $m$ at which $h$ is largest. Then $h$ is also largest at all elements that
+  can be reached from $m$. One of them is a sink, where $h = 0$. So $h = 0$, and the walk is in a sink at some time with
+  probability one. It never leaves the sink. Conversely, the walk only follows arrows with probability one, so
+  a walk that ends in a sink gives a path.
+\end{proof}
+
+\begin{theorem}[Random improvements]
+  \label{thm:weakly-acyclic}
+  \lean{GameTheoryLib.StrategicGame.IsWeaklyAcyclicUnderBestReplies.isWeaklyAcyclic, GameTheoryLib.StrategicGame.IsWeaklyAcyclic.exists_isNashEquilibrium, GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.isWeaklyAcyclicUnderBestReplies, GameTheoryLib.StrategicGame.IsBestResponsePotential.isWeaklyAcyclicUnderBestReplies, GameTheoryLib.StrategicGame.isWeaklyAcyclic_iff_ae_eventually, GameTheoryLib.StrategicGame.isWeaklyAcyclicUnderBestReplies_iff_ae_eventually}
+  \leanok
+  \uses{def:weakly-acyclic, def:potential-games}
+  Payoffs take values in a linear order.
+  \begin{enumerate}
+    \item A game that is weakly acyclic under best replies is weakly acyclic. A weakly acyclic game with at least one
+          profile has a pure Nash equilibrium.
+    \item A finite game with a generalized ordinal potential or a best-response potential is weakly acyclic under best
+          replies.
+    \item In each step, let one player improve or let nothing happen, and let each improvement have a positive
+          probability. In a finite game, the play ends in a Nash equilibrium with probability one from every start if and
+          only if the game is weakly acyclic. The same holds for moves to best replies and games that are weakly acyclic
+          under best replies.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:absorbing-walk, lem:nash-iff-no-improvement, thm:best-response-potential}
+  A move to a best reply improves the payoff. In part~(2), every sequence of such moves is finite, and it can only stop at an
+  equilibrium. Part~(3) is Lemma~\ref{lem:absorbing-walk}, because the equilibria are the profiles without outgoing
+  arrows.
+\end{proof}
+
+\begin{proposition}[Only the second-best reply leads to the equilibrium]
+  \label{prop:second-best}
+  \lean{GameTheoryLib.Examples.SecondBest.isNashEquilibrium_iff, GameTheoryLib.Examples.SecondBest.isWeaklyAcyclic, GameTheoryLib.Examples.SecondBest.not_isWeaklyAcyclicUnderBestReplies, GameTheoryLib.Examples.SecondBest.ae_forall_not_isNashEquilibrium}
+  \leanok
+  \uses{def:weakly-acyclic}
+  In the game
+  \[
+    \begin{pmatrix} 2,0 & 0,2 & 0,1 \\ 0,2 & 2,0 & 0,1 \\ 1,0 & 1,0 & 3,3 \end{pmatrix},
+  \]
+  the third row and column are the only pure Nash equilibrium. The game is weakly acyclic, but not under best replies. From the
+  first row and column, random best replies never reach the equilibrium. So
+  Theorem~142 of~\cite{LasaulceTembine2011} does not hold for all weakly acyclic games.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:absorbing-walk}
+  From each other profile, the player who gets nothing can improve with the third action, and then the opponent can too. In the
+  first two rows and columns, the best replies are the ones of matching pennies.
 \end{proof}

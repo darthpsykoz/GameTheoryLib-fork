@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2N | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2O | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L, 3M | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -715,6 +715,24 @@ the elimination of weakly dominated actions leave two different profiles.
 mistake, and loses if one of them does.
 
 **Plan & Read.** [Implementation plan](plans/2N.md). `[MSZ20]` §7.3 and Exercise 7.27.
+
+### 2O Weakly acyclic games
+
+- [x] **Reach an equilibrium step by step.** In a [weakly acyclic game](GameTheoryLib/NormalForm/WeaklyAcyclic.lean), some
+  path of improvements by single players leads from every profile to a pure Nash equilibrium
+  (`StrategicGame.IsWeaklyAcyclic`). For `IsWeaklyAcyclicUnderBestReplies`, each step has to be a best reply. This
+  holds in finite games with a generalized ordinal potential or a best-response potential.
+- [x] **Let chance choose the path.** If each step that improves has a positive probability, then the play ends in a Nash
+  equilibrium with probability one from every start if and only if the finite game is weakly acyclic
+  (`isWeaklyAcyclic_iff_ae_eventually`). The same holds for best replies
+  (`isWeaklyAcyclicUnderBestReplies_iff_ae_eventually`). Both follow from a result on
+  [random walks](GameTheoryLib/MathlibExtras/AbsorbingChain.lean).
+
+**Example.** Sometimes only the [second-best reply](GameTheoryLib/Examples/NormalForm/SecondBest.lean) leads to the
+equilibrium. The game is weakly acyclic, but players who switch to best replies play matching pennies forever. This
+contradicts a theorem in the textbook.
+
+**Plan & Read.** [Implementation plan](plans/2O.md). `[LT11]` §5.2.2 with the [errata](plans/LT11-errata.md).
 
 ---
 

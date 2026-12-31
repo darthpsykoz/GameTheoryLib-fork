@@ -28,6 +28,7 @@ public import GameTheoryLib.Examples.NormalForm.PriceCompetition
 public import GameTheoryLib.Examples.NormalForm.PseudoPotentialCycle
 public import GameTheoryLib.Examples.NormalForm.QuadraticMinimax
 public import GameTheoryLib.Examples.NormalForm.QuadraticSaddle
+public import GameTheoryLib.Examples.NormalForm.SecondBest
 public import GameTheoryLib.Examples.NormalForm.SquareRootLoss
 public import GameTheoryLib.Examples.NormalForm.Stackelberg
 public import GameTheoryLib.Examples.NormalForm.TwoMistakes
@@ -40,7 +41,7 @@ public import GameTheoryLib.Examples.NormalForm.WeightedPrisonersDilemma
 # Normal-form game examples
 
 Worked normal-form games and counterexamples covering zero-sum minimax, dominance
-and improvement cycles, potential and congestion classes, supermodular games, perfect equilibria,
-rationalizable strategies, orders of elimination,
+and improvement cycles, potential and congestion classes, weakly acyclic games,
+supermodular games, perfect equilibria, rationalizable strategies, orders of elimination,
 Stackelberg commitment, variational inequalities, and Hodge decompositions.
 -/

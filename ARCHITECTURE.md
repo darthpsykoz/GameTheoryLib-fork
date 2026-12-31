@@ -60,6 +60,7 @@ GameTheoryLib.lean                      (umbrella) exports all reusable theory p
 GameTheoryLib/
 ├── MathlibExtras.lean                  (umbrella)
 ├── MathlibExtras/                      general math with ZERO game semantics (staged for Mathlib; sorted)
+│   ├── AbsorbingChain.lean               random walks that end in a sink
 │   ├── Berge.lean                        Berge's maximum theorem
 │   ├── Brouwer.lean                      Brouwer's fixed-point theorem
 │   ├── ConcaveEnvelope.lean              concave envelopes & optimal splittings on the simplex
@@ -150,6 +151,7 @@ GameTheoryLib/
 │   ├── ConcaveVI.lean                    Hilbert-space concave games & variational inequalities
 │   ├── Undominated.lean                  perfect equilibria of two-player games
 │   ├── VariationalStability.lean         stable sets, Nash equilibria & concave potentials
+│   ├── WeaklyAcyclic.lean                weakly acyclic games & random improvements
 │   ├── Potential.lean                  (umbrella)
 │   ├── Potential/                        potential and congestion games (Phases 2A, 2E–2H, 8C)
 │   │   ├── Basic.lean                      exact / ordinal / generalized potentials & convergence
@@ -518,6 +520,8 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
   MathlibExtras/LinearProgramming + NormalForm/{EliminationOrder, Perfect} ──► NormalForm/Undominated
+  MathlibExtras/{DiscountedChain, StationaryLaw} ──► MathlibExtras/AbsorbingChain
+  MathlibExtras/AbsorbingChain + NormalForm/Potential/BestResponse ──► NormalForm/WeaklyAcyclic
   NormalForm/{Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
   MathlibExtras/VariationalInequality + MeanField/Flow ──► MeanField/Variational
   MathlibExtras/MonotoneVI + MeanField/Variational ──► MeanField/Monotone

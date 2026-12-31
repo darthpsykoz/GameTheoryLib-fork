@@ -61,7 +61,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint
 #print axioms GameTheoryLib.ZeroSumGame.mixed_minimax
 
--- Phase 2 · Static non-zero-sum games (2A–2N)
+-- Phase 2 · Static non-zero-sum games (2A–2O)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -174,6 +174,9 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.exists_pos_belief_of_not_weaklyDominates
 #print axioms GameTheoryLib.StrategicGame.IsPerfectEquilibrium.not_weaklyDominates
 #print axioms GameTheoryLib.TwoPlayerGame.isPerfectEquilibrium_iff
+#print axioms GameTheoryLib.StrategicGame.IsBestResponsePotential.isWeaklyAcyclicUnderBestReplies
+#print axioms GameTheoryLib.StrategicGame.isWeaklyAcyclic_iff_ae_eventually
+#print axioms GameTheoryLib.StrategicGame.isWeaklyAcyclicUnderBestReplies_iff_ae_eventually
 #print axioms GameTheoryLib.StrategicGame.isBestResponse_mixedExtension_iff
 #print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_mixedExtension_iff
 #print axioms GameTheoryLib.MathlibExtras.isPenrose_pinv
@@ -944,6 +947,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.WeakDominance.not_unique_weakEliminationResult
 #print axioms GameTheoryLib.Examples.TwoMistakes.not_weaklyDominates
 #print axioms GameTheoryLib.Examples.TwoMistakes.not_isPerfectEquilibrium
+#print axioms GameTheoryLib.Examples.SecondBest.isWeaklyAcyclic
+#print axioms GameTheoryLib.Examples.SecondBest.ae_forall_not_isNashEquilibrium
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.isWeightedPotential
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.not_isExactPotentialGame
 #print axioms GameTheoryLib.Examples.PotentialClasses.dilemma_not_isExactPotentialGame

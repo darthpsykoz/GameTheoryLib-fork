@@ -712,3 +712,24 @@ example {σ : G.Profile} (h : G.IsWeakEliminationResult fun i => {σ i}) :
     rw [Set.mem_singleton_iff.1 ha, StrategicGame.deviate_eq_self]
 
 end EliminationOrders
+
+section WeaklyAcyclic
+
+open Filter MeasureTheory
+
+variable {N : Type*} [DecidableEq N] {G : StrategicGame N ℝ} [Finite G.Profile]
+  [∀ i, Finite (G.strategy i)]
+
+-- In a finite ordinal potential game, random best replies end in a Nash equilibrium.
+example [MeasurableSpace G.Profile] [MeasurableSingletonClass G.Profile] {Φ : G.Profile → ℝ}
+    (h : G.IsOrdinalPotential Φ) {P : G.Profile → Convexity.StdSimplex ℝ G.Profile}
+    (hP : IsRandomWalkAlong G.BestResponds P) (σ : G.Profile) :
+    ∀ᵐ x ∂chainLaw P σ, ∃ τ, G.IsNashEquilibrium τ ∧ ∀ᶠ n in atTop, chainState σ n x = τ :=
+  (StrategicGame.isWeaklyAcyclicUnderBestReplies_iff_ae_eventually hP).1
+    h.isBestResponsePotential.isWeaklyAcyclicUnderBestReplies σ
+
+-- Such random best replies exist in every finite game.
+example : ∃ P : G.Profile → Convexity.StdSimplex ℝ G.Profile, IsRandomWalkAlong G.BestResponds P :=
+  exists_isRandomWalkAlong _
+
+end WeaklyAcyclic

@@ -5,6 +5,24 @@ open GameTheoryLib.MathlibExtras
 
 -- Keep sections sorted alphabetically by topic.
 
+section AbsorbingChain
+
+open Filter MeasureTheory
+
+-- A walk on `0, …, n` that can always go down ends at zero.
+example {n : ℕ} {P : Fin (n + 1) → Convexity.StdSimplex ℝ (Fin (n + 1))}
+    (hP : IsRandomWalkAlong (fun a b => b < a) P) (a : Fin (n + 1)) :
+    ∀ᵐ x ∂chainLaw P a, ∀ᶠ k in atTop, chainState a k x = 0 := by
+  have h := (forall_ae_eventually_sink_iff hP).2 (fun a => ⟨0, fun b => not_lt_of_ge (Fin.zero_le b),
+    (eq_or_ne a 0).elim (fun h => h ▸ .refl) fun h => .single (Fin.pos_of_ne_zero h)⟩) a
+  filter_upwards [h] with x ⟨t, ht, hx⟩
+  obtain rfl : t = 0 := by
+    by_contra h
+    exact ht 0 (Fin.pos_of_ne_zero h)
+  exact hx
+
+end AbsorbingChain
+
 section Berge
 
 -- The largest value of a continuous function on a fixed compact set depends continuously on `x`.

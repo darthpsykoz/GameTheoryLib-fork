@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AG | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AH | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AD | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1137,7 +1137,21 @@ In 2AF, users of a shared channel need a minimum success rate. Here each user ha
   nobody is successful any more (`AccessAdjustment.adjust_iterate_crowded`).
 - [x] **Two users.** Their needs are possible if and only if $\sqrt{\rho_1} + \sqrt{\rho_2} \le 1$ (`AccessAdjustment.exists_two_users_iff`).
 
-**Plan & Read.** [Implementation plan](plans/2AG.md). `[LT11]` §9.2.1.6.
+**Plan & Read.** [Implementation plan](plans/2AG.md). `[LT11]` §9.2.1.6 with the [errata](plans/LT11-errata.md#random-access).
+
+### 2AH Users of a shared channel with a limited amount of energy
+
+Several users share a channel for $T$ time slots, and each user has [energy for only some
+transmissions](GameTheoryLib/Examples/NormalForm/EnergyBudget.lean).
+
+- [x] **Schedules.** All users together have the most successful transmissions if and only if exactly one user transmits in each slot
+  (`EnergyBudget.sum_payoff_eq_iff`). No group of users can leave such a schedule and gain (`EnergyBudget.isStrongEquilibrium_schedule`). We say when the
+  energy is enough for a schedule (`EnergyBudget.exists_isFeasible_schedule_iff`).
+- [x] **Equal probabilities.** Users with the same energy can also transmit with the same probability in each slot
+  (`EnergyBudget.isEquilibrium_const`). But this loses slots (`EnergyBudget.sum_payoff_const_lt`).
+- [x] **The number of equilibria.** There can be $K^T$ or more (`EnergyBudget.exists_many_equilibria`).
+
+**Plan & Read.** [Implementation plan](plans/2AH.md). `[LT11]` §9.4.
 
 ---
 

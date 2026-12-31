@@ -1,13 +1,14 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [10I](10I.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [10I](10I.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions, and so does one on convergence. One formula for a strategy needs a correction.
+of the equilibrium need more assumptions, and so do two on convergence. One formula for a strategy
+needs a correction.
 
 | Finding | Book | Status |
 |---|---|---|
@@ -16,6 +17,7 @@ of the equilibrium need more assumptions, and so does one on convergence. One fo
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
+| [Convergence in random access](#random-access) | §9.2.1.6, after equation (9.16) | False for some starts, counterexample and repair proved |
 
 ## Existence for standard best responses
 
@@ -104,3 +106,11 @@ total is $3/2$, as in the agreement. So the punishment ends, and this user gains
 
 **Repair.** A user has the power of the agreement only if the total was the right one in all earlier rounds. Then (7.26) is enough
 (`PowerControl.isSubgamePerfect_grimPlan_of_le`). The exact condition is weaker (`PowerControl.isSubgamePerfect_grimPlan_iff`).
+
+## Random access
+
+**Convergence to a solution.** Page 252 says that the steps (9.16) converge to a satisfaction solution from each start. If two users need a success
+rate of $1/10$ each and start with $19/20$, then both always transmit after one step, and nobody is successful any more
+(`AccessAdjustment.adjust_iterate_crowded`).
+
+**Repair.** The steps converge if all users start at or below the smallest solution, for example with zero (`AccessAdjustment.tendsto_adjust`).

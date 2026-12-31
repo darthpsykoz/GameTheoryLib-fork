@@ -784,6 +784,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoMothers.not_implements_sequentialRules
 #print axioms GameTheoryLib.Examples.TwoMothers.implements_solomonRules
 
+-- Phase 6 · Voting by veto (6I)
+#print axioms GameTheoryLib.isResult_vetoRules_iff
+#print axioms GameTheoryLib.mem_vetoCore_iff_exists_isVetoShare
+#print axioms GameTheoryLib.mem_vetoCore_iff_exists_vetoLeaves
+#print axioms GameTheoryLib.vetoCore_nonempty
+#print axioms GameTheoryLib.exists_isStrongEquilibrium_iff
+#print axioms GameTheoryLib.Examples.ChannelVeto.exists_isStrongEquilibrium_iff
+
 -- Phase 7 · Mean field games (7A–7G)
 #print axioms GameTheoryLib.MeanFieldGame.mem_feasibleFlows_iff
 #print axioms GameTheoryLib.MeanFieldGame.IsDecoupled.mem_flowSet_iff

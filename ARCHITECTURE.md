@@ -447,6 +447,8 @@ GameTheoryLib/
 │   ├── Behavioral.lean                   behavioral strategies, terminal laws & realization weights
 │   ├── PerfectRecall.lean                own-move records, perfect recall & plans reaching an information set
 │   ├── Kuhn.lean                         realization equivalence & Kuhn's theorem
+│   ├── VetoCore.lean                     voters who strike out options and work together (Phase 6I)
+│   ├── VetoVoting.lean                   voters who strike out options in turn (Phase 6I)
 │   ├── Visits.lean                       probabilities of nodes & the value of a deviation
 │   ├── Sequential.lean                   beliefs, consistency & sequential equilibria
 │   ├── AddedInformation.lean             splitting information sets & the value of information
@@ -665,7 +667,7 @@ Active module flow:
   ExtensiveForm/{AgentForm, BackwardInduction} ──► ExtensiveForm/SequentialSubgame
   NormalForm/ZeroSum/SaddlePoint + ExtensiveForm/BackwardInduction ──► ExtensiveForm/ZeroSum/SaddlePoint
   Dynamic/FeedbackNash + ExtensiveForm/Simultaneous ──► ExtensiveForm/FeedbackNash
-  NormalForm/Implementation ──► ExtensiveForm/Implementation
+  NormalForm/Implementation ──► ExtensiveForm/Implementation ──► ExtensiveForm/VetoVoting ──► ExtensiveForm/VetoCore
   MathlibExtras/DiscountedStream + MathlibExtras/TrajectoryMeasure ──► MathlibExtras/DiscountedTrajectory
   MathlibExtras/DiscountedStream + NormalForm/Basic ──► Repeated/Discounted/Defs ──► OneShot ──► NashReversion
   Repeated/Discounted/OneShot ──► Automaton ──► SelfGeneration ──► PenalCodes

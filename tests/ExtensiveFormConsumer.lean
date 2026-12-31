@@ -451,3 +451,30 @@ example {f : ℕ → A} {u : Unit → A → ℕ} {a : A} :
     exact ⟨f, fun _ => rfl, m, hm, rfl⟩
 
 end Implementation
+
+section VetoVoting
+
+variable {N A : Type*} [DecidableEq N] [Finite N] [Nonempty N] [DecidableEq A] [Fintype A]
+  {u : N → A → ℕ} {σ τ : List N}
+
+-- The strong equilibria of two orders with the same numbers of turns have the same outcomes.
+example (hu : ∀ i, Function.Injective (u i)) (hσ : σ.length + 1 = Fintype.card A)
+    (hτ : τ.length + 1 = Fintype.card A) (hστ : ∀ i, σ.count i = τ.count i)
+    (h : σ.length < (Finset.univ : Finset A).card) (h' : τ.length < (Finset.univ : Finset A).card)
+    (a : A) :
+    (∃ p, (vetoRules σ Finset.univ h).IsStrongEquilibrium u p ∧
+      (vetoRules σ Finset.univ h).outcome p = a) ↔
+    ∃ p, (vetoRules τ Finset.univ h').IsStrongEquilibrium u p ∧
+      (vetoRules τ Finset.univ h').outcome p = a := by
+  rw [exists_isStrongEquilibrium_iff hu hσ h, exists_isStrongEquilibrium_iff hu hτ h',
+    funext hστ]
+
+-- There is always a strong equilibrium.
+example (hu : ∀ i, Function.Injective (u i)) (hσ : σ.length + 1 = Fintype.card A)
+    (h : σ.length < (Finset.univ : Finset A).card) :
+    ∃ p, (vetoRules σ Finset.univ h).IsStrongEquilibrium u p := by
+  obtain ⟨a, ha⟩ := vetoCore_nonempty hu hσ
+  obtain ⟨p, hp, -⟩ := (exists_isStrongEquilibrium_iff hu hσ h a).2 ha
+  exact ⟨p, hp⟩
+
+end VetoVoting

@@ -30,6 +30,8 @@ and Osborne and Rubinstein~\cite[Chs.~6, 11]{OsborneRubinstein1994}:
         to a player, and \leanmod{GameTheoryLib.NormalForm.MoreStrategies} studies the effect.
   \item \textbf{Rules in several steps that lead to a goal (Phase~6H):}
         \leanmod{GameTheoryLib.ExtensiveForm.Implementation} lets a planner ask one player after another.
+  \item \textbf{Voting by veto (Phase~6I):}
+        In \leanmod{GameTheoryLib.ExtensiveForm.VetoVoting} and \leanmod{GameTheoryLib.ExtensiveForm.VetoCore}, voters strike out options in turn.
 \end{itemize}
 Players maximize expected terminal utility. In a zero-sum game, the second
 player's payoff is the cost minimized by the first player.
@@ -865,4 +867,98 @@ of player $i$ from $x$ on.
   Write $a$ and $b$ for the child with the first and the second woman, and $d$ for the death of all. Consider the pairs of results $(a, b)$, $(a, d)$ and $(d, b)$ in the two states, where the first or the second woman is the mother. By induction, no rules have such a pair. For example, let the first woman answer, with the results $a$ and $b$. In the second state, the answer that gives $a$ in the first state has a result that she does not like better than $b$. This is $b$ or $d$, because she likes a divided child better than $b$ if she is not the mother. So the rest of the rules already has the pair $(a, b)$ or $(a, d)$. The other cases are similar.
 
   With payments, the second woman pays $p$ only if she is the mother. So the first woman says yes only if she is the mother.
+\end{proof}
+
+\section{Voting by veto}
+
+\begin{definition}[Voting by veto]
+  \label{def:veto-voting}
+  \lean{GameTheoryLib.VetoLeaves, GameTheoryLib.vetoRules}
+  \leanok
+  \uses{def:sequential-rules}
+  Let $A$ be a finite set of options, and let $\sigma = (\sigma_1, \ldots, \sigma_m)$ be a list of voters with $m + 1 = |A|$. The voters strike out one option after another in the order $\sigma$. The last option wins. Voter $i$ values the option $a$ at $u_i(a)$, without ties.
+  A \emph{sincere} voter strikes out the worst option among those that are left~\cite[\S3.3]{Moulin1994}.
+\end{definition}
+
+\begin{theorem}[Looking ahead reverses the order]
+  \label{thm:veto-reverse}
+  \lean{GameTheoryLib.isResult_vetoRules_iff}
+  \leanok
+  \uses{def:veto-voting}
+  The outcome of voters who look ahead in the order $\sigma$ is the outcome of sincere voters in the order $\sigma_m, \ldots, \sigma_1$~\cite[Lemma~3]{Moulin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction on $m$. Let the voters $\sigma_m, \ldots, \sigma_2$ be sincere, in this order. Then two options $x$ and $y$ are left, and we can assume that voter $\sigma_1$ likes $x$ better. We show that voter $\sigma_1$ reaches $x$ by looking ahead. If $\sigma_1$ strikes out $b$ first, then by induction the outcome is the option that the other voters leave if they are sincere and start without $b$. This is $x$ or $y$, because no new option is left if one option is missing from the start. If $b = y$, then the outcome is $x$.
+\end{proof}
+
+\begin{definition}[Strong equilibrium]
+  \label{def:strong-equilibrium}
+  \lean{GameTheoryLib.SequentialRules.IsGroupDeviation, GameTheoryLib.SequentialRules.isGroupDeviation_self, GameTheoryLib.SequentialRules.isGroupDeviation_singleton_iff, GameTheoryLib.SequentialRules.IsStrongEquilibrium, GameTheoryLib.SequentialRules.IsStrongEquilibrium.isNashEquilibrium}
+  \leanok
+  \uses{def:sequential-rules}
+  A plan is a \emph{strong equilibrium} if no nonempty group of players can change its answers such that all its members gain. In particular, it is a Nash equilibrium~\cite[Definition~5]{Moulin1994}.
+\end{definition}
+
+\begin{definition}[Veto core]
+  \label{def:veto-core}
+  \lean{GameTheoryLib.vetoCore, GameTheoryLib.IsVetoShare}
+  \leanok
+  Let voter $i$ have $\beta_i$ turns. The option $a$ is in the \emph{veto core} if, for each nonempty group $T$ of voters,
+  \[ \sum_{i \in T} \beta_i + |\{b : u_i(b) > u_i(a) \text{ for all } i \in T\}| < |A|. \]
+  The voters \emph{share the work} for $a$ if there is a map $\varphi$ from the other options to the voters such that $u_{\varphi(b)}(b) < u_{\varphi(b)}(a)$ for all $b \ne a$, and $\varphi$ takes each value $i$ exactly $\beta_i$ times~\cite[\S4.2]{Moulin1994}.
+\end{definition}
+
+\begin{theorem}[Who is in the veto core?]
+  \label{thm:veto-core}
+  \lean{GameTheoryLib.mem_vetoCore_iff_exists_isVetoShare, GameTheoryLib.VetoLeaves.exists_isVetoShare, GameTheoryLib.IsVetoShare.exists_vetoLeaves, GameTheoryLib.mem_vetoCore_iff_exists_vetoLeaves, GameTheoryLib.mem_vetoCore_iff_exists_isResult, GameTheoryLib.vetoCore_nonempty}
+  \leanok
+  \uses{def:veto-core, def:veto-voting}
+  Let $\sum_i \beta_i + 1 = |A|$, and let nobody have ties. The following are equivalent:
+  \begin{enumerate}
+    \item The option $a$ is in the veto core.
+    \item The voters can share the work for $a$.
+    \item The option $a$ wins for sincere voters in some order in which voter $i$ has $\beta_i$ turns.
+    \item The option $a$ wins for voters who look ahead in some order in which voter $i$ has $\beta_i$ turns.
+  \end{enumerate}
+  In particular, the veto core is not empty. The first three parts are~\cite[Lemma~5]{Moulin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:veto-reverse}
+  If the voters share the work, then the options of a group $T$, the options that all its members like better than $a$, and $a$ are different. This gives (1). Conversely, let $X$ be a set of options without $a$, and let $T$ be the voters who like all options in $X$ better than $a$. By (1), $|X| < |A| - \sum_{i \in T} \beta_i$, so the voters outside $T$ have at least $|X|$ turns. For $T = \emptyset$ this also holds. Each of these voters can strike out some option in $X$. So Hall's theorem gives each option $b \ne a$ its own turn of a voter who likes $b$ less than $a$.
+
+  If $a$ wins for sincere voters, then each voter strikes out own options, and $a$ was better each time. This gives (2). Conversely, let the voters share the work. Each voter $i$ with a turn asks the voter who strikes out the worst option $w_i$ of $i$. This gives a cycle of voters. On the cycle, give each voter the own worst option. The numbers of turns stay the same. Now one voter on the cycle strikes out the own worst option first. Then use induction.
+
+  Theorem~\ref{thm:veto-reverse} gives the equivalence of (3) and (4).
+\end{proof}
+
+\begin{theorem}[Working together]
+  \label{thm:veto-strong}
+  \lean{GameTheoryLib.exists_isStrongEquilibrium_iff}
+  \leanok
+  \uses{def:strong-equilibrium, def:veto-core, def:veto-voting}
+  Let voter $i$ have $\beta_i$ turns in the order $\sigma$. The outcomes of the strong equilibria of voting by veto are exactly the options in the veto core~\cite[Theorem~6]{Moulin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:veto-core}
+  Let the voters share the work for $a$, and let each voter only strike out own options as long as there are any. Then $a$ wins. If a group $T$ changes its plan, then the options of all other voters are still struck out. So either $a$ wins, or an option of some voter $i \in T$ wins, and $i$ likes it less than $a$. Conversely, let $a$ be outside the veto core. Then some group $T$ has enough turns to strike out all options except those that all its members like better than $a$. So a plan with the outcome $a$ is not a strong equilibrium.
+\end{proof}
+
+\begin{proposition}[Four users strike out channels]
+  \label{prop:channel-veto}
+  \lean{GameTheoryLib.Examples.ChannelVeto.value, GameTheoryLib.Examples.ChannelVeto.value_injective, GameTheoryLib.Examples.ChannelVeto.sincere, GameTheoryLib.Examples.ChannelVeto.isResult_iff, GameTheoryLib.Examples.ChannelVeto.mem_vetoCore_iff, GameTheoryLib.Examples.ChannelVeto.exists_isStrongEquilibrium_iff}
+  \leanok
+  \uses{def:veto-voting, def:strong-equilibrium, def:veto-core}
+  Four users have the orders $a > c > b > d > e$, $d > e > b > c > a$, $b > c > e > a > d$ and $c > e > d > b > a$ over five channels. Each of them strikes out one channel, in this order. Sincere users end with $c$, and users who look ahead end with $b$~\cite[\S3.3]{Moulin1994}. The veto core is $\{b, c\}$. So these are also the outcomes of the strong equilibria, in each order in which each user has one turn.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:veto-reverse, thm:veto-strong}
+  The sincere users strike out $e$, $a$, $d$ and $b$. In the reverse order, they strike out $a$, $d$, $c$ and $e$. The veto core is a finite computation.
 \end{proof}

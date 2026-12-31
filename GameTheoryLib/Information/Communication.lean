@@ -7,6 +7,7 @@ public import GameTheoryLib.Information.Communication.MessageRelay
 public import GameTheoryLib.Information.Communication.Persuasion
 public import GameTheoryLib.Information.Communication.PrivacyLimit
 public import GameTheoryLib.Information.Communication.PrivateComputation
+public import GameTheoryLib.Information.Communication.RoundBound
 public import GameTheoryLib.Information.Communication.RoundProtocol
 public import GameTheoryLib.Information.Communication.Screening
 public import GameTheoryLib.Information.Communication.SecretSharing

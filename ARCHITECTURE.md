@@ -380,7 +380,7 @@ GameTheoryLib/
 │   │   ├── Blackwell.lean                  simulation, risk-set inclusion and optimal risks
 │   │   └── BlackwellConverse.lean          garbling from Bayes risks, finite states and signals
 │   ├── Communication.lean              (umbrella)
-│   └── Communication/                    strategic communication (Phases 5E, 5U–5Y, 5AT)
+│   └── Communication/                    strategic communication (Phases 5E, 5U–5Y, 5AT, 5AU)
 │       ├── Persuasion.lean                 PersuasionGame, optimal experiments & their value
 │       ├── CheapTalk.lean                  equilibria without commitment & babbling
 │       ├── Signalling.lean                 signals with a cost & the intuitive criterion
@@ -388,6 +388,7 @@ GameTheoryLib/
 │       ├── Screening.lean                  buyers who offer contracts to the informed seller
 │       ├── RoundProtocol.lean              private messages in rounds & players who lie
 │       ├── ByzantineAgreement.lean         agreement if fewer than a third of the players lie
+│       ├── RoundBound.lean                 agreement needs t + 1 rounds
 │       ├── MessageRelay.lean               agreement in networks with enough links
 │       ├── SecretSharing.lean              shares of a secret (Shamir)
 │       ├── PrivateComputation.lean         sums and products of shared secrets
@@ -838,7 +839,7 @@ Active module flow:
   Information/Experiments/Posterior ──► Information/Communication/Signalling ──► Information/Communication/MarketSignalling
   Information/Communication/MarketSignalling ──► Information/Communication/Screening
   Information/Communication/RoundProtocol ──► Information/Communication/ByzantineAgreement
-  Information/Communication/ByzantineAgreement ──► Information/Communication/MessageRelay
+  Information/Communication/ByzantineAgreement ──► Information/Communication/{MessageRelay, RoundBound}
   Information/Communication/SecretSharing ──► Information/Communication/PrivateComputation
   Information/Communication/PrivacyLimit   (only uses Mathlib)
   NormalForm/MixedStrategy + ExtensiveForm/Basic ──► ExtensiveForm/NormalForm

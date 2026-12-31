@@ -21,9 +21,10 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Communication.MarketSignalling} treat signals that show the type of the sender.
   \item \textbf{Buyers who offer contracts (Phase~5V).}
         \leanmod{GameTheoryLib.Information.Communication.Screening} treats the same market if the buyers move first.
-  \item \textbf{Agreement when some players lie (Phases~5W and~5X).}
+  \item \textbf{Agreement when some players lie (Phases~5W, 5X and~5AU).}
         \leanmod{GameTheoryLib.Information.Communication.RoundProtocol},
-        \leanmod{GameTheoryLib.Information.Communication.ByzantineAgreement} and
+        \leanmod{GameTheoryLib.Information.Communication.ByzantineAgreement},
+        \leanmod{GameTheoryLib.Information.Communication.RoundBound} and
         \leanmod{GameTheoryLib.Information.Communication.MessageRelay} treat private messages in rounds, also in a network.
   \item \textbf{Computing with secret numbers (Phases~5Y and~5AT).}
         \leanmod{GameTheoryLib.Information.Communication.SecretSharing} and
@@ -1671,6 +1672,24 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   First, if $x$ and $y$ are good, then $W_x(\sigma y) = V_y(\sigma)$. This is clear if $\sigma y$ has the length $t + 1$. For shorter lists, all good $z \notin \sigma y$ satisfy $W_x(\sigma y z) = V_z(\sigma y) = V_y(\sigma)$ by induction, and they are the majority. In particular, if all inputs are $a$, then $W_x(y) = a$ for all good $y$, and the decision is $a$.
 
   Second, let $x$ and $y$ be good, and let $\sigma$ be a list that bad players alone cannot extend to the length $t + 1$. Then $W_x(\sigma) = W_y(\sigma)$. Indeed, for a good $z \notin \sigma$, both players have $W(\sigma z) = V_z(\sigma)$. For a bad $z \notin \sigma$, use induction for $\sigma z$. The empty list has this property, because there are at most $t$ bad players.
+\end{proof}
+
+\begin{theorem}[The smallest number of rounds]
+  \label{thm:round-bound}
+  \lean{GameTheoryLib.RoundProtocol.ReachesAgreement.lt_rounds, GameTheoryLib.isLeast_rounds}
+  \leanok
+  \uses{def:round-protocol}
+  Let $|N| \ge 2$, and let $V$ have at least two values. If a protocol reaches agreement against $t$ bad players, then it has at least $t + 1$ rounds. If also $3t < |N|$, then $t + 1$ is the smallest number of rounds of such a protocol~\cite[Theorem~2.1~(ii)]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:byzantine-impossible, thm:byzantine-agreement}
+  The source gives no proof. The method is from~\cite{MosesRajsbaum2002}. Suppose that there are $R \le t$ rounds. Look at runs in which at most one player lies in each round, and all players compute their states as in the protocol. Such a run has at most $R \le t$ bad players. Two situations after $r$ rounds are \emph{linked} if at most one player has a different state.
+
+  By induction on $r$, we can go from each situation after $r$ rounds to each other one through linked situations. For $r = 0$, change one input after the other. For the step, first change the messages of the liar to one receiver after the other. Each change only matters for the state of this receiver. So we can assume that nobody lies in the last round. Now let two situations after $r$ rounds differ only in the state of $q$. Let $q$ send the same messages in both. Then the situations after the round differ only in the state of $q$.
+
+  By Theorem~\ref{thm:byzantine-impossible}, $3t < |N|$, and so $2R + 1 < |N|$. So for two linked situations after $R$ rounds, some player is good in both runs and has the same state in both. So the good players decide on the same value in both runs. Then the decision is the same for the inputs that are all $a$ and the inputs that are all $b$, a contradiction.
 \end{proof}
 
 \begin{proposition}[Four sensors, and one of them can be broken]

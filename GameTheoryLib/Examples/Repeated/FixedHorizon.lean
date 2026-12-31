@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Examples.NormalForm.PotentialPrisonersDilemma
+public import GameTheoryLib.Repeated.Finite.CredibleFolk
 public import GameTheoryLib.Repeated.Finite.FolkTheorem
 
 import Mathlib.Tactic.NormNum
@@ -11,6 +12,7 @@ import Mathlib.Tactic.NormNum
 In the prisoners' dilemma, nobody cooperates in any round of an equilibrium, however many rounds
 there are. In the game of chicken, almost full cooperation is possible in many rounds, because each
 player has a favorite equilibrium of the stage game. These equilibria are the rewards at the end.
+This also works with credible threats.
 -/
 
 namespace GameTheoryLib.Examples.FixedHorizon
@@ -71,6 +73,24 @@ theorem chicken_cooperation {ε : ℝ} (hε : 0 < ε) :
       fun i => (hm i).trans (by norm_num)⟩
     funext i
     cases i <;> simp [chicken, game, pairPayoff]
+
+/-- In the game of chicken, almost full cooperation is also possible with credible threats. If a
+player leaves the plan, then this player has to give way in all later rounds. -/
+theorem chicken_credible_cooperation {ε : ℝ} (hε : 0 < ε) : ∃ T₀ : ℕ, ∀ T ≥ T₀,
+    ∃ σ, chicken.IsSubgamePerfectFor T σ ∧
+      ∀ i, |(chicken.finitelyRepeated T).payoff σ i - 6| < ε := by
+  have hN (i : Bool) : chicken.IsNashEquilibrium fun j => decide (j = i) := by
+    intro j b
+    change Bool at b
+    cases i <;> cases j <;> cases b <;> simp [chicken, game, pairPayoff] <;> norm_num
+  obtain ⟨T₀, hT₀⟩ := FinitelyRepeated.folk_subgamePerfect (S := chicken) (bounded 7 6 0 2)
+    (w := fun i j => decide (j = !i)) (fun i => hN (!i)) (fun i => ⟨_, hN i, by
+      cases i <;> simp [chicken, game, pairPayoff] <;> norm_num⟩) hε
+  refine ⟨T₀, fun T hT => hT₀ T hT (fun _ => 6) (subset_convexHull ℝ _ ⟨fun _ => false, ?_⟩)
+    fun i => ?_⟩
+  · funext i
+    cases i <;> simp [chicken, game, pairPayoff]
+  · cases i <;> simp [chicken, game, pairPayoff] <;> norm_num
 
 end
 

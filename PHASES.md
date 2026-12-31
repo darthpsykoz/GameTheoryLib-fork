@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AL | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10K | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -4666,6 +4666,20 @@ game, but for different stakes.
 for the factor $15$ (`PowerControl.strong_channels`). The condition of the book already fails for the factor $2$.
 
 **Plan & Read.** [Implementation plan](plans/10J.md). `[LT11]` §7.6.2 with the [errata](plans/LT11-errata.md#repeated-power-control).
+
+### 10K Credible threats in a fixed number of rounds
+
+In 10F, the players threaten each other with punishments. But would they really carry them out? In a *subgame-perfect* plan, they do: the plan is still an equilibrium after each history.
+
+- [x] **[How to check a plan](GameTheoryLib/Repeated/Finite/SubgamePerfect.lean).** It is enough to know what each player gets from now on, and to look at one deviation (`isSubgamePerfectFor_of_value`).
+- [x] **[No credible threat](GameTheoryLib/Repeated/Finite/SubgamePerfect.lean).** If all equilibria of the stage game give the same payoffs, then a subgame-perfect plan plays an equilibrium of the stage game after each history (`IsSubgamePerfectFor.isNashEquilibrium_action`).
+- [x] **[The folk theorem with credible threats](GameTheoryLib/Repeated/Finite/CredibleFolk.lean).** For each player, let the stage game have a good and a bad equilibrium. If there are enough rounds, then every feasible payoff that gives everybody at least the payoff of the own bad equilibrium is almost
+  the payoff of a subgame-perfect plan (`folk_subgamePerfect`).
+
+**Examples.** In the [game of chicken](GameTheoryLib/Examples/Repeated/FixedHorizon.lean), almost full cooperation is possible with credible threats. Two stations [forward, drop, or jam](GameTheoryLib/Examples/Repeated/ForwardOrJam.lean) packets. They can forward almost all packets in an equilibrium, but only because of
+threats that nobody would carry out. In a subgame-perfect plan, they drop all packets.
+
+**Plan & Read.** [Implementation plan](plans/10K.md). `[LT11]` §3.2.3, `[MSZ20]` §13.4 (historical: `[BK85]`).
 
 ---
 

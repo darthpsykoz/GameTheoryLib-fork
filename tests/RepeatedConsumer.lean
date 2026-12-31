@@ -235,6 +235,16 @@ example [Fintype N] [∀ i, Fintype (S.strategy i)] [∀ i, Nonempty (S.strategy
   obtain ⟨T, hT⟩ := FinitelyRepeated.folk hb hS (ε := 1 / 100) (by norm_num)
   exact ⟨T, hT T le_rfl v hv hm⟩
 
+-- If one equilibrium is better for all players than another one, then it is a credible reward.
+example [Finite N] (hb : ∀ i, S.BoundedPayoff i) {a b x : S.Profile} (ha : S.IsNashEquilibrium a)
+    (hS : S.IsNashEquilibrium b) (hab : ∀ i, S.payoff a i < S.payoff b i)
+    (hx : ∀ i, S.payoff a i ≤ S.payoff x i) :
+    ∃ T σ, S.IsSubgamePerfectFor T σ ∧
+      ∀ i, |(S.finitelyRepeated T).payoff σ i - S.payoff x i| < 1 := by
+  obtain ⟨T, hT⟩ := FinitelyRepeated.folk_subgamePerfect hb (fun _ => ha)
+    (fun i => ⟨b, hS, hab i⟩) one_pos
+  exact ⟨T, hT T le_rfl _ (subset_convexHull ℝ _ ⟨x, rfl⟩) hx⟩
+
 end FixedHorizon
 
 section LongRun

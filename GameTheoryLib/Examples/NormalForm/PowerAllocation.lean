@@ -140,7 +140,7 @@ theorem concaveOn_potential (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q) :
   linear_combination s q * hab
 
 /-- The potential is differentiable at every feasible allocation. -/
-private theorem differentiableAt_potential (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
+theorem differentiableAt_potential (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
     {p : PiLp 2 fun _ : N => Q → ℝ} (hp : p ∈ (game h s P).feasible) :
     DifferentiableAt ℝ (potential h s) p := by
   have hcoord (j : N) (q : Q) :

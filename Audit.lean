@@ -1688,6 +1688,37 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ExpensiveChannel.le_average_share
 #print axioms GameTheoryLib.Examples.ExpensiveChannel.le_of_average_share_le
 
+-- Phase 2AV · Correlated equilibria of concave games
+#print axioms GameTheoryLib.ConstrainedGame.IsOwnSlope.iConvexComb_nonpos
+#print axioms GameTheoryLib.ConstrainedGame.IsOwnSlope.gap_eq_zero
+#print axioms GameTheoryLib.ConstrainedGame.isCorrelatedEquilibrium_iff_of_strictlyMonotone
+#print axioms GameTheoryLib.ConstrainedGame.isNashEquilibrium_mean_of_monotone
+#print axioms GameTheoryLib.ConstrainedGame.isCorrelatedEquilibrium_iff_isMaxOn_potential
+#print axioms GameTheoryLib.ConstrainedGame.isCorrelatedEquilibrium_iff_of_strictConcaveOn_potential
+#print axioms GameTheoryLib.Examples.PowerAllocation.isCorrelatedEquilibrium_iff
+#print axioms GameTheoryLib.Examples.PowerAllocation.ae_isCorrelatedEquilibrium_iff
+
+-- Phase 2AW · Users and receivers with several antennas
+#print axioms GameTheoryLib.MathlibExtras.strictConcaveOn_logDet
+#print axioms GameTheoryLib.MathlibExtras.sum_invSq_le_trace
+#print axioms GameTheoryLib.MathlibExtras.hasDerivWithinAt_integral_logDet
+#print axioms GameTheoryLib.Examples.MultipleAntennas.sum_signal_eq
+#print axioms GameTheoryLib.Examples.MultipleAntennas.exists_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.MultipleAntennas.isCorrelatedEquilibrium_iff
+#print axioms GameTheoryLib.Examples.MultipleAntennas.not_existsUnique_of_ae_eq_zero
+#print axioms GameTheoryLib.Examples.MultipleAntennas.separates_profileChannel
+#print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fading
+#print axioms GameTheoryLib.Examples.MultipleAntennas.isCorrelatedEquilibrium_iff_fading
+#print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_sameTime
+#print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_oneAfterOther
+#print axioms GameTheoryLib.Examples.MultipleAntennas.separates_fixed
+#print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fixed_sameTime
+#print axioms GameTheoryLib.Examples.MultipleAntennas.mulVec_eq_zero_of_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.MultipleAntennas.exists_only_equilibrium_fixed
+#print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fixed_budget
+#print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fixed_temporal
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

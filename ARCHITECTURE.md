@@ -102,6 +102,8 @@ GameTheoryLib/
 │   ├── LazyProduct.lean                  independent chains with one lazy coordinate
 │   ├── LinearProgramming.lean            Farkas' lemma & linear programming duality
 │   ├── LipschitzODE.lean                 differential equations on a whole interval
+│   ├── LogDet.lean                       log det is concave, an inequality for traces (Phase 2AW)
+│   ├── LogDetIntegral.lean               averages of log det & their slopes (Phase 2AW)
 │   ├── MarkovLimit.lean                  harmonic decomposition and limits of finite Markov rewards
 │   ├── MaxFlow.lean                      maximal flows & minimal cuts
 │   ├── MetricProjection.lean             Hilbert metric projection & nonexpansiveness
@@ -160,6 +162,7 @@ GameTheoryLib/
 │   ├── ContinuousGames.lean              mixed equilibria of continuous games
 │   ├── Contract.lean                     contracts with an agent whose action is hidden
 │   ├── Correlated.lean                   departure functions, CE, CCE, product laws & perturbations
+│   ├── CorrelatedConcave.lean            concave games with only one correlated equilibrium (Phase 2AV)
 │   ├── CorrelatedRationalizable.lean     correlated equilibria use rationalizable actions (Phase 5AN)
 │   ├── Dominance.lean                    strict dominance, IESDS, dominance-solvable uniqueness
 │   ├── EliminationOrder.lean             orders of elimination & paths of best replies
@@ -690,6 +693,8 @@ Active module flow:
   MathlibExtras/{KyFan, StdSimplex} ──► MathlibExtras/SimplexProduct
   MathlibExtras/SimplexProduct + MeanField/Basic ──► MeanField/Existence
   NormalForm/ConcaveVI ──► NormalForm/VariationalStability
+  NormalForm/{ConcaveVI, Correlated, Potential/Concave} ──► NormalForm/CorrelatedConcave
+  MathlibExtras/LogDet ──► MathlibExtras/LogDetIntegral
   MathlibExtras/StandardFunction + NormalForm/Basic ──► NormalForm/StandardBestResponse
   NormalForm/TwoPlayer ──► NormalForm/Supermodular
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder

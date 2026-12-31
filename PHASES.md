@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AU | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AW | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AO | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1350,6 +1350,34 @@ A player who is not drawn does not change the action. So the play of 2AO cannot 
   (`Examples.ExpensiveChannel.le_of_average_share_le`). This is a congestion game with increasing costs, as in Example 153 of the book.
 
 **Plan & Read.** [Implementation plan](plans/2AU.md). `[LT11]` §5.4 with the [errata](plans/LT11-errata.md#the-time-with-mistakes).
+
+### 2AV Correlated equilibria of concave games
+
+Can a mediator help the players of a concave game? Not if there is only one equilibrium for the reason in 2C or 2F.
+
+- [x] **[Rosen's condition](GameTheoryLib/NormalForm/CorrelatedConcave.lean).** If the weighted gradient is strictly monotone, then the pure equilibrium is the only correlated equilibrium
+  (`ConstrainedGame.isCorrelatedEquilibrium_iff_of_strictlyMonotone`). If it is only monotone and continuous, then the mean of each correlated equilibrium is a pure equilibrium.
+- [x] **[A concave potential](GameTheoryLib/NormalForm/CorrelatedConcave.lean).** The correlated equilibria are the laws on the maximizers of the potential
+  (`ConstrainedGame.isCorrelatedEquilibrium_iff_isMaxOn_potential`).
+
+**Example.** In the [power allocation game](GameTheoryLib/Examples/NormalForm/PowerAllocationCorrelated.lean), there is only one correlated equilibrium for almost all gains.
+
+**Plan & Read.** [Implementation plan](plans/2AV.md). `[LT11]` §8.2.2.1, `[Ros65]` §3.
+
+### 2AW Users and receivers with several antennas
+
+Each user chooses a covariance matrix for its antennas. The rates are averages of logarithms of determinants over the states of the channel.
+
+- [x] **[The logarithm of the determinant](GameTheoryLib/MathlibExtras/LogDet.lean)** is strictly concave. An inequality for traces with any number of users gives Rosen's condition
+  (`MathlibExtras.sum_invSq_le_trace`).
+- [x] **[One equilibrium](GameTheoryLib/Examples/NormalForm/MultipleAntennas.lean).** An equilibrium exists. It is unique if the channel tells different covariance matrices apart, and then it
+  is the only correlated equilibrium. This holds for each order in which the receiver decodes the users, also if some users are decoded at the same time.
+- [x] **[Fast fading](GameTheoryLib/Examples/NormalForm/MultipleAntennasFading.lean).** With independent Gaussian entries, this is true if each transmit antenna reaches a receive antenna.
+  These are Theorems 187 and 188 of the book, with the missing conditions.
+- [x] **[Fixed channels](GameTheoryLib/Examples/NormalForm/MultipleAntennasFixed.lean).** If the users are decoded one after the other in a random order, then the equilibrium is unique for all
+  channels that are not zero. The book says that it need not be unique.
+
+**Plan & Read.** [Implementation plan](plans/2AW.md). `[LT11]` §§8.2.1 and 8.2.2 with the [errata](plans/LT11-errata.md#several-antennas).
 
 ---
 

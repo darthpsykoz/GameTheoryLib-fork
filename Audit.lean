@@ -54,7 +54,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_affine
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_eq
 
--- Phase 1 · Zero-sum games (1A–1C, 1G–1L)
+-- Phase 1 · Zero-sum games (1A–1C, 1G–1M)
 #print axioms GameTheoryLib.ZeroSumGame.IsSaddlePoint.interchange
 #print axioms GameTheoryLib.ZeroSumGame.lowerValue_eq_upperValue_iff
 #print axioms GameTheoryLib.ZeroSumGame.minimizes_expectedCost_iff
@@ -88,6 +88,12 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures
 #print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures_of_connected
+#print axioms GameTheoryLib.ZeroSumGame.exists_value_of_bddBelow
+#print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_card_support_le
+#print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_single
+#print axioms GameTheoryLib.ZeroSumGame.exists_optimal_point
+#print axioms GameTheoryLib.nonempty_iInter_of_convex_iUnion
+#print axioms GameTheoryLib.existsUnique_infDist_eq
 
 -- Phase 2 · Static non-zero-sum games (2A–2X)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
@@ -1261,6 +1267,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ChannelHopping.isOptimalColumn_iff
 #print axioms GameTheoryLib.Examples.ChannelHopping.finrank_span
 #print axioms GameTheoryLib.Examples.OneAntenna.exists_place
+#print axioms GameTheoryLib.Examples.ThreeRoads.infDist_relay
+#print axioms GameTheoryLib.Examples.ThreeRoads.exists_le_infDist
+#print axioms GameTheoryLib.Examples.ThreeRoads.not_convex_iUnion_road
 #print axioms GameTheoryLib.Examples.SensorAndIntruder.exists_finset
 #print axioms GameTheoryLib.Examples.SensorAndIntruder.isSaddlePoint_short
 #print axioms GameTheoryLib.Examples.SensorAndIntruder.exists_isSaddlePoint_short

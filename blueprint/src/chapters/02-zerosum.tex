@@ -9,7 +9,8 @@ infinite sets of actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MeasureExten
 inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in which all actions are needed
 (\leanmod{GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed}), the dimension of the optimal mixtures
 (\leanmod{GameTheoryLib.NormalForm.ZeroSum.OptimalDimension}), and games in which a few random actions are enough
-(\leanmod{GameTheoryLib.NormalForm.ZeroSum.FewActions}, \leanmod{GameTheoryLib.NormalForm.ZeroSum.Separable} and \leanmod{GameTheoryLib.NormalForm.ZeroSum.AnalyticCost}).
+(\leanmod{GameTheoryLib.NormalForm.ZeroSum.FewActions}, \leanmod{GameTheoryLib.NormalForm.ZeroSum.Separable} and \leanmod{GameTheoryLib.NormalForm.ZeroSum.AnalyticCost}),
+and games in which only one player has finitely many actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.SemiInfinite} and \leanmod{GameTheoryLib.NormalForm.ZeroSum.CommonPoint}).
 
 \section{Pure saddle points and security values}
 
@@ -637,4 +638,86 @@ inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in wh
   \leanok
   \uses{thm:analytic-cost, thm:measure-saddle}
   The first part is Theorem~\ref{thm:analytic-cost}. For the second part, the sensor at $0$ notices each intruder with at least the probability $e^{-a^2}$. If the intruder uses both ends, then a sensor at $w$ notices the intruder with the probability $e^{-a^2} e^{-w^2} \cosh(2 a w) \le e^{-a^2} e^{-(1 - 2 a^2) w^2}$, because $\cosh t \le e^{t^2 / 2}$.
+\end{proof}
+
+\section{Only one player has finitely many actions}
+
+\begin{lemma}[Weights for a convex set]
+  \label{lem:convex-weights}
+  \lean{GameTheoryLib.ZeroSumGame.exists_forall_le_iConvexComb}
+  \leanok
+  Let $T \subset \mathbb{R}^m$ be convex, and let each $t \in T$ have a coordinate $t_i \ge v$. Then there are weights $p_i \ge 0$ with $\sum_i p_i = 1$ and $\sum_i p_i t_i \ge v$ for all $t \in T$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Separate $T$ from the open convex set of all $x$ with $x_i < v$ for all $i$. The coefficients of the separating hyperplane cannot be negative, because the open set contains points with arbitrarily small coordinates. Divide them by their sum.
+\end{proof}
+
+\begin{theorem}[Finitely many actions of one player]
+  \label{thm:semi-infinite}
+  \lean{GameTheoryLib.ZeroSumGame.exists_value_of_bddBelow, GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_card_support_le, GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_single}
+  \leanok
+  \uses{def:saddle-point, def:mixed-strategy, def:mixed-extension}
+  Let the maximizer have $m \ge 1$ actions $i$, and let the minimizer have any nonempty set $Y$ of actions. A random choice of the minimizer uses finitely many actions. Let $S \subset \mathbb{R}^m$ be the set of the cost vectors $(c(y, i))_i$ for $y \in Y$.
+  \begin{enumerate}
+    \item Let the costs be bounded below for some $i$. Then the game has a value $v$. The maximizer has a random choice with an expected cost of at least $v$ against each choice of the minimizer. For each $\varepsilon > 0$, the minimizer has a random choice with an expected cost of at most $v + \varepsilon$.
+    \item Let the costs be bounded below for all $i$, and let the convex hull of $S$ be closed. Then there is a saddle point in random choices in which the minimizer uses at most $m$ actions.
+    \item Let the costs be bounded below for all $i$, and let $S$ be closed and convex. Then there is a saddle point in which the minimizer makes no random choice~\cite[p.~747]{Raghavan1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:convex-weights}
+  Let $T$ be the convex hull of $S$. These are the vectors of expected costs. Let $v$ be the infimum of $\max_i t_i$ over $t \in T$. Lemma~\ref{lem:convex-weights} gives the choice $p$ of the maximizer.
+
+  If $T$ is closed, then the infimum is attained at some $t \in T$. Write $t$ as an average of affinely independent points of $S$ with positive weights. For each $s \in S$ we have $\sum_i p_i s_i \ge v$, and $\sum_i p_i t_i \le v$. So all points of the average are on the hyperplane $\sum_i p_i x_i = v$. An affinely independent set in this hyperplane has at most $m$ points. If $S = T$, then $t$ is the cost vector of one action.
+\end{proof}
+
+\begin{theorem}[Convex costs]
+  \label{thm:optimal-point}
+  \lean{GameTheoryLib.ZeroSumGame.exists_optimal_point}
+  \leanok
+  \uses{def:saddle-point, def:mixed-strategy}
+  Let the minimizer choose a point $x$ of a nonempty compact convex set $X$ in a topological vector space, and let the maximizer have finitely many actions $i$. Let the costs $c(\cdot, i)$ be convex and lower semicontinuous on $X$. Then there are a number $v$, a point $x \in X$ and weights $p$ with $c(x, i) \le v$ for all $i$, and $\sum_i p_i c(y, i) \ge v$ for all $y \in X$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:convex-weights}
+  Let $x$ minimize $\max_i c(x, i)$, and let $v$ be the minimum. Use Lemma~\ref{lem:convex-weights} for the set of all $t$ with $c(y, i) \le t_i$ for some $y \in X$ and all $i$. It is convex because the costs are convex.
+\end{proof}
+
+\begin{theorem}[Common points of convex sets]
+  \label{thm:common-point}
+  \lean{GameTheoryLib.exists_forall_infDist_eq, GameTheoryLib.nonempty_iInter_of_convex_iUnion, GameTheoryLib.existsUnique_infDist_eq}
+  \leanok
+  Let $S_1, \ldots, S_k$ with $k \ge 2$ be compact convex sets in a real normed space. If we leave out any one of them, let the others have a common point.
+  \begin{enumerate}
+    \item Let $X$ be compact and convex, and let it contain all $S_i$. Then some $x \in X$ has the same distance $v$ to all $S_i$, and each $y \in X$ has at least the distance $v$ to some $S_i$.
+    \item (Berge) If the union of the sets is convex, then all sets have a common point~\cite[p.~747]{Raghavan1994}.
+    \item Let the space be a Hilbert space, and let the sets have no common point. Then there is exactly one $v > 0$ for which some point has the distance $v$ to all $S_i$, and each point has at least the distance $v$ to some $S_i$~\cite[p.~748]{Raghavan1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:optimal-point}
+  One player chooses $x \in X$, and the other player chooses $i$. The cost is the distance between $x$ and $S_i$. This is a convex function of $x$. Take $v$, $x$ and $p$ from Theorem~\ref{thm:optimal-point}. If the distance to some $S_i$ is less than $v$, then $p_i = 0$. Let $y$ be a common point of the other sets. The average distance of $y$ is zero, so $v \le 0$. This is a contradiction.
+
+  For the second part, let $X$ be the union. Then $x$ is in some $S_i$, so $v = 0$. For the third part, let $X$ be the closed convex hull of the union. The nearest point of $X$ to a point $y$ is not farther away from any $S_i$ than $y$ is.
+\end{proof}
+
+\begin{proposition}[A relay between three roads]
+  \label{prop:three-roads}
+  \lean{GameTheoryLib.Examples.ThreeRoads.Place, GameTheoryLib.Examples.ThreeRoads.road, GameTheoryLib.Examples.ThreeRoads.relay, GameTheoryLib.Examples.ThreeRoads.le_weighted_infDist, GameTheoryLib.Examples.ThreeRoads.infDist_relay, GameTheoryLib.Examples.ThreeRoads.exists_le_infDist, GameTheoryLib.Examples.ThreeRoads.nonempty_iInter_ne, GameTheoryLib.Examples.ThreeRoads.iInter_road, GameTheoryLib.Examples.ThreeRoads.not_convex_iUnion_road}
+  \leanok
+  Three roads are the sides of the triangle with the corners $(0, 0)$, $(4, 0)$ and $(0, 3)$. The point $(1, 1)$ has the distance $1$ to each road, and each point of the plane has at least the distance $1$ to some road. If $d_4$, $d_3$ and $d_5$ are the distances of a point to the roads of these lengths, then $4 d_4 + 3 d_3 + 5 d_5 \ge 12$. Each two roads have a common point, but the three roads do not. So their union is not convex.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-point}
+  For the point $(a, b)$, the distances are at least $b$, $a$ and $\frac{12 - 3 a - 4 b}{5}$. This gives the inequality. If all distances were less than $1$, then the sum would be less than $12$. The last claim follows from Theorem~\ref{thm:common-point}.
 \end{proof}

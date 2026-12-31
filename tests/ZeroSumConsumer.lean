@@ -365,6 +365,26 @@ example {G : ZeroSumGame U W ℝ} (hG : Measurable (Function.uncurry G.cost))
 
 end MeasureExtension
 
+section SemiInfinite
+
+-- The minimizer can come close to the value, but needs a closed set of costs to reach it.
+example : ∃ (v : ℝ) (p : MixedStrategy Unit),
+    (∀ q, v ≤ (⟨fun n _ => 1 / ((n : ℝ) + 1)⟩ : ZeroSumGame ℕ Unit ℝ).expectedCost q p) ∧
+      ∀ ε > 0, ∃ q, ∀ p',
+        (⟨fun n _ => 1 / ((n : ℝ) + 1)⟩ : ZeroSumGame ℕ Unit ℝ).expectedCost q p' ≤ v + ε :=
+  ZeroSumGame.exists_value_of_bddBelow (i₀ := ()) ⟨0, by
+    rintro _ ⟨n, rfl⟩
+    positivity⟩
+
+-- With finitely many actions of both players, the minimizer needs at most as many as the maximizer.
+example {Y I : Type*} [Finite Y] [Nonempty Y] [Fintype I] [Nonempty I]
+    (G : ZeroSumGame Y I ℝ) : ∃ q p, G.mixedExtension.IsSaddlePoint q p ∧
+      q.weights.support.card ≤ Fintype.card I :=
+  ZeroSumGame.exists_isSaddlePoint_card_support_le (fun _ => (Set.finite_range _).bddBelow)
+    ((Set.finite_range _).isCompact_convexHull ℝ).isClosed
+
+end SemiInfinite
+
 section Timeliness
 
 open Timeliness

@@ -92,7 +92,7 @@ and references.
 | Milestone / Phase | Main result | Status |
 |---|---|---|
 | **[Architecture Refactor & Rename](plans/REFACTOR.md)** | Rename `Lean4Games` → `GameTheoryLib`, migrate Phases 0–3 to representation-first pillars (`NormalForm/` + `NormalForm/ZeroSum/`, `Dynamic/{Observation,Invariance,InvariantCover}`), add directory umbrellas, and update checks/docs/blueprint | **Done** |
-| [1. Zero-sum normal-form games](PHASES.md#1-zero-sum-games) | Characterize pure saddles and mixed best responses, prove mixed minimax via Sion, find the best random time for an inspection, and study games in which all actions or only a few of them are needed | **Proved** · 1A–1C, 1G–1L |
+| [1. Zero-sum normal-form games](PHASES.md#1-zero-sum-games) | Characterize pure saddles and mixed best responses, prove mixed minimax via Sion, find the best random time for an inspection, and study games in which all actions or only a few of them are needed | **Proved** · 1A–1C, 1G–1M |
 | [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, monotone best responses, rationalizable strategies, perfect equilibria, the order of elimination, perfect equilibria of two-player games, weakly acyclic games, equilibria as the payoffs change, proper equilibria, rules of a game that lead to a goal, votes over options on a line, hidden actions, phantom voters, pay that increases with the output, shares that work, and voting for several candidates | **Proved** · 2A–2X |
 | [3. Dynamic games & information](PHASES.md#3-dynamic-games) | Compare observations, verify minimax DP and feedback Nash policies, characterize safety/reachability & invariance codes, find equilibria between future selves, verify equilibria of differential games, solve bargaining with alternating offers, use a limited number of inspections, and find winners of infinite games | **Proved** · 3A–3F, 3L–3O |
 | [4. Quadratic (LQ) & decentralized games](PHASES.md#4-quadratic-and-decentralized-games) | Quadratic saddles (4A), Riccati feedback laws & $H_\infty$ bounds (4B), non-zero-sum LQ feedback Nash (4C), and Radner team optimality (4D) | **Proved** · 4A–4D |
@@ -155,6 +155,10 @@ The player with more useful actions has more freedom. For example, a transmitter
 In 1L, the cost is an [analytic function of the difference](GameTheoryLib/NormalForm/ZeroSum/AnalyticCost.lean) of two numbers, for example a Gaussian
 bell. Then the optimal random choices use only finitely many numbers, although each player can choose from an interval. An application is
 [a sensor and an intruder](GameTheoryLib/Examples/NormalForm/SensorAndIntruder.lean).
+
+In 1M, only one player has [finitely many actions](GameTheoryLib/NormalForm/ZeroSum/SemiInfinite.lean), for example the possible states of a
+channel. The game still has a value. It also gives a proof that convex sets have a [common point](GameTheoryLib/NormalForm/ZeroSum/CommonPoint.lean),
+and the best place for a relay between [three roads](GameTheoryLib/Examples/NormalForm/ThreeRoads.lean).
 
 In 2A, [every maximal strict improvement path](GameTheoryLib/NormalForm/Potential/Basic.lean)
 in a finite potential game with linearly ordered payoffs reaches a pure Nash

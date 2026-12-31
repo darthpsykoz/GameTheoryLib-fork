@@ -195,9 +195,11 @@ GameTheoryLib/
 │   │   ├── Minimax.lean                    Sion continuous minimax & von Neumann finite minimax
 │   │   ├── MatrixValue.lean                the value of a matrix game as a ratio of determinants
 │   │   ├── AnalyticCost.lean               costs that depend on the distance (Phase 1L)
+│   │   ├── CommonPoint.lean                common points of convex sets & Berge's theorem
 │   │   ├── CompletelyMixed.lean            games in which all actions are needed (Phase 1H)
 │   │   ├── FewActions.lean                 convex costs & few random actions (Phase 1I)
 │   │   ├── OptimalDimension.lean           how many optimal mixtures there are (Phase 1K)
+│   │   ├── SemiInfinite.lean               finitely many actions of only one player (Phase 1M)
 │   │   ├── Separable.lean                  costs that depend on a few numbers (Phase 1J)
 │   │   ├── Stackelberg.lean                minimizing leader & upper security value
 │   │   ├── Quadratic.lean                  convex–concave quadratic saddles & Schur complements
@@ -702,6 +704,7 @@ Active module flow:
   NormalForm/ZeroSum/Minimax ──► NormalForm/ZeroSum/MatrixValue ──► Repeated/Stochastic/Determinant
   NormalForm/ZeroSum/MatrixValue ──► NormalForm/ZeroSum/CompletelyMixed
   MathlibExtras/LinearProgramming + NormalForm/ZeroSum/CompletelyMixed ──► NormalForm/ZeroSum/OptimalDimension
+  NormalForm/ZeroSum/MixedStrategy ──► NormalForm/ZeroSum/SemiInfinite ──► NormalForm/ZeroSum/CommonPoint
   MathlibExtras/AnalyticIntegral + NormalForm/ContinuousGames + NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/AnalyticCost
   NormalForm/ZeroSum/Minimax ──► NormalForm/ZeroSum/FewActions
   MathlibExtras/{ConcaveEnvelope, ConnectedHull} + NormalForm/ZeroSum/{FewActions, MeasureExtension} ──► NormalForm/ZeroSum/Separable

@@ -1,6 +1,6 @@
 module
 
-public import GameTheoryLib.Population.Logit
+public import GameTheoryLib.Population.LogitRule
 public import GameTheoryLib.Population.Potential
 
 import GameTheoryLib.Population.Contractive

@@ -349,7 +349,7 @@ private theorem inv_gibbs_mul (Φ : G.Profile → ℝ) (σ τ : G.Profile) :
     ((gibbs η Φ).weights σ)⁻¹ * (gibbs η Φ).weights τ = Real.exp ((Φ τ - Φ σ) / η) := by
   have hZ : 0 < ∑ b, Real.exp (Φ b / η) :=
     Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
-  rw [gibbs_weights, gibbs_weights, sub_div, Real.exp_sub]
+  rw [gibbs_weights_eq, gibbs_weights_eq, sub_div, Real.exp_sub]
   field_simp
 
 omit [Fintype N] in

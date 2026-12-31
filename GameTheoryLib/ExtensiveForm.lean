@@ -5,6 +5,7 @@ public import GameTheoryLib.ExtensiveForm.AgentForm
 public import GameTheoryLib.ExtensiveForm.BackwardInduction
 public import GameTheoryLib.ExtensiveForm.Basic
 public import GameTheoryLib.ExtensiveForm.Behavioral
+public import GameTheoryLib.ExtensiveForm.BoardGame
 public import GameTheoryLib.ExtensiveForm.FeedbackNash
 public import GameTheoryLib.ExtensiveForm.Implementation
 public import GameTheoryLib.ExtensiveForm.Kuhn
@@ -27,5 +28,6 @@ Finite trees with chance and information sets support the normal-form
 reduction, Kuhn's theorem, backward induction, subgame perfection, sequential
 equilibria, pure saddle values, the connection to feedback Nash, rules in
 several steps that lead to a goal, voting by veto, and players who move in a
-fixed order.
+fixed order. Board games such as chess
+and Go can also repeat positions.
 -/

@@ -18,10 +18,10 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AS | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -757,13 +757,17 @@ finitely many actions.
   The greatest equilibrium rises if payoffs reward higher actions more
   (`IsSupermodular.exists_isNashEquilibrium_ge`). Two-player submodular games also have a pure equilibrium, but
   [three players](GameTheoryLib/Examples/NormalForm/CyclicSubmodular.lean) can have none.
-- [x] **Solve the [water-filling](GameTheoryLib/MathlibExtras/WaterFilling.lean) problem.** The only maximizer of
-  $`\sum_i\log(\alpha_i+x_i)`$ under a budget is $`x_i=\max(\nu-\alpha_i,0)`$ (`isMaxOn_sum_log_iff_exists`).
+- [x] **Solve the [water-filling](GameTheoryLib/MathlibExtras/WaterFilling.lean) problem.** For a nonempty finite
+  set of channels with $\alpha_i>0$ and a positive budget, the unique maximizer of
+  $`\sum_i\log(\alpha_i+x_i)`$ is $`x_i=\max(\nu-\alpha_i,0)`$ (`isMaxOn_sum_log_iff_exists`).
 
-**Examples.** In [energy-efficient power control](GameTheoryLib/Examples/NormalForm/PowerControl.lean), $K$ users have an
-equilibrium if and only if $(K-1)\beta<1$, where $\beta$ is the most efficient ratio of signal to interference. In
-[power allocation over parallel channels](GameTheoryLib/Examples/NormalForm/PowerAllocation.lean), the equilibria are the
-maximizers of the sum rate, and every user fills water. [Price competition](GameTheoryLib/Examples/NormalForm/PriceCompetition.lean)
+**Examples.** In [energy-efficient power control](GameTheoryLib/Examples/NormalForm/PowerControl.lean), assume positive
+gains, rates and noise power, with efficiency peaking at $\beta$ as in `IsPeak`. Without power limits, $K\ge 1$ users
+have an equilibrium if and only if $(K-1)\beta<1$. With positive limits there is exactly one equilibrium. In
+[power allocation over parallel channels](GameTheoryLib/Examples/NormalForm/PowerAllocation.lean) with positive gains
+and noise powers, the equilibria are exactly the maximizers of a concave potential. With positive budgets and at
+least one channel, each user's best response is given by water-filling.
+[Price competition](GameTheoryLib/Examples/NormalForm/PriceCompetition.lean)
 with substitutes is supermodular.
 
 **Plan & Read.** [Implementation plan](plans/2K.md). `[LT11]` §§2.2.4, 2.3.2, 7.3 and 8.2–8.3 with the
@@ -2086,6 +2090,10 @@ disc](GameTheoryLib/Examples/Repeated/DiscProjection.lean), `[MS96]` Theorem 2.4
   from every first state, among all strategies that depend on the past
   (`exists_deterministic_bestResponse`). A policy is a Nash policy if and only if no action
   improves on it in one step (`isNashPolicy_iff_actionValue_le`).
+- [x] **Prove that Nash policies exist.** Every game with finitely many players and states, and finite
+  nonempty action sets, has a [Nash policy](GameTheoryLib/Repeated/Stochastic/NPlayer/Existence.lean) in stationary
+  mixed actions (`exists_isNashPolicy`, Fink's theorem). The proof applies the lemma behind 7G and
+  9A to one simplex per player and state.
 - [x] **Find Nash policies without mixing in Markov potential games.** A
   [Markov potential](GameTheoryLib/Repeated/Stochastic/NPlayer/MarkovPotential.lean)
   changes exactly as the value of the player who changes their policy. Finite Markov
@@ -2123,7 +2131,7 @@ The proof here uses no derivatives. It corrects the constants in `[LOPP22]`, see
 and the state changes when their actions differ. If the state never changes, one
 player collects $2/(1-\beta)$ and the other nothing. One player who mixes equally
 in every state fixes all values. Every state game has a potential, but for $\beta>0$ no
-deterministic policy is a Nash policy, so there is no Markov potential.
+deterministic policy is a Nash policy, so there is no Markov potential and Fink's theorem needs mixing.
 A [policy with one mistake](GameTheoryLib/Examples/Repeated/OneMistake.lean) shows that both changes
 to Lemma 4.2 are needed. In [repeated coordination](GameTheoryLib/Examples/Repeated/CoordinationPlay.lean)
 every valid smoothness constant is at least $1/(1-\beta)$. Gradient play that starts at equal
@@ -2131,7 +2139,7 @@ mixing stays there, at half of the largest value.
 
 **Plan and reading.** [Implementation plan](plans/5G.md) ·
 [Consumer tests](tests/RepeatedConsumer.lean) · [Blueprint §6.3](blueprint/src/chapters/06-stochastic.tex) ·
-`[LOPP22]` §§2–4, `[ZRL24]` §§2–3, Theorem 3 and Lemma 18, and `[AKLM21]` Lemmas 4.1 and D.3.
+`[MSZ20]` §15.3.6 (historical: `[Fin64]`), `[LOPP22]` §§2–4, `[ZRL24]` §§2–3, Theorem 3 and Lemma 18, and `[AKLM21]` Lemmas 4.1 and D.3.
 
 ### 5H Repeated games with incomplete information
 
@@ -2886,6 +2894,28 @@ root Nash but fails subgame perfection.
 
 **Read.** `[MSZ20]` §7.1, Definition 7.2, Theorem 7.9 and Example 7.16,
 and `[BO99]` §§5.2, 5.6 and 6.2.2.
+
+### 6D Board games
+
+- [x] **Prove Zermelo's theorem for games such as chess and Go.** Two sides move in turn between
+  [positions](GameTheoryLib/ExtensiveForm/BoardGame/Defs.lean). The game ends when there is no move.
+  Positions can repeat, there can be infinitely many of them, and an endless play counts as a draw.
+  Finite game trees do not cover this case. From [every position](GameTheoryLib/ExtensiveForm/BoardGame/Zermelo.lean),
+  one side can force a win, or both can force at least a draw (`canWin_or_canWin_or_canAvoidLoss`).
+  - Strategies may use the whole past, but one positional strategy for each side is enough from all
+    positions at once (`exists_positional_wins`, `exists_positional_neverLoses`).
+  - If every play ends, and never with a draw, then one side can force a win (`canWin_or_canWin`).
+
+The theorem says that one of the three cases holds for chess. It does not say which one.
+
+**Examples.** Two sides [take up to three stones](GameTheoryLib/Examples/ExtensiveForm/TakeAway.lean) in
+turn, and the last stone wins. The side to move can force a win exactly if the number of stones is not a
+multiple of four. In a [game that only a mistake can end](GameTheoryLib/Examples/ExtensiveForm/EndlessPlay.lean),
+every end has a winner, but no side can force a win.
+
+**Plan and reading.** [Implementation notes](plans/6D.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` ch. 1 and `[AE16]`
+(historical: `[Zer13]`).
 
 ### 6E Sequential equilibria
 
@@ -3837,6 +3867,27 @@ uses the same action in the long run.
 13.10, Lemma 13.1, §§13.5.1.3, 13.7.5.1, 13.8.1 and 13.9.1. The source proves many of these results for
 all imitative dynamics.
 
+### 9C Equilibria with an entropy reward
+
+- [x] **Prove existence and uniqueness of logit equilibria.** Let the population maximize the average payoff
+  plus $\eta$ times the entropy of its actions, with $\eta>0$.
+  - The only best reply gives the action $a$ a weight proportional to $e^{F_a(x)/\eta}$. This is the
+    [Gibbs variational principle](GameTheoryLib/MathlibExtras/Gibbs.lean) (`eq_gibbs_of_le`).
+  - For continuous payoffs, a [logit equilibrium](GameTheoryLib/Population/Logit.lean) exists
+    (`exists_isLogitEquilibrium`). A contractive game has exactly one
+    (`IsContractive.existsUnique_isLogitEquilibrium`).
+  - With $n$ actions, nobody gains more than $\eta\log n$ in payoff by a change
+    (`IsLogitEquilibrium.groupPayoff_le`). If $\eta\to0$ and the equilibria converge, then the limit is a Nash
+    equilibrium (`isNashEquilibrium_of_tendsto_isLogitEquilibrium`).
+
+The set of actions is finite. Densities on a continuous set of actions are not covered.
+
+**Example.** In [rock, paper, scissors](GameTheoryLib/Examples/Population/NoisyThrows.lean), the uniform state is a
+logit equilibrium for every $\eta\ge0$. If a win is worth at least as much as a loss costs, it is the only one
+for $\eta>0$.
+
+**Plan & Read.** [Implementation notes](plans/9.md#9c-equilibria-with-an-entropy-reward) · `[MP95]`.
+
 ### 9E Conflicts with roles
 
 - [x] **Find the stable behaviors if members of a population have roles.**
@@ -3911,10 +3962,11 @@ it from each start (`RockPaperScissors.tendsto_comparisonRule`).
 
 ### 9I The logit rule
 
-- [x] **[Users who make mistakes](GameTheoryLib/Population/Logit.lean).** Agents choose better actions with higher probabilities, but not always the best
+- [x] **[Users who make mistakes](GameTheoryLib/Population/LogitRule.lean).** Agents choose better actions with higher probabilities, but not always the best
   one. The number $\eta > 0$ is the noise. At a rest point, nobody can gain more than $\eta \log n$ with $n$ actions
   (`PopulationGame.groupPayoff_le_of_logit_eq`). If the noise goes to zero, then the limits of rest points are equilibria
   (`PopulationGame.isNashEquilibrium_of_tendsto_logit`). A rest point exists for all continuous payoffs (`PopulationGame.exists_logit_eq`).
+  The rest points are the logit equilibria of 9C (`PopulationGame.logit_eq_iff_isLogitEquilibrium`).
 - [x] **[Convergence](GameTheoryLib/Population/LogitLearning.lean).** In potential games, a path comes close again and again only to rest points
   (`PopulationGame.IsRevisionPath.logit_eq_of_isPotential`). In random matching with a contractive game, there is only one rest point, and all paths
   converge to it (`PopulationGame.IsContractive.exists_forall_tendsto_logitRule`).

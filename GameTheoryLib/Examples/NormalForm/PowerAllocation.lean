@@ -13,15 +13,16 @@ import Mathlib.Topology.MetricSpace.ProperSpace.Real
 /-!
 # Power allocation over parallel channels
 
-User `i` splits the power budget `P i` over finitely many channels `q`. The receiver of channel `q`
-sees the noise `s q` plus the received powers `h i q * p i q` of all users, and the payoff is the
-sum of the rates `log (1 + ratio)` over the channels.
+User `i` splits the power budget `P i` over finitely many channels `q`. Each user maximizes their
+own total rate across channels, treating the other users' signals as noise. We assume positive
+channel gains and noise powers.
 
-The payoffs differ from one common function by terms that do not depend on the own action. This
-function is the sum rate if the receiver decodes the users one after the other. It is not the sum of
-the payoffs. So this is an exact potential game with a concave potential. An allocation is an
-equilibrium if and only if it maximizes the potential, and if and only if every user fills water
-over the interference of the others.
+Each user's payoff differs from the same concave potential by a term that depends only on the
+other users' powers. Up to a constant, the potential is the sum rate if the receiver decodes the
+users one after the other. It is not the sum of the payoffs. An allocation is a Nash equilibrium if
+and only if it maximizes the potential.
+With positive budgets and at least one channel, this is equivalent to each user applying
+water-filling against the others' interference. Equilibria can differ in the sum of users' payoffs.
 -/
 
 namespace GameTheoryLib.Examples.PowerAllocation
@@ -45,8 +46,10 @@ noncomputable def game : ConstrainedGame N (fun _ => Q → ℝ) ℝ where
   actions i := {p | (∀ q, 0 ≤ p q) ∧ ∑ q, p q ≤ P i}
   payoff p i := ∑ q, Real.log (1 + h i q * p i q / interference h s p i q)
 
-/-- The sum rate of all users, up to a constant, if the receiver decodes them one after the other.
-It is not the sum of the payoffs of `game`, where each user treats all others as noise.
+/-- The potential sums `log (noise + total received power)` over channels.
+We use natural logarithms for both the potential and the individual rates.
+Up to a constant, it is the sum rate if the receiver decodes the users one after the other. It is
+not the sum of the payoffs of `game`, where each user treats all others as noise.
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011),
 equation (8.23). -/
@@ -83,7 +86,7 @@ private theorem payoff_eq (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q) {p : N
   have hnum := mul_nonneg (hh i q).le (hp i q)
   rw [htot, ← Real.log_div (by positivity) hI.ne', add_div, div_self hI.ne', add_comm]
 
-/-- **The sum rate is an exact potential.**
+/-- A unilateral change in power changes the potential by exactly the user's change in payoff.
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011),
 §8.3.1. -/
@@ -151,7 +154,7 @@ theorem differentiableAt_potential (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s 
     ((DifferentiableAt.fun_sum fun j _ => (hcoord j q).const_mul (h j q)).const_add (s q))
     (total_pos hh hs (fun i => (hp i).1) q).ne'
 
-/-- **An allocation is an equilibrium if and only if it maximizes the sum rate.** -/
+/-- **An allocation is a Nash equilibrium if and only if it maximizes the potential.** -/
 theorem isNashEquilibrium_iff_isMaxOn (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
     (σ : (game h s P).toStrategicGame.Profile) :
     (game h s P).toStrategicGame.IsNashEquilibrium σ ↔
@@ -189,8 +192,9 @@ theorem exists_isNashEquilibrium (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
   exact (isExactPotential hh hs).isOrdinalPotential.isGeneralizedOrdinalPotential
     |>.exists_isNashEquilibrium_of_upperSemicontinuous hc.upperSemicontinuous
 
-/-- **At an equilibrium every user fills water.** User `i` raises the normalized interference
-`interference h s p i q / h i q` of the channels to a common level and spends the whole budget.
+/-- **Nash equilibria are exactly the water-filling profiles.** User `i` spends the full budget
+to raise the channels with low normalized interference `interference h s p i q / h i q` to a
+common level, leaving channels above that level unused.
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011),
 §8.2.1.1. -/

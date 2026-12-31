@@ -225,7 +225,7 @@ theorem isLogitEquilibrium_center (η : Fin 2 → ℝ) : game.IsLogitEquilibrium
       center i = gibbs (η i) u := by
     refine StdSimplex.weights_inj.1 (Finsupp.ext fun c => ?_)
     have hcard : Fintype.card (game.strategy i) = 2 := Fintype.card_bool
-    rw [center_weights, gibbs_weights, hu, Finset.sum_const, Finset.card_univ, hcard, two_nsmul]
+    rw [center_weights, gibbs_weights_eq, hu, Finset.sum_const, Finset.card_univ, hcard, two_nsmul]
     have := Real.exp_pos (r / η i)
     rw [div_eq_div_iff (by norm_num) (by positivity)]
     ring

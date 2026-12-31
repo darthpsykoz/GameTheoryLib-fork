@@ -2,7 +2,7 @@ module
 
 public import GameTheoryLib.Population.BestResponseRate
 public import GameTheoryLib.Population.ClassRevision
-public import GameTheoryLib.Population.Logit
+public import GameTheoryLib.Population.LogitRule
 
 import GameTheoryLib.MathlibExtras.Dissipation
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -92,7 +92,7 @@ theorem continuous_gibbs_payoff (hG : ∀ θ a, Continuous fun x => G.payoff x �
     Continuous fun x => (gibbs (η θ) (G.payoff x θ)).weights a := by
   have h (a : A θ) : Continuous fun x => Real.exp (G.payoff x θ a / η θ) :=
     Real.continuous_exp.comp ((hG θ a).div_const _)
-  simp only [gibbs_weights]
+  simp only [gibbs_weights_eq]
   exact (h a).div (continuous_finsetSum _ fun b _ => h b) fun x =>
     (Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty).ne'
 
@@ -426,7 +426,7 @@ theorem IsLogitPath.logitGain_le (hy : G.IsLogitPath η y) (hη : ∀ θ, 0 < η
       rw [Finset.sum_div, Finset.mul_sum]
       refine Finset.sum_congr rfl fun a _ => ?_
       have := (hη θ).ne'
-      simp only [L, gibbs_weights]
+      simp only [L, gibbs_weights_eq]
       field_simp
     refine ⟨_, by
       simp only [logitGain_eq hη]

@@ -171,7 +171,7 @@ theorem le_sum_gibbs_success (hN : Fintype.card N = 2 * r) {η : ℝ} (hη : 0 <
       rw [potential, Nat.sub_eq_zero_of_le hσ', hN]
       push_cast
       linarith [Nat.cast_nonneg (α := ℝ) (hunters σ)]
-    rw [gibbs_weights, div_le_iff₀ (Finset.sum_pos (fun _ _ => Real.exp_pos _)
+    rw [gibbs_weights_eq, div_le_iff₀ (Finset.sum_pos (fun _ _ => Real.exp_pos _)
       Finset.univ_nonempty)]
     calc Real.exp (potential r σ / η) ≤ Real.exp (2 * r / η) :=
           Real.exp_le_exp.2 (div_le_div_of_nonneg_right hpot hη.le)

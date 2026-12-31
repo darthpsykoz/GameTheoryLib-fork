@@ -83,12 +83,14 @@ GameTheoryLib/
 │   ├── Dissipation.lean                  functions that lose energy, Barbalat's lemma
 │   ├── EmpiricalLaw.lean                 expected ℓ¹ error of independent draws
 │   ├── DriftBound.lean                   long-run averages from a function that goes down (Phase 2AR)
+│   ├── Entropy.lean                      Shannon entropy of finitely supported laws
 │   ├── FinsetInversion.lean              inversion of sums over subsets
 │   ├── FirstOrder.lean                   first-order optimality on convex sets and coordinate minima
 │   ├── FrankWolfe.lean                   curvature bounds & Frank–Wolfe rates for value and gap
 │   ├── FrozenChain.lean                  slowly changing chains and chains with fixed transitions
 │   ├── GenericMatrix.lean                Haar-null singular sets in linear matrix families
 │   ├── GenericProducts.lean              almost all matrices agree with products only on few places
+│   ├── Gibbs.lean                        Gibbs distributions & their variational principle
 │   ├── GibbsLaw.lean                     laws with exponential weights & their limits
 │   ├── GlobalSolution.lean               global solutions of bounded Lipschitz differential equations
 │   ├── GrowthRate.lean                   functions with a growth rate, relative entropy
@@ -473,6 +475,7 @@ GameTheoryLib/
 │   │       ├── Value.lean                    values and one-step equations
 │   │       ├── Paths.lean                    history-dependent strategies and path expectations
 │   │       ├── BestResponse.lean             deterministic best responses and Nash policies
+│   │       ├── Existence.lean                Nash policies of finite games (Fink's theorem)
 │   │       ├── MarkovPotential.lean          Markov potentials and deterministic Nash policies
 │   │       ├── PolicyGradient.lean           visits, policy gradients and stationary policies
 │   │       ├── Smoothness.lean               quadratic bound for Markov potentials
@@ -549,6 +552,10 @@ GameTheoryLib/
 │   ├── BackwardInduction.lean            maximizing plans, continuation payoffs & pure SPE existence
 │   ├── SequentialSubgame.lean            sequential equilibria with perfect information or full reach
 │   ├── Simultaneous.lean                 shared labels within rounds & subgames after joint actions
+│   ├── BoardGame.lean                  (umbrella)
+│   ├── BoardGame/                        games on positions such as chess and Go (Phase 6D)
+│   │   ├── Defs.lean                       BoardGame, plays, strategies & forced results
+│   │   └── Zermelo.lean                    winning positions, positional strategies & determinacy
 │   ├── FeedbackNash.lean                 history trees and the feedback Nash correspondence
 │   ├── Implementation.lean               rules in several steps that lead to a goal (Phase 6H)
 │   ├── ZeroSum.lean                    (umbrella)
@@ -649,8 +656,9 @@ GameTheoryLib/
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
 │   ├── FictitiousPlay.lean               fictitious play in continuous time (Phase 9Q)
 │   ├── Gain.lean                         the highest payoff & the possible gain (Phase 9Q)
-│   ├── Logit.lean                        the logit rule, rest points as almost equilibria (Phase 9I)
+│   ├── Logit.lean                        logit equilibria: Gibbs best replies, existence & uniqueness
 │   ├── LogitLearning.lean                the logit rule in potential & contractive games (Phase 9I)
+│   ├── LogitRule.lean                    the logit rule, rest points as almost equilibria (Phase 9I)
 │   ├── LongRun.lean                      functions that increase along a path (Phase 9H)
 │   ├── MixedTypes.lean                   replicator dynamics of agents with mixed strategies (Phase 9AA)
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
@@ -764,7 +772,7 @@ Active module flow:
   MathlibExtras/{DriftBound, EmpiricalLaw, Mixture} + NormalForm/WeaklyAcyclic ──► NormalForm/Experiments
   NormalForm/Potential/BestResponse ──► NormalForm/Potential/BestResponsePlay
   NormalForm/{Constrained, Potential/Approximate} ──► NormalForm/Potential/MovingCosts
-  MathlibExtras/RelativeEntropy ──► MathlibExtras/GibbsLaw
+  MathlibExtras/{Entropy, RelativeEntropy} ──► MathlibExtras/Gibbs ──► MathlibExtras/GibbsLaw
   MathlibExtras/{GibbsLaw, MixingChain} + NormalForm/Potential/Basic ──► NormalForm/Potential/LogitPlay
   MathlibExtras/{SlowChain, StationaryLaw} + NormalForm/Potential/LogitPlay ──► NormalForm/Potential/LogitTime
   NormalForm/Improvement ──► NormalForm/Satisfaction
@@ -836,6 +844,7 @@ Active module flow:
   ExtensiveForm/Sequential + NormalForm/Perfect ──► ExtensiveForm/AgentForm
   ExtensiveForm/{AgentForm, BackwardInduction} ──► ExtensiveForm/SequentialSubgame
   NormalForm/ZeroSum/SaddlePoint + ExtensiveForm/BackwardInduction ──► ExtensiveForm/ZeroSum/SaddlePoint
+  ExtensiveForm/BoardGame/Defs ──► ExtensiveForm/BoardGame/Zermelo
   Dynamic/FeedbackNash + ExtensiveForm/Simultaneous ──► ExtensiveForm/FeedbackNash
   NormalForm/Implementation ──► ExtensiveForm/Implementation ──► ExtensiveForm/VetoVoting
   NormalForm/VetoPower + ExtensiveForm/VetoVoting ──► ExtensiveForm/VetoCore
@@ -898,6 +907,7 @@ Active module flow:
   NormalForm/Potential/Mixed + Repeated/Stochastic/NPlayer/BestResponse ──► Repeated/Stochastic/NPlayer/MarkovPotential
   MathlibExtras/{Mixture, ProductLaw} + Repeated/Stochastic/NPlayer/MarkovPotential
       ──► Repeated/Stochastic/NPlayer/PolicyGradient ──► Repeated/Stochastic/NPlayer/Smoothness
+  MathlibExtras/SimplexProduct + Repeated/Stochastic/NPlayer/Smoothness ──► Repeated/Stochastic/NPlayer/Existence
   MathlibExtras/SimplexProjection + Repeated/Stochastic/NPlayer/Smoothness ──► Repeated/Stochastic/NPlayer/GradientPlay
   MathlibExtras/{DiscountedExpectation, DiscountedSum} ──► DiscountedComparison ──► MarkovLimit
   MathlibExtras/DiscountedComparison + Repeated/Stochastic/NPlayer/Value ──► Repeated/StochasticFolk/Plan
@@ -1017,6 +1027,7 @@ Active module flow:
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm
   MathlibExtras/SimplexProduct + Population/Defs ──► Population/Equilibrium
+  MathlibExtras/{Brouwer, Gibbs} + Population/Defs ──► Population/Logit
   MathlibExtras/{GlobalSolution, Tilt} + Population/Replicator ──► Population/Existence
   MathlibExtras/MonotoneVI + Population/Stability ──► Population/Contractive
   MathlibExtras/GrowthRate ──► Population/Replicator ──► Population/Dominance
@@ -1056,9 +1067,9 @@ Active module flow:
   NormalForm/ReplicatorAverages + Population/{PlayersFictitiousPlay, ReplicatorAverage}
       ──► Population/PlayersAverage
   NormalForm/LogitEquilibrium + Population/{ClassLogit, PlayersFictitiousPlay} ──► Population/PlayersLogit
-  MathlibExtras/{Brouwer, GibbsLaw} + Population/RevisionExistence ──► Population/Logit
-  Population/{BestResponseRate, ClassRevision, Logit} ──► Population/ClassLogit
-  Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
+  MathlibExtras/{Brouwer, GibbsLaw} + Population/{Logit, RevisionExistence} ──► Population/LogitRule
+  Population/{BestResponseRate, ClassRevision, LogitRule} ──► Population/ClassLogit
+  Population/{Contractive, LogitRule, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier
   Population/{Carrier, Equilibrium} ──► Population/Essential
   NormalForm/{Proper, StrictlyPerfect} + Population/{Essential, NormalForm}

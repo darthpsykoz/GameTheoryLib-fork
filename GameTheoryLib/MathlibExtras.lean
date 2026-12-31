@@ -23,12 +23,14 @@ public import GameTheoryLib.MathlibExtras.DiscountedTrajectory
 public import GameTheoryLib.MathlibExtras.Dissipation
 public import GameTheoryLib.MathlibExtras.DriftBound
 public import GameTheoryLib.MathlibExtras.EmpiricalLaw
+public import GameTheoryLib.MathlibExtras.Entropy
 public import GameTheoryLib.MathlibExtras.FinsetInversion
 public import GameTheoryLib.MathlibExtras.FirstOrder
 public import GameTheoryLib.MathlibExtras.FrankWolfe
 public import GameTheoryLib.MathlibExtras.FrozenChain
 public import GameTheoryLib.MathlibExtras.GenericMatrix
 public import GameTheoryLib.MathlibExtras.GenericProducts
+public import GameTheoryLib.MathlibExtras.Gibbs
 public import GameTheoryLib.MathlibExtras.GibbsLaw
 public import GameTheoryLib.MathlibExtras.GlobalSolution
 public import GameTheoryLib.MathlibExtras.GrowthRate

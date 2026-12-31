@@ -11,6 +11,7 @@ and \leanmod{GameTheoryLib.Population.Stability} contains the notions of stabili
 \leanmod{GameTheoryLib.Population.Contractive}. The replicator dynamics are in
 \leanmod{GameTheoryLib.Population.Replicator}, \leanmod{GameTheoryLib.Population.Existence},
 \leanmod{GameTheoryLib.Population.Dominance} and \leanmod{GameTheoryLib.Population.Convergence}.
+Equilibria with an entropy reward are in \leanmod{GameTheoryLib.Population.Logit}.
 Agents with mixed strategies are in \leanmod{GameTheoryLib.Population.MixedTypes}.
 Competition with the whole population is in \leanmod{GameTheoryLib.Population.PlayingTheField}.
 Continuously stable strategies are in \leanmod{GameTheoryLib.Population.ContinuousStability}.
@@ -324,6 +325,40 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   The states that do not use all actions are a compact set, and paths depend continuously on their start. So there are an open set $U$ around these states and numbers $R$ and $\delta > 0$ such that, for each path that starts in $U$, the integral of $g$ until some time $T \in (0, R]$ is at least $\delta$. On a path that uses all actions, the relative entropy of $p$ has the derivative $-g$. It is not negative, so the path cannot stay in $U$. Outside $U$ it is bounded. After the path enters $U$, it can grow only by a bounded amount. So it is bounded in the long run, and no share comes close to zero.
 \end{proof}
 
+\section{Equilibria with an entropy reward}
+
+\begin{definition}[Logit equilibrium]
+  \label{def:logit-equilibrium}
+  \lean{GameTheoryLib.MathlibExtras.entropy, GameTheoryLib.MathlibExtras.gibbs, GameTheoryLib.PopulationGame.IsLogitEquilibrium}
+  \leanok
+  \uses{def:population-game}
+  Let $H(x) = -\sum_a x_a \log x_a$ and $\eta > 0$. A state $x$ is a \emph{logit equilibrium} if
+  $y \cdot F(x) + \eta H(y) \le x \cdot F(x) + \eta H(x)$ for every $y$~\cite{McKelveyPalfrey1995}.
+\end{definition}
+
+\begin{theorem}[Existence, uniqueness and limits]
+  \label{thm:logit-equilibrium}
+  \lean{GameTheoryLib.MathlibExtras.iConvexComb_add_entropy_le, GameTheoryLib.MathlibExtras.eq_gibbs_of_le, GameTheoryLib.PopulationGame.isLogitEquilibrium_iff, GameTheoryLib.PopulationGame.exists_isLogitEquilibrium, GameTheoryLib.PopulationGame.IsContractive.existsUnique_isLogitEquilibrium, GameTheoryLib.PopulationGame.IsLogitEquilibrium.groupPayoff_le, GameTheoryLib.PopulationGame.isNashEquilibrium_of_tendsto_isLogitEquilibrium}
+  \leanok
+  \uses{def:logit-equilibrium, thm:contractive-games}
+  Let there be $n \ge 1$ actions.
+  \begin{enumerate}
+    \item A state is a logit equilibrium if and only if $x_a$ is proportional to $e^{F_a(x)/\eta}$.
+    \item If payoffs are continuous, then a logit equilibrium exists. If the game is also contractive, then
+          there is exactly one.
+    \item At a logit equilibrium, $y \cdot F(x) \le x \cdot F(x) + \eta \log n$ for every $y$. For continuous
+          payoffs, limits of logit equilibria for $\eta \to 0$ are Nash equilibria.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The objective of $y$ is a constant minus $\eta$ times the relative entropy of $y$ with respect to the
+  distribution in the first part. Brouwer's theorem gives a fixed point. If there are two equilibria of a
+  contractive game, then the sum of their inequalities shows that each is a best reply to the other, and
+  best replies are unique. The last part holds because $0 \le H \le \log n$.
+\end{proof}
+
 \section{Conflicts with roles}
 
 \begin{theorem}[Haigh's test]
@@ -556,10 +591,10 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
 
 \begin{theorem}[Rest points of the logit rule]
   \label{thm:logit-rest-points}
-  \lean{GameTheoryLib.PopulationGame.groupPayoff_le_of_logit_eq, GameTheoryLib.PopulationGame.payoff_eq_of_logit_eq, GameTheoryLib.PopulationGame.isNashEquilibrium_of_tendsto_logit, GameTheoryLib.PopulationGame.exists_logit_eq, GameTheoryLib.PopulationGame.IsContractive.eq_of_logit_eq, GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_logitRule}
+  \lean{GameTheoryLib.PopulationGame.logit_eq_iff_isLogitEquilibrium, GameTheoryLib.PopulationGame.groupPayoff_le_of_logit_eq, GameTheoryLib.PopulationGame.payoff_eq_of_logit_eq, GameTheoryLib.PopulationGame.isNashEquilibrium_of_tendsto_logit, GameTheoryLib.PopulationGame.exists_logit_eq, GameTheoryLib.PopulationGame.IsContractive.eq_of_logit_eq, GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_logitRule}
   \leanok
-  \uses{def:logit-rule, def:population-game, thm:contractive-games}
-  Let $\eta > 0$, and let $n$ be the number of actions.
+  \uses{def:logit-rule, def:logit-equilibrium, thm:contractive-games}
+  Let $\eta > 0$, and let $n$ be the number of actions. The rest points are the logit equilibria of Definition~\ref{def:logit-equilibrium}.
   \begin{enumerate}
     \item If $x$ is a rest point, then $y \cdot F(x) \le x \cdot F(x) + \eta \log n$ for each group $y$. It is a Nash equilibrium only if all actions earn the same at $x$.
     \item Let the payoffs be continuous. Then there is a rest point. If $\eta_i \to 0$, then each limit of rest points for the noise $\eta_i$ is a Nash equilibrium.
@@ -571,8 +606,8 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
 
 \begin{proof}
   \leanok
-  \uses{thm:brouwer, thm:revision-existence}
-  Let $Z = \sum_a e^{F_a / \eta}$. Then $F_a = \eta \log L_a + \eta \log Z \le \eta \log Z$. At a rest point, the average payoff is $\eta \log Z$ minus $\eta$ times the entropy of $x$, which is at most $\log n$. A rest point exists by Brouwer's theorem. In a contractive game, two rest points $x$ and $y$ satisfy $\eta \sum_a (y_a - x_a) (\log y_a - \log x_a) \le 0$, so $x = y$.
+  \uses{thm:brouwer, thm:revision-existence, thm:logit-equilibrium}
+  The first part of Theorem~\ref{thm:logit-equilibrium} says that rest points are logit equilibria. Let $Z = \sum_a e^{F_a / \eta}$. Then $F_a = \eta \log L_a + \eta \log Z \le \eta \log Z$. At a rest point, the average payoff is $\eta \log Z$ minus $\eta$ times the entropy of $x$, which is at most $\log n$. A rest point exists by Brouwer's theorem. The uniqueness in contractive games is in Theorem~\ref{thm:logit-equilibrium}.
 \end{proof}
 
 \begin{theorem}[The logit rule in the long run]
@@ -691,6 +726,22 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   zero. If an action is not in use at time zero, it never appears. For $w = l$, the relative entropy is
   constant, so no share comes close to zero, and Theorem~\ref{thm:time-average} applies.
   For $w \ge l$, the game is contractive, and Theorems~\ref{thm:contractive-learning} and~\ref{thm:logit-learning} apply.
+\end{proof}
+
+\begin{theorem}[Rock, paper, scissors with an entropy reward]
+  \label{thm:rps-logit}
+  \lean{GameTheoryLib.Examples.NoisyThrows.isLogitEquilibrium_center, GameTheoryLib.Examples.NoisyThrows.isContractive, GameTheoryLib.Examples.NoisyThrows.isLogitEquilibrium_iff_eq_center}
+  \leanok
+  \uses{thm:logit-equilibrium, thm:contractive-games}
+  A win yields $w$ and a loss costs $l$. For all $\eta \ge 0$, no group does better than the state
+  $(1/3, 1/3, 1/3)$ if $\eta$ times the entropy is added to the payoffs. If $w \ge l$ and $\eta > 0$, it is
+  the only logit equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:logit-equilibrium}
+  The state is a Nash equilibrium, and it has the largest entropy. For $w \ge l$ the game is contractive.
 \end{proof}
 
 \begin{theorem}[Help in a circle]
@@ -1461,7 +1512,7 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   \label{thm:players-logit}
   \lean{GameTheoryLib.StrategicGame.isLogitState_toClassGame_iff, GameTheoryLib.StrategicGame.exists_isLogitPath_toClassGame, GameTheoryLib.StrategicGame.IsWeightedPotential.isLogitEquilibrium_of_mapClusterPt, GameTheoryLib.StrategicGame.exists_forall_tendsto_logitEquilibrium, GameTheoryLib.StrategicGame.isApproxNashEquilibrium_of_isLogitPath}
   \leanok
-  \uses{thm:players-as-classes, def:class-logit, def:logit-equilibrium, lem:logit-gain, thm:approximate-improvement}
+  \uses{thm:players-as-classes, def:class-logit, def:game-logit-equilibrium, lem:logit-gain, thm:approximate-improvement}
   Take a finite game where each player $i$ has at least one action and the noise $\eta_i > 0$. Each player is a class, as in Theorem~\ref{thm:players-as-classes}.
   \begin{enumerate}
     \item The logit states are the logit equilibria. A path of the logit dynamics starts at each profile of mixed strategies.
@@ -1480,7 +1531,7 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   \label{thm:pennies-logit}
   \lean{GameTheoryLib.Examples.CirclingPennies.isLogitEquilibrium_center, GameTheoryLib.Examples.CirclingPennies.tendsto_logit}
   \leanok
-  \uses{thm:circling-pennies, def:class-logit, def:logit-equilibrium, thm:players-as-classes}
+  \uses{thm:circling-pennies, def:class-logit, def:game-logit-equilibrium, thm:players-as-classes}
   In the game of Theorem~\ref{thm:circling-pennies}, each path of the logit dynamics converges to the uniform mixed strategies, for each start and all $\eta_i > 0$.
 \end{theorem}
 

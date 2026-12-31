@@ -166,7 +166,7 @@ theorem eq_gibbs [∀ θ, Fintype (A θ)] (h : G.IsReplicatorPath y) (hG : G.Has
   rw [h.eq_tilt hG hT]
   refine (eq_tilt_of_forall (k := ((y 0 θ).weights c *
     ∑ b, Real.exp (G.payoff (averageState y T) θ b / T⁻¹))⁻¹) fun a => ?_).symm
-  rw [gibbs_weights, h₀ a c, div_inv_eq_mul, mul_comm (G.payoff _ θ a)]
+  rw [gibbs_weights_eq, h₀ a c, div_inv_eq_mul, mul_comm (G.payoff _ θ a)]
   field_simp
 
 /-! ### The average state follows perturbed best responses -/

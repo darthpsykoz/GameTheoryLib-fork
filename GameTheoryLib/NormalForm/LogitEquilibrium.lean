@@ -161,7 +161,7 @@ theorem exists_isLogitEquilibrium (G : StrategicGame N ℝ) [∀ i, Fintype (G.s
   have hf (μ : G.mixedExtension.Profile) (i : N) : f (fun j => ⇑(μ j).weights) i =
       ⇑(gibbs (η i) fun a => G.expectedPayoff (deviate μ i (.single a)) i).weights := by
     funext a
-    simp only [f, pay_eq, gibbs_weights]
+    simp only [f, pay_eq, gibbs_weights_eq]
   have hcont : Continuous f := by
     refine continuous_pi fun i => continuous_pi fun a => ?_
     have h (b : G.strategy i) : Continuous fun x => Real.exp (pay G x i b / η i) :=

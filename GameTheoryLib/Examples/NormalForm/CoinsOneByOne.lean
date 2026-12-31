@@ -68,7 +68,7 @@ private theorem excess_deviate (σ : (game N).Profile) (i : N) (b : (game N).str
 private theorem gibbs_avg (η : ℝ) (f : Bool → ℝ) :
     (gibbs η fun _ : Bool => (0 : ℝ)).iConvexComb f = (f true + f false) / 2 := by
   rw [iConvexComb_eq_univ_sum, Fintype.sum_bool]
-  simp only [gibbs_weights, Fintype.sum_bool, zero_div, Real.exp_zero]
+  simp only [gibbs_weights_eq, Fintype.sum_bool, zero_div, Real.exp_zero]
   ring
 
 variable {m : StdSimplex ℝ N} {η : ℝ}
@@ -166,7 +166,7 @@ private theorem gibbs_excess_sq [Nonempty N] :
       Fintype.card N := by
   have hK : (Fintype.card N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
   let m : StdSimplex ℝ N := gibbs 1 fun _ => 0
-  have hm (i : N) : m.weights i = 1 / Fintype.card N := by simp [m, gibbs_weights]
+  have hm (i : N) : m.weights i = 1 / Fintype.card N := by simp [m, partitionFunction]
   have h := congrArg (fun p => p.iConvexComb fun σ : (game N).Profile => excess σ ^ 2)
     (isExactPotential (N := N).gibbs_iConvexComb_logitStep η m)
   rw [← iConvexComb_assoc] at h

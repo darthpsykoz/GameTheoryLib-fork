@@ -2575,7 +2575,8 @@ statements here.
   \label{thm:water-filling}
   \lean{GameTheoryLib.MathlibExtras.existsUnique_sum_waterFill_eq, GameTheoryLib.MathlibExtras.isMaxOn_sum_log_iff_exists}
   \leanok
-  Let $\alpha_i > 0$ and $P > 0$. The unique maximizer of $\sum_i \log(\alpha_i + x_i)$ over $x \ge 0$ with
+  Let $i$ range over a nonempty finite set, with $\alpha_i > 0$ and $P > 0$.
+  The unique maximizer of $\sum_i \log(\alpha_i + x_i)$ over $x \ge 0$ with
   $\sum_i x_i \le P$ is $x_i = \max(\nu - \alpha_i, 0)$, where the level $\nu$ is the unique number for which the budget is
   used up~\cite[Example~5.2]{BoydVandenberghe2004}.
 \end{theorem}
@@ -2592,17 +2593,21 @@ statements here.
   \lean{GameTheoryLib.Examples.PowerControl.exists_isNashEquilibrium_iff, GameTheoryLib.Examples.PowerControl.isNashEquilibrium_iff, GameTheoryLib.Examples.PowerControl.existsUnique_isNashEquilibrium_boundedGame}
   \leanok
   \uses{thm:standard-best-response}
-  Let $K \ge 1$ users with gains $h_i$ and noise $s$ maximize $R_i f(\gamma_i) / p_i$, where
-  $\gamma_i = h_i p_i / (s + \sum_{j \ne i} h_j p_j)$. Let $f(x) / x$ increase strictly up to $\beta$ and be smaller above
-  $\beta$. An equilibrium exists if and only if $(K - 1) \beta < 1$, and then
-  $h_i p_i = \beta s / (1 - (K - 1) \beta)$. With power limits there is always exactly one equilibrium.
+  Let $K \ge 1$ users have positive gains $h_i$, rates $R_i$ and noise power $s$. Each chooses $p_i \ge 0$
+  to maximize $R_i f(\gamma_i) / p_i$, where $\gamma_i = h_i p_i / (s + \sum_{j \ne i} h_j p_j)$.
+  Take the payoff at $p_i=0$ and the efficiency at $x=0$ to be zero. Suppose $f(x)/x$ increases strictly on
+  $[0,\beta]$ for some $\beta>0$ and is strictly below $f(\beta)/\beta$ for $x>\beta$.
+  Without power limits, an equilibrium exists if and only if $(K - 1) \beta < 1$, and then
+  $h_i p_i = \beta s / (1 - (K - 1) \beta)$. With positive power limits there is exactly one equilibrium.
 \end{theorem}
 
 \begin{proof}
   \leanok
   \uses{thm:standard-best-response}
-  The best response keeps $\gamma_i = \beta$, so it is $\beta (s + \sum_{j \ne i} h_j p_j) / h_i$. This map is standard.
+  The unconstrained best response sets $\gamma_i = \beta$, so it is $\beta (s + \sum_{j \ne i} h_j p_j) / h_i$.
   Summing the equations $h_i p_i (1 + \beta) = \beta (s + \sum_j h_j p_j)$ gives the condition and the closed form.
+  With a power limit, each user takes the smaller of this best response and their limit.
+  This map is standard and bounded, so Theorem~\ref{thm:standard-best-response} gives uniqueness.
 \end{proof}
 
 \begin{theorem}[Power allocation]
@@ -2610,16 +2615,19 @@ statements here.
   \lean{GameTheoryLib.Examples.PowerAllocation.isNashEquilibrium_iff_isMaxOn, GameTheoryLib.Examples.PowerAllocation.isNashEquilibrium_iff_waterFill}
   \leanok
   \uses{thm:water-filling, def:nash-eq}
-  Let the users split power budgets over parallel channels and maximize their total rates. A profile is an equilibrium
-  if and only if it maximizes $\sum_q \log(s_q + \sum_j h_{jq} p_{jq})$, and if and only if every user fills water over
-  the interference of the others.
+  Each user splits a power budget over parallel channels to maximize their own rate, treating interference as noise.
+  For positive gains and noise powers, a feasible profile is a Nash equilibrium if and only if it maximizes the
+  potential $\sum_q \log(s_q + \sum_j h_{jq} p_{jq})$~\cite[Eq.~(8.23)]{LasaulceTembine2011}.
+  With positive budgets and at least one channel, this is equivalent to each user applying water-filling
+  against the others' interference.
 \end{theorem}
 
 \begin{proof}
   \leanok
   \uses{thm:water-filling}
-  The payoff of user $i$ is this sum minus a term that depends on the others alone. So the sum is an exact potential. It is
-  concave and differentiable, so equilibria are its maximizers. For fixed powers of the others, apply
+  The payoff of user $i$ equals the potential minus $\sum_q \log(s_q + \sum_{j\ne i} h_{jq}p_{jq})$.
+  This second term is independent of user $i$'s allocation, so the potential is exact.
+  It is concave and differentiable, so equilibria are its maximizers. For fixed powers of the others, apply
   Theorem~\ref{thm:water-filling}.
 \end{proof}
 
@@ -4859,7 +4867,7 @@ outcomes.
 
 \begin{definition}[Gibbs law]
   \label{def:gibbs-law}
-  \lean{GameTheoryLib.MathlibExtras.gibbs, GameTheoryLib.MathlibExtras.gibbs_weights, GameTheoryLib.MathlibExtras.gibbs_weights_pos}
+  \lean{GameTheoryLib.MathlibExtras.gibbs, GameTheoryLib.MathlibExtras.gibbs_weights_eq, GameTheoryLib.MathlibExtras.gibbs_weights_pos}
   \leanok
   Let $A$ be finite and not empty. For $u : A \to \mathbb{R}$ and a number $\eta$, the \emph{Gibbs law} gives the point $a$ the probability $e^{u(a) / \eta} / \sum_b e^{u(b) / \eta}$.
 \end{definition}
@@ -5073,7 +5081,7 @@ outcomes.
 \end{proof}
 
 \begin{definition}[Logit equilibrium]
-  \label{def:logit-equilibrium}
+  \label{def:game-logit-equilibrium}
   \lean{GameTheoryLib.StrategicGame.IsLogitEquilibrium, GameTheoryLib.StrategicGame.IsLogitEquilibrium.weights_pos, GameTheoryLib.StrategicGame.IsLogitEquilibrium.weights_lt_iff}
   \leanok
   \uses{def:strategic-game, def:strategic-mixed-extension, def:mixed-strategy, def:gibbs-law}
@@ -5081,10 +5089,10 @@ outcomes.
 \end{definition}
 
 \begin{theorem}[Logit equilibria]
-  \label{thm:logit-equilibrium}
+  \label{thm:game-logit-equilibrium}
   \lean{GameTheoryLib.StrategicGame.exists_isLogitEquilibrium, GameTheoryLib.StrategicGame.IsLogitEquilibrium.expectedPayoff_deviate_le, GameTheoryLib.StrategicGame.isLogitEquilibrium_iff, GameTheoryLib.StrategicGame.isNashEquilibrium_of_tendsto_isLogitEquilibrium, GameTheoryLib.StrategicGame.IsExactPotential.isLogitEquilibrium, GameTheoryLib.TwoPlayerGame.isLogitEquilibrium_unique}
   \leanok
-  \uses{def:logit-equilibrium, def:strategic-mixed-extension, def:nash-eq, def:mixed-strategy, def:potential-games}
+  \uses{def:game-logit-equilibrium, def:strategic-mixed-extension, def:nash-eq, def:mixed-strategy, def:potential-games}
   Let a game have finitely many players and actions.
   \begin{enumerate}
     \item There is a logit equilibrium for all numbers $\eta_i$.
@@ -5110,7 +5118,7 @@ outcomes.
   \label{thm:uneven-pennies}
   \lean{GameTheoryLib.Examples.UnevenPennies.pennies, GameTheoryLib.Examples.UnevenPennies.game, GameTheoryLib.Examples.UnevenPennies.rowWeight, GameTheoryLib.Examples.UnevenPennies.colWeight, GameTheoryLib.Examples.UnevenPennies.rowWeight_eq_half, GameTheoryLib.Examples.UnevenPennies.half_lt_rowWeight}
   \leanok
-  \uses{def:logit-equilibrium, def:strategic-mixed-extension, def:nash-eq, def:mixed-strategy}
+  \uses{def:game-logit-equilibrium, def:strategic-mixed-extension, def:nash-eq, def:mixed-strategy}
   The row player wins $x > 0$ if both players show heads, and $1$ if both show tails. The column player wins $1$ if they show different sides. In each Nash equilibrium, the row player shows heads with the probability $1/2$. Let $x > 1$ and $\eta_i > 0$. At a logit equilibrium, the row player shows heads with a probability of more than $1/2$, and the column player with a probability of less than $1/2$.
 \end{theorem}
 

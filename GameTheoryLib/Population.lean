@@ -24,6 +24,7 @@ public import GameTheoryLib.Population.FictitiousPlay
 public import GameTheoryLib.Population.Gain
 public import GameTheoryLib.Population.Logit
 public import GameTheoryLib.Population.LogitLearning
+public import GameTheoryLib.Population.LogitRule
 public import GameTheoryLib.Population.LongRun
 public import GameTheoryLib.Population.MixedTypes
 public import GameTheoryLib.Population.NormalForm
@@ -54,6 +55,6 @@ public import GameTheoryLib.Population.Tolls
 /-!
 # Population games
 
-Games in large populations, existence of equilibria, evolutionary stability, and the replicator
-dynamics.
+Games in large populations, existence of equilibria, evolutionary stability, the replicator
+dynamics, and equilibria with an entropy reward.
 -/

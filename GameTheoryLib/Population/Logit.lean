@@ -1,288 +1,131 @@
 module
 
-public import GameTheoryLib.MathlibExtras.GibbsLaw
-public import GameTheoryLib.Population.Revision
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import GameTheoryLib.MathlibExtras.Gibbs
+public import GameTheoryLib.Population.Defs
 
 import GameTheoryLib.MathlibExtras.Brouwer
-import GameTheoryLib.MathlibExtras.SimplexTopology
-import GameTheoryLib.Population.RevisionExistence
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /-!
-# The logit rule
+# Equilibria with an entropy reward
 
-In the logit rule, agents do not always switch to a best action. They choose the action `a` with a
-probability proportional to `exp (u a / η)`, where `u a` is its payoff. The number `η > 0` is the
-noise. If it is small, then agents mostly choose the best actions.
+Members of a large population maximize their average payoff plus `η` times the entropy of their
+mixed action. The entropy rewards exploration, or it describes small mistakes. The best reply is
+then unique, and it is the Gibbs distribution of the payoffs. A population state that is its own
+best reply is a logit equilibrium.
 
-The rule rests at a state exactly if the state is equal to its own logit choice
-(`drift_logitRule_eq_zero_iff`). Such a state exists if the payoffs are continuous
-(`exists_logit_eq`). All actions are in use there, so it is an equilibrium only if all actions earn
-the same. But it is almost an equilibrium: nobody can gain more than `η * log n`, where `n` is the
-number of actions (`groupPayoff_le_of_logit_eq`). If the noise goes to zero, then the limits of
-these states are Nash equilibria (`isNashEquilibrium_of_tendsto_logit`).
-
-In a contractive game, there is only one such state (`IsContractive.eq_of_logit_eq`).
-
-## References
-
-* `[LT11]`, §6.7
+Logit equilibria exist for all continuous payoffs, and there is only one if the game is contractive.
+They are approximate Nash equilibria, and exact ones in the limit of a vanishing `η`.
 -/
 
 namespace GameTheoryLib.PopulationGame
 
-public section
+@[expose] public section
 
-open Convexity Filter MathlibExtras Set
+open Convexity Filter MathlibExtras
 open scoped Topology
 
-variable {A : Type*} [Fintype A] {G : PopulationGame A} {η : ℝ} {x y : StdSimplex ℝ A}
+variable {A : Type*} {G : PopulationGame A} {η : ℝ} {x y : StdSimplex ℝ A}
 
-/-- The sum of all exponential weights. -/
-private noncomputable def total (η : ℝ) (u : A → ℝ) : ℝ := ∑ a, Real.exp (u a / η)
+/-- A state is a logit equilibrium if no group does better than the population, when `η` times the
+entropy is added to the payoffs.
 
-private theorem total_pos [Nonempty A] (η : ℝ) (u : A → ℝ) : 0 < total η u :=
-  Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
+Reference: McKelvey & Palfrey, *Quantal Response Equilibria for Normal Form Games* (1995), for
+finitely many players. -/
+def IsLogitEquilibrium (G : PopulationGame A) (η : ℝ) (x : StdSimplex ℝ A) : Prop :=
+  ∀ y, G.groupPayoff y x + η * entropy y ≤ G.groupPayoff x x + η * entropy x
 
-/-- The logit choice for the payoffs `u` and the noise `η`. -/
-noncomputable def logit [Nonempty A] (η : ℝ) (u : A → ℝ) : StdSimplex ℝ A :=
-  gibbs η u
+/-- Without the entropy, a logit equilibrium is a Nash equilibrium. -/
+theorem isLogitEquilibrium_zero : G.IsLogitEquilibrium 0 x ↔ G.IsNashEquilibrium x := by
+  simp [IsLogitEquilibrium, IsNashEquilibrium]
 
-/-- The logit choice is the Gibbs law of the payoffs. -/
-theorem logit_eq_gibbs [Nonempty A] (η : ℝ) (u : A → ℝ) : logit η u = gibbs η u := by
-  rfl
-
-/-- The probabilities of the logit choice.
-
-Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), equation
-(6.30). -/
-theorem logit_weights [Nonempty A] (η : ℝ) (u : A → ℝ) (a : A) :
-    (logit η u).weights a = Real.exp (u a / η) / ∑ b, Real.exp (u b / η) :=
-  gibbs_weights η u a
-
-/-- All actions have a positive probability in the logit choice. -/
-theorem logit_weights_pos [Nonempty A] (η : ℝ) (u : A → ℝ) (a : A) :
-    0 < (logit η u).weights a :=
-  gibbs_weights_pos η u a
-
-/-- The payoffs are, up to a constant, `η` times the logarithms of the probabilities. -/
-theorem logit_payoff_eq [Nonempty A] (hη : η ≠ 0) (u : A → ℝ) (a : A) :
-    u a = η * Real.log ((logit η u).weights a) + η * Real.log (∑ b, Real.exp (u b / η)) :=
-  gibbs_eq_mul_log hη u a
-
-/-- Agents switch to the action `a` at a rate equal to its probability in the logit choice. This
-does not depend on their own action.
-
-Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), equation
-(6.30). -/
-@[expose]
-noncomputable def logitRule [Nonempty A] (G : PopulationGame A) (η : ℝ) (x : StdSimplex ℝ A)
-    (_b a : A) : ℝ :=
-  (logit η (G.payoff x)).weights a
-
-/-- The state moves in the direction of the logit choice. -/
-theorem drift_logitRule [Nonempty A] (x : StdSimplex ℝ A) (a : A) :
-    drift (G.logitRule η) x a = (logit η (G.payoff x)).weights a - x.weights a := by
-  simp only [drift, logitRule, ← Finset.sum_mul, StdSimplex.total_of_fintype, one_mul, mul_one]
-
-/-- The logit rule rests at a state if and only if the state is equal to its logit choice. -/
-theorem drift_logitRule_eq_zero_iff [Nonempty A] :
-    (∀ a, drift (G.logitRule η) x a = 0) ↔ logit η (G.payoff x) = x := by
-  simp only [drift_logitRule, sub_eq_zero]
-  exact ⟨fun h => StdSimplex.weights_inj.mp (Finsupp.ext h), fun h a => by rw [h]⟩
-
-/-! ### Almost an equilibrium -/
-
-/-- **The logit choice is almost a best reply.** Compared with the logit choice, no action earns
-more than `η * log n` more, where `n` is the number of actions. -/
-theorem le_iConvexComb_logit_add [Nonempty A] (hη : 0 < η) (u : A → ℝ) (a : A) :
-    u a ≤ ∑ b, (logit η u).weights b * u b + η * Real.log (Fintype.card A) :=
-  le_sum_gibbs_add hη u a
-
-/-- **The rest points are almost equilibria.** If the logit rule rests at `x`, then no group earns
-more than `η * log n` more than the population, where `n` is the number of actions.
-
-Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), Section 6.7,
-after equation (6.30), without a bound and without a proof. -/
-theorem groupPayoff_le_of_logit_eq [Nonempty A] (hη : 0 < η) (hx : logit η (G.payoff x) = x)
-    (y : StdSimplex ℝ A) :
+/-- A logit equilibrium gains at most `η * log n` from a change of actions, where `n` is the number
+of actions. -/
+theorem IsLogitEquilibrium.groupPayoff_le [Fintype A] (hη : 0 ≤ η)
+    (h : G.IsLogitEquilibrium η x) (y : StdSimplex ℝ A) :
     G.groupPayoff y x ≤ G.groupPayoff x x + η * Real.log (Fintype.card A) := by
-  have h (a : A) := le_iConvexComb_logit_add hη (G.payoff x) a
-  rw [hx, ← groupPayoff_eq_sum] at h
-  rw [groupPayoff_eq_sum G y]
-  refine (Finset.sum_le_sum fun a _ => mul_le_mul_of_nonneg_left (h a)
-    (y.weights_nonneg a)).trans_eq ?_
-  rw [← Finset.sum_mul, y.total_of_fintype, one_mul]
+  have h₁ := mul_nonneg hη (entropy_nonneg y)
+  have h₂ := mul_le_mul_of_nonneg_left (entropy_le_log_card x) hη
+  linarith [h y]
 
-/-- A rest point of the logit rule is a Nash equilibrium only if all actions earn the same. -/
-theorem payoff_eq_of_logit_eq [Nonempty A] (hx : logit η (G.payoff x) = x)
-    (h : G.IsNashEquilibrium x) (a b : A) : G.payoff x a = G.payoff x b := by
-  have hs (a : A) : a ∈ x.weights.support := by
-    rw [Finsupp.mem_support_iff, ← hx]
-    exact (logit_weights_pos η _ a).ne'
-  rw [h.payoff_eq (hs a), h.payoff_eq (hs b)]
+/-- If logit equilibria converge while `η` tends to zero, then the limit is a Nash equilibrium.
 
-/-- **Little noise.** If the noise goes to zero, then the limits of rest points of the logit rule
-are Nash equilibria. -/
-theorem isNashEquilibrium_of_tendsto_logit [Nonempty A]
-    (hG : ∀ a, Continuous fun x => G.payoff x a) {ι : Type*} {l : Filter ι} [l.NeBot]
-    {η : ι → ℝ} {x : ι → StdSimplex ℝ A} {z : StdSimplex ℝ A} (hη : ∀ i, 0 < η i)
-    (hη' : Tendsto η l (𝓝 0)) (hx : ∀ i, logit (η i) (G.payoff (x i)) = x i)
-    (hz : Tendsto x l (𝓝 z)) : G.IsNashEquilibrium z := by
+Reference: McKelvey & Palfrey, *Quantal Response Equilibria for Normal Form Games* (1995), for
+finitely many players. -/
+theorem isNashEquilibrium_of_tendsto_isLogitEquilibrium [Finite A]
+    (hG : ∀ a, Continuous fun x => G.payoff x a)
+    {ι : Type*} {l : Filter ι} [l.NeBot] {temp : ι → ℝ} {state : ι → StdSimplex ℝ A}
+    (h₀ : ∀ i, 0 ≤ temp i) (h : ∀ i, G.IsLogitEquilibrium (temp i) (state i))
+    (htemp : Tendsto temp l (𝓝 0)) (hstate : Tendsto state l (𝓝 x)) : G.IsNashEquilibrium x := by
+  have := Fintype.ofFinite A
   intro y
-  have hc := continuous_groupPayoff (G := G) hG
-  have h₁ : Tendsto (fun i => G.groupPayoff y (x i)) l (𝓝 (G.groupPayoff y z)) :=
-    (hc.tendsto (y, z)).comp (f := fun i => (y, x i)) (tendsto_const_nhds.prodMk_nhds hz)
-  have h₂ : Tendsto (fun i => G.groupPayoff (x i) (x i) + η i * Real.log (Fintype.card A)) l
-      (𝓝 (G.groupPayoff z z + 0 * Real.log (Fintype.card A))) :=
-    ((hc.tendsto (z, z)).comp (f := fun i => (x i, x i)) (hz.prodMk_nhds hz)).add
-      (hη'.mul_const _)
-  rw [zero_mul, add_zero] at h₂
-  exact le_of_tendsto_of_tendsto' h₁ h₂ fun i => groupPayoff_le_of_logit_eq (hη i) (hx i) y
+  have hc := continuous_groupPayoff hG
+  have hl : Tendsto (fun i => G.groupPayoff y (state i)) l (𝓝 (G.groupPayoff y x)) :=
+    ((hc.comp (Continuous.prodMk_right y)).tendsto x).comp hstate
+  have hr : Tendsto (fun i => G.groupPayoff (state i) (state i) +
+      temp i * Real.log (Fintype.card A)) l (𝓝 (G.groupPayoff x x)) := by
+    simpa using (((hc.comp (continuous_id.prodMk continuous_id)).tendsto x).comp hstate).add
+      (htemp.mul_const (Real.log (Fintype.card A)))
+  exact le_of_tendsto_of_tendsto' hl hr fun i => (h i).groupPayoff_le (h₀ i) y
 
-/-! ### Existence and uniqueness -/
+/-- A state is a logit equilibrium if and only if it is the Gibbs distribution of its payoffs. -/
+theorem isLogitEquilibrium_iff [Fintype A] [Nonempty A] (hη : 0 < η) :
+    G.IsLogitEquilibrium η x ↔ x = gibbs η (G.payoff x) := by
+  refine ⟨fun h => eq_gibbs_of_le hη (h _), fun h y => ?_⟩
+  have := iConvexComb_add_entropy_le hη (G.payoff x) y
+  rwa [← h] at this
 
-/-- The rates of the logit rule are continuous if the payoffs are continuous. -/
-theorem continuous_logitRule [Nonempty A] (hG : ∀ a, Continuous fun x => G.payoff x a) (b a : A) :
-    Continuous fun x => G.logitRule η x b a := by
-  have h (a : A) : Continuous fun x => Real.exp (G.payoff x a / η) :=
-    Real.continuous_exp.comp ((hG a).div_const η)
-  simp only [logitRule, logit_weights]
-  exact (h a).div (continuous_finsetSum _ fun b _ => h b) fun x => (total_pos η (G.payoff x)).ne'
+/-- All actions are in use at a logit equilibrium. -/
+theorem IsLogitEquilibrium.weights_pos [Finite A] (hη : 0 < η) (h : G.IsLogitEquilibrium η x)
+    (a : A) : 0 < x.weights a := by
+  have := Fintype.ofFinite A
+  have : Nonempty A := ⟨a⟩
+  rw [(isLogitEquilibrium_iff hη).mp h]
+  exact gibbs_weights_pos η _ a
 
-/-- **Existence.** If the payoffs are continuous, then the logit rule has a rest point. -/
-theorem exists_logit_eq [Nonempty A] (hG : ∀ a, Continuous fun x => G.payoff x a) (η : ℝ) :
-    ∃ x, logit η (G.payoff x) = x := by
-  classical
-  let e : StdSimplex ℝ A → A → ℝ := fun p => p.weights
+/-- Every population game with finitely many actions and continuous payoffs has a logit
+equilibrium. -/
+theorem exists_isLogitEquilibrium [Finite A] [Nonempty A] (hη : 0 < η)
+    (hG : ∀ a, Continuous fun x => G.payoff x a) : ∃ x, G.IsLogitEquilibrium η x := by
+  have := Fintype.ofFinite A
+  let e (x : StdSimplex ℝ A) : A → ℝ := ⇑x.weights
   have he : Topology.IsEmbedding e := StdSimplex.isEmbedding_toFun_comp_weights ℝ A
-  let f (v : A → ℝ) : A → ℝ := fun a =>
-    if h : v ∈ range e then (logit η (G.payoff h.choose)).weights a else 0
-  have hf (p : StdSimplex ℝ A) : f (e p) = e (logit η (G.payoff p)) := by
-    have h : e p ∈ range e := ⟨p, rfl⟩
-    have h₁ : h.choose = p := he.injective h.choose_spec
-    funext a
-    simp only [f]
-    rw [dite_eq_left h, h₁]
-  obtain ⟨_, ⟨p, rfl⟩, h⟩ := exists_fixedPoint_of_isCompact_convex (f := f)
-    (range_nonempty e) (isCompact_range he.continuous) (convex_range_weights A) (by
-      rw [continuousOn_iff_continuous_domRestrict, ← he.toHomeomorph.comp_continuous_iff']
-      have h : (range e).domRestrict f ∘ he.toHomeomorph = fun p a =>
-          G.logitRule η p a a := funext hf
-      rw [h]
-      exact continuous_pi fun a => continuous_logitRule hG a a) (by
-      rintro _ ⟨p, rfl⟩
-      exact ⟨_, (hf p).symm⟩)
-  exact ⟨p, he.injective ((hf p).symm.trans h)⟩
+  have : Nonempty (StdSimplex ℝ A) := ⟨.single (Classical.arbitrary A)⟩
+  let f (x : StdSimplex ℝ A) : StdSimplex ℝ A := gibbs η (G.payoff x)
+  have hf : Continuous f := (continuous_gibbs η).comp (continuous_pi hG)
+  have hinv := Function.leftInverse_invFun he.injective
+  obtain ⟨_, ⟨x, rfl⟩, hx⟩ := exists_fixedPoint_of_isCompact_convex (Set.range_nonempty e)
+    (isCompact_range he.continuous) (convex_range_weights A)
+    (f := fun v => e (f (Function.invFun e v)))
+    (by
+      rintro _ ⟨x, rfl⟩
+      rw [ContinuousWithinAt, ← he.isInducing.map_nhds_eq, tendsto_map'_iff]
+      refine Continuous.tendsto (f := fun x => e (f (Function.invFun e (e x)))) ?_ x
+      simp only [hinv _]
+      exact he.continuous.comp hf)
+    (fun _ _ => ⟨_, rfl⟩)
+  rw [hinv] at hx
+  exact ⟨x, (isLogitEquilibrium_iff hη).mpr (he.injective hx).symm⟩
 
-/-- **Uniqueness in contractive games.** In a contractive game, the logit rule has at most one rest
-point. -/
-theorem IsContractive.eq_of_logit_eq [Nonempty A] (h : G.IsContractive) (hη : 0 < η)
-    (hx : logit η (G.payoff x) = x) (hy : logit η (G.payoff y) = y) : x = y := by
-  have hpos {z : StdSimplex ℝ A} (hz : logit η (G.payoff z) = z) (a : A) : 0 < z.weights a := by
-    rw [← hz]
-    exact logit_weights_pos _ _ a
-  have h₁ := h x y
-  have h₂ : G.groupPayoff y y - G.groupPayoff x y - (G.groupPayoff y x - G.groupPayoff x x) =
-      η * ∑ a, (y.weights a - x.weights a) *
-        (Real.log (y.weights a) - Real.log (x.weights a)) := by
-    let c := η * Real.log (∑ b, Real.exp (G.payoff y b / η)) -
-      η * Real.log (∑ b, Real.exp (G.payoff x b / η))
-    have hc : ∑ a, (y.weights a - x.weights a) * c = 0 := by
-      rw [← Finset.sum_mul, Finset.sum_sub_distrib, x.total_of_fintype, y.total_of_fintype,
-        sub_self, zero_mul]
-    rw [← add_zero (η * _), ← hc, Finset.mul_sum, ← Finset.sum_add_distrib]
-    simp only [groupPayoff_eq_sum, ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    have e₁ := logit_payoff_eq hη.ne' (G.payoff x) a
-    have e₂ := logit_payoff_eq hη.ne' (G.payoff y) a
-    rw [hx] at e₁
-    rw [hy] at e₂
-    simp only [c]
-    linear_combination (y.weights a - x.weights a) * (e₂ - e₁)
-  have hterm (a : A) : 0 ≤ (y.weights a - x.weights a) *
-      (Real.log (y.weights a) - Real.log (x.weights a)) := by
-    rcases le_total (x.weights a) (y.weights a) with hle | hle
-    · exact mul_nonneg (sub_nonneg.2 hle) (sub_nonneg.2 (Real.log_le_log (hpos hx a) hle))
-    · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 hle)
-        (sub_nonpos.2 (Real.log_le_log (hpos hy a) hle))
-  have h₃ : ∑ a, (y.weights a - x.weights a) *
-      (Real.log (y.weights a) - Real.log (x.weights a)) = 0 := by
-    refine le_antisymm ?_ (Finset.sum_nonneg fun a _ => hterm a)
-    exact nonpos_of_mul_nonpos_right (by linarith) hη
-  refine StdSimplex.weights_inj.mp (Finsupp.ext fun a => ?_)
-  rcases mul_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg fun a _ => hterm a).1 h₃ a
-    (Finset.mem_univ a)) with h₄ | h₄
-  · exact (sub_eq_zero.1 h₄).symm
-  · exact Real.log_injOn_pos (hpos hx a) (hpos hy a) (sub_eq_zero.1 h₄).symm
+/-- A contractive game has at most one logit equilibrium. It may have many Nash equilibria. -/
+theorem IsContractive.eq_of_isLogitEquilibrium [Finite A] (hG : G.IsContractive)
+    (hη : 0 < η) (hx : G.IsLogitEquilibrium η x) (hy : G.IsLogitEquilibrium η y) : x = y := by
+  have := Fintype.ofFinite A
+  have : Nonempty A := x.nonempty
+  have h : G.groupPayoff x x + η * entropy x ≤ G.groupPayoff y x + η * entropy y := by
+    linarith [hy x, hG x y]
+  have hgx := (isLogitEquilibrium_iff hη).mp hx
+  rw [hgx]
+  refine (eq_gibbs_of_le hη ?_).symm
+  rwa [← hgx]
 
-/-! ### Paths -/
-
-private theorem exp_mul_logit_le [Nonempty A] {u v : A → ℝ} {d : ℝ}
-    (h : ∀ a, |u a / η - v a / η| ≤ d) (a : A) :
-    (logit η u).weights a ≤ Real.exp (2 * d) * (logit η v).weights a := by
-  have h₁ : Real.exp (u a / η) ≤ Real.exp d * Real.exp (v a / η) := by
-    rw [← Real.exp_add]
-    exact Real.exp_le_exp.2 (by linarith [(abs_le.1 (h a)).2])
-  have h₂ : total η v ≤ Real.exp d * total η u := by
-    rw [total, total, Finset.mul_sum]
-    refine Finset.sum_le_sum fun b _ => ?_
-    rw [← Real.exp_add]
-    exact Real.exp_le_exp.2 (by linarith [(abs_le.1 (h b)).1])
-  rw [logit_weights, logit_weights]
-  change Real.exp (u a / η) / total η u ≤ Real.exp (2 * d) * (Real.exp (v a / η) / total η v)
-  have hu := total_pos η u
-  have hv := total_pos η v
-  rw [← mul_div_assoc, div_le_div_iff₀ hu hv]
-  calc Real.exp (u a / η) * total η v
-      ≤ (Real.exp d * Real.exp (v a / η)) * (Real.exp d * total η u) :=
-        mul_le_mul h₁ h₂ hv.le (by positivity)
-    _ = Real.exp (2 * d) * Real.exp (v a / η) * total η u := by
-        rw [two_mul, Real.exp_add]
-        ring
-
-/-- If the payoffs change by at most `d` times the noise, then the probabilities of the logit choice
-change by at most `4 * d`. -/
-theorem abs_logit_sub_le [Nonempty A] {u v : A → ℝ} {d : ℝ} (hd : 0 ≤ d)
-    (h : ∀ a, |u a / η - v a / η| ≤ d) (a : A) :
-    |(logit η u).weights a - (logit η v).weights a| ≤ 4 * d := by
-  have h₁ := exp_mul_logit_le h a
-  have h₂ := exp_mul_logit_le (fun a => (abs_sub_comm _ _).trans_le (h a)) a
-  have hu := (logit η u).weights_apply_le_one a
-  have hv := (logit η v).weights_apply_le_one a
-  have hu₀ := (logit η u).weights_nonneg a
-  have hv₀ := (logit η v).weights_nonneg a
-  rcases le_or_gt (4 * d) 1 with h₃ | h₃
-  · have h₄ : Real.exp (2 * d) ≤ 1 + 4 * d := by
-      have h₅ := Real.one_sub_inv_le_log_of_pos (show 0 < 1 + 4 * d by linarith)
-      have h₆ : 2 * d ≤ 1 - (1 + 4 * d)⁻¹ := by
-        have : (1 + 4 * d)⁻¹ ≤ 1 - 2 * d := by
-          rw [inv_le_iff_one_le_mul₀ (by linarith)]
-          nlinarith
-        linarith
-      exact (Real.le_log_iff_exp_le (by linarith)).1 (h₆.trans h₅)
-    rw [abs_le]
-    constructor <;> nlinarith
-  · rw [abs_le]
-    constructor <;> linarith
-
-/-- If the payoffs are Lipschitz, then a path of the logit rule starts at each state. -/
-theorem IsLipschitz.exists_isRevisionPath_logitRule [Nonempty A] {K : ℝ} (hK : G.IsLipschitz K)
-    (hη : 0 < η) (p : StdSimplex ℝ A) : ∃ x, IsRevisionPath (G.logitRule η) x ∧ x 0 = p := by
-  refine IsLipschitzRule.exists_isRevisionPath (K := 4 * (K / η)) (fun x y b a => ?_)
-    (fun x b a => (logit_weights_pos _ _ a).le) p
-  have h (a : A) : |G.payoff x a / η - G.payoff y a / η| ≤ K / η * l1Dist x y := by
-    rw [← sub_div, abs_div, abs_of_pos hη, div_mul_eq_mul_div]
-    exact div_le_div_of_nonneg_right (hK x y a) hη.le
-  rw [mul_assoc]
-  exact abs_logit_sub_le ((abs_nonneg _).trans (h a)) h a
+/-- A contractive game with continuous payoffs has exactly one logit equilibrium. -/
+theorem IsContractive.existsUnique_isLogitEquilibrium [Finite A] [Nonempty A]
+    (hG : G.IsContractive) (hη : 0 < η) (hc : ∀ a, Continuous fun x => G.payoff x a) :
+    ∃! x, G.IsLogitEquilibrium η x :=
+  (exists_isLogitEquilibrium hη hc).imp fun _ hx =>
+    ⟨hx, fun _ hy => hG.eq_of_isLogitEquilibrium hη hy hx⟩
 
 end
 

@@ -13,6 +13,7 @@ public import GameTheoryLib.Examples.Population.IrregularState
 public import GameTheoryLib.Examples.Population.ManyBaseStations
 public import GameTheoryLib.Examples.Population.MovingTarget
 public import GameTheoryLib.Examples.Population.NoCommonBarrier
+public import GameTheoryLib.Examples.Population.NoisyThrows
 public import GameTheoryLib.Examples.Population.OwnStations
 public import GameTheoryLib.Examples.Population.PowerCapture
 public import GameTheoryLib.Examples.Population.PowerClasses

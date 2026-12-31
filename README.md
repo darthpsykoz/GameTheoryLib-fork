@@ -142,11 +142,12 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   conditions, games against future selves, differential games in continuous time,
   bargaining with alternating offers, a limited number of inspections, and infinite games of perfect information.
 - **[ExtensiveForm](GameTheoryLib/ExtensiveForm.lean)** (including
+  [BoardGame](GameTheoryLib/ExtensiveForm/BoardGame.lean) and
   [ZeroSum](GameTheoryLib/ExtensiveForm/ZeroSum.lean)):
   finite game trees with chance moves and information sets, normal-form
   reduction, behavioral strategies, perfect recall and Kuhn's theorem, backward
-  induction, subgame-perfect and sequential equilibria, pure saddle values, and the history-tree
-  bridge to feedback Nash.
+  induction, subgame-perfect and sequential equilibria, pure saddle values, the history-tree
+  bridge to feedback Nash, and Zermelo's theorem for board games.
 - **[Information](GameTheoryLib/Information.lean)** (including
   [Teams](GameTheoryLib/Information/Teams.lean),
   [Experiments](GameTheoryLib/Information/Experiments.lean),
@@ -187,7 +188,8 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   discounted zero-sum stochastic games
   (Shapley contraction and stationary mixed saddles), the uniform value of
   zero-sum stochastic games without discounting, values of stationary
-  policies with any number of players, deterministic Nash policies and a rate
+  policies with any number of players, existence of stationary mixed Nash
+  policies (Fink's theorem), deterministic Nash policies and a rate
   for independent gradient play in Markov potential games, pure self-generation
   and folk theorems for communicating stochastic games, finite-time Hedge
   and dual averaging regret bounds, coarse correlated and zero-sum empirical
@@ -215,7 +217,7 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   Smorodinsky.
 - **[Population](GameTheoryLib/Population.lean)**:
   games in large populations, existence of Nash equilibria, evolutionarily stable states and their
-  characterizations, equilibria of contractive games, and the replicator dynamics
+  characterizations, equilibria of contractive games, logit equilibria, and the replicator dynamics
   with global solutions, iterated elimination of dominated actions and
   convergence to stable states.
 - **[MathlibExtras](GameTheoryLib/MathlibExtras.lean)**:

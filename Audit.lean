@@ -514,6 +514,7 @@ run_cmd do
 #print axioms GameTheoryLib.StochasticGame.exists_deterministic_bestResponse
 #print axioms GameTheoryLib.StochasticGame.isNashPolicy_iff_actionValue_le
 #print axioms GameTheoryLib.StochasticGame.isApproxNashPolicy_iff_forall_strategy
+#print axioms GameTheoryLib.StochasticGame.exists_isNashPolicy
 #print axioms GameTheoryLib.StochasticGame.IsMarkovPotential.exists_deterministic_nash
 #print axioms GameTheoryLib.StochasticGame.isMarkovPotential_of_transition_eq
 #print axioms GameTheoryLib.StochasticGame.isMarkovPotential_of_isExactPotential_stateGame
@@ -975,6 +976,13 @@ run_cmd do
 #print axioms GameTheoryLib.DynamicGame.historyTree_isSubgamePerfect_iff
 #print axioms GameTheoryLib.DynamicGame.isFeedbackNash_iff_isSubgamePerfect
 
+-- Phase 6 · Board games (6D)
+#print axioms GameTheoryLib.BoardGame.exists_positional_wins
+#print axioms GameTheoryLib.BoardGame.exists_positional_neverLoses
+#print axioms GameTheoryLib.BoardGame.not_canWin_iff
+#print axioms GameTheoryLib.BoardGame.canWin_or_canWin_or_canAvoidLoss
+#print axioms GameTheoryLib.BoardGame.canWin_or_canWin
+
 -- Phase 6 · Sequential equilibria (6E, 6F)
 #print axioms GameTheoryLib.GameTree.behavioralPayoff_update_sub
 #print axioms GameTheoryLib.GameTree.PerfectRecall.exists_visitSum_visitSum_update
@@ -1238,7 +1246,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9R)
+-- Phase 9 · Population games (9A–9C, 9E–9R)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1279,6 +1287,11 @@ run_cmd do
 #print axioms GameTheoryLib.FieldGame.exists_track
 #print axioms GameTheoryLib.PopulationGame.IsStrictlyContractive.exists_forall_tendsto
 #print axioms GameTheoryLib.PopulationGame.IsLipschitz.isNashEquilibrium_of_forall_mem
+#print axioms GameTheoryLib.MathlibExtras.iConvexComb_add_entropy_le
+#print axioms GameTheoryLib.MathlibExtras.eq_gibbs_of_le
+#print axioms GameTheoryLib.PopulationGame.exists_isLogitEquilibrium
+#print axioms GameTheoryLib.PopulationGame.IsContractive.existsUnique_isLogitEquilibrium
+#print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_of_tendsto_isLogitEquilibrium
 #print axioms GameTheoryLib.PopulationGame.finite_setOf_resistsMutants
 #print axioms GameTheoryLib.PopulationGame.IsNashEquilibrium.resistsMutants_iff_sum_mul_lt_zero
 #print axioms GameTheoryLib.PopulationGame.ResistsMutants.exists_forall_eq
@@ -1306,6 +1319,7 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsContractive.isNashEquilibrium_of_comparisonRule
 #print axioms GameTheoryLib.PopulationGame.groupPayoff_le_of_logit_eq
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_of_tendsto_logit
+#print axioms GameTheoryLib.PopulationGame.logit_eq_iff_isLogitEquilibrium
 #print axioms GameTheoryLib.PopulationGame.exists_logit_eq
 #print axioms GameTheoryLib.PopulationGame.IsContractive.eq_of_logit_eq
 #print axioms GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_logitRule
@@ -1913,8 +1927,10 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.Centipede.stop_stop_pass_not_isSubgamePerfect
 #print axioms GameTheoryLib.Examples.ImperfectRecall.not_perfectRecall
 #print axioms GameTheoryLib.Examples.ImperfectRecall.behavioralOutcome_ne_mixedOutcome
+#print axioms GameTheoryLib.Examples.EndlessPlay.not_canWin
 #print axioms GameTheoryLib.Examples.HiddenEntry.isSubgamePerfect_deterrence
 #print axioms GameTheoryLib.Examples.HiddenEntry.threat_eq_zero
+#print axioms GameTheoryLib.Examples.TakeAway.canWin_iff
 #print axioms GameTheoryLib.Examples.TwoButtons.exists_isSequentialEquilibrium_both
 #print axioms GameTheoryLib.Examples.TwoButtons.not_isPerfectEquilibrium
 #print axioms GameTheoryLib.Examples.UnwelcomeInformation.expectedPayoff_eq_five
@@ -2290,6 +2306,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.HelpInACircle.tendsto_timeAverage
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.resistsMutants_state
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.not_isEvolutionarilyStable_state
+#print axioms GameTheoryLib.Examples.NoisyThrows.isLogitEquilibrium_iff_eq_center
 #print axioms GameTheoryLib.Examples.RockPaperScissors.tendsto_center
 #print axioms GameTheoryLib.Examples.RockPaperScissors.not_tendsto_center
 #print axioms GameTheoryLib.Examples.SeedDispersal.isEquilibrium_iff

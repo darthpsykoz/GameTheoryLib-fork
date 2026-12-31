@@ -1,7 +1,7 @@
 module
 
+public import GameTheoryLib.MathlibExtras.Gibbs
 public import GameTheoryLib.MathlibExtras.StdSimplex
-public import GameTheoryLib.MathlibExtras.RelativeEntropy
 
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -19,6 +19,9 @@ In the Gibbs law of a function `u` on a finite set, the point `a` has a probabil
 `exp (u a / η)`. If the noise `η > 0` goes to zero, then only the points where `u` is maximal
 remain, and they have the same probability in the limit.
 
+The definition of `gibbs` is in `Gibbs.lean`, with the maximum of the average plus the entropy. This
+file has further properties.
+
 The Gibbs law is the best law for the average of `u` plus `η` times the entropy.
 -/
 
@@ -32,38 +35,24 @@ open scoped Topology
 variable {A : Type*} [Fintype A] [Nonempty A] {η : ℝ} {u : A → ℝ}
 
 private theorem sum_exp_pos (η : ℝ) (u : A → ℝ) : 0 < ∑ b, Real.exp (u b / η) :=
-  Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
-
-/-- The law on `A` with probabilities proportional to `exp (u a / η)`. -/
-noncomputable def gibbs (η : ℝ) (u : A → ℝ) : StdSimplex ℝ A where
-  weights := Finsupp.equivFunOnFinite.symm fun a => Real.exp (u a / η) / ∑ b, Real.exp (u b / η)
-  nonneg a := div_nonneg (Real.exp_pos _).le (sum_exp_pos η u).le
-  total := by
-    rw [Finsupp.sum_fintype _ _ fun _ => rfl]
-    change ∑ a, Real.exp (u a / η) / ∑ b, Real.exp (u b / η) = 1
-    rw [← Finset.sum_div]
-    exact div_self (sum_exp_pos η u).ne'
+  partitionFunction_pos η u
 
 /-- The probabilities of the Gibbs law. -/
-theorem gibbs_weights (η : ℝ) (u : A → ℝ) (a : A) :
+theorem gibbs_weights_eq (η : ℝ) (u : A → ℝ) (a : A) :
     (gibbs η u).weights a = Real.exp (u a / η) / ∑ b, Real.exp (u b / η) := by
   rfl
-
-/-- All points have a positive probability in the Gibbs law. -/
-theorem gibbs_weights_pos (η : ℝ) (u : A → ℝ) (a : A) : 0 < (gibbs η u).weights a := by
-  exact div_pos (Real.exp_pos _) (sum_exp_pos η u)
 
 /-- A point has a higher probability than another one if and only if its value is higher. -/
 theorem gibbs_weights_lt_iff (hη : 0 < η) {u : A → ℝ} {a b : A} :
     (gibbs η u).weights a < (gibbs η u).weights b ↔ u a < u b := by
-  rw [gibbs_weights, gibbs_weights, div_lt_div_iff_of_pos_right (sum_exp_pos η u), Real.exp_lt_exp,
-    div_lt_div_iff_of_pos_right hη]
+  rw [gibbs_weights_eq, gibbs_weights_eq, div_lt_div_iff_of_pos_right (sum_exp_pos η u),
+    Real.exp_lt_exp, div_lt_div_iff_of_pos_right hη]
 
 /-- The values of `u` are, up to a constant, `η` times the logarithms of the probabilities. -/
 theorem gibbs_eq_mul_log (hη : η ≠ 0) (u : A → ℝ) (a : A) :
     u a = η * Real.log ((gibbs η u).weights a) + η * Real.log (∑ b, Real.exp (u b / η)) := by
   have h : ∑ b, Real.exp (u b / η) ≠ 0 := (sum_exp_pos η u).ne'
-  rw [gibbs_weights, Real.log_div (Real.exp_pos _).ne' h, Real.log_exp]
+  rw [gibbs_weights_eq, Real.log_div (Real.exp_pos _).ne' h, Real.log_exp]
   field_simp
   ring
 
@@ -161,7 +150,7 @@ theorem iConvexComb_gibbs_sub_le (hη : 0 < η) {u v f : A → ℝ} {D C : ℝ}
   set q := gibbs η v
   set κ := Real.exp (-(D / η))
   have hκ (a : A) : κ * q.weights a ≤ p.weights a := by
-    simp only [p, q, gibbs_weights]
+    simp only [p, q, gibbs_weights_eq]
     rw [← mul_div_assoc, div_le_div_iff₀ (sum_exp_pos η v) (sum_exp_pos η u), Finset.mul_sum,
       Finset.mul_sum]
     refine Finset.sum_le_sum fun b _ => ?_
@@ -225,7 +214,7 @@ theorem tendsto_gibbs_weights (u : A → ℝ) (a : A) :
   have h (b : A) : Real.exp ((u b - u m) / η) = Real.exp (u b / η) / Real.exp (u m / η) := by
     rw [sub_div, Real.exp_sub]
   simp only [Pi.div_apply, h, ← Finset.sum_div]
-  rw [gibbs_weights, div_div_div_cancel_right₀ (Real.exp_pos _).ne']
+  rw [gibbs_weights_eq, div_div_div_cancel_right₀ (Real.exp_pos _).ne']
 
 end
 

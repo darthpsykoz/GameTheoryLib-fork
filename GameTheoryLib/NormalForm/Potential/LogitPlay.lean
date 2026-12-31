@@ -107,7 +107,8 @@ theorem IsExactPotential.gibbs_mul_logitStep (hΦ : G.IsExactPotential Φ) (η :
     have hdev (a : G.strategy i) : deviate τ i a = deviate σ i a := by rw [← h]; simp [deviate]
     have hpot := hΦ σ i (τ i)
     rw [h] at hpot
-    rw [ite_eq_left h, ite_eq_left h', gibbs_weights, gibbs_weights, gibbs_weights, gibbs_weights]
+    rw [ite_eq_left h, ite_eq_left h', gibbs_weights_eq, gibbs_weights_eq, gibbs_weights_eq,
+      gibbs_weights_eq]
     simp only [hdev]
     rw [h, deviate_eq_self, div_mul_div_comm, div_mul_div_comm, ← Real.exp_add, ← Real.exp_add,
       ← add_div, ← add_div, show Φ σ + G.payoff τ i = Φ τ + G.payoff σ i by linarith]

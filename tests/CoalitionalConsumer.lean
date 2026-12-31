@@ -678,6 +678,25 @@ example [LinearOrder N] [LocallyFiniteOrder N] {time loss : N → ℝ}
 
 end CostsAndSavings
 
+section Unions
+
+open CoalitionalGame
+
+variable {N B : Type*} [Fintype N] [DecidableEq N] [Fintype B] [DecidableEq B]
+
+-- If a union never adds anything, then its members receive nothing in total.
+example (u : N → B) {G : CoalitionalGame N ℝ} {b : B} (h : (unionGame u G).IsNullPlayer b) :
+    ∑ i with u i = b, owenValue u G i = 0 := by
+  rw [sum_owenValue_eq_shapleyValue]
+  exact h.shapleyValueOn_eq_zero Finset.univ
+
+-- If the core of a convex game has one vector, then the unions do not matter.
+example {G : CoalitionalGame N ℝ} (hG : G.IsConvex) (h : G.core.Subsingleton) (u v : N → B) :
+    owenValue u G = owenValue v G :=
+  h (hG.owenValue_mem_core u) (hG.owenValue_mem_core v)
+
+end Unions
+
 section Weights
 
 open CoalitionalGame

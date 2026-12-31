@@ -30,7 +30,7 @@ the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. D
 a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Random orders of the players are in
 \leanmod{GameTheoryLib.Coalitional.WeberSet}, random coalitions in \leanmod{GameTheoryLib.Coalitional.MultilinearExtension}, and weights in
 \leanmod{GameTheoryLib.Coalitional.WeightedShapley}. The probabilistic values of \leanmod{GameTheoryLib.Coalitional.ProbabilisticValue}
-include all of these. Games without transferable utility
+include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.OwenValue} contains the Owen value. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2536,4 +2536,82 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
 \begin{proof}
   \leanok
   In the first order, player $1$ completes the pair, and otherwise player $0$ does. All vectors in the Weber set of the majority game have the sum $1$.
+\end{proof}
+
+\section{Players in unions}
+
+\begin{definition}[Owen value]
+  \label{def:owen-value}
+  \lean{GameTheoryLib.CoalitionalGame.unionGame, GameTheoryLib.CoalitionalGame.owenValue}
+  \leanok
+  \uses{def:dividend}
+  Let each player $i$ belong to a union $u(i)$. In the \emph{game between the unions}, a set $Q$ of unions is worth $v(\{i : u(i) \in Q\})$. The \emph{Owen value} of player $i$ is
+  \[
+    \sum_{T \ni i} \frac{d(T)}{|u(T)| \cdot |\{j \in T : u(j) = u(i)\}|}.
+  \]
+  So the unions with members in $T$ share $d(T)$ equally, and then the members in $T$ of each union share equally.
+\end{definition}
+
+\begin{theorem}[Theorem of Owen]
+  \label{thm:owen-axioms}
+  \lean{GameTheoryLib.CoalitionalGame.SatisfiesOwenAxioms, GameTheoryLib.CoalitionalGame.SatisfiesOwenAxioms.smul_unanimityGame, GameTheoryLib.CoalitionalGame.SatisfiesOwenAxioms.eq_owenValue, GameTheoryLib.CoalitionalGame.satisfiesOwenAxioms_iff}
+  \leanok
+  \uses{def:owen-value}
+  The Owen value is the only rule with the following properties~\cite[\S 7]{Winter2002}.
+  \begin{enumerate}
+    \item The payoffs share $v(N)$.
+    \item Interchangeable players of the same union receive the same.
+    \item Two unions that are interchangeable in the game between the unions receive the same total amount.
+    \item Null players receive nothing.
+    \item The payoffs are additive in the game.
+  \end{enumerate}
+  The theorem is due to~\cite{Owen1977}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:dividend}
+  In a multiple $c\, u_R$ of a unanimity game, all unions with members in $R$ are interchangeable, and so are the members in $R$ of one union. Together they share $c$. This determines the payoffs, and additivity gives all games. The average in the next theorem has all properties, so it is the Owen value.
+\end{proof}
+
+\begin{theorem}[A random order of the unions]
+  \label{thm:owen-orders}
+  \lean{GameTheoryLib.CoalitionalGame.unionOrder, GameTheoryLib.CoalitionalGame.injective_unionOrder, GameTheoryLib.CoalitionalGame.sum_marginalVector_unionOrder, GameTheoryLib.CoalitionalGame.owenValue_eq_sum_marginalVector, GameTheoryLib.CoalitionalGame.sum_owenValue_eq_shapleyValue}
+  \leanok
+  \uses{def:owen-value, def:marginal-vector, def:shapley-value}
+  Order the unions and the players at random, independently of each other. Let the unions enter one after the other, and the members of each union in the order of the players. The Owen value is the expected marginal contribution. The members of a union receive together the Shapley value of the union in the game between the unions~\cite[\S 7]{Winter2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-average}
+  The contributions of the members of a union add up to the contribution of the union in the game between the unions. If two unions are interchangeable, exchange their places in the order. The other axioms are as for the Shapley value.
+\end{proof}
+
+\begin{proposition}[Special cases of the Owen value]
+  \label{prop:owen-special}
+  \lean{GameTheoryLib.CoalitionalGame.owenValue_eq_shapleyValue_of_injective, GameTheoryLib.CoalitionalGame.owenValue_eq_shapleyValue_of_const, GameTheoryLib.CoalitionalGame.owenValue_mem_weberSet, GameTheoryLib.CoalitionalGame.IsConvex.owenValue_mem_core}
+  \leanok
+  \uses{def:owen-value, def:shapley-value, def:weber-set, def:convex-game, def:core}
+  If every player is alone, or if all players are in one union, then the Owen value is the Shapley value. The Owen value is always in the Weber set. In a convex game, it is in the core.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:owen-orders, thm:weber-core}
+  In both special cases, all members of $T$ receive $d(T) / |T|$. The average of marginal vectors is in the Weber set.
+\end{proof}
+
+\begin{proposition}[Two allies]
+  \label{prop:two-allies}
+  \lean{GameTheoryLib.Examples.TwoAllies.union, GameTheoryLib.Examples.TwoAllies.majority_eq, GameTheoryLib.Examples.TwoAllies.owenValue_majority, GameTheoryLib.Examples.TwoAllies.owenValue_unanimityGame}
+  \leanok
+  \uses{def:owen-value}
+  Let the players $0$ and $1$ form a union, and let player $2$ be alone. In the majority game, the Owen value is $(1/2, 1/2, 0)$, so the union helps its members. If the unit needs all three players, then the Owen value is $(1/4, 1/4, 1/2)$, so the union hurts its members.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:owen-axioms}
+  The majority game is the sum of the unanimity games of the three pairs, minus twice the one of all players.
 \end{proof}

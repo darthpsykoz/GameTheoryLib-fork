@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AR | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AF | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1785,7 +1785,7 @@ but $(1,1)$ achieves $0$.
 
 ## 5 Stochastic and repeated games
 
-Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
+Subphases 5A–5C, 5F–5H, 5K, 5M, 5AF and 5AG belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
@@ -2507,6 +2507,27 @@ plays a best response to all past demands of the other one.
 
 **Plan and reading.** [Implementation plan](plans/5AF.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[LT11]` §5.6.2 with the
 [errata](plans/LT11-errata.md#learning-to-share).
+
+### 5AG Learning from the own payoffs
+
+Each player only knows the own action and the own payoff. After each round, the players change their mixed strategies a bit. In cross learning, the strategy
+moves towards the last action, and the payoff says how far. In the rule of Bush and Mosteller, each player has an aspiration level and two actions. A
+disappointed player moves towards the other action.
+
+- [x] **[The players settle](GameTheoryLib/Repeated/Learning/Reinforcement.lean).** Suppose that the players can always find a profile in which nobody moves
+  away. Then the strategies come close to such a profile, and the probability of the opposite goes to zero exponentially (`Reinforcement.exists_far_le`).
+  Each such profile has a positive probability if the first strategies use its actions (`Reinforcement.exists_forall_le_close`).
+- [x] **[Cross learning](GameTheoryLib/Repeated/Learning/Reinforcement.lean).** If all payoffs are between zero and one, then the players always settle
+  (`Reinforcement.exists_far_le_cross`).
+- [x] **[Aspirations](GameTheoryLib/Repeated/Learning/Reinforcement.lean).** With the rule of Bush and Mosteller, the players settle at a profile that satisfies
+  everybody. This holds for low aspiration levels (`Reinforcement.canSettle_of_low`), and for two players with high levels, if there is such a profile
+  (`Reinforcement.canSettle_of_high`).
+
+**Example.** Two [radio links](GameTheoryLib/Examples/Repeated/SatisfiedLinks.lean) that want more end with the low power. This is better for both, but it is not an
+equilibrium. If they are content with less, then they can also end with the high power.
+
+**Plan and reading.** [Implementation plan](plans/5AG.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[LT11]` §6.4 with the
+[errata](plans/LT11-errata.md#cross-learning).
 
 ## 6 Extensive-form games
 

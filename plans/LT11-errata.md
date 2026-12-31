@@ -1,13 +1,14 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [5AE](5AE.md), [5AF](5AF.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions, and so do six on convergence and one on mixed learning rules. Two formulas for
+of the equilibrium need more assumptions, and so do six on convergence and one on mixed learning rules. One rule for
+learning converges, although the text says the opposite. Two formulas for
 strategies and one formula for a relay need a correction. One statement on the sign of prices is wrong.
 The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 
@@ -19,6 +20,7 @@ The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 | [The temperature](#the-temperature) | Pages 32, 139 and 169, and the set $S^K$ on page 141 | Misprints, no effect on the results |
 | [Costs of a change](#costs-of-a-change) | Theorem 155, §5.5 | Assumption missing, counterexample and repair proved |
 | [Learning to share](#learning-to-share) | Theorem 156 and Example 157, §5.6.2 | Assumption missing and end false in general; counterexamples and repair proved |
+| [Cross learning](#cross-learning) | §6.4.2, after equation (6.10) | False for payoffs between zero and one, the opposite proved |
 | [The share of the experiments](#the-share-of-the-experiments) | Theorem 161, §6.3 | Too strong, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
@@ -213,15 +215,28 @@ player may have more. For the start $(0,0)$, both ask for the highest own demand
 
 **The result.** The last point says that the agreement has the largest weighted product of the payoffs. But the players only use the demands $a$, $b$, $v-a$ and
 $v-b$, as the theorem itself says. So the result depends on the start. For $v=10$, limits $9$, and payoffs equal to the shares, the start $(1,2)$ leads to
-$(8,2)$, and not to $(5,5)$ (in [RepeatedConsumer.lean](../tests/RepeatedConsumer.lean)). The weights are not a part of the learning rule.
+$(8,2)$, and not to $(5,5)$ (in [RepeatedConsumer.lean](../tests/RepeatedConsumer.lean)). The book does not say what the weights are. But the start $(2,1)$
+leads to $(2,8)$, and no fixed weights give both results.
 
 **Time sharing.** Example 157 says that the result is the same as time sharing between $(a,v-a)$ and $(v-b,b)$. But from some round on, the players always
-play one of them if the products are different. If the products are equal, then both can make the same demand in all rounds. Then they never use the whole
-amount (`exists_isFictitiousPlay_forall_ne` in [SharingGame.lean](../GameTheoryLib/Repeated/Learning/SharingGame.lean)).
+play one of them if the products are different. If two equal players start with the same demand, then both products are equal, and the players can make the
+same demand in all rounds. Then they never use the whole amount (`exists_isFictitiousPlay_forall_ne` in [SharingGame.lean](../GameTheoryLib/Repeated/Learning/SharingGame.lean)).
 
 **Repair.** If $v-b\le\bar a_1$ and $v-a\le\bar a_2$, then the first two points are true (`demand_one` and `demand_eq_or`). If the products of the payoffs at
 $(a,v-a)$ and $(v-b,b)$ are different, then the players always play the one with the larger product from some round on (`exists_forall_eq_left` and
 `exists_forall_eq_right`). For the weighted product, replace each payoff by its power with the weight.
+
+## Cross learning
+
+In §6.4.2, the strategy of each player moves towards the own last action, and the payoff says how far. The text compares this with the replicator dynamics
+for very small steps. It says that cross learning does not converge in general, since the replicator dynamics may not converge.
+
+**Repair.** The steps of (6.10) do not get smaller with the time, so this conclusion is wrong. Let the game be finite, and let all payoffs be between zero
+and one, but not equal to these numbers. Then the strategies come close to a pure profile, from each start and in each game. The probability of the opposite
+goes to zero exponentially (`exists_far_le_cross` in [Reinforcement.lean](../GameTheoryLib/Repeated/Learning/Reinforcement.lean)). The players can settle at each
+profile with a positive probability at the start (`exists_forall_le_close_cross`). So the result does not have to be an equilibrium. Only for smaller and
+smaller steps, the replicator dynamics describe the rule, and only for a fixed time. The payoffs must be positive: if all payoffs are zero, then the
+strategies never change.
 
 ## The share of the experiments
 

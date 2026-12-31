@@ -639,7 +639,8 @@ example (G : TwoPlayerGame (Fin 2) (Fin 2) ℝ) (h : G.IsNondegenerate) :
   h.hasFictitiousPlayProperty
 
 -- Two players share `10`, and nobody may have more than `9`. If they first ask for `1` and `2`, then
--- they always share `8` and `2` in the end. This is not the Nash solution `(5, 5)`.
+-- they always share `8` and `2` in the end. This is not the Nash solution `(5, 5)`. If they first ask
+-- for `2` and `1`, then the result is `2` and `8`. So it depends on the start for all weights.
 example : ∃ s : ℕ → (SharingGame.game id id 9 9 10).toStrategicGame.Profile,
     (SharingGame.game id id 9 9 10).toStrategicGame.IsFictitiousPlay s ∧
       ∃ T, ∀ t ≥ T, s t .row = (8 : ℝ) ∧ s t .col = (2 : ℝ) := by
@@ -654,7 +655,48 @@ example : ∃ s : ℕ → (SharingGame.game id id 9 9 10).toStrategicGame.Profil
   have h : (10 : ℝ) - 2 = 8 := by norm_num
   exact ⟨s, hs, T, fun t ht => ⟨(hT t ht).1.trans h, (hT t ht).2⟩⟩
 
+example : ∃ s : ℕ → (SharingGame.game id id 9 9 10).toStrategicGame.Profile,
+    (SharingGame.game id id 9 9 10).toStrategicGame.IsFictitiousPlay s ∧
+      ∃ T, ∀ t ≥ T, s t .row = (2 : ℝ) ∧ s t .col = (8 : ℝ) := by
+  have h₁ : SharingGame.IsStart id 9 9 10 2 1 :=
+    ⟨strictMono_id.strictMonoOn _, rfl, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num⟩
+  have h₂ : SharingGame.IsStart id 9 9 10 1 2 :=
+    ⟨strictMono_id.strictMonoOn _, rfl, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num⟩
+  obtain ⟨s, hs, ha, hb⟩ := SharingGame.exists_isFictitiousPlay h₁ h₂
+  obtain ⟨T, hT⟩ := SharingGame.exists_forall_eq_left h₁ h₂ hs ha hb (by norm_num)
+  have h : (10 : ℝ) - 2 = 8 := by norm_num
+  exact ⟨s, hs, T, fun t ht => ⟨(hT t ht).1, (hT t ht).2.trans h⟩⟩
+
 end FictitiousPlay
+
+section Reinforcement
+
+open Filter MathlibExtras Reinforcement
+open scoped Topology
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+-- With cross learning, it is almost sure after a long time that each player uses one action with a
+-- probability of at least 99 percent.
+example {G : StrategicGame N ℝ} [∀ i, Finite (G.strategy i)] [∀ i, Nonempty (G.strategy i)]
+    (hG : ∀ a i, G.payoff a i ∈ Set.Ioo (0 : ℝ) 1) (x : ∀ i, MixedStrategy (G.strategy i)) {η : ℝ}
+    (hη : 0 < η) : ∀ᶠ t in atTop,
+      eventWeight (law id G.payoff x t) {y | ∀ a, ¬Close (1 / 100) a y} < η := by
+  obtain ⟨C, q, hq₀, hq₁, h⟩ := exists_far_le_cross hG
+  have hlim : Tendsto (fun t : ℕ => C * q ^ t / √(1 / 100)) atTop (𝓝 0) := by
+    simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one hq₀.le hq₁).const_mul C).div_const
+      (√(1 / 100))
+  filter_upwards [hlim.eventually_lt_const hη] with t ht
+  exact (h x t _ (by norm_num) (by norm_num)).trans_lt ht
+
+-- If all payoffs are more than the aspiration levels, then the players can settle at once.
+example {u : (N → Bool) → N → ℝ} {M : N → ℝ} (h : ∀ a i, M i < u a i) :
+    CanSettle (A := fun _ => Bool) (goal u M) :=
+  canSettle_of_low fun i => ⟨true, fun a _ => h a i⟩
+
+end Reinforcement
 
 section Discounted
 

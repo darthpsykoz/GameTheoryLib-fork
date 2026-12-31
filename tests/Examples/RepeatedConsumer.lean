@@ -701,6 +701,18 @@ example {T : ℕ} (hT : 0 < T) (p q : ℕ → MixedStrategy Bool)
 
 end RepeatedMatchingPennies
 
+section SatisfiedLinks
+
+open GameTheoryLib.Examples.SatisfiedLinks
+
+-- If both links use the high power, then both want to leave it with the aspiration level `1/4`, but
+-- not with `1/8`.
+example (i : Fin 2) : payoff (fun _ => true) i < 1 / 4 ∧ 1 / 8 < payoff (fun _ => true) i := by
+  simp only [payoff, power, ite_true]
+  exact ⟨high_high_mem.2, high_high_mem.1⟩
+
+end SatisfiedLinks
+
 section ServerRequests
 
 open Convexity Filter GameTheoryLib.Examples.ServerRequests

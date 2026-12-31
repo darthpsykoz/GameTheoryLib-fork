@@ -18,7 +18,7 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3N | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E, 6F | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8P | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
@@ -1735,6 +1735,22 @@ after an entry. But the incumbent never fights in a sequential equilibrium.
 
 **Plan & Read.** [Implementation notes](plans/6E.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
 [Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` §7.4. Historical: `[KW82]` and `[Sel75]`.
+
+### 6F Sequential, subgame-perfect and perfect equilibria
+
+- [x] **Drop the beliefs with perfect information.** Then every information set has one node. A profile is part of a
+  [sequential equilibrium](GameTheoryLib/ExtensiveForm/SequentialSubgame.lean) if and only if it is subgame perfect
+  (`PerfectInformation.isSequentialEquilibrium_iff`). For pure profiles, it is enough to compare with pure plans
+  (`PerfectInformation.isSequentialEquilibrium_toBehavioral_iff`). So backward induction gives a sequential equilibrium.
+- [x] **Reach all information sets.** With perfect recall, a Nash equilibrium that reaches every information set is part of a
+  sequential equilibrium (`IsBehavioralNashEquilibrium.isSequentialEquilibrium`). The beliefs are the conditional
+  probabilities. Every branch of a chance move needs a positive probability.
+
+**Example.** Two players get one unit each if [both press a button](GameTheoryLib/Examples/ExtensiveForm/TwoButtons.lean).
+Not pressing is part of a sequential equilibrium. But in a perfect equilibrium of the agent form, both players press.
+
+**Plan & Read.** [Implementation notes](plans/6E.md#phase-6f) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` §7.4.
 
 ---
 

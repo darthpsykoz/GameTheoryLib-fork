@@ -116,14 +116,13 @@ abbrev ofAgentForm (σ : ∀ k, MixedStrategy (G.agentForm.strategy k)) :
 
 variable {G}
 
-/-- Bayesian beliefs exist if all actions and all branches of chance moves have positive
-probabilities. -/
-theorem exists_isBayesian {b : G.BehavioralProfile} (hb : ∀ i h a, 0 < (b i h).weights a)
-    (hchance : G.tree.HasFullChance) : ∃ μ, IsBayesian b μ := by
+/-- Bayesian beliefs exist if play reaches every information set with a positive probability. -/
+theorem exists_isBayesian_of_reach {b : G.BehavioralProfile}
+    (hreach : ∀ i h, 0 < G.tree.visitSum b i h fun _ => 1) : ∃ μ, IsBayesian b μ := by
   have h (i : N) (h : G.info.label i) : ∃ p : StdSimplex ℝ (G.tree.Node i h), ∀ x,
       (G.tree.visitSum b i h fun _ => 1) * p.weights x = G.tree.reachProb b x := by
     let := Fintype.ofFinite (G.tree.Node i h)
-    have hpos := GameTree.visitSum_one_pos hb hchance (G.occurs i h)
+    have hpos := hreach i h
     let R := G.tree.visitSum b i h fun _ => 1
     refine ⟨⟨Finsupp.equivFunOnFinite.symm fun x => G.tree.reachProb b x / R, fun x => ?_, ?_⟩,
       fun x => mul_div_cancel₀ _ hpos.ne'⟩
@@ -134,6 +133,12 @@ theorem exists_isBayesian {b : G.BehavioralProfile} (hb : ∀ i h a, 0 < (b i h)
       exact ((G.tree.visitSum_eq_sum b fun _ => 1).trans (by simp)).symm
   choose μ hμ using h
   exact ⟨μ, hμ⟩
+
+/-- Bayesian beliefs exist if all actions and all branches of chance moves have positive
+probabilities. -/
+theorem exists_isBayesian {b : G.BehavioralProfile} (hb : ∀ i h a, 0 < (b i h).weights a)
+    (hchance : G.tree.HasFullChance) : ∃ μ, IsBayesian b μ :=
+  exists_isBayesian_of_reach fun i h => GameTree.visitSum_one_pos hb hchance (G.occurs i h)
 
 variable [DecidableEq N]
 
@@ -180,15 +185,8 @@ theorem exists_isSequentialEquilibrium_of_isPerfectEquilibrium [Finite N]
       GameTree.ofAgents_update (I := G.info) (τ n) h p
     refine ((iConvexComb_independentProduct _ _).symm.trans
       (GameTree.iConvexComb_expectedPayoff _ habs i)).trans ?_
-    rw [hb', ← sub_eq_iff_eq_add']
-    let := Fintype.ofFinite (G.info.label i)
-    rw [mul_sub, (hν n).mul_average, (hν n).mul_average, ← GameTree.visitSum_sub,
-      ← GameTree.visitSum_update_self (habs i) b p, GameTree.behavioralPayoff_update_sub]
-    refine Finset.sum_eq_single h (fun g _ hg => ?_) fun h' => absurd (Finset.mem_univ h) h'
-    rw [GameTree.visitSum_congr (F' := fun _ => 0 * 0) fun next => ?_, GameTree.visitSum_const_mul,
-      zero_mul]
-    simp only [GameTree.oneShotPayoff, GameTree.behavioralPayoff, Function.update_self,
-      Function.update_of_ne hg, sub_self, zero_mul]
+    rw [hb']
+    exact (hν n).behavioralPayoff_update (habs i) h p
   -- So an agent maximizes the average payoff for the beliefs.
   have hle (n : ℕ) : (ν n).average i h (fun t => t.oneShotPayoff (Function.update
       (G.ofAgentForm (τ n)) i (Function.update (G.ofAgentForm (τ n) i) h (β h)))

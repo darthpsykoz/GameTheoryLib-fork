@@ -120,3 +120,18 @@ example : HiddenEntry.game.IsSubgamePerfect HiddenEntry.deterrence ∧
   ⟨HiddenEntry.isSubgamePerfect_deterrence, fun _ _ h => HiddenEntry.threat_eq_zero h⟩
 
 end HiddenScale
+
+section UnpressedButtons
+
+open ExtensiveGame
+
+-- Not pressing is part of a sequential equilibrium, but not of a perfect one.
+example : (∃ μ : TwoButtons.game.BeliefSystem, IsSequentialEquilibrium
+      (fun i => TwoButtons.game.info.toBehavioral (TwoButtons.both false i)) μ) ∧
+    ∀ σ : TwoButtons.game.agentForm.mixedExtension.Profile, TwoButtons.game.ofAgentForm σ =
+      (fun i => TwoButtons.game.info.toBehavioral (TwoButtons.both false i)) →
+        ¬TwoButtons.game.agentForm.IsPerfectEquilibrium σ :=
+  ⟨TwoButtons.exists_isSequentialEquilibrium_both false,
+    fun _ => TwoButtons.not_isPerfectEquilibrium⟩
+
+end UnpressedButtons

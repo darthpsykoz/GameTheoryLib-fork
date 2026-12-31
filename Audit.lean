@@ -590,7 +590,7 @@ run_cmd do
 #print axioms GameTheoryLib.DynamicGame.historyTree_isSubgamePerfect_iff
 #print axioms GameTheoryLib.DynamicGame.isFeedbackNash_iff_isSubgamePerfect
 
--- Phase 6 · Sequential equilibria (6E)
+-- Phase 6 · Sequential equilibria (6E, 6F)
 #print axioms GameTheoryLib.GameTree.behavioralPayoff_update_sub
 #print axioms GameTheoryLib.GameTree.PerfectRecall.exists_visitSum_visitSum_update
 #print axioms GameTheoryLib.ExtensiveGame.IsConsistent.isSequentiallyRational_iff
@@ -598,6 +598,11 @@ run_cmd do
 #print axioms GameTheoryLib.ExtensiveGame.IsBehavioralNashEquilibrium.isMixedNashEquilibrium
 #print axioms GameTheoryLib.ExtensiveGame.exists_isSequentialEquilibrium_of_isPerfectEquilibrium
 #print axioms GameTheoryLib.ExtensiveGame.exists_isSequentialEquilibrium
+#print axioms GameTheoryLib.GameTree.PerfectInformation.isBehavioralSubgamePerfect_iff
+#print axioms GameTheoryLib.ExtensiveGame.PerfectInformation.isSequentiallyRational_iff
+#print axioms GameTheoryLib.ExtensiveGame.PerfectInformation.isSequentialEquilibrium_iff
+#print axioms GameTheoryLib.ExtensiveGame.PerfectInformation.isSequentialEquilibrium_toBehavioral_iff
+#print axioms GameTheoryLib.ExtensiveGame.IsBehavioralNashEquilibrium.isSequentialEquilibrium
 
 -- Phase 7 · Mean field games (7A–7G)
 #print axioms GameTheoryLib.MeanFieldGame.mem_feasibleFlows_iff
@@ -1077,6 +1082,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ImperfectRecall.behavioralOutcome_ne_mixedOutcome
 #print axioms GameTheoryLib.Examples.HiddenEntry.isSubgamePerfect_deterrence
 #print axioms GameTheoryLib.Examples.HiddenEntry.threat_eq_zero
+#print axioms GameTheoryLib.Examples.TwoButtons.exists_isSequentialEquilibrium_both
+#print axioms GameTheoryLib.Examples.TwoButtons.not_isPerfectEquilibrium
 
 -- Headline worked examples · Information
 #print axioms GameTheoryLib.Examples.TeamEstimation.isTeamOptimal_iff

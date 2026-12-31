@@ -20,10 +20,11 @@ and Osborne and Rubinstein~\cite[Chs.~6, 11]{OsborneRubinstein1994}:
         Under perfect information, backward induction constructs a pure
         equilibrium in every subgame, with a saddle value for zero-sum games.
         The section also connects Chapter~4 to trees with simultaneous moves.
-  \item \textbf{Sequential equilibria (Phase~6E):}
+  \item \textbf{Sequential equilibria (Phases~6E and~6F):}
         \leanmod{GameTheoryLib.ExtensiveForm.Visits} computes the value of a deviation.
         \leanmod{GameTheoryLib.ExtensiveForm.Sequential} defines beliefs and sequential equilibria.
         \leanmod{GameTheoryLib.ExtensiveForm.AgentForm} proves existence.
+        \leanmod{GameTheoryLib.ExtensiveForm.SequentialSubgame} compares them with subgame-perfect and Nash equilibria.
 \end{itemize}
 Players maximize expected terminal utility. In a zero-sum game, the second
 player's payoff is the cost minimized by the first player.
@@ -666,4 +667,61 @@ of player $i$ from $x$ on.
   \uses{thm:sequential-existence}
   The two nodes of the incumbent are in one information set, so there is no proper subgame with a move. At both nodes, fighting is
   worse, so it is worse for every belief.
+\end{proof}
+
+\begin{theorem}[Sequential equilibria with perfect information]
+  \label{thm:sequential-perfect-information}
+  \lean{GameTheoryLib.GameTree.PerfectInformation.subsingleton_node, GameTheoryLib.GameTree.IsBehavioralSubgamePerfect, GameTheoryLib.GameTree.PerfectInformation.isBehavioralSubgamePerfect_iff, GameTheoryLib.ExtensiveGame.PerfectInformation.isConsistent, GameTheoryLib.ExtensiveGame.PerfectInformation.isSequentiallyRational_iff, GameTheoryLib.ExtensiveGame.PerfectInformation.isSequentialEquilibrium_iff, GameTheoryLib.ExtensiveGame.PerfectInformation.isSequentialEquilibrium_toBehavioral_iff}
+  \leanok
+  \uses{def:sequential-equilibrium, def:subgame-spe, def:behavioral-perfect-recall}
+  Let $\Gamma$ have perfect information, and let $\mu$ be a belief system.
+  \begin{enumerate}
+    \item Every profile $b$ is consistent with $\mu$.
+    \item $(b, \mu)$ is a sequential equilibrium if and only if $b$ is subgame perfect. This means that in no subgame a player can gain with another
+          behavioral strategy~\cite[Theorem~7.46]{MaschlerSolanZamir2020}.
+    \item If $b$ is a pure profile, then it is enough to compare it with pure plans.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:behavioral-realization, lem:extensive-evaluation}
+  Each information set has only one node, so $\mu$ has no choice. For part~(2), sequential rationality is optimality at all nodes of the player. For the
+  other nodes, use induction on the tree: there the payoffs of a deviation are averages of the payoffs at the next nodes, with the same weights. Part~(3) is
+  another induction. A plan that changes only the next move does not change the later play, because the information set does not occur again.
+\end{proof}
+
+\begin{theorem}[Nash equilibria that reach all information sets]
+  \label{thm:sequential-full-reach}
+  \lean{GameTheoryLib.ExtensiveGame.exists_isBayesian_of_reach, GameTheoryLib.ExtensiveGame.IsBayesian.behavioralPayoff_update, GameTheoryLib.ExtensiveGame.IsBayesian.isConsistent, GameTheoryLib.ExtensiveGame.IsBehavioralNashEquilibrium.isSequentialEquilibrium}
+  \leanok
+  \uses{def:sequential-equilibrium, thm:one-move-deviation, def:behavioral-perfect-recall}
+  Let all players have perfect recall, and let all branches of chance moves have positive probabilities. Let $b$ be a Nash equilibrium in behavioral strategies with
+  $P_b(h) > 0$ for all information sets, and let $\mu_h(x) = P_b(x) / P_b(h)$. Then $(b, \mu)$ is a sequential
+  equilibrium. In~\cite[Theorem~7.55]{MaschlerSolanZamir2020}, $b$ uses all actions.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:deviation-value, lem:perfect-recall-consequences}
+  Let $b^n \to b$ use all actions. A subsequence of their beliefs converges. The limit is $\mu$, because $P_b(h) > 0$. So $\mu$ is
+  consistent. If a player changes one move at $h$, then the payoff changes by $P_b(h)$ times the average gain. This is at most zero, so the average gain is at most zero.
+  Then Theorem~\ref{thm:one-move-deviation} applies.
+\end{proof}
+
+\begin{proposition}[A sequential equilibrium that is not perfect]
+  \label{prop:two-buttons}
+  \lean{GameTheoryLib.Examples.TwoButtons.game, GameTheoryLib.Examples.TwoButtons.isBehavioralNashEquilibrium_both, GameTheoryLib.Examples.TwoButtons.exists_isSequentialEquilibrium_both, GameTheoryLib.Examples.TwoButtons.weights_false_eq_zero, GameTheoryLib.Examples.TwoButtons.not_isPerfectEquilibrium}
+  \leanok
+  \uses{def:sequential-equilibrium, thm:sequential-existence, def:perfect-equilibrium, thm:one-move-deviation, def:extensive-game}
+  Two players press a button or not, one after the other. The second player does not see the first move. Both get $1$ if both press, and $0$ otherwise. That
+  nobody presses is part of a sequential equilibrium, and so is that both press. But in a perfect equilibrium of the agent form, both players
+  press~\cite[Example~7.59]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sequential-full-reach, thm:perfect-equilibrium}
+  Both profiles are Nash equilibria and reach both information sets, so Theorem~\ref{thm:sequential-full-reach} applies. Not pressing is weakly dominated, so a perfect
+  equilibrium does not use it.
 \end{proof}

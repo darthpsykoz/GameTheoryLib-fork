@@ -229,7 +229,7 @@ section Value
 
 variable {α : Type*} [CompleteLinearOrder α] {f : (ℕ → P) → α} {x : α}
 
-/-- The first player can guarantee the payoff `x`. -/
+/-- The first player can always reach the target. -/
 theorem canForce_iff_exists_forall_play :
     CanForce T X ↔ ∃ a, ∀ b, play T a b ∈ X :=
   exists_congr fun _ => ⟨fun h _ => h _ follows_play_left, fun h _ hp => by

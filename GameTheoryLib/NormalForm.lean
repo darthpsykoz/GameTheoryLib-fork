@@ -7,6 +7,7 @@ public import GameTheoryLib.NormalForm.ApproximateNash
 public import GameTheoryLib.NormalForm.BallotDominance
 public import GameTheoryLib.NormalForm.Basic
 public import GameTheoryLib.NormalForm.BestResponseEquivalence
+public import GameTheoryLib.NormalForm.BetterReplySecure
 public import GameTheoryLib.NormalForm.ConcaveVI
 public import GameTheoryLib.NormalForm.Constrained
 public import GameTheoryLib.NormalForm.ConstrainedPiLp
@@ -16,6 +17,7 @@ public import GameTheoryLib.NormalForm.Correlated
 public import GameTheoryLib.NormalForm.CorrelatedConcave
 public import GameTheoryLib.NormalForm.CorrelatedRationalizable
 public import GameTheoryLib.NormalForm.Decomposition
+public import GameTheoryLib.NormalForm.DiscontinuousExistence
 public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.EliminationOrder
 public import GameTheoryLib.NormalForm.EquilibriumManifold
@@ -41,6 +43,7 @@ public import GameTheoryLib.NormalForm.PlacesOnLineMarkets
 public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable
+public import GameTheoryLib.NormalForm.RecursiveUpset
 public import GameTheoryLib.NormalForm.Replicator
 public import GameTheoryLib.NormalForm.ReplicatorAverages
 public import GameTheoryLib.NormalForm.ReplicatorPaths

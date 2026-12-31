@@ -1,12 +1,12 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [9X](9.md#9x-the-strongest-signal-wins), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [2AZ](2AZ.md), [2BA](2BA.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [9X](9.md#9x-the-strongest-signal-wins), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
-The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
+The definitions and the uniqueness results that the library uses stand. Four statements on existence or on the form
 of the equilibrium need more assumptions, and so do six on convergence and one on mixed learning rules. One rule for
 learning converges, although the text says the opposite. Two formulas for
 strategies and two formulas for relays need a correction. One statement on the sign of prices is wrong.
@@ -15,11 +15,14 @@ Fictitious play converges in rock, paper, scissors, although the book says the o
 The time in Proposition 152 is too short for many players.
 With several antennas, two theorems need conditions on the channel, and one game has only one equilibrium although the book says that it need not.
 Without costs for power, the stable state is not an interior state.
+Strong equilibria are not the same as Pareto-optimal Nash equilibria.
 
 | Finding | Book | Status |
 |---|---|---|
 | [The average joint play](#the-average-joint-play) | §3.5.4, page 108 | Misprint, corrected version proved |
 | [The stable state without costs](#the-stable-state-without-costs) | Table 3.1, §3.5.6.1, page 113 | Not an interior state, the correct state proved |
+| [Strong equilibria](#strong-equilibria) | Theorem 33, §1.5.4.2 | False in both directions, two counterexamples and a version for two players proved |
+| [Better-reply secure games](#better-reply-secure-games) | Theorem 49, §2.2.1 | Assumption missing, counterexample and repair proved |
 | [Existence for standard best responses](#existence-for-standard-best-responses) | Theorem 74, §2.3.2 | Assumption missing, counterexample and repair proved |
 | [Submodular games](#submodular-games) | Theorem 59, §2.2.4 | False for three players, counterexample and two-player case proved |
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
@@ -55,6 +58,20 @@ stable. But a mobile that transmits is never worse off than a mobile that waits,
 (`exists_forall_tendsto`), so this part of the caption is right.
 
 **With costs.** If a transmission costs $c$ with $0<c<1$, then there is an interior equilibrium state: the mobiles wait with the probability $c$ (`isNashEquilibrium_iff`).
+
+## Strong equilibria
+
+Theorem 33 says that the strong equilibria are the Nash equilibria that are Pareto optimal. With three players, two of them can break a Pareto-optimal Nash equilibrium (`agreement_not_strong` in [TwoOfThree.lean](../GameTheoryLib/Examples/NormalForm/TwoOfThree.lean)).
+And a strong equilibrium does not need to be Pareto optimal, because a change can be good for one player and leave another one indifferent (`strong_not_paretoOptimal`).
+
+**Repair.** For two players, the strong equilibria are the Nash equilibria for which no profile is better for both players (`isStrongEquilibrium_iff_of_card_eq_two` in [StrongEquilibrium.lean](../GameTheoryLib/NormalForm/StrongEquilibrium.lean)).
+
+## Better-reply secure games
+
+Theorem 49 does not say that the payoffs are bounded. Without this, it is false. Let one player choose $x\in[0,1]$, with the payoff $1/(1-x)$ for $x<1$ and $0$ for $x=1$. This game satisfies all conditions of the theorem, but no choice is best (`not_isNashEquilibrium` and `isBetterReplySecure` in
+[NoLargestPayoff.lean](../GameTheoryLib/Examples/NormalForm/NoLargestPayoff.lean)).
+
+**Repair.** The theorem holds for bounded payoffs (`exists_isNashEquilibrium_of_isBetterReplySecure` in [DiscontinuousExistence.lean](../GameTheoryLib/NormalForm/DiscontinuousExistence.lean)).
 
 ## Existence for standard best responses
 

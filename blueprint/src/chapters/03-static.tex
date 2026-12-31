@@ -86,6 +86,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.Implementation}, \leanmod{GameTheoryLib.NormalForm.FavoriteLottery} and \leanmod{GameTheoryLib.NormalForm.VirtualImplementation}.
   \item \textbf{Equilibria that no group can break:}
         \leanmod{GameTheoryLib.NormalForm.StrongEquilibrium} and \leanmod{GameTheoryLib.NormalForm.Potential.StrongCongestion}.
+  \item \textbf{Pure equilibria if the payoffs can jump:}
+        \leanmod{GameTheoryLib.NormalForm.BetterReplySecure}, \leanmod{GameTheoryLib.NormalForm.DiscontinuousExistence} and \leanmod{GameTheoryLib.NormalForm.RecursiveUpset}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -5460,4 +5462,98 @@ The outcome can now be a lottery over a finite set $A$, and players compare lott
   \leanok
   \uses{thm:strong-congestion, thm:channel-choice-pure}
   Both games are congestion games with one resource for each action. In the first one, a user who is alone has the cost $-1$, and all others have the cost $0$. Now use Theorem~\ref{thm:strong-congestion}, and Theorem~\ref{thm:channel-choice-pure} for the Nash equilibria.
+\end{proof}
+
+\section{Pure equilibria if the payoffs can jump}
+
+In this section, each player $i$ has a set $A_i$ of actions in a real topological vector space. Let $A = \prod_i A_i$. A profile $x \in A$ is a Nash equilibrium if $u_i(b, x_{-i}) \le u_i(x)$ for all $i$ and all $b \in A_i$.
+
+\begin{definition}[Better-reply secure games]
+  \label{def:better-reply-secure}
+  \lean{GameTheoryLib.ConstrainedGame.Secures, GameTheoryLib.ConstrainedGame.IsBetterReplySecure, GameTheoryLib.ConstrainedGame.IsPayoffSecure}
+  \leanok
+  \uses{thm:constrained-game-vi}
+  At a profile $x$, player $i$ can \emph{secure} the payoff $\alpha$ with the action $b \in A_i$ if $u_i(b, y_{-i}) \ge \alpha$ for all $y \in A$ near $x$.
+  \begin{enumerate}
+    \item The game is \emph{better-reply secure} if the following holds for each $x \in A$ that is not a Nash equilibrium: if $(x, v)$ is in the closure of the set of all $(y, u(y))$ with $y \in A$, then some player $i$ can secure more than $v_i$ at $x$~\cite[Definition~47]{LasaulceTembine2011}.
+    \item The game is \emph{payoff secure} if each player $i$ can secure $u_i(x) - \varepsilon$ at each $x \in A$, for each $\varepsilon > 0$.
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}[Two simple conditions]
+  \label{prop:better-reply-secure}
+  \lean{GameTheoryLib.ConstrainedGame.isBetterReplySecure_of_continuousOn, GameTheoryLib.ConstrainedGame.IsPayoffSecure.isBetterReplySecure, GameTheoryLib.ConstrainedGame.exists_filter_of_mem_closure}
+  \leanok
+  \uses{def:better-reply-secure}
+  A game is better-reply secure if all payoffs are continuous on $A$. For finitely many players, it is also better-reply secure if it is payoff secure and the sum of all payoffs is continuous on $A$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let $x$ be no Nash equilibrium, and let $v$ be a limit of payoffs at $x$. If the payoffs are continuous, then $v = u(x)$, and a better action of a player stays better near $x$. In the second case, $\sum_i v_i = \sum_i u_i(x)$. If $v \ne u(x)$, then $v_i < u_i(x)$ for some $i$, and $i$ can secure almost $u_i(x)$. If $v = u(x)$, then some player $i$ has a better action $b$, and can secure almost $u_i(b, x_{-i})$.
+\end{proof}
+
+\begin{theorem}[Reny, and Debreu, Fan and Glicksberg]
+  \label{thm:reny}
+  \lean{GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_isBetterReplySecure, GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_quasiconcaveOn}
+  \leanok
+  \uses{def:better-reply-secure, def:nash-eq}
+  Let there be finitely many players with nonempty compact convex sets $A_i$. For each $x \in A$ and each player $i$, let $b \mapsto u_i(b, x_{-i})$ be quasi-concave on $A_i$.
+  \begin{enumerate}
+    \item If the payoffs are bounded on $A$ and the game is better-reply secure, then there is a pure Nash equilibrium. This is due to~\cite{Reny1999}, see~\cite[Theorem~49]{LasaulceTembine2011}.
+    \item If the payoffs are continuous on $A$, then there is a pure Nash equilibrium~\cite[Theorem~50]{LasaulceTembine2011}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-existence, prop:better-reply-secure}
+  Suppose that there is no Nash equilibrium. By compactness, each $x \in A$ has a vector $\alpha$ and a box around it such that each player $i$ can secure $\alpha_i$ in this box with one action, but for each $y$ in the box, $u_i(y) < \alpha_i$ for some $i$. Take a smaller box around each $x$. Finitely many of the smaller boxes cover $A$. Let $a^k$ be the actions for box $k$, and $\alpha^k$ the vectors.
+
+  For each $k$ and $i$, there is a continuous function $g_i^k$ of the actions of the others that is $\alpha_i^k$ in the smaller box, and at most $u_i(a_i^k, \cdot)$ everywhere on $A$. Let each player $i$ choose weights $w_i$ on the finitely many actions $a_i^k$. The weights give the profile $z$ with $z_i = \sum_k w_i^k a_i^k$, and player $i$ gets $\sum_k w_i^k g_i^k(z_{-i})$. This is linear in $w_i$, so there is an equilibrium by Theorem~\ref{thm:nash-existence}.
+
+  Let $z$ be in the smaller box $k$. In the equilibrium, player $i$ only uses actions $a_i^l$ with the largest $g_i^l(z_{-i})$, so $u_i(a_i^l, z_{-i}) \ge g_i^l(z_{-i}) \ge \alpha_i^k$. The payoff is quasi-concave, so $u_i(z) \ge \alpha_i^k$ for all $i$. This is a contradiction.
+\end{proof}
+
+\begin{theorem}[Tian]
+  \label{thm:tian}
+  \lean{GameTheoryLib.exists_forall_not_iff, GameTheoryLib.StrategicGame.Upsets, GameTheoryLib.StrategicGame.isNashEquilibrium_iff_forall_not_upsets, GameTheoryLib.StrategicGame.exists_isNashEquilibrium_iff_upsets}
+  \leanok
+  \uses{def:strategic-game, def:nash-eq}
+  Let there be finitely many players. A profile $z$ \emph{upsets} a profile $x$ if $\sum_i u_i(z_i, x_{-i}) > \sum_i u_i(x)$. It upsets $x$ \emph{recursively} if there is a finite chain from $z$ to $x$ with at least one step, in which each profile upsets the next one. A profile is a Nash equilibrium if and only if nothing upsets it.
+
+  Let the strategy sets be nonempty compact topological spaces. Then there is a pure Nash equilibrium if and only if for each $x$ that is not a Nash equilibrium, there are a profile $y$ and a neighborhood $V$ of $x$ such that each profile that upsets $y$ recursively also upsets all profiles in $V$. See~\cite[Theorem~65]{LasaulceTembine2011}. This is due to~\cite{Tian2015}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If $y$ is a Nash equilibrium, then nothing upsets $y$, and there is nothing to show. Conversely, suppose that there is no Nash equilibrium. Finitely many of the neighborhoods $V_k$, with profiles $y_k$, cover the space. Take a profile $z$ that recursively upsets as many of the $y_k$ as possible. It lies in some $V_k$. Some profile $w$ upsets $y_k$, and so it also upsets $z$. So $w$ recursively upsets $y_k$ and all $y_l$ that $z$ recursively upsets. Hence $z$ already
+  recursively upsets $y_k$. Then $z$ upsets all profiles in $V_k$ and so also itself. This is impossible.
+\end{proof}
+
+\begin{proposition}[Two base stations on a street]
+  \label{prop:stations-on-street}
+  \lean{GameTheoryLib.Examples.StationsOnStreet.game, GameTheoryLib.Examples.StationsOnStreet.sum_payoff, GameTheoryLib.Examples.StationsOnStreet.isPayoffSecure, GameTheoryLib.Examples.StationsOnStreet.exists_isNashEquilibrium}
+  \leanok
+  \uses{def:better-reply-secure, def:nash-eq}
+  Two operators choose places $x_1, x_2 \in [0, 1]$ for their base stations. Each user connects to the nearest station. The share of the users between $0$ and $t$ is $F(t)$, where $F$ is continuous and monotone with $F(0) = 0$ and $F(1) = 1$. So the station on the left gets the share $F(\frac{x_1 + x_2}{2})$ and the other one gets the rest. At the same place, both get $\frac12$. Then there is a pure Nash equilibrium.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reny, prop:better-reply-secure}
+  The sum of the payoffs is always one. If the stations are at different places, then the payoffs are continuous there. If they are at the same place $c$, then a station secures almost $\frac12$ by a small move to the left if $F(c) \ge \frac12$, and to the right otherwise. The payoffs are quasi-concave in the own place. So Theorem~\ref{thm:reny} applies.
+\end{proof}
+
+\begin{proposition}[No largest payoff]
+  \label{prop:no-largest-payoff}
+  \lean{GameTheoryLib.Examples.NoLargestPayoff.game, GameTheoryLib.Examples.NoLargestPayoff.not_isNashEquilibrium, GameTheoryLib.Examples.NoLargestPayoff.quasiconcaveOn, GameTheoryLib.Examples.NoLargestPayoff.isBetterReplySecure}
+  \leanok
+  \uses{def:better-reply-secure, def:nash-eq}
+  One player chooses $x \in [0, 1]$ and gets $\frac{1}{1 - x}$ for $x < 1$, and $0$ for $x = 1$. The payoff is quasi-concave, and the game is better-reply secure, but it has no Nash equilibrium. So the payoffs in Theorem~\ref{thm:reny} have to be bounded.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Every choice can be improved. For $x \to 1$ with $x < 1$, the payoffs have no finite limit. So the only limit of payoffs at a point $x$ is the payoff at $x$, and the player can secure more.
 \end{proof}

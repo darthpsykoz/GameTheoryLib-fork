@@ -177,6 +177,7 @@ GameTheoryLib/
 │   ├── Correlated.lean                   departure functions, CE, CCE, product laws & perturbations
 │   ├── CorrelatedConcave.lean            concave games with only one correlated equilibrium (Phase 2AV)
 │   ├── CorrelatedRationalizable.lean     correlated equilibria use rationalizable actions (Phase 5AN)
+│   ├── DiscontinuousExistence.lean       pure equilibria without continuous payoffs (Phase 2BA)
 │   ├── Dominance.lean                    strict dominance, IESDS, dominance-solvable uniqueness
 │   ├── EliminationOrder.lean             orders of elimination & paths of best replies
 │   ├── EquilibriumManifold.lean          all pairs of a game & an equilibrium (Kohlberg–Mertens)
@@ -199,6 +200,7 @@ GameTheoryLib/
 │   ├── ReplicatorPaths.lean              where these paths end, zero-sum games (Phase 5AI)
 │   ├── ReplicatorRationalizable.lean     these paths only keep rationalizable actions (Phase 5AO)
 │   ├── SinglePeaked.lean                 votes over options on a line & the median voter
+│   ├── RecursiveUpset.lean               an exact condition for pure equilibria (Phase 2BA)
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
 │   ├── Stackelberg.lean                  leader–follower commitment, tie-breaking & value bounds
@@ -207,6 +209,7 @@ GameTheoryLib/
 │   ├── StrongEquilibrium.lean            equilibria that no group can break (Phase 2AZ)
 │   ├── Supermodular.lean                 greatest & least pure equilibria, two-player submodular games
 │   ├── SupermodularRationalizable.lean   rationalizable actions lie between two equilibria (Phase 5AM)
+│   ├── BetterReplySecure.lean            games in which payoffs can jump (Phase 2BA)
 │   ├── ConcaveVI.lean                    Hilbert-space concave games & variational inequalities
 │   ├── Undominated.lean                  perfect equilibria of two-player games
 │   ├── VariationalStability.lean         stable sets, Nash equilibria & concave potentials
@@ -768,6 +771,9 @@ Active module flow:
   MathlibExtras/MetricProjection ──► MathlibExtras/Brouwer
   MathlibExtras/{Brouwer, VariationalInequality} ──► MathlibExtras/KyFan
   MathlibExtras/KyFan + NormalForm/{Constrained, MixedStrategy} ──► NormalForm/Existence
+  NormalForm/Constrained ──► NormalForm/BetterReplySecure
+  NormalForm/{BetterReplySecure, Existence} ──► NormalForm/DiscontinuousExistence
+  NormalForm/Basic ──► NormalForm/RecursiveUpset
   MathlibExtras/KyFan ──► MathlibExtras/KakutaniFan ──► MathlibExtras/ProbabilityMeasureFixedPoint
   MathlibExtras/{ProbabilityMeasureFixedPoint, ProductMeasure} + NormalForm/Basic ──► NormalForm/ContinuousGames
   MathlibExtras/{KyFan, StdSimplex} ──► MathlibExtras/SimplexProduct

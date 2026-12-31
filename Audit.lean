@@ -1850,6 +1850,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ChannelAgreement.isStrongEquilibrium_channelGame_iff
 #print axioms GameTheoryLib.Examples.ChannelAgreement.isStrongEquilibrium_sharedChannels_iff
 
+-- Phase 2BA · Pure equilibria if the payoffs can jump
+#print axioms GameTheoryLib.ConstrainedGame.isBetterReplySecure_of_continuousOn
+#print axioms GameTheoryLib.ConstrainedGame.IsPayoffSecure.isBetterReplySecure
+#print axioms GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_isBetterReplySecure
+#print axioms GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_quasiconcaveOn
+#print axioms GameTheoryLib.exists_forall_not_iff
+#print axioms GameTheoryLib.StrategicGame.exists_isNashEquilibrium_iff_upsets
+#print axioms GameTheoryLib.Examples.StationsOnStreet.exists_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.NoLargestPayoff.not_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.NoLargestPayoff.isBetterReplySecure
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

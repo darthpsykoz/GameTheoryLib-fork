@@ -344,8 +344,9 @@ GameTheoryLib/
 │   │   ├── HypothesisTest.lean             the lemma of Neyman and Pearson & a strategic violator
 │   │   └── Inspection.lean                 equilibria between an inspector and an inspectee
 │   ├── Search.lean                     (umbrella)
-│   ├── Search/                           when to stop the search for a good offer (Phases 5AP–5AR)
+│   ├── Search/                           when to stop the search for a good offer (Phases 5AP–5AS)
 │   │   ├── Advertising.lean                prices in messages to random buyers (Butters)
+│   │   ├── Bargaining.lean                 bargaining if both sides can find others
 │   │   ├── ReservationValue.lean           the value that makes a searcher indifferent
 │   │   ├── StoppingRule.lean               accept the first good offer; recall is worth nothing
 │   │   ├── Market.lean                     Diamond's paradox & sellers with different costs
@@ -796,6 +797,7 @@ Active module flow:
   Information/Search/ReservationValue      (only uses Mathlib) ──► Information/Search/{Market, StoppingRule}
   Information/Search/{ReservationValue, SeveralPrices} ──► Information/Search/SampleSize
   MathlibExtras/Atomless ──► Information/Search/{Advertising, SeveralPrices}
+  Information/Search/Bargaining            (only uses Mathlib)
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated

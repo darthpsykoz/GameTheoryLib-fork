@@ -584,4 +584,17 @@ example {A : Measure ℝ} [IsFiniteMeasure A] (h : IsAdEquilibrium A 8 1 0) :
   norm_num
   exact Real.log_nonneg one_le_two
 
+-- There are twice as many buyers as sellers, and offers follow quickly. Then sellers get two thirds.
+example : Tendsto (fun δ => marketShare δ (fun i => if i then 1 / 10 else 1 / 20) true) (nhds 1)
+    (nhds (2 / 3)) := by
+  convert tendsto_marketShare (m := fun i => if i then 1 / 10 else 1 / 20)
+    (fun i => by cases i <;> norm_num) true using 2
+  norm_num
+
+-- If all agents meet a new partner in each period, then both types get one half on average.
+example {σ : MarketPlan} {w : Bool → ℝ} (h : IsMarketEquilibrium σ (1 / 2) 1 w) (i : Bool) :
+    w i = 1 / 2 := by
+  rw [(h.eq_marketShare (by norm_num) (by norm_num) (fun _ => one_pos) (fun _ => le_rfl) i).1]
+  norm_num [marketShare]
+
 end Search

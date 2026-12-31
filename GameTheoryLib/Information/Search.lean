@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Information.Search.Advertising
+public import GameTheoryLib.Information.Search.Bargaining
 public import GameTheoryLib.Information.Search.Market
 public import GameTheoryLib.Information.Search.ReservationValue
 public import GameTheoryLib.Information.Search.SampleSize
@@ -21,4 +22,6 @@ production, then their prices can be different.
 some of them see one price and some see two, then equal sellers also ask different prices.
 
 In `Advertising`, the buyers do not search. Sellers send them messages with their prices.
+
+In `Bargaining`, a buyer and a seller who meet can bargain, and both can still find other partners.
 -/

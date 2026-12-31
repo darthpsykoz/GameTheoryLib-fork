@@ -95,7 +95,7 @@ run_cmd do
 #print axioms GameTheoryLib.nonempty_iInter_of_convex_iUnion
 #print axioms GameTheoryLib.existsUnique_infDist_eq
 
--- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA)
+-- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA–2AB)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -1321,6 +1321,20 @@ run_cmd do
 #print axioms GameTheoryLib.exists_isNashEquilibrium_places_iff
 #print axioms GameTheoryLib.Examples.SixStations.isNashEquilibrium_six
 #print axioms GameTheoryLib.Examples.SixStations.conditions_not_enough
+
+-- Random access to one channel (2AB)
+#print axioms GameTheoryLib.Examples.RandomAccess.isNashEquilibrium_iff_threshold
+#print axioms GameTheoryLib.Examples.RandomAccess.isAccessEquilibrium_iff
+#print axioms GameTheoryLib.Examples.RandomAccess.isAccessEquilibrium_equal_iff
+#print axioms GameTheoryLib.Examples.RandomAccess.ncard_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.RandomAccess.payoff_eq_zero
+#print axioms GameTheoryLib.Examples.RandomAccess.single_is_strong
+#print axioms GameTheoryLib.Examples.RandomAccess.sum_accessPayoff_le
+#print axioms GameTheoryLib.Examples.RandomAccess.isParetoOptimal_iff
+#print axioms GameTheoryLib.Examples.RandomAccess.isEvolutionarilyStable_iff
+#print axioms GameTheoryLib.Examples.RandomAccess.tendsto_replicator
+#print axioms GameTheoryLib.Examples.RandomAccess.throughput_le
+#print axioms GameTheoryLib.Examples.RandomAccess.exp_neg_one_le_throughput
 
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares

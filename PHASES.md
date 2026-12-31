@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AB | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1039,6 +1039,24 @@ This continues 2Z, but all prices are equal and fixed. Each customer goes to the
 the source is not enough for an equilibrium.
 
 **Plan & Read.** [Implementation plan](plans/2AA.md). `[GT92]` §4.1.
+
+### 2AB Random access to one channel
+
+Several transmitters share one channel. If two of them transmit at the same time, then both packets are lost. Each user decides by chance, and a
+collision has a cost.
+
+- [x] **All equilibria.** One user has the channel alone, or a [group of users](GameTheoryLib/Examples/NormalForm/RandomAccess.lean) transmits by chance.
+  There is an explicit formula, also for users with different costs (`RandomAccess.isAccessEquilibrium_iff`).
+- [x] **How many?** For `K` equal users, there are exactly [`2 ^ K - 1`](GameTheoryLib/Examples/NormalForm/RandomAccessCount.lean) equilibria
+  (`RandomAccess.ncard_isNashEquilibrium`).
+- [x] **How good are they?** A group of at least two users gains nothing on average (`RandomAccess.payoff_eq_zero`). Only the equilibria with one active
+  user are Pareto optimal (`RandomAccess.isParetoOptimal_iff`).
+- [x] **Which one is stable?** In a large population, exactly [one rate](GameTheoryLib/Examples/NormalForm/RandomAccessStability.lean) is evolutionarily
+  stable, and the replicator dynamics lead to it (`RandomAccess.isEvolutionarilyStable_iff`, `RandomAccess.tendsto_replicator`).
+- [x] **The best common rate.** If all users agree on one rate, then at least `1 / e` of the time slots can be successful (`RandomAccess.throughput_le`,
+  `RandomAccess.exp_neg_one_le_throughput`).
+
+**Plan & Read.** [Implementation plan](plans/2AB.md). `[LT11]` §9.2.
 
 ---
 

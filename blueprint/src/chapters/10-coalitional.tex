@@ -39,7 +39,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
-Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
+Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}, and markets with many copies of the players are in \leanmod{GameTheoryLib.Coalitional.MarketCopies}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 
 \section{Imputations and the core}
 
@@ -3875,4 +3875,83 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
 \begin{proof}
   \leanok
   Alone, the players make $4$ and $0$. Together, they make the most if each uses one unit. Compare competitive bundles with one unit for each player, and add the two inequalities. This gives $(x_1 - 1)^2 \le 0$. Then each player uses one unit, and the comparison with $2 - p / 2$ units gives $(p - 2)^2 \le 0$.
+\end{proof}
+
+\begin{lemma}[Prices from a convex set]
+  \label{lem:convex-prices}
+  \lean{GameTheoryLib.MathlibExtras.exists_forall_le_dotProduct}
+  \leanok
+  Let $\Gamma \subseteq \mathbb{R}^L \times \mathbb{R}$ be convex, and let $0$ be an inner point of the projection of $\Gamma$ to $\mathbb{R}^L$. If $c \le 0$ for all $(0, c) \in \Gamma$, then there is $p \in \mathbb{R}^L$ with $c \le p \cdot d$ for all $(d, c) \in \Gamma$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:supergradient}
+  Let $f(d)$ be the supremum of all $c$ with $(d, c) \in \Gamma$. It is finite: for a small $r > 0$, there is $(-r d, c') \in \Gamma$, and a mixture with $(d, c)$ gives $r c + c' \le 0$. The function $f$ is concave with $f(0) \le 0$. Take a supergradient at $0$ from Lemma~\ref{lem:supergradient}.
+\end{proof}
+
+\begin{theorem}[Competitive payoffs exist]
+  \label{thm:competitive-payoff-exists}
+  \lean{GameTheoryLib.Market.competitivePayoffs_nonempty}
+  \leanok
+  \uses{def:competitive-payoff}
+  Let a market have at least one player, and let somebody own each good. Then it has a competitive payoff.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:convex-prices, thm:shapley-shubik-market}
+  Let $\Gamma$ be the set of all $(\sum_i (y_i - a_i), c)$ with $y_i \ge 0$ and $c \le \sum_i u_i(y_i) - v(N)$. It is convex, because the functions $u_i$ are concave. Lemma~\ref{lem:convex-prices} gives prices $p$. Take a best allocation $x$ of all goods, and change the bundle of only one player from $x_i$ to $y$. This gives $u_i(y) - u_i(x_i) \le p \cdot (y - x_i)$.
+\end{proof}
+
+\begin{definition}[Copies of the players]
+  \label{def:market-copies}
+  \lean{GameTheoryLib.Market.replicate}
+  \leanok
+  \uses{def:market}
+  For $r \in \mathbb{N}$, the market with $r$ copies has the players $(i, q)$ with $i \in N$ and $q \in \{1, \dots, r\}$. Player $(i, q)$ owns $a_i$ and has the production function $u_i$.
+\end{definition}
+
+\begin{theorem}[Copies get the same]
+  \label{thm:market-copies-equal}
+  \lean{GameTheoryLib.Market.worth_replicate_univ_le, GameTheoryLib.Market.eq_of_copies}
+  \leanok
+  \uses{def:market-copies, def:core}
+  All players of the market with $r$ copies are together worth at most $r v(N)$. For each $z$ in its core, $z_{i q} = z_{i q'}$ for all $i$, $q$ and $q'$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-shubik-market}
+  Give each original player the average bundle of the copies. By concavity, this makes at least $\frac1r$ of the money. A coalition with one copy of each player is worth at least $v(N)$. The $r$ coalitions with the same $q$ for all players get at most $r v(N)$ together, so each of them gets exactly $v(N)$. Now replace the copy $q$ of only one player by the copy $q'$. The new coalition also gets at least $v(N)$, so $z_{i q'} \ge z_{i q}$.
+\end{proof}
+
+\begin{theorem}[Debreu and Scarf, with money]
+  \label{thm:debreu-scarf-money}
+  \lean{GameTheoryLib.Market.IsCompetitive.replicate, GameTheoryLib.Market.mem_core_replicate, GameTheoryLib.Market.sum_production_le_worth, GameTheoryLib.Market.mem_competitivePayoffs_of_forall_mem_core, GameTheoryLib.Market.forall_mem_core_replicate_iff}
+  \leanok
+  \uses{def:market-copies, def:competitive-payoff, def:core}
+  Let a market have at least one player, and let somebody own each good. Let $z \in \mathbb{R}^N$. The payoffs $z_{i q} = z_i$ are in the core of the market with $r$ copies for each $r$ if and only if $z$ is a competitive payoff.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:convex-prices, thm:competitive-payoff-core, thm:market-copies-equal, thm:shapley-shubik-market}
+  The prices also work for the copies, so competitive payoffs are in the core by Theorem~\ref{thm:competitive-payoff-core}. For the converse, let $\Gamma$ be the convex hull of all $(y - a_i, u_i(y) - z_i)$ with $i \in N$ and $y \ge 0$. Let $\sum_j w_j (y_j - a_{i_j}) = 0$ with $w_j \ge 0$, and let $c = \sum_j w_j (u_{i_j}(y_j) - z_{i_j})$. For $k \in \mathbb{N}$, take $n_j = \lceil k w_j \rceil$ copies of player $i_j$ and give each of them the bundle $s_j y_j + (1 - s_j) a_{i_j}$ with $s_j = k w_j / n_j$. This clears the market. The coalition cannot do better than $z$, and by concavity $k c \le \sum_j \lvert u_{i_j}(a_{i_j}) - z_{i_j} \rvert$. This holds for all $k$, so $c \le 0$.
+
+  By Lemma~\ref{lem:convex-prices}, there is $p$ with $u_i(y) - z_i \le p \cdot (y - a_i)$ for all $i$ and $y \ge 0$. With one copy, $\sum_i z_i = v(N)$. So for a best allocation, all these inequalities are equalities, and $z$ is a competitive payoff.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:one-price-copies}
+  \lean{GameTheoryLib.Examples.OnePrice.forall_mem_core_replicate_iff}
+  \leanok
+  \uses{prop:one-price, def:market-copies}
+  In the market of Proposition~\ref{prop:one-price}, only the payoffs $(5, 1)$ are in the core for every number of copies.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:debreu-scarf-money}
+  Use Theorem~\ref{thm:debreu-scarf-money} and Proposition~\ref{prop:one-price}.
 \end{proof}

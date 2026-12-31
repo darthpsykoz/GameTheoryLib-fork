@@ -38,6 +38,7 @@ public import GameTheoryLib.Coalitional.LargeMarket
 public import GameTheoryLib.Coalitional.LeastCore
 public import GameTheoryLib.Coalitional.MarginalVector
 public import GameTheoryLib.Coalitional.Market
+public import GameTheoryLib.Coalitional.MarketCopies
 public import GameTheoryLib.Coalitional.MarketPrices
 public import GameTheoryLib.Coalitional.MultilinearExtension
 public import GameTheoryLib.Coalitional.MyersonValue

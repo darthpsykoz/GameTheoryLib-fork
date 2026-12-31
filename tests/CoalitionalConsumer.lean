@@ -989,3 +989,13 @@ example {N : Type*} [Fintype N] [DecidableEq N] {G : CoalitionalGame N ℝ} (h :
   rfl
 
 end DirectMarket
+
+section MarketCopies
+
+-- If all payoffs in the core come from prices, then the core does not shrink.
+example {N L : Type*} [Fintype N] [Fintype L] {m : Market N L}
+    (h : m.game.core ⊆ m.competitivePayoffs) {z : N → ℝ} (hz : z ∈ m.game.core) (r : ℕ) :
+    (fun i : N × Fin r => z i.1) ∈ (m.replicate r).game.core :=
+  Market.mem_core_replicate (h hz) r
+
+end MarketCopies

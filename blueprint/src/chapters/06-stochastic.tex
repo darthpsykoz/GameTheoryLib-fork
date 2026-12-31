@@ -68,9 +68,9 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{Observed stochastic games (Phase~10E2).}
         \leanmod{GameTheoryLib.Repeated.StochasticFolk} derives statewise
         security limits and folk theorems with public correlation.
-  \item \textbf{A fixed number of rounds (Phase~10F).}
+  \item \textbf{A fixed number of rounds (Phases~10F and~10K).}
         \leanmod{GameTheoryLib.Repeated.Finite} shows when cooperation is possible in a
-        repeated game that ends after $T$ rounds.
+        repeated game that ends after $T$ rounds, also with credible threats.
   \item \textbf{No known end (Phases~10G and~10H).}
         \leanmod{GameTheoryLib.Repeated.LongRun} studies average payoffs over many rounds, and
         strategies that are good for all long games or for all patient players.
@@ -3418,6 +3418,25 @@ Throughout this section, each player's stage payoffs are bounded.
   In each step, take an object whose number of appearances is not larger than its weighted number. So no object appears more than once too often. The deficits of all objects have the sum $0$, so none is larger than $k$.
 \end{proof}
 
+\begin{lemma}[A path with rewards at the end]
+  \label{lem:rewarded-path}
+  \lean{GameTheoryLib.FinitelyRepeated.exists_rewarded_path}
+  \leanok
+  \uses{def:strategic-game, def:nash-eq}
+  Let there be $n \ge 1$ players, and let all payoffs lie in $[-M, M]$. For each player $j$, let $\beta^j$ be a Nash equilibrium of $S$. Let $d$ and $v$ be payoff vectors with $-M \le d_i \le v_i$ and $\lvert v_i \rvert \le M$, and let $n d_i + g \le \sum_j u_i(\beta^j)$ for all $i$. Let $y_0, y_1, \dots$ be actions with
+  $\bigl| \sum_{t < m} u_i(y_t) - m v_i \bigr| \le D$ for all $m$ and $i$. Let $2 M + 2 D \le c g$ and $c n \le T$, where $c$ is a natural number. Then there are actions $x_0, x_1, \dots$ and a round $C \le T$ such that
+  \begin{enumerate}
+    \item $x_t$ is a Nash equilibrium of $S$ for all $t \ge C$,
+    \item $u_i(b, x_{t,-i}) + (T - t - 1) d_i \le \sum_{s = t}^{T - 1} u_i(x_s)$ for all $i$, all $t < C$ and all actions $b$,
+    \item $\bigl| \sum_{t < T} u_i(x_t) - T v_i \bigr| \le D + 2 c n M$ for all $i$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $C = T - c n$. Play $y_t$ before round $C$, and then take turns with the $\beta^j$, each one $c$ times. In total, these last rounds give each player at least $c g$ more than the same number of punishments. This is more than what a player can gain in one round and what $y$ can fall behind $v$.
+\end{proof}
+
 \begin{theorem}[The folk theorem for a fixed number of rounds]
   \label{thm:finite-folk}
   \lean{GameTheoryLib.FinitelyRepeated.folk}
@@ -3430,10 +3449,10 @@ Throughout this section, each player's stage payoffs are bounded.
 
 \begin{proof}
   \leanok
-  \uses{thm:finite-plan, lem:average-tracking}
+  \uses{thm:finite-plan, lem:average-tracking, lem:rewarded-path}
   Let $\beta^j$ be a good equilibrium for player $j$. Move $v$ a little towards the average payoff of the $\beta^j$. Now $v_i$ is at least the punishment payoff of $i$, up to which the others can hold $i$. By Carath\'eodory's theorem and
-  Lemma~\ref{lem:average-tracking}, there is a path whose total payoffs follow $v$ up to a constant. In the last rounds, the players take turns with the $\beta^j$. Each turn gives each player more than the same number of punishments. After
-  a fixed number of turns this is more than all possible gains, and Theorem~\ref{thm:finite-plan} applies. For large $T$ these rounds have little weight.
+  Lemma~\ref{lem:average-tracking}, there is a path whose total payoffs follow $v$ up to a constant. Lemma~\ref{lem:rewarded-path} adds rewards in the last rounds: the players take turns with the $\beta^j$. After
+  a fixed number of turns the rewards are more than all possible gains, and Theorem~\ref{thm:finite-plan} applies. For large $T$ these rounds have little weight.
 \end{proof}
 
 \begin{proposition}[The prisoners' dilemma and the game of chicken]
@@ -3450,6 +3469,87 @@ Throughout this section, each player's stage payoffs are bounded.
   \uses{thm:finite-no-reward, thm:finite-folk}
   In the prisoners' dilemma, the only equilibrium gives both players exactly the minmax value, so Theorem~\ref{thm:finite-no-reward} applies. In the game of chicken, the minmax value is at most $2$. Each player gets $7$ in one of the two
   equilibria in which only one player is brave, so Theorem~\ref{thm:finite-folk} applies.
+\end{proof}
+
+\begin{definition}[Subgame-perfect plans for $T$ rounds]
+  \label{def:finite-subgame-perfect}
+  \lean{GameTheoryLib.StrategicGame.resume, GameTheoryLib.StrategicGame.IsSubgamePerfectFor}
+  \leanok
+  \uses{def:finitely-repeated, def:nash-eq}
+  A profile of strategies for $T$ rounds is \emph{subgame perfect} if, for each $t < T$ and each history $h$ of $t$ rounds, what it prescribes after $h$ is a Nash equilibrium of the game with $T - t$ rounds.
+\end{definition}
+
+\begin{theorem}[How to check a plan]
+  \label{thm:finite-value}
+  \lean{GameTheoryLib.FinitelyRepeated.isSubgamePerfectFor_of_value, GameTheoryLib.FinitelyRepeated.IsSubgamePerfectFor.isNashEquilibrium}
+  \leanok
+  \uses{def:finite-subgame-perfect}
+  Let $\sigma$ be a profile of strategies for $T$ rounds. For each history $h$ and each player $i$, let $W_i(h)$ be a number, with $W_i(h) = 0$ if $h$ has at least $T$ rounds. Let $a = \sigma(h)$ be the actions after a history $h$ of less than $T$ rounds. Suppose that always
+  \[
+    W_i(h) = u_i(a) + W_i(h, a) \quad\text{and}\quad u_i(b, a_{-i}) + W_i\bigl(h, (b, a_{-i})\bigr) \le W_i(h)
+  \]
+  for all players $i$ and all actions $b$. Then $\sigma$ is subgame perfect. A subgame-perfect profile is a Nash equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Add the payoffs round by round. If all follow $\sigma$ after $h$, then player $i$ gets $W_i(h)$ in total. If only player $i$ leaves $\sigma$, then the sum is at most $W_i(h)$.
+\end{proof}
+
+\begin{theorem}[No credible threat]
+  \label{thm:finite-no-threat}
+  \lean{GameTheoryLib.FinitelyRepeated.IsSubgamePerfectFor.isNashEquilibrium_action}
+  \leanok
+  \uses{def:finite-subgame-perfect, def:nash-eq}
+  Let all Nash equilibria of $S$ give the same payoffs. Then a subgame-perfect profile for $T$ rounds prescribes a Nash equilibrium of $S$ after each history of less than $T$ rounds. Compare~\cite[Proposition~90]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Go backwards from the last round. The payoffs in all later rounds are the same, whatever happens now. So nobody can gain in the current round.
+\end{proof}
+
+\begin{theorem}[The folk theorem with credible threats]
+  \label{thm:finite-credible-folk}
+  \lean{GameTheoryLib.FinitelyRepeated.exists_isSubgamePerfectFor_path, GameTheoryLib.FinitelyRepeated.folk_subgamePerfect}
+  \leanok
+  \uses{def:finite-subgame-perfect, thm:pure-convexification, def:nash-eq}
+  For each player $i$, let $w^i$ be a Nash equilibrium of $S$.
+  \begin{enumerate}
+    \item Let $x_0, x_1, \dots$ be actions such that $x_t$ is a Nash equilibrium of $S$ for all $t \ge C$. If
+      \[
+        u_i(b, x_{t,-i}) + (T - t - 1) u_i(w^i) \le \sum_{s = t}^{T - 1} u_i(x_s)
+      \]
+      for all $i$, all $t < C$ and all actions $b$, then some subgame-perfect profile leads to $x$.
+    \item Let there be finitely many players with bounded payoffs. For each $i$, let some Nash equilibrium of $S$ be better for $i$ than $w^i$. Then for each $\varepsilon > 0$ there is a $T_0$ such that for all $T \ge T_0$ and each feasible payoff vector $v$ with $v_i \ge u_i(w^i)$ for all $i$, some
+      subgame-perfect profile for $T$ rounds has payoffs that differ from $v$ by less than $\varepsilon$.
+  \end{enumerate}
+  Compare the theorem of~\cite{BenoitKrishna1985}, as reported in~\cite[\S 3.2.3]{LasaulceTembine2011}. It uses the minmax values and other conditions.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-value, lem:average-tracking, lem:rewarded-path}
+  If player $i$ is the first one who leaves $x$ alone before round $C$, then $w^i$ is played in all later rounds. If several players leave $x$ together, then nothing changes. The numbers $W_i$ in Theorem~\ref{thm:finite-value} are the sums over the remaining rounds. For the second part, take the worst one of the finitely many given equilibria for each player instead of $w^i$. Lemma~\ref{lem:average-tracking} gives a path that follows $v$, and
+  Lemma~\ref{lem:rewarded-path} adds rewards in the last rounds, in which the players take turns with the good equilibria.
+\end{proof}
+
+\begin{proposition}[Chicken, and stations that can jam]
+  \label{prop:forward-or-jam}
+  \lean{GameTheoryLib.Examples.FixedHorizon.chicken_credible_cooperation, GameTheoryLib.Examples.ForwardOrJam.game, GameTheoryLib.Examples.ForwardOrJam.isNashEquilibrium_iff, GameTheoryLib.Examples.ForwardOrJam.drops_after_each_history, GameTheoryLib.Examples.ForwardOrJam.exists_forward}
+  \leanok
+  \uses{def:finite-subgame-perfect, def:nash-eq}
+  In the game of chicken from Proposition~\ref{prop:fixed-horizon}, almost the payoff $6$ is also possible for both players in a subgame-perfect profile with many rounds.
+
+  Two stations can forward the packet of the other one, drop it, or jam the other one. A station gets $0$, $1$ or $-1$ from the own action, and $3$, $0$ or $-3$ from the action of the other one. For many rounds, there are Nash equilibria in which both stations get almost $3$. But in each subgame-perfect profile, both stations drop the packet after each
+  history.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-no-threat, thm:finite-credible-folk, thm:finite-folk}
+  In the game of chicken, each player gets $7$ in one equilibrium and $2$ in the other one. For the stations, to drop is always the best action, so there is one equilibrium of one round, with the payoff $1$. The minmax value is at most $-2$, because the other station can jam. So Theorem~\ref{thm:finite-folk} gives the Nash equilibria, and Theorem~\ref{thm:finite-no-threat} applies to the
+  subgame-perfect profiles.
 \end{proof}
 
 \section{Repeated games without a known end}

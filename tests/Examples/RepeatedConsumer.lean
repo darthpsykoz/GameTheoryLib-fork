@@ -234,6 +234,31 @@ example : ∃ T σ, (FixedHorizon.chicken.finitelyRepeated T).IsNashEquilibrium 
 
 end FixedHorizon
 
+section ForwardOrJam
+
+open ForwardOrJam
+
+-- Some equilibrium for a known number of rounds is not subgame perfect.
+example : ∃ T σ, (ForwardOrJam.game.finitelyRepeated T).IsNashEquilibrium σ ∧
+    ¬ ForwardOrJam.game.IsSubgamePerfectFor T σ := by
+  obtain ⟨T, hT⟩ := exists_forward one_pos
+  obtain ⟨σ, hσ, h⟩ := hT T le_rfl
+  refine ⟨T, σ, hσ, fun hs => ?_⟩
+  have hplay (t : ℕ) (ht : t ∈ Finset.range T) :
+      ForwardOrJam.game.payoff (ForwardOrJam.game.play σ t) true = 1 := by
+    have : ForwardOrJam.game.play σ t = fun _ => Action.drop := by
+      rw [FinitelyRepeated.play_eq]
+      exact funext fun i => drops_after_each_history hs (Finset.mem_range.1 ht) _ i
+    rw [this]
+    norm_num [ForwardOrJam.game, own, fromOther]
+  have h₁ := (abs_lt.1 (h true)).1
+  rw [FinitelyRepeated.payoff_eq, Finset.sum_congr rfl hplay] at h₁
+  have h₂ : (∑ _t ∈ Finset.range T, (1 : ℝ)) / T ≤ 1 := by
+    simpa using div_self_le_one (T : ℝ)
+  linarith
+
+end ForwardOrJam
+
 section HiddenState
 
 -- Two equally likely states: the value is one quarter of the cost, or zero if the cost is a gain.

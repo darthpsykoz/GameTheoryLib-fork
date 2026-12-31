@@ -88,16 +88,20 @@ private theorem sum_turn [Fintype N] [Nonempty N] (f : N → ℝ) (c : ℕ) :
 
 variable [DecidableEq N]
 
-/-- The plan for given numbers: `c` turns with rewards at the end, and before that, a path that
-follows a payoff vector `v` above the punishments. -/
-private theorem exists_equilibrium_of_rewards [Fintype N] [Nonempty N] {M D g : ℝ} {c T : ℕ}
-    (hM : ∀ i a, |S.payoff a i| ≤ M) {β p : N → S.Profile} {d v : N → ℝ} {y : ℕ → S.Profile}
-    (hβ : ∀ j, S.IsNashEquilibrium (β j)) (hp : ∀ i b, S.payoff (deviate (p i) i b) i ≤ d i)
+/-- A path for given numbers. It first follows a payoff vector `v` that is above the vector `d` of
+punishments. After round `C`, the players take turns with their favorite equilibria of the stage
+game, `c` times each. These rewards are so large that no deviation before round `C` pays off, if it
+is punished with `d` in all later rounds. -/
+theorem exists_rewarded_path [Fintype N] [Nonempty N] {M D g : ℝ} {c T : ℕ}
+    (hM : ∀ i a, |S.payoff a i| ≤ M) {β : N → S.Profile} {d v : N → ℝ} {y : ℕ → S.Profile}
+    (hβ : ∀ j, S.IsNashEquilibrium (β j)) (hdM : ∀ i, -M ≤ d i)
     (hd : ∀ i, d i ≤ v i) (hreward : ∀ i, Fintype.card N * d i + g ≤ ∑ j, S.payoff (β j) i)
     (hy : ∀ i (n : ℕ), |∑ t ∈ Finset.range n, S.payoff (y t) i - n * v i| ≤ D)
     (hv : ∀ i, |v i| ≤ M) (hc : 2 * M + 2 * D ≤ c * g) (hT : c * Fintype.card N ≤ T) :
-    ∃ σ, (S.finitelyRepeated T).IsNashEquilibrium σ ∧ ∀ i,
-      |∑ t ∈ Finset.range T, S.payoff (S.play σ t) i - T * v i| ≤
+    ∃ (x : ℕ → S.Profile) (C : ℕ), C ≤ T ∧ (∀ t, C ≤ t → S.IsNashEquilibrium (x t)) ∧
+      (∀ i, ∀ t < C, ∀ b, S.payoff (deviate (x t) i b) i + ((T : ℝ) - t - 1) * d i ≤
+        ∑ s ∈ Finset.Ico t T, S.payoff (x s) i) ∧
+      ∀ i, |∑ t ∈ Finset.range T, S.payoff (x t) i - T * v i| ≤
         D + (c * Fintype.card N : ℕ) * (2 * M) := by
   set L := c * Fintype.card N with hL
   obtain ⟨C, rfl⟩ : ∃ C, T = C + L := ⟨T - L, by omega⟩
@@ -112,8 +116,7 @@ private theorem exists_equilibrium_of_rewards [Fintype N] [Nonempty N] {M D g : 
   have hhead (i : N) {t : ℕ} (ht : t ≤ C) :
       ∑ s ∈ Finset.range t, S.payoff (x s) i = ∑ s ∈ Finset.range t, S.payoff (y s) i :=
     Finset.sum_congr rfl fun s hs => by rw [hx₁ ((Finset.mem_range.1 hs).trans_le ht)]
-  refine ⟨plan x C (fun j _ => p j) (C + L), isNashEquilibrium_plan (Nat.le_add_right C L) (w := d)
-    (fun t ht _ => ?_) (fun i _ => hp i) fun i t ht b => ?_, fun i => ?_⟩
+  refine ⟨x, C, Nat.le_add_right C L, fun t ht => ?_, fun i t ht b => ?_, fun i => ?_⟩
   · obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le ht
     rw [hx₂]
     exact hβ _
@@ -127,13 +130,12 @@ private theorem exists_equilibrium_of_rewards [Fintype N] [Nonempty N] {M D g : 
     have h₅ : (c : ℝ) * (Fintype.card N * d i + g) ≤ c * ∑ j, S.payoff (β j) i :=
       mul_le_mul_of_nonneg_left (hreward i) (Nat.cast_nonneg c)
     have h₆ := (abs_le.1 (hM i (deviate (x t) i b))).2
-    have h₇ := (abs_le.1 (hM i (deviate (p i) i (p i i)))).1.trans (hp i (p i i))
+    have h₇ := hdM i
     have hLc : (L : ℝ) = c * Fintype.card N := by rw [hL, Nat.cast_mul]
     push_cast
     rw [hLc]
     nlinarith
-  · simp only [play_plan]
-    rw [Finset.sum_range_add, hhead i le_rfl]
+  · rw [Finset.sum_range_add, hhead i le_rfl]
     have h₁ : |∑ s ∈ Finset.range L, S.payoff (x (C + s)) i - L * v i| ≤ L * (2 * M) := by
       have : ∑ s ∈ Finset.range L, S.payoff (x (C + s)) i - L * v i =
           ∑ s ∈ Finset.range L, (S.payoff (x (C + s)) i - v i) := by
@@ -148,6 +150,24 @@ private theorem exists_equilibrium_of_rewards [Fintype N] [Nonempty N] {M D g : 
     push_cast
     refine le_trans (le_of_eq (congrArg abs ?_)) (h₂.trans (add_le_add (hy i C) h₁))
     ring
+
+/-- The plan for given numbers, with punishments `p`. -/
+private theorem exists_equilibrium_of_rewards [Fintype N] [Nonempty N] {M D g : ℝ} {c T : ℕ}
+    (hM : ∀ i a, |S.payoff a i| ≤ M) {β p : N → S.Profile} {d v : N → ℝ} {y : ℕ → S.Profile}
+    (hβ : ∀ j, S.IsNashEquilibrium (β j)) (hp : ∀ i b, S.payoff (deviate (p i) i b) i ≤ d i)
+    (hd : ∀ i, d i ≤ v i) (hreward : ∀ i, Fintype.card N * d i + g ≤ ∑ j, S.payoff (β j) i)
+    (hy : ∀ i (n : ℕ), |∑ t ∈ Finset.range n, S.payoff (y t) i - n * v i| ≤ D)
+    (hv : ∀ i, |v i| ≤ M) (hc : 2 * M + 2 * D ≤ c * g) (hT : c * Fintype.card N ≤ T) :
+    ∃ σ, (S.finitelyRepeated T).IsNashEquilibrium σ ∧ ∀ i,
+      |∑ t ∈ Finset.range T, S.payoff (S.play σ t) i - T * v i| ≤
+        D + (c * Fintype.card N : ℕ) * (2 * M) := by
+  obtain ⟨x, C, hC, hlate, hearly, hsum⟩ := exists_rewarded_path hM hβ
+    (fun i => (abs_le.1 (hM i (deviate (p i) i (p i i)))).1.trans (hp i (p i i)))
+    hd hreward hy hv hc hT
+  refine ⟨plan x C (fun j _ => p j) T, isNashEquilibrium_plan hC (fun t ht _ => hlate t ht)
+    (fun i _ => hp i) hearly, fun i => ?_⟩
+  simp only [play_plan]
+  exact hsum i
 
 /-- **The folk theorem for finitely many rounds**, for pure actions. For each player, let the stage
 game have an equilibrium that is better than the minmax value of this player. If the game is

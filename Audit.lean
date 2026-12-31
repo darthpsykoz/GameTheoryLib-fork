@@ -2488,6 +2488,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerControl.isSubgamePerfectWith_grimPlan_of_le
 #print axioms GameTheoryLib.Examples.PowerControl.strong_channels
 
+-- Phase 10K · Credible threats in a fixed number of rounds
+#print axioms GameTheoryLib.FinitelyRepeated.isSubgamePerfectFor_of_value
+#print axioms GameTheoryLib.FinitelyRepeated.IsSubgamePerfectFor.isNashEquilibrium_action
+#print axioms GameTheoryLib.FinitelyRepeated.exists_isSubgamePerfectFor_path
+#print axioms GameTheoryLib.FinitelyRepeated.folk_subgamePerfect
+#print axioms GameTheoryLib.Examples.FixedHorizon.chicken_credible_cooperation
+#print axioms GameTheoryLib.Examples.ForwardOrJam.drops_after_each_history
+#print axioms GameTheoryLib.Examples.ForwardOrJam.exists_forward
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

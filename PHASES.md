@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AB | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3072,6 +3072,21 @@ The options are the points of a space, and each voter likes options that are clo
 stable. If one of five voters is in the center of the others, then only the center is stable.
 
 **Plan & Read.** [Implementation plan](plans/8AA.md). `[Str94]` §6.
+
+### 8AB Agendas
+
+A group decides between several options by a sequence of votes with two sides. The plan of these votes is a tree, the agenda.
+
+- [x] **Who can win?** An option wins for some [agenda](GameTheoryLib/Coalitional/Agenda.lean) with all options if and only if chains of defeats lead
+  from it to all other options (`Agenda.exists_winner_eq_iff`). It is enough to use each option once.
+- [x] **A safe winner.** An option that defeats all others wins for all agendas (`Agenda.winner_eq_of_forall`).
+- [x] **Voters who look ahead.** If all voters [look ahead](GameTheoryLib/Coalitional/AgendaVoting.lean), then the result is the winner of the agenda
+  (`Agenda.result_lookAhead`). This is a Nash equilibrium for the agenda and for each of its parts (`Agenda.isNashEquilibrium_lookAhead`).
+
+**Example.** Three voters look ahead, and they [get an option](GameTheoryLib/Examples/Coalitional/LastWord.lean) although all of them like another one
+better. With votes in the plane, the person who writes the agenda can choose each point.
+
+**Plan & Read.** [Implementation plan](plans/8AB.md). `[Mou94]` §3.2.
 
 ---
 

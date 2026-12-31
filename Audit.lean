@@ -866,7 +866,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8Z, 8AA)
+-- Phase 8 · Coalitional games (8A–8Z, 8AA–8AB)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -1641,6 +1641,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.VotingPlane.isStableOption_cross_iff
 #print axioms GameTheoryLib.Examples.VotingPlane.exists_isStableOption_plane
 #print axioms GameTheoryLib.Examples.VotingPlane.exists_forall_not_isStableOption_space
+
+-- Agendas (8AB)
+#print axioms GameTheoryLib.Agenda.exists_winner_eq_iff
+#print axioms GameTheoryLib.Agenda.winner_eq_of_forall
+#print axioms GameTheoryLib.Agenda.result_lookAhead
+#print axioms GameTheoryLib.Agenda.isNashEquilibrium_lookAhead
+#print axioms GameTheoryLib.Examples.LastWord.exists_winner_eq
+#print axioms GameTheoryLib.Examples.LastWord.result_agenda
+#print axioms GameTheoryLib.Examples.LastWord.exists_winner_triangle
 
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after

@@ -527,6 +527,24 @@ This chapter develops Phase~2 of GameTheoryLib:
   $\dev{\sigma}{i}{a}$, and also from itself. Without a cycle, its count is larger.
 \end{proof}
 
+\begin{theorem}[Best replies in turns]
+  \label{thm:turn-play}
+  \lean{GameTheoryLib.StrategicGame.IsTurnPlay, GameTheoryLib.StrategicGame.IsTurnPlay.monotone_potential, GameTheoryLib.StrategicGame.IsTurnPlay.isNashEquilibrium_of_mapClusterPt, GameTheoryLib.StrategicGame.IsTurnPlay.tendsto_of_forall_eq, GameTheoryLib.StrategicGame.IsTurnPlay.tendsto_of_unique}
+  \leanok
+  \uses{def:strategic-game, def:nash-eq, def:best-response-potential}
+  Let there be finitely many players with compact Hausdorff action sets, and a continuous real-valued best-response potential $\Phi$. Suppose that no player has two best responses to the same profile. In each step, one player changes to a best response, and the others do not change. There is a number $B$ such that each player has a turn in every $B$ steps.
+  \begin{enumerate}
+    \item Every cluster point of the play is a pure Nash equilibrium.
+    \item If a continuous function has the same value $c$ at all pure Nash equilibria, then it converges to $c$ along the play.
+    \item If there is at most one pure Nash equilibrium $\sigma$, then the play converges to $\sigma$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The potential does not decrease and is bounded, so it converges. Let $\sigma$ be the limit of the play along an ultrafilter. There, the same player $j$ always has the turn, and the next profiles have a limit $\tau$ with $\Phi(\tau) = \Phi(\sigma)$. By continuity, $\sigma_j$ and $\tau_j$ are both best responses at $\sigma$. So $\tau = \sigma$. Repeat this for $B$ steps. Then $\sigma_j$ is a best response for each player $j$. Parts~(2) and~(3) follow by compactness.
+\end{proof}
+
 \begin{proposition}[A pseudo-potential game with a best-response cycle]
   \label{prop:pseudo-potential-cycle}
   \lean{GameTheoryLib.Examples.PseudoPotentialCycle.isPseudoPotential, GameTheoryLib.Examples.PseudoPotentialCycle.best_response_cycle, GameTheoryLib.Examples.PseudoPotentialCycle.exists_infinite_best_response_path, GameTheoryLib.Examples.PseudoPotentialCycle.not_isBestResponsePotential, GameTheoryLib.Examples.PseudoPotentialCycle.not_isPseudoPotential_ncard}
@@ -4550,6 +4568,26 @@ outcomes.
   \leanok
   \uses{thm:parallel-channels, thm:water-filling, lem:water-filling-distance, lem:taking-turns}
   A best response is water-filling over $\alpha_q = I_{iq} / h_{iiq}$. If all distances are at most $M$, then $\alpha$ changes by at most $\sum_{j \ne i} c_{ji} M w_j \le \kappa M w_i$. By Lemma~\ref{lem:water-filling-distance}, the best response changes by at most this number. So~(2) and~(3) follow from Lemma~\ref{lem:taking-turns}. An equilibrium exists by Theorem~\ref{thm:parallel-channels}. A second equilibrium does not change under best responses, so it is equal to the first one by~(2).
+\end{proof}
+
+\begin{theorem}[Repeated water-filling with one receiver]
+  \label{thm:water-filling-one-receiver}
+  \lean{GameTheoryLib.Examples.PowerAllocation.isBestResponse_unique, GameTheoryLib.Examples.PowerAllocation.received, GameTheoryLib.Examples.PowerAllocation.received_eq, GameTheoryLib.Examples.PowerAllocation.tendsto_potential, GameTheoryLib.Examples.PowerAllocation.tendsto_received}
+  \leanok
+  \uses{def:nash-eq, thm:turn-play}
+  In the game of Theorem~\ref{thm:power-allocation}, let there be finitely many users and at least one channel, with $P_i > 0$, $h_{iq} > 0$ and $s_q > 0$.
+  \begin{enumerate}
+    \item All equilibria have the same received power $\sum_j h_{jq} p_{jq}$ on each channel $q$.
+    \item In each step, one user changes to the best response. In every $B$ steps, each user has a turn. Then $\sum_q \log(s_q + \sum_j h_{jq} p_{jq})$ converges to its maximum over all feasible powers, from every start.
+    \item The received power on each channel converges to its value at the equilibria.
+  \end{enumerate}
+  For several antennas and a fixed order, this is claimed in~\cite[\S8.2.1.1]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:power-allocation, thm:water-filling, thm:repeated-water-filling, thm:turn-play}
+  The equilibria are the maxima of the sum in~(2). Since the logarithm is strictly concave, the mean of two maxima with different received powers would have a higher sum. This gives~(1). The sum is a potential, and water-filling is the only best response. So~(2) and~(3) follow from Theorem~\ref{thm:turn-play}.
 \end{proof}
 
 \begin{theorem}[Relays with full power]

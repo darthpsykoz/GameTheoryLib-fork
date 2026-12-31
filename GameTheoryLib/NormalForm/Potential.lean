@@ -4,6 +4,7 @@ public import GameTheoryLib.NormalForm.Potential.AffineCongestion
 public import GameTheoryLib.NormalForm.Potential.Approximate
 public import GameTheoryLib.NormalForm.Potential.Basic
 public import GameTheoryLib.NormalForm.Potential.BestResponse
+public import GameTheoryLib.NormalForm.Potential.BestResponsePlay
 public import GameTheoryLib.NormalForm.Potential.Concave
 public import GameTheoryLib.NormalForm.Potential.Congestion
 public import GameTheoryLib.NormalForm.Potential.Constructions

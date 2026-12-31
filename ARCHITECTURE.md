@@ -189,6 +189,7 @@ GameTheoryLib/
 │   │   ├── Weighted.lean                   one payoff scale per player, reduction to exact potentials
 │   │   ├── Ordinal.lean                    weak improvement cycles & existence of ordinal potentials
 │   │   ├── BestResponse.lean               best-response & pseudo-potentials, best-response play
+│   │   ├── BestResponsePlay.lean           best replies in turns with a continuous potential
 │   │   ├── Congestion.lean                 unweighted congestion games & Rosenthal's potential
 │   │   ├── AffineCongestion.lean           social cost & equilibrium bounds for affine congestion games
 │   │   ├── Concave.lean                    compact existence, Nash = maximizer for concave potentials
@@ -663,6 +664,7 @@ Active module flow:
   MathlibExtras/LinearProgramming + NormalForm/{EliminationOrder, Perfect} ──► NormalForm/Undominated
   MathlibExtras/{DiscountedChain, StationaryLaw} ──► MathlibExtras/AbsorbingChain
   MathlibExtras/AbsorbingChain + NormalForm/Potential/BestResponse ──► NormalForm/WeaklyAcyclic
+  NormalForm/Potential/BestResponse ──► NormalForm/Potential/BestResponsePlay
   NormalForm/Improvement ──► NormalForm/Satisfaction
   NormalForm/TwoPlayer ──► NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/Timeliness
   NormalForm/{Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable

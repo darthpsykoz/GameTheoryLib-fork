@@ -755,6 +755,20 @@ example {h : Fin 2 → Fin 3 → ℝ} {s : Fin 3 → ℝ} {P : Fin 2 → ℝ} (h
   le_antisymm (((isNashEquilibrium_iff_isMaxOn hh hs τ).mp hτ) (Subtype.property _))
     (((isNashEquilibrium_iff_isMaxOn hh hs σ).mp hσ) (Subtype.property _))
 
+-- If two users take turns, then they reach the best sum rate.
+example {h : Fin 2 → Fin 3 → ℝ} {s : Fin 3 → ℝ} (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
+    {p : ℕ → (game h s fun _ => 1).toStrategicGame.Profile}
+    (hbr : ∀ t, (game h s fun _ => 1).toStrategicGame.IsBestResponse (p t) (Fin.ofNat 2 t)
+      (p (t + 1) (Fin.ofNat 2 t)))
+    (hstay : ∀ t, ∀ i ≠ Fin.ofNat 2 t, p (t + 1) i = p t i) :
+    ∃ c, IsGreatest (potential h s '' (game h s fun _ => 1).feasible) c ∧
+      Filter.Tendsto (fun t => potential h s ((game h s fun _ => 1).profileEquiv (p t)))
+        Filter.atTop (nhds c) :=
+  tendsto_potential (B := 2) hh hs (fun _ => one_pos) ⟨hbr, hstay, fun t j => by
+    rcases Nat.even_or_odd (t + j) with ⟨k, hk⟩ | ⟨k, hk⟩
+    · exact ⟨0, by norm_num, Fin.ext (by simp only [Fin.ofNat]; omega)⟩
+    · exact ⟨1, by norm_num, Fin.ext (by simp only [Fin.ofNat]; omega)⟩⟩
+
 end PowerAllocation
 
 section PowerControl

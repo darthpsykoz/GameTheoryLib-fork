@@ -222,3 +222,17 @@ example [Finite A] {v : A → ℝ} (hv : ∀ a, 0 ≤ v a)
     nlinarith [mul_nonneg (hv a) (sub_nonneg.2 h)]
 
 end Tolls
+
+section CrowdedPlaces
+
+open CrowdedPlaces
+
+-- If exactly the excess leaves each of two places, then half of the excess is gone after one step.
+example {M x : Bool → ℝ} (hx : ∀ j, 0 ≤ x j) (hM : ∑ j, x j ≤ ∑ j, M j) :
+    excess M (step (fun j y => max 0 (y - M j)) x) ≤ (1 - 1 / 2) * excess M x := by
+  have hw : IsCautious M (∑ j, x j) 1 fun j y => max 0 (y - M j) :=
+    ⟨fun j y _ h => max_eq_left (sub_nonpos.2 h), fun j y _ _ => by simp,
+      fun j y h _ => (max_eq_right (sub_nonneg.2 h)).le⟩
+  simpa using excess_step_le hw zero_le_one le_rfl hx rfl hM
+
+end CrowdedPlaces

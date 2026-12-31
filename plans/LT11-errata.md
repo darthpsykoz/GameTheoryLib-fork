@@ -1,13 +1,13 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions, and so do four on convergence and one on mixed learning rules. Two formulas for
+of the equilibrium need more assumptions, and so do five on convergence and one on mixed learning rules. Two formulas for
 strategies and one formula for a relay need a correction. One statement on the sign of prices is wrong.
 The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 
@@ -22,6 +22,7 @@ The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
 | [Mixed learning rules](#mixed-learning-rules) | Proposition 174, §6.7 | False in general, counterexample and repair proved |
+| [Too many users leave](#too-many-users-leave) | Proposition 175, §6.8 | Assumption missing, counterexample and repair proved |
 | [Convergence in random access](#random-access) | §9.2.1.6, after equation (9.16) | False for some starts, counterexample and repair proved |
 | [Requests to a server](#requests-to-a-server) | §9.5.1, table for state 0 and first slot of the equilibrium strategy | Misprints, corrected version proved |
 | [The factor of a relay](#the-factor-of-a-relay) | §8.4.3, after equation (8.40) | Misprint, corrected version used |
@@ -209,7 +210,24 @@ experiment for each player. But all players make experiments, and each experimen
 **Counterexample.** Three players each have a good and a bad action, and the others do not matter. They start at the equilibrium and never leave it. But an
 experiment is the bad action with probability $1/2$. So the equilibrium is only played with the probability $`(1-\epsilon/2)^3`$, and this is less than
 $1-\epsilon$ for $`0<\epsilon\le1/2`$ (`equilibriumChance_lt` in [KeepTrying.lean](../GameTheoryLib/Examples/NormalForm/KeepTrying.lean)).
+The book does not say what a player without an experiment remembers if the payoff changes. This does not matter here, since the payoff of a player does
+not depend on the others.
 
 **Repair.** For each $\delta>0$, the share is at least $1-\delta$ in the long run if $\epsilon$ is small enough
 (`IsWeaklyAcyclic.exists_forall_share_le` in [Experiments.lean](../GameTheoryLib/NormalForm/Experiments.lean)). The share of the other steps is at most a constant times
 $\epsilon$. This is for the expected number of steps, and for players without an experiment who remember the new payoff.
+
+## Too many users leave
+
+In §6.8, users with less than the rate $U$ leave their channel with the probability $`(U-f_j)/(Af_j)`$. Page 175 says that the total load over the limits,
+$L(x)$, falls in each step until it is zero. Proposition 175 gives a time to come close to zero for any start. But if many users leave at once, then
+the load of the other channels can grow more.
+
+**Counterexample.** Take two channels with the rate $`(1+A/2)^{7-14y}`$ for the load $y$, and $U=1$. This rate is positive, continuous and falls with the
+load. Each channel has room for half of the users. With the loads $4/7$ and $3/7$, half of the users of the first channel leave, and half of these come back.
+Then the loads are $3/7$ and $4/7$, and so on forever. So $L$ is always $1/14$, for each $A>0$ (`excess_iterate` in
+[CrowdedChannels.lean](../GameTheoryLib/Examples/Population/CrowdedChannels.lean)).
+
+**Repair.** Assume that not more users leave a channel than its load over the limit, and at least a fixed fraction of this. Then $L$ goes to zero
+exponentially, and the loads converge (`excess_iterate_le` and `exists_tendsto_iterate` in [CrowdedPlaces.lean](../GameTheoryLib/Population/CrowdedPlaces.lean)).
+This holds if the users share the rate of the channel and no load is higher than $A$ times the limit.

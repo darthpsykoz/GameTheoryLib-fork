@@ -9,7 +9,8 @@ proof is our own.
 2. **Close to an equilibrium.** In a finite weakly acyclic game, let $\rho(\sigma)$ be the number of improvements to the closest pure Nash equilibrium. Take
    the function $`V=1-\beta^\rho`$, plus $2(n+1)\varepsilon$ if somebody remembers a wrong payoff. Here $n$ is the number of players.
 3. **Drift.** The number $\beta$ is small. So one step closer to the equilibrium outweighs all steps away from it. If the players are not at an equilibrium
-   with correct memories, then $V$ goes down by at least $\kappa\varepsilon$ on average. At such an equilibrium, one experiment does not change the actions,
+   with correct memories, then $V$ goes down by at least
+   $`\kappa\varepsilon-C\varepsilon^2`$ on average. At such an equilibrium, one experiment does not change the actions,
    so $V$ goes up by at most $`C\varepsilon^2`$.
 4. **Sum.** Add this for $T$ steps ([DriftBound.lean](../GameTheoryLib/MathlibExtras/DriftBound.lean)). The expected number of steps at other states is at
    most $`(L+C)/\kappa\cdot(\varepsilon T+1/\varepsilon)`$, where $L$ is a bound for $V$. An experiment at the equilibrium is also a step without an

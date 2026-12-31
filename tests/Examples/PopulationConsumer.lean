@@ -84,6 +84,20 @@ example (π : MeanFieldGame.Policy 0 Unit Bool) :
 
 end CrowdedBar
 
+section CrowdedChannels
+
+open CrowdedChannels
+
+-- Three channels with the total rates `1`, `2` and `3` have room for five users who need the rate
+-- `1`. All of them have enough in the end, for each start.
+example {x : Fin 3 → ℝ} (hx : ∀ j, 0 ≤ x j) (hsum : ∑ j, x j = 5) : ∃ y : Fin 3 → ℝ,
+    Filter.Tendsto (fun t => (CrowdedPlaces.step (leaving (fun j y => ![1, 2, 3] j / y) 1 5))^[t] x)
+      Filter.atTop (nhds y) ∧ (∀ j, 0 ≤ y j ∧ y j ≤ ![1, 2, 3] j / 1) ∧ ∑ j, y j = 5 :=
+  exists_tendsto (by intro j; fin_cases j <;> norm_num) one_pos (by norm_num)
+    (by intro j; fin_cases j <;> norm_num) (by norm_num [Fin.sum_univ_three]) hx hsum
+
+end CrowdedChannels
+
 section HawkDove
 
 -- One dove for every four hawks is the only Nash equilibrium of the first game.

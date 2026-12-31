@@ -4862,7 +4862,7 @@ outcomes.
 \begin{proof}
   \leanok
   \uses{lem:drift-bound}
-  Let $\rho$ be the number of improvements to the closest pure Nash equilibrium, and let $n$ be the number of players. Let $V = 1 - \beta^\rho$, plus $2 (n + 1) \varepsilon$ if somebody remembers a wrong payoff. For a small $\beta$, the average of $V$ goes down by at least $\kappa \varepsilon$ in each step, except at equilibria with correct memories. There, one experiment does not change the actions, so $V$ goes up by at most $C \varepsilon^2$ on average. Use Lemma~\ref{lem:drift-bound}. The third part follows from the second one.
+  Let $\rho$ be the number of improvements to the closest pure Nash equilibrium, and let $n$ be the number of players. Let $V = 1 - \beta^\rho$, plus $2 (n + 1) \varepsilon$ if somebody remembers a wrong payoff. For a small $\beta$, the average of $V$ goes down by at least $\kappa \varepsilon - C \varepsilon^2$ in each step, except at equilibria with correct memories. There, one experiment does not change the actions, so $V$ goes up by at most $C \varepsilon^2$ on average. Use Lemma~\ref{lem:drift-bound}. The third part follows from the second one.
 \end{proof}
 
 \begin{theorem}[The share of the experiments]

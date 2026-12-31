@@ -576,6 +576,7 @@ GameTheoryLib/
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
 │   ├── ContractiveLearning.lean          learning rules in contractive games (Phase 9H)
 │   ├── Convergence.lean                  stable states attract the replicator dynamics
+│   ├── CrowdedPlaces.lean                users who leave crowded places (Phase 9L)
 │   ├── Defs.lean                         PopulationGame, Nash equilibrium & random-matching payoffs
 │   ├── Dominance.lean                    dominated actions & iterated elimination
 │   ├── Equilibrium.lean                  existence of Nash equilibria for continuous payoffs

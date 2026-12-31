@@ -4,6 +4,7 @@ public import GameTheoryLib.Population.Carrier
 public import GameTheoryLib.Population.Contractive
 public import GameTheoryLib.Population.ContractiveLearning
 public import GameTheoryLib.Population.Convergence
+public import GameTheoryLib.Population.CrowdedPlaces
 public import GameTheoryLib.Population.Defs
 public import GameTheoryLib.Population.Dominance
 public import GameTheoryLib.Population.Equilibrium

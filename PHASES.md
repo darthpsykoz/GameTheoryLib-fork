@@ -13,7 +13,7 @@ proved results.
 | Milestone / Phase | Subphases | Main question | Target pillar(s) |
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
-| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G, 1H | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
+| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1I | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2S | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
@@ -198,6 +198,19 @@ random time, it takes less than three hours on average.
 $n$ other receivers with the share $g$ of its power, then there are suitable powers for all noise levels if and only if $n g < 1$.
 
 **Plan & Read.** [Implementation plan](plans/1H.md). `[Rag94]`, pages 745–746. Historical: `[Kap45]`.
+
+### 1I A few random actions are enough
+
+- [x] **Convex costs.** The minimizer chooses a point in a compact convex set of dimension $n$, and the cost is
+  [convex](GameTheoryLib/NormalForm/ZeroSum/FewActions.lean) in this point. The other player can have infinitely many actions. If this player can
+  always answer with a cost above $r$, then a fixed mixture of $n + 1$ actions also costs more than $r$ (`exists_mixture_lt`).
+- [x] **Optimal actions.** If the other player also has a compact set of actions, then the minimizer has an optimal point, and the other player
+  has an optimal mixture of $n + 1$ actions (`exists_optimal_mixture`).
+
+**Example.** [One antenna](GameTheoryLib/Examples/NormalForm/OneAntenna.lean) has to reach all users, with the smallest possible range. In the
+plane, some three users already need the same range as all users together.
+
+**Plan & Read.** [Implementation plan](plans/1I.md). `[Rag94]`, pages 755–756.
 
 ---
 

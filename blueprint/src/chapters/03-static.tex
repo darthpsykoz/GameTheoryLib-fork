@@ -4218,3 +4218,35 @@ outcomes.
   \uses{prop:satisfaction-game, thm:weakly-acyclic}
   Each move lowers the sum in~(2) by at least one, because the user leaves a channel with too many users and the new channel still has enough space. If an unsatisfied user has no such move, then all channels are full and one has too many users, so $K > \sum_c M_c$. The rest follows from Theorem~\ref{thm:weakly-acyclic}.
 \end{proof}
+
+\begin{theorem}[Users of a shared channel find a solution]
+  \label{thm:access-adjustment}
+  \lean{GameTheoryLib.Examples.AccessAdjustment.IsAccessSolution, GameTheoryLib.Examples.AccessAdjustment.adjust, GameTheoryLib.Examples.AccessAdjustment.silence_anti, GameTheoryLib.Examples.AccessAdjustment.adjust_mono, GameTheoryLib.Examples.AccessAdjustment.IsAccessSolution.adjust_le, GameTheoryLib.Examples.AccessAdjustment.exists_isLeast_accessSolution, GameTheoryLib.Examples.AccessAdjustment.tendsto_adjust, GameTheoryLib.Examples.AccessAdjustment.adjust_iterate_crowded}
+  \leanok
+  \uses{def:random-access}
+  User $i$ transmits with the probability $x_i$ and needs $x_i \prod_{j \ne i} (1 - x_j) \ge \rho_i$, where $\rho_i > 0$. Let there be a solution.
+  \begin{enumerate}
+    \item There is a solution $z$ with $z_i \le x_i$ for each solution $x$ and each user $i$. All needs are met with equality at $z$.
+    \item At each step, let all users change to the smallest probability that is enough at present, or to $1$ if nothing is enough. If they start with $0 \le x \le z$, then the probabilities converge to $z$.
+    \item Part~(2) is false for some other starts. For two users with $\rho_1 = \rho_2 = 1/10$ who start with $x_1 = x_2 = 19/20$, we have $x_1 = x_2 = 1$ after each step.
+  \end{enumerate}
+  See~\cite[\S9.2.1.6]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If all users transmit more, then there is less silence, so all of them must transmit more at the next step. So the probabilities grow if the users start with $0$, and they stay below each solution. Their limit is a solution with equality, because the silence is continuous and stays positive. A start between $0$ and $z$ stays between this sequence and $z$. For~(3), the silence is $1/20 < 1/10$ at first, and $0$ after that.
+\end{proof}
+
+\begin{proposition}[The needs of two users]
+  \label{prop:two-access-demands}
+  \lean{GameTheoryLib.Examples.AccessAdjustment.exists_two_users_iff, GameTheoryLib.Examples.AccessAdjustment.exists_two_users_of_add_le}
+  \leanok
+  \uses{thm:access-adjustment}
+  Two users can have the success rates $\rho_1, \rho_2 \ge 0$ or more if and only if $\sqrt{\rho_1} + \sqrt{\rho_2} \le 1$. So $\rho_1 + \rho_2 \le 1/2$ is enough.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  We have $\sqrt{\rho_1} \le \frac{1}{2} (x_1 + 1 - x_2)$ and $\sqrt{\rho_2} \le \frac{1}{2} (x_2 + 1 - x_1)$. The sum gives one direction. For the other direction, take $x_1 = \sqrt{\rho_1}$ and $x_2 = 1 - \sqrt{\rho_1}$.
+\end{proof}

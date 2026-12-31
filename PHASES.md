@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AF | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AG | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AD | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1124,6 +1124,20 @@ equilibrium](GameTheoryLib/NormalForm/Satisfaction.lean) gives each player what 
   also succeed (`ChannelLoads.ae_eventually_isSatisfactionEquilibrium`).
 
 **Plan & Read.** [Implementation plan](plans/2AF.md). `[LT11]` §§1.5.4.11, 6.8 and 9.2.1.6.
+
+### 2AG How do users of a shared channel find a solution?
+
+In 2AF, users of a shared channel need a minimum success rate. Here each user has an own need. All users
+[adjust their probabilities](GameTheoryLib/Examples/NormalForm/AccessAdjustment.lean) again and again: each takes the smallest one that is enough at present.
+
+- [x] **The smallest solution.** If the needs are possible, then one solution is the smallest for each user
+  (`AccessAdjustment.exists_isLeast_accessSolution`).
+- [x] **The users find it** if they start at or below this solution, for example with zero (`AccessAdjustment.tendsto_adjust`).
+- [x] **A bad start.** If two users with small needs start with high probabilities, then they can always transmit after one step. Then
+  nobody is successful any more (`AccessAdjustment.adjust_iterate_crowded`).
+- [x] **Two users.** Their needs are possible if and only if $\sqrt{\rho_1} + \sqrt{\rho_2} \le 1$ (`AccessAdjustment.exists_two_users_iff`).
+
+**Plan & Read.** [Implementation plan](plans/2AG.md). `[LT11]` §9.2.1.6.
 
 ---
 
@@ -2285,6 +2299,8 @@ In 5AC, patient buyers take all power from the seller, but only in one example. 
   at most $l + \varepsilon$ (`coase_conjecture`). Here $l$ is the lowest value of the buyer.
 - [x] **Why?** A buyer only accepts a high price if it stays high for a long time. But a seller could go through all high prices in a few dates
   (`sweep_le_value`). So after a short time, almost nothing can be left to gain (`mul_remaining_le`).
+- [x] **An example.** The values are uniform on $[l, b]$ with $0 < l < b \le 2 l$. Then there is an equilibrium in which the seller [sells at
+  once](GameTheoryLib/Examples/Information/KnownGain.lean) for the price $l$. This holds for each $\delta < 1$ (`KnownGain.isStationaryEquilibrium`).
 
 **Plan and reading.** [Implementation plan](plans/5AD.md) · [Consumer tests](tests/Examples/InformationConsumer.lean) · `[ACD02]` §§3.1, 4.1.
 

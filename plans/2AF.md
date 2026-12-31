@@ -17,4 +17,5 @@ Follow `[LT11]`, §1.5.4.11 (pages 36–37), §6.8 (pages 174–176) and §9.2.1
 5. The book has a minimum rate $U$ and rates that fall with the load. We only need the numbers $M_c$: channel $c$ is good enough if and only if it has at
    most $M_c$ users.
 
-Not covered: generalized Nash equilibria with minimum payoffs, different needs in the choice of a channel, power limits, and Proposition 175.
+Not covered: generalized Nash equilibria with minimum payoffs, different needs in the choice of a channel, power limits, and Proposition 175. For
+random access with different needs, see [2AG](2AG.md).

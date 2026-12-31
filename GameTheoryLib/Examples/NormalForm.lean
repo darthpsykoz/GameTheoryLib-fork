@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Examples.NormalForm.AccessAdjustment
 public import GameTheoryLib.Examples.NormalForm.AntennaArray
 public import GameTheoryLib.Examples.NormalForm.AverageVote
 public import GameTheoryLib.Examples.NormalForm.BilinearGame

@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Y | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5V | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5W | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6I | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -2026,6 +2026,22 @@ quality, chooses one of them or none.
 and only if at most half of the cars are good.
 
 **Plan and reading.** [Implementation plan](plans/5V.md) · [Consumer tests](tests/InformationConsumer.lean) · `[KrSo94]` §6.
+
+### 5W Agreement when some players lie
+
+Some players want to agree on a value. They send private messages in rounds. But some of them are bad and can send any messages, and nobody knows who is
+bad. The good players have to decide on the same value. If all inputs are the same, then this has to be the value. This is called Byzantine agreement.
+
+- [x] **A third is too many.** If at most `t` of `n` players are bad and `n ≤ 3 * t`, then no [protocol](GameTheoryLib/Information/Communication/RoundProtocol.lean)
+  works, with any number of rounds (`RoundProtocol.not_reachesAgreement`).
+- [x] **Fewer than a third is fine.** If `n > 3 * t`, then the [protocol](GameTheoryLib/Information/Communication/ByzantineAgreement.lean) of Lamport,
+  Shostak and Pease works with `t + 1` rounds (`reachesAgreement_reportProtocol`). Together, this is an exact condition
+  (`exists_reachesAgreement_iff`).
+
+**Example.** Four [sensors](GameTheoryLib/Examples/Information/LyingSensor.lean) can agree if one of them is broken, but one vote is not enough for this.
+Three sensors cannot agree.
+
+**Plan and reading.** [Implementation plan](plans/5W.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Lin94]` §2.
 
 ## 6 Extensive-form games
 

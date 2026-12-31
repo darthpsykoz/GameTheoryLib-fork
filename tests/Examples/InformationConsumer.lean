@@ -284,3 +284,16 @@ example (μ : Convexity.StdSimplex ℝ Bool) (hμ : ∀ t, 0 < μ.weights t) (h 
   fun he => h.not_ge ((exists_isScreeningEquilibrium_iff_le hμ).1 he)
 
 end Warranty
+
+section LyingSensor
+
+open GameTheoryLib.Examples.LyingSensor
+
+-- If all good sensors see a danger, then all good sensors report an alarm after two rounds.
+example (b : ℕ → Fin 4 → Fin 4 → (reportProtocol (Fin 4) false 1).Message) (i : Fin 4)
+    (hi : i ≠ 3) :
+    (reportProtocol (Fin 4) false 1).decide i ((reportProtocol (Fin 4) false 1).run {3}
+      (fun j => Decidable.decide (j ≠ 3)) b 2 i) = true :=
+  reachesAgreement_four.1.decide_eq (by simp) (fun j hj => by simpa using hj) (by simpa using hi)
+
+end LyingSensor

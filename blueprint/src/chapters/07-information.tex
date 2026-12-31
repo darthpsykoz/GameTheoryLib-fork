@@ -21,6 +21,9 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Communication.MarketSignalling} treat signals that show the type of the sender.
   \item \textbf{Buyers who offer contracts (Phase~5V).}
         \leanmod{GameTheoryLib.Information.Communication.Screening} treats the same market if the buyers move first.
+  \item \textbf{Agreement when some players lie (Phase~5W).}
+        \leanmod{GameTheoryLib.Information.Communication.RoundProtocol} and
+        \leanmod{GameTheoryLib.Information.Communication.ByzantineAgreement} treat private messages in rounds.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
@@ -1601,4 +1604,77 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   \leanok
   \uses{thm:screening-existence}
   The condition of Theorem~\ref{thm:screening-existence} is $(\frac12 - x)(1 - s) \ge 0$ for all $s \le 1$.
+\end{proof}
+
+\section{Agreement when some players lie}
+
+\begin{definition}[Protocols with rounds]
+  \label{def:round-protocol}
+  \lean{GameTheoryLib.RoundProtocol, GameTheoryLib.RoundProtocol.run, GameTheoryLib.RoundProtocol.ReachesAgreement, GameTheoryLib.RoundProtocol.run_congr, GameTheoryLib.RoundProtocol.ReachesAgreement.decide_eq}
+  \leanok
+  Each player of a finite set $N$ has an input $x_i \in V$. A \emph{protocol} gives each player a first state. In each round, each player sends a private message to each player, and then computes a new state from the old one and the messages that arrive. After the last round, each player decides on a value in $V$. All these rules are deterministic.
+
+  Some players are \emph{bad}. They can send any messages. The protocol \emph{reaches agreement} against $t$ bad players if the following holds for all inputs, all sets $F$ of at most $t$ bad players, and all messages of these players:
+  \begin{enumerate}
+    \item All good players decide on the same value.
+    \item If all inputs are $a$, then all good players decide on $a$.
+  \end{enumerate}
+  In (2), it is enough that all inputs of the good players are $a$, because the good players do not see the inputs of the bad ones~\cite[\S2]{Linial1994}.
+\end{definition}
+
+\begin{theorem}[A third of the players is too many]
+  \label{thm:byzantine-impossible}
+  \lean{GameTheoryLib.RoundProtocol.not_reachesAgreement}
+  \leanok
+  \uses{def:round-protocol}
+  Let $V$ have at least two values, and let $2 \le |N| \le 3t$. Then no protocol reaches agreement against $t$ bad players~\cite[Theorem~2.1~(i)]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Split the players into three groups $A$, $B$, $C$ with at most $t$ players each, such that $A$ and $B$ are not empty. Take two copies of each player, with the inputs $0$ and $1$. All copies follow the protocol. They listen to the copies with the same input, but between $A$ and $B$ they listen to the copies with the other input.
+
+  Let $C$ be bad, let $A$ have the input $0$, and let $B$ have the input $1$. Let the players in $C$ send the messages from the experiment. Then the players in $A$ and $B$ do the same as their copies. So the copies of $A$ with the input $0$ and the copies of $B$ with the input $1$ decide on the same value.
+  Now let $B$ be bad, and let the others have the input $0$. In the same way, the copies of $A$ with the input $0$ decide on $0$. And if $A$ is bad, then we see that the copies of $B$ with the input $1$ decide on $1$. This is a contradiction.
+\end{proof}
+
+\begin{definition}[Reports about reports]
+  \label{def:report-protocol}
+  \lean{GameTheoryLib.majorityValue, GameTheoryLib.majorityValue_congr, GameTheoryLib.majorityValue_eq, GameTheoryLib.correctedReport, GameTheoryLib.reportProtocol}
+  \leanok
+  \uses{def:round-protocol}
+  In each round, all players send everything that they know. After $t + 1$ rounds, player $x$ knows a value $V_x(\sigma)$ for each list $\sigma = (j_1, \ldots, j_k)$ with $k \le t + 1$. Here $V_x(\emptyset)$ is the own input, and $V_x(\sigma j)$ is what player $j$ said about $V_j(\sigma)$.
+  Then the player corrects the reports. Let $W_x(\sigma) = V_x(\sigma)$ if $\sigma$ has the length $t + 1$. For shorter lists, let $W_x(\sigma)$ be the value of $W_x(\sigma j)$ for more than half of all players $j \notin \sigma$, or a fixed value if there is no such majority. The decision is $W_x(\emptyset)$~\cite[\S2.1]{Linial1994}.
+\end{definition}
+
+\begin{theorem}[Fewer than a third of the players can be bad]
+  \label{thm:byzantine-agreement}
+  \lean{GameTheoryLib.reachesAgreement_reportProtocol, GameTheoryLib.exists_reachesAgreement_iff}
+  \leanok
+  \uses{def:round-protocol, def:report-protocol}
+  If $3t < |N|$, then this protocol reaches agreement against $t$ bad players in $t + 1$ rounds. So if $|N| \ge 2$ and $V$ has at least two values, then some protocol reaches agreement against $t$ bad players if and only if $3t < |N|$~\cite[Theorem~2.1]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:byzantine-impossible}
+  Let $\sigma$ be a list with at most $t$ players. More than $2t$ players are not in $\sigma$, and at most $t$ of them are bad. So more than half of them are good.
+
+  First, if $x$ and $y$ are good, then $W_x(\sigma y) = V_y(\sigma)$. This is clear if $\sigma y$ has the length $t + 1$. For shorter lists, all good $z \notin \sigma y$ satisfy $W_x(\sigma y z) = V_z(\sigma y) = V_y(\sigma)$ by induction, and they are the majority. In particular, if all inputs are $a$, then $W_x(y) = a$ for all good $y$, and the decision is $a$.
+
+  Second, let $x$ and $y$ be good, and let $\sigma$ be a list that bad players alone cannot extend to the length $t + 1$. Then $W_x(\sigma) = W_y(\sigma)$. Indeed, for a good $z \notin \sigma$, both players have $W(\sigma z) = V_z(\sigma)$. For a bad $z \notin \sigma$, use induction for $\sigma z$. The empty list has this property, because there are at most $t$ bad players.
+\end{proof}
+
+\begin{proposition}[Four sensors, and one of them can be broken]
+  \label{prop:lying-sensor}
+  \lean{GameTheoryLib.Examples.LyingSensor.oneVote, GameTheoryLib.Examples.LyingSensor.run_oneVote, GameTheoryLib.Examples.LyingSensor.reachesAgreement_oneVote_zero, GameTheoryLib.Examples.LyingSensor.not_reachesAgreement_oneVote, GameTheoryLib.Examples.LyingSensor.reachesAgreement_four, GameTheoryLib.Examples.LyingSensor.not_reachesAgreement_three}
+  \leanok
+  \uses{def:round-protocol, def:report-protocol}
+  Let four sensors tell each other if they see a danger, and let each of them report an alarm if at least three of the four votes say so. This reaches agreement if no sensor is broken, but not if one sensor can be broken. With two rounds of messages, four sensors can agree although one is broken. Three sensors cannot.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:byzantine-impossible, thm:byzantine-agreement}
+  Let two good sensors see a danger, and let the third good one see none. If the broken sensor votes for an alarm only in its message to the first sensor, then the first sensor reports an alarm, and the third one does not.
 \end{proof}

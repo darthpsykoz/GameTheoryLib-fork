@@ -29,7 +29,8 @@ the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. D
 \leanmod{GameTheoryLib.Coalitional.Dual}. They help to share costs in \leanmod{GameTheoryLib.Coalitional.CostSharing} and the savings in
 a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Random orders of the players are in
 \leanmod{GameTheoryLib.Coalitional.WeberSet}, random coalitions in \leanmod{GameTheoryLib.Coalitional.MultilinearExtension}, and weights in
-\leanmod{GameTheoryLib.Coalitional.WeightedShapley}. Games without transferable utility
+\leanmod{GameTheoryLib.Coalitional.WeightedShapley}. The probabilistic values of \leanmod{GameTheoryLib.Coalitional.ProbabilisticValue}
+include all of these. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2438,4 +2439,101 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:weber-core, thm:weighted-shapley, lem:multilinear-extension}
   The Shapley value is in the Weber set but not in the core. The other parts follow from the unanimity games of the two pairs and of all players.
+\end{proof}
+
+\section{Probabilistic values}
+
+\begin{definition}[Probabilistic value]
+  \label{def:probabilistic-value}
+  \lean{GameTheoryLib.CoalitionalGame.probabilisticValue, GameTheoryLib.CoalitionalGame.IsCoalitionProbability, GameTheoryLib.CoalitionalGame.enlargementGame}
+  \leanok
+  \uses{def:coalitional-game}
+  For each player $i$, let $p_i(S)$ be a weight for each coalition $S$ of the others. The value of $i$ is $\sum_{S \not\ni i} p_i(S)\, (v(S \cup \{i\}) - v(S))$. It is a \emph{probabilistic value} if the weights are probabilities for each $i$~\cite[\S 3]{MondererSamet2002}. For a coalition $S$, let $\hat u_S(T) = 1$ if $S$ is a proper subset of $T$, and $\hat u_S(T) = 0$ otherwise.
+\end{definition}
+
+\begin{theorem}[Characterization of probabilistic values]
+  \label{thm:probabilistic-value}
+  \lean{GameTheoryLib.CoalitionalGame.probabilisticValue_tfae, GameTheoryLib.CoalitionalGame.IsCoalitionProbability.le_probabilisticValue, GameTheoryLib.CoalitionalGame.probabilisticValue_enlargementGame}
+  \leanok
+  \uses{def:probabilistic-value}
+  For a linear rule $\varphi$, the following are equivalent~\cite[Theorem~1]{MondererSamet2002}.
+  \begin{enumerate}
+    \item The rule is a probabilistic value.
+    \item In monotone games all payoffs are nonnegative, and a player who always adds $c$ receives $c$.
+    \item If a player always adds at least $c$, then the player receives at least $c$.
+  \end{enumerate}
+  The weights are unique, because $p_i(S)$ is the payoff of $i$ in the game $\hat u_S$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A player $i \notin S$ adds one to $S$ in the game $\hat u_S$, and nothing to any other coalition. Given the second condition, subtract from $v$ the games $\hat u_S$ with the coefficients $v(S \cup \{i\}) - v(S)$. Player $i$ adds nothing in the remaining game. The weights are nonnegative because $\hat u_S$ is monotone. They add up to one because of the game $v(S) = |S|$.
+\end{proof}
+
+\begin{theorem}[Weber's theorem on random orders]
+  \label{thm:random-order}
+  \lean{GameTheoryLib.CoalitionalGame.sum_probabilisticValue_eq_iff_exists_random_order}
+  \leanok
+  \uses{def:probabilistic-value, def:marginal-vector}
+  Let $p_i(S) \ge 0$ for all $i$ and $S$. The payoffs share $v(N)$ in every game if and only if there is a random order of the players for which each payoff is the expected marginal contribution~\cite[Theorem~3]{MondererSamet2002}. The theorem is due to~\cite{Weber1988}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-average}
+  Suppose that no random order gives the weights. By separation, there are costs $c_i(S)$ for adding $i$ to $S$ such that every order costs more than $\sum_i \sum_S p_i(S) c_i(S)$. Let $v(S)$ be the least cost of building $S$. Then $v(S \cup \{i\}) - v(S) \le c_i(S)$. So $v(N) = \sum_i \sum_S p_i(S) (v(S \cup \{i\}) - v(S)) \le \sum_i \sum_S p_i(S) c_i(S)$. But
+  $v(N)$ is the cost of an order, a contradiction.
+\end{proof}
+
+\begin{corollary}[Weighted values and the Weber set]
+  \label{cor:weighted-weber}
+  \lean{GameTheoryLib.CoalitionalGame.mem_weberSet_of_forall_le, GameTheoryLib.CoalitionalGame.weightedShapleyValue_mem_weberSet, GameTheoryLib.CoalitionalGame.IsConvex.weightedShapleyValue_mem_core}
+  \leanok
+  \uses{def:weber-set, def:weighted-shapley, def:convex-game, def:core}
+  If a linear rule satisfies the third condition above and shares $v(N)$, then it always chooses from the Weber set. In particular, this holds for the weighted Shapley values with positive weights. In a convex game, they belong to the core.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{thm:probabilistic-value, thm:random-order, thm:weighted-shapley, thm:weber-core}
+  Combine the last two theorems. In a convex game, the Weber set is the core.
+\end{proof}
+
+\begin{definition}[Semivalue]
+  \label{def:semivalue}
+  \lean{GameTheoryLib.CoalitionalGame.semivalue, GameTheoryLib.CoalitionalGame.rename}
+  \leanok
+  \uses{def:probabilistic-value}
+  A \emph{semivalue} has weights $p_i(S) = \beta(|S|)$ for a function $\beta$. With new names $\sigma$ for the players, a coalition $S$ is worth $v(\sigma(S))$.
+\end{definition}
+
+\begin{theorem}[Characterization of semivalues]
+  \label{thm:semivalue}
+  \lean{GameTheoryLib.CoalitionalGame.exists_semivalue_iff, GameTheoryLib.CoalitionalGame.semivalue_eq_of_sum_eq, GameTheoryLib.CoalitionalGame.semivalue_eq_shapleyValue, GameTheoryLib.CoalitionalGame.semivalue_eq_banzhafValue, GameTheoryLib.CoalitionalGame.semivalue_eq_shapleyValue_iff}
+  \leanok
+  \uses{def:semivalue, def:shapley-value, def:banzhaf}
+  \begin{enumerate}
+    \item A rule is a probabilistic value that does not depend on the names of the players if and only if it is a semivalue with $\beta(s) \ge 0$ for $s < n$ and $\sum_{s < n} \binom{n-1}{s} \beta(s) = 1$~\cite[Theorem~9]{MondererSamet2002}. This is due to~\cite{DubeyNeymanWeber1981}.
+    \item If two semivalues have the same sum of payoffs in every game, then they are equal~\cite[Theorem~10]{MondererSamet2002}.
+    \item The Shapley value and the index of Banzhaf are semivalues. The Shapley value is the only semivalue that shares $v(N)$ in every game~\cite[Theorem~2]{MondererSamet2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:probabilistic-value}
+  Let $|S| = |T|$, $i \notin S$ and $j \notin T$. Some $\sigma$ takes $S$ to $T$ and $i$ to $j$. The game $\hat u_T$ with the new names is $\hat u_S$, so $p_i(S) = p_j(T)$. For the second part, let only the coalition $T$ be worth $1$, with $|T| = t \ge 1$. The payoffs add up to $t \beta(t-1) - (n - t) \beta(t)$. Starting with $t = n$, this determines $\beta$.
+\end{proof}
+
+\begin{proposition}[Random orders of three players]
+  \label{prop:random-orders}
+  \lean{GameTheoryLib.Examples.RandomOrders.marginalVector_eq, GameTheoryLib.Examples.RandomOrders.average_marginalVector_eq, GameTheoryLib.Examples.RandomOrders.average_mem_weberSet, GameTheoryLib.Examples.RandomOrders.banzhafValue_majority, GameTheoryLib.Examples.RandomOrders.banzhafValue_notMem_weberSet}
+  \leanok
+  \uses{def:weber-set, def:marginal-vector, def:banzhaf}
+  In the glove game, let the players enter in the order $0, 1, 2$ or $1, 2, 0$ or $2, 0, 1$, each with probability $1/3$. The expected contributions are $(2/3, 1/3, 0)$, although the players $1$ and $2$ own the same. This vector is in the Weber set. In the majority game, the index of Banzhaf is $1/2$ for each player, and this vector is not in the Weber set.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  In the first order, player $1$ completes the pair, and otherwise player $0$ does. All vectors in the Weber set of the majority game have the sum $1$.
 \end{proof}

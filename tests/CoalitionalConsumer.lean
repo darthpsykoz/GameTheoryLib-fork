@@ -697,4 +697,17 @@ example {G : CoalitionalGame N ℝ} {x : N → ℝ} (h : G.weberSet = {x}) (hG :
   rw [hx]
   exact hG.subset_singleton_iff.1 (h ▸ G.core_subset_weberSet)
 
+-- If the core of a convex game has one vector, then the weights do not matter.
+example {G : CoalitionalGame N ℝ} (hG : G.IsConvex) (h : G.core.Subsingleton) {v w : N → ℝ}
+    (hv : ∀ i, 0 < v i) (hw : ∀ i, 0 < w i) : weightedShapleyValue v G = weightedShapleyValue w G :=
+  h (hG.weightedShapleyValue_mem_core hv) (hG.weightedShapleyValue_mem_core hw)
+
+-- A semivalue can be read off from the sums of its payoffs. For example, this holds for the Banzhaf
+-- value.
+example {β : ℕ → ℝ}
+    (h : ∀ G : CoalitionalGame N ℝ, ∑ i, semivalue β G i = ∑ i, G.banzhafValue i) :
+    (semivalue β : CoalitionalGame N ℝ → N → ℝ) = banzhafValue := by
+  rw [← semivalue_eq_banzhafValue] at h ⊢
+  exact semivalue_eq_of_sum_eq h
+
 end Weights

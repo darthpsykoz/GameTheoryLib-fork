@@ -184,6 +184,19 @@ example : (sequencingGame Queue.time Queue.loss).shapleyValue ∈
 
 end Queue
 
+section RandomOrders
+
+open CoalitionalGame
+
+-- The Banzhaf value does not share the worth of all players.
+example : ¬ ∀ G : CoalitionalGame (Fin 3) ℝ, ∑ i, G.banzhafValue i = G.worth Finset.univ := by
+  intro h
+  have := h Majority.game
+  simp only [RandomOrders.banzhafValue_majority] at this
+  norm_num [Majority.game] at this
+
+end RandomOrders
+
 section RicherOffer
 
 open BargainingGame

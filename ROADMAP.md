@@ -94,7 +94,7 @@ and references.
 | **[Architecture Refactor & Rename](plans/REFACTOR.md)** | Rename `Lean4Games` → `GameTheoryLib`, migrate Phases 0–3 to representation-first pillars (`NormalForm/` + `NormalForm/ZeroSum/`, `Dynamic/{Observation,Invariance,InvariantCover}`), add directory umbrellas, and update checks/docs/blueprint | **Done** |
 | [1. Zero-sum normal-form games](PHASES.md#1-zero-sum-games) | Characterize pure saddles and mixed best responses, then prove mixed minimax via Sion | **Proved** · 1A, 1B, 1C |
 | [2. Non-zero-sum normal-form games](PHASES.md#2-static-non-zero-sum-games) | Potential/congestion convergence, Stackelberg commitment, concave VIs, harmonic Hodge decomposition (`[CMOP11]`), recognizing, building and maximizing potentials, the price of anarchy, existence of Nash equilibria, continuous games, monotone best responses, rationalizable strategies, perfect equilibria, the order of elimination, perfect equilibria of two-player games, and weakly acyclic games | **Proved** · 2A–2O |
-| [3. Dynamic games & information](PHASES.md#3-dynamic-games) | Compare observations, verify minimax DP and feedback Nash policies, characterize safety/reachability & invariance codes, find equilibria between future selves, verify equilibria of differential games, solve bargaining with alternating offers, and use a limited number of inspections | **Proved** · 3A–3F, 3L, 3M |
+| [3. Dynamic games & information](PHASES.md#3-dynamic-games) | Compare observations, verify minimax DP and feedback Nash policies, characterize safety/reachability & invariance codes, find equilibria between future selves, verify equilibria of differential games, solve bargaining with alternating offers, and use a limited number of inspections | **Proved** · 3A–3F, 3L–3N |
 | [4. Quadratic (LQ) & decentralized games](PHASES.md#4-quadratic-and-decentralized-games) | Quadratic saddles (4A), Riccati feedback laws & $H_\infty$ bounds (4B), non-zero-sum LQ feedback Nash (4C), and Radner team optimality (4D) | **Proved** · 4A–4D |
 | [5. Repeated, stochastic & communication games](PHASES.md#5-stochastic-and-repeated-games) | Discounted and undiscounted stochastic values, Markov potential games, Blackwell approachability, repeated games with one informed player, no-regret bounds, regret matching, Blackwell experiments, strategic communication, Bayesian games, common knowledge, compression and investment games, inspection games and regularized learning | **Proved** · 5A–5H, 5K–5O |
 | [6. Extensive-form games](PHASES.md#6-extensive-form-games) | Strategic reduction, Kuhn's theorem, backward induction, subgame perfection, sequential equilibria, pure saddle values and the feedback Nash bridge | **Proved** · 6A–6C, 6E |
@@ -377,6 +377,10 @@ solution.
 
 In 3M, an inspector can [inspect only a few times](GameTheoryLib/Dynamic/SequentialInspection.lean). The best
 probability of an inspection has an explicit formula. It does not depend on what happened without an inspection.
+
+In 3N, a detected violation is also bad for the inspector. Then it helps to
+[announce the inspection strategy](GameTheoryLib/Dynamic/AnnouncedInspection.lean): the inspectee behaves legally as
+long as inspections are left.
 
 In 4A, [`MathlibExtras/SchurComplement`](GameTheoryLib/MathlibExtras/SchurComplement.lean)
 and [`MathlibExtras/QuadraticOptimization`](GameTheoryLib/MathlibExtras/QuadraticOptimization.lean)

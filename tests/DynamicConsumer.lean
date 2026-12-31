@@ -716,6 +716,25 @@ example {d : ℝ} (hd₀ : 0 ≤ d) (hd : d < 1) (σ : Profile)
 
 end AlternatingOffers
 
+section AnnouncedInspection
+
+open SequentialInspection
+
+variable {a b : ℝ} {n m : ℕ} {σ τ : LegalStrategy}
+
+-- In the equilibrium, the inspectee gets the same as in the zero-sum game with the same penalty.
+example (ha : a < 1) (hb : 0 < b) (h : IsSubgamePerfect a b n m σ τ) :
+    (continuation a b n m []).payoff₂ σ τ = value b n m 1 :=
+  (h.payoff_eq ha hb).2
+
+-- The inspectee does not mind the announcement.
+example (ha : a < 1) (hb : 0 < b) (h : IsSubgamePerfect a b n m σ τ) :
+    (continuation a b n m []).payoff₂ (announcement b n m) legal =
+      (continuation a b n m []).payoff₂ σ τ := by
+  rw [(payoff_announcement a hb n m).2, (h.payoff_eq ha hb).2]
+
+end AnnouncedInspection
+
 section SequentialInspection
 
 open SequentialInspection

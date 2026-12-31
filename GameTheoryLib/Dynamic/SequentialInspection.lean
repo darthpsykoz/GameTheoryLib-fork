@@ -7,6 +7,7 @@ public import Mathlib.Topology.UnitInterval
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -117,10 +118,29 @@ theorem weight_succ_right (b : ℝ) (n m : ℕ) :
   rw [Nat.succ_sub (Nat.lt_succ_iff.1 (mem_range.1 hi)), pow_succ]
   ring
 
-theorem weight_pos (hb : 0 ≤ b) (h : m ≤ n) : 0 < weight b n m := by
-  refine sum_pos' (fun i _ => by positivity) ⟨m, self_mem_range_succ m, ?_⟩
-  rw [Nat.sub_self, pow_zero, mul_one]
-  exact Nat.cast_pos.2 (Nat.choose_pos h)
+theorem weight_self (b : ℝ) (n : ℕ) : weight b n n = (1 + b) ^ n := by
+  rw [add_pow, weight]
+  exact sum_congr rfl fun i _ => by rw [one_pow, one_mul, mul_comm]
+
+/-- The weights are positive, also for a small negative `b`. -/
+theorem weight_pos_of_neg_one_lt (hb : -1 < b) (h : m ≤ n) : 0 < weight b n m := by
+  induction n generalizing m with
+  | zero =>
+    obtain rfl := Nat.le_zero.1 h
+    rw [weight_zero_right]
+    exact one_pos
+  | succ n ih =>
+    rcases m with _ | m
+    · rw [weight_zero_right]
+      exact one_pos
+    rcases (Nat.succ_le_succ_iff.1 h).eq_or_lt with rfl | h
+    · rw [weight_self]
+      exact pow_pos (by linarith) _
+    · rw [weight_succ_succ]
+      exact add_pos (ih h.le) (ih h)
+
+theorem weight_pos (hb : 0 ≤ b) (h : m ≤ n) : 0 < weight b n m :=
+  weight_pos_of_neg_one_lt (by linarith) h
 
 private theorem weight_nonneg (hb : 0 ≤ b) (n m : ℕ) : 0 ≤ weight b n m :=
   sum_nonneg fun i _ => by positivity
@@ -161,13 +181,13 @@ theorem value_eq_of_le (h : n ≤ m + k) : value b n m k = n.choose (m + 1) / we
   rw [value, Nat.choose_eq_zero_of_lt (show n - k < m + 1 by omega), Nat.cast_zero, sub_zero]
 
 /-- With the optimal probability of an inspection, legal behavior keeps the value. -/
-private theorem value_legal (hb : 0 ≤ b) (h : m + 1 ≤ n) (k : ℕ) :
+theorem value_legal (hb : -1 < b) (h : m + 1 ≤ n) (k : ℕ) :
     weight b n m / weight b (n + 1) (m + 1) * value b n m k +
       (1 - weight b n m / weight b (n + 1) (m + 1)) * value b n (m + 1) k =
         value b (n + 1) (m + 1) k := by
-  have h₀ := (weight_pos hb (Nat.le_of_succ_le h)).ne'
-  have h₁ := (weight_pos hb h).ne'
-  have h₂ := (weight_pos hb (Nat.succ_le_succ (Nat.le_of_succ_le h))).ne'
+  have h₀ := (weight_pos_of_neg_one_lt hb (Nat.le_of_succ_le h)).ne'
+  have h₁ := (weight_pos_of_neg_one_lt hb h).ne'
+  have h₂ := (weight_pos_of_neg_one_lt hb (Nat.succ_le_succ (Nat.le_of_succ_le h))).ne'
   have hc : ((n + 1 - k).choose (m + 2) : ℝ) = (n - k).choose (m + 1) + (n - k).choose (m + 2) := by
     rcases le_or_gt k n with hk | hk
     · rw [Nat.succ_sub hk, Nat.choose_succ_succ]
@@ -185,12 +205,12 @@ private theorem value_legal (hb : 0 ≤ b) (h : m + 1 ≤ n) (k : ℕ) :
   ring
 
 /-- With the optimal probability of an inspection, a violation keeps the value. -/
-private theorem value_violation (hb : 0 ≤ b) (h : m + 1 ≤ n) (k : ℕ) :
+theorem value_violation (hb : -1 < b) (h : m + 1 ≤ n) (k : ℕ) :
     weight b n m / weight b (n + 1) (m + 1) * -b +
       (1 - weight b n m / weight b (n + 1) (m + 1)) * (1 + value b n (m + 1) k) =
         value b (n + 1) (m + 1) (k + 1) := by
-  have h₁ := (weight_pos hb h).ne'
-  have h₂ := (weight_pos hb (Nat.succ_le_succ (Nat.le_of_succ_le h))).ne'
+  have h₁ := (weight_pos_of_neg_one_lt hb h).ne'
+  have h₂ := (weight_pos_of_neg_one_lt hb (Nat.succ_le_succ (Nat.le_of_succ_le h))).ne'
   have hs : 1 - weight b n m / weight b (n + 1) (m + 1) =
       weight b n (m + 1) / weight b (n + 1) (m + 1) := by
     rw [eq_div_iff h₂, sub_mul, one_mul, div_mul_cancel₀ _ h₂, weight_succ_succ]
@@ -219,7 +239,7 @@ private theorem rows_mix (hb : 0 ≤ b) (h : m + 1 ≤ n) (k : ℕ) (q : ℝ) :
         simp only [rows]
         ring
     _ = _ := by
-        rw [value_violation hb h, value_legal hb h]
+        rw [value_violation (by linarith) h, value_legal (by linarith) h]
         ring
 
 private theorem violateProb_mem (hb : 0 ≤ b)

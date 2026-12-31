@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Dynamic.AlternatingOffers
+public import GameTheoryLib.Dynamic.AnnouncedInspection
 public import GameTheoryLib.Dynamic.Defs
 public import GameTheoryLib.Dynamic.Differential
 public import GameTheoryLib.Dynamic.Existence

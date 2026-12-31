@@ -794,6 +794,11 @@ run_cmd do
 #print axioms GameTheoryLib.coase_conjecture
 #print axioms GameTheoryLib.Examples.KnownGain.isStationaryEquilibrium
 
+-- Phase 5AE · Two users ask the same server
+#print axioms GameTheoryLib.Examples.ServerRequests.neg_pow_le_gain_twoStep
+#print axioms GameTheoryLib.Examples.ServerRequests.value_zero
+#print axioms GameTheoryLib.Examples.ServerRequests.exists_gain_le_of_lastAction
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

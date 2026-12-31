@@ -152,6 +152,7 @@ GameTheoryLib/
 │   ├── StdSimplexPMF.lean                PMF conversion & Bochner integral for real simplices
 │   ├── StepSizes.lean                    limits along steps with infinite sum
 │   ├── StrongConvexity.lean              quadratic growth at minimizers
+│   ├── Supergradient.lean                slopes of concave functions, also at the boundary
 │   ├── TakingTurns.lean                  errors that shrink when their owners take turns
 │   ├── Tilt.lean                         exponential weights & their derivative
 │   ├── TimeMean.lean                     averages of distributions over time
@@ -630,6 +631,7 @@ GameTheoryLib/
 │   ├── WeakEpsilonCore.lean              coalitions with a cost for each member (Phase 8AL)
 │   ├── Technology.lean                   large games almost have a core: Wooders' theorem (Phase 8AL)
 │   ├── LargeMarket.lean                  large markets with any utilities (Phase 8AL)
+│   ├── StrongEpsilonCore.lean            large markets with smooth utilities (Phase 8AO)
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
 │   ├── Market.lean                       games of markets are totally balanced, and conversely
 │   ├── NTU.lean                          games without transferable utility & Scarf's theorem
@@ -1078,6 +1080,7 @@ Active module flow:
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/{BalancedCover, LeastCore} ──► Coalitional/WeakEpsilonCore
   MathlibExtras/OrthantSeparation + Coalitional/WeakEpsilonCore ──► Coalitional/Technology ──► Coalitional/LargeMarket
+  MathlibExtras/Supergradient + Coalitional/LargeMarket ──► Coalitional/StrongEpsilonCore
   Coalitional/Core ──► Coalitional/SpanningTree
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   Coalitional/Bargaining/KalaiSmorodinsky ──► Coalitional/Bargaining/Proportional

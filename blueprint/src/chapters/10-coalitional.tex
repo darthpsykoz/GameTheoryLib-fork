@@ -39,7 +39,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
-Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, and \leanmod{GameTheoryLib.Coalitional.LargeMarket}.
+Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 
 \section{Imputations and the core}
 
@@ -3697,4 +3697,88 @@ Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanm
 \begin{proof}
   \leanok
   Without player $i$, the others are worth as much as all players together. So $x_i \le (k - 1) \varepsilon$ for all $i$. The sum over $i$ gives $\frac{k - 1}{2} \le k (k - 1) \varepsilon$. For the converse, let everybody get $\frac{k - 1}{2 k} = \frac12 - \frac{1}{2 k}$.
+\end{proof}
+
+In the $\varepsilon$-core of Definition~\ref{def:least-core}, the cost $\varepsilon$ is for a whole coalition, for any number of members. We now look at large markets with this cost.
+
+\begin{definition}[Average market prices]
+  \label{def:average-equilibrium}
+  \lean{GameTheoryLib.LargeMarket.IsAverageEquilibrium}
+  \leanok
+  \uses{thm:large-markets}
+  Take a market as in Theorem~\ref{thm:large-markets}, with any utilities. \emph{Average market prices} are given by $p \in \mathbb{R}^L$, numbers $c_t$, bundles $y_{t j} \ge 0$, and weights $w_{t j} \ge 0$ with $\sum_j w_{t j} = 1$, for finitely many $j$, such that
+  \begin{itemize}
+    \item the market clears: $\sum_{t, j} w_{t j} y_{t j} = \sum_t \omega_t$;
+    \item $U_t(x) \le c_t + p \cdot x$ for each $t$ and each $x \ge 0$ that only contains goods that somebody owns;
+    \item $U_t(y_{t j}) = c_t + p \cdot y_{t j}$ if $w_{t j} > 0$.
+  \end{itemize}
+  The \emph{market payoff} of a player of type $t$ is $c_t + p \cdot \omega_t$.
+\end{definition}
+
+\begin{proposition}
+  \label{prop:market-payoff-core}
+  \lean{GameTheoryLib.LargeMarket.IsAverageEquilibrium.groupWorth_le, GameTheoryLib.LargeMarket.IsAverageEquilibrium.mem_core}
+  \leanok
+  \uses{def:average-equilibrium, def:core}
+  For average market prices, no group is worth more than the sum of its market payoffs. If there is only one $j$, then the market payoffs are in the core of the game with $k$ players of each type, for each $k$~\cite[(7.7), (7.8)]{Kannai1992}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let a group exchange its goods. Add the inequalities $U_t(x) \le c_t + p \cdot x$ for its members. The bundles add up to the goods of the group, so the sum is at most the sum of the market payoffs. If there is only one $j$, then all players together get this sum with the bundles $y_t$.
+\end{proof}
+
+\begin{theorem}[Large markets with smooth utilities]
+  \label{thm:strong-epsilon-core}
+  \lean{GameTheoryLib.LargeMarket.IsAverageEquilibrium.exists_mem_epsilonCore, GameTheoryLib.LargeMarket.IsAverageEquilibrium.eventually_le_worth, GameTheoryLib.CoalitionalGame.exists_mem_epsilonCore, GameTheoryLib.LargeMarket.worth_single}
+  \leanok
+  \uses{def:average-equilibrium, def:least-core}
+  Take average market prices. For each $t$ and $j$ with $w_{t j} > 0$, let $s \mapsto U_t(s y_{t j})$ be differentiable at $s = 1$. Then for each $\varepsilon > 0$ and all large $k$, there is $x \in \mathbb{R}^K$ such that the payoffs $x_t$ for all players of type $t$ are in the $\varepsilon$-core of the game with $k$ players of each type. Moreover, $U_t(\omega_t) \le x_t \le c_t + p \cdot \omega_t$ for each $t$, and $k \sum_t (c_t + p \cdot \omega_t - x_t) \le \varepsilon$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:market-payoff-core}
+  Round the numbers $k w_{t j}$ to integers $n_{t j}$ with $\sum_j n_{t j} = k$ and an error of at most the number of indices $j$. Let $n_{t j}$ players of type $t$ take the bundle $s y_{t j}$ with $s = k w_{t j} / n_{t j}$. Then the market clears. Such a player loses $\varphi(s) = c_t + p \cdot s y_{t j} - U_t(s y_{t j})$ compared with the prices. This is at least zero, and zero for $s = 1$. So the derivative at $1$ is zero, and $\varphi(s) = o(s - 1)$. Now $n_{t j} (s - 1) = k w_{t j} - n_{t j}$ is bounded, so the total loss $\sum_{t, j} n_{t j} \varphi(s)$ goes to zero.
+
+  By Proposition~\ref{prop:market-payoff-core}, no coalition is worth more than its market payoffs. For large $k$, all players together have at most $\varepsilon$ less than their market payoffs. Let each player lose the same part of the gain $c_t + p \cdot \omega_t - U_t(\omega_t)$. Then nobody gets less than the own worth, and a coalition loses at most $\varepsilon$.
+\end{proof}
+
+\begin{theorem}[Shapley and Shubik]
+  \label{thm:strong-epsilon-core-same-utility}
+  \lean{GameTheoryLib.LargeMarket.exists_mem_epsilonCore_of_concaveOn}
+  \leanok
+  \uses{thm:large-markets, def:least-core}
+  Let all players of a market have the same utility $U$, and let there be at least one type. Let $C$ be a concave function on the bundles $x \ge 0$ with $U \le C$. Let $\bar\omega$ be the average of the vectors $\omega_t$. Suppose that $\bar\omega = \sum_j w_j y_j$ and $C(\bar\omega) = \sum_j w_j U(y_j)$ for finitely many bundles $y_j \ge 0$ and weights $w_j \ge 0$ with sum one, and that $s \mapsto U(s y_j)$ is differentiable at $s = 1$ if $w_j > 0$. Then for each $\varepsilon > 0$ and all large $k$, the game with $k$ players of each type has an element of the $\varepsilon$-core that treats players of the same type equally. Each player gets at least the own worth~\cite[Theorem~8.2]{Kannai1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:strong-epsilon-core, lem:supergradient}
+  By Lemma~\ref{lem:supergradient}, there is $p$ with $U(x) \le C(x) \le C(\bar\omega) + p \cdot (x - \bar\omega)$ for all bundles $x$ of goods that somebody owns. The weighted mean of these inequalities for the bundles $y_j$ is an equality. So each of them is an equality if $w_j > 0$. This gives average market prices with $c_t = C(\bar\omega) - p \cdot \bar\omega$. Now use Theorem~\ref{thm:strong-epsilon-core}.
+\end{proof}
+
+\begin{lemma}[Supergradients]
+  \label{lem:supergradient}
+  \lean{GameTheoryLib.MathlibExtras.exists_supergradient, GameTheoryLib.MathlibExtras.exists_supergradient_of_nonneg}
+  \leanok
+  Let $f$ be concave on the vectors $x \ge 0$ in $\mathbb{R}^L$, and let $a \ge 0$. Then there is $p$ with $f(x) \le f(a) + p \cdot (x - a)$ for all $x \ge 0$ with $x_l = 0$ for each $l$ with $a_l = 0$. If $f$ is concave on any set $S$ and $a$ is an inner point of $S$, then this holds for all $x \in S$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For an inner point $a$, separate $(a, f(a))$ from the open convex set of all $(x, r)$ with $r < f(x)$ and $x$ in the interior. For $x$ at the boundary, use the middle between $a$ and $x$. For the first part, remove the coordinates with $a_l = 0$.
+\end{proof}
+
+\begin{proposition}[Kinks matter]
+  \label{prop:odd-player-kink}
+  \lean{GameTheoryLib.Examples.OddPlayer.epsilonCore_nonempty_iff, GameTheoryLib.Examples.OddPlayer.kinkedMarket, GameTheoryLib.Examples.OddPlayer.technology_kinkedMarket, GameTheoryLib.Examples.OddPlayer.epsilonCore_kinkedMarket_eq_empty}
+  \leanok
+  \uses{prop:odd-player, thm:large-markets, def:least-core}
+  Take the game of Proposition~\ref{prop:odd-player} for an odd number $k \ge 3$ of players. Its $\varepsilon$-core is not empty if and only if $\varepsilon \ge \frac{k - 1}{2 k}$. So it is empty for $\varepsilon < \frac13$. The same game comes from a market with one good, in which each player owns one unit and has the utility $U(x) = \min(\max(x - 1, 0), 1)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Without player $i$, the others are worth as much as all players together. So $x_i \le \varepsilon$ for all $i$, and the sum over $i$ gives $\frac{k - 1}{2} \le k \varepsilon$. For the converse, let everybody get $\frac{k - 1}{2 k}$. In the market, a group of $n$ players can give two units to $\lfloor n / 2 \rfloor$ members. If $a$ members have more than one unit, then the group makes at most $a$ and at most $n - a$ units of money.
 \end{proof}

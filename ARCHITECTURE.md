@@ -151,6 +151,7 @@ GameTheoryLib/
 │   ├── Existence.lean                    Nash equilibria of concave games & finite games
 │   ├── Implementation.lean               rules of a game that lead to a goal (Maskin)
 │   ├── Improvement.lean                  Improves, maximal paths, existence & Nash ↔ no improvement
+│   ├── IncentivePay.lean                 best contracts & pay that increases with the output
 │   ├── MoreStrategies.lean               maxmin & minmax with more strategies for one player
 │   ├── Pareto.lean                       Pareto dominance, existence & payoff-sum maximizers
 │   ├── Partnership.lean                  partners with hidden efforts who share the output
@@ -596,6 +597,7 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/Implementation
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked ──► NormalForm/PhantomVoters
   NormalForm/Constrained ──► NormalForm/Partnership
+  NormalForm/Contract ──► NormalForm/IncentivePay
   MathlibExtras/SimplexProjection + NormalForm/MixedStrategy ──► NormalForm/EquilibriumManifold
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
   MathlibExtras/KakutaniFan + NormalForm/Perfect ──► NormalForm/Proper

@@ -89,7 +89,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures_of_connected
 
--- Phase 2 · Static non-zero-sum games (2A–2U)
+-- Phase 2 · Static non-zero-sum games (2A–2V)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -212,6 +212,10 @@ run_cmd do
 #print axioms GameTheoryLib.ContractProblem.IsFirstBest.isSecondBest_fee
 #print axioms GameTheoryLib.ContractProblem.IsFirstBest.pay_eq
 #print axioms GameTheoryLib.ContractProblem.IsSecondBest.principalPayoff_lt
+#print axioms GameTheoryLib.ContractProblem.exists_isSecondBest
+#print axioms GameTheoryLib.ContractProblem.IsSecondBest.pay_le
+#print axioms GameTheoryLib.ContractProblem.IsSecondBest.monotone_of_forall_le
+#print axioms GameTheoryLib.ContractProblem.IsSecondBest.monotone
 #print axioms GameTheoryLib.Partnership.IsEfficient.marginal_cost_eq_zero
 #print axioms GameTheoryLib.Partnership.IsEfficient.exists_not_monotone
 #print axioms GameTheoryLib.StrategicGame.exists_isPerfectEquilibrium
@@ -1203,6 +1207,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.StatusQuo.isOutcome_of_forall_ge
 #print axioms GameTheoryLib.Examples.StatusQuo.isOutcome_of_forall_le
 #print axioms GameTheoryLib.Examples.StatusQuo.isStrategyproof
+#print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio
+#print axioms GameTheoryLib.Examples.LuckyOutput.isSecondBest
+#print axioms GameTheoryLib.Examples.LuckyOutput.not_monotone_pay
 #print axioms GameTheoryLib.Examples.SharedRelays.isEfficient_half
 #print axioms GameTheoryLib.Examples.SharedRelays.isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.SharedRelays.not_isNashEquilibrium_half

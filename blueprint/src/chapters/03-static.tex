@@ -79,7 +79,8 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked} and \leanmod{GameTheoryLib.NormalForm.PhantomVoters}.
   \item \textbf{Hidden actions:}
-        \leanmod{GameTheoryLib.NormalForm.Contract} and \leanmod{GameTheoryLib.NormalForm.Partnership}.
+        \leanmod{GameTheoryLib.NormalForm.Contract}, \leanmod{GameTheoryLib.NormalForm.Partnership},
+        \leanmod{GameTheoryLib.NormalForm.IncentivePay}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -3384,4 +3385,72 @@ outcomes.
   \leanok
   \uses{thm:partnership-balance}
   The welfare is $\frac1n \sum_i (x_i - x_i^2)$, and with equal shares the payoff of relay $i$ is $\frac{1}{n^2} x_i - \frac1n x_i^2$ plus a number that does not depend on $x_i$. The last part follows from Theorem~\ref{thm:partnership-balance}, because the marginal cost is $\frac1n$ at $x = \frac12$.
+\end{proof}
+
+\section{More pay for a higher output}
+
+\begin{theorem}[A second-best contract exists]
+  \label{thm:contract-existence}
+  \lean{GameTheoryLib.ContractProblem.exists_forall_sum_le, GameTheoryLib.ContractProblem.exists_isSecondBest, GameTheoryLib.ContractProblem.IsSecondBest.sum_le}
+  \leanok
+  \uses{def:contract}
+  Let $W(x) = k x + d$ with $k > 0$. Let there be finitely many actions, let all $\varphi_s(a)$ be positive, and let each $U(a, \cdot)$ be strictly concave and strictly increasing. If the agent accepts some contract for some action, then there is a second-best contract.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Fix an action $a$ that some accepted contract makes a best action. The function $U(a, x)$ is at most $c x - \varepsilon |x| + K$ for some $c, \varepsilon > 0$ and $K$. So the accepted contracts with at most a given expected payment are bounded. They are also closed, so one of them has the lowest expected payment. Then take the best one of the finitely many actions. There is such an action $a$: for the given payments, choose the action that the agent likes most.
+\end{proof}
+
+\begin{theorem}[The pay follows the evidence]
+  \label{thm:pay-evidence}
+  \lean{GameTheoryLib.ContractProblem.IsSecondBest.pay_le, GameTheoryLib.ContractProblem.HasMonotoneLikelihoodRatio, GameTheoryLib.ContractProblem.IsSecondBest.monotone_of_forall_le}
+  \leanok
+  \uses{def:contract}
+  Let $W(x) = k x + d$ with $k > 0$, and let $U(a, x) = H(a) + V(x)$, where $V$ is strictly concave and strictly increasing. Let $(a, I)$ be second-best.
+  \begin{enumerate}
+    \item Let $\varphi_s(a) > 0$ and $\varphi_t(a) > 0$. If $\varphi_t(b) / \varphi_t(a) \le \varphi_s(b) / \varphi_s(a)$ for each action $b$, then $I_s \le I_t$.
+    \item Let the actions and the outputs be ordered. The \emph{likelihood ratios are monotone} if $\varphi_s(b) / \varphi_s(a)$ increases with $s$ for all $a < b$. In this case, if $a$ is the highest action and all $\varphi_s(a)$ are positive, then $I$ increases with the output~\cite[\S3]{DuttaRadner1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:contract-existence}
+  Let $I_s > I_t$. Replace both payments by one payment $z$ with $(\varphi_s(a) + \varphi_t(a)) V(z) = \varphi_s(a) V(I_s) + \varphi_t(a) V(I_t)$. The agent has the same utility for $a$, and the expected payment is smaller because $V$ is strictly concave. For another action $b$, the utility changes by
+  \[
+    \varphi_s(a) (V(I_s) - V(z)) \left(\frac{\varphi_t(b)}{\varphi_t(a)} - \frac{\varphi_s(b)}{\varphi_s(a)}\right) \le 0 .
+  \]
+  So $a$ is still a best action, and the first contract was not second-best. The second part follows from the first one.
+\end{proof}
+
+\begin{theorem}[The pay increases with the output]
+  \label{thm:monotone-pay}
+  \lean{GameTheoryLib.ContractProblem.cdf, GameTheoryLib.ContractProblem.IsConcaveInEffort, GameTheoryLib.ContractProblem.HasDecreasingEffect, GameTheoryLib.ContractProblem.isConcaveInEffort_agentPayoff, GameTheoryLib.ContractProblem.IsSecondBest.monotone}
+  \leanok
+  \uses{def:contract, thm:pay-evidence}
+  Let $W$ and $U$ be as in Theorem~\ref{thm:pay-evidence}. Let there be finitely many actions with a strictly increasing effort $e(a)$. Let $H$ be decreasing in the action and concave in the effort. Let the likelihood ratios be monotone, and for each output $s$ let the probability of at most $s$ be convex in the effort. If $(a, I)$ is second-best and all $\varphi_s(a)$ are positive, then $I$ increases with the output~\cite[Proposition~3.2]{DuttaRadner1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:contract-existence}
+  Take a contract $J$ with the lowest expected payment among those that the agent accepts and for which $a$ is at least as good as each lower action. The proof of Theorem~\ref{thm:pay-evidence} only uses lower actions, so $J$ increases with the output. By summation by parts, the utility of the agent under $J$ is concave in the effort.
+
+  First let some lower action be as good as $a$ under $J$. Then no higher action is better than $a$, because the utility is concave. Now let all lower actions be worse than $a$. Then $J$ is constant. Otherwise, mix it a little with the constant payment that the agent likes as much for the action $a$. This is cheaper, and the lower actions are still worse. For a constant payment, a higher action is not better, because $H$ is decreasing.
+
+  So $a$ is a best action under $J$, and $J$ is as cheap as $I$. If they were different, then a contract between them would be cheaper. So $I = J$.
+\end{proof}
+
+\begin{proposition}[The highest output can be luck]
+  \label{prop:lucky-output}
+  \lean{GameTheoryLib.Examples.LuckyOutput.law, GameTheoryLib.Examples.LuckyOutput.powerUtility, GameTheoryLib.Examples.LuckyOutput.relay, GameTheoryLib.Examples.LuckyOutput.pay, GameTheoryLib.Examples.LuckyOutput.cdf_le, GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio, GameTheoryLib.Examples.LuckyOutput.isSecondBest, GameTheoryLib.Examples.LuckyOutput.not_monotone_pay}
+  \leanok
+  \uses{def:contract, thm:pay-evidence, thm:monotone-pay}
+  The outputs are $0$, $6$ and $12$. The low power gives them with the probabilities $\frac12, \frac16, \frac13$, and the high power with $\frac16, \frac13, \frac12$. So the high power makes higher outputs more probable. Let $V(x) = -1440 e^{-x}$, let $H$ be $0$ for the low power and $-449$ for the high power, let $\bar U = -767$, and let $W(x) = x$. The high power with the payments $0$, $\log 16$ and $\log 15$ is second-best. The pay does not increase with the output.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For the high power, let $x_s$ be other payments, and let $r = (1, 16, 15)$. Then $x_s \ge \log r_s + 1 - r_s e^{-x_s}$. The expected value of $r_s e^{-x_s}$ is at most $1$. To see this, add $13$ times the condition that the agent accepts and $6$ times the condition that the low power is not better, with suitable scales. For the low power, $x_s \ge 1 - e^{-x_s}$ shows that the principal has less.
 \end{proof}

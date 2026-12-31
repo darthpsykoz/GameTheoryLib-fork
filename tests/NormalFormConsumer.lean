@@ -777,6 +777,21 @@ example (h : P.IsFirstBest a pay) {c : A → ℝ} (hU : ∀ a x, P.agentUtility 
     (by rw [hW']; exact concaveOn_id convex_univ) (by rw [hW']; exact strictMono_id) rfl
   exact ⟨_, h₁, h₂⟩
 
+-- With two actions, the condition on the decreasing effect is always true.
+example [LinearOrder S] [LocallyFiniteOrderBot S] {P : ContractProblem (Fin 2) S} (e : Fin 2 → ℝ) :
+    P.HasDecreasingEffect e := by
+  intro s a b c hab hbc
+  omega
+
+-- Two outputs with the same probability for each action pay the same.
+example {H : A → ℝ} {V : ℝ → ℝ} (h : P.IsSecondBest a pay)
+    (hU : ∀ a x, P.agentUtility a x = H a + V x) (hV : StrictConcaveOn ℝ Set.univ V)
+    (hmono : StrictMono V) (hW : ∀ x, P.principalUtility x = x) {s t : S} (hs : 0 < P.law a s)
+    (ht : 0 < P.law a t) (hst : ∀ b, P.law b s = P.law b t) : pay s = pay t := by
+  have hW' (x : ℝ) : P.principalUtility x = 1 * x + 0 := by rw [hW]; ring
+  exact le_antisymm (h.pay_le hU hV hmono one_pos hW' hs ht fun b => by rw [hst, hst])
+    (h.pay_le hU hV hmono one_pos hW' ht hs fun b => by rw [hst, hst])
+
 end HiddenActions
 
 section SinglePeaked

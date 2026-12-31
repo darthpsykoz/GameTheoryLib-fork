@@ -999,3 +999,13 @@ example {N L : Type*} [Fintype N] [Fintype L] {m : Market N L}
   Market.mem_core_replicate (h hz) r
 
 end MarketCopies
+
+section ThreePlayers
+
+-- With three players and no core, the bargaining set is the nucleolus.
+example {G : CoalitionalGame (Fin 3) ℝ} (hG : G.IsZeroMonotonic) (h : G.core = ∅) :
+    G.bargainingSet ⊤ = G.nucleolus := by
+  rw [CoalitionalGame.bargainingSet_top_eq_singleton (Fintype.card_fin 3) hG h,
+    CoalitionalGame.nucleolus_eq_singleton (Fintype.card_fin 3) hG h]
+
+end ThreePlayers

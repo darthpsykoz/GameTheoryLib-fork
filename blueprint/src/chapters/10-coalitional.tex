@@ -18,7 +18,8 @@ weights in \leanmod{GameTheoryLib.Coalitional.WeightedMajority}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
 \leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
-\leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets, and
+\leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets,
+\leanmod{GameTheoryLib.Coalitional.ThreePlayers} the bargaining set with three players, and
 \leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler, which help to single out the core in
 \leanmod{GameTheoryLib.Coalitional.CoreAxioms}. The totally balanced games of
 \leanmod{GameTheoryLib.Coalitional.TotallyBalanced} are the games of the markets in \leanmod{GameTheoryLib.Coalitional.Market}.
@@ -3954,4 +3955,57 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
   \leanok
   \uses{thm:debreu-scarf-money}
   Use Theorem~\ref{thm:debreu-scarf-money} and Proposition~\ref{prop:one-price}.
+\end{proof}
+
+\begin{definition}[0-monotonic games]
+  \label{def:zero-monotonic}
+  \lean{GameTheoryLib.CoalitionalGame.IsZeroMonotonic}
+  \leanok
+  \uses{def:coalitional-game}
+  A game is \emph{0-monotonic} if $v(S) + v(\{i\}) \le v(S \cup \{i\})$ for all coalitions $S$ and all players $i \notin S$.
+\end{definition}
+
+\begin{theorem}[The bargaining set with three players]
+  \label{thm:bargaining-set-three}
+  \lean{GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core, GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton, GameTheoryLib.CoalitionalGame.nucleolus_eq_singleton}
+  \leanok
+  \uses{def:zero-monotonic, def:bargaining-set, def:core, def:nucleolus}
+  Let a game with three players be 0-monotonic, and let $P = \{N\}$.
+  \begin{enumerate}
+    \item If the core is not empty, then the bargaining set is the core.
+    \item If the core is empty, then the bargaining set and the nucleolus are both equal to $\{x\}$ with
+          \[
+            x_i = v(N) - v(N \setminus \{i\}) + \tfrac13 \Bigl(\sum_{j} v(N \setminus \{j\}) - 2 v(N)\Bigr).
+          \]
+  \end{enumerate}
+  The source has the first part, and in the second part only that the bargaining set has one
+  element~\cite[Theorem~20.16]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bargaining-set, thm:nucleolus-unique}
+  Let $x$ be in the bargaining set but not in the core. Write $e_i$ for the excess of $N \setminus \{i\}$ at $x$. Single players have no positive excess, so $e_l > 0$ for some $l$. By 0-monotonicity, $e_l > 0$ gives $x_l > v(\{l\})$. Let $k \ne l$, and suppose $e_k < e_l$. Then $k$ objects against $l$ with $N \setminus \{l\}$, keeps only a small part of $e_l$, and offers the rest to the third player. Player $l$ cannot answer alone, because $x_l > v(\{l\})$, and cannot answer with the third player, because $e_k$ is too small. So $e_k \ge e_l > 0$. The same argument with $k$ and $l$ exchanged gives $e_k = e_l$.
+
+  So all three excesses are equal to some $c > 0$. Their sum is $\sum_j v(N \setminus \{j\}) - 2 v(N)$ for every $x$ with $x(N) = v(N)$. For a vector in the core, this sum is at most zero, which proves the first part. For the second part, $c$ is one third of this sum, and this determines $x$. The bargaining set is not empty and contains the nucleolus by Theorem~\ref{thm:bargaining-set}.
+\end{proof}
+
+\begin{proposition}[Unequal pairs]
+  \label{prop:unequal-pairs}
+  \lean{GameTheoryLib.Examples.UnequalPairs.isZeroMonotonic, GameTheoryLib.Examples.UnequalPairs.core_eq_empty, GameTheoryLib.Examples.UnequalPairs.bargainingSet_eq, GameTheoryLib.Examples.UnequalPairs.not_isZeroMonotonic_crowd, GameTheoryLib.Examples.UnequalPairs.mem_bargainingSet_crowd}
+  \leanok
+  \uses{def:zero-monotonic, def:bargaining-set, def:core}
+  Let $N = \{0, 1, 2\}$ and $P = \{N\}$.
+  \begin{enumerate}
+    \item Let $v(\{0, 1\}) = 3$, $v(\{0, 2\}) = 4$, $v(\{1, 2\}) = v(N) = 5$, and let single players be worth nothing. This game is
+          0-monotonic, its core is empty, and its bargaining set is $\{(\frac23, \frac53, \frac83)\}$.
+    \item Let $v(\{0, 1\}) = 10$ and $v(N) = 1$, and let all other coalitions be worth nothing. This game is not 0-monotonic, its core
+          is empty, and $(a, 1 - a, 0)$ is in its bargaining set for all $a \in [0, 1]$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bargaining-set-three}
+  Part~1 follows from Theorem~\ref{thm:bargaining-set-three}. In part~2, only $\{0, 1\}$ has a positive excess, so all objections are against player~2, who can answer alone.
 \end{proof}

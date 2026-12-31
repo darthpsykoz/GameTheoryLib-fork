@@ -2312,6 +2312,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OnePrice.mem_core_iff
 #print axioms GameTheoryLib.Examples.OnePrice.competitivePayoffs_eq
 
+-- The bargaining set with three players (8AR)
+#print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
+#print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton
+#print axioms GameTheoryLib.CoalitionalGame.nucleolus_eq_singleton
+#print axioms GameTheoryLib.Examples.UnequalPairs.bargainingSet_eq
+#print axioms GameTheoryLib.Examples.UnequalPairs.mem_bargainingSet_crowd
+
 -- Many copies of the players in a market with money (8AQ)
 #print axioms GameTheoryLib.MathlibExtras.exists_forall_le_dotProduct
 #print axioms GameTheoryLib.Market.eq_of_copies

@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AN | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AR | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10K | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4096,6 +4096,17 @@ This is the theorem of Debreu and Scarf from 8AI for markets with money. The pla
 **Example.** In the [market of 8AP](GameTheoryLib/Examples/Coalitional/OnePrice.lean) with one good, the first player gets between $4$ and $6$ in the core. With more and more copies, only $5$ is left.
 
 **Plan & Read.** [Implementation plan](plans/8AQ.md). `[Kann92]` §7.
+
+### 8AR The bargaining set with three players
+
+A game is 0-monotonic if no coalition loses when a player joins it and gets the own worth. For three players, this makes the bargaining set of the coalition of all players easy to compute.
+
+- [x] **[With a core](GameTheoryLib/Coalitional/ThreePlayers.lean).** If the core is not empty, then the bargaining set is the core (`bargainingSet_top_eq_core`).
+- [x] **[Without a core](GameTheoryLib/Coalitional/ThreePlayers.lean).** If the core is empty, then the bargaining set has only one element (`bargainingSet_top_eq_singleton`). There, all coalitions with two players could gain the same amount. This is also the nucleolus (`nucleolus_eq_singleton`).
+
+**Example.** In a [game with unequal pairs](GameTheoryLib/Examples/Coalitional/UnequalPairs.lean), the core is empty and the players get $2/3$, $5/3$ and $8/3$. A second game there is not 0-monotonic. It has an empty core and infinitely many elements in the bargaining set.
+
+**Plan & Read.** [Implementation plan](plans/8AR.md). `[MSZ20]` §20.3.
 
 ---
 

@@ -577,6 +577,15 @@ run_cmd do
 #print axioms GameTheoryLib.BeliefSpace.isConsistent_ofPrior
 #print axioms GameTheoryLib.BeliefSpace.believes_ofPrior
 
+-- Phase 5Q · Beliefs without a common prior
+#print axioms GameTheoryLib.BeliefSpace.isConsistent_iff_exists
+#print axioms GameTheoryLib.BeliefSpace.exists_isConsistent_iff
+#print axioms GameTheoryLib.BeliefSpace.exists_isConsistent_iff_isCommonBelief
+#print axioms GameTheoryLib.BeliefSpace.exists_isConsistent_iff_fin_two
+#print axioms GameTheoryLib.SubjectiveGame.isBayesianEquilibrium_rescaled_iff
+#print axioms GameTheoryLib.SubjectiveGame.exists_isBayesianEquilibrium
+#print axioms GameTheoryLib.SubjectiveGame.isNashEquilibrium_exAnteGame_iff
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff
@@ -1160,6 +1169,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SuspiciousReading.isEquilibrium_iff_eq
 #print axioms GameTheoryLib.Examples.TwoAnnouncements.posteriorMean_second
 #print axioms GameTheoryLib.Examples.SharedMistake.isCommonBelief_consistentStates_dry
+#print axioms GameTheoryLib.Examples.IncompatibleBeliefs.not_exists_isConsistent
+#print axioms GameTheoryLib.Examples.IncompatibleBeliefs.isBayesianEquilibrium_profile
 
 -- Headline worked examples · Repeated
 #print axioms GameTheoryLib.Examples.CournotCollusion.collusion_iff

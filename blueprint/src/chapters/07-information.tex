@@ -1065,3 +1065,121 @@ This section follows \leanmod{GameTheoryLib.Information.Knowledge.BeliefSpace} a
   In a state in the support of a consistent distribution, all players consider the true state possible. Each path from the dry state leads to rain or to snow, which are
   consistent.
 \end{proof}
+
+\section{Beliefs without a common prior}
+
+This section follows \leanmod{GameTheoryLib.Information.Knowledge.Betting} and
+\leanmod{GameTheoryLib.Information.Bayesian.Subjective}.
+
+\begin{proposition}[Averages of beliefs]
+  \label{prop:consistent-averages}
+  \lean{GameTheoryLib.BeliefSpace.iConvexComb_belief_belief, GameTheoryLib.BeliefSpace.isConsistent_iff_exists}
+  \leanok
+  \uses{def:consistent-prior}
+  A distribution is consistent if and only if, for every player, it is some average of the beliefs of this player. The weights can differ
+  between the players~\cite[Exercise~10.28]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Players do not expect to change their beliefs: the average of $\pi_i$ with respect to the law $\pi_i(\omega)$ is $\pi_i(\omega)$. So each average of
+  the beliefs of player $i$ is also its own average belief.
+\end{proof}
+
+\begin{theorem}[Bets and common priors]
+  \label{thm:bets}
+  \lean{GameTheoryLib.BeliefSpace.expectedGain, GameTheoryLib.BeliefSpace.IsConsistent.iConvexComb_expectedGain, GameTheoryLib.BeliefSpace.IsConsistent.exists_expectedGain_nonpos, GameTheoryLib.BeliefSpace.IsSubspace.exists_isConsistent_iff, GameTheoryLib.BeliefSpace.exists_isConsistent_iff, GameTheoryLib.BeliefSpace.exists_isConsistent_iff_isCommonBelief, GameTheoryLib.BeliefSpace.exists_isConsistent_iff_fin_two}
+  \leanok
+  \uses{def:consistent-prior, thm:common-belief}
+  Let there be finitely many states. A \emph{bet} consists of payments $x_i(\omega)$ to the players with $\sum_i x_i(\omega) = 0$ in all states.
+  \begin{enumerate}
+    \item There is a consistent distribution if and only if no bet gives every player a positive expected gain in all
+          states~\cite[Proposition~9.2]{AumannHeifetz2002}. The same holds on every belief subspace.
+    \item There is a consistent distribution on the states that can be reached from $\omega$ if and only if, for every bet, it is not common belief
+          at $\omega$ that all players expect to gain.
+    \item For two players, there is a consistent distribution if and only if no random variable has a positive expectation for the first player and
+          a negative one for the second player in all states~\cite[Exercise~10.28]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:consistent-averages}
+  Let $p$ be consistent. The average over $p$ of the expected gain of player $i$ is $\sum_\omega p(\omega)\, x_i(\omega)$. The sum over all players is zero, so not
+  all expected gains are positive. For the converse, let there be no such bet. By Farkas' lemma, there are multipliers
+  $\lambda_i(\omega) \ge 0$ with sum one, such that $\mu = \sum_\omega \lambda_i(\omega)\, \pi_i(\omega)$ is the same for all players. After a normalization, $\mu$ is
+  consistent. Part~(2) applies this to the states that can be reached, and part~(3) sets $x_2 = -x_1$.
+\end{proof}
+
+\begin{definition}[Games without a common prior]
+  \label{def:subjective-game}
+  \lean{GameTheoryLib.SubjectiveGame, GameTheoryLib.SubjectiveGame.beliefSpace, GameTheoryLib.SubjectiveGame.stateGame, GameTheoryLib.SubjectiveGame.Profile, GameTheoryLib.SubjectiveGame.statePayoff, GameTheoryLib.SubjectiveGame.interimPayoff, GameTheoryLib.SubjectiveGame.deviateAt, GameTheoryLib.SubjectiveGame.IsBayesianEquilibrium, GameTheoryLib.SubjectiveGame.exists_type_eq}
+  \leanok
+  \uses{def:belief-space, def:strategic-game, def:mixed-strategy, def:strategic-mixed-extension}
+  In each state $\omega \in Y$, player $i$ has a type $\tau_i(\omega)$. Every type has a belief about the state, and is sure of their
+  type~\cite[Definition~10.37]{MaschlerSolanZamir2020}. The available actions depend on the type, and the payoffs depend on the state and the actions. A profile
+  gives a mixture to every type. It is a \emph{Bayesian equilibrium} if no type gains from another action, given their own
+  belief~\cite[Definition~10.39]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[A common prior and rescaled payoffs]
+  \label{thm:rescaled-game}
+  \lean{GameTheoryLib.SubjectiveGame.rescaled, GameTheoryLib.SubjectiveGame.typeWeight_rescaled_pos, GameTheoryLib.SubjectiveGame.typeWeight_mul_interimPayoff_rescaled, GameTheoryLib.SubjectiveGame.isBayesianEquilibrium_rescaled_iff}
+  \leanok
+  \uses{def:subjective-game, def:bayesian-game}
+  Let $P$ be a distribution with $P(\omega) > 0$ for all states. Take $P$ as the common prior, and multiply the payoff of player $i$ in the state $\omega$ by
+  the ratio of the belief of their type to $P(\omega)$. If several states lead to the same types, then take the conditional average over these states. The new
+  game has the same Bayesian equilibria.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In the new game, the payoff that a type expects is the old one, divided by the probability of the type.
+\end{proof}
+
+\begin{theorem}[Existence without a common prior]
+  \label{thm:subjective-existence}
+  \lean{GameTheoryLib.SubjectiveGame.exists_isBayesianEquilibrium}
+  \leanok
+  \uses{def:subjective-game}
+  If there are finitely many players, states and actions, then there is a Bayesian equilibrium~\cite[Theorem~10.42]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:rescaled-game, thm:bayesian-existence}
+  Apply the existence theorem for a common prior to the rescaled game, with the uniform distribution on the states.
+\end{proof}
+
+\begin{theorem}[Different priors]
+  \label{thm:subjective-ex-ante}
+  \lean{GameTheoryLib.SubjectiveGame.interimPayoff_deviateAt, GameTheoryLib.SubjectiveGame.IsBayesianEquilibrium.interimPayoff_le, GameTheoryLib.SubjectiveGame.exAntePayoff, GameTheoryLib.SubjectiveGame.exAnteGame, GameTheoryLib.SubjectiveGame.exAntePayoff_of_isConsistent, GameTheoryLib.SubjectiveGame.isNashEquilibrium_exAnteGame_iff}
+  \leanok
+  \uses{def:subjective-game, def:consistent-prior, def:nash-eq}
+  Let every player $i$ have a prior $p_i$ that gives a positive probability to each of their types. Before the players learn their types, player $i$ expects the average of
+  the payoffs of their types. The Nash equilibria of this game are the Bayesian equilibria~\cite[Exercise~10.53]{MaschlerSolanZamir2020}. If all
+  priors are the same consistent distribution, then this payoff is the average of the payoffs in the states.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The payoff of a type is linear in their own mixture, so types do not gain from other mixtures~\cite[Theorem~10.40]{MaschlerSolanZamir2020}. If one type gains, then the
+  average increases, because the other types of this player are not affected.
+\end{proof}
+
+\begin{proposition}[Beliefs that do not fit together]
+  \label{prop:incompatible-beliefs}
+  \lean{GameTheoryLib.Examples.IncompatibleBeliefs.game, GameTheoryLib.Examples.IncompatibleBeliefs.bet_gain, GameTheoryLib.Examples.IncompatibleBeliefs.not_exists_isConsistent, GameTheoryLib.Examples.IncompatibleBeliefs.interimPayoff_profile, GameTheoryLib.Examples.IncompatibleBeliefs.interimPayoff_deviateAt_profile, GameTheoryLib.Examples.IncompatibleBeliefs.isBayesianEquilibrium_profile}
+  \leanok
+  \uses{def:subjective-game, def:consistent-prior}
+  Two players have two types each. The first player gives the first type of the other player the probability $3/7$ or $2/3$, depending on the own type. For the
+  second player, these probabilities are $1/2$ and $4/5$. There is no common prior. For the payoffs of~\cite[Example~10.41]{MaschlerSolanZamir2020}, there is a
+  Bayesian equilibrium in which all types mix. The types expect the payoffs $2/3$, $14/27$, $3/10$ and $8/25$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bets}
+  Let the second player pay the first one $9$, $-6$, $-10$ and $22$ in the four states. Both players always expect to gain from this. In the equilibrium, every type is
+  indifferent between the two actions.
+\end{proof}

@@ -306,3 +306,27 @@ example (h : ∀ ω, M.minimal ω = Set.univ) {p q : StdSimplex ℝ Y} (hp : M.I
   exact Set.univ_subset_iff.mp ((h ω).symm.trans_subset ((M.isLeast_minimal ω).2 ⟨hZ', hω⟩))
 
 end BeliefSpaces
+
+section SubjectiveBeliefs
+
+open Convexity BeliefSpace SubjectiveGame
+
+variable {N Y : Type*} [Fintype N]
+
+-- If knowledge comes from a common prior and partitions, then no bet always looks good to all.
+example [Nonempty N] (P : StdSimplex ℝ Y) (F : N → Setoid Y) (hP : ∀ ω, P.weights ω ≠ 0)
+    {x : N → Y → ℝ} (hx : ∀ ω, ∑ i, x i ω = 0) :
+    ¬ ∀ i ω, 0 < (ofPrior P F hP).expectedGain x i ω := fun h => by
+  obtain ⟨i, ω, -, hω⟩ := (isConsistent_ofPrior P F hP).exists_expectedGain_nonpos hx
+  exact hω.not_gt (h i ω)
+
+variable [DecidableEq N] {T : N → Type*} [∀ i, DecidableEq (T i)] (G : SubjectiveGame N Y T)
+
+-- With a consistent prior, the equilibria are those of the game with this common prior.
+example {q : StdSimplex ℝ Y} (hq : ∀ ω, q.weights ω ≠ 0) {σ : G.Profile} :
+    (G.exAnteGame fun _ => q).IsNashEquilibrium σ ↔ (G.rescaled q).IsBayesianEquilibrium σ := by
+  rw [isBayesianEquilibrium_rescaled_iff G hq]
+  exact G.isNashEquilibrium_exAnteGame_iff fun i τ =>
+    (G.exists_type_eq i τ).imp fun ω h => ⟨h, hq ω⟩
+
+end SubjectiveBeliefs

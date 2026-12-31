@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [10I](10I.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -108,6 +108,8 @@ total is $3/2$, as in the agreement. So the punishment ends, and this user gains
 
 **Repair.** A user has the power of the agreement only if the total was the right one in all earlier rounds. Then (7.26) is enough
 (`PowerControl.isSubgamePerfect_grimPlan_of_le`). The exact condition is weaker (`PowerControl.isSubgamePerfect_grimPlan_iff`).
+Theorem 186 has the same formula for the plan in (7.33). With the same repair, its condition (7.32) is enough
+(`PowerControl.isSubgamePerfectWith_grimPlan_of_le`).
 
 ## Random access
 

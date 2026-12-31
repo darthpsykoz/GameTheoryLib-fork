@@ -1894,6 +1894,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerControl.exists_isSubgamePerfect_grimPlan
 #print axioms GameTheoryLib.Examples.PowerControl.grim_but_not_forgetful
 
+-- Phase 10J · Power control with changing channels
+#print axioms GameTheoryLib.RepeatedGame.isSubgamePerfectWith_of_isGrim
+#print axioms GameTheoryLib.RepeatedGame.forall_isSubgamePerfectWith_iff
+#print axioms GameTheoryLib.Examples.PowerControl.forall_isSubgamePerfectWith_grimPlan_iff
+#print axioms GameTheoryLib.Examples.PowerControl.isSubgamePerfectWith_grimPlan_of_le
+#print axioms GameTheoryLib.Examples.PowerControl.strong_channels
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

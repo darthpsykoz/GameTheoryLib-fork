@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B, 9E–9I | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -3685,6 +3685,24 @@ probability. The users only see the total power at the receiver.
 user can end the punishment too early.
 
 **Plan & Read.** [Implementation plan](plans/10I.md). `[LT11]` §7.6.1 with the [errata](plans/LT11-errata.md#repeated-power-control).
+
+### 10J Power control with changing channels
+
+In 10I, the channels never change. Here they can change from round to round. A user with a good channel wins more in this round. So the users play the same
+game, but for different stakes.
+
+- [x] **[Changing stakes](GameTheoryLib/Repeated/Discounted/ChangingStakes.lean).** All players keep an agreement until somebody deviates. Then they play a
+  Nash equilibrium of one round for all time. The worst case is a deviation at the highest stakes, followed by a punishment at the lowest stakes. The
+  agreement is stable for all stakes between two limits if and only if it is stable in this case
+  (`RepeatedGame.forall_isSubgamePerfectWith_iff`).
+- [x] **[Channels](GameTheoryLib/Examples/Repeated/PowerFading.lean).** This gives the exact condition for power control
+  (`PowerControl.forall_isSubgamePerfectWith_grimPlan_iff`). The condition of the book is stronger than necessary
+  (`PowerControl.isSubgamePerfectWith_grimPlan_of_le`).
+
+**Example.** Two users stop after each round with the probability $1/10$. They keep the agreement if the gains change by the factor $10$, but not always
+for the factor $15$ (`PowerControl.strong_channels`). The condition of the book already fails for the factor $2$.
+
+**Plan & Read.** [Implementation plan](plans/10J.md). `[LT11]` §7.6.2 with the [errata](plans/LT11-errata.md#repeated-power-control).
 
 ---
 

@@ -712,6 +712,17 @@ example [Finite N] (S : StrategicGame N ℝ) {a p : S.Profile}
   obtain ⟨δ, hδ, h⟩ := RepeatedGame.friedman S hb hp hg
   exact ⟨⟨S, δ, hδ.1, hδ.2⟩, rfl, _, h δ hδ.1 hδ.2 le_rfl⟩
 
+-- If all stakes are equal, then a grim plan needs the condition of Nash reversion.
+example {A : G.Automaton Bool} (hA : A.IsGrim a p) (hb : ∀ j, G.BoundedPayoff j)
+    (hp : G.stage.IsNashEquilibrium p) (hg : ∀ j, G.stage.payoff p j ≤ G.stage.payoff a j)
+    (h : ∀ j (x : G.stage.strategy j),
+      (1 - G.discount) * (G.stage.payoff (Function.update a j x) j - G.stage.payoff a j) ≤
+        G.discount * (G.stage.payoff a j - G.stage.payoff p j)) :
+    G.IsSubgamePerfect (A.profile true) :=
+  RepeatedGame.isSubgamePerfectWith_one.1 (RepeatedGame.isSubgamePerfectWith_of_isGrim
+    (m := fun _ => 1) (M := fun _ => 1) hA hb hp hg (fun _ => zero_le_one)
+    (fun _ _ => ⟨le_rfl, le_rfl⟩) (by simpa using h))
+
 section PenalCodes
 
 open RepeatedGame

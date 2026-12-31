@@ -533,6 +533,19 @@ example : ∃ δ₀ < 1, ∀ δ, δ₀ ≤ δ → ∀ (h₀ : 0 ≤ δ) (h₁ : 
 
 end PowerCooperation
 
+section PowerFading
+
+open GameTheoryLib.Examples.PowerControl
+
+-- The channel of each user is good in even rounds and bad in odd rounds.
+example (h₀ : (0 : ℝ) ≤ 9 / 10) (h₁ : (9 / 10 : ℝ) < 1) :
+    (repeatedPowerGame (fun _ : Fin 2 => 1) 1 (fun _ => 1) quarterRate h₀ h₁).IsSubgamePerfectWith
+      (fun t _ => if Even t then 10 else 1)
+      ((grimPlan (fun _ => 1) 1 (fun _ => 1) quarterRate h₀ h₁ (1 / 4) (1 / 5)).profile true) :=
+  (strong_channels h₀ h₁).1 _ fun t _ => by split_ifs <;> norm_num
+
+end PowerFading
+
 section PrisonersDilemma
 
 open RepeatedPrisonersDilemma

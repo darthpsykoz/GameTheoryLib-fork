@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AU | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AL | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3940,6 +3940,20 @@ In 8AI and 8AJ, there are finitely many players, and market prices only exist in
 **Example.** [Many traders](GameTheoryLib/Examples/Coalitional/ManyTraders.lean) of the two kinds from the example in 8AI: one half owns $(3, 1)$, and the other half owns $(1, 3)$. Two traders have several stable allocations. Now only one is left, up to a set of measure zero: everybody gets $(2, 2)$.
 
 **Plan & Read.** [Implementation plan](plans/8AK.md). `[And92]` §6.
+
+### 8AL Large games almost have a core
+
+The core of a game can be empty. In a large game, this matters less. There are finitely many types of players, and the worth of a group only depends on the number of players of each type.
+
+- [x] **[The weak approximate core](GameTheoryLib/Coalitional/WeakEpsilonCore.lean).** In the weak $ε$-core, each coalition gets at least its worth minus $ε$ for each member. It is not empty if and only if the stable worth of 8M is at most $n ε$ larger than the worth of all $n$ players (`CoalitionalGame.weakEpsilonCore_nonempty_iff`).
+- [x] **[Payoffs for the types](GameTheoryLib/Coalitional/Technology.lean).** Let two groups together be worth at least as much as both alone, and let the worth for each player be bounded. Then there are payoffs for the types such that no group is worth more than its payoffs. All types together
+  get the limit of the worth of $k$ players of each type, divided by $k$ (`Technology.exists_prices`).
+- [x] **[Wooders' theorem](GameTheoryLib/Coalitional/Technology.lean).** For each $ε > 0$, the weak $ε$-core is not empty if there are enough players of each type. Players of the same type can get the same, and nobody gets less than the own worth (`Technology.exists_mem_weakEpsilonCore`).
+- [x] **[Large markets](GameTheoryLib/Coalitional/LargeMarket.lean).** This applies to markets with money and any utilities that are at most as large as a linear function plus a constant. The utilities do not need to be concave, so goods may be indivisible (`LargeMarket.exists_mem_weakEpsilonCore`).
+
+**Example.** [The odd player](GameTheoryLib/Examples/Coalitional/OddPlayer.lean): players work in pairs. For an odd number $k ≥ 3$ of players, the core is empty. The weak $ε$-core is not empty if and only if $ε ≥ 1/(2k)$.
+
+**Plan & Read.** [Implementation plan](plans/8AL.md). `[Kann92]` §8.
 
 ---
 

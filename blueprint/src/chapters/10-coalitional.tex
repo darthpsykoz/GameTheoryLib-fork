@@ -39,7 +39,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
-Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}.
+Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, and \leanmod{GameTheoryLib.Coalitional.LargeMarket}.
 
 \section{Imputations and the core}
 
@@ -3475,4 +3475,97 @@ Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanm
   \leanok
   \uses{thm:aumann-core}
   By Theorem~\ref{thm:aumann-core}, a stable allocation has prices $p, q > 0$. A trader whose goods are worth $m$ then demands $\frac{m q}{p (p + q)}$ units of the first good and $\frac{m p}{q (p + q)}$ units of the second one. On average, $m = 2 (p + q)$. So the mean demand for the first good is $2 q / p$. There are two units, so $p = q$. Then $m = 4 p$ for all traders, and everybody demands $(2, 2)$. For the other direction, take equal prices. Each bundle that is better than $(2, 2)$ has more than four units.
+\end{proof}
+
+\section{Large games almost have a core}
+
+\begin{definition}[Weak approximate core]
+  \label{def:weak-epsilon-core}
+  \lean{GameTheoryLib.CoalitionalGame.weakEpsilonCore, GameTheoryLib.CoalitionalGame.weakEpsilonCore_zero, GameTheoryLib.CoalitionalGame.weakEpsilonCore_mono, GameTheoryLib.CoalitionalGame.epsilonCore_subset_weakEpsilonCore, GameTheoryLib.CoalitionalGame.weakEpsilonCore_subset_epsilonCore}
+  \leanok
+  \uses{def:least-core}
+  The \emph{weak $\varepsilon$-core} of a game $v$ with $n$ players is the set of all $x$ with $x(N) = v(N)$ and $x(S) \ge v(S) - |S| \varepsilon$ for each coalition $S$. For $\varepsilon = 0$, this is the core, and it grows with $\varepsilon$. For $\varepsilon \ge 0$, it contains the $\varepsilon$-core, and it is a part of the $n \varepsilon$-core~\cite[(8.2), (8.3)]{Kannai1992}.
+\end{definition}
+
+\begin{proposition}
+  \label{prop:weak-epsilon-core-nonempty}
+  \lean{GameTheoryLib.CoalitionalGame.weakEpsilonCore_nonempty_iff}
+  \leanok
+  \uses{def:weak-epsilon-core, def:balanced-cover}
+  Let there be at least one player. Then the weak $\varepsilon$-core is not empty if and only if the stable worth is at most $v(N) + n \varepsilon$~\cite[Remark~8.1]{Kannai1992}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-worth}
+  By Theorem~\ref{thm:stable-worth}, the stable worth is the smallest total payoff with which each coalition gets at least its worth. For $x$ in the weak $\varepsilon$-core, the payoffs $x_i + \varepsilon$ have this property. Conversely, take the best such payoffs, and let each player pay the same part of what is missing.
+\end{proof}
+
+\begin{definition}[Technologies]
+  \label{def:technology}
+  \lean{GameTheoryLib.Technology.IsSuperadditive, GameTheoryLib.Technology.IsBoundedPerCapita, GameTheoryLib.Technology.replica, GameTheoryLib.Technology.worth_replica_univ, GameTheoryLib.Technology.limitWorth, GameTheoryLib.Technology}
+  \leanok
+  \uses{def:coalitional-game}
+  Let $K$ be a finite set of types. A \emph{technology} is a function $v$ on $\mathbb{N}^K$ with $v(0) = 0$. Here, $v(s)$ is the worth of a group with $s_t$ players of each type $t$. It is \emph{superadditive} if $v(s) + v(s') \le v(s + s')$ for all $s, s'$. The worth for each player is \emph{bounded} if $v(k, \dots, k) \le C k$ for some $C$ and all $k$. The \emph{$k$-th replica game} has $k$ players of each type. The \emph{limit worth} is $L = \sup_{k \ge 1} v(k, \dots, k) / k$~\cite[\S 8]{Kannai1992}.
+\end{definition}
+
+\begin{theorem}[Payoffs for the types]
+  \label{thm:technology-prices}
+  \lean{GameTheoryLib.Technology.exists_prices, GameTheoryLib.Technology.tendsto_worth_div}
+  \leanok
+  \uses{def:technology}
+  Let $v$ be a superadditive technology with a bounded worth for each player. Then $v(k, \dots, k) / k \to L$. If there is at least one type, then there is a vector $p \in \mathbb{R}^K$ with $\sum_t p_t = L$ and $v(s) \le \sum_t s_t p_t$ for all $s \in \mathbb{N}^K$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:orthant-separation}
+  The limit is Fekete's lemma. For the payoffs, let $e_t$ be a group with one player of type $t$, and let $u(s) = v(s) - \sum_t s_t v(e_t)$. This function is superadditive and not negative, so it is monotone. Let $G = L - \sum_t v(e_t)$. Then $0 \le u(k, \dots, k) \le k G$.
+
+  Let $X$ be the set of all vectors $(G s_t - u(s))_t$ with $s \in \mathbb{N}^K$. We show that each point in its convex hull has a nonnegative coordinate. Let $w_i \ge 0$ be weights of groups $s^i$, let $q = \sum_i w_i s^i$, and let $q_t$ be the largest coordinate. For $m \in \mathbb{N}$, take $\lfloor m w_i \rfloor$ copies of each group $s^i$. They have at most $\lfloor m q_t \rfloor$ players of each type. So
+  \[ \sum_i (m w_i - 1) u(s^i) \le \sum_i \lfloor m w_i \rfloor u(s^i) \le m q_t G . \]
+  Divide by $m$, and let $m \to \infty$. This gives $\sum_i w_i u(s^i) \le G q_t$.
+
+  By Lemma~\ref{lem:orthant-separation}, there are shares $r \ge 0$ with sum one and $u(s) \le G \sum_t r_t s_t$ for all $s$. Take $p_t = v(e_t) + G r_t$.
+\end{proof}
+
+\begin{theorem}[Wooders]
+  \label{thm:wooders}
+  \lean{GameTheoryLib.Technology.exists_mem_weakEpsilonCore}
+  \leanok
+  \uses{def:technology, def:weak-epsilon-core}
+  Let $v$ be a superadditive technology with a bounded worth for each player and at least one type. Then there is a vector $p$ with $\sum_t p_t = L$ and the following property. For each $\varepsilon > 0$ and all large $k$, there is $x \in \mathbb{R}^K$ with $p_t - \varepsilon \le x_t \le p_t$ and $x_t \ge v(e_t)$ for all $t$, such that the payoffs $x_t$ for all players of type $t$ are in the weak $\varepsilon$-core of the $k$-th replica game~\cite[Theorem~8.3]{Kannai1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:technology-prices}
+  Take $p_t = v(e_t) + G r_t$ as in the proof of Theorem~\ref{thm:technology-prices}, and $x_t = v(e_t) + a_k r_t$ with $a_k = v(k, \dots, k) / k - \sum_t v(e_t)$. Then $0 \le a_k \le G$ and $a_k \to G$. So $x_t \ge p_t - \varepsilon$ for all large $k$, and a coalition $S$ gets at least $v(S) - |S| \varepsilon$. All players together get $k \sum_t x_t = v(k, \dots, k)$.
+\end{proof}
+
+\begin{theorem}[Large markets]
+  \label{thm:large-markets}
+  \lean{GameTheoryLib.LargeMarket, GameTheoryLib.LargeMarket.groupWorth, GameTheoryLib.LargeMarket.technology, GameTheoryLib.LargeMarket.worth_replica, GameTheoryLib.LargeMarket.isSuperadditive_technology, GameTheoryLib.LargeMarket.isBoundedPerCapita_technology, GameTheoryLib.LargeMarket.exists_mem_weakEpsilonCore}
+  \leanok
+  \uses{def:technology, def:weak-epsilon-core}
+  There are finitely many goods and types, and at least one type. A player of type $t$ owns $\omega_t \ge 0$ and has the utility $U_t(x)$ for the bundle $x \ge 0$, in units of money. The worth of a group is the supremum of its total utility after an exchange of goods. Let $U_t(x) \le a \cdot x + b$ for some $a$, $b$ and all $t$ and $x \ge 0$. Then for each $\varepsilon > 0$ and all large $k$, the game with $k$ players of each type has an element of the weak $\varepsilon$-core that treats players of the same type equally. Each player gets at least the own worth. For players with the same utility, this is a theorem of Shapley and Shubik~\cite[Theorem~8.1]{Kannai1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:wooders}
+  The worth of a group only depends on the number of players of each type. Two groups together can keep their own exchanges, so the technology is superadditive. A group with the types $t_1, \dots, t_n$ is worth at most $\sum_i (a \cdot \omega_{t_i} + b)$, so the worth for each player is bounded. Now use Theorem~\ref{thm:wooders}.
+\end{proof}
+
+\begin{proposition}[The odd player]
+  \label{prop:odd-player}
+  \lean{GameTheoryLib.Examples.OddPlayer.pairs, GameTheoryLib.Examples.OddPlayer.weakEpsilonCore_nonempty_iff, GameTheoryLib.Examples.OddPlayer.core_eq_empty, GameTheoryLib.Examples.OddPlayer.limitWorth_eq}
+  \leanok
+  \uses{def:technology, def:weak-epsilon-core}
+  All players are of the same type, and $s$ players are worth $\lfloor s / 2 \rfloor$. Let $k \ge 3$ be odd. Then the core of the game with $k$ players is empty, and the weak $\varepsilon$-core is not empty if and only if $\varepsilon \ge \frac{1}{2 k}$. The limit worth is $\frac12$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Without player $i$, the others are worth as much as all players together. So $x_i \le (k - 1) \varepsilon$ for all $i$. The sum over $i$ gives $\frac{k - 1}{2} \le k (k - 1) \varepsilon$. For the converse, let everybody get $\frac{k - 1}{2 k} = \frac12 - \frac{1}{2 k}$.
 \end{proof}

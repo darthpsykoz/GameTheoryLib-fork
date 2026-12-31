@@ -615,6 +615,9 @@ GameTheoryLib/
 │   ├── HartMasColell.lean                Hart–Mas-Colell potential of a coalition
 │   ├── Kohlberg.lean                     the prenucleolus by balanced collections, null players
 │   ├── LeastCore.lean                    ε-cores, the least core & the nucleolus
+│   ├── WeakEpsilonCore.lean              coalitions with a cost for each member (Phase 8AL)
+│   ├── Technology.lean                   large games almost have a core: Wooders' theorem (Phase 8AL)
+│   ├── LargeMarket.lean                  large markets with any utilities (Phase 8AL)
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
 │   ├── Market.lean                       games of markets are totally balanced, and conversely
 │   ├── NTU.lean                          games without transferable utility & Scarf's theorem
@@ -1044,6 +1047,8 @@ Active module flow:
   MathlibExtras/{DivisibleMeasure, OrthantSeparation} + Coalitional/PriceGap ──► Coalitional/ContinuumEconomy
   Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
   Coalitional/Nucleolus ──► Coalitional/LeastCore
+  Coalitional/{BalancedCover, LeastCore} ──► Coalitional/WeakEpsilonCore
+  MathlibExtras/OrthantSeparation + Coalitional/WeakEpsilonCore ──► Coalitional/Technology ──► Coalitional/LargeMarket
   Coalitional/Core ──► Coalitional/SpanningTree
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   Coalitional/Bargaining/KalaiSmorodinsky ──► Coalitional/Bargaining/Proportional

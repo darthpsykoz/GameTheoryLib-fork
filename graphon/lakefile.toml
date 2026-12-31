@@ -1,0 +1,35 @@
+name = "GraphonGames"
+defaultTargets = ["GraphonGames"]
+
+[[require]]
+name = "GameTheoryLib"
+path = ".."
+
+[[require]]
+name = "Graphon"
+git = "https://github.com/cameronfreer/graphon"
+rev = "9f7be59fa754d260a544b4cfd83d6a5b94f7552e"
+
+# The graphon library asks for older versions of the next two packages. The versions here win.
+[[require]]
+name = "LeanArchitect"
+git = "https://github.com/hanwenzhu/LeanArchitect.git"
+rev = "v4.36.0-rc2"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "GraphonGames"
+moreLeanArgs = ["-EhasSorry"]
+globs = ["GraphonGames.+"]
+allowNonModules = true
+
+[lean_lib.leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+maxSynthPendingDepth = 3

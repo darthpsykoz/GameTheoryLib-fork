@@ -915,6 +915,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PricesWithSearch.isEquilibrium_equalSellers_iff
 #print axioms GameTheoryLib.Examples.PricesWithSearch.isEquilibrium_twoCosts
 
+-- Phase 5AQ · Buyers who compare prices
+#print axioms GameTheoryLib.Search.isPriceEquilibrium_one_iff
+#print axioms GameTheoryLib.Search.isPriceEquilibrium_zero_iff
+#print axioms GameTheoryLib.Search.isPriceEquilibrium_iff
+#print axioms GameTheoryLib.Search.priceLaw_singleton
+#print axioms GameTheoryLib.Search.expectedLowest_sub_antitone
+#print axioms GameTheoryLib.Search.isBestSampleSize_zero_and_one_iff
+#print axioms GameTheoryLib.Search.isSampleEquilibrium_monopoly
+#print axioms GameTheoryLib.Search.IsSampleEquilibrium.share_pos
+#print axioms GameTheoryLib.Search.isSampleEquilibrium_iff
+#print axioms GameTheoryLib.Search.exists_two_isSampleEquilibrium
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

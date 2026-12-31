@@ -32,4 +32,6 @@ The buyers use the reservation rule for the utilities at the prices of the selle
    $x$, so the gains do not change, and $x$ is still the reservation value. The source does this for a demand with constant elasticity. We only need that the profit rises up to the monopoly price.
 3. **The prices are different** if the monopoly prices are different: some sellers have a monopoly price below $`p_s`$, and these prices do not change.
 
-Not covered: search with a chosen intensity, advertising (Butters), buyers who see several prices at once (Burdett and Judd), and the decision of buyers to start the search.
+For buyers who see several prices at once, see [5AQ](5AQ.md).
+
+Not covered: search with a chosen intensity, advertising (Butters), and the decision of buyers to start the search.

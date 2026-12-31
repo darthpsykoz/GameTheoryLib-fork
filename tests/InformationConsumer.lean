@@ -558,4 +558,17 @@ example {T : Type*} [MeasurableSpace T] {G : Measure T} [IsProbabilityMeasure G]
     linarith
   · linarith [lt_of_le_of_ne (Set.mem_Iic.1 hp) hne]
 
+-- If half of the buyers see two prices, then one third of the highest price is the lowest price.
+example {μ : Measure ℝ} [IsProbabilityMeasure μ] (h : IsPriceEquilibrium μ 0 1 (1 / 2)) :
+    μ.real (Set.Ioi (1 / 3)) = 1 := by
+  rw [(isPriceEquilibrium_iff one_pos (by norm_num) (by norm_num)).1 h,
+    priceLaw_real_Ioi (by norm_num) (by norm_num) (by norm_num)]
+  norm_num
+
+-- This is an equilibrium for the buyers if a second price costs about a tenth of the highest price.
+example : IsSampleEquilibrium (priceLaw 0 1 (1 / 2)) 0 1 (Real.log 3 - 1) (1 / 2) := by
+  refine (isSampleEquilibrium_iff one_pos (by norm_num) (by norm_num)).2 ⟨rfl, ?_⟩
+  norm_num [spreadGain]
+  ring
+
 end Search

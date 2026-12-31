@@ -25,7 +25,7 @@ The time in Proposition 152 is too short for many players.
 | [Costs of a change](#costs-of-a-change) | Theorem 155, §5.5 | Assumption missing, counterexample and repair proved |
 | [Learning to share](#learning-to-share) | Theorem 156 and Example 157, §5.6.2 | Assumption missing and end false in general; counterexamples and repair proved |
 | [Cross learning](#cross-learning) | §6.4.2, after equation (6.10) | False for payoffs between zero and one, the opposite proved |
-| [The time with mistakes](#the-time-with-mistakes) | Proposition 152 and Example 153, §5.4 | False in general, two counterexamples and a repair proved |
+| [The time with mistakes](#the-time-with-mistakes) | Proposition 152, used in Example 153, §5.4 | False in general for the distance to the stationary law, two counterexamples and a repair proved |
 | [The share of the experiments](#the-share-of-the-experiments) | Theorem 161, §6.3 | Too strong, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
@@ -245,7 +245,8 @@ And $1/\lambda$ is of the order $K$ here, so it also multiplies $\log(1/\eta)$. 
 $0$ and $4$, and the noise is at most $1/4$. In the long run, more than half of the players hunt the stag with a probability of at least $3/4$. But if all start with hares,
 then this probability is at most $1/4$ during the first $e^K/4$ steps (`exponential_time`). The payoff only depends on the own action and on the share of the players for each
 action, as in the book. The start is an equilibrium, but it does not have the highest potential. The payoffs are not those of a congestion game with increasing costs, as in
-Example 153. But the proof of Proposition 152 does not use such an assumption.
+Example 153. But the proof of Proposition 152 does not use such an assumption. So the two examples do not contradict Example 153 as it is stated, but they show that it does not
+follow from the proof of Proposition 152.
 
 **Repair.** If the noise is large compared with the influence of the other players, then the order is $K\log(K/\eta)$, where $\eta$ is the error
 (`HasInfluence.abs_sum_logitLaw_sub_le` in [LogitTime.lean](../GameTheoryLib/NormalForm/Potential/LogitTime.lean)).

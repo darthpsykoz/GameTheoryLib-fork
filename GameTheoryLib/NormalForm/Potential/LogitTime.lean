@@ -30,6 +30,9 @@ How many steps does it take until the start is forgotten?
   profile `τ` has a probability of at most `exp ((Φ τ - Φ σ) / η)`
   (`IsExactPotential.logitLaw_single_le`). So a passage through profiles with a low potential takes
   a long time (`IsExactPotential.sum_logitLaw_single_le`).
+* **Never faster.** In each game, a player who was not drawn still uses the first action
+  (`le_sum_logitLaw_single`). So `K` players need at least about `K * log (1 / ε)` steps until
+  only a share of `ε` still uses the first action.
 
 ## References
 
@@ -293,6 +296,43 @@ theorem IsExactPotential.abs_sum_logitLaw_sub_gibbs_le {Φ : G.Profile → ℝ}
     |∑ σ ∈ s, (G.logitLaw η m p n).weights σ - ∑ σ ∈ s, (gibbs η Φ).weights σ| ≤ ε := by
   have h := hL.abs_sum_logitLaw_sub_le hη hc hc₁ hm hε hn p (gibbs η Φ) s
   rwa [logitLaw_eq_self (hΦ.gibbs_iConvexComb_logitStep η m)] at h
+
+/-- **A player who is not drawn does not change.** After `n` steps, player `i` still uses the first
+action with a probability of at least `(1 - m i) ^ n`. This holds for each finite game and each
+noise. -/
+theorem le_sum_logitLaw_single (η : ℝ) (m : StdSimplex ℝ N) (σ₀ : G.Profile) (i : N) (n : ℕ)
+    [DecidableEq (G.strategy i)] : (1 - m.weights i) ^ n ≤
+      ∑ σ with σ i = σ₀ i, (G.logitLaw η m (StdSimplex.single σ₀) n).weights σ := by
+  classical
+  let f (σ : G.Profile) : ℝ := if σ i = σ₀ i then 1 else 0
+  have hf (σ : G.Profile) : 0 ≤ f σ := by simp only [f]; split_ifs <;> norm_num
+  have hm : m.weights i ≤ 1 := m.weights_apply_le_one i
+  have hstep (σ : G.Profile) : (1 - m.weights i) * f σ ≤ (G.logitStep η m σ).iConvexComb f := by
+    rw [iConvexComb_logitStep, iConvexComb_eq_univ_sum,
+      ← Finset.sum_erase_add _ _ (Finset.mem_univ i)]
+    have h₁ : ∑ j ∈ Finset.univ.erase i, m.weights j *
+        ((gibbs η fun a => G.payoff (deviate σ j a) j).iConvexComb fun a => f (deviate σ j a)) =
+          (1 - m.weights i) * f σ := by
+      rw [← m.total_of_fintype, ← Finset.sum_erase_add _ _ (Finset.mem_univ i),
+        add_sub_cancel_right, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun j hj => ?_
+      simp only [f, deviate_of_ne σ _ (Finset.ne_of_mem_erase hj).symm, iConvexComb_const]
+    rw [h₁]
+    refine le_add_of_nonneg_right (mul_nonneg (m.weights_nonneg i) ?_)
+    rw [iConvexComb_eq_univ_sum]
+    exact Finset.sum_nonneg fun a _ => mul_nonneg ((gibbs η _).weights_nonneg a) (hf _)
+  have key : (1 - m.weights i) ^ n ≤
+      (G.logitLaw η m (StdSimplex.single σ₀) n).iConvexComb f := by
+    induction n with
+    | zero => simp [f]
+    | succ n ih =>
+      rw [logitLaw_succ, ← iConvexComb_assoc, pow_succ']
+      refine (mul_le_mul_of_nonneg_left ih (sub_nonneg.2 hm)).trans ?_
+      rw [← iConvexComb_const_mul]
+      exact iConvexComb_mono fun σ _ => hstep σ
+  refine key.trans (le_of_eq ?_)
+  rw [iConvexComb_eq_univ_sum, Finset.sum_filter]
+  simp [f]
 
 private theorem single_le_gibbs (Φ : G.Profile → ℝ) (σ τ : G.Profile) :
     (StdSimplex.single σ : StdSimplex ℝ G.Profile).weights τ ≤

@@ -886,6 +886,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerSteps.isCorrelatedEquilibrium_iff
 #print axioms GameTheoryLib.Examples.PowerSteps.ae_tendsto_empiricalPlay
 
+-- Phase 5AO · The replicator dynamics and rationalizable actions
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_weights_zero_of_dominated
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_weights_zero_of_notMem
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_of_correlatedRationalizable_subset
+#print axioms GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_tendsto_replicator
+#print axioms GameTheoryLib.StrategicGame.IsSupermodular.tendsto_replicator
+#print axioms GameTheoryLib.Examples.PowerSteps.tendsto_replicator
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff
@@ -1673,6 +1681,12 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SharedChannels.abs_sum_logitLaw_sub_gibbs_le
 #print axioms GameTheoryLib.Examples.CoinsOneByOne.exists_le_sum_logitLaw_sub
 #print axioms GameTheoryLib.Examples.LargeHunt.exponential_time
+
+-- Phase 2AU · Leaving an expensive channel
+#print axioms GameTheoryLib.StrategicGame.le_sum_logitLaw_single
+#print axioms GameTheoryLib.Examples.ExpensiveChannel.potential_lt
+#print axioms GameTheoryLib.Examples.ExpensiveChannel.le_average_share
+#print axioms GameTheoryLib.Examples.ExpensiveChannel.le_of_average_share_le
 
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares

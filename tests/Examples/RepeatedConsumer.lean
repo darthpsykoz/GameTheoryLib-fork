@@ -600,6 +600,13 @@ example : ∃ σ : ∀ i, game.PlayStrategy i, ∀ᵐ x ∂game.playLaw σ,
   choose σ hσ using h
   exact ⟨σ, ae_tendsto_empiricalPlay hσ⟩
 
+-- The replicator dynamics have a path from each start, and it leads to the power `4`.
+example (x : game.mixedExtension.Profile) (hx : ∀ i b, 0 < (x i).weights b) :
+    ∃ y, IsReplicatorPath game y ∧ y 0 = x ∧ Filter.Tendsto y Filter.atTop
+      (nhds (fun i => .single (middle i) : game.mixedExtension.Profile)) := by
+  obtain ⟨y, hy, rfl⟩ := exists_isReplicatorPath (G := game) x
+  exact ⟨y, hy, rfl, tendsto_replicator hy hx⟩
+
 end PowerSteps
 
 section PrisonersDilemma

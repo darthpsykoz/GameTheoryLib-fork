@@ -984,6 +984,16 @@ example {G : StrategicGame (Fin 3) ℝ} [∀ i, Finite (G.strategy i)]
     G.IsApproxCCE (G.averagePlay y T) (Real.log 2 / T) := by
   simpa using hy.isApproxCCE_averagePlay hT one_half_pos fun i c => (h₀ i c).ge
 
+-- If the action `b` is worse than `c`, but only against rationalizable actions of the others, then
+-- it also disappears.
+example [∀ i, Finite (G.strategy i)] {y : ℝ → G.mixedExtension.Profile} (hy : G.IsReplicatorPath y)
+    (h₀ : ∀ i c, 0 < (y 0 i).weights c) {i : N} {b c : G.strategy i}
+    (h : ∀ a : G.Profile, (∀ j, a j ∈ G.correlatedRationalizable j) →
+      G.payoff (deviate a i b) i < G.payoff (deviate a i c) i) :
+    Filter.Tendsto (fun t => (y t i).weights b) Filter.atTop (nhds 0) :=
+  hy.tendsto_weights_zero_of_dominated (h₀ i) (p := .single c)
+    (fun _ _ => hy.tendsto_weights_zero_of_notMem h₀) (by simpa only [iConvexComb_single] using h)
+
 end Replicator
 
 section Satisfaction

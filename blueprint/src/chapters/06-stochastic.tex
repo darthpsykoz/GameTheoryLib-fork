@@ -3932,6 +3932,41 @@ Throughout this section, each player's stage payoffs are bounded.
   The growth rate $u_i(c, y_{-i}) - u_i(y)$ is bounded. This gives the second part. If the limit $z$ satisfies $u_i(c, z_{-i}) > u_i(z)$, then $y_i(c)$ grows exponentially from some time on, but it is at most $1$. For the last part, the ratio $y_i(b) / y_i(c)$ shrinks exponentially.
 \end{proof}
 
+\begin{theorem}[Only rationalizable actions remain]
+  \label{thm:replicator-rationalizable}
+  \lean{GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_weights_zero_of_dominated, GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_weights_zero_of_notMem, GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_of_correlatedRationalizable_subset, GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_tendsto_replicator, GameTheoryLib.StrategicGame.IsSupermodular.tendsto_replicator}
+  \leanok
+  \uses{thm:multi-replicator, def:rationalizable, def:dominance-solvable, def:supermodular, def:nash-eq}
+  Let a path of the replicator dynamics of a finite game use all actions at the start.
+  \begin{enumerate}
+    \item Let $D_j$ be sets of actions such that the probability of each action outside of $D_j$ goes to zero. If a mixed strategy of player $i$ is strictly better than the action $a$ against all profiles in $D$, then the probability of $a$ goes to zero.
+    \item The probability of each action that is not rationalizable by correlated beliefs goes to zero.
+    \item If each player has only one action that is rationalizable by correlated beliefs, then the path converges to the profile of these actions.
+    \item If only one profile survives the iterated elimination of strictly dominated actions, then the path converges to it, and it is an equilibrium.
+    \item If the game is supermodular with only one pure equilibrium, then the path converges to it.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:rationalizable, thm:supermodular-rationalizable, thm:multi-replicator-limits, thm:dominance-unique-nash}
+  For the first part, let $p$ be the mixed strategy and let $H$ be its relative entropy with respect to the strategy at the time $t$. From some time on, the payoff of $p$ is higher than the payoff of $a$ by at least a fixed positive number. The probability of $a$ times $e^H$ has the difference of these payoffs as its growth rate, so it goes to zero, and $H \ge 0$. For the second part, let $D_j$ be the actions that do not disappear. By the first part, no mixed strategy is strictly better than such an action against all profiles in $D$. So the action is a best reply to a belief on $D$, and all actions in $D$ are rationalizable.
+\end{proof}
+
+\begin{proposition}[The replicator dynamics of two links]
+  \label{prop:power-steps-replicator}
+  \lean{GameTheoryLib.Examples.PowerSteps.tendsto_replicator}
+  \leanok
+  \uses{prop:power-steps, thm:multi-replicator}
+  In the game of Proposition~\ref{prop:power-steps}, each path of the replicator dynamics that uses all powers at the start converges to the power $4$ for both links.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:replicator-rationalizable, prop:power-steps-regret}
+  By Proposition~\ref{prop:power-steps-regret}, no other power is rationalizable.
+\end{proof}
+
 \begin{theorem}[Replicator dynamics with opposite interests]
   \label{thm:multi-replicator-zero-sum}
   \lean{GameTheoryLib.StrategicGame.IsReplicatorPath.hasDerivWithinAt_relEntropy, GameTheoryLib.StrategicGame.IsReplicatorPath.antitoneOn_relEntropy, GameTheoryLib.StrategicGame.IsReplicatorPath.relEntropy_eq, GameTheoryLib.StrategicGame.IsReplicatorPath.eq_of_tendsto}

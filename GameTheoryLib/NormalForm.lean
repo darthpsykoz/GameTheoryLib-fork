@@ -38,6 +38,7 @@ public import GameTheoryLib.NormalForm.Rationalizable
 public import GameTheoryLib.NormalForm.Replicator
 public import GameTheoryLib.NormalForm.ReplicatorAverages
 public import GameTheoryLib.NormalForm.ReplicatorPaths
+public import GameTheoryLib.NormalForm.ReplicatorRationalizable
 public import GameTheoryLib.NormalForm.Satisfaction
 public import GameTheoryLib.NormalForm.SinglePeaked
 public import GameTheoryLib.NormalForm.Smoothness

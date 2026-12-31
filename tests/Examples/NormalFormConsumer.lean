@@ -377,6 +377,21 @@ example : ¬ ∃ f : Fin 1 → Bool, IsFeasible (fun _ => 1 / 2) (schedule f) :=
 
 end EnergyBudget
 
+section ExpensiveChannel
+
+open ExpensiveChannel SharedChannels
+
+-- With 11 users, it takes at least 10 steps until the average share is at most `exp (-1)`.
+example {m : Convexity.StdSimplex ℝ (Fin 11)} (hm : ∀ i, m.weights i = 1 / 11) {η : ℝ} {n : ℕ}
+    (hn : ((game (Fin 11) price 0).logitLaw η m (.single (all (Fin 11) 0 true)) n).iConvexComb
+      share ≤ Real.exp (-1)) : 10 ≤ n := by
+  have h := le_of_average_share_le (by simpa using hm) (Real.exp_pos _) hn
+  rw [one_div, ← Real.exp_neg, Real.log_exp] at h
+  norm_num at h
+  exact_mod_cast h
+
+end ExpensiveChannel
+
 section FillTheChannel
 
 open FillTheChannel

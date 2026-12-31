@@ -637,7 +637,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8N)
+-- Phase 8 · Coalitional games (8A–8O)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -705,6 +705,12 @@ run_cmd do
 #print axioms GameTheoryLib.Assignment.exists_isCompetitive
 #print axioms GameTheoryLib.Assignment.IsBuyerOptimal.eq_sub
 #print axioms GameTheoryLib.Assignment.IsBuyerOptimal.sub_le
+#print axioms GameTheoryLib.MathlibExtras.exists_balanced_mem_of_cover
+#print axioms GameTheoryLib.NTUGame.IsBalanced.core_nonempty
+#print axioms GameTheoryLib.CoalitionalGame.core_toNTUGame
+#print axioms GameTheoryLib.CoalitionalGame.isBalanced_toNTUGame_iff
+#print axioms GameTheoryLib.ExchangeEconomy.isBalanced_game
+#print axioms GameTheoryLib.ExchangeEconomy.exists_stable_allocation
 #print axioms GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover
 #print axioms GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le
 #print axioms GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff
@@ -1211,6 +1217,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.NashAxioms.without_independence
 #print axioms GameTheoryLib.Examples.TollRoad.mem_core_iff
 #print axioms GameTheoryLib.Examples.ThreeHouses.isBuyerOptimal_low
+#print axioms GameTheoryLib.Examples.FixedShares.core_game
+#print axioms GameTheoryLib.Examples.FixedShares.not_isBalanced_game
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq
 #print axioms GameTheoryLib.Examples.GloveMarket.pairsLose_core_nonempty_and_not_isTotallyBalanced
 #print axioms GameTheoryLib.Examples.TwoCelebrities.coreFor_eq_empty

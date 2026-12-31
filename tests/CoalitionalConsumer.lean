@@ -486,6 +486,34 @@ example [Nontrivial N] : ∃ ε, (G.epsilonCore ε).Nonempty := ⟨_, G.leastCor
 
 end Covers
 
+section WithoutTransfers
+
+variable {N L : Type*} [Fintype N]
+
+-- Nobody gets less than alone in the core.
+example {V : NTUGame N} {b x : N → ℝ} (hb : ∀ i, V.feasible {i} = {x | x i ≤ b i})
+    (hx : x ∈ V.core) (i : N) : b i ≤ x i := by
+  obtain ⟨k, hk, h⟩ := hx.2 {i} (Finset.singleton_nonempty i) b (by rw [hb]; exact le_refl (b i))
+  obtain rfl := Finset.mem_singleton.1 hk
+  exact h
+
+-- After the exchange, nobody is worse off than before.
+example [Nonempty N] (E : ExchangeEconomy N L) : ∃ z ∈ E.allocations Finset.univ,
+    ∀ i, E.utility i (E.endowment i) ≤ E.utility i (z i) := by
+  classical
+  obtain ⟨z, hz, h⟩ := E.exists_stable_allocation
+  refine ⟨z, hz, fun i => ?_⟩
+  have h₀ (k : N) : 0 ≤ (Pi.single i (E.endowment i) : N → L → ℝ) k := by
+    rcases eq_or_ne k i with rfl | hk
+    · simpa using E.endowment_nonneg k
+    · simp [Pi.single_eq_of_ne hk]
+  obtain ⟨k, hk, h⟩ := h {i} (Finset.singleton_nonempty i) (Pi.single i (E.endowment i))
+    ⟨h₀, fun k hk => Pi.single_eq_of_ne (by simpa using hk) _, by simp⟩
+  obtain rfl := Finset.mem_singleton.1 hk
+  simpa using h
+
+end WithoutTransfers
+
 section Networks
 
 open CoalitionalGame

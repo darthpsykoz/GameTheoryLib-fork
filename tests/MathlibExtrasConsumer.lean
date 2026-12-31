@@ -548,6 +548,34 @@ example (X : EdgeFlow G) :
 
 end Graph
 
+section KKMS
+
+-- The theorem of Knaster, Kuratowski and Mazurkiewicz: one closed set for each vertex.
+example {N : Type*} [Fintype N] [Nonempty N] {C : N → Set (N → ℝ)} (hC : ∀ i, IsClosed (C i))
+    (hcover : ∀ x : N → ℝ, (∀ i, 0 ≤ x i) → ∑ i, x i = 1 → ∃ i, 0 < x i ∧ x ∈ C i) :
+    ∃ x : N → ℝ, (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 ∧ ∀ i, x ∈ C i := by
+  classical
+  have hclosed (S : Finset N) : IsClosed {x | ∃ i, S = {i} ∧ x ∈ C i} := by
+    by_cases h : ∃ i, S = {i}
+    · obtain ⟨i, rfl⟩ := h
+      simpa using hC i
+    · have : {x | ∃ i, S = {i} ∧ x ∈ C i} = ∅ := by
+        ext x
+        exact ⟨fun ⟨i, hi, _⟩ => h ⟨i, hi⟩, False.elim⟩
+      rw [this]
+      exact isClosed_empty
+  obtain ⟨x, hx₀, hx₁, w, -, hw₁, hw⟩ := exists_balanced_mem_of_cover
+    (C := fun S : Finset N => {x | ∃ i, S = {i} ∧ x ∈ C i}) hclosed fun x hx₀ hx₁ => by
+    obtain ⟨i, hi, hx⟩ := hcover x hx₀ hx₁
+    exact ⟨{i}, Finset.singleton_nonempty i, by simpa using hi, i, rfl, hx⟩
+  refine ⟨x, hx₀, hx₁, fun i => ?_⟩
+  obtain ⟨S, hS, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero ((hw₁ i).trans_ne one_ne_zero)
+  obtain ⟨-, j, rfl, hj⟩ := hw S hne
+  obtain rfl := Finset.mem_singleton.1 (Finset.mem_filter.1 hS).2
+  exact hj
+
+end KKMS
+
 section KKT
 
 -- The smallest nonnegative number has the multiplier one.

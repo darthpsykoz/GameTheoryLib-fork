@@ -1,7 +1,7 @@
 \chapter{Coalitional Games}
 \label{chap:coalitional}
 
-The \texttt{Coalitional/} pillar studies games with transferable utility. The members of a
+The \texttt{Coalitional/} pillar mainly studies games with transferable utility. The members of a
 coalition can share its worth in any way. \leanmod{GameTheoryLib.Coalitional.Defs} contains the
 model, and \leanmod{GameTheoryLib.Coalitional.Core} the imputations and the core.
 \leanmod{GameTheoryLib.Coalitional.Domination} relates the core to domination.
@@ -21,7 +21,8 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 They include the assignment games of \leanmod{GameTheoryLib.Coalitional.Assignment}, whose prices are in
 \leanmod{GameTheoryLib.Coalitional.AssignmentPrices}.
 \leanmod{GameTheoryLib.Coalitional.Flow} and \leanmod{GameTheoryLib.Coalitional.SpanningTree} study games on networks, with
-the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}.
+the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. Games without transferable utility
+are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
 
@@ -1669,4 +1670,106 @@ the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}.
   \uses{thm:assignment-honest}
   The payoffs $(5, 6, 1)$ and $(3, 5, 0)$ for the families are stable with these prices and this matching. The equations of
   Theorem~\ref{thm:assignment-stable} for the three pairs, together with a few inequalities, give the bounds. The last number is $16 - 5$.
+\end{proof}
+
+\section{Games without transferable utility}
+
+\begin{definition}[NTU games]
+  \label{def:ntu-game}
+  \lean{GameTheoryLib.NTUGame, GameTheoryLib.NTUGame.IsUnimprovable, GameTheoryLib.NTUGame.core, GameTheoryLib.NTUGame.IsBalanced}
+  \leanok
+  \uses{def:balanced-game}
+  Let $N$ be finite. A \emph{game without transferable utility} gives each coalition $S \subseteq N$ a closed set $V(S) \subseteq \mathbb{R}^N$. If
+  $x \in V(S)$ and $y_i \le x_i$ for all $i \in S$, then $y \in V(S)$. The \emph{core} contains the $x \in V(N)$ such that for each nonempty $S$
+  and each $z \in V(S)$, $z_i \le x_i$ for some $i \in S$. The game is \emph{balanced} if for all balanced weights $w$, each $x$ that is
+  in $V(S)$ for all nonempty $S$ with $w_S > 0$ is also in $V(N)$~\cite[\S5]{Kannai1992}.
+\end{definition}
+
+\begin{theorem}[Balanced covers of a simplex]
+  \label{thm:kkms}
+  \lean{GameTheoryLib.MathlibExtras.exists_balanced_mem_of_cover}
+  \leanok
+  Let $\Delta$ be the simplex of the nonnegative $x \in \mathbb{R}^N$ with $\sum_i x_i = 1$, and let $C_S$ be a closed set for each
+  $S \subseteq N$. For each $x \in \Delta$, let there be a nonempty $S$ with $x \in C_S$ and $x_i > 0$ for all $i \in S$. Then there are
+  $x \in \Delta$ and balanced weights $w$ such that $S$ is not empty and $x \in C_S$ whenever $w_S > 0$~\cite[Theorem~5.3]{Kannai1992},~\cite{Shapley1973}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kakutani-fan}
+  Let $D$ be the larger simplex of the $y$ with $y_i \ge -1$ and $\sum_i y_i = 1$, and let $r(y) \in \Delta$ be proportional to $\max(y, 0)$. Let $E_S$
+  contain the $y \in D$ such that $r(y) \in C_S$, $S$ is not empty, and $y_i \ge 0$ for all $i \in S$. These sets are closed and cover $D$. Give each $y$ the weights
+  $\lambda$ with the sum $1$ on the sets $S$ with $y \in E_S$. They give the shares $m_i = \sum_{S \ni i} \lambda_S / |S|$ with the sum $1$. Give each $\lambda$
+  the points $y' \in D$ that minimize $\sum_i m_i y'_i$. By Kakutani's theorem, there is a fixed point $(y, \lambda)$. If the shares are not all equal, then
+  $y_i = -1$ for each $i$ whose share is not the smallest. But such an $i$ has $m_i > 0$, so it is in some $S$ with $y \in E_S$, and $y_i \ge 0$. So
+  all shares are equal to $1/|N|$, and $w_S = |N| \lambda_S / |S|$ are balanced weights.
+\end{proof}
+
+\begin{theorem}[Scarf]
+  \label{thm:scarf-core}
+  \lean{GameTheoryLib.NTUGame.IsBalanced.core_nonempty}
+  \leanok
+  \uses{def:ntu-game}
+  Let $N$ be nonempty, let $V$ be balanced, and let $V(\{i\}) = \{x \mid x_i \le b_i\}$ for each player. Suppose that the $x \in V(N)$ with $x \ge b$ are
+  bounded. Then the core of $V$ is not empty~\cite[Theorem~5.1]{Kannai1992},~\cite{Scarf1967}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kkms}
+  Let $M$ be larger than all $b_i$ and larger than all payoffs in $V(N)$ above $b$. Let $F(S)$ contain the $x \in V(S)$ with $x_i \le M$ for all $i \in S$. Fix a
+  large $L$. For $x \in \Delta$, start at $b - L x$ and raise all payoffs at the same speed. Let $q$ be the last point that is in some $F(S)$. Then no coalition $S'$ can improve
+  on $q$ with $F(S')$. Let $x \in C_S$ if $q \in F(S)$. These sets are closed. Some player has $x_j \ge 1/|N|$ and $q_j \ge b_j$, so the payoffs
+  were raised by at least $L/|N|$. Hence a player with $x_i = 0$ has $q_i > M$ and is not in $S$. By Theorem~\ref{thm:kkms}, there is an $x$ whose point $q$ is
+  in $V(S)$ for all $S$ with $w_S > 0$. So $q \in V(N)$. No single player can improve on $q$, so $q \ge b$, and all $q_i$ are smaller than $M$. If some $z \in V(S)$ gives more to all members of $S$, then
+  so does $\min(z, M) \in F(S)$. This is a contradiction.
+\end{proof}
+
+\begin{theorem}[Games with transferable utility]
+  \label{thm:tu-as-ntu}
+  \lean{GameTheoryLib.CoalitionalGame.toNTUGame, GameTheoryLib.CoalitionalGame.core_toNTUGame, GameTheoryLib.CoalitionalGame.isBalanced_toNTUGame_iff}
+  \leanok
+  \uses{def:ntu-game, def:core, def:balanced-game}
+  A game $v$ with transferable utility gives the NTU game $V(S) = \{x \mid \sum_{i \in S} x_i \le v(S)\}$. Both games have the same core, and one of them is
+  balanced if and only if the other one is.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:scarf-core, thm:bondareva-shapley, lem:balanced-collection}
+  If $\sum_{i \in S} x_i < v(S)$, then the members of $S$ can share the rest equally. This gives the same core. If $v$ is balanced and $x \in V(S)$ whenever
+  $w_S > 0$, then $\sum_i x_i = \sum_S w_S \sum_{i \in S} x_i \le \sum_S w_S v(S) \le v(N)$. If $V$ is balanced, then the core is not empty by
+  Theorem~\ref{thm:scarf-core}, so $v$ is balanced.
+\end{proof}
+
+\begin{theorem}[Exchange economies]
+  \label{thm:exchange-economy}
+  \lean{GameTheoryLib.ExchangeEconomy, GameTheoryLib.ExchangeEconomy.allocations, GameTheoryLib.ExchangeEconomy.game, GameTheoryLib.ExchangeEconomy.isBalanced_game, GameTheoryLib.ExchangeEconomy.exists_stable_allocation}
+  \leanok
+  \uses{def:ntu-game}
+  Let $N$ be finite and not empty. Each player $i$ owns the goods $a_i \ge 0$ and has a continuous and quasiconcave utility $u_i$ on the bundles $y \ge 0$. A
+  coalition $S$ can give its members bundles $z_i \ge 0$ with $\sum_{i \in S} z_i = \sum_{i \in S} a_i$. Then all players together have an allocation $z$ such that no nonempty
+  coalition has an allocation $z'$ of its own goods with $u_i(z'_i) > u_i(z_i)$ for all of its members~\cite[Theorem~7.1]{Kannai1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:scarf-core}
+  Let $V(S)$ contain the $x$ such that some allocation $z$ of $S$ has $u_i(z_i) \ge x_i$ for all $i \in S$. The allocations of $S$ are compact, so $V(S)$ is closed and
+  $V(N)$ is bounded from above. Let $w$ be balanced weights, and let $z^S$ show that $x \in V(S)$ if $w_S > 0$. The bundles $z_i = \sum_{S \ni i} w_S z^S_i$ are
+  an allocation of $N$, and $u_i(z_i) \ge x_i$, because $u_i$ is quasiconcave. So $V$ is balanced, and Theorem~\ref{thm:scarf-core} applies.
+\end{proof}
+
+\begin{proposition}[Fixed shares]
+  \label{prop:fixed-shares}
+  \lean{GameTheoryLib.Examples.FixedShares.game, GameTheoryLib.Examples.FixedShares.core_game, GameTheoryLib.Examples.FixedShares.not_isBalanced_game}
+  \leanok
+  \uses{def:ntu-game}
+  Let $V(\{1, 2, 3\}) = \{x_1 \le \frac12, x_2 \le \frac12, x_3 \le 0\}$ and $V(\{1, 2\}) = \{x_1 + x_2 \le 1\}$. The other coalitions can give at most $0$ to
+  each member. Then the core contains only $(\frac12, \frac12, 0)$, and the game is not balanced~\cite[Example~5.1]{Kannai1992}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The first two players need $x_1 + x_2 \ge 1$, and the third needs $x_3 \ge 0$. For the second part, give the weight $1$ to $\{1, 2\}$ and $\{3\}$, and use $(1, 0, 0)$.
 \end{proof}

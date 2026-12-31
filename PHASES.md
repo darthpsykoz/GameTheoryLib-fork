@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9J | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9K | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3566,6 +3566,17 @@ water over the noise (`BaseStations.isNashEquilibrium_iff_waterFill`). If all st
 With two different stations, it can be too low, and a toll for the better station helps.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9j-tolls). `[LT11]` §8.3.2.
+
+### 9K The price of anarchy
+
+- [x] **[At least half of the best total](GameTheoryLib/Population/PriceOfAnarchy.lean).** Let the payoff of an action be nonnegative and fall with its
+  share, but let the total payoff of its users rise with the share. Then the total payoff at each equilibrium is at least half of the total in any other
+  state (`PopulationGame.IsNashEquilibrium.welfare_le_two_mul`).
+
+**Example.** This holds for the choice of a [base station](GameTheoryLib/Examples/Population/ManyBaseStations.lean). No factor below two is enough
+(`BaseStations.exists_welfare_lt`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9k-the-price-of-anarchy). `[LT11]` §8.3.2.
 
 ---
 

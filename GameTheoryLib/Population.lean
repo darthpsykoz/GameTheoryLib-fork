@@ -14,6 +14,7 @@ public import GameTheoryLib.Population.LongRun
 public import GameTheoryLib.Population.NormalForm
 public import GameTheoryLib.Population.Permanence
 public import GameTheoryLib.Population.Potential
+public import GameTheoryLib.Population.PriceOfAnarchy
 public import GameTheoryLib.Population.Replicator
 public import GameTheoryLib.Population.Revision
 public import GameTheoryLib.Population.RevisionExistence

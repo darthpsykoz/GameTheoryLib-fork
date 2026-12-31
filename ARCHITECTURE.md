@@ -579,6 +579,7 @@ GameTheoryLib/
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
 │   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
+│   ├── PriceOfAnarchy.lean               the total payoff at an equilibrium of a load game (Phase 9K)
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
 │   ├── Revision.lean                     rules for changing the action & their mixtures (Phase 9G)
 │   ├── RevisionExistence.lean            paths of these rules exist for all times (Phase 9G)
@@ -902,7 +903,7 @@ Active module flow:
   Population/Revision ──► Population/LongRun
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
-  Population/Potential ──► Population/Tolls
+  Population/Potential ──► Population/Tolls ──► Population/PriceOfAnarchy
   MathlibExtras/Brouwer + Population/RevisionExistence ──► Population/Logit
   Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier

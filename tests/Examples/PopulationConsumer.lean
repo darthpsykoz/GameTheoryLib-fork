@@ -138,6 +138,19 @@ example : (∀ p, ¬ (matching (HelpInACircle.payoffs 5)).IsEvolutionarilyStable
 
 end HelpInACircle
 
+section ManyBaseStations
+
+open GameTheoryLib.Examples.BaseStations
+
+-- There is no universal bound of 1.99 for the best total rate, relative to an equilibrium.
+example : ¬∀ (N : ℕ) (σ : Option (Fin N) → ℝ) (K P : ℝ) (x y : StdSimplex ℝ (Option (Fin N))),
+    (∀ s, 0 < σ s) → 0 < K → 0 < P → (loadGame (rate σ K P)).IsNashEquilibrium x →
+      (loadGame (rate σ K P)).welfare y ≤ 1.99 * (loadGame (rate σ K P)).welfare x := fun h => by
+  obtain ⟨N, σ, K, P, x, y, hσ, hK, hP, hx, hlt⟩ := exists_welfare_lt (ρ := 1.99) (by norm_num)
+  exact (h N σ K P x y hσ hK hP hx).not_gt hlt
+
+end ManyBaseStations
+
 section NoCommonBarrier
 
 -- The payoffs are not those of random matching. There, both notions of stability agree.

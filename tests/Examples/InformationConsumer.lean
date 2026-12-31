@@ -400,6 +400,17 @@ example : IsEfficientTradePossible (shareChanges ![3 / 4, 1 - 3 / 4]) (fun _ => 
 
 end TwoPartners
 
+section TwoProviders
+
+open GameTheoryLib.Examples.TwoProviders
+
+-- If both providers say yes, then both learn that their answers are not different.
+example (r : ∀ i, tellAll.Choice i) (i : Fin 2) :
+    tellAll.result i true (r i) (tellAll.received (fun _ => true) r tellAll.rounds i) = false :=
+  computes_differ (fun _ => true) r i
+
+end TwoProviders
+
 section UniformAuction
 
 open GameTheoryLib.Examples.UniformAuction SealedBidAuction

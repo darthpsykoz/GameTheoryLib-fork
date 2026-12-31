@@ -5,6 +5,7 @@ public import GameTheoryLib.Information.Communication.CheapTalk
 public import GameTheoryLib.Information.Communication.MarketSignalling
 public import GameTheoryLib.Information.Communication.MessageRelay
 public import GameTheoryLib.Information.Communication.Persuasion
+public import GameTheoryLib.Information.Communication.PrivacyLimit
 public import GameTheoryLib.Information.Communication.PrivateComputation
 public import GameTheoryLib.Information.Communication.RoundProtocol
 public import GameTheoryLib.Information.Communication.Screening
@@ -16,5 +17,6 @@ public import GameTheoryLib.Information.Communication.Signalling
 
 Bayesian persuasion by a sender who commits to an experiment, cheap talk without commitment,
 signals that have a cost, players who want to agree although some of them lie, also in a
-network, and players who compute with secret numbers.
+network, and players who compute with secret numbers. The last task needs a majority of players who
+do not work together against the others.
 -/

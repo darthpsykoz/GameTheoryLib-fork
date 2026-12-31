@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AX | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AS | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AT | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1871,7 +1871,7 @@ but $(1,1)$ achieves $0$.
 
 Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, 5AO to `NormalForm/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
-Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
+Phases 5E, 5U–5Y and 5AT live in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS in
@@ -2803,6 +2803,19 @@ partner with the probability $m_i$ per period, and later payoffs are multiplied 
   the market, the sellers get $n_2/(n_1+n_2)$ (`Search.tendsto_marketShare_of_number`). So the smaller side gets more, but not all.
 
 **Plan and reading.** [Implementation plan](plans/5AS.md) · [Consumer tests](tests/InformationConsumer.lean) · `[McRo94]` §4.
+
+### 5AT Private computation needs a majority
+
+In 5Y, the players compute in private if there are more than $2t$ players and at most $t$ of them work together. This bound is necessary.
+
+- [x] **[Protocols](GameTheoryLib/Information/Communication/PrivacyLimit.lean).** The players make random choices and send private messages in rounds (`RandomProtocol`). A protocol is private if everything that a
+  group sees is also possible for all other secret numbers with the same own numbers and results (`RandomProtocol.IsPrivate`). This is weaker than equal probabilities.
+- [x] **[The limit](GameTheoryLib/Information/Communication/PrivacyLimit.lean).** If there are at least two and at most $2t$ players, then no protocol computes "or" in private against $t$ players
+  (`RandomProtocol.not_isPrivate_or`). The same is true for "and" (`RandomProtocol.not_isPrivate_and`).
+
+**Example.** [Two providers](GameTheoryLib/Examples/Information/TwoProviders.lean) cannot find out in private if both agree. But they can find out if their answers are different.
+
+**Plan and reading.** [Implementation plan](plans/5AT.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Lin94]` §3.3.
 
 ## 6 Extensive-form games
 

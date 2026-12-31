@@ -379,7 +379,7 @@ GameTheoryLib/
 │   │   ├── Blackwell.lean                  simulation, risk-set inclusion and optimal risks
 │   │   └── BlackwellConverse.lean          garbling from Bayes risks, finite states and signals
 │   ├── Communication.lean              (umbrella)
-│   └── Communication/                    strategic communication (Phases 5E, 5U–5Y)
+│   └── Communication/                    strategic communication (Phases 5E, 5U–5Y, 5AT)
 │       ├── Persuasion.lean                 PersuasionGame, optimal experiments & their value
 │       ├── CheapTalk.lean                  equilibria without commitment & babbling
 │       ├── Signalling.lean                 signals with a cost & the intuitive criterion
@@ -389,7 +389,8 @@ GameTheoryLib/
 │       ├── ByzantineAgreement.lean         agreement if fewer than a third of the players lie
 │       ├── MessageRelay.lean               agreement in networks with enough links
 │       ├── SecretSharing.lean              shares of a secret (Shamir)
-│       └── PrivateComputation.lean         sums and products of shared secrets
+│       ├── PrivateComputation.lean         sums and products of shared secrets
+│       └── PrivacyLimit.lean               no private "or" if half of the players are curious
 ├── Repeated.lean                       (umbrella)
 ├── Repeated/                           stochastic games and repeated play
 │   ├── Approachability.lean            (umbrella)
@@ -832,6 +833,7 @@ Active module flow:
   Information/Communication/RoundProtocol ──► Information/Communication/ByzantineAgreement
   Information/Communication/ByzantineAgreement ──► Information/Communication/MessageRelay
   Information/Communication/SecretSharing ──► Information/Communication/PrivateComputation
+  Information/Communication/PrivacyLimit   (only uses Mathlib)
   NormalForm/MixedStrategy + ExtensiveForm/Basic ──► ExtensiveForm/NormalForm
   ExtensiveForm/NormalForm ──► ExtensiveForm/Behavioral ──► ExtensiveForm/Kuhn
   NormalForm/MixedStrategy ──► NormalForm/MoreStrategies

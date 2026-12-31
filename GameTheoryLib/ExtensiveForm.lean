@@ -6,6 +6,7 @@ public import GameTheoryLib.ExtensiveForm.BackwardInduction
 public import GameTheoryLib.ExtensiveForm.Basic
 public import GameTheoryLib.ExtensiveForm.Behavioral
 public import GameTheoryLib.ExtensiveForm.FeedbackNash
+public import GameTheoryLib.ExtensiveForm.Implementation
 public import GameTheoryLib.ExtensiveForm.Kuhn
 public import GameTheoryLib.ExtensiveForm.NormalForm
 public import GameTheoryLib.ExtensiveForm.PerfectRecall
@@ -21,5 +22,6 @@ public import GameTheoryLib.ExtensiveForm.ZeroSum
 
 Finite trees with chance and information sets support the normal-form
 reduction, Kuhn's theorem, backward induction, subgame perfection, sequential
-equilibria, pure saddle values and the connection to feedback Nash.
+equilibria, pure saddle values, the connection to feedback Nash and rules in
+several steps that lead to a goal.
 -/

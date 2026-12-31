@@ -760,6 +760,14 @@ run_cmd do
 #print axioms GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.mixedMinmax_le
 #print axioms GameTheoryLib.ExtensiveGame.Splitting.OnlyFor.payoff_le_of_zeroSum
 
+-- Phase 6 · Rules in several steps that lead to a goal (6H)
+#print axioms GameTheoryLib.SequentialRules.isResult_iff
+#print axioms GameTheoryLib.SequentialRules.Implements.hasIndirectSwitch
+#print axioms GameTheoryLib.SequentialRules.isMaskinMonotonic_iff
+#print axioms GameTheoryLib.Examples.Committee.implements_twoSteps
+#print axioms GameTheoryLib.Examples.TwoMothers.not_implements_sequentialRules
+#print axioms GameTheoryLib.Examples.TwoMothers.implements_solomonRules
+
 -- Phase 7 · Mean field games (7A–7G)
 #print axioms GameTheoryLib.MeanFieldGame.mem_feasibleFlows_iff
 #print axioms GameTheoryLib.MeanFieldGame.IsDecoupled.mem_flowSet_iff

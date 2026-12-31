@@ -451,6 +451,7 @@ GameTheoryLib/
 │   ├── SequentialSubgame.lean            sequential equilibria with perfect information or full reach
 │   ├── Simultaneous.lean                 shared labels within rounds & subgames after joint actions
 │   ├── FeedbackNash.lean                 history trees and the feedback Nash correspondence
+│   ├── Implementation.lean               rules in several steps that lead to a goal (Phase 6H)
 │   ├── ZeroSum.lean                    (umbrella)
 │   └── ZeroSum/
 │       └── SaddlePoint.lean              pure continuation saddles & security values
@@ -657,6 +658,7 @@ Active module flow:
   ExtensiveForm/{AgentForm, BackwardInduction} ──► ExtensiveForm/SequentialSubgame
   NormalForm/ZeroSum/SaddlePoint + ExtensiveForm/BackwardInduction ──► ExtensiveForm/ZeroSum/SaddlePoint
   Dynamic/FeedbackNash + ExtensiveForm/Simultaneous ──► ExtensiveForm/FeedbackNash
+  NormalForm/Implementation ──► ExtensiveForm/Implementation
   MathlibExtras/DiscountedStream + MathlibExtras/TrajectoryMeasure ──► MathlibExtras/DiscountedTrajectory
   MathlibExtras/DiscountedStream + NormalForm/Basic ──► Repeated/Discounted/Defs ──► OneShot ──► NashReversion
   Repeated/Discounted/OneShot ──► Automaton ──► SelfGeneration ──► PenalCodes

@@ -28,6 +28,8 @@ and Osborne and Rubinstein~\cite[Chs.~6, 11]{OsborneRubinstein1994}:
   \item \textbf{The value of information (Phase~6G):}
         \leanmod{GameTheoryLib.ExtensiveForm.AddedInformation} splits information sets. This gives more strategies
         to a player, and \leanmod{GameTheoryLib.NormalForm.MoreStrategies} studies the effect.
+  \item \textbf{Rules in several steps that lead to a goal (Phase~6H):}
+        \leanmod{GameTheoryLib.ExtensiveForm.Implementation} lets a planner ask one player after another.
 \end{itemize}
 Players maximize expected terminal utility. In a zero-sum game, the second
 player's payoff is the cost minimized by the first player.
@@ -794,4 +796,73 @@ of player $i$ from $x$ on.
   \uses{thm:nash-existence}
   Without the information, the hider can get at least $5$, because one of the sides is found with probability at most $\frac12$. So the hider never stays out, and the payoffs add up to $10$. The seeker can also get at least
   $5$. With the information, the seeker always finds the hider in equilibrium, so hiding pays nothing.
+\end{proof}
+
+\section{Rules in several steps that lead to a goal}
+
+\begin{definition}[Rules in several steps]
+  \label{def:sequential-rules}
+  \lean{GameTheoryLib.SequentialRules, GameTheoryLib.SequentialRules.IsResult, GameTheoryLib.SequentialRules.Implements, GameTheoryLib.SequentialRules.Plan, GameTheoryLib.SequentialRules.outcome, GameTheoryLib.SequentialRules.IsDeviation, GameTheoryLib.SequentialRules.IsNashEquilibrium, GameTheoryLib.SequentialRules.IsSubgamePerfect}
+  \leanok
+  The rules of a planner either end with an outcome, or ask a player $i$ for an answer $m \in M$ and continue with other rules. All paths are finite, but $M$ can be infinite. All players see all answers. In the state $\theta$, player $i$ values the outcome $a$ at $v_\theta(i, a)$.
+  A plan gives an answer for each situation. It is \emph{subgame-perfect} if, in each situation, no player gains by other own answers from there on.
+  The outcome $a$ is a \emph{result of looking ahead} if there is a result $r(m)$ of the rest of the game for each answer $m$ to the first question, and $a = r(m_0)$ for an answer $m_0$ that maximizes $v_\theta(i, r(m))$. The rules \emph{implement} the goal $F$ if, in each state $\theta$, the results of looking ahead are exactly the outcomes in $F(\theta)$~\cite[\S2.2]{Palfrey2002}.
+\end{definition}
+
+\begin{theorem}[Look ahead]
+  \label{thm:look-ahead}
+  \lean{GameTheoryLib.SequentialRules.isDeviation_self, GameTheoryLib.SequentialRules.IsSubgamePerfect.isNashEquilibrium, GameTheoryLib.SequentialRules.isResult_iff}
+  \leanok
+  \uses{def:sequential-rules}
+  An outcome is a result of looking ahead if and only if it is the outcome of a subgame-perfect plan.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction on the rules. Let the plan be subgame-perfect after each first answer, and let the first answer be best for player $i$. If player $i$ changes the plan, then the outcome after the new first answer is not better than the old one after the same answer, and this is not better than $r(m_0)$. Another player cannot change the first answer. Conversely, player $i$ can change only the first answer.
+\end{proof}
+
+\begin{theorem}[A necessary condition for rules in several steps]
+  \label{thm:indirect-switch}
+  \lean{GameTheoryLib.SequentialRules.HasIndirectSwitch, GameTheoryLib.SequentialRules.IsResult.isResult_or_hasIndirectSwitch, GameTheoryLib.SequentialRules.Implements.hasIndirectSwitch, GameTheoryLib.SequentialRules.isMaskinMonotonic_iff}
+  \leanok
+  \uses{def:sequential-rules, def:maskin-monotonic}
+  Let such rules implement $F$, and let $a \in F(\theta)$ and $a \notin F(\theta')$. Then there are outcomes $a = a_0, a_1, \ldots, a_{L + 1}$ and players $j_0, \ldots, j_L$ such that $v_\theta(j_k, a_{k + 1}) \le v_\theta(j_k, a_k)$ for all $k \le L$, and $v_{\theta'}(j_L, a_{L + 1}) > v_{\theta'}(j_L, a_L)$. These are the conditions (i) and (ii) in~\cite[Definition~10 and Theorem~11]{Palfrey2002}. The goal $F$ is monotonic if and only if $L = 0$ is always possible.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $a$ be a result in $\theta$, with the results $r(m)$ after the first question to player $i$. If some $r(m)$ is not a result in $\theta'$, then by induction a chain starts at $r(m)$, and $v_\theta(i, r(m)) \le v_\theta(i, a)$. If all $r(m)$ are also results in $\theta'$, then $a$ is not a best one for player $i$ in $\theta'$, because $a$ is not a result there. This is a chain with $L = 0$.
+\end{proof}
+
+\begin{proposition}[A committee that decides in two steps]
+  \label{prop:committee}
+  \lean{GameTheoryLib.Examples.Committee.Option3, GameTheoryLib.Examples.Committee.value, GameTheoryLib.Examples.Committee.goal, GameTheoryLib.Examples.Committee.goal_wins, GameTheoryLib.Examples.Committee.exists_wins, GameTheoryLib.Examples.Committee.not_isMaskinMonotonic, GameTheoryLib.Examples.Committee.not_implements, GameTheoryLib.Examples.Committee.twoSteps, GameTheoryLib.Examples.Committee.implements_twoSteps}
+  \leanok
+  \uses{def:sequential-rules, def:implementation, def:maskin-monotonic}
+  Three members have the orders $a > b > c$, $b > c > a$, and $c > a > b$ in the first state. In the second state, the third member has the order $a > c > b$. The goal is $b$ in the first state and $a$ in the second state. It is not monotonic, so no rules with simultaneous messages implement it. Let the first member choose $b$ or pass, and then let the third member choose $a$ or $c$. These rules implement the goal~\cite[\S2.2.2]{Palfrey2002}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:maskin-necessary}
+  The option $b$ does not fall for any member from the first to the second state. In the first state, the third member would choose $c$, so the first member chooses $b$. In the second state, the third member chooses $a$, so the first member passes.
+\end{proof}
+
+\begin{proposition}[King Solomon asks one woman after the other]
+  \label{prop:solomon-pays}
+  \lean{GameTheoryLib.Examples.TwoMothers.not_implements_sequentialRules, GameTheoryLib.Examples.TwoMothers.moneyValue, GameTheoryLib.Examples.TwoMothers.moneyGoal, GameTheoryLib.Examples.TwoMothers.solomonRules, GameTheoryLib.Examples.TwoMothers.implements_solomonRules}
+  \leanok
+  \uses{def:sequential-rules}
+  \begin{enumerate}
+    \item With the outcomes of Proposition~\ref{prop:two-mothers}, no rules in several steps implement the goal of the king, if they ask one woman at a time.
+    \item Now let the women pay. The child is worth $h$ to the mother and $l$ to the other woman, with $0 < l < p < h$, and let $e > 0$. The first woman says if the child is hers. If she says no, then the other woman gets the child. If she says yes, then the other woman either accepts this, or she gets the child for the price $p$ and the first woman pays $e$. These rules implement the goal that the mother gets the child and nobody pays. The source refers to Glazer and Ma for such rules~\cite[\S2.2.4]{Palfrey2002}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Write $a$ and $b$ for the child with the first and the second woman, and $d$ for the death of all. Consider the pairs of results $(a, b)$, $(a, d)$ and $(d, b)$ in the two states, where the first or the second woman is the mother. By induction, no rules have such a pair. For example, let the first woman answer, with the results $a$ and $b$. In the second state, the answer that gives $a$ in the first state has a result that she does not like better than $b$. This is $b$ or $d$, because she likes a divided child better than $b$ if she is not the mother. So the rest of the rules already has the pair $(a, b)$ or $(a, d)$. The other cases are similar.
+
+  With payments, the second woman pays $p$ only if she is the mother. So the first woman says yes only if she is the mother.
 \end{proof}

@@ -437,6 +437,34 @@ example {F : CoalitionalGame N ℝ} (m m' : Market N N)
 
 end Markets
 
+section AssignmentGames
+
+open Assignment
+
+variable {P Q : Type*} [Fintype P] [Fintype Q] {a : P → Q → ℝ}
+
+-- Two matchings with competitive prices earn the same.
+example {M M' : Finset (P × Q)} {p p' : Q → ℝ} (h : IsCompetitive a M p)
+    (h' : IsCompetitive a M' p') : earnings a M = earnings a M' :=
+  h.earnings_eq.trans h'.earnings_eq.symm
+
+-- Prices stay competitive for each best matching.
+example {M M' : Finset (P × Q)} {p : Q → ℝ} (h : IsCompetitive a M p) (hM' : IsMatching M')
+    (he : earnings a M' = earnings a M) : IsCompetitive a M' p := by
+  obtain ⟨x, hx, hp⟩ := isCompetitive_iff.1 h
+  exact isCompetitive_iff.2
+    ⟨x, isStable_iff.2 ⟨(isStable_iff.1 hx).1, hM', he.trans h.earnings_eq⟩, hp⟩
+
+-- All players together earn enough for all marginal contributions of the buyers.
+example [DecidableEq P] [DecidableEq Q] : ∑ i : P, ((game a).worth Finset.univ -
+    (game a).worth (Finset.univ.erase (.inl i))) ≤ (game a).worth Finset.univ := by
+  obtain ⟨x, hx⟩ := exists_isBuyerOptimal a
+  obtain ⟨h₀, -, hsum⟩ := mem_core_iff.1 hx.1
+  rw [← Finset.sum_congr rfl fun i _ => hx.eq_sub i, ← hsum, Fintype.sum_sum_type]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun j _ => h₀ _)
+
+end AssignmentGames
+
 section Covers
 
 open CoalitionalGame

@@ -181,6 +181,17 @@ example : ![200 / 3, 200 / 3, 200 / 3] ∉ (Talmud.game 200 (by norm_num)).nucle
 
 end Talmud
 
+section ThreeHouses
+
+open Assignment
+
+-- The first family never pays more than `5` for the second house.
+example {M : Finset (Fin 3 × Fin 3)} {p : Fin 3 → ℝ} (h : IsCompetitive ThreeHouses.value M p) :
+    p 1 ≤ 5 := by
+  simpa using (ThreeHouses.price_mem_Icc h).2 1
+
+end ThreeHouses
+
 section TollRoad
 
 -- The owner of the smallest cut can get everything, or share it with player 1.

@@ -18,6 +18,8 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets, and
 \leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler. The totally balanced games of
 \leanmod{GameTheoryLib.Coalitional.TotallyBalanced} are the games of the markets in \leanmod{GameTheoryLib.Coalitional.Market}.
+They include the assignment games of \leanmod{GameTheoryLib.Coalitional.Assignment}, whose prices are in
+\leanmod{GameTheoryLib.Coalitional.AssignmentPrices}.
 \leanmod{GameTheoryLib.Coalitional.Flow} and \leanmod{GameTheoryLib.Coalitional.SpanningTree} study games on networks, with
 the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}.
 
@@ -1521,4 +1523,150 @@ the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}.
   \leanok
   The only imputation is $0$. In the $\varepsilon$-core, $x_3 \ge -\varepsilon$ and $-x_3 = x_1 + x_2 \ge 1 - \varepsilon$. The point
   $(\frac14, \frac14, -\frac12)$ is in the $\frac12$-core.
+\end{proof}
+
+\section{Assignment games}
+
+\begin{definition}[Assignment game]
+  \label{def:assignment-game}
+  \lean{GameTheoryLib.Assignment.IsMatching, GameTheoryLib.Assignment.earnings, GameTheoryLib.Assignment.matchings, GameTheoryLib.Assignment.game, GameTheoryLib.Assignment.isGreatest_worth}
+  \leanok
+  \uses{def:coalitional-game}
+  Let $P$ be a set of buyers, $Q$ a set of sellers, and $a_{ij} \in \mathbb{R}$. A \emph{matching} is a finite set $M \subseteq P \times Q$ such that
+  everybody is in at most one pair. It earns $\sum_{(i, j) \in M} a_{ij}$. The worth $v(S)$ of a coalition $S \subseteq P \cup Q$ is the most that
+  a matching between its members can earn~\cite[\S3.4]{RothSotomayor1992}.
+\end{definition}
+
+\begin{theorem}[The core of an assignment game]
+  \label{thm:assignment-core}
+  \lean{GameTheoryLib.Assignment.mem_core_iff, GameTheoryLib.Assignment.core_nonempty}
+  \leanok
+  \uses{def:assignment-game, def:core}
+  Let $P$ and $Q$ be finite. A payoff $x$ is in the core if and only if $x \ge 0$, $x_i + x_j \ge a_{ij}$ for all pairs, and
+  $\sum_k x_k = v(P \cup Q)$. The core is not empty~\cite[Theorem~9]{RothSotomayor1992},~\cite{ShapleyShubik1972}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The conditions are necessary, because single players are worth at least $0$ and a pair is worth at least $a_{ij}$. They are sufficient, because
+  the members of a coalition get at least what each matching between them earns.
+
+  Let $z_{ij} \ge 0$ have row sums and column sums of at most $1$. Put $z$, its transpose, and two diagonal matrices into a doubly stochastic
+  matrix for all players. By Birkhoff's theorem, it is an average of permutation matrices. Each permutation gives a matching, so
+  $\sum_{ij} a_{ij} z_{ij} \le v(P \cup Q)$. By linear programming duality, there is an $x \ge 0$ with $x_i + x_j \ge a_{ij}$ and
+  $\sum_k x_k \le v(P \cup Q)$.
+\end{proof}
+
+\begin{theorem}[Stable outcomes]
+  \label{thm:assignment-stable}
+  \lean{GameTheoryLib.Assignment.IsStable, GameTheoryLib.Assignment.isStable_iff, GameTheoryLib.Assignment.isStable_iff_forall}
+  \leanok
+  \uses{def:assignment-game, def:core}
+  An outcome $(M, x)$ is \emph{stable} if $M$ is a matching, $x \ge 0$, $x_i + x_j \ge a_{ij}$ for all pairs, and $\sum_k x_k$ is what $M$ earns. This holds
+  if and only if $M$ is a best matching and $x$ is in the core. In a stable outcome, $x_i + x_j = a_{ij}$ for each pair in $M$, and all other
+  players get $0$~\cite[Lemma~8, Corollaries~10 and~11]{RothSotomayor1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assignment-core}
+  A stable payoff is an upper bound for what each matching earns. So $M$ is a best matching. The rest follows from
+  Theorem~\ref{thm:assignment-core} and from splitting $\sum_k x_k$ into the pairs of $M$ and the other players.
+\end{proof}
+
+\begin{theorem}[Best payoffs for each group]
+  \label{thm:assignment-lattice}
+  \lean{GameTheoryLib.Assignment.elim_max_min_mem_core, GameTheoryLib.Assignment.IsBuyerOptimal, GameTheoryLib.Assignment.exists_isBuyerOptimal, GameTheoryLib.Assignment.exists_sellerOptimal}
+  \leanok
+  \uses{def:assignment-game, def:core}
+  Let $x$ and $y$ be in the core. If each buyer gets the larger and each seller the smaller of the two payoffs, then the result is in the core. So there is
+  a payoff in the core that is the best one for all buyers and the worst one for all sellers, and another one that is the
+  opposite~\cite[Theorem~12]{RothSotomayor1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assignment-stable, thm:assignment-core}
+  Let $M$ be a best matching. For $(i, j) \in M$, $x_i + x_j = y_i + y_j$. So $\max(x_i, y_i) + \min(x_j, y_j) = a_{ij}$, and the new payoff is stable with $M$. The core
+  is compact, so some payoff has the largest sum for the buyers. By the first part, nobody in $P$ can get more, and nobody in $Q$ can get less. For the
+  sellers, change the roles of the two groups.
+\end{proof}
+
+\begin{theorem}[Some of the players]
+  \label{thm:assignment-totally-balanced}
+  \lean{GameTheoryLib.Assignment.restrict, GameTheoryLib.Assignment.mem_core_restrict_iff, GameTheoryLib.Assignment.isTotallyBalanced_game}
+  \leanok
+  \uses{def:assignment-game, def:core, def:totally-balanced}
+  If only the pairs in a coalition $S$ can earn something, then the core describes the subgame of $S$, and the other players get $0$. Hence assignment
+  games are totally balanced.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assignment-core}
+  All players together now have the worth $v(S)$. The members of $S$ get at least $v(S)$, so nothing is left for the others.
+\end{proof}
+
+\begin{theorem}[Competitive prices]
+  \label{thm:assignment-prices}
+  \lean{GameTheoryLib.Assignment.IsCompetitive, GameTheoryLib.Assignment.isCompetitive_iff, GameTheoryLib.Assignment.exists_isCompetitive, GameTheoryLib.Assignment.IsCompetitive.earnings_eq}
+  \leanok
+  \uses{def:assignment-game}
+  Let $a_{ij}$ be the value of the object of $j$ for the buyer $i$. Prices $p \ge 0$ are \emph{competitive} for a matching $M$ if each buyer
+  gets a best choice among all objects and no object, and if each object that is not sold has the price $0$. This holds if and only if $p$ gives the
+  payoffs of the sellers in a stable outcome with $M$. So competitive prices exist, and $M$ is a best matching.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assignment-core, thm:assignment-stable}
+  Let $x_j = p_j$, let $x_i = a_{ij} - p_j$ for $(i, j) \in M$, and let $x_i = 0$ for a buyer without an object. Then the conditions for prices are the conditions
+  of Theorem~\ref{thm:assignment-stable}.
+\end{proof}
+
+\begin{theorem}[Marginal contributions and honest reports]
+  \label{thm:assignment-honest}
+  \lean{GameTheoryLib.Assignment.IsBuyerOptimal.eq_sub, GameTheoryLib.Assignment.IsBuyerOptimal.sub_le}
+  \leanok
+  \uses{def:assignment-game, thm:assignment-stable, thm:assignment-lattice}
+  Let $x$ be the best payoff for the buyers.
+  \begin{enumerate}
+    \item Each buyer gets $x_i = v(P \cup Q) - v(P \cup Q \setminus \{i\})$.
+    \item Let the buyer $i$ report other values, and let $x'$ be the best payoff for the buyers with these reports. If $i$ gets the object of $j$ in
+      a stable outcome with $x'$, then $a_{ij} - x'_j \le x_i$.
+  \end{enumerate}
+  See~\cite[Lemma~34, Theorem~35]{RothSotomayor1992} and~\cite{Leonard1983}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assignment-totally-balanced, thm:assignment-core}
+  \begin{enumerate}
+    \item In the core, nobody gets more than the marginal contribution. For the other direction, use induction on the coalition $S$ of players that take
+      part. Let $T = S \setminus \{i\}$, and let $y$ be the best payoff for the sellers in $T$. By the induction hypothesis, $y_j \ge v(T) - v(T \setminus \{j\})$ for
+      all sellers. Moreover, $v(S) \ge a_{ij} + v(T \setminus \{j\})$. So $a_{ij} \le (v(S) - v(T)) + y_j$, and $i$ can get $v(S) - v(T)$ if the
+      others get $y$. For a seller, change the roles of the two groups.
+    \item The worth $w$ without $i$ does not depend on the report of $i$. Let $r$ be what the other pairs earn. By~(1), $a'_{ij} - x'_j = a'_{ij} + r - w$, so
+      $a_{ij} - x'_j = a_{ij} + r - w \le v(P \cup Q) - w = x_i$.
+  \end{enumerate}
+\end{proof}
+
+\begin{proposition}[Three houses]
+  \label{prop:three-houses}
+  \lean{GameTheoryLib.Examples.ThreeHouses.worth_univ, GameTheoryLib.Examples.ThreeHouses.isStable_low, GameTheoryLib.Examples.ThreeHouses.isStable_high, GameTheoryLib.Examples.ThreeHouses.isBuyerOptimal_low, GameTheoryLib.Examples.ThreeHouses.price_mem_Icc, GameTheoryLib.Examples.ThreeHouses.isCompetitive_bounds, GameTheoryLib.Examples.ThreeHouses.worth_without_first}
+  \leanok
+  \uses{def:assignment-game, thm:assignment-stable, thm:assignment-lattice, thm:assignment-prices}
+  Let the values of three families for three houses be the rows of
+  \[
+    \begin{pmatrix} 5 & 8 & 2 \\ 7 & 9 & 6 \\ 2 & 3 & 0 \end{pmatrix}.
+  \]
+  The best matching is $(1, 2), (2, 3), (3, 1)$ and earns $16$. The competitive prices lie between $(1, 3, 0)$ and $(2, 5, 1)$, and both bounds are
+  competitive. The lowest prices give the best payoff for the families. Without the first family, the others earn $11$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assignment-honest}
+  The payoffs $(5, 6, 1)$ and $(3, 5, 0)$ for the families are stable with these prices and this matching. The equations of
+  Theorem~\ref{thm:assignment-stable} for the three pairs, together with a few inequalities, give the bounds. The last number is $16 - 5$.
 \end{proof}

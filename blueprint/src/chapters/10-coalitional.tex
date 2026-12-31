@@ -33,7 +33,8 @@ a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Random orders of the 
 include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.OwenValue} contains the Owen value. For
 players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Votes over
 several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes in a space are in
-\leanmod{GameTheoryLib.Coalitional.SpatialVoting} and \leanmod{GameTheoryLib.Coalitional.VotingChaos}. Games without transferable utility
+\leanmod{GameTheoryLib.Coalitional.SpatialVoting} and \leanmod{GameTheoryLib.Coalitional.VotingChaos}. Sequences of votes are in
+\leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2840,4 +2841,77 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:stable-option, thm:stable-option-unique, thm:stable-option-dimension, thm:mckelvey}
   For the triangle, each two voters are on one side of a line through a given point, for some choice of the two. In the second part, three voters include the center or two opposite voters.
+\end{proof}
+
+\section{Agendas}
+
+\begin{definition}[Agenda]
+  \label{def:agenda}
+  \lean{GameTheoryLib.Agenda, GameTheoryLib.Agenda.options, GameTheoryLib.Agenda.winner, GameTheoryLib.Agenda.challenge, GameTheoryLib.Agenda.winner_mem_options}
+  \leanok
+  An \emph{agenda} is a binary tree with an option at the end of each branch~\cite[\S3.2]{Moulin1994}. Let a relation say which options defeat which others. The \emph{winner} of a tree with one option is this option. For a tree with a left part and a right part, the winner of the right part wins if it defeats the winner of the left part. Otherwise the winner of the left part wins.
+\end{definition}
+
+\begin{theorem}[The top cycle]
+  \label{thm:top-cycle}
+  \lean{GameTheoryLib.Agenda.winner_challenge, GameTheoryLib.Agenda.options_challenge_perm, GameTheoryLib.Agenda.reflTransGen_winner, GameTheoryLib.Agenda.exists_winner_eq, GameTheoryLib.Agenda.exists_winner_eq_iff, GameTheoryLib.Agenda.exists_winner_eq_of_reflTransGen}
+  \leanok
+  \uses{def:agenda}
+  Let there be finitely many options, and let one of each two options defeat the other one. An option $a$ is the winner of an agenda with all options if and only if chains of defeats lead from $a$ to all other options. In this case, there is such an agenda that uses each option exactly once.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The winner of a tree defeats the winner of the other part, or both are equal. So chains of defeats lead from the winner to all options in the tree.
+
+  For the other direction, start with the option $a$ alone. As long as an option is missing, some option $x$ in the tree defeats some option $y$ that is not in the tree, because chains lead from $a$ to all options. Replace $x$ in the tree by a vote between $y$ and $x$. The winner is the same as before.
+\end{proof}
+
+\begin{proposition}[Defeats in a vote]
+  \label{prop:agenda-defeats}
+  \lean{GameTheoryLib.Agenda.winner_eq_of_forall, GameTheoryLib.CoalitionalGame.defeats_or_defeats, GameTheoryLib.CoalitionalGame.Defeats.asymm, GameTheoryLib.CoalitionalGame.IsVotingGame.defeats_iff}
+  \leanok
+  \uses{def:agenda, def:nakamura-number, def:voting-game}
+  \begin{enumerate}
+    \item Let no two options defeat each other. An option that defeats all others is the winner of each agenda that contains it.
+    \item If a coalition or its complement always wins, and no voter is indifferent, then one of each two options defeats the other one.
+    \item If two winning coalitions always have a common member, then no two options defeat each other.
+    \item In a voting game, $a$ defeats $b$ if and only if all voters who like $a$ better are a winning coalition.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The first part is an induction over the tree. The other parts follow from the definitions.
+\end{proof}
+
+\begin{theorem}[Voters who look ahead]
+  \label{thm:agenda-look-ahead}
+  \lean{GameTheoryLib.Agenda.Plan, GameTheoryLib.Agenda.result, GameTheoryLib.Agenda.lookAhead, GameTheoryLib.Agenda.game, GameTheoryLib.Agenda.result_lookAhead, GameTheoryLib.Agenda.le_result_lookAhead, GameTheoryLib.Agenda.isNashEquilibrium_lookAhead}
+  \leanok
+  \uses{def:agenda, def:nakamura-number, def:voting-game, def:nash-eq}
+  The voters of a voting game go through the tree from the top. In each vote, they choose a part, and the right part is chosen if its voters are a winning coalition. Let each voter always choose the part with the better winner, or the left part if none is better. Then the result is the winner of the agenda, and this is a Nash equilibrium~\cite[Theorem~5]{Moulin1994}. The same is true
+  for each part of the tree.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:agenda-defeats}
+  Use induction over the tree. In the parts, a voter cannot improve the result. In the first vote, a voter can only change the choice in favor of the part that this voter does not like better, because additional votes never harm a side.
+\end{proof}
+
+\begin{proposition}[The power of the agenda]
+  \label{prop:last-word}
+  \lean{GameTheoryLib.Examples.LastWord.game, GameTheoryLib.Examples.LastWord.value, GameTheoryLib.Examples.LastWord.isVotingGame, GameTheoryLib.Examples.LastWord.defeats_one_two, GameTheoryLib.Examples.LastWord.defeats_two_three, GameTheoryLib.Examples.LastWord.defeats_three_zero, GameTheoryLib.Examples.LastWord.value_one_lt_value_zero, GameTheoryLib.Examples.LastWord.exists_winner_eq, GameTheoryLib.Examples.LastWord.agenda, GameTheoryLib.Examples.LastWord.result_agenda, GameTheoryLib.Examples.LastWord.exists_winner_triangle}
+  \leanok
+  \uses{def:agenda, def:weighted-majority, thm:agenda-look-ahead, def:stable-option, prop:voting-plane}
+  Let three voters decide by majority between the options $0, 1, 2, 3$. They like the options in the orders $0, 1, 2, 3$ and $3, 0, 1, 2$ and $2, 3, 0, 1$, with the best option first. Then each option is the winner of an agenda that uses each option once. For some agenda, voters who look ahead get option $1$, although all of them like option $0$ better.
+
+  For the triangle of Proposition~\ref{prop:voting-plane}, there is an agenda with $x$ and the winner $y$, for all points $x$ and $y$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:top-cycle}
+  Option $1$ defeats option $2$, option $2$ defeats option $3$, option $3$ defeats option $0$, and option $0$ defeats option $1$. So all options are in one cycle.
 \end{proof}

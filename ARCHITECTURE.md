@@ -540,6 +540,8 @@ GameTheoryLib/
 │   ├── Nakamura.lean                     votes over several options & Nakamura's theorem
 │   ├── SpatialVoting.lean                votes in a space & the number of safe dimensions (Phase 8AA)
 │   ├── VotingChaos.lean                  McKelvey's theorem on chains of votes (Phase 8AA)
+│   ├── Agenda.lean                       sequences of votes & the top cycle (Phase 8AB)
+│   ├── AgendaVoting.lean                 voters who look ahead (Phase 8AB)
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
@@ -816,6 +818,7 @@ Active module flow:
   MathlibExtras/LinearProgramming + Coalitional/{Balanced, Nucleolus} ──► Coalitional/Kohlberg ──► Coalitional/Bankruptcy
   Coalitional/{Kohlberg, LeastCore, VotingGame} ──► Coalitional/WeightedMajority
   Coalitional/WeightedMajority ──► Coalitional/Nakamura ──► Coalitional/SpatialVoting ──► Coalitional/VotingChaos
+  Coalitional/Nakamura ──► Coalitional/Agenda ──► Coalitional/AgendaVoting
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley

@@ -368,6 +368,20 @@ example (v : Fin 3 → ℝ) : ∃ x, (game 3 2 two_pos).IsStableOption v x :=
 
 end VotingPlane
 
+section LastWord
+
+-- Every voter who looks ahead prefers option `0` to the result.
+example (i : Fin 3) : LastWord.value i (LastWord.agenda.result LastWord.game
+    fun i => LastWord.agenda.lookAhead LastWord.game LastWord.value i) < LastWord.value i 0 := by
+  rw [LastWord.result_agenda]
+  exact LastWord.value_one_lt_value_zero i
+
+-- If smaller numbers defeat larger numbers, then `0` wins for every agenda.
+example (T : Agenda ℕ) (h : 0 ∈ T.options) : T.winner (· < ·) = 0 :=
+  T.winner_eq_of_forall (fun _ _ => lt_asymm) (fun _ => Nat.pos_of_ne_zero) h
+
+end LastWord
+
 section WeightedGlove
 
 open CoalitionalGame

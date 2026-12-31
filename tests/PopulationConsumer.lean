@@ -147,4 +147,13 @@ example [Fintype A] [Nonempty A] {c : A → ℝ → ℝ} (hc : ∀ a, Continuous
     (continuous_drift (continuous_excessPayoffRule (continuous_payoff_loadGame hc)))
     hasPositiveCorrelation_excessPayoffRule hasNashStationarity_excessPayoffRule⟩
 
+-- In a contractive game, the comparison rule leads to equilibria from each start.
+example [Fintype A] {u : A → A → ℝ} {K : ℝ} (hK : ∀ a b, |u a b| ≤ K)
+    (hu : (matching u).IsContractive) (y : StdSimplex ℝ A) :
+    ∃ x, IsRevisionPath ((matching u).comparisonRule 1) x ∧ x 0 = y ∧
+      ∃ z, MapClusterPt z atTop x ∧ (matching u).IsNashEquilibrium z := by
+  obtain ⟨x, hx, rfl⟩ := (isLipschitz_matching hK).exists_isRevisionPath_comparisonRule le_rfl y
+  obtain ⟨z, -, hz⟩ := isCompact_univ.exists_mapClusterPt (f := atTop) (u := x) (by simp)
+  exact ⟨x, hx, rfl, z, hz, hu.isNashEquilibrium_of_comparisonRule hx hz⟩
+
 end Revision

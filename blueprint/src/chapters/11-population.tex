@@ -433,6 +433,19 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   The sum $\sum_a V_a F_a$ of the mixture is the weighted sum for all rules. If the drift of the mixture is zero, then all terms with a positive weight are zero, so the drifts of these rules are zero.
 \end{proof}
 
+\begin{theorem}[Limit points of a path]
+  \label{thm:revision-limit-points}
+  \lean{GameTheoryLib.PopulationGame.IsRevisionPath.eq_zero_of_mapClusterPt}
+  \leanok
+  \uses{def:revision-rule}
+  Let the drift be continuous. Let $P$ and $g$ be continuous functions of the state with $g \ge 0$. If $P$ increases along a path at least at the rate $g$, then $g$ is zero in each limit point of the path.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The function $P$ is bounded and does not decrease along the path, so it converges. Suppose that $g > 0$ in a limit point. Then $P$ increases at least at a rate $c > 0$ close to this point. The shares change at most at a fixed rate. So each time that the path comes close to the point, it stays close for a fixed time, and $P$ increases by a fixed amount. This happens again and again, which is not possible.
+\end{proof}
+
 \begin{theorem}[Learning in potential games]
   \label{thm:revision-potential}
   \lean{GameTheoryLib.PopulationGame.IsPotential, GameTheoryLib.PopulationGame.isPotential_matching, GameTheoryLib.PopulationGame.isPotential_loadGame, GameTheoryLib.PopulationGame.drift_eq_zero_of_mapClusterPt, GameTheoryLib.PopulationGame.IsRevisionPath.isNashEquilibrium_of_mapClusterPt, GameTheoryLib.PopulationGame.IsRevisionPath.tendsto_of_unique, GameTheoryLib.PopulationGame.IsRevisionPath.isNashEquilibrium_of_commonInterest, GameTheoryLib.PopulationGame.exists_forall_tendsto_loadGame}
@@ -447,8 +460,22 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 
 \begin{proof}
   \leanok
-  \uses{thm:population-existence, thm:contractive-games}
-  The potential never decreases along a path, and it is bounded, so it converges. Suppose that the drift is not zero in a limit point. Then the potential increases at least at a rate $c > 0$ close to this point. The shares change at most at a fixed rate. So each time that the path comes close to the point, it stays close for a fixed time, and the potential increases by a fixed amount. This happens again and again, which is not possible. In the last part, the game is strictly contractive.
+  \uses{thm:revision-limit-points, thm:population-existence, thm:contractive-games}
+  The potential increases at the rate $\sum_a V_a F_a \ge 0$. By Theorem~\ref{thm:revision-limit-points}, this rate is zero in each limit point, so the drift is zero. In the last part, the game is strictly contractive.
+\end{proof}
+
+\begin{theorem}[Learning in contractive games]
+  \label{thm:contractive-learning}
+  \lean{GameTheoryLib.PopulationGame.IsContractive.isNashEquilibrium_of_excessPayoffRule, GameTheoryLib.PopulationGame.IsContractive.isNashEquilibrium_of_comparisonRule, GameTheoryLib.PopulationGame.IsContractive.tendsto_excessPayoffRule, GameTheoryLib.PopulationGame.IsContractive.tendsto_comparisonRule}
+  \leanok
+  \uses{def:revision-rule, thm:contractive-games}
+  Let random matching with finitely many actions be a contractive game. Take a path of the excess payoff rule, or of the comparison rule with the exponent $1$. Then each limit point is a Nash equilibrium. If there is only one Nash equilibrium, then the path converges to it. The text of~\cite[\S 6.7]{LasaulceTembine2011} states this for pairwise comparison, without a proof.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:revision-limit-points}
+  Write $F(x) = Ax$. A small step from $x$ in the direction of the drift $V$ stays in the simplex. So $V \cdot AV \le 0$. For the excess payoff rule, let $e_a = (F_a - x \cdot F)_+$. The derivative of $\frac{1}{2} \sum_a e_a^2$ is $V \cdot AV - (\sum_a e_a) (\sum_a e_a^2)$. For the comparison rule, let $d_{ba} = (F_a - F_b)_+$. The derivative of $\frac{1}{2} \sum_{b, a} x_b d_{ba}^2$ is at most $V \cdot AV - \frac{1}{2} \sum_{b, a} x_b d_{ba}^3$. If the last sum is zero, then no action in use can be improved.
 \end{proof}
 
 \begin{theorem}[Existence of paths]
@@ -504,13 +531,15 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 
 \begin{theorem}[Rock, paper, scissors]
   \label{thm:rps-replicator}
-  \lean{GameTheoryLib.Examples.RockPaperScissors.isNashEquilibrium_center, GameTheoryLib.Examples.RockPaperScissors.isGloballyEvolutionarilyStable_center, GameTheoryLib.Examples.RockPaperScissors.tendsto_center, GameTheoryLib.Examples.RockPaperScissors.monotoneOn_relEntropy, GameTheoryLib.Examples.RockPaperScissors.relEntropy_eq, GameTheoryLib.Examples.RockPaperScissors.not_tendsto_center, GameTheoryLib.Examples.RockPaperScissors.exists_forall_le_weights, GameTheoryLib.Examples.RockPaperScissors.tendsto_timeAverage}
+  \lean{GameTheoryLib.Examples.RockPaperScissors.isNashEquilibrium_center, GameTheoryLib.Examples.RockPaperScissors.isGloballyEvolutionarilyStable_center, GameTheoryLib.Examples.RockPaperScissors.tendsto_center, GameTheoryLib.Examples.RockPaperScissors.monotoneOn_relEntropy, GameTheoryLib.Examples.RockPaperScissors.relEntropy_eq, GameTheoryLib.Examples.RockPaperScissors.not_tendsto_center, GameTheoryLib.Examples.RockPaperScissors.exists_forall_le_weights, GameTheoryLib.Examples.RockPaperScissors.tendsto_timeAverage, GameTheoryLib.Examples.RockPaperScissors.isContractive, GameTheoryLib.Examples.RockPaperScissors.isNashEquilibrium_iff, GameTheoryLib.Examples.RockPaperScissors.tendsto_comparisonRule, GameTheoryLib.Examples.RockPaperScissors.tendsto_excessPayoffRule}
   \leanok
-  \uses{thm:replicator-convergence, thm:time-average}
+  \uses{thm:replicator-convergence, thm:time-average, thm:contractive-learning}
   A win yields $w$ and a loss costs $l$. The state $(1/3, 1/3, 1/3)$ is a Nash equilibrium. If $w > l$,
   it is globally evolutionarily stable, and it attracts every path that uses all three actions. If
   $w \le l$, no path converges to it, except the constant one. If $w = l > 0$, then the averages over time
-  converge to it on each path that uses all three actions. The game
+  converge to it on each path that uses all three actions. If $w \ge l$ and $w > 0$, then it is the only
+  Nash equilibrium, and all paths of the excess payoff rule and of the comparison rule with the exponent $1$
+  converge to it. The game
   is~\cite[Example~13.20]{Sandholm2015}, and the case $w < l$ is Example~13.26. There, the paths approach a
   cycle along the edges, which is not proved here.
 \end{theorem}
@@ -521,6 +550,7 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   If $w \le l$ and all actions are in use, the relative entropy does not decrease, so it cannot tend to
   zero. If an action is not in use at time zero, it never appears. For $w = l$, the relative entropy is
   constant, so no share comes close to zero, and Theorem~\ref{thm:time-average} applies.
+  For $w \ge l$, the game is contractive, and Theorem~\ref{thm:contractive-learning} applies.
 \end{proof}
 
 \begin{theorem}[Help in a circle]

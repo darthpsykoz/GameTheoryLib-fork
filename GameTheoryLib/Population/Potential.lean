@@ -1,16 +1,14 @@
 module
 
-public import GameTheoryLib.Population.Revision
+public import GameTheoryLib.Population.LongRun
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import GameTheoryLib.Population.Equilibrium
 import GameTheoryLib.Population.Stability
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -127,21 +125,13 @@ theorem isStrictlyContractive_loadGame [Finite A] {c : A → ℝ → ℝ} (hc : 
 
 /-! ### Convergence -/
 
-private theorem monotoneOn_of_deriv {f f' : ℝ → ℝ} {S : ℝ} (hS : 0 ≤ S) {T : ℝ}
-    (hf : ∀ t, 0 ≤ t → HasDerivWithinAt f (f' t) (Ici 0) t) (hf' : ∀ t ∈ Icc S T, 0 ≤ f' t) :
-    MonotoneOn f (Icc S T) := by
-  refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc S T)
-    (fun t ht => (hf t (hS.trans ht.1)).continuousWithinAt.mono fun s hs => hS.trans hs.1)
-    (f' := f') (fun t ht => ?_) fun t ht => hf' t (interior_subset ht)
-  have ht' := interior_subset ht
-  exact (hf t (hS.trans ht'.1)).mono fun s hs => hS.trans (interior_subset hs).1
-
 /-- In a potential game, the potential never decreases if the rule has positive correlation. -/
 theorem IsRevisionPath.monotoneOn_potential (hx : IsRevisionPath ρ x) (hP : G.IsPotential P)
     (hρ : G.HasPositiveCorrelation ρ) : MonotoneOn (fun t => P (x t)) (Ici 0) := by
   intro s hs t _ hst
-  refine monotoneOn_of_deriv hs (fun r hr => hP x _ r (hx r hr)) (fun r _ => ?_)
-    ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩ hst
+  refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
+    (fun r hr => (hP x _ r (hx r hr)).continuousWithinAt) (fun r hr => (hP x _ r
+      (hx r (interior_subset hr))).mono interior_subset) (fun r _ => ?_) hs (hs.trans hst) hst
   by_cases h : ∃ a, drift ρ (x r) a ≠ 0
   · exact (hρ _ h).le
   · push Not at h
@@ -157,69 +147,12 @@ theorem drift_eq_zero_of_mapClusterPt (hx : IsRevisionPath ρ x) (hP : G.IsPoten
     (hd : ∀ a, Continuous fun x => drift ρ x a) (hρ : G.HasPositiveCorrelation ρ)
     (hz : MapClusterPt z atTop x) (a : A) : drift ρ z a = 0 := by
   by_contra ha
-  let g (y : StdSimplex ℝ A) : ℝ := ∑ a, drift ρ y a * G.payoff y a
-  have hg : Continuous g := continuous_finsetSum _ fun a _ => (hd a).mul (hG a)
-  have hgz : 0 < g z := hρ z ⟨a, ha⟩
-  -- Close to `z`, the potential increases at least at the rate `c`.
-  let c := g z / 2
-  have hc : 0 < c := half_pos hgz
-  have hnhds : {y | c < g y} ∈ 𝓝 z := (isOpen_lt continuous_const hg).mem_nhds (half_lt_self hgz)
-  rw [(StdSimplex.isEmbedding_toFun_comp_weights ℝ A).isInducing.nhds_eq_comap] at hnhds
-  obtain ⟨r, hr, hball⟩ := (Metric.nhds_basis_ball.comap _).mem_iff.1 hnhds
-  replace hball (y : StdSimplex ℝ A) (hy : ∀ a, |y.weights a - z.weights a| < r) : c < g y :=
-    hball ((dist_pi_lt_iff hr).2 hy)
-  -- The shares change at most at the rate `M`.
-  obtain ⟨M, hM₀, hM⟩ : ∃ M > 0, ∀ y a, |drift ρ y a| ≤ M := by
-    choose C hC using fun a => (isCompact_range (hd a).abs).bddAbove
-    obtain ⟨D, hD⟩ := (Set.finite_range C).bddAbove
-    exact ⟨max D 1, lt_max_of_lt_right one_pos, fun y a =>
-      ((hC a ⟨y, rfl⟩).trans (hD ⟨a, rfl⟩)).trans (le_max_left _ _)⟩
-  let τ := r / (2 * M)
-  have hτ : 0 < τ := by positivity
-  have hmove {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (a : A) :
-      |(x t).weights a - (x s).weights a| ≤ M * (t - s) := by
-    have h₁ := (convex_Icc s t).norm_image_sub_le_of_norm_hasDerivWithin_le
-      (f := fun t => (x t).weights a) (fun q (hq : q ∈ Icc s t) =>
-        (hx q (hs.trans hq.1) a).mono fun p (hp : p ∈ Icc s t) => hs.trans hp.1)
-      (fun q _ => hM (x q) a) ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩
-    rwa [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.2 hst)] at h₁
-  have hgain {s : ℝ} (hs : 0 ≤ s) (hsz : ∀ a, |(x s).weights a - z.weights a| < r / 2) :
-      P (x s) + c * τ ≤ P (x (s + τ)) := by
-    have h₁ := monotoneOn_of_deriv (S := s) (T := s + τ) (f := fun t => P (x t) - c * t) hs
-      (fun t ht => (hP x _ t (hx t ht)).sub
-        (((hasDerivAt_id t).const_mul c).hasDerivWithinAt)) (fun t ht => ?_)
-      ⟨le_rfl, by linarith⟩ ⟨by linarith, le_rfl⟩ (by linarith)
-    · simp only at h₁
-      linarith
-    · have h₂ := hball (x t) fun a => by
-        have h₃ := hmove hs ht.1 a
-        have h₄ : M * (t - s) ≤ r / 2 := by
-          calc M * (t - s) ≤ M * τ := mul_le_mul_of_nonneg_left (by linarith [ht.2]) hM₀.le
-            _ = r / 2 := by simp only [τ]; field_simp
-        have h₅ := abs_sub_le ((x t).weights a) ((x s).weights a) (z.weights a)
-        linarith [hsz a]
-      simp only [g] at h₂
-      simp only [mul_one]
-      linarith
-  -- But the potential has a limit.
-  obtain ⟨B, hB⟩ := (isCompact_range hPc).bddAbove
-  have hmono := hx.monotoneOn_potential hP hρ
-  have hlim : Tendsto (fun t => P (x (max t 0))) atTop
-      (𝓝 (⨆ t, P (x (max t 0)))) :=
-    tendsto_atTop_ciSup (fun s t hst => hmono (le_max_right _ _) (le_max_right _ _)
-      (max_le_max_right 0 hst)) ⟨B, by rintro _ ⟨t, rfl⟩; exact hB ⟨_, rfl⟩⟩
-  have hdiff : Tendsto (fun t => P (x (max (t + τ) 0)) - P (x (max t 0))) atTop (𝓝 0) := by
-    simpa using (hlim.comp (tendsto_atTop_add_const_right _ τ tendsto_id)).sub hlim
-  have hsmall := (hdiff.eventually_lt_const (mul_pos hc hτ)).and (eventually_ge_atTop 0)
-  have hnear : ∀ᶠ y in 𝓝 z, ∀ a, |y.weights a - z.weights a| < r / 2 := by
-    refine eventually_all.2 fun a => ?_
-    have h₁ : Continuous fun y : StdSimplex ℝ A => |y.weights a - z.weights a| :=
-      ((StdSimplex.continuous_weights_apply ℝ a).sub continuous_const).abs
-    exact (h₁.tendsto z).eventually_lt_const (by simpa using half_pos hr)
-  obtain ⟨s, hs, hs', hs₀⟩ := ((mapClusterPt_iff_frequently.1 hz _ hnear).and_eventually
-    hsmall).exists
-  rw [max_eq_left hs₀, max_eq_left (by linarith)] at hs'
-  linarith [hgain hs₀ hs]
+  refine (hρ z ⟨a, ha⟩).ne' (hx.eq_zero_of_mapClusterPt hPc (continuous_finsetSum _ fun a _ =>
+    (hd a).mul (hG a)) hd (fun y => ?_) (fun t ht => ⟨_, hP x _ t (hx t ht), le_rfl⟩) hz)
+  by_cases h : ∃ a, drift ρ y a ≠ 0
+  · exact (hρ _ h).le
+  · push Not at h
+    simp [h]
 
 /-- **Learning finds equilibria in potential games.** Let the rule have positive correlation and
 Nash stationarity. If a path comes close to a state again and again, then this state is a Nash

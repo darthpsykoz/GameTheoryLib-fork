@@ -29,6 +29,7 @@ public import GameTheoryLib.MathlibExtras.GenericMatrix
 public import GameTheoryLib.MathlibExtras.GenericProducts
 public import GameTheoryLib.MathlibExtras.GibbsLaw
 public import GameTheoryLib.MathlibExtras.GlobalSolution
+public import GameTheoryLib.MathlibExtras.GrowthRate
 public import GameTheoryLib.MathlibExtras.Helmholtz
 public import GameTheoryLib.MathlibExtras.Hoeffding
 public import GameTheoryLib.MathlibExtras.InjectiveChoice

@@ -89,6 +89,7 @@ GameTheoryLib/
 │   ├── GenericProducts.lean              almost all matrices agree with products only on few places
 │   ├── GibbsLaw.lean                     laws with exponential weights & their limits
 │   ├── GlobalSolution.lean               global solutions of bounded Lipschitz differential equations
+│   ├── GrowthRate.lean                   functions with a growth rate, relative entropy
 │   ├── Helmholtz.lean                    three-term complexes and finite simple graph flows
 │   ├── Hoeffding.lean                    exponential moment bounds for real simplex averages
 │   ├── InjectiveChoice.lean              different elements from large sets
@@ -172,6 +173,7 @@ GameTheoryLib/
 │   ├── Proper.lean                       equilibria in which costly mistakes are less likely
 │   ├── Rationalizable.lean               rationalizable strategies & dominance by mixed strategies
 │   ├── Replicator.lean                   replicator dynamics for several players (Phase 5AH)
+│   ├── ReplicatorPaths.lean              where these paths end, zero-sum games (Phase 5AI)
 │   ├── SinglePeaked.lean                 votes over options on a line & the median voter
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
@@ -852,6 +854,8 @@ Active module flow:
   MathlibExtras/Mixture + NormalForm/MixedStrategy ──► Repeated/Learning/Reinforcement
   MathlibExtras/{GlobalSolution, Tilt} + NormalForm/MixedStrategy ──► NormalForm/Replicator
   NormalForm/Replicator + Repeated/Learning/Reinforcement ──► Repeated/Learning/SmallSteps
+  MathlibExtras/RelativeEntropy ──► MathlibExtras/GrowthRate
+  MathlibExtras/GrowthRate + NormalForm/Replicator ──► NormalForm/ReplicatorPaths
   MathlibExtras/MirrorMap ──► Repeated/NoRegret/DualAveraging ──► Repeated/NoRegret/EntropicHedge
   MathlibExtras/MirrorMap ──► MathlibExtras/NegEntropy ──► Repeated/NoRegret/EntropicHedge
   NormalForm/Smoothness + NormalForm/Potential/{Congestion, Concave} ──► NormalForm/Potential/AffineCongestion
@@ -918,7 +922,7 @@ Active module flow:
   MathlibExtras/SimplexProduct + Population/Defs ──► Population/Equilibrium
   MathlibExtras/{GlobalSolution, Tilt} + Population/Replicator ──► Population/Existence
   MathlibExtras/MonotoneVI + Population/Stability ──► Population/Contractive
-  MathlibExtras/RelativeEntropy ──► Population/Replicator ──► Population/Dominance
+  MathlibExtras/GrowthRate ──► Population/Replicator ──► Population/Dominance
   Population/{Contractive, Existence, Replicator, Stability} ──► Population/Convergence
   Population/Existence ──► Population/TimeAverage ──► Population/Permanence
   Population/Replicator ──► Population/Revision

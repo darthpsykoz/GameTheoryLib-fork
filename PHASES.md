@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AI | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1796,7 +1796,7 @@ but $(1,1)$ achieves $0$.
 
 ## 5 Stochastic and repeated games
 
-Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AH belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
+Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AI belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
@@ -2559,6 +2559,23 @@ of an action grows if its payoff is larger than the average.
 is the equilibrium, but the low power is better for both.
 
 **Plan and reading.** [Implementation plan](plans/5AH.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[LT11]` §§6.4.2–6.4.3 with the
+[errata](plans/LT11-errata.md#cross-learning).
+
+### 5AI Paths of the replicator dynamics
+
+This phase answers where the [paths of the replicator dynamics](GameTheoryLib/NormalForm/ReplicatorPaths.lean) from 5AH can end.
+
+- [x] **Limits.** A profile is a rest point if and only if each player gets the same payoff from all actions in use (`StrategicGame.replicator_eq_zero_iff`). If
+  all actions are in use and the path converges, then the limit is an equilibrium (`IsReplicatorPath.isNashEquilibrium_of_tendsto`). An action that is always
+  worse than another one disappears (`IsReplicatorPath.tendsto_weights_zero`).
+- [x] **Two players with opposite interests.** The total relative entropy of an equilibrium never grows (`IsReplicatorPath.antitoneOn_relEntropy`). It is
+  constant if the equilibrium uses all actions (`IsReplicatorPath.relEntropy_eq`). So a path that uses all actions does not converge, unless it starts at an
+  equilibrium (`IsReplicatorPath.eq_of_tendsto`).
+
+**Example.** In [matching pennies](GameTheoryLib/Examples/Repeated/CirclingPennies.lean), the replicator dynamics do not converge, but cross learning settles at a pure
+profile for each step. So the replicator dynamics do not tell us how the learning rule ends.
+
+**Plan and reading.** [Implementation plan](plans/5AI.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[LT11]` §6.4.3 with the
 [errata](plans/LT11-errata.md#cross-learning).
 
 ## 6 Extensive-form games

@@ -1,0 +1,178 @@
+module
+
+public import GameTheoryLib.NormalForm.ReplicatorPaths
+public import GameTheoryLib.Repeated.Learning.SmallSteps
+
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+/-!
+# Cross learning in matching pennies
+
+Two players show a side of a coin. Player `0` wins if the sides are equal, and player `1` wins if
+they are different. The winner gets `3 / 4` and the other player gets `1 / 4`.
+
+The replicator dynamics do not converge, except if they start at the equilibrium
+(`not_tendsto`). Cross learning with the step `l` follows these dynamics for a time `T / l`. But in
+the end, it always settles at a pure profile (`exists_far_le`), and this is never an equilibrium.
+So the replicator dynamics do not tell us how the learning rule ends.
+
+Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §6.4.2. The
+text says that cross learning does not converge in general, since the replicator dynamics may not
+converge.
+-/
+
+namespace GameTheoryLib.Examples.CirclingPennies
+
+@[expose] public section
+
+open Convexity Filter MathlibExtras Reinforcement StrategicGame
+open scoped Topology
+
+/-- The winner gets `3 / 4`, and the other player gets `1 / 4`. -/
+noncomputable def payoff (a : Fin 2 → Bool) (i : Fin 2) : ℝ :=
+  if (a 0 = a 1) = (i = 0) then 3 / 4 else 1 / 4
+
+/-- Matching pennies with positive payoffs. -/
+noncomputable def game : StrategicGame (Fin 2) ℝ where
+  strategy _ := Bool
+  payoff := payoff
+
+instance (i : Fin 2) : Fintype (game.strategy i) := inferInstanceAs (Fintype Bool)
+
+instance (i : Fin 2) : Nonempty (game.strategy i) := inferInstanceAs (Nonempty Bool)
+
+private theorem sum_eq (a : Fin 2 → Bool) : ∑ i, payoff a i = 1 := by
+  rw [Fin.sum_univ_two, payoff, payoff]
+  by_cases h : a 0 = a 1 <;> simp [h] <;> norm_num
+
+/-- The sum of the payoffs is one. -/
+theorem sum_payoff (a : game.Profile) : ∑ i, game.payoff a i = 1 := sum_eq a
+
+private theorem mem_Ioo (a : Fin 2 → Bool) (i : Fin 2) : payoff a i ∈ Set.Ioo (0 : ℝ) 1 := by
+  rw [payoff]
+  split_ifs <;> constructor <;> norm_num
+
+/-- All payoffs are between zero and one. -/
+theorem payoff_mem (a : game.Profile) (i : Fin 2) : game.payoff a i ∈ Set.Ioo (0 : ℝ) 1 :=
+  mem_Ioo a i
+
+/-- No pure profile is an equilibrium. -/
+theorem not_isNashEquilibrium (a : game.Profile) : ¬game.IsNashEquilibrium a := by
+  intro h
+  have key (a : Fin 2 → Bool) : ∃ i, payoff a i < payoff (Function.update a i (!(a i))) i := by
+    by_cases h : a 0 = a 1
+    · refine ⟨1, ?_⟩
+      rw [payoff, payoff]
+      cases h₀ : a 0 <;> cases h₁ : a 1 <;> simp_all <;> norm_num
+    · refine ⟨0, ?_⟩
+      rw [payoff, payoff]
+      cases h₀ : a 0 <;> cases h₁ : a 1 <;> simp_all <;> norm_num
+  obtain ⟨i, hi⟩ := key a
+  exact absurd (h i (!(a i))) (not_le.2 hi)
+
+private theorem payoff_update_zero (a : Fin 2 → Bool) (c : Bool) :
+    payoff (Function.update a 0 c) 0 =
+      1 / 2 * (StdSimplex.single (R := ℝ) (a 1)).weights c + 1 / 4 := by
+  rw [payoff]
+  cases c <;> cases h : a 1 <;> simp [h] <;> norm_num
+
+private theorem payoff_update_one (a : Fin 2 → Bool) (c : Bool) :
+    payoff (Function.update a 1 c) 1 =
+      1 / 2 * (StdSimplex.single (R := ℝ) (a 0)).weights (!c) + 1 / 4 := by
+  rw [payoff]
+  cases c <;> cases h : a 0 <;> simp [h] <;> norm_num
+
+private theorem average_eq (x : Fin 2 → MixedStrategy Bool) (j : Fin 2) (c : Bool) :
+    ((independentProduct x).iConvexComb fun a =>
+      1 / 2 * (StdSimplex.single (R := ℝ) (a j)).weights c + 1 / 4) =
+        1 / 2 * (x j).weights c + 1 / 4 := by
+  have h := iConvexComb_independentProduct_mul x j
+    (fun b => (StdSimplex.single (R := ℝ) b).weights c) (fun _ => 1) (by simp)
+  rw [iConvexComb_const, mul_one, iConvexComb_weights_single] at h
+  simp only [mul_one] at h
+  rw [iConvexComb_add_const, iConvexComb_const_mul, h]
+
+/-- The payoff of player `0` from the side `c`. -/
+theorem expectedPayoff_zero (x : game.mixedExtension.Profile) (c : Bool) :
+    game.expectedPayoff (deviate (G := game.mixedExtension) x 0 (StdSimplex.single c)) 0 =
+      1 / 2 * (x 1).weights c + 1 / 4 := by
+  refine (game.iConvexComb_independentProduct_deviate x 0 c).symm.trans ?_
+  exact (iConvexComb_congr fun a _ => payoff_update_zero a c).trans (average_eq x 1 c)
+
+/-- The payoff of player `1` from the side `c`. -/
+theorem expectedPayoff_one (x : game.mixedExtension.Profile) (c : Bool) :
+    game.expectedPayoff (deviate (G := game.mixedExtension) x 1 (StdSimplex.single c)) 1 =
+      1 / 2 * (x 0).weights (!c) + 1 / 4 := by
+  refine (game.iConvexComb_independentProduct_deviate x 1 c).symm.trans ?_
+  exact (iConvexComb_congr fun a _ => payoff_update_one a c).trans (average_eq x 0 (!c))
+
+/-- Both players use both sides with the same probability. -/
+noncomputable def center : game.mixedExtension.Profile :=
+  fun _ => (StdSimplex.barycenter : StdSimplex ℝ Bool)
+
+/-- At the center, each side has the probability `1 / 2`. -/
+theorem center_weights (i : Fin 2) (c : game.strategy i) : (center i).weights c = 1 / 2 := by
+  have h (c : Bool) : (StdSimplex.barycenter : StdSimplex ℝ Bool).weights c = 1 / 2 := by
+    rw [StdSimplex.weights_barycenter_apply]
+    norm_num
+  exact h c
+
+/-- The center is an equilibrium. -/
+theorem isNashEquilibrium_center : game.mixedExtension.IsNashEquilibrium center := by
+  have h₀ (c : Bool) := (expectedPayoff_zero center c).trans
+    (congrArg (fun w : ℝ => 1 / 2 * w + 1 / 4) (center_weights 1 c))
+  have h₁ (c : Bool) := (expectedPayoff_one center c).trans
+    (congrArg (fun w : ℝ => 1 / 2 * w + 1 / 4) (center_weights 0 (!c)))
+  refine isNashEquilibrium_mixedExtension_of_const_pure fun i a b => ?_
+  fin_cases i
+  · exact (h₀ a).trans (h₀ b).symm
+  · exact (h₁ a).trans (h₁ b).symm
+
+private theorem weights_eq_half (p : MixedStrategy Bool)
+    (h : 1 / 2 * p.weights true + 1 / 4 = 1 / 2 * p.weights false + 1 / 4) (c : Bool) :
+    p.weights c = 1 / 2 := by
+  have hsum : p.weights true + p.weights false = 1 := by
+    rw [← Fintype.sum_bool, StdSimplex.total_of_fintype]
+  cases c <;> linarith
+
+/-- **The replicator dynamics do not converge.** If a path uses both sides at the start and does not
+start at the center, then it does not converge. -/
+theorem not_tendsto {y : ℝ → game.mixedExtension.Profile} (hy : IsReplicatorPath game y)
+    (h₀ : ∀ i c, 0 < (y 0 i).weights c) (hne : y 0 ≠ center) (z : game.mixedExtension.Profile) :
+    ¬Tendsto y atTop (𝓝 z) := by
+  intro hz
+  have h₁ := hy.isNashEquilibrium_of_tendsto h₀ hz
+  have h₂ := hy.eq_of_tendsto (by simp) sum_payoff isNashEquilibrium_center
+    (fun i c => by rw [center_weights]; norm_num) h₀ hz le_rfl
+  subst h₂
+  have hrow := (h₁.expectedPayoff_eq_of_pos (h₀ 0 true)).symm.trans
+    (h₁.expectedPayoff_eq_of_pos (h₀ 0 false))
+  have hcol := (h₁.expectedPayoff_eq_of_pos (h₀ 1 true)).symm.trans
+    (h₁.expectedPayoff_eq_of_pos (h₀ 1 false))
+  have e₁ := (expectedPayoff_zero (y 0) true).symm.trans
+    (hrow.trans (expectedPayoff_zero (y 0) false))
+  have e₂ := (expectedPayoff_one (y 0) true).symm.trans
+    (hcol.trans (expectedPayoff_one (y 0) false))
+  rw [Bool.not_true, Bool.not_false] at e₂
+  refine hne (funext fun i => StdSimplex.weights_inj.1 (Finsupp.ext fun c => ?_))
+  rw [center_weights]
+  fin_cases i
+  · exact weights_eq_half (y 0 0) e₂.symm c
+  · exact weights_eq_half (y 0 1) e₁ c
+
+/-- **Cross learning settles** for each step `l`, although no pure profile is an equilibrium. -/
+theorem exists_far_le {l : ℝ} (hl : l ∈ Set.Ioc (0 : ℝ) 1) :
+    ∃ C q : ℝ, 0 < q ∧ q < 1 ∧ ∀ (x : ∀ i, MixedStrategy (game.strategy i)) (t : ℕ), ∀ δ > 0,
+      δ ≤ 1 → eventWeight (crossLaw game l x t) {y | ∀ a, ¬Close δ a y} ≤ C * q ^ t / √δ := by
+  obtain ⟨C, q, hq₀, hq₁, h⟩ := Reinforcement.exists_far_le (τ := id)
+    (ρ := fun a i => l * game.payoff a i) (fun a => ⟨a, rfl, .refl⟩) fun a i =>
+      ⟨mul_pos hl.1 (payoff_mem a i).1,
+        (mul_le_of_le_one_left (payoff_mem a i).1.le hl.2).trans_lt (payoff_mem a i).2⟩
+  exact ⟨C, q, hq₀, hq₁, fun x t δ hδ hδ₁ => by simpa [crossLaw] using h x t δ hδ hδ₁⟩
+
+end
+
+end GameTheoryLib.Examples.CirclingPennies

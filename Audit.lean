@@ -827,6 +827,16 @@ run_cmd do
 #print axioms GameTheoryLib.Reinforcement.exists_not_close_le_of_dominant
 #print axioms GameTheoryLib.Examples.SmallStepLinks.eventually_lt
 
+-- Phase 5AI · Paths of the replicator dynamics
+#print axioms GameTheoryLib.StrategicGame.replicator_eq_zero_iff
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.isNashEquilibrium_of_tendsto
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_weights_zero
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.antitoneOn_relEntropy
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.relEntropy_eq
+#print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.eq_of_tendsto
+#print axioms GameTheoryLib.Examples.CirclingPennies.not_tendsto
+#print axioms GameTheoryLib.Examples.CirclingPennies.exists_far_le
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

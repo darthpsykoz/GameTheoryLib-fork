@@ -34,7 +34,8 @@ include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.
 players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Votes over
 several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes in a space are in
 \leanmod{GameTheoryLib.Coalitional.SpatialVoting} and \leanmod{GameTheoryLib.Coalitional.VotingChaos}. Sequences of votes are in
-\leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}. Games without transferable utility
+\leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
+\leanmod{GameTheoryLib.Coalitional.StableSet}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2914,4 +2915,78 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:top-cycle}
   Option $1$ defeats option $2$, option $2$ defeats option $3$, option $3$ defeats option $0$, and option $0$ defeats option $1$. So all options are in one cycle.
+\end{proof}
+
+\section{Stable sets}
+
+\begin{definition}[Stable sets of a relation]
+  \label{def:stable-set}
+  \lean{GameTheoryLib.IsStableFor, GameTheoryLib.isStableFor_iff, GameTheoryLib.IsStableFor.subset, GameTheoryLib.IsStableFor.not_dominates, GameTheoryLib.IsStableFor.exists_dominates, GameTheoryLib.IsStableFor.mem_of_forall, GameTheoryLib.IsStableFor.eq_of_subset}
+  \leanok
+  Let a relation say which elements of a set $A$ dominate which others. A set $V \subseteq A$ is \emph{stable} if no element of $V$ dominates another one, and each other element of $A$ is dominated by an element of $V$~\cite[\S2]{Lucas1992}. So $V$ consists of the elements of $A$ that no element of $V$ dominates. If a stable set is part of another one, then they are equal.
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness]
+  \label{thm:stable-set-exists}
+  \lean{GameTheoryLib.exists_isStableFor, GameTheoryLib.IsStableFor.eq_of_wellFounded, GameTheoryLib.existsUnique_isStableFor, GameTheoryLib.not_isStableFor_of_cycle}
+  \leanok
+  \uses{def:stable-set}
+  If one cannot always go on to a better element, then there is exactly one stable set. This is true for finitely many elements without cycles. Let three elements of $A$ dominate each other in a circle, and let no other element of $A$ dominate one of them. Then there is no stable set~\cite[Example~1]{Lucas1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Decide about an element after all elements that dominate it. It is in the set if and only if none of these is. In a circle of three, an element is in the set if and only if the element before it is not. This is not possible for an odd number.
+\end{proof}
+
+\begin{theorem}[Stable sets of voting games]
+  \label{thm:stable-set-voting}
+  \lean{GameTheoryLib.CoalitionalGame.isStableFor_face, GameTheoryLib.CoalitionalGame.prizes, GameTheoryLib.CoalitionalGame.isStableFor_mainSimple}
+  \leanok
+  \uses{def:stable-set, thm:core-undominated, def:weighted-majority}
+  Take a voting game in which all players together win and single players lose, and consider its imputations.
+  \begin{enumerate}
+    \item Let $M$ be a minimal winning coalition. The imputations $x$ with $x(M) = 1$ are a stable set.
+    \item Let the game be strong. Let $w \ge 0$ with $w(M) = 1$ for each minimal winning coalition $M$. For each $M$, let the members get $w_i$ and the others nothing. These imputations are a stable set~\cite[\S6.1]{Lucas1992}. Von Neumann and Morgenstern call it the main simple solution.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If an imputation of the first set dominates another one, then the coalition is a part of $M$ and wins, so it is $M$. But both imputations give $1$ to $M$. If $y(M) < 1$, then the members of $M$ can share the difference.
+
+  For the second set, let $S$ be the players with $y_i < w_i$. If $S$ wins, then it contains some $M$, and the imputation of $M$ dominates $y$. Otherwise the other players win and contain some $M$. They have $y_i \ge w_i$ and $w(M) = 1$, so $y$ is the imputation of $M$. Two of these imputations do not dominate each other, because the winning coalition has a member who gets $w_i$ in both.
+\end{proof}
+
+\begin{theorem}[Three players with majority]
+  \label{thm:stable-set-majority}
+  \lean{GameTheoryLib.Examples.StandardsOfBehavior.game, GameTheoryLib.Examples.StandardsOfBehavior.equalSplit, GameTheoryLib.Examples.StandardsOfBehavior.fixedShare, GameTheoryLib.Examples.StandardsOfBehavior.mem_imputations_iff, GameTheoryLib.Examples.StandardsOfBehavior.dominates_iff, GameTheoryLib.Examples.StandardsOfBehavior.isStableFor_equalSplit, GameTheoryLib.Examples.StandardsOfBehavior.isStableFor_fixedShare, GameTheoryLib.Examples.StandardsOfBehavior.isStableFor_iff}
+  \leanok
+  \uses{def:stable-set, thm:core-undominated}
+  Let three players share one unit that any two of them can obtain. The stable sets of imputations are exactly the set with the three elements $(\frac12, \frac12, 0)$, $(\frac12, 0, \frac12)$ and $(0, \frac12, \frac12)$, and the sets of all imputations with $x_i = d$, for a player $i$ and $0 \le d < \frac12$~\cite[Example~4]{Lucas1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  An imputation dominates another one if and only if it is better for two players. So two elements of a stable set give the same to some player. If all elements give the same to the same player $i$, then this gives the second kind, and $d \ge \frac12$ is not possible, because then nobody dominates the equal split without $i$.
+
+  Otherwise there are three elements that agree in pairs, for three different players. No other element fits to all of them. Let $\alpha$, $\beta$ and $\gamma$ be the common values. For $\alpha + \beta + \gamma < 1$, the center of the small triangle between the three elements is not dominated. For $\alpha + \beta + \gamma > 1$, each element has a smallest entry. If it is positive, then one can move one half of it to another player,
+  and the result is not dominated. So these entries are zero, and all common values are $\frac12$.
+\end{proof}
+
+\begin{theorem}[One seller and two buyers]
+  \label{thm:stable-set-seller}
+  \lean{GameTheoryLib.Examples.SellerAndTwoBuyers.game, GameTheoryLib.Examples.SellerAndTwoBuyers.curve, GameTheoryLib.Examples.SellerAndTwoBuyers.IsBargainingCurve, GameTheoryLib.Examples.SellerAndTwoBuyers.mem_imputations_iff, GameTheoryLib.Examples.SellerAndTwoBuyers.dominates_iff, GameTheoryLib.Examples.SellerAndTwoBuyers.IsBargainingCurve.isStableFor, GameTheoryLib.Examples.SellerAndTwoBuyers.isStableFor_iff_exists_curve, GameTheoryLib.Examples.SellerAndTwoBuyers.isStableFor_equal_buyers}
+  \leanok
+  \uses{def:stable-set, thm:core-undominated}
+  Let the seller and at least one of two buyers obtain one unit, and nothing is possible without the seller or without a buyer. The stable sets of imputations are exactly the curves $(g(t), t, 1 - t - g(t))$ for $0 \le t \le 1$, where $t$ is the share of the seller, $g(1) = 0$, and neither $g(t)$ nor $1 - t - g(t)$ increases in $t$~\cite[Example~3]{Lucas1992}. One of them is the set in
+  which both buyers always get the same.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  An imputation dominates another one if and only if it is better for the seller and for some buyer. On such a curve, this is not possible. If $x$ is not on the curve, then the curve is better for one buyer at $t = x_2$, and by continuity also for a slightly larger $t$.
+
+  For the other direction, no buyer gets more if the seller gets more. Let $x$ and $y$ be two elements with the same share of the seller. Between them, there is an imputation that is slightly better for the seller, and also for one buyer in each case. So it is not in the set, and an element that dominates it also dominates $x$ or $y$. This is not possible. For a given $t$, give each buyer
+  at least the supremum of all shares in elements with a larger share of the seller. This is possible, and no element dominates the result, so it is in the set.
 \end{proof}

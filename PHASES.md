@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AB | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3102,6 +3102,22 @@ A group decides between several options by a sequence of votes with two sides. T
 better. With votes in the plane, the person who writes the agenda can choose each point.
 
 **Plan & Read.** [Implementation plan](plans/8AB.md). `[Mou94]` §3.2.
+
+### 8AC Stable sets
+
+Von Neumann and Morgenstern call a set of imputations stable if no imputation of the set dominates another one, and each other imputation is dominated
+by one of the set.
+
+- [x] **Stable sets for any relation.** Without cycles, there is exactly one [stable set](GameTheoryLib/Coalitional/StableSet.lean)
+  (`exists_isStableFor`, `IsStableFor.eq_of_wellFounded`). With a circle of three, there can be none (`not_isStableFor_of_cycle`).
+- [x] **Voting games.** Each minimal winning coalition gives a stable set (`CoalitionalGame.isStableFor_face`). If the players have fixed prizes that
+  fit all minimal winning coalitions, then there is a finite stable set (`CoalitionalGame.isStableFor_mainSimple`).
+- [x] **Three players with majority.** We find [all stable sets](GameTheoryLib/Examples/Coalitional/StandardsOfBehavior.lean). Either two players share
+  equally, or one player gets a fixed amount below one half and the others share the rest (`StandardsOfBehavior.isStableFor_iff`).
+- [x] **One seller and two buyers.** The stable sets are exactly the [curves](GameTheoryLib/Examples/Coalitional/SellerAndTwoBuyers.lean) on which no
+  buyer gets more if the seller gets more (`SellerAndTwoBuyers.isStableFor_iff_exists_curve`).
+
+**Plan & Read.** [Implementation plan](plans/8AC.md). `[Luc92]` §§2, 4 and 6.1.
 
 ---
 

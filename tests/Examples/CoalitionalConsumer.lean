@@ -382,6 +382,40 @@ example (T : Agenda ℕ) (h : 0 ∈ T.options) : T.winner (· < ·) = 0 :=
 
 end LastWord
 
+section StableSets
+
+open CoalitionalGame
+
+-- Three of five players win. The imputations with three equal parts are a stable set.
+example : IsStableFor (majorityGame 3 three_pos fun _ : Fin 5 => 1).Dominates
+    (majorityGame 3 three_pos fun _ : Fin 5 => 1).imputations
+    {x | ∃ M, (majorityGame 3 three_pos fun _ : Fin 5 => 1).IsMinimalWinning M ∧
+      x = prizes (fun _ => 1 / 3) M} := by
+  refine isStableFor_mainSimple (isStrongVotingGame_majorityGame three_pos (by simp))
+    (fun i => by simp [majorityGame]) (fun _ => by norm_num) fun M hM => ?_
+  have hle : 3 ≤ M.card := by simpa [majorityGame] using hM.1
+  obtain ⟨S, hS, hcard⟩ := Finset.exists_subset_card_eq hle
+  have hwin : (majorityGame 3 three_pos fun _ : Fin 5 => 1).worth S = 1 := by
+    simp [majorityGame, hcard]
+  rw [← hS.antisymm (hM.2 hwin hS), Finset.sum_const, hcard]
+  norm_num
+
+-- With majority, it is not stable that one player always gets three quarters.
+example (h : IsStableFor StandardsOfBehavior.game.Dominates StandardsOfBehavior.game.imputations
+    {![3 / 4, 1 / 4, 0]}) : False := by
+  have h₀ : StandardsOfBehavior.equalSplit 2 ∈ StandardsOfBehavior.game.imputations :=
+    StandardsOfBehavior.isStableFor_equalSplit.subset ⟨2, rfl⟩
+  have h₁ := h.subset rfl
+  by_cases h₂ : StandardsOfBehavior.equalSplit 2 ∈ ({![3 / 4, 1 / 4, 0]} : Set (Fin 3 → ℝ))
+  · have := congrFun (Set.mem_singleton_iff.1 h₂) 0
+    norm_num [StandardsOfBehavior.equalSplit] at this
+  · obtain ⟨y, rfl, hy⟩ := h.exists_dominates h₀ h₂
+    obtain ⟨i, j, hij, hi, hj⟩ := (StandardsOfBehavior.dominates_iff h₁ h₀).1 hy
+    revert hij hi hj
+    fin_cases i <;> fin_cases j <;> norm_num [StandardsOfBehavior.equalSplit]
+
+end StableSets
+
 section WeightedGlove
 
 open CoalitionalGame

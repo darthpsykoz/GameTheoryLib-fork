@@ -11,6 +11,8 @@ public import GameTheoryLib.Examples.Information.Lemons
 public import GameTheoryLib.Examples.Information.LyingSensor
 public import GameTheoryLib.Examples.Information.NonconvexTeam
 public import GameTheoryLib.Examples.Information.PatientBuyers
+public import GameTheoryLib.Examples.Information.PickySearcher
+public import GameTheoryLib.Examples.Information.PricesWithSearch
 public import GameTheoryLib.Examples.Information.PrivateCost
 public import GameTheoryLib.Examples.Information.PrivateMatrix
 public import GameTheoryLib.Examples.Information.Prosecutor

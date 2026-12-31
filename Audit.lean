@@ -896,6 +896,25 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.IsSupermodular.tendsto_replicator
 #print axioms GameTheoryLib.Examples.PowerSteps.tendsto_replicator
 
+-- Phase 5AP · Search
+#print axioms GameTheoryLib.Search.existsUnique_isReservationValue
+#print axioms GameTheoryLib.Search.IsReservationValue.lt_of_cost_lt
+#print axioms GameTheoryLib.Search.IsReservationValue.le_of_discount_le
+#print axioms GameTheoryLib.Search.IsReservationValue.le_of_expectedGain_le
+#print axioms GameTheoryLib.Search.isOfferSequence_natural
+#print axioms GameTheoryLib.Search.IsOfferSequence.integral_payoff_bestOffer_le
+#print axioms GameTheoryLib.Search.IsOfferSequence.integral_payoff_le
+#print axioms GameTheoryLib.Search.IsOfferSequence.hasFiniteCost_reservationRule
+#print axioms GameTheoryLib.Search.IsOfferSequence.integral_payoff_reservationRule
+#print axioms GameTheoryLib.Search.IsOfferSequence.integral_payoff_bestOffer_reservationRule
+#print axioms GameTheoryLib.Search.SearchMarket.isEquilibrium_iff_monopoly
+#print axioms GameTheoryLib.Search.SearchMarket.isEquilibrium_min
+#print axioms GameTheoryLib.Search.SearchMarket.ae_eq_const_of_min_ae_eq_const
+#print axioms GameTheoryLib.Examples.PickySearcher.isReservationValue_coin
+#print axioms GameTheoryLib.Examples.PickySearcher.patience_lowers_value
+#print axioms GameTheoryLib.Examples.PricesWithSearch.isEquilibrium_equalSellers_iff
+#print axioms GameTheoryLib.Examples.PricesWithSearch.isEquilibrium_twoCosts
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

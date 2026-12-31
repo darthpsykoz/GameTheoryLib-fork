@@ -188,6 +188,38 @@ example : ∃ δ₀ < 1, ∀ δ ∈ Set.Ioo δ₀ 1, ∀ A σ V : ℝ → ℝ,
 
 end PatientBuyers
 
+section PickySearcher
+
+open Search PickySearcher
+
+-- If each search costs one quarter, then the searcher only accepts offers of at least one half.
+example {x : ℝ} (hx : expectedGain coin x = 1 / 4) : x = 1 / 2 := by
+  have h := isReservationValue_coin (k := 1 / 4) (by norm_num) (by norm_num)
+  have h₁ := isReservationValue_one_iff.1 h
+  norm_num at h₁
+  rcases lt_trichotomy x (1 / 2) with hlt | heq | hgt
+  · have := expectedGain_lt integrable_coin hlt (by rw [h₁]; norm_num)
+    linarith
+  · exact heq
+  · have := expectedGain_lt integrable_coin hgt (by rw [hx]; norm_num)
+    linarith
+
+end PickySearcher
+
+section PricesWithSearch
+
+open MeasureTheory PricesWithSearch
+
+-- A tiny cost of the search does not make the price lower.
+example {P : Unit → ℝ} {x : ℝ}
+    (h : (market (fun _ : Unit => 0) (1 / 1000)).IsEquilibrium (Measure.dirac ()) P x) :
+    P () = 1 / 2 := by
+  have h₁ := ((isEquilibrium_equalSellers_iff (by norm_num)).1 h).1
+  rw [Filter.EventuallyEq, ae_dirac_eq] at h₁
+  exact h₁
+
+end PricesWithSearch
+
 section PrivateCost
 
 open GameTheoryLib.Examples.PrivateCost

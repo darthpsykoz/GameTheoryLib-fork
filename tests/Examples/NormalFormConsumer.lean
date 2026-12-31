@@ -555,6 +555,26 @@ example : ∃ q, senders.IsBalanced q ∧ (senders.game q).toStrategicGame.IsNas
 
 end LayeredVideo
 
+section Licensing
+
+open Licensing
+
+-- There are three firms, and the patent makes `K = 2`. With two licenses, the third firm stops.
+example (σ : (market (N := Fin 3) 1 1 2 {0, 1}).toStrategicGame.Profile)
+    (hσ : (market (N := Fin 3) 1 1 2 {0, 1}).toStrategicGame.IsNashEquilibrium σ) :
+    (σ 0).val = 1 ∧ (σ 2).val = 0 := by
+  have h := (isNashEquilibrium_iff one_pos (by norm_num) _ σ).1 hσ
+  rw [h 0, h 2]
+  norm_num [licensed, unlicensed]
+
+-- Two licenses are best in an auction, and the inventor gets 2. This is more than `3 / 2`, the best
+-- revenue from a payment for each unit.
+example : (∀ k, auctionRevenue 1 2 3 k = 1 ^ 2 * 2 ↔ k = 2) ∧ royaltyRevenue 1 2 3 1 = 3 / 2 :=
+  ⟨fun _ => auctionRevenue_eq_iff one_pos (by norm_num) (by norm_num),
+    by norm_num [royaltyRevenue]⟩
+
+end Licensing
+
 section LuckyOutput
 
 open LuckyOutput

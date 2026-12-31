@@ -4082,3 +4082,67 @@ outcomes.
   \uses{thm:priced-power, thm:power-control}
   At the maximum, the derivative is zero. This gives $m(\gamma) = f(\gamma) (K - 1) \gamma / (1 - (K - 1) \gamma) > 0$. Insert it into the prices of Theorem~\ref{thm:priced-power}. Without prices, the received powers are also the same for all users, but the ratio is $\beta$. Here $m(\beta) = 0$, so $\beta \ne \gamma$.
 \end{proof}
+
+\section{Licenses for a patent}
+
+\begin{theorem}[Quantities after the licenses]
+  \label{thm:licensed-quantities}
+  \lean{GameTheoryLib.Examples.Cournot.isNashEquilibrium_linear_iff, GameTheoryLib.Examples.Licensing.licensed, GameTheoryLib.Examples.Licensing.unlicensed, GameTheoryLib.Examples.Licensing.market, GameTheoryLib.Examples.Licensing.isNashEquilibrium_iff, GameTheoryLib.Examples.Licensing.payoff_eq_sq}
+  \leanok
+  \uses{def:nash-eq}
+  There are $n$ firms with cost $c$ per unit, and the price is $c + K e$ minus the total quantity, with $e > 0$ and $K \ge 0$. Each firm can produce at most $(K + 1) e$. A patent lowers the cost to $c - e$. Let $k$ firms have a license~\cite[\S2]{Kamien1992}. There is exactly one equilibrium. If $k \le K$, then a firm with a license produces
+  $e ((K - k) / (n + 1) + 1)$ and any other firm produces $e (K - k) / (n + 1)$. If $k \ge K$, then a firm with a license produces $e (K + 1) / (k + 1)$ and the other firms produce nothing. The profit of each firm is the square of its quantity. The payment for the license is not included.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:concave-potential-examples}
+  The game has a strictly concave potential, so it has at most one equilibrium. The given quantities satisfy the conditions of first order.
+\end{proof}
+
+\begin{theorem}[An auction of licenses]
+  \label{thm:license-auction}
+  \lean{GameTheoryLib.Examples.Licensing.licenseValue, GameTheoryLib.Examples.Licensing.auctionRevenue, GameTheoryLib.Examples.Licensing.auctionRevenue_le, GameTheoryLib.Examples.Licensing.auctionRevenue_eq_iff, GameTheoryLib.Examples.Licensing.auctionRevenue_le_sq, GameTheoryLib.Examples.Licensing.auctionRevenue_eq_sq_iff, GameTheoryLib.Examples.Licensing.auctionRevenue_lt_all, GameTheoryLib.Examples.Licensing.auctionRevenue_lt_one, GameTheoryLib.Examples.Licensing.unlicensed_lt, GameTheoryLib.Examples.Licensing.industryProfit, GameTheoryLib.Examples.Licensing.industryProfit_le}
+  \leanok
+  \uses{thm:licensed-quantities}
+  A license is worth the difference between the two profits. Let $w(k)$ be this value and let the inventor get $k w(k)$.
+  \begin{enumerate}
+    \item If $K \ge 1$ and $2 K \le n + 1$, then $k w(k) \le K e^2$, with equality only for $k = K$. Also the profit of all firms, before they pay the inventor, is at most $K e^2$ for each $k$.
+    \item If $K \ge 1$ and $2 K \ge n + 1$, then $k w(k) \le e^2 (n + 1 + 2 K)^2 / (8 (n + 1))$, with equality only for $k = (n + 1 + 2 K) / 4$.
+    \item If $2 K \ge 3 n - 1$, then $n$ licenses are better than fewer.
+    \item If $K \le 1$, then one license is better than more.
+  \end{enumerate}
+  If somebody has a license, then the profit of a firm without a license is lower than before.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $k \le K$, we have $k w(k) = e^2 k (n + 1 + 2 (K - k)) / (n + 1)$. This is a quadratic function of $k$. For $k \ge K$, we have $k w(k) = e^2 k (K + 1)^2 / (k + 1)^2$. The difference between $K$ and $k (K + 1)^2 / (k + 1)^2$ has the sign of $(k - K) (K k - 1)$.
+\end{proof}
+
+\begin{theorem}[A fixed fee]
+  \label{thm:license-fee}
+  \lean{GameTheoryLib.Examples.Licensing.feeGame, GameTheoryLib.Examples.Licensing.feeValue, GameTheoryLib.Examples.Licensing.isNashEquilibrium_feeGame_iff, GameTheoryLib.Examples.Licensing.feeValue_le_licenseValue}
+  \leanok
+  \uses{thm:licensed-quantities, def:nash-eq}
+  Each firm can buy a license for the fee $\beta$. Let $v(k)$ be the profit with a license for $k$ licenses, minus the profit without a license for $k - 1$ licenses. It is an equilibrium that exactly the $k$ firms in a set buy, if and only if $\beta \le v(k)$ (for $k > 0$) and $v(k + 1) \le \beta$ (for $k < n$). For each $k$, we have $v(k) \le w(k)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If one firm changes its decision, then the number of licenses changes by one. A firm without a license has less profit if there are more licenses. So $v(k) \le w(k)$.
+\end{proof}
+
+\begin{theorem}[A payment for each unit]
+  \label{thm:license-royalty}
+  \lean{GameTheoryLib.Examples.Licensing.royaltyRevenue, GameTheoryLib.Examples.Licensing.royaltyRevenue_le, GameTheoryLib.Examples.Licensing.royaltyRevenue_self, GameTheoryLib.Examples.Licensing.royaltyRevenue_lt_auctionRevenue, GameTheoryLib.Examples.Licensing.auctionRevenue_lt_royaltyRevenue}
+  \leanok
+  \uses{thm:license-auction}
+  Let $K \ge 1$. All firms have a license and pay $r \le e$ for each unit. Then $r = e$ is best for the inventor, who gets $e^2 n K / (n + 1)$. If $K$ is an integer with $K \le n$ or if $2 K \ge n + 1$, then there is a number of licenses for which an auction is better. For $n = 100$ and $K = 19 / 10$, an auction is worse for each integer $k \ge 1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:license-auction}
+  In the first case, take $k = K$. In the second case, take $k = \lfloor (n + 1) / 2 \rfloor$. In the example, the inventor gets about $1.88 e^2$ from the payments, about $1.02 e^2$ for one license, and at most $1.87 e^2$ for more licenses.
+\end{proof}

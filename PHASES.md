@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AD | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1087,6 +1087,25 @@ power](GameTheoryLib/Examples/NormalForm/PowerPricing.lean). The success rate is
   if we do not count the payments (`PowerControl.efficiency_lt_of_isTarget`).
 
 **Plan & Read.** [Implementation plan](plans/2AD.md). `[LT11]` §7.4.
+
+### 2AE Licenses for a patent
+
+An inventor has a patent that makes a product cheaper. The inventor [sells licenses to equal firms](GameTheoryLib/Examples/NormalForm/Licensing.lean),
+and then the firms choose their quantities. Let `K` be the number of licensed firms for which the price falls to the old cost.
+
+- [x] **The quantities.** For each set of licensed firms, there is exactly one equilibrium (`Licensing.isNashEquilibrium_iff`). If there are at least
+  `K` licenses, then the other firms stop. This uses a new theorem about [quantities with different
+  costs](GameTheoryLib/Examples/NormalForm/Cournot.lean) (`Cournot.isNashEquilibrium_linear_iff`).
+- [x] **An auction.** We find the best number of licenses in all cases (`Licensing.auctionRevenue_eq_iff`, `Licensing.auctionRevenue_eq_sq_iff`,
+  `Licensing.auctionRevenue_lt_all`, `Licensing.auctionRevenue_lt_one`).
+- [x] **A fixed fee.** We say which firms buy a license in an equilibrium (`Licensing.isNashEquilibrium_feeGame_iff`). A license is worth at most as much
+  as in an auction (`Licensing.feeValue_le_licenseValue`).
+- [x] **A payment for each unit.** An auction is better if `K` is an integer or large (`Licensing.royaltyRevenue_lt_auctionRevenue`), but not always
+  (`Licensing.auctionRevenue_lt_royaltyRevenue`).
+- [x] **The best possible revenue.** If `K` is an integer and not too large, then an auction gives the inventor the largest profit that all firms can
+  have together (`Licensing.industryProfit_le`).
+
+**Plan & Read.** [Implementation plan](plans/2AE.md). `[Kam92]` §§2, 3, 5 and 7.
 
 ---
 

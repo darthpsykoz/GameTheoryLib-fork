@@ -6,6 +6,7 @@ public import GameTheoryLib.Examples.Information.CautiousBidders
 public import GameTheoryLib.Examples.Information.DoubleAuction
 public import GameTheoryLib.Examples.Information.DoubleOrNothing
 public import GameTheoryLib.Examples.Information.IncompatibleBeliefs
+public import GameTheoryLib.Examples.Information.KnownGain
 public import GameTheoryLib.Examples.Information.Lemons
 public import GameTheoryLib.Examples.Information.LyingSensor
 public import GameTheoryLib.Examples.Information.NonconvexTeam

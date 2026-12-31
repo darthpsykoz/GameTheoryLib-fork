@@ -130,6 +130,18 @@ example : ∃ x, IsPossibleSale uniform 0 1 (fun s => 3 * s) (fun _ => 1) x :=
 
 end Lemons
 
+section KnownGain
+
+open KnownGain
+
+-- The values are between two and three. The seller gets two at once, also from patient buyers.
+example : IsStationaryEquilibrium (law 2 3) 3 (99 / 100) (accept 2 (99 / 100)) (price 2)
+    (profit 2 3) ∧ price 2 3 = 2 ∧ profit 2 3 3 = 2 :=
+  ⟨isStationaryEquilibrium (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+    price_eq (by norm_num), profit_eq (by norm_num)⟩
+
+end KnownGain
+
 section PatientBuyers
 
 open GameTheoryLib.Examples.PatientBuyers UniformAuction MeasureTheory

@@ -2165,3 +2165,16 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
   \uses{lem:repeated-offers-bounds, lem:price-sweep}
   Let $\sigma(w) > l + \varepsilon$ and $x = l + \varepsilon / 2$. Let $\theta = \sqrt{1 - \delta}$. By part~(3) of Lemma~\ref{lem:price-sweep}, the price stays above $x$ for $3 i$ dates, where $1 - \delta^i$ is at least a fixed positive number. Use part~(2) three times with $m \approx 1 / \theta$. Then $R_{3i} \le C \theta^3$ for a constant $C$. But no type below $x$ has accepted, so part~(2) of Lemma~\ref{lem:repeated-offers-bounds} gives $R_{3i} \ge V(w_{3i}) \ge c \, \theta^2$ with a constant $c > 0$. This is a contradiction for small $\theta$. For the profit, note that types below $l + \varepsilon$ never pay more than $l + \varepsilon$.
 \end{proof}
+
+\begin{example}[A seller who sells at once]
+  \label{ex:known-gain}
+  \lean{GameTheoryLib.Examples.KnownGain.law, GameTheoryLib.Examples.KnownGain.accept, GameTheoryLib.Examples.KnownGain.price, GameTheoryLib.Examples.KnownGain.profit, GameTheoryLib.Examples.KnownGain.law_real_Ioc, GameTheoryLib.Examples.KnownGain.ownState_succ_eq, GameTheoryLib.Examples.KnownGain.isStationaryEquilibrium, GameTheoryLib.Examples.KnownGain.price_eq, GameTheoryLib.Examples.KnownGain.profit_eq, GameTheoryLib.Examples.KnownGain.le_accept}
+  \leanok
+  \uses{def:repeated-offers}
+  Let the values be uniform on $[l, b]$ with $0 < l < b \le 2 l$, and let $0 \le \delta < 1$. Let the buyer with the value $v$ accept each price up to $(1 - \delta) v + \delta \min(v, l)$, and let the seller name the price $\min(w, l)$ in the state $w$. This is a simple equilibrium. The first price is $l$, each type accepts it, and the seller gets $l$.
+\end{example}
+
+\begin{proof}
+  \leanok
+  The profit in a state $w \ge l$ is $l (w - l) / (b - l)$. If the seller first sells to the types above $z \ge l$, then the profit changes by $-(1 - \delta) (z - l) (z + l - w) / (b - l)$. This is at most $0$, because $w \le 2 l$. For $z \le l$, the price is at most $l$, so nothing is gained.
+\end{proof}

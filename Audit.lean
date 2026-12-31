@@ -792,6 +792,7 @@ run_cmd do
 #print axioms GameTheoryLib.IsStationaryEquilibrium.sweep_le_value
 #print axioms GameTheoryLib.IsStationaryEquilibrium.mul_remaining_le
 #print axioms GameTheoryLib.coase_conjecture
+#print axioms GameTheoryLib.Examples.KnownGain.isStationaryEquilibrium
 
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
@@ -1427,6 +1428,12 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ChannelLoads.exists_isSatisfactionEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLoads.length_le_excess
 #print axioms GameTheoryLib.Examples.ChannelLoads.ae_eventually_isSatisfactionEquilibrium
+
+-- Phase 2AG · How do users of a shared channel find a solution?
+#print axioms GameTheoryLib.Examples.AccessAdjustment.exists_isLeast_accessSolution
+#print axioms GameTheoryLib.Examples.AccessAdjustment.tendsto_adjust
+#print axioms GameTheoryLib.Examples.AccessAdjustment.adjust_iterate_crowded
+#print axioms GameTheoryLib.Examples.AccessAdjustment.exists_two_users_iff
 
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares

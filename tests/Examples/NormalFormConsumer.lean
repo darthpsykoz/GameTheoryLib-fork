@@ -39,6 +39,29 @@ example : IsOptimalColumn arrives (1 / 2) ![0, 0, 1] ∧
 
 end ChannelHopping
 
+section AccessAdjustment
+
+open AccessAdjustment Filter Topology
+
+-- Two users can have the success rates `1 / 4` and `1 / 4`, but not `1 / 4` and `4 / 9`.
+example : (∃ x, IsAccessSolution ![1 / 4, 1 / 4] x) ∧ ¬ ∃ x, IsAccessSolution ![1 / 4, 4 / 9] x := by
+  constructor
+  · refine exists_two_users_of_add_le (Fin.forall_fin_two.2 ⟨?_, ?_⟩) ?_ <;> norm_num
+  · rw [exists_two_users_iff (Fin.forall_fin_two.2 ⟨by norm_num, by norm_num⟩)]
+    have h₁ : √(1 / 4 : ℝ) = 1 / 2 := by
+      rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    have h₂ : √(4 / 9 : ℝ) = 2 / 3 := by
+      rw [show (4 / 9 : ℝ) = (2 / 3) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    norm_num [h₁, h₂]
+
+-- If the users start with zero, then they find a solution.
+example {ρ : Fin 3 → ℝ} (hρ : ∀ i, 0 < ρ i) (h : ∃ x, IsAccessSolution ρ x) :
+    ∃ z, IsAccessSolution ρ z ∧ Tendsto (fun n => (adjust ρ)^[n] 0) atTop (𝓝 z) := by
+  obtain ⟨z, hz, -⟩ := exists_isLeast_accessSolution hρ h
+  exact ⟨z, hz.1, tendsto_adjust hρ hz le_rfl fun i => (hz.1.1 i).1⟩
+
+end AccessAdjustment
+
 section ChannelLoads
 
 open ChannelLoads

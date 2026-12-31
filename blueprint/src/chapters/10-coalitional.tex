@@ -37,7 +37,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
-\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}. Games without transferable utility
+\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -3140,4 +3140,62 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:tribes, thm:influence}
   Each vote of the old players belongs to the same number of votes of all players. This gives the first part. For the second part, take the largest $b$ with $b 2^b \le n$. Use $2^b$ tribes with $b$ members, and add players without a vote. The probability of no is $(1 - 2^{-b})^{2^b}$, which is at least $\frac{1}{4}$ and at most $e^{-1}$. Each influence is at most $2 \cdot 2^{-b}$. Now $n < (b + 1) 2^{b + 1} \le 4 b 2^b$ and $b \log 2 \le \log n$ give the claim.
+\end{proof}
+
+\section{Coin-flipping games}
+
+\begin{definition}[Coin-flipping game]
+  \label{def:coin-game}
+  \lean{GameTheoryLib.Coalitional.CoinGame, GameTheoryLib.Coalitional.CoinGame.best, GameTheoryLib.Coalitional.CoinGame.play}
+  \leanok
+  A \emph{coin-flipping game} is a finite binary tree. At each inner node, one player flips a coin, and the coin selects the next node. Each leaf has an answer, yes or no. Suppose that the members of a group $S$ choose the sides of their coins, while all others flip fair coins. Let $q_y(S)$ be the value at the root if we take the larger value of the two next nodes at the nodes of $S$, and the average at all other nodes. The values at the leaves are one for the answer $y$, and zero for the other answer. A \emph{plan} of $S$ gives a side for each list of earlier coins~\cite[§4.3]{Linial1994}.
+\end{definition}
+
+\begin{theorem}[Properties of the best plan]
+  \label{thm:coin-game}
+  \lean{GameTheoryLib.Coalitional.CoinGame.isGreatest_best, GameTheoryLib.Coalitional.CoinGame.best_mem_Icc, GameTheoryLib.Coalitional.CoinGame.best_mono, GameTheoryLib.Coalitional.CoinGame.best_empty_add, GameTheoryLib.Coalitional.CoinGame.best_eq_one_or}
+  \leanok
+  \uses{def:coin-game}
+  \begin{enumerate}
+    \item The number $q_y(S)$ is the largest probability of $y$ that $S$ can reach with a plan.
+    \item It is between zero and one, and it does not decrease if $S$ gets larger. Moreover, $q_{\mathrm{yes}}(\emptyset) + q_{\mathrm{no}}(\emptyset) = 1$.
+    \item For each group, either the group can force $y$, or all other players together can force the other answer.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction on the tree for each part.
+\end{proof}
+
+\begin{theorem}[The product inequality]
+  \label{thm:coin-product}
+  \lean{GameTheoryLib.Coalitional.CoinGame.pow_le_prod_best}
+  \leanok
+  \uses{def:coin-game}
+  Let $S_1, \dots, S_m$ be groups such that each player is outside of exactly $e$ of them, with $e \ge 1$. Let $p = q_y(\emptyset)$. Then $\prod_j q_y(S_j) \ge p^e$~\cite[§4.3]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:coin-game}
+  Use induction on the tree. Let player $i$ flip the first coin. Let $a_j$ and $b_j$ be the values of $S_j$ at the two next nodes, and let $a$ and $b$ be the values of the empty group. Let $M$ be the product of the values at the root for all groups that contain $i$. By the induction, $a^e \le M \prod_j a_j$ and $b^e \le M \prod_j b_j$, where the products are over the $e$ groups without $i$. The geometric mean of sums is at least the sum of the geometric means. So $(\frac{a + b}{2})^e \le M \prod_j \frac{a_j + b_j}{2}$.
+\end{proof}
+
+\begin{theorem}[The average influence]
+  \label{thm:coin-average}
+  \lean{GameTheoryLib.Coalitional.CoinGame.mul_log_le_sum_best, GameTheoryLib.Coalitional.CoinGame.mul_log_le_average}
+  \leanok
+  \uses{def:coin-game}
+  Let $p = q_y(\emptyset)$.
+  \begin{enumerate}
+    \item If each player is outside of exactly $e \ge 1$ of the groups $S_1, \dots, S_m$, then $\sum_j (q_y(S_j) - p) \ge (m - e)\, p \log (1 / p)$.
+    \item Let $n$ be the number of players, and let $k < n$. Then the average of $q_y(S) - p$ over all groups $S$ with $k$ players is at least $\frac{k}{n}\, p \log (1 / p)$~\cite[Theorem~4.6]{Linial1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:coin-product, thm:coin-game}
+  For $p > 0$, we have $q_y(S_j) - p \ge p \log (q_y(S_j) / p)$. Add this over all $j$, and use Theorem~\ref{thm:coin-product}. This gives~(1). For~(2), each player is outside of exactly $\binom{n - 1}{k}$ groups with $k$ players, and $\binom{n}{k} - \binom{n - 1}{k} = \frac{k}{n} \binom{n}{k}$.
 \end{proof}

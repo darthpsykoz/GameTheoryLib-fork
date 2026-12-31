@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AT | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AF | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AG | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3850,6 +3850,19 @@ The players belong to $m$ tribes with $b$ members each. The answer is yes if som
   $`12\log n/n`$ (`Coalitional.exists_influence_le_log_div`).
 
 **Plan & Read.** [Implementation plan](plans/8AF.md). `[Lin94]` §4.1, Example 4.3.
+
+### 8AG Coin-flipping games
+
+Some players want to find a random answer. They flip coins one after the other, and all players see each coin. The members of a group can work together and choose their coins.
+
+- [x] **[The best plan](GameTheoryLib/Coalitional/CoinFlipping.lean).** The largest probability of an answer that a group can reach is a maximum over all plans (`Coalitional.CoinGame.isGreatest_best`). For each group, either the group can
+  force yes, or the players outside can force no (`Coalitional.CoinGame.best_eq_one_or`).
+- [x] **[The product inequality](GameTheoryLib/Coalitional/CoinFlipping.lean).** Take groups such that each player is outside of exactly $e$ of them. Then the product of their best probabilities is at least $p^e$, where $p$ is the probability
+  in the fair game (`Coalitional.CoinGame.pow_le_prod_best`).
+- [x] **[The average influence](GameTheoryLib/Coalitional/CoinFlipping.lean).** On average, a group of $k$ of the $n$ players adds at least $`\frac{k}{n} p\log(1/p)`$ to the probability of an answer
+  (`Coalitional.CoinGame.mul_log_le_average`).
+
+**Plan & Read.** [Implementation plan](plans/8AG.md). `[Lin94]` §4.3.
 
 ---
 

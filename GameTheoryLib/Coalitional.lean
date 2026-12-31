@@ -11,6 +11,7 @@ public import GameTheoryLib.Coalitional.Bankruptcy
 public import GameTheoryLib.Coalitional.Bargaining
 public import GameTheoryLib.Coalitional.BargainingSet
 public import GameTheoryLib.Coalitional.CoalitionStructure
+public import GameTheoryLib.Coalitional.CoinFlipping
 public import GameTheoryLib.Coalitional.Convex
 public import GameTheoryLib.Coalitional.Core
 public import GameTheoryLib.Coalitional.CoreAxioms

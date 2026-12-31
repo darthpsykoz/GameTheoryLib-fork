@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Examples.Information.BiasedAdvice
 public import GameTheoryLib.Examples.Information.BinarySensor
+public import GameTheoryLib.Examples.Information.CautiousBidders
 public import GameTheoryLib.Examples.Information.DoubleOrNothing
 public import GameTheoryLib.Examples.Information.IncompatibleBeliefs
 public import GameTheoryLib.Examples.Information.NonconvexTeam
@@ -25,5 +26,5 @@ garblings, persuasion of a judge, news that no experiment can use, biased
 advice, a matrix that only one player knows, quantity competition with a
 private cost, a code for two sources, repeated bets on a coin, an inspector
 who sees a noisy reading, two players who announce their beliefs, and
-auctions with two buyers.
+auctions with two buyers, who may avoid risk.
 -/

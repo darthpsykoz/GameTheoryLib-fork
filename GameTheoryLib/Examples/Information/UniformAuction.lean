@@ -68,20 +68,23 @@ theorem allPayBid_eq (i : Fin 2) {v : ℝ} (hv : v ∈ Icc (0 : ℝ) 1) :
     ← intervalIntegral.integral_of_le hv.1, integral_id]
   ring
 
+/-- A value is at most `v` with probability `v`. -/
+theorem uniform_real_Iic {v : ℝ} (hv : v ∈ Icc (0 : ℝ) 1) : uniform.real (Iic v) = v := by
+  rw [uniform, measureReal_def, Measure.restrict_apply measurableSet_Iic, Iic_inter_unit hv,
+    Real.volume_Icc, sub_zero, ENNReal.toReal_ofReal hv.1]
+
 /-- The first-price bid is `v / 2`. -/
 theorem firstPriceBid_eq (i : Fin 2) {v : ℝ} (hv : v ∈ Icc (0 : ℝ) 1) :
     firstPriceBid (fun _ => uniform) i v = v / 2 := by
   have h := measureReal_mul_firstPriceBid (μ := fun _ : Fin 2 => uniform) i v
-  have hreal : uniform.real (Iic v) = v := by
-    rw [uniform, measureReal_def, Measure.restrict_apply measurableSet_Iic, Iic_inter_unit hv,
-      Real.volume_Icc,
-      sub_zero, ENNReal.toReal_ofReal hv.1]
+  have hreal := uniform_real_Iic hv
   rw [allPayBid_eq i hv, rivalLaw_eq, hreal] at h
   rcases hv.1.eq_or_lt with rfl | h0
   · rw [firstPriceBid, setAverage_eq, rivalLaw_eq, hreal, inv_zero, zero_smul, zero_div]
   · exact mul_left_cancel₀ h0.ne' (by rw [h]; ring)
 
-private theorem integrable_id_uniform : Integrable (fun v => v) uniform :=
+/-- The values have a finite mean. -/
+theorem integrable_id_uniform : Integrable (fun v => v) uniform :=
   continuous_id.integrableOn_Icc (a := (0 : ℝ)) (b := 1)
 
 /-- The seller earns `1 / 3` on average in the first-price auction.

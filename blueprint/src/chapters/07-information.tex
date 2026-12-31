@@ -19,9 +19,9 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
-  \item \textbf{Auctions (Phase~5R).}
-        \leanmod{GameTheoryLib.Information.Auctions} treats sealed bids for one object
-        and the revenue equivalence theorem.
+  \item \textbf{Auctions (Phases~5R and~5S).}
+        \leanmod{GameTheoryLib.Information.Auctions} treats sealed bids for one object,
+        the revenue equivalence theorem, and buyers who avoid risk.
   \item \textbf{Information theory and statistics (Phase~5N).}
         \leanmod{GameTheoryLib.Information.Statistics} treats codes for an unknown source,
         investment, tests and inspections as games.
@@ -1204,14 +1204,14 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
 
 \begin{lemma}[Small increments]
   \label{lem:small-increments}
-  \lean{GameTheoryLib.MathlibExtras.eq_of_abs_sub_le_sub_mul_sub}
+  \lean{GameTheoryLib.MathlibExtras.le_of_sub_le_sub_mul_sub, GameTheoryLib.MathlibExtras.eq_of_abs_sub_le_sub_mul_sub}
   \leanok
-  Let $|D(y) - D(x)| \le (F(y) - F(x))(y - x)$ for all $a \le x \le y \le b$. Then $D(a) = D(b)$.
+  Let $D(y) - D(x) \le (F(y) - F(x))(y - x)$ for all $a \le x \le y \le b$. Then $D(b) \le D(a)$. If this bound also holds for $|D(y) - D(x)|$, then $D(a) = D(b)$.
 \end{lemma}
 
 \begin{proof}
   \leanok
-  Cut $[a, b]$ into $n$ equal steps and add. This gives $n |D(b) - D(a)| \le (F(b) - F(a))(b - a)$ for all $n$.
+  Cut $[a, b]$ into $n$ equal steps and add. This gives $n (D(b) - D(a)) \le (F(b) - F(a))(b - a)$ for all $n$.
 \end{proof}
 
 \begin{lemma}[The highest value of the others]
@@ -1291,4 +1291,93 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   \leanok
   \uses{thm:auction-uniqueness}
   Here $Y_i$ is the value of the other buyer, so $\mathbb{E}[Y_i ; Y_i \le v] = v^2 / 2$. The revenue is $2 \int_0^1 v^2 / 2 \, dv$.
+\end{proof}
+
+\begin{definition}[Buyers with a utility function]
+  \label{def:auction-utility}
+  \lean{GameTheoryLib.SealedBidAuction.expectedUtility, GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium, GameTheoryLib.SealedBidAuction.ownBid, GameTheoryLib.SealedBidAuction.rivalBid, GameTheoryLib.SealedBidAuction.isUtilityEquilibrium_ownBid_id, GameTheoryLib.SealedBidAuction.isUtilityEquilibrium_rivalBid_id}
+  \leanok
+  \uses{def:sealed-bid-auction}
+  Let $U$ be a function with $U(0) = 0$. A buyer with value $v$ who wins and pays $p$ has the utility $U(v - p)$, and a buyer who does not win has the utility $0$. In an equilibrium for $U$, no other bid gives a higher expected utility. For $U(x) = x$, this is the equilibrium of
+  Definition~\ref{def:sealed-bid-auction}. The buyers avoid risk if $U$ is concave on $[0, \infty)$.
+\end{definition}
+
+\begin{theorem}[Second prices with a utility function]
+  \label{thm:second-price-utility}
+  \lean{GameTheoryLib.SealedBidAuction.isUtilityEquilibrium_secondPrice}
+  \leanok
+  \uses{def:auction-utility}
+  Let $U$ be increasing. In a second-price auction, it is an equilibrium for $U$ that all buyers bid their values~\cite[Exercise~12.25]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:rival-value}
+  With the bid $v$, a buyer wins exactly when $U(v - Y_i)$ is positive, up to ties. This is the best for every value of $Y_i$.
+\end{proof}
+
+\begin{theorem}[Buyers who avoid risk bid more]
+  \label{thm:risk-aversion}
+  \lean{GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.bid_le, GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.firstPriceBid_le_bid, GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.firstPriceBid_lt_bid, GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.bid_le_firstPriceBid}
+  \leanok
+  \uses{def:auction-utility, thm:auction-equilibria}
+  Let all values have the same law as in Theorem~\ref{thm:auction-equilibria}, and let $U$ be strictly increasing. In a first-price auction, let $\gamma$ be a strictly increasing strategy that is an equilibrium for $U$ if all buyers use it. Let $\beta$ be the bids for $U(x) = x$ from that
+  theorem. Then $\gamma(v) \le v$ for all $v \in V$. If $U$ is concave, then $\beta \le \gamma$. If $U$ is strictly concave, then $\beta(v) < \gamma(v)$ for all $v > 0$~\cite[Theorem~12.36]{MaschlerSolanZamir2020}. If $U$ is convex, then
+  $\gamma \le \beta$~\cite[Exercise~12.26]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:small-increments, lem:rival-value}
+  Let $F$ be the distribution function of $Y_i$, and let $x \le y$. A buyer with value $x$ does not gain if she bids like $y$, so $F(y) U(x - \gamma(y)) \le F(x) U(x - \gamma(x))$. If $U$ is concave, then $U(s) t \ge U(t) s$ for $0 < s \le t$, and it follows that
+  $F(y) (x - \gamma(y)) \le F(x) (x - \gamma(x))$. So the payment $F \gamma$ grows by at least $x (F(y) - F(x))$. By Lemmas~\ref{lem:rival-value} and~\ref{lem:small-increments}, it is at least $\mathbb{E}[Y_i ; Y_i \le v] = F(v) \beta(v)$. For convex $U$, let $y$ bid like $x$.
+
+  Let $U$ be strictly concave, and suppose that $\gamma(v) = \beta(v)$ for some $v > 0$. Then $\gamma = \beta$ on $(0, v]$. For $v / 2 \le x \le y \le v$, strict concavity gives a constant $c > 0$ with $c (\gamma(y) - \gamma(x)) \le F(x) (x - \gamma(x)) - F(y) (x - \gamma(y))$. The right-hand side is at
+  most $(F(y) - F(x))(y - x)$. By Lemma~\ref{lem:small-increments}, $\gamma(v) \le \gamma(v / 2)$, which is a contradiction.
+\end{proof}
+
+\begin{theorem}[Revenue from buyers who avoid risk]
+  \label{thm:risk-revenue}
+  \lean{GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.revenue_secondPrice_lt}
+  \leanok
+  \uses{def:auction-utility}
+  In Theorem~\ref{thm:risk-aversion}, let $U$ be strictly concave and let $\mu$ have a finite mean. Then the expected revenue of the first-price auction with the bids $\gamma$ is higher than the revenue of the second-price auction in which all buyers bid their
+  values~\cite[Corollary~12.37]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:risk-aversion, thm:auction-uniqueness}
+  For $U(x) = x$, both revenues are the same by Theorem~\ref{thm:auction-uniqueness}. The bids $\gamma$ are higher for all positive values.
+\end{proof}
+
+\begin{theorem}[Power functions]
+  \label{thm:power-utility}
+  \lean{GameTheoryLib.SealedBidAuction.powerBid, GameTheoryLib.SealedBidAuction.powerBid_mem, GameTheoryLib.SealedBidAuction.strictMonoOn_powerBid, GameTheoryLib.SealedBidAuction.isUtilityEquilibrium_powerBid}
+  \leanok
+  \uses{def:auction-utility}
+  Let $c > 0$, let $U(x) = x^c$ for $x \ge 0$ and $U(x) \le 0$ for $x < 0$. Let all values have the same law as in Theorem~\ref{thm:auction-equilibria}. Then the bids
+  \[
+    \gamma(v) = v - \frac{\int_0^v F(t)^{1/c} \, dt}{F(v)^{1/c}}
+  \]
+  form an equilibrium of the first-price auction for $U$. They are strictly increasing in $v$~\cite[Exercise~12.27]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A buyer with value $v$ who bids like $a$ gets the power $c$ of $F(a)^{1/c} (v - a) + \int_0^a F(t)^{1/c} \, dt$. Since $F$ is increasing, this is largest for $a = v$. Treat all other bids as in Theorem~\ref{thm:auction-equilibria}.
+\end{proof}
+
+\begin{proposition}[Two cautious buyers]
+  \label{prop:cautious-bidders}
+  \lean{GameTheoryLib.Examples.CautiousBidders.utility, GameTheoryLib.Examples.CautiousBidders.strictConcaveOn_utility, GameTheoryLib.Examples.CautiousBidders.powerBid_eq, GameTheoryLib.Examples.CautiousBidders.isUtilityEquilibrium, GameTheoryLib.Examples.CautiousBidders.revenue_eq, GameTheoryLib.Examples.CautiousBidders.revenue_secondPrice_lt_iff}
+  \leanok
+  \uses{def:auction-utility, thm:power-utility}
+  Two buyers have uniform values on $[0, 1]$ and the utility $x^c$ for a gain $x$. In the first-price auction, it is an equilibrium to bid $v / (1 + c)$. The expected revenue is $2 / (3 (1 + c))$. This is higher than in the second-price auction if and only if $c < 1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:uniform-auction, thm:auction-uniqueness}
+  Here $F(t) = t$ on $[0, 1]$. The revenue is $2 \int_0^1 v^2 / (1 + c) \, dv$, and the second-price auction gives $1/3$.
 \end{proof}

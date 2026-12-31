@@ -120,6 +120,10 @@ Theorem 4 says that no rule for five or more players can always choose from the 
 cheapest of six sets that contain it. Then the costs of $`\{1,2,4,5\}`$ and of all players grow to $12$, and all other costs stay the same. The
 text says that the core is now $(3,0,0,6,3)$. But $`\{1,4,5\}`$ still costs $9$, and it would pay $12$. In fact this core is empty.
 
+One can also read the proof in another way and compute all costs again from the six sets with the new numbers. Then the core is
+$(3,0,0,6,3)$, but the costs of other coalitions grow too, for example the cost of $`\{1,5\}`$ from $9$ to $12$. Players 2 and 4 are not in
+this coalition, so the definition of monotone rules does not exclude that they pay less. This second reading is not in Lean.
+
 **Repair.** The numbers work for profits: a coalition earns the most profitable of the sets that it contains. Then the two cores are as in the
 text, and the theorem follows (`core_gameBefore`, `core_gameAfter` and `not_isCoalitionallyMonotone` in
 [Windfall.lean](../GameTheoryLib/Examples/Coalitional/Windfall.lean)).

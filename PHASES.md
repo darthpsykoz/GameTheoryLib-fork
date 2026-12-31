@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AL | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AM | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AE | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1218,6 +1218,19 @@ In 2AK, two users with two bands reach an equilibrium if they take turns. Now th
 two users and $g=1$, this is no longer true, since there can be infinitely many equilibria (2AK).
 
 **Plan & Read.** [Implementation plan](plans/2AL.md). `[LT11]` §§5.2 and 8.4.3.
+
+### 2AM Repeated water-filling with one receiver
+
+In 2AL, the interference has to be weak. If all users have the same receiver, then this is not necessary, because the sum rate is a potential.
+
+- [x] **Games with a [continuous potential](GameTheoryLib/NormalForm/Potential/BestResponsePlay.lean).** The players change to the best response one after
+  the other, and nobody waits longer than a fixed number of steps. If the action sets are compact and best responses are unique, then all limits of
+  the play are pure Nash equilibria (`StrategicGame.IsTurnPlay.isNashEquilibrium_of_mapClusterPt`).
+- [x] **[Water-filling](GameTheoryLib/Examples/NormalForm/PowerAllocationPlay.lean).** The sum rate converges to its maximum for all gains
+  (`PowerAllocation.tendsto_potential`). There can be several equilibria, but they all have the same received power on each channel
+  (`PowerAllocation.received_eq`), and the received powers converge (`PowerAllocation.tendsto_received`).
+
+**Plan & Read.** [Implementation plan](plans/2AM.md). `[LT11]` §8.2.1.1.
 
 ---
 

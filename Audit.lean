@@ -1511,6 +1511,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ParallelChannels.existsUnique_isNashEquilibrium_of_isWeak
 #print axioms GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_fullPower
 
+-- Phase 2AM · Repeated water-filling with one receiver
+#print axioms GameTheoryLib.StrategicGame.IsTurnPlay.isNashEquilibrium_of_mapClusterPt
+#print axioms GameTheoryLib.StrategicGame.IsTurnPlay.tendsto_of_forall_eq
+#print axioms GameTheoryLib.Examples.PowerAllocation.received_eq
+#print axioms GameTheoryLib.Examples.PowerAllocation.tendsto_potential
+#print axioms GameTheoryLib.Examples.PowerAllocation.tendsto_received
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

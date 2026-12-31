@@ -358,6 +358,9 @@ In 2AK, users split their power over several channels, and each user has an [own
 In 2AL, users repeat [water-filling](GameTheoryLib/Examples/NormalForm/WeakInterference.lean) in any order. For weak interference, this leads to the only
 equilibrium.
 
+In 2AM, all users have the same receiver. Then repeated [water-filling](GameTheoryLib/Examples/NormalForm/PowerAllocationPlay.lean) leads to the highest sum
+rate for all gains. This is a case of [best replies in turns](GameTheoryLib/NormalForm/Potential/BestResponsePlay.lean) with a continuous potential.
+
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip
 fixed-action finite games and skew-symmetric unilateral-deviation flows with

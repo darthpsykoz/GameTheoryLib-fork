@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -8,7 +8,7 @@ Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
 of the equilibrium need more assumptions, and so do two on convergence and one on mixed learning rules. Two formulas for
-strategies need a correction.
+strategies and one formula for a relay need a correction.
 
 | Finding | Book | Status |
 |---|---|---|
@@ -20,6 +20,7 @@ strategies need a correction.
 | [Mixed learning rules](#mixed-learning-rules) | Proposition 174, §6.7 | False in general, counterexample and repair proved |
 | [Convergence in random access](#random-access) | §9.2.1.6, after equation (9.16) | False for some starts, counterexample and repair proved |
 | [Requests to a server](#requests-to-a-server) | §9.5.1, table for state 0 and first slot of the equilibrium strategy | Misprints, corrected version proved |
+| [The factor of a relay](#the-factor-of-a-relay) | §8.4.3, after equation (8.40) | Misprint, corrected version used |
 
 ## Existence for standard best responses
 
@@ -152,3 +153,10 @@ the strategy is optimal (`ServerRequests.value_zero` in [ServerRequests.lean](..
 at (TD, W). In the figure, the server then stays free, but in the table, it goes to state 1. We follow the figure and the text. Also, the text says
 that state 1 waits for transmitter 1. In the figure, the server goes there if only the transmitter with the second coordinate sends a request. So the
 two transmitters change places there. This does not matter for the results, because both have the same position.
+
+## The factor of a relay
+
+After equation (8.40), the factor of the relay is written as a function $`\tilde a_r(\theta_1,\theta_2)`$ of the shares of the powers that the two users
+spend on the channel. But the shares do not appear in the formula, which has the full budgets $P_1$ and $P_2$. The relay only receives the powers
+$`\theta_1P_1`$ and $`\theta_2P_2`$ on this channel. So we read the formula with these powers (`ParallelChannels.fullPowerFactor` in
+[ChannelsWithRelays.lean](../GameTheoryLib/Examples/NormalForm/ChannelsWithRelays.lean)). Then the relay uses its whole power, as the text says.

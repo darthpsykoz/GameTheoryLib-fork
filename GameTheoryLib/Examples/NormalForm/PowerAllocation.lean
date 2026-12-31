@@ -158,21 +158,23 @@ theorem isNashEquilibrium_iff_isMaxOn (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 <
     (isExactPotential hh hs).isOrdinalPotential (concaveOn_potential hh hs) σ
     (differentiableAt_potential hh hs ((game h s P).profileEquiv σ).property).differentiableWithinAt
 
+/-- The sets of feasible powers are compact. -/
+theorem isCompact_actions (i : N) : IsCompact ((game h s P).actions i) := by
+  refine (isCompact_Icc (a := (0 : Q → ℝ)) (b := fun _ => P i)).of_isClosed_subset ?_
+    fun p hp => ⟨hp.1, fun q =>
+      (Finset.single_le_sum (fun q _ => hp.1 q) (Finset.mem_univ q)).trans hp.2⟩
+  change IsClosed {p : Q → ℝ | (∀ q, 0 ≤ p q) ∧ ∑ q, p q ≤ P i}
+  simp only [Set.ofPred_and, Set.ofPred_forall]
+  exact (isClosed_iInter fun q => isClosed_le continuous_const (continuous_apply q)).inter
+    (isClosed_le (continuous_finsetSum _ fun q _ => continuous_apply q) continuous_const)
+
 /-- **An equilibrium exists.** -/
 theorem exists_isNashEquilibrium (hh : ∀ i q, 0 < h i q) (hs : ∀ q, 0 < s q)
     (hP : ∀ i, 0 ≤ P i) : ∃ σ, (game h s P).toStrategicGame.IsNashEquilibrium σ := by
-  have hK (i : N) : IsCompact ((game h s P).actions i) := by
-    refine (isCompact_Icc (a := (0 : Q → ℝ)) (b := fun _ => P i)).of_isClosed_subset ?_
-      fun p hp => ⟨hp.1, fun q =>
-        (Finset.single_le_sum (fun q _ => hp.1 q) (Finset.mem_univ q)).trans hp.2⟩
-    change IsClosed {p : Q → ℝ | (∀ q, 0 ≤ p q) ∧ ∑ q, p q ≤ P i}
-    simp only [Set.ofPred_and, Set.ofPred_forall]
-    exact (isClosed_iInter fun q => isClosed_le continuous_const (continuous_apply q)).inter
-      (isClosed_le (continuous_finsetSum _ fun q _ => continuous_apply q) continuous_const)
   let _ (i : N) : TopologicalSpace ((game h s P).toStrategicGame.strategy i) :=
     (inferInstance : TopologicalSpace ((game h s P).actions i))
   have _ (i : N) : CompactSpace ((game h s P).toStrategicGame.strategy i) :=
-    isCompact_iff_compactSpace.mp (hK i)
+    isCompact_iff_compactSpace.mp (isCompact_actions i)
   have _ : Nonempty (game h s P).toStrategicGame.Profile :=
     ⟨fun i => ⟨0, fun _ => le_rfl, by simpa using hP i⟩⟩
   have hc : Continuous fun σ : (game h s P).toStrategicGame.Profile =>

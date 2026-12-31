@@ -112,6 +112,23 @@ example [LinearOrder U] {V : Type*} [LinearOrder V] {G : StrategicGame N U}
 
 end WeightedOrdinalAndBestResponse
 
+section BestResponsePlay
+
+open Filter
+
+-- With an exact potential, every limit of best replies in turns is an equilibrium.
+example {N : Type*} [Finite N] [DecidableEq N] {G : StrategicGame N ℝ}
+    [∀ i, TopologicalSpace (G.strategy i)] [∀ i, CompactSpace (G.strategy i)]
+    [∀ i, T2Space (G.strategy i)] {Φ : G.Profile → ℝ} (hΦ : G.IsExactPotential Φ)
+    (hc : Continuous Φ)
+    (huniq : ∀ σ i (a b : G.strategy i), G.IsBestResponse σ i a → G.IsBestResponse σ i b → a = b)
+    {p : ℕ → G.Profile} {m : ℕ → N} {B : ℕ} (hp : G.IsTurnPlay p m B) {σ : G.Profile}
+    (hσ : Tendsto p atTop (nhds σ)) : G.IsNashEquilibrium σ :=
+  hp.isNashEquilibrium_of_mapClusterPt hΦ.isOrdinalPotential.isBestResponsePotential hc huniq
+    hσ.mapClusterPt
+
+end BestResponsePlay
+
 section CongestionConcaveCrossAndApprox
 
 example {N R C : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] [AddCommGroup C]

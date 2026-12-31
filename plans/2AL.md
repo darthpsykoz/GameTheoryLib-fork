@@ -16,7 +16,7 @@ converges, but it does not state them. We did not read this paper. The condition
    powers. Without direct links, the fraction in the rate is `a * t / (b + c * t)` for the own power `t`. This is concave. This is case (i) of
    Theorem 191. The book says that the direct links are negligible, and we take them to be zero.
    After (8.40), the book writes the factor as a function of the shares `θ`, but the printed formula has the budgets `P₁` and `P₂` without the shares.
-   We use the powers that the users really send on the channel, `θ₁ P₁` and `θ₂ P₂`.
+   We use the powers that the users really send on the channel, `θ₁ P₁` and `θ₂ P₂`. See the [errata](LT11-errata.md#the-factor-of-a-relay).
 
 The condition is sharp for two users with equal gains: for the cross gain one, there can be infinitely many equilibria (`infinite_equilibria`). For two bands, the
 condition of 2AK is weaker. It uses the mean of the two relative gains, and here we use a bound for both.
@@ -24,4 +24,4 @@ condition of 2AK is weaker. It uses the mean of the two relative gains, and here
 Case (ii) of Theorem 191 says that the links from the relays to the receivers are negligible. If they are zero, then the relays do nothing, and this is the game
 with interference of 2AK.
 
-Not covered: convergence without weak interference for one common receiver, where the sum rate is a potential.
+Not covered: convergence without weak interference for one common receiver, where the sum rate is a potential. This follows in [2AM](2AM.md).

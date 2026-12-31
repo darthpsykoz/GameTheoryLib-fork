@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AJ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AK | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AE | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1181,6 +1181,25 @@ game for 2AB and 2AI: users can disturb all others or only some of them. Now the
   (`RandomAccessRegret.payoff_lt_single`).
 
 **Plan & Read.** [Implementation plan](plans/2AJ.md). `[LT11]` §§9.2.5 and 9.3.3.
+
+### 2AK Power allocation with relays
+
+In 2K, all users who split their power over several channels have the same receiver. Now each user has an [own receiver](GameTheoryLib/Examples/NormalForm/ParallelChannels.lean),
+which also hears the other users. There can also be relays.
+
+- [x] **Existence.** An equilibrium exists if each rate is continuous, and concave in the own power (`ParallelChannels.exists_isNashEquilibrium`). This
+  covers interference, and [two kinds of relays](GameTheoryLib/Examples/NormalForm/ChannelsWithRelays.lean): relays that amplify by constant factors
+  (`ParallelChannels.exists_isNashEquilibrium_amplified`) and relays that decode (`ParallelChannels.exists_isNashEquilibrium_decoded`).
+- [x] **Two users and [two bands](GameTheoryLib/Examples/NormalForm/TwoBands.lean).** There are one, two, three or infinitely many equilibria
+  (`ParallelChannels.equilibria_infinite_or`), and each case occurs. For weak interference there is only one
+  (`ParallelChannels.existsUnique_isNashEquilibrium`).
+- [x] **Taking turns.** If the two users take turns and always choose the best power, then the powers converge to an equilibrium
+  (`ParallelChannels.exists_tendsto_reply`).
+
+**Example.** Let both users have the same noise and the own gains $1$. For cross gains below $1$ there is one equilibrium, for $1$ there are infinitely
+many, and for $2$ there are three.
+
+**Plan & Read.** [Implementation plan](plans/2AK.md). `[LT11]` §8.4.
 
 ---
 

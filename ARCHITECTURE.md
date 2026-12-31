@@ -66,6 +66,7 @@ GameTheoryLib/
 │   ├── AverageTracking.lean              sequences in which each object has a given frequency
 │   ├── Berge.lean                        Berge's maximum theorem
 │   ├── Brouwer.lean                      Brouwer's fixed-point theorem
+│   ├── ClampedAffine.lean                fixed points of increasing affine functions with bounds
 │   ├── ConcaveEnvelope.lean              concave envelopes & optimal splittings on the simplex
 │   ├── ConnectedHull.lean                mixtures of points in a connected set (Fenchel & Bunt)
 │   ├── ConvexApproximation.lean          Euclidean balls and Hausdorff approximation from within

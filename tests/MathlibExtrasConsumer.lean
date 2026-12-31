@@ -89,6 +89,14 @@ example (μ : Fin 2 → Measure ℝ) [∀ i, IsProbabilityMeasure (μ i)] (i : F
 
 end ProductMeasure
 
+section ClampedAffine
+
+-- For a slope above one, there can be three fixed points.
+example : Function.fixedPoints (clampedAffine 0 1 (-1 / 2) 2) = {0, 1 / 2, 1} :=
+  fixedPoints_clampedAffine_of_one_lt (by norm_num) (by norm_num) (by norm_num)
+
+end ClampedAffine
+
 section ConcaveEnvelopes
 
 open Convexity

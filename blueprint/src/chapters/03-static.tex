@@ -4384,3 +4384,125 @@ outcomes.
   \uses{thm:random-access-regret}
   Both games have the same threshold. For~(3), all payoffs in the equilibrium are at most $-\kappa q_i \le 0$.
 \end{proof}
+
+\begin{definition}[Parallel channels]
+  \label{def:parallel-channels}
+  \lean{GameTheoryLib.Examples.ParallelChannels.game, GameTheoryLib.Examples.ParallelChannels.interference, GameTheoryLib.Examples.ParallelChannels.interferenceRate}
+  \leanok
+  User $i$ chooses powers $p_{iq} \ge 0$ on finitely many channels $q$ with $\sum_q p_{iq} \le P_i$. The payoff is the sum of the rates $r_{iq}$ over the channels. The rate $r_{iq}$ depends on the powers of all users on channel $q$. With \emph{interference}, the rate is
+  \[ r_{iq} = \log \Bigl( 1 + \frac{h_{iiq} p_{iq}}{I_{iq}} \Bigr), \qquad I_{iq} = s_{iq} + \sum_{j \ne i} h_{jiq} p_{jq}. \]
+  Here $h_{jiq}$ is the gain from user $j$ to the receiver of user $i$, and $s_{iq}$ is the noise there.
+\end{definition}
+
+\begin{theorem}[Equilibria on parallel channels]
+  \label{thm:parallel-channels}
+  \lean{GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium, GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_interferenceRate, GameTheoryLib.Examples.ParallelChannels.isNashEquilibrium_iff_waterFill}
+  \leanok
+  \uses{def:parallel-channels, def:nash-eq, thm:water-filling}
+  Let there be finitely many users.
+  \begin{enumerate}
+    \item Let $P_i \ge 0$. If each rate is continuous for nonnegative powers, and concave in the own power, then there is an equilibrium.
+    \item With interference, let $P_i \ge 0$, $h_{jiq} \ge 0$ and $s_{iq} > 0$. Then there is an equilibrium.
+    \item If also $P_i > 0$ and $h_{iiq} > 0$, and there is at least one channel, then the powers are an equilibrium if and only if each user $i$ spends the whole budget and fills water over the numbers $I_{iq} / h_{iiq}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-existence, thm:water-filling}
+  The first part is the existence theorem for concave games. In the second part, the rate is the logarithm of a concave function of the own power. For the third part, the payoff of user $i$ is $\sum_q \log(I_{iq} / h_{iiq} + p_{iq})$ plus a term that depends only on the others.
+\end{proof}
+
+\begin{definition}[Relays]
+  \label{def:relays}
+  \lean{GameTheoryLib.Examples.ParallelChannels.amplifiedGain, GameTheoryLib.Examples.ParallelChannels.amplifiedNoise, GameTheoryLib.Examples.ParallelChannels.jointPower, GameTheoryLib.Examples.ParallelChannels.decodedRate}
+  \leanok
+  \uses{def:parallel-channels}
+  Each channel $q$ has a relay with noise $r_q$. The gains are complex numbers: $g_{jiq}$ from user $j$ to the receiver of user $i$, $u_{jq}$ from user $j$ to the relay, and $v_{iq}$ from the relay to the receiver of user $i$.
+  \begin{enumerate}
+    \item A relay that \emph{amplifies} by the real factor $A_q$ gives interference with the gains $\lvert A_q u_{jq} v_{iq} + g_{jiq} \rvert^2$ and the noise $A_q^2 \lvert v_{iq} \rvert^2 r_q + s_{iq}$~\cite[(8.40)]{LasaulceTembine2011}.
+    \item A relay that \emph{decodes} helps user $j$ with the power $w_{jq}$, and user $j$ spends the part $\tau_{jq}$ of the power on the same signal. If user $j$ has the power $x$, then the receiver of user $i$ hears the power
+          \[ J_{jiq}(x) = \lvert g_{jiq} \rvert^2 x + \lvert v_{iq} \rvert^2 w_{jq} + 2 \operatorname{Re}(g_{jiq} \overline{v_{iq}}) \sqrt{\tau_{jq} x w_{jq}}. \]
+          The rate of user $i$ is the smaller one of
+          \[ \log \Bigl( 1 + \frac{\lvert u_{iq} \rvert^2 (1 - \tau_{iq}) p_{iq}}{r_q + \sum_{j \ne i} \lvert u_{jq} \rvert^2 (1 - \tau_{jq}) p_{jq}} \Bigr) \quad\text{and}\quad \log \Bigl( 1 + \frac{J_{iiq}(p_{iq})}{s_{iq} + \sum_{j \ne i} J_{jiq}(p_{jq})} \Bigr). \]
+          This is~\cite[(8.33) and (8.34)]{LasaulceTembine2011} for more than two users.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Equilibria with relays]
+  \label{thm:relays}
+  \lean{GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_amplified, GameTheoryLib.Examples.ParallelChannels.jointPower_nonneg, GameTheoryLib.Examples.ParallelChannels.concaveOn_jointPower, GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_decoded}
+  \leanok
+  \uses{def:relays, def:nash-eq}
+  Let there be finitely many users with $P_i \ge 0$, and let $s_{iq} > 0$.
+  \begin{enumerate}
+    \item If the relays amplify by constant factors and $r_q \ge 0$, then there is an equilibrium~\cite[Theorem~191]{LasaulceTembine2011}.
+    \item Let the relays decode, with $r_q > 0$, $0 \le \tau_{iq} \le 1$ and $w_{iq} \ge 0$. If $\operatorname{Re}(g_{iiq} \overline{v_{iq}}) \ge 0$ for all $i$ and $q$, then there is an equilibrium~\cite[Theorem~189]{LasaulceTembine2011}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:parallel-channels}
+  The first part is a case of interference. For the second part, $J_{jiq}(x) \ge (\lvert g_{jiq} \rvert \sqrt{x} - \lvert v_{iq} \rvert \sqrt{w_{jq}})^2 \ge 0$, so the rates are defined and continuous. The function $J_{iiq}$ is concave, since the factor of the square root is nonnegative. The minimum of two concave functions is concave.
+\end{proof}
+
+\begin{theorem}[Increasing affine functions with bounds]
+  \label{thm:clamped-affine}
+  \lean{GameTheoryLib.MathlibExtras.clampedAffine, GameTheoryLib.MathlibExtras.isFixedPt_clampedAffine_iff, GameTheoryLib.MathlibExtras.exists_tendsto_iterate_clampedAffine, GameTheoryLib.MathlibExtras.fixedPoints_clampedAffine_subsingleton, GameTheoryLib.MathlibExtras.fixedPoints_clampedAffine_zero_one, GameTheoryLib.MathlibExtras.fixedPoints_clampedAffine_of_one_lt, GameTheoryLib.MathlibExtras.fixedPoints_clampedAffine_of_notMem, GameTheoryLib.MathlibExtras.fixedPoints_clampedAffine_infinite_or}
+  \leanok
+  Let $c \le d$, $m \ge 0$ and $f(x) = \max(c, \min(d, w + m x))$.
+  \begin{enumerate}
+    \item The iterates of $f$ from every start converge to a fixed point of $f$.
+    \item There are one, two, three or infinitely many fixed points. For $m < 1$ there is one.
+    \item For $m = 1$ and $w = 0$, the fixed points are the interval $[c, d]$.
+    \item Let $m > 1$ and $w + m z = z$. If $c \le z \le d$, then the fixed points are $c$, $z$ and $d$. If not, then there is only one fixed point.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The function is monotone and continuous, and its values are between $c$ and $d$. So the iterates are monotone from the second one on, and they converge. A fixed point is $c$, $d$ or a fixed point of $w + m x$. If $m \ne 1$ or $w \ne 0$, then the affine function has at most one fixed point.
+\end{proof}
+
+\begin{theorem}[Two users and two bands]
+  \label{thm:two-bands}
+  \lean{GameTheoryLib.Examples.ParallelChannels.level, GameTheoryLib.Examples.ParallelChannels.slope, GameTheoryLib.Examples.ParallelChannels.reply, GameTheoryLib.Examples.ParallelChannels.isNashEquilibrium_iff_reply, GameTheoryLib.Examples.ParallelChannels.reply_reply, GameTheoryLib.Examples.ParallelChannels.bijOn_fixedPoints, GameTheoryLib.Examples.ParallelChannels.existsUnique_isNashEquilibrium, GameTheoryLib.Examples.ParallelChannels.equilibria_infinite_or, GameTheoryLib.Examples.ParallelChannels.exists_tendsto_reply}
+  \leanok
+  \uses{def:parallel-channels, def:nash-eq, thm:clamped-affine}
+  Let two users share two bands with interference, with $P_i > 0$, $h_{jiq} \ge 0$, $h_{iiq} > 0$ and $s_{iq} > 0$. Let
+  \[ b_i = \frac{1}{2} \Bigl( \frac{h_{ji1}}{h_{ii1}} + \frac{h_{ji2}}{h_{ii2}} \Bigr), \qquad a_i = \frac{1}{2} \Bigl( P_i + \frac{s_{i2} + h_{ji2} P_j}{h_{ii2}} - \frac{s_{i1}}{h_{ii1}} \Bigr), \]
+  where $j$ is the other user.
+  \begin{enumerate}
+    \item The powers are an equilibrium if and only if both users spend the whole budget and $p_{i1} = \max(0, \min(P_i, a_i - b_i p_{j1}))$ for both users $i$.
+    \item If $b_1 b_2 < 1$, then there is exactly one equilibrium.
+    \item There are one, two, three or infinitely many equilibria~\cite[\S8.4.3]{LasaulceTembine2011}.
+    \item If the users take turns and always choose the best reply in~(1), then the powers converge to an equilibrium from every start.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:parallel-channels, thm:water-filling, thm:clamped-affine}
+  Water-filling over two channels gives~(1). The two best replies after each other are an increasing affine function with bounds and the slope $b_1 b_2$. Its fixed points are the powers $p_{11}$ of the equilibria. The rest follows from Theorem~\ref{thm:clamped-affine}.
+\end{proof}
+
+\begin{proposition}[Each number of equilibria occurs]
+  \label{prop:two-bands-examples}
+  \lean{GameTheoryLib.Examples.ParallelChannels.crossGain, GameTheoryLib.Examples.ParallelChannels.bandNoise, GameTheoryLib.Examples.ParallelChannels.equilibria, GameTheoryLib.Examples.ParallelChannels.ncard_equilibria_of_lt, GameTheoryLib.Examples.ParallelChannels.ncard_equilibria_eq_two, GameTheoryLib.Examples.ParallelChannels.ncard_equilibria_eq_three, GameTheoryLib.Examples.ParallelChannels.infinite_equilibria}
+  \leanok
+  \uses{def:parallel-channels, def:nash-eq}
+  Let two users share two bands, with budgets $1$, own gains $1$ and cross gains $g \ge 0$. The noise is $n_i > 0$ on the first band and $1$ on the second band.
+  \begin{enumerate}
+    \item For $g < 1$ there is one equilibrium.
+    \item For $g = 1$ and $n_1 = n_2 = 1$ there are infinitely many equilibria.
+    \item For $g = 2$ and $n_1 = n_2 = 1$ there are three equilibria. The powers of the first user on the first band are $0$, $\frac{1}{2}$ and $1$.
+    \item For $g = 2$, $n_1 = 3$ and $n_2 = \frac{7}{2}$ there are two equilibria.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:two-bands, thm:clamped-affine}
+  Both slopes are $g$. For $g = 1$ and equal noise, the affine function is the identity, with the bounds $0$ and $1$. For $g = 2$ and equal noise, its fixed point is $\frac{1}{2}$, between the bounds $0$ and $1$. In the last case, its fixed point is the lower bound $0$, and the upper bound is $\frac{1}{2}$.
+\end{proof}

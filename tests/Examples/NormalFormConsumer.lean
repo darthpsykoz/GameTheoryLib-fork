@@ -682,6 +682,33 @@ example {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hne : K.Nonempty) :
 
 end OneAntenna
 
+section ParallelChannels
+
+open Examples.ParallelChannels
+
+-- Two users, two bands, and relays that amplify by constant factors: there is an equilibrium, and
+-- the number of equilibria is one, two or three if it is finite.
+example {h : Bool → Bool → Bool → ℂ} {u v : Bool → Bool → ℂ} {A r : Bool → ℝ}
+    (hr : ∀ q, 0 ≤ r q) (hd : ∀ i q, (A q : ℂ) * u i q * v i q + h i i q ≠ 0) :
+    let G := (game (fun _ => 1) (interferenceRate (amplifiedGain h u v A)
+      (amplifiedNoise v A r fun _ _ => 1))).toStrategicGame
+    (∃ σ, G.IsNashEquilibrium σ) ∧
+      ({σ | G.IsNashEquilibrium σ}.Infinite ∨
+        {σ | G.IsNashEquilibrium σ}.ncard ∈ ({1, 2, 3} : Set ℕ)) :=
+  ⟨exists_isNashEquilibrium_amplified hr (fun _ _ => one_pos) fun _ => zero_le_one,
+    equilibria_infinite_or (fun _ _ _ => Complex.normSq_nonneg _)
+      (fun i q => Complex.normSq_pos.2 (hd i q))
+      (fun _ q => add_pos_of_nonneg_of_pos
+        (mul_nonneg (mul_nonneg (sq_nonneg _) (Complex.normSq_nonneg _)) (hr q)) one_pos)
+      fun _ => one_pos⟩
+
+-- With one receiver for all users, this is the game of `PowerAllocation`.
+example {h : Fin 3 → Fin 2 → ℝ} {s : Fin 2 → ℝ} {P : Fin 3 → ℝ} :
+    game P (interferenceRate (fun j _ => h j) fun _ => s) = Examples.PowerAllocation.game h s P :=
+  rfl
+
+end ParallelChannels
+
 section PotentialClasses
 
 open Examples.PotentialClasses

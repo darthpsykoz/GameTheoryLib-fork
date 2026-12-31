@@ -351,6 +351,10 @@ sets of von Neumann and Morgenstern. Three users in a circle have no equilibrium
 In 2AJ, users who wait can have a [regret](GameTheoryLib/Examples/NormalForm/RandomAccessRegret.lean). It acts like a higher gain. If the users decide by
 chance, then there is also an equilibrium for users in a circle.
 
+In 2AK, users split their power over several channels, and each user has an [own receiver](GameTheoryLib/Examples/NormalForm/ParallelChannels.lean).
+[Relays](GameTheoryLib/Examples/NormalForm/ChannelsWithRelays.lean) can help. For two users and
+[two bands](GameTheoryLib/Examples/NormalForm/TwoBands.lean), there are one, two, three or infinitely many equilibria.
+
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip
 fixed-action finite games and skew-symmetric unilateral-deviation flows with

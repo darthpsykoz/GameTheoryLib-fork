@@ -759,3 +759,63 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \uses{thm:crowded-places}
   In the first part, $w_j(y) = \frac{y}{A M_j} (y - M_j)$ over the limit. So the users are cautious with $c = 1 / A$, and Theorem~\ref{thm:crowded-places} applies. In the second part, $f(4/7) = 1 / (1 + A / 2)$. So half of the $4/7$ users leave, and half of them come back. The new load is $3/7$.
 \end{proof}
+
+\begin{definition}[Several classes]
+  \label{def:class-game}
+  \lean{GameTheoryLib.ClassGame, GameTheoryLib.ClassGame.IsNashEquilibrium, GameTheoryLib.ClassGame.loadGame}
+  \leanok
+  A population consists of the classes $\theta \in \Theta$. A state $x$ gives a law $x_\theta$ on the actions $A_\theta$ of each class, and $F_{\theta a}(x)$ is the payoff of the action $a$ for this class. The state is a \emph{Nash equilibrium} if $\sum_a (y_a - x_{\theta a}) F_{\theta a}(x) \le 0$ for all $\theta$ and all laws $y$ on $A_\theta$~\cite[Definition 132]{LasaulceTembine2011}. In a \emph{load game}, all classes choose between the same places. The class $\theta$ has the share $w_\theta$ of all agents, the \emph{load} of the place $b$ is $X_b = \sum_\theta w_\theta x_{\theta b}$, and $F_{\theta b}(x) = c_{\theta b}(X_b)$.
+\end{definition}
+
+\begin{theorem}[Equilibria with several classes]
+  \label{thm:class-equilibria}
+  \lean{GameTheoryLib.ClassGame.isNashEquilibrium_iff_forall_mem_support, GameTheoryLib.ClassGame.isNashEquilibrium_iff_sum_le, GameTheoryLib.ClassGame.exists_isNashEquilibrium, GameTheoryLib.ClassGame.exists_isNashEquilibrium_loadGame}
+  \leanok
+  \uses{def:class-game}
+  \begin{enumerate}
+    \item A state is a Nash equilibrium if and only if each action in use has the highest payoff for its class~\cite[Theorem 133]{LasaulceTembine2011}.
+    \item Let there be finitely many classes with the weights $w_\theta > 0$. A state $x$ is a Nash equilibrium if and only if $\sum_\theta w_\theta \sum_a (y_{\theta a} - x_{\theta a}) F_{\theta a}(x) \le 0$ for all states $y$.
+    \item Let there be finitely many classes and actions, and at least one action for each class. If the payoffs are continuous in the state, then there is a Nash equilibrium~\cite[Theorem 136]{LasaulceTembine2011}. In a load game, it is enough that each $c_{\theta b}$ is continuous.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The first part holds since an average is the maximum only if all values with a positive weight are maximal. For the second part, change the state of only one class. The third part uses Ky Fan's inequality.
+\end{proof}
+
+\begin{theorem}[The loads are unique]
+  \label{thm:class-loads}
+  \lean{GameTheoryLib.ClassGame.isNashEquilibrium_loadGame_iff, GameTheoryLib.ClassGame.iConvexComb_eq_of_isNashEquilibrium, GameTheoryLib.ClassGame.iConvexComb_payoff_eq_of_isNashEquilibrium}
+  \leanok
+  \uses{def:class-game, def:population-game}
+  Take a load game with finitely many classes.
+  \begin{enumerate}
+    \item Let $w_\theta > 0$ for all classes. Let there be functions $d_b$ with $c_{\theta a}(s) \le c_{\theta b}(t)$ if and only if $d_a(s) \le d_b(t)$, for all $\theta$, all places $a, b$ and all $s, t \in [0, 1]$. Then a state is a Nash equilibrium if and only if its loads are a Nash equilibrium for one class with the payoffs $d_b(X_b)$.
+    \item Let there be finitely many places, and let $c_{\theta b}(s) = d_b(s) + e_{\theta b}$, where each $d_b$ falls strictly on $[0, 1]$. Then all Nash equilibria have the same loads, and the average payoff of each class is the same in all of them.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For the first part, a place is in use if and only if some class uses it. For the second part, let $X$ and $Y$ be the loads of two equilibria. The sum of the inequalities of all classes for both states gives $\sum_b (Y_b - X_b) (d_b(X_b) - d_b(Y_b)) \le 0$. No term of this sum is negative, so all terms are zero, and $X = Y$.
+\end{proof}
+
+\begin{theorem}[Users with different powers]
+  \label{thm:power-classes}
+  \lean{GameTheoryLib.Examples.PowerClasses.rate, GameTheoryLib.Examples.PowerClasses.isNashEquilibrium_iff_waterFill, GameTheoryLib.Examples.PowerClasses.existsUnique_isNashEquilibrium_iff, GameTheoryLib.Examples.PowerClasses.iConvexComb_rate_eq, GameTheoryLib.Examples.PowerClasses.isNashEquilibrium_equal_iff}
+  \leanok
+  \uses{def:class-game}
+  Finitely many classes choose between finitely many base stations. A user of the class $\theta$ has the power $P_\theta > 0$. All users have the total power $Q > 0$, and the class $\theta$ has the share $w_\theta > 0$ of it. The station $s$ has the noise $\sigma_s > 0$. If the users there have the share $z$ of the total power, then the rate is $\log(1 + P_\theta / (\sigma_s + Q z))$.
+  \begin{enumerate}
+    \item A state is a Nash equilibrium if and only if there is a level $\nu$ such that each station $s$ has the share $\max(\nu - \sigma_s / Q, 0)$ of the total power.
+    \item Let there be at least one station. Then the powers at the stations are the same in all Nash equilibria, and so is the average rate of each class.
+    \item Let there be two stations with the same noise and two classes with $w_1 = w_2 = 1/2$. A state is a Nash equilibrium if and only if the share of the first class at the first station equals the share of the second class at the second station.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-loads, thm:base-stations}
+  All classes prefer the station with the smallest number $\sigma_s + Q z$. So the first part of Theorem~\ref{thm:class-loads} leads to the case of one class, Theorem~\ref{thm:base-stations}. In the third part, each station has half of the power.
+\end{proof}

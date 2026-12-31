@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9L | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9M | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3657,6 +3657,21 @@ Many users share finitely many places, and each place has a limit. In each step,
 the rate falls too quickly with the load, then the users can go back and forth forever.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9l-leaving-crowded-places). `[LT11]` §6.8.
+
+### 9M Several classes of users
+
+The agents of a large population belong to finitely many classes. Each class has its own actions and payoffs.
+
+- [x] **[Equilibria with classes](GameTheoryLib/Population/Classes.lean).** At an equilibrium, all actions in use have the highest payoff for their class. It
+  is enough to look at the sum over all classes (`ClassGame.isNashEquilibrium_iff_sum_le`). For finitely many actions and continuous payoffs, there is an
+  equilibrium (`ClassGame.exists_isNashEquilibrium`).
+- [x] **[The loads are unique](GameTheoryLib/Population/Classes.lean).** Let the payoff at a place be a common part that falls with the load, plus a number for
+  the class and the place. Then all equilibria have the same loads and payoffs (`ClassGame.iConvexComb_eq_of_isNashEquilibrium`).
+
+**Example.** Users with [different powers](GameTheoryLib/Examples/Population/PowerClasses.lean) choose a base station. The total powers at the stations fill
+water over the noise, but it is open which users go to which station.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9m-several-classes-of-users). `[LT11]` §3.5.3.2.
 
 ---
 

@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Population.Carrier
+public import GameTheoryLib.Population.Classes
 public import GameTheoryLib.Population.Contractive
 public import GameTheoryLib.Population.ContractiveLearning
 public import GameTheoryLib.Population.Convergence

@@ -226,7 +226,8 @@ the load of the other channels can grow more.
 **Counterexample.** Take two channels with the rate $`(1+A/2)^{7-14y}`$ for the load $y$, and $U=1$. This rate is positive, continuous and falls with the
 load. Each channel has room for half of the users. With the loads $4/7$ and $3/7$, half of the users of the first channel leave, and half of these come back.
 Then the loads are $3/7$ and $4/7$, and so on forever. So $L$ is always $1/14$, for each $A>0$ (`excess_iterate` in
-[CrowdedChannels.lean](../GameTheoryLib/Examples/Population/CrowdedChannels.lean)).
+[CrowdedChannels.lean](../GameTheoryLib/Examples/Population/CrowdedChannels.lean)). Page 175 measures the distance to a solution by the total load of the
+channels whose rate is below $(1-\eta')U$. This is $4/7$ here in each step for small $\eta'$, since one channel always has the rate $1/(1+A/2)$.
 
 **Repair.** Assume that not more users leave a channel than its load over the limit, and at least a fixed fraction of this. Then $L$ goes to zero
 exponentially, and the loads converge (`excess_iterate_le` and `exists_tendsto_iterate` in [CrowdedPlaces.lean](../GameTheoryLib/Population/CrowdedPlaces.lean)).

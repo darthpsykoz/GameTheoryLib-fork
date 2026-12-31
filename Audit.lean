@@ -1093,7 +1093,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9L)
+-- Phase 9 · Population games (9A–9B, 9E–9M)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1927,6 +1927,13 @@ run_cmd do
 #print axioms GameTheoryLib.CrowdedPlaces.exists_tendsto_iterate
 #print axioms GameTheoryLib.Examples.CrowdedChannels.exists_tendsto
 #print axioms GameTheoryLib.Examples.CrowdedChannels.excess_iterate
+#print axioms GameTheoryLib.ClassGame.isNashEquilibrium_iff_sum_le
+#print axioms GameTheoryLib.ClassGame.exists_isNashEquilibrium
+#print axioms GameTheoryLib.ClassGame.isNashEquilibrium_loadGame_iff
+#print axioms GameTheoryLib.ClassGame.iConvexComb_eq_of_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.PowerClasses.isNashEquilibrium_iff_waterFill
+#print axioms GameTheoryLib.Examples.PowerClasses.existsUnique_isNashEquilibrium_iff
+#print axioms GameTheoryLib.Examples.PowerClasses.isNashEquilibrium_equal_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_few_compare

@@ -573,6 +573,7 @@ GameTheoryLib/
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
 │   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9E)
+│   ├── Classes.lean                      several classes of agents (Phase 9M)
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
 │   ├── ContractiveLearning.lean          learning rules in contractive games (Phase 9H)
 │   ├── Convergence.lean                  stable states attract the replicator dynamics
@@ -917,6 +918,7 @@ Active module flow:
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
   Population/Potential ──► Population/Tolls ──► Population/PriceOfAnarchy
+  MathlibExtras/SimplexProduct + Population/Potential ──► Population/Classes
   MathlibExtras/{Brouwer, GibbsLaw} + Population/RevisionExistence ──► Population/Logit
   Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier

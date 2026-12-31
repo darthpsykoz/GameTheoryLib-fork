@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9M | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9N | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3759,6 +3759,24 @@ The agents of a large population belong to finitely many classes. Each class has
 water over the noise, but it is open which users go to which station.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9m-several-classes-of-users). `[LT11]` §3.5.3.2.
+
+### 9N Learning with several classes
+
+In each class, the share of an action grows if it is better than the average of the class. Where does this lead?
+
+- [x] **[The loads converge](GameTheoryLib/Population/ClassReplicator.lean).** In the load games of 9M, there can be many equilibria. But the loads
+  converge to the loads that all equilibria have in common (`ClassGame.IsReplicatorPath.tendsto_loads`).
+- [x] **[Stable states](GameTheoryLib/Population/ClassStability.lean).** A state that beats all states close to it is an equilibrium, and it attracts all
+  paths that start nearby (`ClassGame.IsEvolutionarilyStable.eventually_tendsto`).
+- [x] **[Players as classes](GameTheoryLib/Population/Players.lean).** A finite game in normal form is a game with one class for each player. Only strict
+  equilibria resist mutants (`StrategicGame.resistsMutants_toClassGame_iff`). They are asymptotically stable for the replicator dynamics
+  (`IsStrictNashEquilibrium.eventually_tendsto`), and each stable profile is an equilibrium (`StrategicGame.isNashEquilibrium_of_forall_mem`). With
+  5AI, this gives the evolutionary folk theorem for any finite number of players.
+
+**Example.** Users in different places [choose a base station](GameTheoryLib/Examples/Population/OwnStations.lean) and pay for their power. The loads of the
+stations converge. If each place has its own station with the best gain, then all users learn to use it.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9n-learning-with-several-classes). `[LT11]` §§3.5.3.2 and 3.5.4.
 
 ---
 

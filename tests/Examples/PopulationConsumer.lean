@@ -177,6 +177,26 @@ example (u : Fin 3 → Fin 3 → ℝ) : NoCommonBarrier.game ≠ matching u := b
 
 end NoCommonBarrier
 
+section OwnStations
+
+open OwnStations
+
+-- From each of three places, the own station has twice the gain of the others. At the start, the
+-- users divide equally. There is a path from there, and all users learn to use their own station.
+example : ∃ y, (game (fun _ : Fin 3 => 1) 30 2 5 (fun θ s => if s = θ then 2 else 1)
+    .barycenter).IsReplicatorPath y ∧ (∀ θ, y 0 θ = .barycenter) ∧
+      Tendsto y atTop (𝓝 fun θ => .single θ) := by
+  obtain ⟨y, hy, hy₀⟩ := exists_isReplicatorPath (Θ := Fin 3) (B := Fin 3) (σ := fun _ => 1)
+    (K := 30) (P := 2) (α := 5) (g := fun θ s => if s = θ then 2 else 1) (w := .barycenter)
+    (fun _ => one_pos) (by norm_num) two_pos fun _ => .barycenter
+  refine ⟨y, hy, congrFun hy₀, tendsto_own one_pos (by norm_num) two_pos (by norm_num)
+    (fun θ s => by split_ifs <;> norm_num) (fun θ s hs => by simp [hs])
+    (fun θ ψ => by simp [StdSimplex.weights_barycenter_apply]) hy fun θ => ?_⟩
+  rw [hy₀]
+  simp [StdSimplex.weights_barycenter_apply]
+
+end OwnStations
+
 section PowerClasses
 
 open PowerClasses

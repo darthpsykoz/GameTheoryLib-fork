@@ -1,7 +1,8 @@
 # 5AI implementation notes · Paths of the replicator dynamics
 
 `[LT11]` §6.4.3 (page 165) says that the replicator dynamics may not lead to equilibria, and that rest points do not have to be equilibria. This phase makes both
-statements precise for finite games. The proofs follow the case of one population in Sandholm (2015), Sections 13.5.1.3 and 13.7.5.1.
+statements precise for finite games. The proofs follow the case of one population in Sandholm (2015), Sections 13.5.1.3, 13.7.5.1
+and 13.8.1.
 
 1. [GrowthRate.lean](../GameTheoryLib/MathlibExtras/GrowthRate.lean) has facts about functions with $f'=f\cdot g$. They come from
    [Population/Replicator.lean](../GameTheoryLib/Population/Replicator.lean), which now uses this file. The public statements there are the same as before.

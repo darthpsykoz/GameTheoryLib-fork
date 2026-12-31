@@ -1131,7 +1131,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9M)
+-- Phase 9 · Population games (9A–9B, 9E–9N)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1979,6 +1979,20 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerClasses.isNashEquilibrium_iff_waterFill
 #print axioms GameTheoryLib.Examples.PowerClasses.existsUnique_isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.PowerClasses.isNashEquilibrium_equal_iff
+#print axioms GameTheoryLib.ClassGame.exists_isReplicatorPath
+#print axioms GameTheoryLib.ClassGame.IsReplicatorPath.tendsto_advantage
+#print axioms GameTheoryLib.ClassGame.IsReplicatorPath.tendsto_loads
+#print axioms GameTheoryLib.ClassGame.ResistsMutants.isNashEquilibrium
+#print axioms GameTheoryLib.ClassGame.IsStrictEquilibrium.isGloballyEvolutionarilyStable
+#print axioms GameTheoryLib.ClassGame.IsGloballyEvolutionarilyStable.tendsto
+#print axioms GameTheoryLib.ClassGame.IsEvolutionarilyStable.eventually_forall_mem
+#print axioms GameTheoryLib.ClassGame.IsEvolutionarilyStable.eventually_tendsto
+#print axioms GameTheoryLib.ClassGame.isNashEquilibrium_of_forall_mem
+#print axioms GameTheoryLib.StrategicGame.resistsMutants_toClassGame_iff
+#print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_of_forall_mem
+#print axioms GameTheoryLib.StrategicGame.IsStrictNashEquilibrium.eventually_tendsto
+#print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto
+#print axioms GameTheoryLib.Examples.OwnStations.tendsto_own
 #print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_few_compare

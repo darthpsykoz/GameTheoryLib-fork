@@ -79,6 +79,7 @@ GameTheoryLib/
 │   ├── DiscountedStream.lean             normalized averages and Bellman inequalities for sequences
 │   ├── DiscountedSum.lean                discounted sums and occupancies of a finite Markov chain
 │   ├── DiscountedTrajectory.lean         bounds and identities for history-dependent discounted rewards
+│   ├── Dissipation.lean                  functions that lose energy, Barbalat's lemma
 │   ├── EmpiricalLaw.lean                 expected ℓ¹ error of independent draws
 │   ├── DriftBound.lean                   long-run averages from a function that goes down (Phase 2AR)
 │   ├── FinsetInversion.lean              inversion of sums over subsets
@@ -580,6 +581,8 @@ GameTheoryLib/
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
 │   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9E)
+│   ├── ClassReplicator.lean              replicator dynamics with several classes (Phase 9N)
+│   ├── ClassStability.lean               stable states with several classes (Phase 9N)
 │   ├── Classes.lean                      several classes of agents (Phase 9M)
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
 │   ├── ContractiveLearning.lean          learning rules in contractive games (Phase 9H)
@@ -594,6 +597,7 @@ GameTheoryLib/
 │   ├── LongRun.lean                      functions that increase along a path (Phase 9H)
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
+│   ├── Players.lean                      the players of a game as classes, folk theorem (Phase 9N)
 │   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
 │   ├── PriceOfAnarchy.lean               the total payoff at an equilibrium of a load game (Phase 9K)
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
@@ -932,6 +936,9 @@ Active module flow:
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
   Population/Potential ──► Population/Tolls ──► Population/PriceOfAnarchy
   MathlibExtras/SimplexProduct + Population/Potential ──► Population/Classes
+  MathlibExtras/{Dissipation, GlobalSolution, GrowthRate, Tilt} + Population/Classes ──► Population/ClassReplicator
+  Population/ClassReplicator ──► Population/ClassStability
+  NormalForm/Replicator + Population/ClassStability ──► Population/Players
   MathlibExtras/{Brouwer, GibbsLaw} + Population/RevisionExistence ──► Population/Logit
   Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier

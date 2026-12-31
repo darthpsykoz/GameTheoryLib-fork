@@ -120,6 +120,17 @@ example (p : StdSimplex ℝ ℕ) (f : ℕ → Bool → ℝ) :
 
 end ConcaveEnvelopes
 
+section ConnectedHull
+
+-- In the plane, two points of a connected set are enough.
+example {K : Set (ℝ × ℝ)} (hK : IsConnected K) {x : ℝ × ℝ} (hx : x ∈ convexHull ℝ K) :
+    ∃ y ∈ K, ∃ z ∈ K, ∃ s t : ℝ, 0 ≤ s ∧ 0 ≤ t ∧ s + t = 1 ∧ s • y + t • z = x := by
+  obtain ⟨f, p, hf, hp, hp₁, h⟩ := exists_fin_of_isPreconnected (n := 2)
+    hK.isPreconnected hx (by norm_num) (by simp)
+  exact ⟨f 0, hf 0, f 1, hf 1, p 0, p 1, hp 0, hp 1, by simpa using hp₁, by simpa using h⟩
+
+end ConnectedHull
+
 section ConvexApproximation
 
 open Filter Metric Topology

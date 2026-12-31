@@ -66,6 +66,7 @@ GameTheoryLib/
 │   ├── Berge.lean                        Berge's maximum theorem
 │   ├── Brouwer.lean                      Brouwer's fixed-point theorem
 │   ├── ConcaveEnvelope.lean              concave envelopes & optimal splittings on the simplex
+│   ├── ConnectedHull.lean                mixtures of points in a connected set (Fenchel & Bunt)
 │   ├── ConvexApproximation.lean          Euclidean balls and Hausdorff approximation from within
 │   ├── ConvexDuality.lean                Slater's condition, strong duality & convex KKT conditions
 │   ├── CoordinateSeparation.lean         opposite rankings and strict coordinate minima
@@ -679,7 +680,7 @@ Active module flow:
   NormalForm/ZeroSum/Minimax ──► NormalForm/ZeroSum/MatrixValue ──► Repeated/Stochastic/Determinant
   NormalForm/ZeroSum/MatrixValue ──► NormalForm/ZeroSum/CompletelyMixed
   NormalForm/ZeroSum/Minimax ──► NormalForm/ZeroSum/FewActions
-  MathlibExtras/ConcaveEnvelope + NormalForm/ZeroSum/{FewActions, MeasureExtension} ──► NormalForm/ZeroSum/Separable
+  MathlibExtras/{ConcaveEnvelope, ConnectedHull} + NormalForm/ZeroSum/{FewActions, MeasureExtension} ──► NormalForm/ZeroSum/Separable
   MathlibExtras/PolynomialBranch + Repeated/Stochastic/{Determinant, Shapley} ──► Repeated/Stochastic/Asymptotic
   MathlibExtras/TrajectoryMeasure ──► Repeated/Stochastic/AdaptiveRate
   Repeated/Stochastic/{Asymptotic, AdaptiveRate, Discounted} ──► Repeated/Stochastic/Undiscounted

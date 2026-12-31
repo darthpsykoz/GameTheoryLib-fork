@@ -44,6 +44,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.forall_le_iff_exists_sum_smul_eq
 #print axioms GameTheoryLib.MathlibExtras.exists_dotProduct_eq_dotProduct
 #print axioms GameTheoryLib.MathlibExtras.forall_mulVec_eq_zero_iff_exists_pos
+#print axioms GameTheoryLib.MathlibExtras.exists_fin_of_isPreconnected
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_slater
 #print axioms GameTheoryLib.MathlibExtras.isGreatest_sInf_of_slater
 #print axioms GameTheoryLib.MathlibExtras.isMinOn_iff_exists_isSaddlePointOn
@@ -74,6 +75,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixture
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures
 #print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension
+#print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures_of_connected
 
 -- Phase 2 · Static non-zero-sum games (2A–2S)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges

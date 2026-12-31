@@ -288,7 +288,21 @@ example (f₀ f₁ f₂ : Set.Icc (0 : ℝ) 1 → ℝ) (h₀ : Continuous f₀) 
       fun_prop)
   rwa [Module.finrank_prod, Module.finrank_self] at h
 
--- The bound cannot be smaller. Here the cost `u * w` depends on one number, but one action is not
+-- If the actions form an interval, then one action is enough for the cost `u * w`.
+example : ∃ (v : ℝ) (u w : Set.Icc (-1 : ℝ) 1),
+    (∀ w' : Set.Icc (-1 : ℝ) 1, (u : ℝ) * w' ≤ v) ∧
+      ∀ u' : Set.Icc (-1 : ℝ) 1, v ≤ (u' : ℝ) * w := by
+  let G : ZeroSumGame (Set.Icc (-1 : ℝ) 1) (Set.Icc (-1 : ℝ) 1) ℝ := ⟨fun u w => u * w⟩
+  have : Fact ((-1 : ℝ) ≤ 1) := ⟨by norm_num⟩
+  have : ConnectedSpace (Set.Icc (-1 : ℝ) 1) :=
+    isConnected_iff_connectedSpace.1 (isConnected_Icc (by norm_num))
+  obtain ⟨v, b, p, a, q, ⟨-, hp⟩, ⟨-, hq⟩, h₁, h₂⟩ := G.exists_optimal_mixtures_of_connected
+    (n := 1) one_pos (f := fun u _ => u) (g := fun w _ => w) (by fun_prop) (by fun_prop)
+    (fun u w => by simp [G])
+  simp only [Fin.sum_univ_one] at hp hq h₁ h₂
+  exact ⟨v, b 0, a 0, by simpa [hp, G] using h₁, by simpa [hq, G] using h₂⟩
+
+-- For other compact sets, one more action can be necessary. Here the cost `u * w` depends on one number, but one action is not
 -- enough.
 example : ∀ u ∈ ({-1, 1} : Set ℝ), ∃ w ∈ ({-1, 1} : Set ℝ), 0 < u * w := by
   rintro u (rfl | rfl)

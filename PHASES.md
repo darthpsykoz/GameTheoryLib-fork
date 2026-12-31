@@ -218,6 +218,10 @@ plane, some three users already need the same range as all users together.
   [affine function](GameTheoryLib/NormalForm/ZeroSum/Separable.lean) of $n$ numbers that depend on the action of the minimizer. For example, it is a
   polynomial of degree $n$. Then both players have optimal mixtures of $n + 1$ actions (`exists_optimal_mixtures`).
 - [x] **Saddle points.** These mixtures are a saddle point of the game with all random choices (`exists_isSaddlePoint_measureExtension`).
+- [x] **Connected sets.** Let the cost be a sum of $n$ products of a function of $u$ and a function of $w$. If the sets of actions are connected,
+  for example intervals, then $n$ actions are enough for each player (`exists_optimal_mixtures_of_connected`). This uses
+  [a theorem of Fenchel and Bunt](GameTheoryLib/MathlibExtras/ConnectedHull.lean): in dimension $n$, each point in the convex hull of a connected
+  set is a mixture of $n$ points of the set.
 
 **Example.** A receiver has [an array](GameTheoryLib/Examples/NormalForm/AntennaArray.lean) of $m + 1$ antennas, and a jammer disturbs it from some
 direction. If all directions are possible, then both choose between $m + 1$ directions at equal distances. If only some directions are possible,

@@ -5,8 +5,10 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Topology.Connected.Basic
 
 import GameTheoryLib.MathlibExtras.ConcaveEnvelope
+import GameTheoryLib.MathlibExtras.ConnectedHull
 import GameTheoryLib.NormalForm.ZeroSum.FewActions
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Topology.Algebra.Module.FiniteDimension
@@ -20,6 +22,9 @@ with coefficients that depend on `w`. The sets of actions are compact, and they 
 
 Then both players have optimal mixtures of `n + 1` actions. A mixture of actions `u` gives a point
 in the convex hull of the vectors `φ u`, and the cost is convex on this set.
+
+If the sets of actions are connected and the cost is a sum of `n` products, then `n` actions are
+enough.
 -/
 
 namespace GameTheoryLib.ZeroSumGame
@@ -85,6 +90,51 @@ theorem exists_optimal_mixtures {φ : U → E} (hφ : Continuous φ) (L : W → 
   refine ⟨v, b, p, a, q, ⟨hp, hp₁⟩, ⟨hq, hq₁⟩, fun w => ?_, fun u => ?_⟩
   · simpa only [H, map_mixture _ _ hp₁, ← hG] using hle w
   · simpa only [H, ← hG] using hge (φ u) (subset_convexHull ℝ _ ⟨u, rfl⟩)
+
+/-- In a connected space, `n` points are enough for an average of vectors in dimension `n`. -/
+private theorem exists_reduced {X : Type*} [TopologicalSpace X] [ConnectedSpace X] {m n : ℕ}
+    (hn : 0 < n) {h : X → Fin n → ℝ} (hh : Continuous h) (b : Fin m → X) {p : Fin m → ℝ}
+    (hp : ∀ i, 0 ≤ p i) (hp₁ : ∑ i, p i = 1) :
+    ∃ (b' : Fin n → X) (p' : Fin n → ℝ), (∀ i, 0 ≤ p' i) ∧ ∑ i, p' i = 1 ∧
+      ∑ i, p' i • h (b' i) = ∑ i, p i • h (b i) := by
+  obtain ⟨z, p', hz, hp', hp₁', hsum⟩ := MathlibExtras.exists_fin_of_isPreconnected
+    (isPreconnected_range hh) ((convex_convexHull ℝ (Set.range h)).sum_mem (fun i _ => hp i) hp₁
+      fun i _ => subset_convexHull ℝ _ ⟨b i, rfl⟩) hn (by simp)
+  choose b' hb' using hz
+  exact ⟨b', p', hp', hp₁', by simpa only [hb'] using hsum⟩
+
+private theorem sum_products {X : Type*} {m n : ℕ} (h : X → Fin n → ℝ) (b : Fin m → X)
+    (p : Fin m → ℝ) (y : Fin n → ℝ) :
+    ∑ i, p i * ∑ k, h (b i) k * y k = ∑ k, (∑ i, p i • h (b i)) k * y k := by
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  simp only [mul_assoc]
+
+omit [TopologicalSpace E] [AddCommGroup E] [Module ℝ E] [IsTopologicalAddGroup E]
+  [ContinuousSMul ℝ E] [T2Space E] [FiniteDimensional ℝ E] in
+/-- **One action less for connected sets.** Let the cost be a sum of `n` products of a function of
+`u` and a function of `w`. If the sets of actions are connected, for example intervals, then both
+players have optimal mixtures of `n` actions.
+
+Reference: Raghavan, *Zero-Sum Two-Person Games*, in *Handbook of Game Theory* 2 (1994), p. 755. -/
+theorem exists_optimal_mixtures_of_connected [ConnectedSpace U] [ConnectedSpace W] {n : ℕ}
+    (hn : 0 < n) {f : U → Fin n → ℝ} {g : W → Fin n → ℝ} (hf : Continuous f) (hg : Continuous g)
+    (hG : ∀ u w, G.cost u w = ∑ i, f u i * g w i) :
+    ∃ (v : ℝ) (b : Fin n → U) (p : Fin n → ℝ) (a : Fin n → W) (q : Fin n → ℝ),
+      ((∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1) ∧ ((∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1) ∧
+      (∀ w, ∑ i, p i * G.cost (b i) w ≤ v) ∧ ∀ u, v ≤ ∑ i, q i * G.cost u (a i) := by
+  obtain ⟨v, b, p, a, q, ⟨hp, hp₁⟩, ⟨hq, hq₁⟩, hle, hge⟩ := G.exists_optimal_mixtures hf
+    (fun w => (∑ i, g w i • LinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) i).toAffineMap)
+    (fun u w => by simp [hG, mul_comm]) (fun u => by
+      rw [show G.cost u = fun w => ∑ i, f u i * g w i from funext (hG u)]
+      fun_prop)
+  obtain ⟨b', p', hp', hp₁', hb⟩ := exists_reduced hn hf b hp hp₁
+  obtain ⟨a', q', hq', hq₁', ha⟩ := exists_reduced hn hg a hq hq₁
+  refine ⟨v, b', p', a', q', ⟨hp', hp₁'⟩, ⟨hq', hq₁'⟩, fun w => ?_, fun u => ?_⟩
+  · refine le_of_eq_of_le ?_ (hle w)
+    simp only [hG, sum_products, hb]
+  · refine (hge u).trans_eq ?_
+    simp only [hG, mul_comm (f u _), sum_products, ha]
 
 open MeasureTheory
 

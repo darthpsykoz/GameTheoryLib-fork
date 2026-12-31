@@ -1443,6 +1443,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.EnergyBudget.IsEquilibrium.eq_one_or
 #print axioms GameTheoryLib.Examples.EnergyBudget.exists_many_equilibria
 
+-- Phase 2AI · Users who only disturb receivers near them
+#print axioms GameTheoryLib.Examples.SpatialAccess.isNashEquilibrium_iff_isStableFor
+#print axioms GameTheoryLib.Examples.SpatialAccess.exists_isNashEquilibrium_of_symmetric
+#print axioms GameTheoryLib.Examples.SpatialAccess.existsUnique_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.SpatialAccess.exists_isNashEquilibrium_circle_iff
+#print axioms GameTheoryLib.Examples.SpatialAccess.isNashEquilibrium_of_covers
+#print axioms GameTheoryLib.Examples.SpatialAccess.sum_payoff_le
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

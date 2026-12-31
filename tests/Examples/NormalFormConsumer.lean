@@ -934,6 +934,29 @@ example : ∃ P : SecondBest.game.Profile → Convexity.StdSimplex ℝ SecondBes
 
 end SecondBest
 
+section SpatialAccess
+
+open SpatialAccess
+
+-- Three users in a circle cannot find a stable state, but four can.
+example : (¬ ∃ p, (spatialGame (Disturbs (N := ZMod 3) id fun r j => r = j ∨ r = j + 1)
+      (1 / 2)).IsNashEquilibrium p) ∧
+    ∃ p, (spatialGame (Disturbs (N := ZMod 4) id fun r j => r = j ∨ r = j + 1)
+      (1 / 2)).IsNashEquilibrium p := by
+  rw [exists_isNashEquilibrium_circle_iff (by norm_num) (by norm_num) (by norm_num),
+    exists_isNashEquilibrium_circle_iff (by norm_num) (by norm_num) (by norm_num)]
+  decide
+
+-- All users send to one receiver, and exactly one of them transmits. No price below one changes this.
+example {N : Type*} [DecidableEq N] (i : N) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
+    (spatialGame (Disturbs (fun _ : N => ()) fun _ _ => True) c).IsNashEquilibrium
+      fun j => decide (j = i) := by
+  refine isNashEquilibrium_of_covers hc₀ hc₁ (fun j k hj hk h => h.1 ?_) fun _ => ⟨i, by simp⟩
+  simp only [decide_eq_true_eq] at hj hk
+  exact hk.trans hj.symm
+
+end SpatialAccess
+
 section EnergyBudget
 
 open EnergyBudget

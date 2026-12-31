@@ -4293,3 +4293,48 @@ outcomes.
   \uses{thm:energy-schedules}
   In~(1), the silence of the others is the same in each slot, so only the used energy matters. For~(2), user $i$ has enough energy to transmit always. For~(3), take all schedules.
 \end{proof}
+
+\begin{definition}[Random access in space]
+  \label{def:spatial-access}
+  \lean{GameTheoryLib.Examples.SpatialAccess.spatialGame, GameTheoryLib.Examples.SpatialAccess.Disturbs}
+  \leanok
+  \uses{def:strategic-game}
+  Each user sends to one receiver, and each receiver hears some users. User $j \ne i$ \emph{disturbs} user $i$ if the receiver of $i$ hears $j$. Each user transmits or waits. A user who transmits pays the price $c$, and gets $1$ if no other user who transmits disturbs this user. A user who waits gets $0$. See~\cite[\S9.3.3]{LasaulceTembine2011} for $c = 0$.
+\end{definition}
+
+\begin{theorem}[Equilibria are stable sets]
+  \label{thm:spatial-access}
+  \lean{GameTheoryLib.Examples.SpatialAccess.isNashEquilibrium_iff_isStableFor, GameTheoryLib.Examples.SpatialAccess.exists_isNashEquilibrium_of_symmetric, GameTheoryLib.Examples.SpatialAccess.existsUnique_isNashEquilibrium, GameTheoryLib.Examples.SpatialAccess.exists_isNashEquilibrium_circle_iff}
+  \leanok
+  \uses{def:spatial-access, def:nash-eq, def:stable-set}
+  Let $0 < c < 1$.
+  \begin{enumerate}
+    \item A profile is an equilibrium if and only if the users who transmit are a stable set for the relation ``disturbs''.
+    \item Let the number of users be finite, and let users only disturb each other mutually. Then each group of users who do not disturb each other can transmit in some equilibrium.
+    \item Let the number of users be finite, and let there be no circle of users who disturb the next one. Then there is exactly one equilibrium.
+    \item Let $n \ge 2$ users be in a circle, and let each user disturb exactly the next one. Then there is an equilibrium if and only if $n$ is even.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-set-exists}
+  In an equilibrium, a user transmits if and only if this is successful. This is the definition of a stable set. For~(2), take a largest group that contains the given one. Part~(3) is Theorem~\ref{thm:stable-set-exists}. For~(4), a user in the circle transmits if and only if the user before waits.
+\end{proof}
+
+\begin{proposition}[Receivers and successful transmissions]
+  \label{prop:spatial-receivers}
+  \lean{GameTheoryLib.Examples.SpatialAccess.isNashEquilibrium_zero_iff, GameTheoryLib.Examples.SpatialAccess.isNashEquilibrium_of_covers, GameTheoryLib.Examples.SpatialAccess.sum_payoff_le, GameTheoryLib.Examples.SpatialAccess.isNashEquilibrium_of_crowded}
+  \leanok
+  \uses{def:spatial-access, def:nash-eq}
+  \begin{enumerate}
+    \item Let $0 \le c \le 1$. If all transmissions are successful, and each receiver hears a user who transmits, then this is an equilibrium.
+    \item Let $c \ge 0$, and let each receiver hear the users who send to it. The sum of the payoffs is at most the number of receivers.
+    \item Let $c = 0$. If each receiver hears two or more users who transmit, then this is an equilibrium, and all payoffs are zero.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For~(1), a user who starts to transmit is not successful. For~(2), two successful users cannot have the same receiver. For~(3), nobody can be successful.
+\end{proof}

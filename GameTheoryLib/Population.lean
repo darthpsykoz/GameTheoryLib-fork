@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Population.BestResponse
+public import GameTheoryLib.Population.BestResponseRate
 public import GameTheoryLib.Population.Carrier
 public import GameTheoryLib.Population.ClassReplicator
 public import GameTheoryLib.Population.ClassRevision
@@ -14,12 +15,15 @@ public import GameTheoryLib.Population.Defs
 public import GameTheoryLib.Population.Dominance
 public import GameTheoryLib.Population.Equilibrium
 public import GameTheoryLib.Population.Existence
+public import GameTheoryLib.Population.FictitiousPlay
+public import GameTheoryLib.Population.Gain
 public import GameTheoryLib.Population.Logit
 public import GameTheoryLib.Population.LogitLearning
 public import GameTheoryLib.Population.LongRun
 public import GameTheoryLib.Population.NormalForm
 public import GameTheoryLib.Population.Permanence
 public import GameTheoryLib.Population.Players
+public import GameTheoryLib.Population.PlayersFictitiousPlay
 public import GameTheoryLib.Population.PlayersPotential
 public import GameTheoryLib.Population.Potential
 public import GameTheoryLib.Population.PriceOfAnarchy

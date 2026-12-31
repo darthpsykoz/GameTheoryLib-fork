@@ -297,6 +297,14 @@ example [Finite A] [Nonempty A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A �
     (fun _ _ _ _ _ h => neg_lt_neg h) (fun _ => continuousOn_neg) hw
     (ClassGame.continuous_drift hρc) hρ' hρ hx⟩
 
+-- If delays grow linearly, then with best responses, the possible gain falls at an exponential rate.
+example {Θ : Type*} [Fintype Θ] {w : StdSimplex ℝ Θ} [Finite A] (e : Θ → A → ℝ)
+    {y : ℝ → Θ → StdSimplex ℝ A}
+    (hy : (ClassGame.loadGame w fun θ a s => -1 * s + e θ a).IsBestResponsePath y) :
+    (ClassGame.loadGame w fun θ a s => -1 * s + e θ a).gain w.weights (y 5) ≤
+      Real.exp (-5) * (ClassGame.loadGame w fun θ a s => -1 * s + e θ a).gain w.weights (y 0) :=
+  hy.gain_le_loadGame (r := fun _ => -1) (fun _ => by norm_num) (by norm_num)
+
 -- Along the best response dynamics, the loads of the roads converge from each start.
 example [Finite A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A → ℝ) (x : Θ → StdSimplex ℝ A) :
     ∃ z : StdSimplex ℝ A, ∃ y, (ClassGame.loadGame w fun θ a s => -s + e θ a).IsBestResponsePath y ∧
@@ -355,5 +363,15 @@ example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : Congestio
     (StrategicGame.isWeightedPotential_one_iff.2
       G.isExactPotential_rosenthalPotential).isNashEquilibrium_of_mapClusterPt
         (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hy hz⟩
+
+-- The same holds for fictitious play in continuous time.
+example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : CongestionGame N R ℝ)
+    [∀ i, Finite (G.toStrategicGame.strategy i)] {x : ℝ → G.toStrategicGame.mixedExtension.Profile}
+    (hx : G.toStrategicGame.toClassGame.IsFictitiousPlayPath x)
+    {z : G.toStrategicGame.mixedExtension.Profile} (hz : MapClusterPt z atTop x) :
+    G.toStrategicGame.mixedExtension.IsNashEquilibrium z :=
+  (StrategicGame.isWeightedPotential_one_iff.2
+    G.isExactPotential_rosenthalPotential).isNashEquilibrium_of_isFictitiousPlayPath
+      (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hx hz
 
 end Players

@@ -1141,7 +1141,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9P)
+-- Phase 9 · Population games (9A–9B, 9E–9Q)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -2013,10 +2013,23 @@ run_cmd do
 #print axioms GameTheoryLib.ClassGame.exists_isBestResponsePath
 #print axioms GameTheoryLib.ClassGame.IsBestResponsePath.isNashEquilibrium_of_mapClusterPt
 #print axioms GameTheoryLib.ClassGame.IsBestResponsePath.tendsto_loads
+#print axioms GameTheoryLib.ClassGame.IsBestResponsePath.gain_le
+#print axioms GameTheoryLib.ClassGame.IsBestResponsePath.gain_eq
+#print axioms GameTheoryLib.ClassGame.IsBestResponsePath.isNashEquilibrium_of_isContractive
+#print axioms GameTheoryLib.ClassGame.IsBestResponsePath.gain_le_loadGame
+#print axioms GameTheoryLib.ClassGame.isFictitiousPlayPath_iff
+#print axioms GameTheoryLib.ClassGame.exists_isFictitiousPlayPath
+#print axioms GameTheoryLib.ClassGame.IsFictitiousPlayPath.gain_le
 #print axioms GameTheoryLib.StrategicGame.exists_isBestResponsePath_toClassGame
 #print axioms GameTheoryLib.StrategicGame.IsWeightedPotential.isPotential_toClassGame
 #print axioms GameTheoryLib.StrategicGame.IsWeightedPotential.isNashEquilibrium_of_mapClusterPt
 #print axioms GameTheoryLib.StrategicGame.IsWeightedPotential.isNashEquilibrium_of_comparisonRule
+#print axioms GameTheoryLib.StrategicGame.IsWeightedPotential.isNashEquilibrium_of_isFictitiousPlayPath
+#print axioms GameTheoryLib.StrategicGame.isApproxNashEquilibrium_of_isBestResponsePath
+#print axioms GameTheoryLib.StrategicGame.isApproxNashEquilibrium_of_isFictitiousPlayPath
+#print axioms GameTheoryLib.StrategicGame.tendsto_of_isFictitiousPlayPath
+#print axioms GameTheoryLib.Examples.CirclingPennies.isApproxNashEquilibrium_fictitiousPlay
+#print axioms GameTheoryLib.Examples.CirclingPennies.tendsto_fictitiousPlay
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto
 #print axioms GameTheoryLib.Examples.OwnStations.tendsto_own
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own

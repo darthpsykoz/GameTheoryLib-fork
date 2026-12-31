@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.NormalForm.ReplicatorAverages
+public import GameTheoryLib.Population.PlayersFictitiousPlay
 public import GameTheoryLib.Repeated.Learning.SmallSteps
 
 import Mathlib.Data.Fintype.Prod
@@ -21,6 +22,10 @@ So the replicator dynamics do not tell us how the learning rule ends.
 
 But the averages of the strategies over time converge to the equilibrium
 (`tendsto_averageStrategy`).
+
+Fictitious play in continuous time does better: each path converges to the equilibrium
+(`tendsto_fictitiousPlay`). At the time `t`, no player can gain more than `1 / (2 * t)`
+(`isApproxNashEquilibrium_fictitiousPlay`).
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §6.4.2. The
 text says that cross learning does not converge in general, since the replicator dynamics may not
@@ -174,6 +179,30 @@ over time converge to the equilibrium, although the path does not converge. -/
 theorem tendsto_averageStrategy {y : ℝ → game.mixedExtension.Profile} (hy : IsReplicatorPath game y)
     (h₀ : ∀ i c, 0 < (y 0 i).weights c) : Tendsto (averageStrategy y) atTop (𝓝 center) :=
   hy.tendsto_averageStrategy (by simp) sum_payoff h₀ fun _ => eq_center
+
+private theorem payoff_le (a : Fin 2 → Bool) (i : Fin 2) : payoff a i ≤ 3 / 4 := by
+  rw [payoff]
+  split_ifs <;> norm_num
+
+/-- **Fictitious play in continuous time.** At the time `t`, no player can gain more than
+`1 / (2 * t)`. This holds for each start. -/
+theorem isApproxNashEquilibrium_fictitiousPlay {x : ℝ → game.mixedExtension.Profile}
+    (hx : game.toClassGame.IsFictitiousPlayPath x) {t : ℝ} (ht : 1 ≤ t) :
+    game.mixedExtension.IsApproxNashEquilibrium (1 / (2 * t)) (x t) := by
+  intro i q
+  have h := isApproxNashEquilibrium_of_isFictitiousPlayPath (by simp) sum_payoff hx ht i q
+  have h₁ : game.toClassGame.gain (fun _ => 1) (x 1) ≤ 1 / 2 := by
+    refine (gain_toClassGame_le sum_payoff payoff_le (x 1)).trans_eq ?_
+    rw [Fin.sum_univ_two]
+    norm_num
+  rw [← div_div]
+  exact h.trans (by gcongr)
+
+/-- **Fictitious play converges.** Each path of fictitious play in continuous time converges to the
+equilibrium, for each start. -/
+theorem tendsto_fictitiousPlay {x : ℝ → game.mixedExtension.Profile}
+    (hx : game.toClassGame.IsFictitiousPlayPath x) : Tendsto x atTop (𝓝 center) :=
+  tendsto_of_isFictitiousPlayPath (by simp) sum_payoff hx fun _ => eq_center
 
 /-- **Cross learning settles** for each step `l`, although no pure profile is an equilibrium. -/
 theorem exists_far_le {l : ℝ} (hl : l ∈ Set.Ioc (0 : ℝ) 1) :

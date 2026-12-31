@@ -200,7 +200,7 @@ end IsReplicatorPath
 /-! ### Two players with opposite interests -/
 
 /-- The total payoff stays constant if the players mix. -/
-private theorem sum_expectedPayoff {k : ℝ} (hk : ∀ a, ∑ i, G.payoff a i = k)
+theorem sum_expectedPayoff {k : ℝ} (hk : ∀ a, ∑ i, G.payoff a i = k)
     (x : G.mixedExtension.Profile) : ∑ i, G.expectedPayoff x i = k := by
   have h (i : N) : G.expectedPayoff x i =
       (independentProduct x).iConvexComb fun a => G.payoff a i := by
@@ -208,6 +208,35 @@ private theorem sum_expectedPayoff {k : ℝ} (hk : ∀ a, ∑ i, G.payoff a i = 
   simp only [h]
   rw [← iConvexComb_finsetSum, ← iConvexComb_const (independentProduct x) k]
   exact iConvexComb_congr fun a _ => hk a
+
+/-- With two players, the payoff of an action is an average over the actions of the other player. -/
+theorem exists_payoff_eq_iConvexComb (hN : Fintype.card N = 2)
+    (x₀ : G.mixedExtension.Profile) (i : N)
+    (c : G.strategy i) : ∃ j, ∃ v : G.strategy j → ℝ, ∀ x : G.mixedExtension.Profile,
+      G.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) i =
+        (x j).iConvexComb v := by
+  obtain ⟨j, hij, huniv⟩ : ∃ j, i ≠ j ∧ (Finset.univ : Finset N) = {i, j} := by
+    obtain ⟨a, b, hab, h⟩ := Finset.card_eq_two.1 (Finset.card_univ.trans hN)
+    have hi : i ∈ ({a, b} : Finset N) := h ▸ Finset.mem_univ i
+    rcases Finset.mem_insert.1 hi with rfl | hi
+    · exact ⟨b, hab, h⟩
+    · obtain rfl := Finset.mem_singleton.1 hi
+      exact ⟨a, hab.symm, h.trans (Finset.pair_comm _ _)⟩
+  -- In the game `G'`, all players get the payoff of the player `i`.
+  let G' : StrategicGame N ℝ := ⟨G.strategy, fun a _ => G.payoff a i⟩
+  let x₁ : G'.mixedExtension.Profile :=
+    deviate (G := G.mixedExtension) x₀ i (StdSimplex.single c)
+  refine ⟨j, fun b => G'.expectedPayoff (deviate (G := G'.mixedExtension) x₁ j (.single b)) j,
+    fun x => ?_⟩
+  refine Eq.trans ?_ (G'.expectedPayoff_update x₁ j (x j))
+  change G'.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) j = _
+  congr 1
+  funext l
+  have hl : l ∈ ({i, j} : Finset N) := huniv ▸ Finset.mem_univ l
+  rcases Finset.mem_insert.1 hl with rfl | hl
+  · simp only [deviate, x₁, Function.update_self, Function.update_of_ne hij]
+  · obtain rfl := Finset.mem_singleton.1 hl
+    simp only [deviate, Function.update_self, Function.update_of_ne hij.symm]
 
 /-- With two players, the payoff of `p i` against `x` depends on the payoff of the other player who
 uses the strategy from `x` against `p`. -/

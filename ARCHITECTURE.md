@@ -584,6 +584,7 @@ GameTheoryLib/
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
 │   ├── BestResponse.lean                 best response dynamics with several classes (Phase 9P)
+│   ├── BestResponseRate.lean             best responses in contractive & zero-sum games (Phase 9Q)
 │   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9E)
 │   ├── ClassReplicator.lean              replicator dynamics with several classes (Phase 9N)
 │   ├── ClassRevision.lean                rules for changing the action with several classes (Phase 9O)
@@ -597,12 +598,15 @@ GameTheoryLib/
 │   ├── Dominance.lean                    dominated actions & iterated elimination
 │   ├── Equilibrium.lean                  existence of Nash equilibria for continuous payoffs
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
+│   ├── FictitiousPlay.lean               fictitious play in continuous time (Phase 9Q)
+│   ├── Gain.lean                         the highest payoff & the possible gain (Phase 9Q)
 │   ├── Logit.lean                        the logit rule, rest points as almost equilibria (Phase 9I)
 │   ├── LogitLearning.lean                the logit rule in potential & contractive games (Phase 9I)
 │   ├── LongRun.lean                      functions that increase along a path (Phase 9H)
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
 │   ├── Players.lean                      the players of a game as classes, folk theorem (Phase 9N)
+│   ├── PlayersFictitiousPlay.lean        fictitious play in finite games (Phase 9Q)
 │   ├── PlayersPotential.lean             learning in finite potential games (Phase 9P)
 │   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
 │   ├── PriceOfAnarchy.lean               the total payoff at an equilibrium of a load game (Phase 9K)
@@ -946,10 +950,15 @@ Active module flow:
   MathlibExtras/SimplexProduct + Population/Potential ──► Population/Classes
   MathlibExtras/{Dissipation, GlobalSolution, GrowthRate, Tilt} + Population/Classes ──► Population/ClassReplicator
   MathlibExtras/{Dissipation, SimplexFlow} + Population/ClassReplicator ──► Population/ClassRevision
-  MathlibExtras/Dissipation + Population/ClassRevision ──► Population/BestResponse
+  MathlibExtras/SimplexFlow + Population/ClassReplicator ──► Population/Gain
+  MathlibExtras/Dissipation + Population/{ClassRevision, Gain} ──► Population/BestResponse
+  MathlibExtras/Dissipation + Population/BestResponse ──► Population/FictitiousPlay
+  MathlibExtras/Dissipation + Population/FictitiousPlay ──► Population/BestResponseRate
   Population/ClassReplicator ──► Population/ClassStability
   NormalForm/Replicator + Population/ClassStability ──► Population/Players
   NormalForm/Potential/Mixed + Population/{BestResponse, Players} ──► Population/PlayersPotential
+  NormalForm/{Potential/Approximate, ReplicatorPaths} + Population/{BestResponseRate, PlayersPotential}
+      ──► Population/PlayersFictitiousPlay
   MathlibExtras/{Brouwer, GibbsLaw} + Population/RevisionExistence ──► Population/Logit
   Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier

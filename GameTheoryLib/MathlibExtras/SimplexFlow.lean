@@ -164,6 +164,25 @@ theorem rpow (hf : IsLipschitzOnStates f) (hf₀ : ∀ x, 0 ≤ f x) {γ : ℝ} 
   rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (by linarith) (Real.rpow_nonneg hq.1 _))]
   exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hq.1 hq.2 (by linarith)) (by linarith)
 
+/-- Along a path that is Lipschitz in time, a Lipschitz function of the state is Lipschitz in
+time. -/
+theorem exists_lipschitzOnWith_comp (hf : IsLipschitzOnStates f)
+    {y : ℝ → ∀ θ, StdSimplex ℝ (A θ)} {C : ℝ} {S : Set ℝ}
+    (hy : ∀ s ∈ S, ∀ t ∈ S, ∀ θ a, |(y s θ).weights a - (y t θ).weights a| ≤ C * |s - t|) :
+    ∃ L, LipschitzOnWith L (fun t => f (y t)) S := by
+  obtain ⟨K, hK⟩ := hf
+  let N : ℝ := ∑ θ, (Fintype.card (A θ) : ℝ)
+  refine ⟨(|K| * (N * |C|)).toNNReal, LipschitzOnWith.of_dist_le_mul fun s hs t ht =>
+    (hK _ _).trans ?_⟩
+  rw [Real.coe_toNNReal _ (by positivity), mul_assoc]
+  refine mul_le_mul (le_abs_self K) ?_ (dist_nonneg _ _) (abs_nonneg K)
+  rw [mul_assoc, Finset.sum_mul]
+  refine Finset.sum_le_sum fun θ _ => (Finset.sum_le_sum fun a _ =>
+    (hy s hs t ht θ a).trans (mul_le_mul_of_nonneg_right (le_abs_self C)
+      (abs_nonneg _))).trans_eq ?_
+  rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  rfl
+
 /-- A Lipschitz function is continuous. -/
 theorem continuous (hf : IsLipschitzOnStates f) : Continuous f := by
   obtain ⟨K, hK⟩ := hf

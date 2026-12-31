@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Population.ClassRevision
+public import GameTheoryLib.Population.Gain
 
 import GameTheoryLib.MathlibExtras.Dissipation
 import Mathlib.Algebra.BigOperators.Field
@@ -15,7 +16,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import Mathlib.Topology.Order.Lattice
 
 /-!
 # The best response dynamics
@@ -59,6 +59,11 @@ variable {Θ : Type*} {A : Θ → Type*} {G : ClassGame Θ A} {x z : ∀ θ, Std
 theorem isBestReply_iff_forall_mem_support {θ : Θ} {q : StdSimplex ℝ (A θ)} :
     G.IsBestReply x θ q ↔ ∀ a ∈ q.weights.support, ∀ b, G.payoff x θ b ≤ G.payoff x θ a :=
   iConvexComb_max_iff q (G.payoff x θ)
+
+/-- The average payoff of a best reply is the highest payoff. -/
+theorem IsBestReply.iConvexComb_payoff_eq [∀ θ, Finite (A θ)] {θ : Θ} {q : StdSimplex ℝ (A θ)}
+    (hq : G.IsBestReply x θ q) : q.iConvexComb (G.payoff x θ) = G.topPayoff x θ :=
+  iConvexComb_payoff_eq_topPayoff_iff.2 hq
 
 /-- A state is an equilibrium if and only if each class uses a best reply. -/
 theorem isNashEquilibrium_iff_forall_isBestReply :
@@ -332,72 +337,17 @@ section Potential
 
 variable [Fintype Θ] [∀ θ, Fintype (A θ)] {w : Θ → ℝ} {P : (∀ θ, StdSimplex ℝ (A θ)) → ℝ}
 
-omit [Fintype Θ] in
-/-- The highest payoff of the class `θ` in the state `x`. -/
-private noncomputable def top [∀ θ, Nonempty (A θ)] (G : ClassGame Θ A)
-    (x : ∀ θ, StdSimplex ℝ (A θ)) (θ : Θ) : ℝ :=
-  Finset.univ.sup' Finset.univ_nonempty (G.payoff x θ)
-
-/-- This is what all classes together can gain in the state `x`, with the weights `w`. -/
-private noncomputable def gain [∀ θ, Nonempty (A θ)] (G : ClassGame Θ A) (w : Θ → ℝ)
-    (x : ∀ θ, StdSimplex ℝ (A θ)) : ℝ :=
-  ∑ θ, w θ * (G.top x θ -
-    (x θ).iConvexComb (G.payoff x θ))
-
-omit [Fintype Θ] in
-private theorem le_top [∀ θ, Nonempty (A θ)] (x : ∀ θ, StdSimplex ℝ (A θ)) (θ : Θ) (a : A θ) :
-    G.payoff x θ a ≤ G.top x θ :=
-  Finset.le_sup' (G.payoff x θ) (Finset.mem_univ a)
-
-omit [Fintype Θ] in
-private theorem iConvexComb_le_sup [∀ θ, Nonempty (A θ)] (x : ∀ θ, StdSimplex ℝ (A θ)) (θ : Θ)
-    (q : StdSimplex ℝ (A θ)) : q.iConvexComb (G.payoff x θ) ≤
-      G.top x θ := by
-  rw [iConvexComb_eq_univ_sum]
-  refine (Finset.sum_le_sum fun a _ => mul_le_mul_of_nonneg_left
-    (le_top x θ a) (q.weights_nonneg a)).trans_eq ?_
-  rw [← Finset.sum_mul, q.total_of_fintype, one_mul]
-
-omit [Fintype Θ] in
-private theorem IsBestReply.eq_sup [∀ θ, Nonempty (A θ)] {θ : Θ} {q : StdSimplex ℝ (A θ)}
-    (hq : G.IsBestReply x θ q) : q.iConvexComb (G.payoff x θ) =
-      G.top x θ := by
-  refine (iConvexComb_le_sup x θ q).antisymm (Finset.sup'_le _ _ fun a _ => ?_)
-  simpa using hq (.single a)
-
 /-- **Limit points in potential games.** If a path of the best response dynamics comes close to a
 state again and again, then this state is a Nash equilibrium. This holds for each start. -/
 theorem IsBestResponsePath.isNashEquilibrium_of_mapClusterPt (hy : G.IsBestResponsePath y)
     (hw : ∀ θ, 0 < w θ) (hP : G.IsPotential w P) (hPl : IsLipschitzOnStates P)
     (hG : ∀ θ a, Continuous fun x => G.payoff x θ a) (hz : MapClusterPt z atTop y) :
     G.IsNashEquilibrium z := by
-  have hne (θ : Θ) : Nonempty (A θ) := by
-    by_contra hA
-    have := not_nonempty_iff.1 hA
-    simpa using (z θ).total_of_fintype
   obtain ⟨⟨K, hK⟩, hd⟩ := hy
-  have hterm (x : ∀ θ, StdSimplex ℝ (A θ)) (θ : Θ) :
-      0 ≤ w θ * (G.top x θ -
-        (x θ).iConvexComb (G.payoff x θ)) :=
-    mul_nonneg (hw θ).le (sub_nonneg.2 (iConvexComb_le_sup x θ (x θ)))
-  have hg : Continuous (G.gain w) := continuous_finsetSum _ fun θ _ => continuous_const.mul
-    ((Continuous.finset_sup'_apply _ fun a _ => hG θ a).sub
-      (continuous_iConvexComb_payoff_self hG θ))
+  have hg : Continuous (G.gain w) := continuous_gain hG
   have hgy := uniformContinuousOn_comp_of_abs_sub_le hg hK
-  -- Along the path, the potential grows at the rate of the possible gain.
-  obtain ⟨L, hL⟩ := hPl
-  let N : ℝ := ∑ ψ, (Fintype.card (A ψ) : ℝ)
-  have hPy : LipschitzOnWith (|L| * (N * |K|)).toNNReal (fun t => P (y t)) (Ici 0) := by
-    refine LipschitzOnWith.of_dist_le_mul fun s hs t ht => (hL _ _).trans ?_
-    rw [Real.coe_toNNReal _ (by positivity), mul_assoc]
-    refine mul_le_mul (le_abs_self L) ?_ (Finset.sum_nonneg fun _ _ => l1Dist_nonneg _ _)
-      (abs_nonneg L)
-    rw [mul_assoc, Finset.sum_mul]
-    refine Finset.sum_le_sum fun ψ _ => (Finset.sum_le_sum fun a _ =>
-      (hK s hs t ht ψ a).trans (mul_le_mul_of_nonneg_right (le_abs_self K)
-        (abs_nonneg _))).trans_eq ?_
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    rfl
+  -- Along the path, the potential grows at the rate of the gain.
+  obtain ⟨L, hPy⟩ := hPl.exists_lipschitzOnWith_comp (S := Ici 0) hK
   have hPd (t : ℝ) (ht : 0 ≤ t) :
       HasDerivWithinAt (fun s => P (y s)) (G.gain w (y t)) (Ici 0) t := by
     refine hasDerivWithinAt_of_ae hPy hgy.continuousOn ?_ ht
@@ -407,20 +357,15 @@ theorem IsBestResponsePath.isNashEquilibrium_of_mapClusterPt (hy : G.IsBestRespo
       (Ici_mem_nhds ht)).congr_deriv ?_
     refine Finset.sum_congr rfl fun θ _ => ?_
     simp only [sub_mul, Finset.sum_sub_distrib]
-    rw [← (hq θ).eq_sup, iConvexComb_eq_univ_sum, iConvexComb_eq_univ_sum]
-  have hPc : Continuous P := IsLipschitzOnStates.continuous ⟨L, hL⟩
-  obtain ⟨B, hB⟩ := (isCompact_range hPc).bddAbove
+    rw [← (hq θ).iConvexComb_payoff_eq, iConvexComb_eq_univ_sum, iConvexComb_eq_univ_sum]
+  obtain ⟨B, hB⟩ := (isCompact_range hPl.continuous).bddAbove
   have hlim : Tendsto (fun t => G.gain w (y t)) atTop (𝓝 0) :=
     tendsto_zero_of_hasDerivWithinAt_neg (V := fun t => B - P (y t))
       (fun t ht => (hPd t ht).const_sub B) (fun t _ => sub_nonneg.2 (hB ⟨_, rfl⟩))
-      (fun t _ => Finset.sum_nonneg fun θ _ => hterm _ θ) hgy
+      (fun t _ => gain_nonneg (fun θ => (hw θ).le) _) hgy
   have h₁ : MapClusterPt (G.gain w z) atTop fun t => G.gain w (y t) :=
     hz.continuousAt_comp hg.continuousAt
-  have hgz : G.gain w z = 0 := eq_of_nhds_neBot (ClusterPt.mono h₁ hlim)
-  intro θ p
-  have h₂ := (Finset.sum_eq_zero_iff_of_nonneg fun θ _ => hterm z θ).1 hgz θ (Finset.mem_univ θ)
-  have h₃ := (mul_eq_zero.1 h₂).resolve_left (hw θ).ne'
-  exact (iConvexComb_le_sup z θ p).trans_eq (sub_eq_zero.1 h₃)
+  exact (gain_eq_zero_iff hw).1 (eq_of_nhds_neBot (ClusterPt.mono h₁ hlim))
 
 /-- If a continuous function has the same value at all equilibria of a potential game, then it tends
 to this value along each path of the best response dynamics. -/

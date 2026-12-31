@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9P | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9Q | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3827,6 +3827,26 @@ Some agents change their action at each time, and they always choose a best acti
 **Example.** Users who always change to a best [base station](GameTheoryLib/Examples/Population/OwnStations.lean) learn to use their own station from each start.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9p-the-best-response-dynamics). `[LT11]` §3.5.4.
+
+### 9Q Fictitious play in continuous time
+
+Two players have opposite interests, and each one always moves to a best answer. The replicator dynamics can go around forever in such games. Do best answers lead to an
+equilibrium, and how fast?
+
+- [x] **[The rate](GameTheoryLib/Population/BestResponseRate.lean).** The gain of a state says how much the classes can win if they change their actions. Let the payoffs be
+  linear in the state, plus a constant, and let moves never make their new actions more attractive. Then the gain at the time $t$ is at most $e^{-t}$ times the
+  gain at the start (`ClassGame.IsBestResponsePath.gain_le`). This includes base stations whose payoffs fall linearly with the load
+  (`ClassGame.IsBestResponsePath.gain_le_loadGame`).
+- [x] **[Fictitious play](GameTheoryLib/Population/FictitiousPlay.lean).** In continuous time, this is the best response dynamics with another clock
+  (`ClassGame.isFictitiousPlayPath_iff`). So a path starts at each state, and the factor $e^{-t}$ becomes $1/t$.
+- [x] **[Finite games](GameTheoryLib/Population/PlayersFictitiousPlay.lean).** Let two players have payoffs with a constant sum. Then the profile at the time $t$ is an
+  equilibrium up to an error of a constant divided by $t$ (`StrategicGame.isApproxNashEquilibrium_of_isFictitiousPlayPath`). All limit points are equilibria,
+  also in potential games with any number of players.
+
+**Example.** In [matching pennies](GameTheoryLib/Examples/Repeated/CirclingPennies.lean), fictitious play converges to the equilibrium from each start. The replicator
+dynamics do not converge there.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9q-fictitious-play-in-continuous-time). `[LT11]` §3.5.4.
 
 ---
 

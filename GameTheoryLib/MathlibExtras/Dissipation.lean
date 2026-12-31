@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.MathlibExtras.StdSimplex
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Geometry.Convex.ConvexSpace.Topology
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
@@ -9,6 +10,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -31,7 +33,7 @@ namespace GameTheoryLib.MathlibExtras
 
 public section
 
-open Convexity Filter Set
+open Convexity Filter MeasureTheory Set
 open scoped NNReal Topology
 
 /-- **Barbalat's lemma.** Let `V` be a nonnegative function on `[0, ∞)` with the derivative `-g`. If
@@ -143,6 +145,44 @@ theorem hasDerivWithinAt_of_ae {f g : ℝ → ℝ} {K : ℝ≥0} (hf : Lipschitz
     (s := Ici 0)
   rw [max_eq_left ht] at h₂
   exact h₂.congr h₁ (h₁ t ht)
+
+/-- **Exponential decay.** Let `f` be Lipschitz on `[0, ∞)`. If `f' ≤ -f` at almost all times, then
+`exp t * f t` never grows. -/
+theorem exp_mul_le_of_ae {f : ℝ → ℝ} {K : ℝ≥0} (hf : LipschitzOnWith K f (Ici 0))
+    (hd : ∀ᵐ t, 0 < t → ∃ r, HasDerivAt f r t ∧ r ≤ -f t) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
+    Real.exp t * f t ≤ Real.exp s * f s := by
+  have h₁ : AbsolutelyContinuousOnInterval f s t :=
+    (hf.mono (by
+      rw [uIcc_of_le hst]
+      exact fun r hr => hs.trans hr.1)).absolutelyContinuousOnInterval
+  have h₂ : AbsolutelyContinuousOnInterval Real.exp s t :=
+    (Real.contDiff_exp (n := 1)).contDiffOn.absolutelyContinuousOnInterval
+  have h₃ := (h₂.fun_mul h₁).integral_deriv_eq_sub
+  have h₄ : 0 ≤ ∫ r in s..t, -deriv (fun r => Real.exp r * f r) r := by
+    refine intervalIntegral.integral_nonneg_of_ae_restrict hst
+      ((ae_restrict_iff' measurableSet_Icc).2 ?_)
+    filter_upwards [hd, compl_mem_ae_iff.2 (measure_singleton (0 : ℝ))] with r hr hr₀ hrs
+    obtain ⟨r', hr', hle⟩ := hr ((hs.trans hrs.1).lt_of_ne' hr₀)
+    rw [((Real.hasDerivAt_exp r).fun_mul hr').deriv, ← mul_add]
+    exact neg_nonneg.2 (mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos r).le (by linarith))
+  rw [intervalIntegral.integral_neg] at h₄
+  linarith
+
+/-- Let `f` be Lipschitz on each interval `[0, T]`. If `|f'| ≤ C` at almost all times, then `f` is
+Lipschitz on `[0, ∞)` with the constant `C`. -/
+theorem abs_sub_le_of_ae {f : ℝ → ℝ} {C : ℝ}
+    (hf : ∀ T, ∃ K, LipschitzOnWith K f (Icc 0 T))
+    (hd : ∀ᵐ t, 0 < t → ∃ r, HasDerivAt f r t ∧ |r| ≤ C) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
+    |f s - f t| ≤ C * |s - t| := by
+  obtain ⟨K, hK⟩ := hf (max s t)
+  have h₁ : AbsolutelyContinuousOnInterval f t s :=
+    (hK.mono (show uIcc t s ⊆ Icc 0 (max s t) from fun r hr =>
+      ⟨(le_min ht hs).trans hr.1, hr.2.trans_eq (max_comm t s)⟩)).absolutelyContinuousOnInterval
+  rw [← h₁.integral_deriv_eq_sub]
+  refine intervalIntegral.norm_integral_le_of_norm_le_const_ae (f := deriv f) ?_
+  filter_upwards [hd] with r hr (hrs : r ∈ Ioc _ _)
+  obtain ⟨r', hr', hC⟩ := hr ((le_min ht hs).trans_lt hrs.1)
+  rwa [hr'.deriv]
 
 end
 

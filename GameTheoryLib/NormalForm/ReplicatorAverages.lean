@@ -53,34 +53,6 @@ independently. But the average does not have to be independent. -/
     (y : ℝ → G.mixedExtension.Profile) (T : ℝ) : G.mixedExtension.Profile :=
   fun i => timeMean (fun t => y t i) T
 
-/-- With two players, the payoff of an action is an average over the actions of the other player. -/
-private theorem exists_linear (hN : Fintype.card N = 2) (x₀ : G.mixedExtension.Profile) (i : N)
-    (c : G.strategy i) : ∃ j, ∃ v : G.strategy j → ℝ, ∀ x : G.mixedExtension.Profile,
-      G.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) i =
-        (x j).iConvexComb v := by
-  obtain ⟨j, hij, huniv⟩ : ∃ j, i ≠ j ∧ (Finset.univ : Finset N) = {i, j} := by
-    obtain ⟨a, b, hab, h⟩ := Finset.card_eq_two.1 (Finset.card_univ.trans hN)
-    have hi : i ∈ ({a, b} : Finset N) := h ▸ Finset.mem_univ i
-    rcases Finset.mem_insert.1 hi with rfl | hi
-    · exact ⟨b, hab, h⟩
-    · obtain rfl := Finset.mem_singleton.1 hi
-      exact ⟨a, hab.symm, h.trans (Finset.pair_comm _ _)⟩
-  -- In the game `G'`, all players get the payoff of the player `i`.
-  let G' : StrategicGame N ℝ := ⟨G.strategy, fun a _ => G.payoff a i⟩
-  let x₁ : G'.mixedExtension.Profile :=
-    deviate (G := G.mixedExtension) x₀ i (StdSimplex.single c)
-  refine ⟨j, fun b => G'.expectedPayoff (deviate (G := G'.mixedExtension) x₁ j (.single b)) j,
-    fun x => ?_⟩
-  refine Eq.trans ?_ (G'.expectedPayoff_update x₁ j (x j))
-  change G'.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) j = _
-  congr 1
-  funext l
-  have hl : l ∈ ({i, j} : Finset N) := huniv ▸ Finset.mem_univ l
-  rcases Finset.mem_insert.1 hl with rfl | hl
-  · simp only [deviate, x₁, Function.update_self, Function.update_of_ne hij]
-  · obtain rfl := Finset.mem_singleton.1 hl
-    simp only [deviate, Function.update_self, Function.update_of_ne hij.symm]
-
 namespace IsReplicatorPath
 
 variable [∀ i, Finite (G.strategy i)] {y : ℝ → G.mixedExtension.Profile} {T δ k : ℝ} {i : N}
@@ -196,7 +168,7 @@ theorem expectedPayoff_averageStrategy (hN : Fintype.card N = 2) (h : IsReplicat
     G.expectedPayoff
         (deviate (G := G.mixedExtension) (averageStrategy y T) i (StdSimplex.single c)) i =
       (averagePlay y T).iConvexComb fun a => G.payoff (deviate a i c) i := by
-  obtain ⟨j, v, hv⟩ := exists_linear hN (y 0) i c
+  obtain ⟨j, v, hv⟩ := exists_payoff_eq_iConvexComb hN (y 0) i c
   rw [hv, averageStrategy, iConvexComb_timeMean hT
     (fun b => (h.continuousOn_weights j b).mono Icc_subset_Ici_self), h.iConvexComb_averagePlay hT]
   simp only [iConvexComb_independentProduct_deviate, hv]
@@ -211,7 +183,7 @@ theorem isNashEquilibrium_of_tendsto_average (hN : Fintype.card N = 2) (h : IsRe
     G.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) i
   have hlim (i : N) (c : G.strategy i) :
       Tendsto (fun T => V (averageStrategy y T) i c) atTop (𝓝 (V z i c)) := by
-    obtain ⟨j, v, hv⟩ := exists_linear hN (y 0) i c
+    obtain ⟨j, v, hv⟩ := exists_payoff_eq_iConvexComb hN (y 0) i c
     have := Fintype.ofFinite (G.strategy j)
     simp only [V, hv, iConvexComb_eq_univ_sum]
     exact tendsto_finsetSum _ fun b _ => (((StdSimplex.continuous_weights_apply ℝ b).tendsto

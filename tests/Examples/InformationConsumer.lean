@@ -308,3 +308,16 @@ example {S : Finset (Fin 6)} (hS : S.card ≤ 2) : (dense.induce {i | i ∉ S}).
   exact h.preconnected hP (by simpa using hS)
 
 end StationRing
+
+section SecretVeto
+
+open GameTheoryLib.Examples.SecretVeto
+
+-- One share alone is possible for all secrets.
+example (i : Fin 3) (s : ZMod 5) :
+    ∃ c : Fin 1 → ZMod 5, secretShare point s c i = secretShare point 4 (fun _ : Fin 1 => 2) i := by
+  obtain ⟨c, hc⟩ := exists_secretShare_eq point_injective point_ne_zero (T := {i}) (t := 1)
+    (by simp) s (secretShare point 4 (fun _ : Fin 1 => 2))
+  exact ⟨c, hc i (Finset.mem_singleton_self i)⟩
+
+end SecretVeto

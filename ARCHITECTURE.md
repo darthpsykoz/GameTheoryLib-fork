@@ -315,7 +315,7 @@ GameTheoryLib/
 │   │   ├── Blackwell.lean                  simulation, risk-set inclusion and optimal risks
 │   │   └── BlackwellConverse.lean          garbling from Bayes risks, finite states and signals
 │   ├── Communication.lean              (umbrella)
-│   └── Communication/                    strategic communication (Phases 5E, 5U–5X)
+│   └── Communication/                    strategic communication (Phases 5E, 5U–5Y)
 │       ├── Persuasion.lean                 PersuasionGame, optimal experiments & their value
 │       ├── CheapTalk.lean                  equilibria without commitment & babbling
 │       ├── Signalling.lean                 signals with a cost & the intuitive criterion
@@ -323,7 +323,9 @@ GameTheoryLib/
 │       ├── Screening.lean                  buyers who offer contracts to the informed seller
 │       ├── RoundProtocol.lean              private messages in rounds & players who lie
 │       ├── ByzantineAgreement.lean         agreement if fewer than a third of the players lie
-│       └── MessageRelay.lean               agreement in networks with enough links
+│       ├── MessageRelay.lean               agreement in networks with enough links
+│       ├── SecretSharing.lean              shares of a secret (Shamir)
+│       └── PrivateComputation.lean         sums and products of shared secrets
 ├── Repeated.lean                       (umbrella)
 ├── Repeated/                           stochastic games and repeated play
 │   ├── Approachability.lean            (umbrella)
@@ -664,6 +666,7 @@ Active module flow:
   Information/Communication/MarketSignalling ──► Information/Communication/Screening
   Information/Communication/RoundProtocol ──► Information/Communication/ByzantineAgreement
   Information/Communication/ByzantineAgreement ──► Information/Communication/MessageRelay
+  Information/Communication/SecretSharing ──► Information/Communication/PrivateComputation
   NormalForm/MixedStrategy + ExtensiveForm/Basic ──► ExtensiveForm/NormalForm
   ExtensiveForm/NormalForm ──► ExtensiveForm/Behavioral ──► ExtensiveForm/Kuhn
   NormalForm/MixedStrategy ──► NormalForm/MoreStrategies

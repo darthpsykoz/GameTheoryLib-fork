@@ -738,6 +738,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.StationRing.not_exists_ring
 #print axioms GameTheoryLib.Examples.StationRing.exists_dense
 
+-- Phase 5Y · Computing with secret numbers
+#print axioms GameTheoryLib.sum_revealWeight_mul_secretShare
+#print axioms GameTheoryLib.card_secretShare_eq
+#print axioms GameTheoryLib.secret_unique_iff
+#print axioms GameTheoryLib.sum_revealWeight_mul_finalView
+#print axioms GameTheoryLib.exists_equiv_finalView_eq
+#print axioms GameTheoryLib.card_finalView_eq
+#print axioms GameTheoryLib.exists_private_computation
+#print axioms GameTheoryLib.Examples.SecretVeto.veto_hidden
+#print axioms GameTheoryLib.Examples.SecretVeto.nothing_after_no
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

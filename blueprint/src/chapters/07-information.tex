@@ -25,6 +25,9 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Communication.RoundProtocol},
         \leanmod{GameTheoryLib.Information.Communication.ByzantineAgreement} and
         \leanmod{GameTheoryLib.Information.Communication.MessageRelay} treat private messages in rounds, also in a network.
+  \item \textbf{Computing with secret numbers (Phase~5Y).}
+        \leanmod{GameTheoryLib.Information.Communication.SecretSharing} and
+        \leanmod{GameTheoryLib.Information.Communication.PrivateComputation} treat shares of a secret, and sums and products of shared secrets.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
@@ -1746,4 +1749,87 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   \leanok
   \uses{thm:network-agreement}
   Two opposite stations cut the ring into two parts. In the second network, let two stations leave. Two others without a link are opposite. So at least two of the other four stations are still there, and both are linked with them.
+\end{proof}
+
+\section{Computing with secret numbers}
+
+In this section, $F$ is a field, and each player $i$ has a point $v_i \in F$. The points are different from each other and not zero.
+
+\begin{definition}[Shares of a secret]
+  \label{def:secret-share}
+  \lean{GameTheoryLib.secretShare, GameTheoryLib.revealWeight, GameTheoryLib.secretShare_of_eq_zero}
+  \leanok
+  A dealer has a secret $s \in F$ and chooses $c_1, \ldots, c_t \in F$. The \emph{share} of player $i$ is $s + \sum_{j=1}^{t} c_j v_i^j$. This is the value of a polynomial at $v_i$, and the value at zero is $s$~\cite[\S3.2.5]{Linial1994}. A player with the point zero would see the secret.
+\end{definition}
+
+\begin{theorem}[Shamir's method]
+  \label{thm:secret-sharing}
+  \lean{GameTheoryLib.sum_revealWeight_mul_secretShare, GameTheoryLib.exists_equiv_secretShare_eq, GameTheoryLib.card_secretShare_eq, GameTheoryLib.secret_unique_iff}
+  \leanok
+  \uses{def:secret-share}
+  \begin{enumerate}
+    \item Each group with more than $t$ players can compute the secret from its shares, as a sum with fixed weights.
+    \item For each group with at most $t$ players and for each list of shares, the number of choices $c$ that lead to these shares is the same for all secrets.
+    \item Let all players show a number, and let at most $t$ of these numbers be different from the true shares. These numbers determine the secret if and only if there are more than $3t$ players.
+  \end{enumerate}
+  The first two parts are from~\cite[\S3.2.5]{Linial1994}, and one direction of the last part is from~\cite[\S3.3]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A polynomial of degree at most $t$ is determined by its values at $t + 1$ points, and Lagrange's formula gives the value at zero. For the second part, let $s$ and $s'$ be two secrets. There is a polynomial of degree at most $t$ that has the value $s - s'$ at the points of the group and the value $0$ at zero. If the dealer adds its coefficients to $c$ and has the secret $s'$ instead of $s$, then the group sees the same shares.
+
+  For the third part, let the numbers have at most $t$ errors for two dealers. If there are more than $3t$ players, then more than $t$ of them show true shares of both dealers. So both secrets are equal. If there are at most $3t$ players, then take two dealers with the secrets $1$ and $0$ whose shares are the same for $t$ players, or for all players. Split the others into two groups with at most $t$ players. One group shows the shares of the first dealer, and the other group shows those of the second dealer.
+\end{proof}
+
+\begin{definition}[The protocol]
+  \label{def:private-computation}
+  \lean{GameTheoryLib.Formula, GameTheoryLib.Formula.eval, GameTheoryLib.Formula.Choices, GameTheoryLib.Formula.View, GameTheoryLib.Formula.ownShare, GameTheoryLib.Formula.view, GameTheoryLib.finalView}
+  \leanok
+  \uses{def:secret-share}
+  Each player $j$ has a secret number $x_j \in F$. A \emph{formula} is made of these numbers, constants, sums and products. The players compute its value step by step, and all values in between are shared secrets.
+  \begin{itemize}
+    \item Player $j$ is the dealer for the number $x_j$. For a constant, each player takes the constant as the share.
+    \item For a sum, each player adds the two own shares.
+    \item For a product, each player $j$ multiplies the two own shares and is then the dealer for the result. The new share of player $i$ is a sum of the shares that $i$ gets, with the weights that find a secret from the shares of all players.
+  \end{itemize}
+  There is one formula for each player. At the end, all players send their shares of its value to this player. The \emph{view} of a player contains the own number, the own random choices, and all numbers that the player gets~\cite[\S3.3]{Linial1994}.
+\end{definition}
+
+\begin{theorem}[Private computation]
+  \label{thm:private-computation}
+  \lean{GameTheoryLib.Formula.exists_ownShare_eq, GameTheoryLib.Formula.exists_equiv_view_eq, GameTheoryLib.Formula.exists_eval_eq, GameTheoryLib.sum_revealWeight_mul_finalView, GameTheoryLib.exists_equiv_finalView_eq, GameTheoryLib.card_finalView_eq, GameTheoryLib.exists_private_computation}
+  \leanok
+  \uses{def:private-computation}
+  Let there be more than $2t$ players.
+  \begin{enumerate}
+    \item Each player can compute the value of the own formula from the own view.
+    \item Let $T$ be a group with at most $t$ players. Let $x$ and $x'$ be two lists of secret numbers such that the players in $T$ have the same numbers and the same results. Then for all views of $T$, the number of random choices that lead to them is the same for $x$ and $x'$.
+    \item If $F$ is finite and has more elements than there are players, then such formulas exist for all functions of the secret numbers.
+  \end{enumerate}
+  This is the first part of~\cite[Theorem~3.5]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:secret-sharing}
+  \emph{The values.} By induction, the own shares are always shares of the true value. For a product, the products of the own shares are values of a polynomial of degree at most $2t$ at more than $2t$ points. So the value at zero is their sum with the fixed weights. The same sum of the new shares is then a share of the product.
+
+  \emph{The views.} Let $U \supseteq T$ be a group with exactly $t$ players. By induction, there is a one-to-one map between the random choices such that $T$ has the same view for $x$ and $x'$, and such that the shares of $U$ are the same. If a player outside of $T$ is the dealer, then the secret can change, but by Theorem~\ref{thm:secret-sharing}, the dealer can change the choices such that $U$ gets the same shares. If a player in $T$ is the dealer, then the secret is the same, and the dealer changes nothing. At the end, the result and the $t$ shares of $U$ determine the polynomial. So all shares of the result are the same.
+
+  \emph{All functions.} Over a finite field, each function is a polynomial.
+\end{proof}
+
+\begin{proposition}[A veto without a name]
+  \label{prop:secret-veto}
+  \lean{GameTheoryLib.Examples.SecretVeto.result, GameTheoryLib.Examples.SecretVeto.veto_hidden, GameTheoryLib.Examples.SecretVeto.nothing_after_no}
+  \leanok
+  \uses{def:private-computation}
+  Three providers have the numbers $1$ for yes and $0$ for no, and compute the product modulo $5$. Each one learns the product. A provider who says yes and learns the product $0$ cannot find out which of the others said no. A provider who says no learns nothing about the others.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:private-computation}
+  This is Theorem~\ref{thm:private-computation} for $t = 1$.
 \end{proof}

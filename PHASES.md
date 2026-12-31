@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5X | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6I | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -2077,6 +2077,24 @@ This continues 5W. Now only neighbors in a network can send messages to each oth
 reaches all others except the opposite one, then they can agree.
 
 **Plan and reading.** [Implementation plan](plans/5X.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Lin94]` §2.1.
+
+### 5Y Computing with secret numbers
+
+Each player has a secret number. The players want to know the value of a function of all numbers. A mediator could compute it, but here there is no
+mediator.
+
+- [x] **Share a secret.** A dealer gives one share of a [secret](GameTheoryLib/Information/Communication/SecretSharing.lean) to each player. Any `t + 1`
+  players can find the secret (`sum_revealWeight_mul_secretShare`), but `t` players know nothing about it (`card_secretShare_eq`).
+- [x] **Wrong shares.** If at most `t` players show wrong shares, then the secret is still determined, if and only if there are more than `3 * t`
+  players (`secret_unique_iff`).
+- [x] **Compute in private.** The players can [add and multiply](GameTheoryLib/Information/Communication/PrivateComputation.lean) shared secrets. If all
+  players follow the rules, and if there are more than `2 * t` players, then they can compute every function over a finite field. Each player learns
+  the own result, and no `t` players together learn anything else (`exists_private_computation`).
+
+**Example.** Three [providers](GameTheoryLib/Examples/Information/SecretVeto.lean) share a frequency band only if all agree. If one says no, then the
+others do not know who it was.
+
+**Plan and reading.** [Implementation plan](plans/5Y.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Lin94]` §§3.2.5 and 3.3.
 
 ## 6 Extensive-form games
 

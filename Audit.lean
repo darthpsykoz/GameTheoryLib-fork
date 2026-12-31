@@ -1503,6 +1503,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ParallelChannels.ncard_equilibria_eq_three
 #print axioms GameTheoryLib.Examples.ParallelChannels.infinite_equilibria
 
+-- Phase 2AL · Repeated water-filling
+#print axioms GameTheoryLib.MathlibExtras.norm_waterFill_sub_le
+#print axioms GameTheoryLib.MathlibExtras.tendsto_error_zero
+#print axioms GameTheoryLib.Examples.ParallelChannels.tendsto_of_isBestResponse
+#print axioms GameTheoryLib.Examples.ParallelChannels.powerDist_le_pow_mul
+#print axioms GameTheoryLib.Examples.ParallelChannels.existsUnique_isNashEquilibrium_of_isWeak
+#print axioms GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_fullPower
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

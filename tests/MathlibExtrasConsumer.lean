@@ -1352,6 +1352,14 @@ example {α x : Fin 2 → ℝ} (hα : ∀ i, 0 < α i) (hx : ∀ i, 0 ≤ x i) (
   let ⟨_, _, h⟩ := (isMaxOn_sum_log_iff_exists hα one_pos hx hsum).mp h
   h
 
+-- If the numbers below the water change by one unit in one place, then the allocation changes by at
+-- most one unit.
+example {α : Fin 3 → ℝ} {ν μ : ℝ}
+    (h : ∑ i, waterFill α ν i = ∑ i, waterFill (α + Pi.single 0 1) μ i) :
+    ‖WithLp.toLp 2 (waterFill α ν - waterFill (α + Pi.single 0 1) μ)‖ ≤ 1 := by
+  refine (norm_waterFill_sub_le _ _ h).trans_eq ?_
+  simp
+
 end WaterFilling
 
 section SmallIncrements

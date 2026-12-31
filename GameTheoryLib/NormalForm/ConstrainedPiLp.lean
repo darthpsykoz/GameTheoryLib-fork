@@ -33,27 +33,34 @@ def profileEquiv (G : ConstrainedGame N E U) : G.toStrategicGame.Profile ≃ G.f
 
 variable [DecidableEq N]
 
+/-- A best response in the restricted game is a maximizer of the ambient payoff slice over the
+feasible set. -/
+theorem isBestResponse_iff_isMaxOn [Preorder U] (G : ConstrainedGame N E U)
+    (σ : G.toStrategicGame.Profile) (i : N) (a : G.actions i) :
+    G.toStrategicGame.IsBestResponse σ i a ↔
+      IsMaxOn (G.ownPayoff (G.profileEquiv σ).val i) (G.actions i) a.val := by
+  have h (b : G.actions i) :
+      G.toStrategicGame.payoff (Function.update σ i b) i =
+        G.ownPayoff (G.profileEquiv σ).val i b := by
+    have hu := funext (Function.apply_update (fun j (b : G.actions j) => b.val) σ i b)
+    exact congrArg (fun x => G.payoff x i) hu
+  rw [isMaxOn_iff]
+  constructor
+  · intro hn b hb
+    rw [← h ⟨b, hb⟩, ← h a]
+    exact hn ⟨b, hb⟩
+  · intro hm b
+    rw [h b, h a]
+    exact hm b.val b.property
+
 /-- Nash optimality in the restricted game is maximization of each ambient
 payoff slice over its feasible set. -/
 theorem isNashEquilibrium_iff_isMaxOn [Preorder U] (G : ConstrainedGame N E U)
     (σ : G.toStrategicGame.Profile) :
     G.toStrategicGame.IsNashEquilibrium σ ↔
-      ∀ i, IsMaxOn (G.ownPayoff (G.profileEquiv σ).val i) (G.actions i) (σ i).val := by
-  have h (i : N) (a : G.actions i) :
-      G.toStrategicGame.payoff (Function.update σ i a) i =
-        G.ownPayoff (G.profileEquiv σ).val i a := by
-    have hu := funext (Function.apply_update (fun j (b : G.actions j) => b.val) σ i a)
-    exact congrArg (fun x => G.payoff x i) hu
-  rw [StrategicGame.isNashEquilibrium_iff_isBestResponse]
-  refine forall_congr' fun i => ?_
-  rw [isMaxOn_iff]
-  constructor
-  · intro hn a ha
-    rw [← h i ⟨a, ha⟩, ← h i (σ i)]
-    exact hn ⟨a, ha⟩
-  · intro hm a
-    rw [h i a, h i (σ i)]
-    exact hm a.val a.property
+      ∀ i, IsMaxOn (G.ownPayoff (G.profileEquiv σ).val i) (G.actions i) (σ i).val :=
+  StrategicGame.isNashEquilibrium_iff_isBestResponse.trans
+    (forall_congr' fun i => G.isBestResponse_iff_isMaxOn σ i (σ i))
 
 end
 

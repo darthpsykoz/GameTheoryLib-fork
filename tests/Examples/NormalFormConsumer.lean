@@ -1192,6 +1192,35 @@ example : ∃ D E, WeakDominance.game.IsWeakEliminationResult D ∧
 
 end WeakDominance
 
+section WeakInterference
+
+open Examples.ParallelChannels Filter
+
+-- Three users with cross gains one third.
+private noncomputable abbrev threeUsers :=
+  (game (fun _ : Fin 3 => 1) (interferenceRate
+    (fun j i (_ : Fin 5) => if j = i then 1 else 1 / 3) fun _ _ => 1)).toStrategicGame
+
+-- They take turns: the user `t mod 3` changes in step `t`.
+example {p : ℕ → threeUsers.Profile}
+    (hbr : ∀ t, threeUsers.IsBestResponse (p t) (Fin.ofNat 3 t) (p (t + 1) (Fin.ofNat 3 t)))
+    (hstay : ∀ t i, i ≠ Fin.ofNat 3 t → p (t + 1) i = p t i) :
+    ∃ σ, threeUsers.IsNashEquilibrium σ ∧
+      ∀ i q, Tendsto (fun t => (p t i).val q) atTop (nhds ((σ i).val q)) := by
+  have hh (j i : Fin 3) (_ : Fin 5) : (0 : ℝ) ≤ if j = i then 1 else 1 / 3 := by
+    split_ifs <;> norm_num
+  have hd (i : Fin 3) (_ : Fin 5) : (0 : ℝ) < if i = i then 1 else 1 / 3 := by simp
+  obtain ⟨σ, hσ⟩ := exists_isNashEquilibrium_interferenceRate (P := fun _ => 1)
+    (s := fun _ _ => 1) hh (fun _ _ => one_pos) fun _ => zero_le_one
+  refine ⟨σ, hσ, tendsto_of_isBestResponse hh hd (fun _ _ => one_pos) (fun _ => one_pos)
+    (isWeak_of_le (g := 1 / 3) (fun i j q hij => by simp [hij]) (by norm_num)) hσ
+    (S := fun t => {Fin.ofNat 3 t}) (fun t i hi => hi ▸ hbr t) (fun t i hi => hstay t i hi)
+    fun i => frequently_atTop.2 fun T => ⟨3 * T + i, by omega, ?_⟩⟩
+  ext
+  simp [Fin.ofNat, Nat.mod_eq_of_lt i.isLt]
+
+end WeakInterference
+
 section WeightedPrisonersDilemma
 
 open Examples.PotentialPrisonersDilemma Examples.WeightedPrisonersDilemma

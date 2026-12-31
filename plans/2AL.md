@@ -15,6 +15,8 @@ converges, but it does not state them. We did not read this paper. The condition
 5. In [ChannelsWithRelays.lean](../GameTheoryLib/Examples/NormalForm/ChannelsWithRelays.lean), a relay with full power has a factor that depends on the
    powers. Without direct links, the fraction in the rate is `a * t / (b + c * t)` for the own power `t`. This is concave. This is case (i) of
    Theorem 191. The book says that the direct links are negligible, and we take them to be zero.
+   After (8.40), the book writes the factor as a function of the shares `θ`, but the printed formula has the budgets `P₁` and `P₂` without the shares.
+   We use the powers that the users really send on the channel, `θ₁ P₁` and `θ₂ P₂`.
 
 The condition is sharp for two users with equal gains: for the cross gain one, there can be infinitely many equilibria (`infinite_equilibria`). For two bands, the
 condition of 2AK is weaker. It uses the mean of the two relative gains, and here we use a bound for both.

@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9W | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9X | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4076,6 +4076,19 @@ Each class adds its payoffs, times a step size, to its present shares, and takes
 - [x] **[A circle](GameTheoryLib/Examples/Repeated/CirclingPennies.lean).** The word "strictly" is necessary: in matching pennies, for each step size there is a path that goes around in a circle.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9w-target-projection-dynamics). `[LT11]` §3.5.4.
+
+### 9X The strongest signal wins
+
+Mobiles send to one receiver at the same time and choose a power level. A packet gets through if its level is higher than all others. This is an application of 9A and 9B.
+
+- [x] **[Free power](GameTheoryLib/Examples/Population/PowerCapture.lean).** A pure profile is an equilibrium if and only if a mobile uses the highest level. If all use the same strategy, then all use
+  the highest level, and no packet gets through (`PowerCapture.isNashEquilibrium_zero_iff_eq_single`).
+- [x] **[Costs](GameTheoryLib/Examples/Population/PowerCapture.lean).** There is no pure equilibrium with at least two levels above zero. There is exactly one symmetric equilibrium in mixed strategies.
+  With $k+1$ mobiles, a mobile uses a level below $a$ with the probability $c(a)^{1/k}$ (`PowerCapture.below_eq_rpow`). The expected payoff of each mobile is zero.
+- [x] **[Evolution](GameTheoryLib/Examples/Population/PowerCapture.lean).** If two mobiles meet at random, then for all costs there is one equilibrium state. It is globally evolutionarily stable, and the
+  replicator dynamics converge to it (`PowerCapture.exists_forall_tendsto`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9x-the-strongest-signal-wins). `[LT11]` §3.5.6, with a note on [Table 3.1](plans/LT11-errata.md#the-stable-state-without-costs).
 
 ---
 

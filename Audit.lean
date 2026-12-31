@@ -2186,6 +2186,15 @@ run_cmd do
 #print axioms GameTheoryLib.ClassGame.IsTargetPath.antitoneOn_projectionGap
 #print axioms GameTheoryLib.ClassGame.IsTargetPath.tendsto_of_isContractive
 #print axioms GameTheoryLib.Examples.CirclingPennies.exists_isTargetPath_forall_not_tendsto
+#print axioms GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff
+#print axioms GameTheoryLib.Examples.PowerCapture.not_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_iff
+#print axioms GameTheoryLib.Examples.PowerCapture.existsUnique_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff_eq_single
+#print axioms GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_mixedExtension_iff
+#print axioms GameTheoryLib.Examples.PowerCapture.expectedPayoff_eq_zero
+#print axioms GameTheoryLib.Examples.PowerCapture.isStrictlyContractive_matching
+#print axioms GameTheoryLib.Examples.PowerCapture.exists_forall_tendsto
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own_bestResponse
 #print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule

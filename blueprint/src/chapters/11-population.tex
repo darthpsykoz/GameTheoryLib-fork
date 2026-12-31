@@ -1450,3 +1450,30 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \uses{thm:players-logit}
   Against the uniform strategy, both sides give the same payoff. So the uniform strategies are a logit equilibrium, and Theorem~\ref{thm:players-logit} applies.
 \end{proof}
+
+\begin{definition}[The strongest signal wins]
+  \label{def:power-capture}
+  \lean{GameTheoryLib.Examples.PowerCapture.game, GameTheoryLib.Examples.PowerCapture.below, GameTheoryLib.Examples.PowerCapture.population, GameTheoryLib.Examples.PowerCapture.duel, GameTheoryLib.Examples.PowerCapture.matching_duel}
+  \leanok
+  \uses{def:population-game, def:strategic-game}
+  Mobiles choose one of the power levels $0, \dots, n$. A packet gets through if its level is higher than the levels of all other mobiles, and this is worth $1$. The level $a$ costs $c(a)$~\cite[\S3.5.6]{LasaulceTembine2011}. In a population where the level $b$ has the share $x_b$, let $X_a = \sum_{b < a} x_b$. If a mobile meets $k$ others, then the level $a$ has the expected payoff $X_a^k - c(a)$.
+\end{definition}
+
+\begin{theorem}[Power levels in equilibrium]
+  \label{thm:power-capture}
+  \lean{GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff, GameTheoryLib.Examples.PowerCapture.not_isNashEquilibrium, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_iff, GameTheoryLib.Examples.PowerCapture.groupPayoff_eq_zero, GameTheoryLib.Examples.PowerCapture.existsUnique_isNashEquilibrium, GameTheoryLib.Examples.PowerCapture.below_eq_rpow, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_zero_iff_eq_single, GameTheoryLib.Examples.PowerCapture.expectedPayoff_deviate, GameTheoryLib.Examples.PowerCapture.isNashEquilibrium_mixedExtension_iff, GameTheoryLib.Examples.PowerCapture.expectedPayoff_eq_zero, GameTheoryLib.Examples.PowerCapture.isStrictlyContractive_matching, GameTheoryLib.Examples.PowerCapture.exists_forall_tendsto}
+  \leanok
+  \uses{def:power-capture, def:nash-eq, def:strategic-mixed-extension, thm:contractive-games, thm:replicator-convergence}
+  Let there be $k + 1 \ge 2$ mobiles.
+  \begin{enumerate}
+    \item Let $c = 0$. A pure profile is a Nash equilibrium if and only if a mobile uses the level $n$. If all mobiles use the same mixed strategy, then this is an equilibrium if and only if all use the level $n$.
+    \item Let $c$ grow strictly, with $c(0) = 0$ and $c(n) < 1$. If $n \ge 2$, then there is no pure equilibrium. A mixed strategy that all mobiles use is an equilibrium if and only if $X_a^k = c(a)$ for each level $a$. There is exactly one such strategy, and the expected payoff of each mobile is zero.
+    \item Let two mobiles meet at random, with any costs. Then there is exactly one equilibrium state. It is globally evolutionarily stable, and all paths of the replicator dynamics that use all levels at the start converge to it.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:contractive-games, thm:replicator-convergence}
+  In the second part, take a mixed equilibrium. If a level $a$ is not in use but a higher one is, then the lowest such level wins as often as $a$ and costs more. So the levels in use are $0, \dots, m$, and the payoff is zero, as for the level $0$. If $m < n$, then the level $m + 1$ gives $1 - c(m + 1) > 0$. So all levels are in use and give zero. For the third part, let $d$ be the difference of two states. Since $\sum_a d_a = 0$, we have $\sum_a d_a \sum_{b < a} d_b = -\frac{1}{2} \sum_a d_a^2$. So the game is strictly contractive.
+\end{proof}

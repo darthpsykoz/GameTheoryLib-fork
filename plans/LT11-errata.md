@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [9X](9.md#9x-the-strongest-signal-wins), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -14,10 +14,12 @@ The words for the noise in §1.5.4.4 and §5.4 are exchanged. In the average joi
 Fictitious play converges in rock, paper, scissors, although the book says the opposite.
 The time in Proposition 152 is too short for many players.
 With several antennas, two theorems need conditions on the channel, and one game has only one equilibrium although the book says that it need not.
+Without costs for power, the stable state is not an interior state.
 
 | Finding | Book | Status |
 |---|---|---|
 | [The average joint play](#the-average-joint-play) | §3.5.4, page 108 | Misprint, corrected version proved |
+| [The stable state without costs](#the-stable-state-without-costs) | Table 3.1, §3.5.6.1, page 113 | Not an interior state, the correct state proved |
 | [Existence for standard best responses](#existence-for-standard-best-responses) | Theorem 74, §2.3.2 | Assumption missing, counterexample and repair proved |
 | [Submodular games](#submodular-games) | Theorem 59, §2.2.4 | False for three players, counterexample and two-player case proved |
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
@@ -44,6 +46,15 @@ With several antennas, two theorems need conditions on the channel, and one game
 For two players, page 108 defines the average joint play as $`P^T_{s_js_k}:=\frac1T\int_0^Tx_{j,t}(s_j)x_{j,t}(s_k)dt`$. The second factor should be the strategy of the
 other player, $`x_{k,t}(s_k)`$. The book says without a proof that the limits lead to coarse correlated equilibria. This is right for the corrected version, and for
 any finite number of players (`IsReplicatorPath.isApproxCCE_of_tendsto` in [ReplicatorAverages.lean](../GameTheoryLib/NormalForm/ReplicatorAverages.lean)).
+
+## The stable state without costs
+
+In Table 3.1, two mobiles transmit or wait, and a packet gets through if the other mobile waits. The caption says that there is a unique interior equilibrium state, and that it is evolutionarily
+stable. But a mobile that transmits is never worse off than a mobile that waits, and it is better off if some mobiles wait. So in the only equilibrium state, all mobiles transmit
+(`isNashEquilibrium_zero_iff_eq_single` in [PowerCapture.lean](../GameTheoryLib/Examples/Population/PowerCapture.lean)). This state is on the boundary. It is evolutionarily stable
+(`exists_forall_tendsto`), so this part of the caption is right.
+
+**With costs.** If a transmission costs $c$ with $0<c<1$, then there is an interior equilibrium state: the mobiles wait with the probability $c$ (`isNashEquilibrium_iff`).
 
 ## Existence for standard best responses
 

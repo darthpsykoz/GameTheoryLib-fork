@@ -1,14 +1,14 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [9G](9.md#9g-rules-for-changing-the-action), [10I](10I.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [10I](10I.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions, and so do two on convergence and one on mixed learning rules. One formula for a strategy
-needs a correction.
+of the equilibrium need more assumptions, and so do two on convergence and one on mixed learning rules. Two formulas for
+strategies need a correction.
 
 | Finding | Book | Status |
 |---|---|---|
@@ -19,6 +19,7 @@ needs a correction.
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
 | [Mixed learning rules](#mixed-learning-rules) | Proposition 174, §6.7 | False in general, counterexample and repair proved |
 | [Convergence in random access](#random-access) | §9.2.1.6, after equation (9.16) | False for some starts, counterexample and repair proved |
+| [Requests to a server](#requests-to-a-server) | §9.5.1, table for state 0 and first slot of the equilibrium strategy | Misprints, corrected version proved |
 
 ## Existence for standard best responses
 
@@ -136,3 +137,16 @@ is not a best one.
 **Repair.** Assume also that agents move to better actions on average, for each rule. Then the movements cannot cancel each other
 (`PopulationGame.hasNashStationarity_mixture`). The rules (6.28) and (6.29) and the pairwise comparison have this property. So the remark after the
 proposition is right for the weighted sum: a few players who compare are enough if all others imitate.
+
+## Requests to a server
+
+Section 9.5.1 lists properties of a game with two transmitters without proofs. The properties of the strategies that we checked are right after two
+corrections.
+
+**The first slot.** For $t=1$, page 271 prints $`\pi_i^*(1)=(1/2,2/3,0)`$. These numbers do not add up to one. With $(1/3,2/3,0)$, as after a packet,
+the strategy is optimal (`ServerRequests.value_zero` in [ServerRequests.lean](../GameTheoryLib/Examples/Repeated/ServerRequests.lean)).
+
+**The table for state 0.** The table on page 270 and Figure 9.2 do not agree at (TD, W), (SR, W), (W, TD) and (W, SR). For example, nobody sends a request
+at (TD, W). In the figure, the server then stays free, but in the table, it goes to state 1. We follow the figure and the text. Also, the text says
+that state 1 waits for transmitter 1. In the figure, the server goes there if only the transmitter with the second coordinate sends a request. So the
+two transmitters change places there. This does not matter for the results, because both have the same position.

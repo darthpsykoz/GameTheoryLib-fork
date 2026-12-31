@@ -29,6 +29,7 @@ public import GameTheoryLib.Examples.Repeated.PowerForgiveness
 public import GameTheoryLib.Examples.Repeated.PrisonersDilemma
 public import GameTheoryLib.Examples.Repeated.PrivatePayoffRange
 public import GameTheoryLib.Examples.Repeated.PrivatePrisonersDilemma
+public import GameTheoryLib.Examples.Repeated.ServerRequests
 public import GameTheoryLib.Examples.Repeated.StochasticPrisonersDilemma
 public import GameTheoryLib.Examples.Repeated.TruncatedTarget
 public import GameTheoryLib.Examples.Repeated.TwoState
@@ -38,5 +39,6 @@ public import GameTheoryLib.Examples.Repeated.WeightedLearning
 # Repeated and stochastic game examples
 
 Worked games and counterexamples for credible punishments, monitoring, stochastic games,
-learning, approachability, private information and transmitters who share a channel.
+learning, approachability, private information, transmitters who share a channel and users
+who ask the same server.
 -/

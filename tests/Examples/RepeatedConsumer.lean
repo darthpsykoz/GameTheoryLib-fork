@@ -688,6 +688,35 @@ example {T : ℕ} (hT : 0 < T) (p q : ℕ → MixedStrategy Bool)
 
 end RepeatedMatchingPennies
 
+section ServerRequests
+
+open Convexity Filter GameTheoryLib.Examples.ServerRequests
+
+-- After two requests in a row, the user surely sends a packet.
+example (h : List Move) :
+    (twoStep (.request :: .request :: h)).weights .packet = 1 := by
+  simp [twoStep, packetOrRequest_weights]
+
+-- In the first slot, the printed probabilities of the book do not add up to one.
+example : (twoStep []).weights .packet = 1 / 3 ∧ (twoStep []).weights .request = 2 / 3 := by
+  constructor <;> simp only [twoStep, packetOrRequest_weights]
+  norm_num
+
+example (τ : Plan) : -(1 / 100) ≤ gain twoStep τ 17 .free [] [] := by
+  have := neg_pow_le_gain_twoStep τ 17
+  norm_num at this ⊢
+  linarith
+
+example : ∀ᶠ n in atTop, ∀ τ : Plan, gain τ twoStep n .free [] [] ≤ 1 / 1000 := by
+  filter_upwards [value_zero (show (0 : ℝ) < 1 / 1000 by norm_num)] with n h τ using (h τ).2
+
+-- A user who always sends a request first and then a packet can lose.
+example : ∃ τ : Plan, ∃ δ > 0, ∀ᶠ n in atTop, gain (lastAction fun o =>
+    if o = some .request then .single .packet else .single .request) τ n .free [] [] ≤ -δ :=
+  exists_gain_le_of_lastAction _
+
+end ServerRequests
+
 section StochasticPrisonersDilemma
 
 open StochasticPrisonersDilemma StochasticGame Filter Topology

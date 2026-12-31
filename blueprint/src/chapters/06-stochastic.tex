@@ -3453,3 +3453,45 @@ Throughout this section, each player's stage payoffs are bounded.
   The condition of the book is $1/10 \le 4 e^{-1/4} - 3$. For the forgetful plan, look at a round with punishment. Both users should have the power $1/3$. If one user takes $1/6$, then the total is $3/2$ as in the agreement, and the punishment ends. The user gets $6 e^{-2}$ in this round and $4 e^{-5/4}$ later,
   and $\frac{1}{10} \cdot 6 e^{-2} + \frac{9}{10} \cdot 4 e^{-5/4} > 3 e^{-1}$.
 \end{proof}
+
+\begin{definition}[Two users ask the same server]
+  \label{def:server-requests}
+  \lean{GameTheoryLib.Examples.ServerRequests.next, GameTheoryLib.Examples.ServerRequests.gain, GameTheoryLib.Examples.ServerRequests.twoStep, GameTheoryLib.Examples.ServerRequests.lastAction}
+  \leanok
+  \uses{def:mixed-strategy}
+  In each slot, two users send a request, send a packet, or wait. If exactly one user sends a request to a free server, then the server waits for the packet of this user in the next slot. With the packet, the user wins $1$ from the other user. Without it, the user loses $1$. Then the round
+  ends. In all other cases, the server stays free. The users only know their own actions. Let $g_n(\sigma, \tau)$ be the expected gain of the first user in the first $n$ slots of the round~\cite[\S9.5.1]{LasaulceTembine2011}.
+
+  The plan $\sigma^*$ looks at the last two own actions. After two requests, it sends a packet. After one request, it sends a packet or a request with the probabilities $1/2$ and $1/2$. In all other cases, it sends a packet or a request with the probabilities $1/3$ and $2/3$.
+\end{definition}
+
+\begin{theorem}[Two steps of memory are enough]
+  \label{thm:two-steps-of-memory}
+  \lean{GameTheoryLib.Examples.ServerRequests.neg_pow_le_gain_twoStep, GameTheoryLib.Examples.ServerRequests.gain_twoStep_self, GameTheoryLib.Examples.ServerRequests.value_zero}
+  \leanok
+  \uses{def:server-requests}
+  For each plan $\tau$ and each $n$, $g_n(\sigma^*, \tau) \ge -(3/4)^n$ and $g_n(\sigma^*, \sigma^*) = 0$. So for each $\varepsilon > 0$ and all large $n$, no plan $\tau$ gains more than $\varepsilon$ against $\sigma^*$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let the server be free with the probabilities $a$, $b$ and $c$ after no, one and two requests in a row, and let it wait for the second user with the probability $p \ge (b + c) / 2$. By induction on $n$, the gain from now on is at least
+  $-p + b / 2 - (3/4)^n (a + b + \frac{4}{3} c)$. It is enough to check this for the three actions of the second user. For example, after a request of the second user, the new numbers are $0$, $\frac{2}{3} a$, $\frac{1}{2} b$ and $p' = \frac{1}{3} a + \frac{1}{2} b + c$, and
+  $p' = \frac{1}{2} \cdot \frac{2}{3} a + \frac{1}{2} b + c$. Both users have the same position, so $g_n(\sigma, \tau) = -g_n(\tau, \sigma)$.
+\end{proof}
+
+\begin{theorem}[The last action is not enough]
+  \label{thm:last-action-not-enough}
+  \lean{GameTheoryLib.Examples.ServerRequests.exists_gain_le_of_lastAction}
+  \leanok
+  \uses{def:server-requests, def:mixed-strategy}
+  Let $\sigma$ be a plan that only depends on the last own action. Then there are a plan $\tau$ and a number $\delta > 0$ such that $g_n(\sigma, \tau) \le -\delta$ for all large $n$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $T$ be the probability of a packet after a request. If $T < 1/2$, then a request alone loses on average. The second user sends only packets if $\sigma$ starts with a request with a probability above $1/2$. If not, then it sends one request and then only packets.
+
+  Let $T \ge 1/2$. The second user sends a request. Then the server is free with a probability $r$, and it waits for the second user with a probability $p$. If $r \le 4 p$, then the second user sends a packet now. If not, then it sends another request before the packet. After the packet, it starts again.
+  By induction, $g_n(\sigma, \tau) \le 2 (9/10)^n - 1/10$.
+\end{proof}

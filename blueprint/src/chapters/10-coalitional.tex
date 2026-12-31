@@ -19,7 +19,7 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler. The totally balanced games of
 \leanmod{GameTheoryLib.Coalitional.TotallyBalanced} are the games of the markets in \leanmod{GameTheoryLib.Coalitional.Market}.
 They include the assignment games of \leanmod{GameTheoryLib.Coalitional.Assignment}, whose prices are in
-\leanmod{GameTheoryLib.Coalitional.AssignmentPrices}.
+\leanmod{GameTheoryLib.Coalitional.AssignmentPrices}, and new players in \leanmod{GameTheoryLib.Coalitional.AssignmentEntrants}.
 \leanmod{GameTheoryLib.Coalitional.Flow} and \leanmod{GameTheoryLib.Coalitional.SpanningTree} study games on networks, with
 the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
@@ -1772,4 +1772,78 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
 \begin{proof}
   \leanok
   The first two players need $x_1 + x_2 \ge 1$, and the third needs $x_3 \ge 0$. For the second part, give the weight $1$ to $\{1, 2\}$ and $\{3\}$, and use $(1, 0, 0)$.
+\end{proof}
+
+\section{New players in an assignment game}
+
+\begin{theorem}[Payoffs from two markets]
+  \label{thm:entrant-lattice}
+  \lean{GameTheoryLib.Assignment.withoutNew, GameTheoryLib.Assignment.sellerJoin, GameTheoryLib.Assignment.sellerMeet, GameTheoryLib.Assignment.sellerJoin_mem_core_and}
+  \leanok
+  \uses{def:assignment-game, def:core}
+  Let a new buyer $i^*$ come to the market $(P, Q, a)$. Let $x$ be in the old core and $y$ in the new core. If each seller gets $\max(x_j, y_j)$, each old
+  buyer $\min(x_i, y_i)$, and the new buyer $y_{i^*}$, then this payoff $z$ is in the new core. If each seller gets $\min(x_j, y_j)$ and each buyer
+  $\max(x_i, y_i)$, then this payoff $w$ is in the old core.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assignment-core}
+  Each pair gets at least what it can earn, in both cases. So $\sum_k z_k$ is at least the worth of the new market, and $\sum_k w_k$ is at least the worth of the
+  old market. But $\sum_k z_k + \sum_k w_k = \sum_k x_k + \sum_k y_k$ is the sum of both worths. So there is equality.
+\end{proof}
+
+\begin{theorem}[The best outcomes with a new player]
+  \label{thm:entrant-best}
+  \lean{GameTheoryLib.Assignment.IsBuyerOptimal.compare_new, GameTheoryLib.Assignment.IsSellerOptimal, GameTheoryLib.Assignment.IsSellerOptimal.compare_new, GameTheoryLib.Assignment.isBuyerOptimal_swap_iff, GameTheoryLib.Assignment.isSellerOptimal_swap_iff, GameTheoryLib.Assignment.IsBuyerOptimal.compare_new_seller}
+  \leanok
+  \uses{def:assignment-game, def:core, thm:assignment-lattice, thm:entrant-lattice}
+  Compare the best payoffs for the buyers before and after a new buyer comes, or the best payoffs for the sellers. No seller gets less afterwards,
+  and no old buyer gets more. With a new seller, no buyer gets less, and no old seller gets more~\cite[\S4.3]{RothSotomayor1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In the old market, the sellers cannot get less than in the best payoff for the buyers. So with $w$ from Theorem~\ref{thm:entrant-lattice},
+  $x_j \le \min(x_j, y_j)$. The other parts are similar.
+\end{proof}
+
+\begin{theorem}[Strong dominance]
+  \label{thm:entrant-dominance}
+  \lean{GameTheoryLib.Assignment.IsAffected, GameTheoryLib.Assignment.IsAffected.compare, GameTheoryLib.Assignment.IsCompetitive.le_of_new, GameTheoryLib.Assignment.IsAffected.eq}
+  \leanok
+  \uses{thm:assignment-stable, thm:assignment-lattice, thm:assignment-prices, thm:entrant-lattice, thm:entrant-best}
+  Let $M$ be a best matching of the old market, and $M'$ one of the new market. The partner of $i^*$ in $M'$ is \emph{affected}. The partner in $M$ of an affected seller
+  is affected, and so is the partner in $M'$ of an affected buyer.
+  \begin{enumerate}
+    \item Let $x$ be in the old core and $y$ in the new core. Then $x_j \le y_j$ for all affected sellers, and $y_i \le x_i$ for all affected buyers.
+    \item If $x$ is the best payoff for the sellers and $y$ the best payoff for the buyers, then there is equality for all affected players.
+  \end{enumerate}
+  See~\cite[Theorem~28, Corollary~29]{RothSotomayor1992} and~\cite{Mo1988}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:assignment-honest, thm:assignment-core}
+  \begin{enumerate}
+    \item Use $z$ and $w$ from Theorem~\ref{thm:entrant-lattice}. They are stable with $M'$ and $M$. For the partner $j$ of $i^*$, $y_{i^*} + \max(x_j, y_j) = a_{i^*j} = y_{i^*} + y_j$, so
+      $x_j \le y_j$. The other steps are similar.
+    \item The new buyer gets the marginal contribution in $y$, and the partner $j$ gets it in $x$. The payoffs of the other market give upper bounds for the worths without
+      them. This gives $y_j \le x_j$. For the other steps, each pair gets at least what it can earn, and exactly that if it is in the matching.
+  \end{enumerate}
+\end{proof}
+
+\begin{proposition}[A new family]
+  \label{prop:new-family}
+  \lean{GameTheoryLib.Examples.NewFamily.isCompetitive_before, GameTheoryLib.Examples.NewFamily.isCompetitive_after, GameTheoryLib.Examples.NewFamily.price_mem_Icc, GameTheoryLib.Examples.NewFamily.isAffected}
+  \leanok
+  \uses{thm:assignment-prices, thm:assignment-stable, thm:entrant-dominance}
+  In Proposition~\ref{prop:three-houses}, let the first family come last. Before, the lowest competitive prices are $(0, 1, 0)$, and the highest ones are $(2, 3, 0)$. Afterwards,
+  they are $(1, 3, 0)$ and $(2, 5, 1)$. The new family gets the second house, whose price cannot fall. The price of the first house can fall from $2$ to $1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Without the new family, the best matching is $(2, 2), (3, 1)$. The equations of Theorem~\ref{thm:assignment-stable} for the pairs of both matchings, together with
+  a few inequalities, give the bounds.
 \end{proof}

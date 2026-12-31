@@ -463,6 +463,18 @@ example [DecidableEq P] [DecidableEq Q] : ∑ i : P, ((game a).worth Finset.univ
   rw [← Finset.sum_congr rfl fun i _ => hx.eq_sub i, ← hsum, Fintype.sum_sum_type]
   exact le_add_of_nonneg_right (Finset.sum_nonneg fun j _ => h₀ _)
 
+-- A new buyer does not lower the best payoff of all sellers together.
+example {b : Option P → Q → ℝ} {x : P ⊕ Q → ℝ} {y : Option P ⊕ Q → ℝ}
+    (hx : IsSellerOptimal (withoutNew b) x) (hy : IsSellerOptimal b y) :
+    ∑ j, x (.inr j) ≤ ∑ j, y (.inr j) :=
+  Finset.sum_le_sum fun j _ => (hx.compare_new hy).1 j
+
+-- An old buyer who loses the object to the new buyer does not get more afterwards.
+example {b : Option P → Q → ℝ} {M : Finset (P × Q)} {M' : Finset (Option P × Q)} {x : P ⊕ Q → ℝ}
+    {y : Option P ⊕ Q → ℝ} (h : IsStable (withoutNew b) M x) (h' : IsStable b M' y) {i : P} {j : Q}
+    (hj : (i, j) ∈ M) (hj' : (none, j) ∈ M') : y (.inl (some i)) ≤ x (.inl i) :=
+  IsAffected.compare h h' (.buyer (.first hj') hj)
+
 end AssignmentGames
 
 section Covers

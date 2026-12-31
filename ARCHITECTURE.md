@@ -417,6 +417,7 @@ GameTheoryLib/
 ├── Coalitional.lean                    (umbrella)
 ├── Coalitional/                        games in coalitional form, with and without transferable utility
 │   ├── Assignment.lean                   pairs of buyers and sellers, the core & its best payoffs
+│   ├── AssignmentEntrants.lean           new buyers & sellers in an assignment game
 │   ├── AssignmentPrices.lean             competitive prices & marginal contributions
 │   ├── Balanced.lean                     balanced weights & the Bondareva–Shapley theorem
 │   ├── BalancedCover.lean                the smallest worths for a nonempty core
@@ -685,7 +686,7 @@ Active module flow:
   Coalitional/Kohlberg ──► Coalitional/ReducedGame
   Coalitional/Convex ──► Coalitional/TotallyBalanced
   Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market
-  MathlibExtras/LinearProgramming + Coalitional/TotallyBalanced ──► Coalitional/Assignment ──► Coalitional/AssignmentPrices
+  MathlibExtras/LinearProgramming + Coalitional/TotallyBalanced ──► Coalitional/Assignment ──► Coalitional/AssignmentPrices ──► Coalitional/AssignmentEntrants
   MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
   MathlibExtras/KakutaniFan ──► MathlibExtras/KKMS
   MathlibExtras/KKMS + Coalitional/Balanced ──► Coalitional/NTU

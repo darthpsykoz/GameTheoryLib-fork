@@ -110,6 +110,15 @@ private theorem earnings_le_sum (hx : ∀ k, 0 ≤ x k) {S : Finset (P ⊕ Q)} (
   · obtain ⟨i, hi⟩ := inr_mem_matched.1 hk
     exact (hM.2 _ hi).2
 
+/-- A coalition is not worth more than what its members get if nobody gets a negative payoff and
+each pair in the coalition gets at least what it can earn. -/
+theorem worth_le_sum {S : Finset (P ⊕ Q)} (hx : ∀ k, 0 ≤ x k)
+    (h : ∀ i j, .inl i ∈ S → .inr j ∈ S → a i j ≤ x (.inl i) + x (.inr j)) :
+    (game a).worth S ≤ ∑ k ∈ S, x k := by
+  obtain ⟨M, hM, hMa⟩ := (isGreatest_worth a S).1
+  exact hMa.symm.trans_le
+    (earnings_le_sum hx hM fun e he => h _ _ (hM.2 e he).1 (hM.2 e he).2)
+
 variable [Fintype P] [Fintype Q]
 
 /-- Pairs that form with certain probabilities do not earn more than the best matching. -/

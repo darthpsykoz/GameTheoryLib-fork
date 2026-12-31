@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Coalitional.Assignment
+public import GameTheoryLib.Coalitional.AssignmentEntrants
 public import GameTheoryLib.Coalitional.AssignmentPrices
 public import GameTheoryLib.Coalitional.Balanced
 public import GameTheoryLib.Coalitional.BalancedCover

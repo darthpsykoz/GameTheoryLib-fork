@@ -52,7 +52,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_affine
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_eq
 
--- Phase 1 · Zero-sum games (1A–1C)
+-- Phase 1 · Zero-sum games (1A–1C, 1G)
 #print axioms GameTheoryLib.ZeroSumGame.IsSaddlePoint.interchange
 #print axioms GameTheoryLib.ZeroSumGame.lowerValue_eq_upperValue_iff
 #print axioms GameTheoryLib.ZeroSumGame.minimizes_expectedCost_iff
@@ -60,6 +60,9 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePointOn
 #print axioms GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint
 #print axioms GameTheoryLib.ZeroSumGame.mixed_minimax
+#print axioms GameTheoryLib.ZeroSumGame.isSaddlePoint_measureExtension_iff
+#print axioms GameTheoryLib.Timeliness.isSaddlePoint_hiddenGame
+#print axioms GameTheoryLib.Timeliness.isSaddlePoint_visibleGame
 
 -- Phase 2 · Static non-zero-sum games (2A–2O)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
@@ -968,6 +971,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.not_isExactPotentialGame
 #print axioms GameTheoryLib.Examples.PotentialClasses.dilemma_not_isExactPotentialGame
 #print axioms GameTheoryLib.Examples.PotentialClasses.indifference_not_isOrdinalPotentialGame
+#print axioms GameTheoryLib.Examples.NightRound.best_round
 #print axioms GameTheoryLib.Examples.NoBestReply.no_best_response_cycle
 #print axioms GameTheoryLib.Examples.NoBestReply.not_isBestResponsePotential
 #print axioms GameTheoryLib.Examples.PseudoPotentialCycle.exists_infinite_best_response_path

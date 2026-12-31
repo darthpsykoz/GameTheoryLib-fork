@@ -13,7 +13,7 @@ proved results.
 | Milestone / Phase | Subphases | Main question | Target pillar(s) |
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
-| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
+| [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2O | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3N | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
@@ -162,6 +162,26 @@ a saddle exists exactly when $\gamma^2\ge1$ (`exists_saddle_iff`), and for $\gam
 the origin is a saddle exactly when $\gamma\ge1$ (`zero_saddle_iff`).
 
 **Plan & Read.** [Implementation plan](plans/1C.md). `[BO99]` Theorem 2.4, §4.3 Theorem 4.6 (historical: `[Sio58]` Theorem 3.4).
+
+### 1G Random actions and the timing of inspections
+
+- [x] **Check random actions in infinite games.** For a bounded measurable cost, two probability measures are a
+  [saddle point](GameTheoryLib/NormalForm/ZeroSum/MeasureExtension.lean) with the value $v$ if and only if the first one
+  costs at most $v$ and the second one brings at least $v$ against each fixed action of the other player
+  (`isSaddlePoint_measureExtension_iff`).
+- [x] **Find a violation as fast as possible.** An inspectee breaks the rules at some time in $[0,1]$. The
+  [next inspection](GameTheoryLib/NormalForm/ZeroSum/Timeliness.lean) finds the violation, and the last inspection is at
+  time $1$.
+  - With one more inspection that the inspectee does not see, the value is $1/e$ (`isSaddlePoint_hiddenGame`). Both optimal
+    distributions are explicit (`inspection_Iic`, `violation_Iic`). There is no solution without random choices
+    (`not_isSaddlePoint_hiddenGame`).
+  - With $m$ visible inspections, the value is $1/m$, and equal distances are optimal (`isSaddlePoint_visibleGame`).
+
+**Example.** A guard makes [one round](GameTheoryLib/Examples/NormalForm/NightRound.lean) in a night of eight hours. If the
+thief sees the guard, then a theft is noticed after four hours. A uniformly random time is not better. With the best
+random time, it takes less than three hours on average.
+
+**Plan & Read.** [Implementation plan](plans/1G.md). `[ASZ02]` §4.2. Historical: `[Dia82]`.
 
 ---
 

@@ -1,17 +1,20 @@
 module
 
 public import GameTheoryLib.NormalForm.ZeroSum.MatrixValue
+public import GameTheoryLib.NormalForm.ZeroSum.MeasureExtension
 public import GameTheoryLib.NormalForm.ZeroSum.Minimax
 public import GameTheoryLib.NormalForm.ZeroSum.MixedStrategy
 public import GameTheoryLib.NormalForm.ZeroSum.Quadratic
 public import GameTheoryLib.NormalForm.ZeroSum.SaddlePoint
 public import GameTheoryLib.NormalForm.ZeroSum.Stackelberg
 public import GameTheoryLib.NormalForm.ZeroSum.StateQuadratic
+public import GameTheoryLib.NormalForm.ZeroSum.Timeliness
 
 /-!
 # Zero-sum normal-form games
 
 Pure saddle points and security values, mixed extensions and support optimality,
 Sion and von Neumann minimax theorems, matrix values as ratios of determinants,
-minimizing-leader Stackelberg values, and convex–concave quadratic games.
+minimizing-leader Stackelberg values, convex–concave quadratic games, random actions in infinite
+games, and the time until a violation is found.
 -/

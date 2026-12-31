@@ -132,7 +132,7 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   dynamics, exact / weighted / ordinal / best-response / pseudo-potential and
   congestion games, smoothness and price of anarchy, concave and monotone
   variational inequalities, harmonic games and Hodge decomposition, quadratic
-  saddles, and Sion / von Neumann minimax theorems.
+  saddles, Sion / von Neumann minimax theorems, and the timing of inspections.
 - **[Dynamic](GameTheoryLib/Dynamic.lean)** (including
   [LQ](GameTheoryLib/Dynamic/LQ.lean)):
   finite-horizon state-space games, causal observations and policy-lifting

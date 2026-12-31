@@ -727,9 +727,9 @@ average cost of long games.
 
 \begin{theorem}[Rate of independent gradient play]
   \label{thm:gradient-play-rate}
-  \lean{GameTheoryLib.MathlibExtras.simplexProjection, GameTheoryLib.StochasticGame.gradientStep, GameTheoryLib.StochasticGame.gradientPlay, GameTheoryLib.StochasticGame.gradientStep_eq_self_iff, GameTheoryLib.StochasticGame.IsMarkovPotential.mul_sqDist_gradientStep_le, GameTheoryLib.StochasticGame.IsMarkovPotential.exists_isApproxNashPolicy_gradientPlay, GameTheoryLib.StochasticGame.IsMarkovPotential.exists_isApproxNashPolicy_gradientPlay_of_le}
+  \lean{GameTheoryLib.StochasticGame.gradientStep, GameTheoryLib.StochasticGame.gradientPlay, GameTheoryLib.StochasticGame.gradientStep_eq_self_iff, GameTheoryLib.StochasticGame.IsMarkovPotential.mul_sqDist_gradientStep_le, GameTheoryLib.StochasticGame.IsMarkovPotential.exists_isApproxNashPolicy_gradientPlay, GameTheoryLib.StochasticGame.IsMarkovPotential.exists_isApproxNashPolicy_gradientPlay_of_le}
   \leanok
-  \uses{def:policy-gradient, def:markov-potential}
+  \uses{def:policy-gradient, def:markov-potential, lem:simplex-projection}
   In each round every player adds $1/L$ times their policy gradient to their policy and projects
   onto the mixed actions in each state. Let $\Phi_\mu$ increase by at most $C$ between any two
   policies, and let $D$ be a mismatch bound. If

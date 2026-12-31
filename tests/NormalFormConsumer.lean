@@ -1,6 +1,7 @@
 import GameTheoryLib.NormalForm
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Connected.PathConnected
 
 open GameTheoryLib GameTheoryLib.MathlibExtras
 
@@ -733,3 +734,22 @@ example : ∃ P : G.Profile → Convexity.StdSimplex ℝ G.Profile, IsRandomWalk
   exists_isRandomWalkAlong _
 
 end WeaklyAcyclic
+
+section EquilibriumManifold
+
+open Convexity Filter StrategicGame Topology
+
+variable {N : Type*} [Fintype N] [DecidableEq N] {A : N → Type*} [∀ i, Finite (A i)]
+
+-- For fixed payoffs, a limit of equilibria is an equilibrium.
+example {u : (∀ i, A i) → N → ℝ} {σ : ℕ → ∀ i, MixedStrategy (A i)} {σ' : ∀ i, MixedStrategy (A i)}
+    (h : ∀ k, (ofPayoffFun u).mixedExtension.IsNashEquilibrium (σ k))
+    (hσ : Tendsto σ atTop (𝓝 σ')) : (ofPayoffFun u).mixedExtension.IsNashEquilibrium σ' :=
+  isNashEquilibrium_of_tendsto tendsto_const_nhds hσ (.of_forall h)
+
+-- A continuous path of equilibria connects the equilibria of two games.
+example [∀ i, Nonempty (A i)] (x y : equilibriumManifold A) : Joined x y :=
+  have := contractibleSpace_equilibriumManifold (A := A)
+  PathConnectedSpace.joined x y
+
+end EquilibriumManifold

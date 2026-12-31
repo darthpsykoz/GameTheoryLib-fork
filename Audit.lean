@@ -64,7 +64,7 @@ run_cmd do
 #print axioms GameTheoryLib.Timeliness.isSaddlePoint_hiddenGame
 #print axioms GameTheoryLib.Timeliness.isSaddlePoint_visibleGame
 
--- Phase 2 · Static non-zero-sum games (2A–2O)
+-- Phase 2 · Static non-zero-sum games (2A–2P)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -180,6 +180,12 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.IsBestResponsePotential.isWeaklyAcyclicUnderBestReplies
 #print axioms GameTheoryLib.StrategicGame.isWeaklyAcyclic_iff_ae_eventually
 #print axioms GameTheoryLib.StrategicGame.isWeaklyAcyclicUnderBestReplies_iff_ae_eventually
+#print axioms GameTheoryLib.StrategicGame.isClosed_equilibriumManifold
+#print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_of_tendsto
+#print axioms GameTheoryLib.StrategicGame.upperHemicontinuous_isNashEquilibrium
+#print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_mixedExtension_iff_simplexProjection
+#print axioms GameTheoryLib.StrategicGame.nonempty_equilibriumManifold_homeomorph
+#print axioms GameTheoryLib.StrategicGame.contractibleSpace_equilibriumManifold
 #print axioms GameTheoryLib.StrategicGame.isBestResponse_mixedExtension_iff
 #print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_mixedExtension_iff
 #print axioms GameTheoryLib.MathlibExtras.isPenrose_pinv
@@ -1009,6 +1015,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoMistakes.not_isPerfectEquilibrium
 #print axioms GameTheoryLib.Examples.SecondBest.isWeaklyAcyclic
 #print axioms GameTheoryLib.Examples.SecondBest.ae_forall_not_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.TippingPoint.isNashEquilibrium_iff_of_pos
+#print axioms GameTheoryLib.Examples.TippingPoint.not_lowerHemicontinuousAt
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.isWeightedPotential
 #print axioms GameTheoryLib.Examples.WeightedPrisonersDilemma.not_isExactPotentialGame
 #print axioms GameTheoryLib.Examples.PotentialClasses.dilemma_not_isExactPotentialGame

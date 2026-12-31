@@ -9,6 +9,7 @@ public import GameTheoryLib.NormalForm.Correlated
 public import GameTheoryLib.NormalForm.Decomposition
 public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.EliminationOrder
+public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
 public import GameTheoryLib.NormalForm.Improvement
 public import GameTheoryLib.NormalForm.MixedStrategy

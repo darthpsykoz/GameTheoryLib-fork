@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2O | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2P | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3N | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -753,6 +753,22 @@ equilibrium. The game is weakly acyclic, but players who switch to best replies 
 contradicts a theorem in the textbook.
 
 **Plan & Read.** [Implementation plan](plans/2O.md). `[LT11]` §5.2.2 with the [errata](plans/LT11-errata.md).
+
+### 2P How equilibria depend on the payoffs
+
+- [x] **Take limits.** A limit of mixed Nash equilibria is an equilibrium of the
+  [limit game](GameTheoryLib/NormalForm/EquilibriumManifold.lean) (`StrategicGame.isNashEquilibrium_of_tendsto`). If the
+  payoffs change a little, then each equilibrium of the new game is close to one of the old game
+  (`upperHemicontinuous_isNashEquilibrium`).
+- [x] **The theorem of Kohlberg and Mertens.** For finite action sets, consider all pairs of a payoff function and
+  one of its equilibria. This set is homeomorphic to the space of all payoff functions
+  (`nonempty_equilibriumManifold_homeomorph`). In particular, a path of games and equilibria connects any two equilibria of any two
+  games (`contractibleSpace_equilibriumManifold`).
+
+**Example.** Two players receive $t$ if both [take part in a project](GameTheoryLib/Examples/NormalForm/TippingPoint.lean). For $t = 0$,
+every profile is an equilibrium. For each $t > 0$, only two of them are left.
+
+**Plan & Read.** [Implementation plan](plans/2P.md). `[MSZ20]` §5.10 and Exercise 5.86 (historical: `[KM86]`).
 
 ---
 

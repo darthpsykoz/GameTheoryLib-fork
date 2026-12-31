@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.NormalForm.ZeroSum.AnalyticCost
 public import GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed
 public import GameTheoryLib.NormalForm.ZeroSum.FewActions
 public import GameTheoryLib.NormalForm.ZeroSum.MatrixValue

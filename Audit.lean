@@ -43,6 +43,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.not_exists_forall_le_iff
 #print axioms GameTheoryLib.MathlibExtras.forall_le_iff_exists_sum_smul_eq
 #print axioms GameTheoryLib.MathlibExtras.exists_dotProduct_eq_dotProduct
+#print axioms GameTheoryLib.MathlibExtras.analyticOnNhd_setIntegral_comp_sub
 #print axioms GameTheoryLib.MathlibExtras.forall_mulVec_eq_zero_iff_exists_pos
 #print axioms GameTheoryLib.MathlibExtras.exists_fin_of_isPreconnected
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_slater
@@ -53,7 +54,7 @@ run_cmd do
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_affine
 #print axioms GameTheoryLib.MathlibExtras.exists_multipliers_of_isLocalMinOn_eq
 
--- Phase 1 · Zero-sum games (1A–1C, 1G–1K)
+-- Phase 1 · Zero-sum games (1A–1C, 1G–1L)
 #print axioms GameTheoryLib.ZeroSumGame.IsSaddlePoint.interchange
 #print axioms GameTheoryLib.ZeroSumGame.lowerValue_eq_upperValue_iff
 #print axioms GameTheoryLib.ZeroSumGame.minimizes_expectedCost_iff
@@ -64,6 +65,9 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.isSaddlePoint_measureExtension_iff
 #print axioms GameTheoryLib.Timeliness.isSaddlePoint_hiddenGame
 #print axioms GameTheoryLib.Timeliness.isSaddlePoint_visibleGame
+#print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension_of_continuous
+#print axioms GameTheoryLib.ZeroSumGame.exists_finset_of_isSaddlePoint_difference
+#print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_difference
 #print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.card_eq
 #print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.column_unique
 #print axioms GameTheoryLib.MatrixGame.IsCompletelyMixed.row_unique
@@ -1218,6 +1222,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ChannelHopping.isOptimalColumn_iff
 #print axioms GameTheoryLib.Examples.ChannelHopping.finrank_span
 #print axioms GameTheoryLib.Examples.OneAntenna.exists_place
+#print axioms GameTheoryLib.Examples.SensorAndIntruder.exists_finset
+#print axioms GameTheoryLib.Examples.SensorAndIntruder.isSaddlePoint_short
+#print axioms GameTheoryLib.Examples.SensorAndIntruder.exists_isSaddlePoint_short
 #print axioms GameTheoryLib.Examples.AntennaArray.average_jammer
 #print axioms GameTheoryLib.Examples.AntennaArray.average_receiver
 #print axioms GameTheoryLib.Examples.AntennaArray.exists_directions

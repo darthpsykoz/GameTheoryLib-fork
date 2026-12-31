@@ -62,6 +62,7 @@ GameTheoryLib/
 ├── MathlibExtras/                      general math with ZERO game semantics (staged for Mathlib; sorted)
 │   ├── AbelAverage.lean                  long averages & discounted averages
 │   ├── AbsorbingChain.lean               random walks that end in a sink
+│   ├── AnalyticIntegral.lean             averages of translations of an analytic function
 │   ├── AverageTracking.lean              sequences in which each object has a given frequency
 │   ├── Berge.lean                        Berge's maximum theorem
 │   ├── Brouwer.lean                      Brouwer's fixed-point theorem
@@ -188,6 +189,7 @@ GameTheoryLib/
 │   │   ├── MeasureExtension.lean           probability measures on infinite sets of actions
 │   │   ├── Minimax.lean                    Sion continuous minimax & von Neumann finite minimax
 │   │   ├── MatrixValue.lean                the value of a matrix game as a ratio of determinants
+│   │   ├── AnalyticCost.lean               costs that depend on the distance (Phase 1L)
 │   │   ├── CompletelyMixed.lean            games in which all actions are needed (Phase 1H)
 │   │   ├── FewActions.lean                 convex costs & few random actions (Phase 1I)
 │   │   ├── OptimalDimension.lean           how many optimal mixtures there are (Phase 1K)
@@ -688,6 +690,7 @@ Active module flow:
   NormalForm/ZeroSum/Minimax ──► NormalForm/ZeroSum/MatrixValue ──► Repeated/Stochastic/Determinant
   NormalForm/ZeroSum/MatrixValue ──► NormalForm/ZeroSum/CompletelyMixed
   MathlibExtras/LinearProgramming + NormalForm/ZeroSum/CompletelyMixed ──► NormalForm/ZeroSum/OptimalDimension
+  MathlibExtras/AnalyticIntegral + NormalForm/ContinuousGames + NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/AnalyticCost
   NormalForm/ZeroSum/Minimax ──► NormalForm/ZeroSum/FewActions
   MathlibExtras/{ConcaveEnvelope, ConnectedHull} + NormalForm/ZeroSum/{FewActions, MeasureExtension} ──► NormalForm/ZeroSum/Separable
   MathlibExtras/PolynomialBranch + Repeated/Stochastic/{Determinant, Shapley} ──► Repeated/Stochastic/Asymptotic

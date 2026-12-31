@@ -282,7 +282,8 @@ private theorem visitSum_update_aux (b : I.BehavioralProfile) (β : I.Behavioral
       linear_combination hnext
     · linear_combination hnext
 
-private theorem Experience.of_append {t : GameTree I} {p e e' : List (I.Move i)}
+/-- A longer record at the start is kept at each node. -/
+theorem Experience.of_append {t : GameTree I} {p e e' : List (I.Move i)}
     (he : t.Experience i h e e') : t.Experience i h (p ++ e) (p ++ e') := by
   induction t generalizing e with
   | terminal u => exact he

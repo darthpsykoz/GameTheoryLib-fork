@@ -525,3 +525,15 @@ example {A : Type} {u : (Fin 3 → A) → Fin 3 → ℝ} {a : Fin 3 → A}
   ⟨fun _ _ _ _ => rfl, fun i p q _ hp _ => h i p q (hp i le_rfl)⟩
 
 end MovesInOrder
+
+section SubgameBeliefs
+
+-- In a sequential equilibrium, nobody can gain in a subgame with a pure plan either.
+example {N : Type} [DecidableEq N] {G : ExtensiveGame N} {b : G.BehavioralProfile}
+    {μ : G.BeliefSystem} (h : ExtensiveGame.IsSequentialEquilibrium b μ)
+    (hrecall : ∀ i, G.PerfectRecall i) (hchance : G.tree.HasFullChance) {r : GameTree G.info}
+    (p : GameTree.Path G.tree r) (hp : p.IsSubgame) (i : N) (d : G.info.Strategy i) :
+    r.behavioralPayoff (Function.update b i (G.info.toBehavioral d)) i ≤ r.behavioralPayoff b i :=
+  h.isBehavioralSubgamePerfect hrecall hchance p hp i _
+
+end SubgameBeliefs

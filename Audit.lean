@@ -1053,6 +1053,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PowerControl.order_helps
 #print axioms GameTheoryLib.Examples.PowerControl.two_users
 
+-- Phase 6 · Sequential equilibria in subgames (6K)
+#print axioms GameTheoryLib.GameTree.Path.IsSubgame.exists_visitSum_eq
+#print axioms GameTheoryLib.GameTree.PerfectRecall.subtree
+#print axioms GameTheoryLib.ExtensiveGame.IsConsistent.visitSum_update_subgame
+#print axioms GameTheoryLib.ExtensiveGame.IsSequentialEquilibrium.isBehavioralSubgamePerfect
+#print axioms GameTheoryLib.ExtensiveGame.isBehavioralSubgamePerfect_of_isPerfectEquilibrium
+#print axioms GameTheoryLib.ExtensiveGame.exists_isBehavioralSubgamePerfect
+
 -- Phase 7 · Mean field games (7A–7G)
 #print axioms GameTheoryLib.MeanFieldGame.mem_feasibleFlows_iff
 #print axioms GameTheoryLib.MeanFieldGame.IsDecoupled.mem_flowSet_iff

@@ -22,6 +22,7 @@ public import GameTheoryLib.MathlibExtras.DiscountedStream
 public import GameTheoryLib.MathlibExtras.DiscountedSum
 public import GameTheoryLib.MathlibExtras.DiscountedTrajectory
 public import GameTheoryLib.MathlibExtras.Dissipation
+public import GameTheoryLib.MathlibExtras.DivisibleMeasure
 public import GameTheoryLib.MathlibExtras.DriftBound
 public import GameTheoryLib.MathlibExtras.EmpiricalLaw
 public import GameTheoryLib.MathlibExtras.Entropy
@@ -59,6 +60,7 @@ public import GameTheoryLib.MathlibExtras.MonotoneVI
 public import GameTheoryLib.MathlibExtras.MultiAffine
 public import GameTheoryLib.MathlibExtras.NegEntropy
 public import GameTheoryLib.MathlibExtras.OrthantDrift
+public import GameTheoryLib.MathlibExtras.OrthantSeparation
 public import GameTheoryLib.MathlibExtras.PiL2
 public import GameTheoryLib.MathlibExtras.PolynomialBranch
 public import GameTheoryLib.MathlibExtras.ProbabilityMeasureFixedPoint

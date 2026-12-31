@@ -13,6 +13,7 @@ public import GameTheoryLib.Coalitional.BargainingSet
 public import GameTheoryLib.Coalitional.CoalitionStructure
 public import GameTheoryLib.Coalitional.CoinFlipping
 public import GameTheoryLib.Coalitional.Committees
+public import GameTheoryLib.Coalitional.ContinuumEconomy
 public import GameTheoryLib.Coalitional.Convex
 public import GameTheoryLib.Coalitional.Core
 public import GameTheoryLib.Coalitional.CoreAxioms

@@ -115,6 +115,24 @@ example (x : Fin 3 → ℝ) : x ∉ Majority.game.core := by
 
 end Majority
 
+section ManyTraders
+
+open GameTheoryLib.Examples.ManyTraders MeasureTheory
+
+-- If everybody keeps the own goods, then this is not stable.
+example : ¬ economy.IsStableOn traders economy.endowment := by
+  intro h
+  have h₁ : ∀ᵐ _t ∂traders, False := by
+    filter_upwards [(isStableOn_iff.1 h).2] with t ht
+    have h₂ := congrFun ht 0
+    simp only [economy] at h₂
+    split_ifs at h₂ <;> norm_num at h₂
+  rw [Filter.eventually_false_iff_eq_bot, ae_eq_bot] at h₁
+  have h₃ := congrArg (fun ν : Measure ℝ => ν Set.univ) h₁
+  simp [traders] at h₃
+
+end ManyTraders
+
 section Middleman
 
 open CoalitionalGame

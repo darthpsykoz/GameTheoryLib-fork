@@ -870,6 +870,23 @@ example {N L : Type*} [Fintype N] [Fintype L] [Nonempty N] [Nonempty L] {E : Pre
 
 end PriceGap
 
+section ContinuumEconomy
+
+open MeasureTheory in
+-- Positive prices: a trader who owns nothing gets nothing.
+example {T L : Type*} [MeasurableSpace T] [Fintype L] {μ : Measure T} {E : PreferenceEconomy T L}
+    {p : L → ℝ} {f : T → L → ℝ} (hp : ∀ l, 0 < p l) (h : E.IsCompetitiveOn μ p f) :
+    ∀ᵐ t ∂μ, E.endowment t = 0 → f t = 0 := by
+  filter_upwards [h.2] with t ht h₀
+  have h₁ : p ⬝ᵥ f t ≤ 0 := by simpa [h₀] using ht.1
+  have h₂ : ∀ l ∈ Finset.univ, 0 ≤ p l * f t l := fun l _ => mul_nonneg (hp l).le (h.1.1 t l)
+  ext l
+  have h₃ := (Finset.sum_eq_zero_iff_of_nonneg h₂).1 (h₁.antisymm (Finset.sum_nonneg h₂)) l
+    (Finset.mem_univ l)
+  exact (mul_eq_zero.1 h₃).resolve_left (hp l).ne'
+
+end ContinuumEconomy
+
 section Tribes
 
 open GameTheoryLib.Coalitional

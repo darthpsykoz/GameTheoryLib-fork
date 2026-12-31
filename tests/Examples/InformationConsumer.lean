@@ -204,6 +204,20 @@ example : posteriorMean prior (info 0) event 2 <
 
 end TwoAnnouncements
 
+section UniformAuction
+
+open GameTheoryLib.Examples.UniformAuction SealedBidAuction
+
+-- With equal chances for ties, a buyer with the value 1 bids one half and the seller earns 1 / 3.
+example : (firstPrice equalTieRule).IsEquilibrium (fun _ : Fin 2 => uniform) (Set.Icc 0 1)
+      (firstPriceBid fun _ => uniform) ∧ firstPriceBid (fun _ : Fin 2 => uniform) 0 1 = 1 / 2 ∧
+    (firstPrice equalTieRule).revenue (fun _ : Fin 2 => uniform)
+      (firstPriceBid fun _ => uniform) = 1 / 3 :=
+  ⟨isEquilibrium_firstPrice isHighestBidRule_equalTieRule isValueSpace uniform_Ioo_pos,
+    firstPriceBid_eq 0 (by simp), revenue_firstPrice_eq_third isHighestBidRule_equalTieRule⟩
+
+end UniformAuction
+
 section UnsharedNews
 
 open GameTheoryLib.Examples.UnsharedNews

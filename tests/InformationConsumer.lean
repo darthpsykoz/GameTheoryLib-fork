@@ -330,3 +330,29 @@ example {q : StdSimplex ℝ Y} (hq : ∀ ω, q.weights ω ≠ 0) {σ : G.Profile
     (G.exists_type_eq i τ).imp fun ω h => ⟨h, hq ω⟩
 
 end SubjectiveBeliefs
+
+section Auctions
+
+open MeasureTheory SealedBidAuction Set
+
+variable {N : Type*} [Fintype N] [DecidableEq N] [Nontrivial N] {V : Set ℝ}
+
+-- Two symmetric equilibria of the first-price auction in increasing strategies are equal.
+example {win : (N → ℝ) → N → ℝ} (hwin : IsHighestBidRule win) {μ : Measure ℝ}
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] (h : IsValueSpace (fun _ : N => μ) V)
+    (hpos : ∀ x ∈ V, ∀ y ∈ V, x < y → 0 < μ (Ioo x y)) {b b' : ℝ → ℝ} (hb : StrictMonoOn b V)
+    (hb' : StrictMonoOn b' V) (heq : (firstPrice win).IsEquilibrium (fun _ => μ) V fun _ => b)
+    (heq' : (firstPrice win).IsEquilibrium (fun _ => μ) V fun _ => b') : EqOn b b' V := by
+  obtain ⟨i⟩ := (inferInstance : Nonempty N)
+  exact fun v hv => (heq.eq_firstPriceBid hwin h hpos hb i hv).trans
+    (heq'.eq_firstPriceBid hwin h hpos hb' i hv).symm
+
+-- The rule for ties does not change the revenue of a second-price auction.
+example {win win' : (N → ℝ) → N → ℝ} (hwin : IsHighestBidRule win)
+    (hwin' : IsHighestBidRule win') {μ : N → Measure ℝ} [∀ i, IsProbabilityMeasure (μ i)]
+    [∀ i, NullSingletonClass (μ i)] (h : IsValueSpace μ V)
+    (hint : ∀ i, Integrable (fun v => v) (μ i)) :
+    (secondPrice win).revenue μ (fun _ v => v) = (secondPrice win').revenue μ fun _ v => v :=
+  (revenue_secondPrice hwin h hint).trans (revenue_secondPrice hwin' h hint).symm
+
+end Auctions

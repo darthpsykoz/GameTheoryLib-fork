@@ -150,12 +150,14 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
 - **[Information](GameTheoryLib/Information.lean)** (including
   [Teams](GameTheoryLib/Information/Teams.lean),
   [Experiments](GameTheoryLib/Information/Experiments.lean),
-  [Communication](GameTheoryLib/Information/Communication.lean), and
-  [Bayesian](GameTheoryLib/Information/Bayesian.lean)):
+  [Communication](GameTheoryLib/Information/Communication.lean),
+  [Bayesian](GameTheoryLib/Information/Bayesian.lean), and
+  [Auctions](GameTheoryLib/Information/Auctions.lean)):
   static decentralized teams with Radner optimality, statistical experiments
   with Blackwell garbling comparison for Bayes and minimax risk, and its converse,
   Bayesian persuasion, cheap talk, Bayesian games with their equilibria,
-  existence and relation to correlated equilibria, common knowledge and the agreement theorem,
+  existence and relation to correlated equilibria, auctions and revenue equivalence, common knowledge
+  and the agreement theorem,
   and games from information theory and statistics: compression against nature, investment,
   tests against a strategic violator, and inspection games.
 - **[Repeated](GameTheoryLib/Repeated.lean)** (including

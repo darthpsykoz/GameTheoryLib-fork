@@ -120,6 +120,7 @@ GameTheoryLib/
 │   ├── SimplexSlice.lean                 mass-preserving perturbations & affine dimension
 │   ├── SimplexTopology.lean              neighborhoods in the simplex
 │   ├── SimplexTracking.lean              exact discounted frequencies and uniform tail bounds
+│   ├── SmallIncrements.lean              functions with small increments are constant
 │   ├── SmallSupport.lean                 nonnegative combinations with few terms
 │   ├── SortedValues.lean                 values in decreasing order, compared lexicographically
 │   ├── StandardFunction.lean             monotone scalable maps, unique fixed points & convergence
@@ -249,6 +250,12 @@ GameTheoryLib/
 │
 ├── Information.lean                    (umbrella)
 ├── Information/                        information structures and decentralized decisions
+│   ├── Auctions.lean                   (umbrella)
+│   ├── Auctions/                         sealed bids for one object (Phase 5R)
+│   │   ├── Defs.lean                       auctions, payoffs, equilibria & revenue
+│   │   ├── Rivals.lean                     the highest value of the other buyers
+│   │   ├── RevenueEquivalence.lean         payments & revenue in efficient equilibria
+│   │   └── Symmetric.lean                  equilibria of first-price, second-price & all-pay auctions
 │   ├── Bayesian.lean                   (umbrella)
 │   ├── Bayesian/                         games with incomplete information (Phases 5L, 5Q)
 │   │   ├── Defs.lean                       BayesianGame, Bayesian equilibria & Harsanyi's equivalence
@@ -507,7 +514,7 @@ GameTheoryLib/
     ├── ExtensiveForm.lean              (umbrella)
     ├── ExtensiveForm/                    extensive-form tree benchmarks
     ├── Information.lean                (umbrella)
-    ├── Information/                      team, experiment, Bayesian game & inspection benchmarks
+    ├── Information/                      team, experiment, Bayesian game, auction & inspection benchmarks
     ├── MeanField.lean                  (umbrella)
     ├── MeanField/                        mean field game benchmarks
     ├── Coalitional.lean                (umbrella)
@@ -572,6 +579,9 @@ Active module flow:
   Population/Defs + MeanField/Monotone ──► MeanField/Population
   {MathlibExtras/EmpiricalLaw, NormalForm/Potential/Approximate} + MeanField/Flow ──► MeanField/FinitePopulation
   MathlibExtras/FrankWolfe + MeanField/{Potential, FinitePopulation} ──► MeanField/BestReplyAveraging
+  Information/Auctions/Defs ──► Information/Auctions/Rivals
+  MathlibExtras/{ProductMeasure, SmallIncrements} + Information/Auctions/Rivals ──► Information/Auctions/RevenueEquivalence
+  MathlibExtras/ProductMeasure + Information/Auctions/RevenueEquivalence ──► Information/Auctions/Symmetric
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated

@@ -61,7 +61,8 @@ private def toMarket : Market N L where
   continuousOn_production _ := continuousOn_const
   concaveOn_production _ := concaveOn_const _ (convex_Ici _)
 
-private theorem isCompact_allocations (S : Finset N) : IsCompact (E.allocations S) :=
+/-- The ways to share the goods of a coalition are a compact set. -/
+theorem isCompact_allocations (S : Finset N) : IsCompact (E.allocations S) :=
   E.toMarket.isCompact_allocations S
 
 private theorem continuousOn_utility_apply (S : Finset N) (i : N) :

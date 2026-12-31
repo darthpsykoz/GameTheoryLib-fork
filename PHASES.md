@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AU | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AH | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AI | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3884,6 +3884,20 @@ A rule is neutral if the opposite votes give the opposite answer. In the iterate
   (`Coalitional.exists_influence_iteratedMajority_eq_one`). Here $`2^d=n^{\log 2/\log 3}`$ (`Coalitional.card_voter_rpow`).
 
 **Plan & Read.** [Implementation plan](plans/8AH.md). `[Lin94]` §4.2.
+
+### 8AI Market prices in large economies
+
+In 8O, players exchange goods, and some allocation is stable. In a competitive equilibrium, each good has a price, and each player buys the best bundle for the value of the own goods.
+
+- [x] **[Prices are stable](GameTheoryLib/Coalitional/MarketPrices.lean).** No coalition can do better than a competitive equilibrium (`ExchangeEconomy.IsCompetitive.isStable`).
+- [x] **[Debreu and Scarf](GameTheoryLib/Coalitional/MarketPrices.lean).** Take many copies of each player. An allocation is stable for each number of copies if and only if it is a competitive equilibrium for some prices
+  (`ExchangeEconomy.forall_isStable_iff`). Here each player owns something of each good, and always likes more goods better.
+- [x] **[Equal bundles](GameTheoryLib/Coalitional/EqualTreatment.lean).** If the players also like mixtures better, then copies of the same player get the same bundle in each stable allocation (`ExchangeEconomy.IsStable.eq_of_copies`).
+- [x] **[Market prices exist](GameTheoryLib/Coalitional/EqualTreatment.lean).** Under these conditions, there is a competitive equilibrium (`ExchangeEconomy.exists_isCompetitive`).
+
+**Example.** [Two traders](GameTheoryLib/Examples/Coalitional/EdgeworthBox.lean) can agree on a stable allocation without market prices. With enough traders of both kinds, it is not stable any more.
+
+**Plan & Read.** [Implementation plan](plans/8AI.md). `[Kann92]` §7, `[And92]` §1.
 
 ---
 

@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Examples.Coalitional.CoreAxioms
+public import GameTheoryLib.Examples.Coalitional.EdgeworthBox
 public import GameTheoryLib.Examples.Coalitional.ExpensivePair
 public import GameTheoryLib.Examples.Coalitional.FixedShares
 public import GameTheoryLib.Examples.Coalitional.Glove

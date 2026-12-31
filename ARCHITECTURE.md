@@ -251,11 +251,13 @@ GameTheoryLib/
 ├── Information.lean                    (umbrella)
 ├── Information/                        information structures and decentralized decisions
 │   ├── Auctions.lean                   (umbrella)
-│   ├── Auctions/                         sealed bids for one object (Phase 5R)
+│   ├── Auctions/                         sealed bids for one object (Phases 5R, 5S)
 │   │   ├── Defs.lean                       auctions, payoffs, equilibria & revenue
 │   │   ├── Rivals.lean                     the highest value of the other buyers
 │   │   ├── RevenueEquivalence.lean         payments & revenue in efficient equilibria
-│   │   └── Symmetric.lean                  equilibria of first-price, second-price & all-pay auctions
+│   │   ├── Winning.lean                    the probability to win if all buyers use one strategy
+│   │   ├── Symmetric.lean                  equilibria of first-price, second-price & all-pay auctions
+│   │   └── RiskAversion.lean               buyers who avoid risk bid more
 │   ├── Bayesian.lean                   (umbrella)
 │   ├── Bayesian/                         games with incomplete information (Phases 5L, 5Q)
 │   │   ├── Defs.lean                       BayesianGame, Bayesian equilibria & Harsanyi's equivalence
@@ -581,7 +583,9 @@ Active module flow:
   MathlibExtras/FrankWolfe + MeanField/{Potential, FinitePopulation} ──► MeanField/BestReplyAveraging
   Information/Auctions/Defs ──► Information/Auctions/Rivals
   MathlibExtras/{ProductMeasure, SmallIncrements} + Information/Auctions/Rivals ──► Information/Auctions/RevenueEquivalence
-  MathlibExtras/ProductMeasure + Information/Auctions/RevenueEquivalence ──► Information/Auctions/Symmetric
+  MathlibExtras/ProductMeasure + Information/Auctions/Rivals ──► Information/Auctions/Winning
+  Information/Auctions/{RevenueEquivalence, Winning} ──► Information/Auctions/Symmetric
+  MathlibExtras/SmallIncrements + Information/Auctions/Symmetric ──► Information/Auctions/RiskAversion
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated

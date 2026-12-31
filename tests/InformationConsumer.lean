@@ -355,4 +355,16 @@ example {win win' : (N → ℝ) → N → ℝ} (hwin : IsHighestBidRule win)
     (secondPrice win).revenue μ (fun _ v => v) = (secondPrice win').revenue μ fun _ v => v :=
   (revenue_secondPrice hwin h hint).trans (revenue_secondPrice hwin' h hint).symm
 
+-- For buyers who only look at the mean, the power formula with `c = 1` gives the first-price bid.
+example {win : (N → ℝ) → N → ℝ} (hwin : IsHighestBidRule win) {μ : Measure ℝ}
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] (h : IsValueSpace (fun _ : N => μ) V)
+    (hpos : ∀ x ∈ V, ∀ y ∈ V, x < y → 0 < μ (Ioo x y)) (i : N) {v : ℝ} (hv : v ∈ V) :
+    powerBid 1 (fun _ => μ) i v = firstPriceBid (fun _ => μ) i v := by
+  have heq := isUtilityEquilibrium_powerBid (U := fun x => x) hwin one_pos h hpos
+    (fun x _ => (Real.rpow_one x).symm) fun x hx => hx.le
+  have hβ : (powerBid 1 fun _ : N => μ) = fun _ => powerBid 1 (fun _ => μ) i :=
+    funext₂ fun j v => by simp only [powerBid, rivalLaw_const_eq μ j i]
+  rw [isUtilityEquilibrium_ownBid_id, hβ] at heq
+  exact heq.eq_firstPriceBid hwin h hpos (strictMonoOn_powerBid one_pos h hpos i) i hv
+
 end Auctions

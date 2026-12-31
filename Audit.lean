@@ -611,6 +611,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.UniformAuction.revenue_firstPrice_eq_third
 #print axioms GameTheoryLib.Examples.UniformAuction.revenue_eq_third
 
+-- Phase 5S · Buyers who avoid risk
+#print axioms GameTheoryLib.SealedBidAuction.isUtilityEquilibrium_secondPrice
+#print axioms GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.bid_le
+#print axioms GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.firstPriceBid_le_bid
+#print axioms GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.firstPriceBid_lt_bid
+#print axioms GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.bid_le_firstPriceBid
+#print axioms GameTheoryLib.SealedBidAuction.IsUtilityEquilibrium.revenue_secondPrice_lt
+#print axioms GameTheoryLib.SealedBidAuction.isUtilityEquilibrium_powerBid
+#print axioms GameTheoryLib.Examples.CautiousBidders.isUtilityEquilibrium
+#print axioms GameTheoryLib.Examples.CautiousBidders.revenue_eq
+#print axioms GameTheoryLib.Examples.CautiousBidders.revenue_secondPrice_lt_iff
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

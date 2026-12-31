@@ -1343,4 +1343,8 @@ example {f : ℝ → ℝ} (h : ∀ x y, x ≤ y → |f y - f x| ≤ (y - x) ^ 2)
   eq_of_abs_sub_le_sub_mul_sub (F := id) hab fun x _ y _ hxy => by
     simpa [sq] using h x y hxy
 
+-- If every increase is at most the square of the step, then the function does not increase.
+example {f : ℝ → ℝ} (h : ∀ x y, x ≤ y → f y - f x ≤ (y - x) ^ 2) : Antitone f := fun a b hab =>
+  le_of_sub_le_sub_mul_sub (F := id) hab fun x _ y _ hxy => by simpa [sq] using h x y hxy
+
 end SmallIncrements

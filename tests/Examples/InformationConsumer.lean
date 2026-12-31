@@ -64,6 +64,19 @@ example : ((sensor ⟨0, by norm_num⟩).postprocess (sensor ⟨1 / 2, by norm_n
 
 end BinarySensor
 
+section CautiousBidders
+
+open GameTheoryLib.Examples.CautiousBidders GameTheoryLib.Examples.UniformAuction SealedBidAuction
+
+-- With the square root as utility, the value 1 bids two thirds, and the seller earns 4 / 9.
+example : powerBid (1 / 2) (fun _ : Fin 2 => uniform) 0 1 = 2 / 3 ∧
+    (firstPrice equalTieRule).revenue (fun _ : Fin 2 => uniform)
+      (powerBid (1 / 2) fun _ => uniform) = 4 / 9 := by
+  rw [powerBid_eq (by norm_num) 0 (by simp), revenue_eq isHighestBidRule_equalTieRule (by norm_num)]
+  norm_num
+
+end CautiousBidders
+
 section DoubleOrNothing
 
 open GameTheoryLib.Examples.DoubleOrNothing

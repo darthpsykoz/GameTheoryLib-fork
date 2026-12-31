@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Q | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5R | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5S | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8T | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1258,7 +1258,7 @@ but $(1,1)$ achieves $0$.
 Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phase 5R in
+Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R and 5S in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
@@ -1732,6 +1732,24 @@ half the value. The seller earns $1/3$ in all three auctions.
 
 **Plan and reading.** [Implementation plan](plans/5R.md) · [Consumer tests](tests/InformationConsumer.lean) ·
 `[MSZ20]` §12.5. For mechanisms and optimal auctions, see [EconCSLib](https://github.com/gametheoryinlean/EconCSLib).
+
+### 5S Buyers who avoid risk
+
+A [utility function](GameTheoryLib/Information/Auctions/RiskAversion.lean) $U$ gives the value of money to the buyers. If $U$ is concave, then they avoid
+risk.
+
+- [x] **Second price.** All buyers still bid their values (`isUtilityEquilibrium_secondPrice`).
+- [x] **First price.** In an increasing equilibrium that all buyers share, a strictly concave $U$ leads to higher bids
+  (`IsUtilityEquilibrium.firstPriceBid_lt_bid`), and a convex $U$ does not (`IsUtilityEquilibrium.bid_le_firstPriceBid`).
+- [x] **Revenue.** If the buyers avoid risk, then the seller earns more with first prices than with second prices
+  (`IsUtilityEquilibrium.revenue_secondPrice_lt`). So revenue equivalence fails.
+- [x] **Power functions.** For $U(x) = x^c$, a formula gives an equilibrium (`isUtilityEquilibrium_powerBid`).
+
+**Example.** Two buyers have [uniform values](GameTheoryLib/Examples/Information/CautiousBidders.lean) and the utility $x^c$. They bid $v / (1 + c)$. The seller
+earns more than with second prices if and only if $c < 1$.
+
+**Plan and reading.** [Implementation plan](plans/5S.md) · [Consumer tests](tests/InformationConsumer.lean) ·
+`[MSZ20]` §12.7 and Exercises 12.25–12.27.
 
 ## 6 Extensive-form games
 

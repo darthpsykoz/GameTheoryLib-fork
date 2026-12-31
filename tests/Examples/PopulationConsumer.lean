@@ -408,3 +408,13 @@ example {x : ℝ → StdSimplex ℝ (Fin 3)}
     TwoRounds.isEliminated_compl 1 (by simp)
 
 end TwoRounds
+
+section NoCommonBarrier
+
+-- Evolutionary stability is weaker than a uniform invasion barrier.
+example : ∃ G : FieldGame (ℝ × ℝ), ∃ p, G.IsEvolutionarilyStable p ∧
+    ¬ G.HasUniformInvasionBarrier p :=
+  ⟨_, _, NoCommonBarrier.isEvolutionarilyStable_field,
+    NoCommonBarrier.not_hasUniformInvasionBarrier⟩
+
+end NoCommonBarrier

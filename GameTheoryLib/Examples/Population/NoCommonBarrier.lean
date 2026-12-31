@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Population.CommonBarrier
 public import GameTheoryLib.Population.Stability
 
 import GameTheoryLib.MathlibExtras.SimplexTopology
@@ -21,6 +22,11 @@ positive. So the state is not evolutionarily stable.
 This cannot happen in random matching with finitely many actions, where payoffs are linear in the
 state. There, both notions of stability agree
 (`PopulationGame.isEvolutionarilyStable_matching_iff`).
+
+The second part of the file has the same payoffs in a field game. A strategy is a pair of numbers,
+the probabilities of the actions `1` and `2`. This is a counterexample to the first part of Result 7
+of Hammerstein & Selten, *Game Theory and Evolutionary Biology*, Handbook of Game Theory 2 (1994),
+ch. 28.
 -/
 
 namespace GameTheoryLib.Examples.NoCommonBarrier
@@ -132,6 +138,85 @@ theorem not_isEvolutionarilyStable_state : ¬ game.IsEvolutionarilyStable state 
     · change |y.weights 2 - state.weights 2| < δ
       rw [y₂, state_weights.2, sub_zero, abs_of_nonneg (by positivity)]
       linarith
+
+/-! ## The same payoffs in a field game -/
+
+/-- The probabilities of the actions `1` and `2`. -/
+def strategies : Set (ℝ × ℝ) := {r | 0 ≤ r.1 ∧ 0 ≤ r.2 ∧ r.1 + r.2 ≤ 1}
+
+/-- The payoff of the strategy `r` if the average strategy is `x`. It is linear in `r` and a
+polynomial in `x`. -/
+def shortPayoff (r x : ℝ × ℝ) : ℝ := r.1 * (-4 * x.1 ^ 3) + r.2 * (5 * x.1 ^ 2 - x.2)
+
+/-- The strategies are the mixtures of three pure strategies. -/
+theorem strategies_eq : strategies = convexHull ℝ {(0, 0), (1, 0), (0, 1)} := by
+  refine Subset.antisymm (fun r hr => ?_) (convexHull_min ?_ ?_)
+  · obtain ⟨h₁, h₂, h₃⟩ := hr
+    have hsub := subset_convexHull ℝ ({(0, 0), (1, 0), (0, 1)} : Set (ℝ × ℝ))
+    have h := (convex_convexHull ℝ ({(0, 0), (1, 0), (0, 1)} : Set (ℝ × ℝ))).sum_mem
+      (t := Finset.univ) (w := ![1 - r.1 - r.2, r.1, r.2]) (z := ![(0, 0), (1, 0), (0, 1)])
+      (fun i _ => by fin_cases i <;> simp <;> linarith)
+      (by simp only [Fin.sum_univ_three, Matrix.cons_val]; ring)
+      (fun i _ => by fin_cases i <;> exact hsub (by simp))
+    simpa [Fin.sum_univ_three] using h
+  · rintro r (rfl | rfl | rfl) <;> norm_num [strategies]
+  · intro r hr q hq a b ha hb hab
+    obtain ⟨h₁, h₂, h₃⟩ := hr
+    obtain ⟨h₄, h₅, h₆⟩ := hq
+    refine ⟨?_, ?_, ?_⟩
+    · exact add_nonneg (mul_nonneg ha h₁) (mul_nonneg hb h₄)
+    · exact add_nonneg (mul_nonneg ha h₂) (mul_nonneg hb h₅)
+    · change a * r.1 + b * q.1 + (a * r.2 + b * q.2) ≤ 1
+      nlinarith
+
+private theorem payoff_field (r q : ℝ × ℝ) (ε : ℝ) :
+    (FieldGame.ofShort strategies shortPayoff).payoff r 0 q ε =
+      r.1 * (-4 * (ε * q.1) ^ 3) + r.2 * (5 * (ε * q.1) ^ 2 - ε * q.2) := by
+  simp [FieldGame.ofShort, shortPayoff]
+
+/-- The action `0` is evolutionarily stable. -/
+theorem isEvolutionarilyStable_field :
+    (FieldGame.ofShort strategies shortPayoff).IsEvolutionarilyStable 0 := by
+  refine ⟨⟨le_rfl, le_rfl, by norm_num⟩, fun q _ => by simp [payoff_field], fun q hq hq₀ _ => ?_⟩
+  obtain ⟨h₁, h₂, h₃⟩ := hq
+  have key (ε : ℝ) : (FieldGame.ofShort strategies shortPayoff).payoff q 0 q ε =
+      -(ε * (4 * ε ^ 2 * q.1 ^ 4 + q.2 * (q.2 - 5 * ε * q.1 ^ 2))) := by
+    rw [payoff_field]
+    ring
+  have hzero (ε : ℝ) : (FieldGame.ofShort strategies shortPayoff).payoff 0 0 q ε = 0 := by
+    simp [payoff_field]
+  simp only [key, hzero, neg_lt_zero]
+  rcases h₂.eq_or_lt with h | h
+  · have h₄ : q.1 ≠ 0 := fun h₄ => hq₀ (Prod.ext h₄ h.symm)
+    refine ⟨1, one_pos, fun ε hε => ?_⟩
+    have := hε.1
+    rw [← h, zero_mul, add_zero]
+    positivity
+  · refine ⟨q.2 / 5, by positivity, fun ε hε => mul_pos hε.1 ?_⟩
+    have h₄ : q.1 ^ 2 ≤ 1 := pow_le_one₀ h₁ (by linarith)
+    have h₅ : 5 * ε * q.1 ^ 2 ≤ 5 * ε := mul_le_of_le_one_right (by linarith [hε.1]) h₄
+    have h₆ : 0 < q.2 * (q.2 - 5 * ε * q.1 ^ 2) := mul_pos h (by linarith [hε.2])
+    have h₇ : 0 ≤ 4 * ε ^ 2 * q.1 ^ 4 := by positivity
+    linarith
+
+/-- **There is no uniform invasion barrier.** The mutants `(1 / 2, ε / 2)` with the share `ε` earn
+more than the action `0`.
+
+Reference: Hammerstein & Selten, *Game Theory and Evolutionary Biology* (1994), Result 7. The first
+part claims that there is a uniform invasion barrier. -/
+theorem not_hasUniformInvasionBarrier :
+    ¬ (FieldGame.ofShort strategies shortPayoff).HasUniformInvasionBarrier 0 := by
+  rintro ⟨ε₀, hε₀, h⟩
+  let ε : ℝ := min (ε₀ / 2) 1
+  have hε : 0 < ε := lt_min (by positivity) one_pos
+  have hε₁ : ε ≤ 1 := min_le_right _ _
+  have hε₂ : ε < ε₀ := (min_le_left _ _).trans_lt (by linarith)
+  have h₁ := h (1 / 2, ε / 2) ⟨by norm_num, by positivity, by linarith⟩
+    (fun h => by norm_num [Prod.ext_iff] at h) ε ⟨hε, hε₂⟩
+  rw [payoff_field, payoff_field] at h₁
+  have h₂ : 0 < ε ^ 3 := by positivity
+  simp only [Prod.fst_zero, Prod.snd_zero, zero_mul, add_zero] at h₁
+  nlinarith
 
 end
 

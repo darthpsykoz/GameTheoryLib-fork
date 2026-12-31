@@ -588,3 +588,16 @@ example : ∃ δ > 0, ∀ ε > 0, ∀ᶠ θ in 𝓝 (0 : ℝ), ∃ p, |p| < ε �
   exact hpath x hx (by simpa using hx₀) t ht
 
 end ContinuousStability
+
+section CommonBarrier
+
+-- With two actions, let `r` be the probability of the first one, and let `d x` be its advantage in
+-- the state `x`. If `p` is evolutionarily stable, then there is one bound for all mutants.
+example {d : ℝ → ℝ} (hd : Continuous d) {p : ℝ}
+    (h : (FieldGame.ofShort (Set.Icc 0 1) fun r x => r * d x).IsEvolutionarilyStable p) :
+    (FieldGame.ofShort (Set.Icc 0 1) fun r x => r * d x).HasUniformInvasionBarrier p :=
+  h.hasUniformInvasionBarrier_Icc
+    (fun x _ => ((LinearMap.mulRight ℝ (d x)).convexOn (convex_Icc 0 1)))
+    fun _ _ => (continuous_const.mul hd).continuousWithinAt
+
+end CommonBarrier

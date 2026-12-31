@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AR | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AD | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10K | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4579,6 +4579,20 @@ Strategies are numbers. A strategy $p$ is *continuously stable* if small mutatio
   (`MovingTarget.stable_not_reached`). And populations can move to a strategy that is then the worst one (`MovingTarget.reached_not_stable`).
 
 **Plan & Read.** [Implementation plan](plans/9.md#9ac-continuously-stable-strategies). `[HaSe94]` §4.
+
+### 9AD One bound for all mutants
+
+In a field game, let only the average strategy of the population matter, and let the payoff be linear in the own strategy. For an evolutionarily stable strategy, each kind of mutants has a bound on
+its share. Is there one bound for all of them? The source says yes, but this is not always true.
+
+- [x] **[Counterexample](GameTheoryLib/Examples/Population/NoCommonBarrier.lean).** With three pure strategies and polynomial payoffs, an evolutionarily stable strategy can have no uniform invasion barrier
+  (`NoCommonBarrier.not_hasUniformInvasionBarrier`).
+- [x] **[Strict equilibria](GameTheoryLib/Population/CommonBarrier.lean).** With finitely many pure strategies and continuous payoffs, each strict equilibrium has a uniform invasion barrier
+  (`FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier_ofShort`).
+- [x] **[Two pure strategies](GameTheoryLib/Population/CommonBarrier.lean).** With two pure strategies and continuous payoffs, each evolutionarily stable strategy has a uniform invasion barrier
+  (`FieldGame.IsEvolutionarilyStable.hasUniformInvasionBarrier_Icc`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9ad-one-bound-for-all-mutants) and [errata](plans/HGT-errata.md#one-bound-for-all-mutants). `[HaSe94]` §4.
 
 ---
 

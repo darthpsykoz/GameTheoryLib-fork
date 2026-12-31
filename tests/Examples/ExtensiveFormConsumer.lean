@@ -176,3 +176,17 @@ example (p : (vetoRules [2, 0, 1, 3] (Finset.univ : Finset (Fin 5)) (by decide))
   fun h => absurd ((exists_isStrongEquilibrium_iff (by decide) _ 0).1 ⟨p, hp, h⟩) (by decide)
 
 end ChannelVeto
+
+section PowerHierarchy
+
+open GameTheoryLib.Examples.PowerControl
+open scoped NNReal
+
+-- Two users have an equilibrium with an order, and all equilibria lead to the powers 2 and 3.
+example : ∃ p : Fin 2 → ℝ≥0, (p 0 : ℝ) = 2 ∧ (p 1 : ℝ) = 3 := by
+  obtain ⟨σ, hσ, hE⟩ := exists_isOrderedEquilibrium (h := fun _ => 1) (s := 1) (R := fun _ => 1)
+    isPlan_two (fun _ => one_pos) one_pos fun _ => one_pos
+  obtain ⟨p, hp, -⟩ := hσ.existsUnique_play
+  exact ⟨p, two_users hσ hE hp⟩
+
+end PowerHierarchy

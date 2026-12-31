@@ -478,3 +478,13 @@ example (hu : ∀ i, Function.Injective (u i)) (hσ : σ.length + 1 = Fintype.ca
   exact ⟨p, hp⟩
 
 end VetoVoting
+
+section MovesInOrder
+
+-- If each player has a move that is best in all situations, then these moves are an equilibrium.
+example {A : Type} {u : (Fin 3 → A) → Fin 3 → ℝ} {a : Fin 3 → A}
+    (h : ∀ i (p q : Fin 3 → A), p i = a i → u q i ≤ u p i) :
+    UsesPast (fun i (_ : Fin 3 → A) => a i) ∧ IsOrderedEquilibrium u fun i _ => a i :=
+  ⟨fun _ _ _ _ => rfl, fun i p q _ hp _ => h i p q (hp i le_rfl)⟩
+
+end MovesInOrder

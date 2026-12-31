@@ -77,7 +77,7 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{Rules that lead to a goal:}
         \leanmod{GameTheoryLib.NormalForm.Implementation}.
   \item \textbf{Votes over options on a line:}
-        \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame} and \leanmod{GameTheoryLib.NormalForm.HotellingLine}.
+        \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
         \leanmod{GameTheoryLib.NormalForm.Contract}, \leanmod{GameTheoryLib.NormalForm.Partnership},
         \leanmod{GameTheoryLib.NormalForm.PartnershipShares}, \leanmod{GameTheoryLib.NormalForm.IncentivePay}.
@@ -3823,4 +3823,78 @@ outcomes.
 \begin{proof}
   \leanok
   Put the numbers into the theorems. In the last case, a provider who changes from the price $1$ to $\frac{3}{5}$ gets all users and earns $\frac{3}{5}$ instead of $\frac{1}{2}$.
+\end{proof}
+
+\section{Many sellers who only choose a place}
+
+\begin{definition}[Places on a line]
+  \label{def:places-game}
+  \lean{GameTheoryLib.nearestShare, GameTheoryLib.leftMarket, GameTheoryLib.rightMarket, GameTheoryLib.placesGame, GameTheoryLib.IsBalanced, GameTheoryLib.nearestShare_eq}
+  \leanok
+  \uses{def:strategic-game}
+  The customers are spread evenly over $[0, 1]$. Each of $n$ sellers chooses a place $x_i \in [0, 1]$. Each customer goes to the nearest seller, and sellers at the same place share their customers equally~\cite[\S4.1]{GabszewiczThisse1992}. The \emph{left market} $l_i$ of a seller is the length of the set of
+  customers to the left of $x_i$ who have no nearer seller. The \emph{right market} $r_i$ is defined in the same way. If $k_i$ sellers have the place $x_i$, then the share of seller $i$ is $s_i = (l_i + r_i) / k_i$.
+
+  The places are \emph{balanced} if $l_j \le s_i$ and $r_j \le s_i$ for all $i$ and $j$, and if there is another seller at the first of the used places, and also at the last one.
+\end{definition}
+
+\begin{theorem}[The equilibria]
+  \label{thm:places-equilibrium}
+  \lean{GameTheoryLib.isNashEquilibrium_placesGame_iff}
+  \leanok
+  \uses{def:places-game, def:nash-eq}
+  Let there be at least two sellers. The places are an equilibrium if and only if they are balanced.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let the places be an equilibrium. If $l_j > s_i$, then seller $i$ can go to a place between $x_j$ and the next seller on the left. This gives at least $l_j$. If there is nobody on the left, then a place just to the left of $x_j$ gives nearly $x_j = l_j$. If the first seller is alone, then a small step to the right helps.
+
+  Let the places be balanced, and let seller $i$ go to $w$. First, let another seller $j$ be at $w$. If seller $i$ was not the next one on the left of $j$, or was not alone, then the new left market is $l_j$. If seller $i$ was, then the new left market is at most $s_i$, because $i$ had a seller on both sides. The same is true for
+  the right market, so the new share is at most $s_i$. Next, let $w$ be between two neighbors $a < b$ among the others. The new share is $(b - a) / 2$. This is the right market of $a$, or it is $s_i$ if seller $i$ was between $a$ and $b$. Last, let $w$ be on the left of all others, and let $b$ be the first of them. Then the new
+  share is less than $b$, and $b$ is a left market.
+\end{proof}
+
+\begin{theorem}[Properties of the equilibria]
+  \label{thm:places-properties}
+  \lean{GameTheoryLib.IsBalanced.card_le_two, GameTheoryLib.IsBalanced.markets_eq, GameTheoryLib.IsBalanced.share_le_two_mul}
+  \leanok
+  \uses{def:places-game}
+  Let the places be balanced. At most two sellers have the same place. If two sellers $i$ and $j$ have the same place, then $l_i = r_i = s_i$, and $s_i \le s_k \le 2 s_i$ for all sellers $k$~\cite[\S4.1, conditions (i) to (iv)]{GabszewiczThisse1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  We have $k_i s_i = l_i + r_i \le 2 s_i$ and $s_i > 0$. For $k_i = 2$, there is equality. Then $s_i = l_i \le s_k \le l_k + r_k \le 2 s_i$.
+\end{proof}
+
+\begin{theorem}[How many sellers?]
+  \label{thm:places-count}
+  \lean{GameTheoryLib.isBalanced_of_middle, GameTheoryLib.exists_isBalanced, GameTheoryLib.isNashEquilibrium_two_iff, GameTheoryLib.not_isNashEquilibrium_three, GameTheoryLib.isNashEquilibrium_four_iff, GameTheoryLib.isNashEquilibrium_five_iff, GameTheoryLib.exists_isNashEquilibrium_places_iff}
+  \leanok
+  \uses{def:places-game, def:nash-eq}
+  There is an equilibrium if and only if $n \ne 3$. Up to the order of the sellers, there is only one for $n = 2$, $4$ and $5$. The places are $\frac12, \frac12$ for $n = 2$, then $\frac14, \frac14, \frac34, \frac34$ for $n = 4$, and $\frac16, \frac16, \frac12, \frac56, \frac56$ for $n = 5$~\cite[\S4.1]{GabszewiczThisse1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:places-equilibrium, thm:places-properties}
+  Divide the line into $m$ equal parts and put one or two sellers in the middle of each part, with two sellers in the first and in the last part. All left and right markets are $\frac{1}{2m}$, so this is balanced. This works for $n = 2$ and for all $n \ge 4$.
+
+  For three sellers, the first place and the last place both need two sellers, so all three have the same place. This is not possible. For four sellers, there are two pairs at $a < b$. Then $a = \frac{b - a}{2} = 1 - b$. For five sellers, there is one more seller at $c$, and $a = \frac{c - a}{2} = \frac{b - c}{2} = 1 - b$, because
+  both pairs have the same share.
+\end{proof}
+
+\begin{proposition}[Six stations]
+  \label{prop:six-stations}
+  \lean{GameTheoryLib.Examples.SixStations.isBalanced_six, GameTheoryLib.Examples.SixStations.isNashEquilibrium_six, GameTheoryLib.Examples.SixStations.conditions_not_enough}
+  \leanok
+  \uses{def:places-game, def:nash-eq}
+  For $\frac18 \le a < \frac16$, the places $a, a, 3a, 1 - 3a, 1 - a, 1 - a$ are an equilibrium. The places $\frac14, \frac14, \frac13, \frac23, \frac34, \frac34$ are not an equilibrium, although they satisfy the conditions (i) to (iv) of the source.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:places-equilibrium}
+  In the first case, all left and right markets are at most $a$, and all shares are at least $a$. In the second case, the stations in pairs have the share $\frac{7}{48}$, and the others have $\frac{5}{24}$. But the left market of the first station is $\frac14$.
 \end{proof}

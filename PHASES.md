@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1023,6 +1023,22 @@ Customers live evenly along a line. Two sellers have places on this line and ask
 **Example.** Two providers place one [base station](GameTheoryLib/Examples/NormalForm/TwoStations.lean) each along a street.
 
 **Plan & Read.** [Implementation plan](plans/2Z.md). `[GT92]` §§2.1.1 and 2.2.2.
+
+### 2AA Many sellers who only choose a place
+
+This continues 2Z, but all prices are equal and fixed. Each customer goes to the nearest seller. Sellers at the same place share their customers.
+
+- [x] **When are the places stable?** There is an exact [condition](GameTheoryLib/NormalForm/PlacesOnLine.lean) for any number of sellers
+  (`isNashEquilibrium_placesGame_iff`). At most two sellers have the same place, and the first and the last seller are never alone.
+- [x] **How many sellers?** There is an equilibrium for all [numbers of sellers](GameTheoryLib/NormalForm/PlacesOnLineCount.lean) except three
+  (`exists_isNashEquilibrium_places_iff`).
+- [x] **Small numbers.** Two sellers meet in the middle. Four sellers are in pairs at `1 / 4` and `3 / 4`. With five sellers, one more is in the middle
+  between two pairs (`isNashEquilibrium_two_iff`, `isNashEquilibrium_four_iff`, `isNashEquilibrium_five_iff`).
+
+**Example.** For six [radio stations](GameTheoryLib/Examples/NormalForm/SixStations.lean), there are infinitely many equilibria. The list of conditions in
+the source is not enough for an equilibrium.
+
+**Plan & Read.** [Implementation plan](plans/2AA.md). `[GT92]` §4.1.
 
 ---
 

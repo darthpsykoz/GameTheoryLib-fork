@@ -174,6 +174,8 @@ GameTheoryLib/
 │   ├── VetoPower.lean                    options that no group can veto (Phase 2Y)
 │   ├── LocationGame.lean                 two sellers on a line, quadratic costs (Phase 2Z)
 │   ├── HotellingLine.lean                two sellers on a line, linear costs (Phase 2Z)
+│   ├── PlacesOnLine.lean                 many sellers who only choose a place (Phase 2AA)
+│   ├── PlacesOnLineCount.lean            numbers of sellers with stable places (Phase 2AA)
 │   ├── WeaklyAcyclic.lean                weakly acyclic games & random improvements
 │   ├── Potential.lean                  (umbrella)
 │   ├── Potential/                        potential and congestion games (Phases 2A, 2E–2H, 8C)
@@ -617,6 +619,7 @@ Active module flow:
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked ──► NormalForm/PhantomVoters
   NormalForm/Implementation ──► NormalForm/VetoPower
   NormalForm/TwoPlayer ──► NormalForm/LocationGame ──► NormalForm/HotellingLine
+  NormalForm/Basic ──► NormalForm/PlacesOnLine ──► NormalForm/PlacesOnLineCount
   NormalForm/ApprovalVoting ──► NormalForm/ApprovalLevels
   NormalForm/{ApprovalLevels, SinglePeaked} ──► NormalForm/ApprovalElection
   NormalForm/Constrained ──► NormalForm/Partnership ──► NormalForm/PartnershipShares

@@ -27,6 +27,8 @@ public import GameTheoryLib.NormalForm.Partnership
 public import GameTheoryLib.NormalForm.PartnershipShares
 public import GameTheoryLib.NormalForm.Perfect
 public import GameTheoryLib.NormalForm.PhantomVoters
+public import GameTheoryLib.NormalForm.PlacesOnLine
+public import GameTheoryLib.NormalForm.PlacesOnLineCount
 public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable
@@ -50,6 +52,7 @@ existence of equilibria, perfect and proper equilibria, rationalizable strategie
 its order, improvement dynamics, potential and congestion games, weakly acyclic games,
 supermodular games, smoothness, Stackelberg commitment, variational inequalities, Hodge
 decomposition, rules of a game that lead to a goal, votes over options on a line, the veto power
-of groups, sellers who choose places and prices, contracts and partnerships with hidden actions,
+of groups, sellers who choose places and prices, many sellers on a line,
+contracts and partnerships with hidden actions,
 and minimax theory.
 -/

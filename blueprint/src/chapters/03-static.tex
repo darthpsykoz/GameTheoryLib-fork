@@ -78,6 +78,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.Implementation}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}.
+  \item \textbf{Hidden actions:}
+        \leanmod{GameTheoryLib.NormalForm.Contract} and \leanmod{GameTheoryLib.NormalForm.Partnership}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -3241,4 +3243,80 @@ outcomes.
   \leanok
   \uses{thm:kth-peak-truth}
   With the average, the truth gives $x = \frac13$. The third person can report $3$ and get $x = 1$.
+\end{proof}
+
+\section{Hidden actions}
+
+\begin{definition}[Contracts]
+  \label{def:contract}
+  \lean{GameTheoryLib.ContractProblem, GameTheoryLib.ContractProblem.agentPayoff, GameTheoryLib.ContractProblem.principalPayoff, GameTheoryLib.ContractProblem.IsIncentiveCompatible, GameTheoryLib.ContractProblem.IsFirstBest, GameTheoryLib.ContractProblem.IsSecondBest}
+  \leanok
+  There are finitely many outputs $G_s$. The action $a$ of an agent gives output $s$ with the probability $\varphi_s(a)$. A contract is a payment $I_s$ for each output. The expected utilities are $\sum_s \varphi_s(a) U(a, I_s)$ for the agent and $\sum_s \varphi_s(a) W(G_s - I_s)$ for the principal. The agent accepts at least the outside utility $\bar U$.
+  A pair $(a, I)$ is \emph{first-best} if it maximizes the utility of the principal among all pairs that the agent accepts. It is \emph{second-best} if it maximizes this utility among the pairs that the agent accepts and for which $a$ is a best action of the agent~\cite[\S2.1]{DuttaRadner1994}.
+\end{definition}
+
+\begin{theorem}[Sell the output to the agent]
+  \label{thm:contract-fee}
+  \lean{GameTheoryLib.ContractProblem.IsFirstBest.isSecondBest, GameTheoryLib.ContractProblem.IsFirstBest.isSecondBest_fee}
+  \leanok
+  \uses{def:contract}
+  Let $U(a, x) = H(a) + K(a) x$ with $K(a) > 0$, and let $W$ be concave and strictly increasing. Let $(a, I)$ be first-best and $f = \sum_s \varphi_s(a) (G_s - I_s)$. Then $a$ and the payments $G_s - f$ are second-best, and both utilities are the same as for $(a, I)$~\cite[Proposition~3.1(i)]{DuttaRadner1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The average payment does not change, so the agent has the same utility. The principal has $W(f)$, which is not smaller by Jensen's inequality. If the agent liked another action better, then the agent would still accept it with a higher fee. The principal would have more than in a first-best contract.
+\end{proof}
+
+\begin{theorem}[Hidden actions are costly]
+  \label{thm:contract-loss}
+  \lean{GameTheoryLib.ContractProblem.IsFirstBest.principalPayoff_le, GameTheoryLib.ContractProblem.IsFirstBest.pay_eq, GameTheoryLib.ContractProblem.IsSecondBest.principalPayoff_lt}
+  \leanok
+  \uses{def:contract}
+  Let $W(x) = k x + d$ with $k > 0$, and let $U(a, \cdot)$ be strictly concave for each $a$. For each first-best action $a$, let all outputs have positive probability, and for each constant payment $x$ let there be an action $b$ with $U(b, x) > U(a, x)$. Then the principal has strictly less in a second-best contract than in a first-best one~\cite[Proposition~3.1(ii)]{DuttaRadner1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In a first-best contract the payment is constant. Otherwise the agent would accept a constant payment that is a little below the average, because $U(a, \cdot)$ is strictly concave and continuous. If a second-best contract had the same value, then it would be first-best, with a constant payment $x$. But then the agent prefers $b$.
+\end{proof}
+
+\begin{definition}[Partnerships]
+  \label{def:partnership}
+  \lean{GameTheoryLib.Partnership, GameTheoryLib.Partnership.game, GameTheoryLib.Partnership.IsBalanced, GameTheoryLib.Partnership.welfare, GameTheoryLib.Partnership.IsEfficient}
+  \leanok
+  Partners $i$ choose real efforts $a_i$ from given sets, with the costs $Q_i(a_i)$. The output $G_s$ has the probability $\varphi_s(a)$. If partner $i$ gets the share $S_i(s)$, then the payoff is $\sum_s \varphi_s(a) S_i(s) - Q_i(a_i)$. The shares are \emph{balanced} if $\sum_i S_i(s) = G_s$ for each $s$. Efforts are \emph{efficient} if they maximize $\sum_s \varphi_s(a) G_s - \sum_i Q_i(a_i)$~\cite[\S5.1]{DuttaRadner1994}.
+\end{definition}
+
+\begin{theorem}[Balanced shares are not efficient]
+  \label{thm:partnership-balance}
+  \lean{GameTheoryLib.Partnership.payoff_deviate, GameTheoryLib.Partnership.sum_share_eq_of_isNashEquilibrium, GameTheoryLib.Partnership.IsEfficient.sum_output_eq, GameTheoryLib.Partnership.IsEfficient.marginal_cost_eq_zero, GameTheoryLib.Partnership.IsEfficient.exists_not_monotone}
+  \leanok
+  \uses{def:partnership, def:nash-eq}
+  Let there be at least two partners and balanced shares. Let efficient efforts $a$ be a Nash equilibrium, let each $a_i$ be in the interior, and let the costs and probabilities have derivatives in the own effort.
+  \begin{enumerate}
+    \item If $\varphi_s(b) = \psi_s(\theta(b))$ for all $b$, and $\partial \theta / \partial a_i \ne 0$ at $a$ for each $i$, then $Q_i'(a_i) = 0$ for each $i$~\cite[Proposition~5.1]{DuttaRadner1994}.
+    \item Let the outputs be ordered and not all equal. For each $i$ and each increasing function $f$ that is not constant, let $\sum_s \frac{\partial \varphi_s}{\partial a_i} f(s) > 0$ at $a$. Then some share $S_i$ is not increasing in the output~\cite[Proposition~5.3]{DuttaRadner1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The derivatives of the payoff and of the welfare are zero, so $\sum_s \frac{\partial \varphi_s}{\partial a_i} S_i(s) = Q_i'(a_i) = \sum_s \frac{\partial \varphi_s}{\partial a_i} G_s$. In the first part, it follows that $\sum_s \psi_s' S_i(s) = \sum_s \psi_s' G_s$ for each $i$. The sum over all $n > 1$ partners gives $\sum_s \psi_s' G_s = n \sum_s \psi_s' G_s$, so this number is zero.
+
+  In the second part, assume that all shares are increasing. Some share is not constant. For another partner $i$, the function $\sum_{j \ne i} S_j$ is increasing and not constant. So $\sum_s \frac{\partial \varphi_s}{\partial a_i} (G_s - S_i(s)) > 0$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Relays that share a reward]
+  \label{prop:shared-relays}
+  \lean{GameTheoryLib.Examples.SharedRelays.relays, GameTheoryLib.Examples.SharedRelays.same, GameTheoryLib.Examples.SharedRelays.isEfficient_half, GameTheoryLib.Examples.SharedRelays.isNashEquilibrium_equal_shares, GameTheoryLib.Examples.SharedRelays.not_isNashEquilibrium_half}
+  \leanok
+  \uses{def:partnership, def:nash-eq}
+  Each of $n$ relays chooses an effort $x \in [0, 1]$ with the cost $x^2 / n$. A message is delivered with the average effort as its probability, and this is worth $1$. The effort $\frac12$ of all relays is efficient. With equal shares, the effort $\frac{1}{2 n}$ of all relays is an equilibrium. For $n \ge 2$ and any balanced shares, the effort $\frac12$ of all relays is not an equilibrium.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:partnership-balance}
+  The welfare is $\frac1n \sum_i (x_i - x_i^2)$, and with equal shares the payoff of relay $i$ is $\frac{1}{n^2} x_i - \frac1n x_i^2$ plus a number that does not depend on $x_i$. The last part follows from Theorem~\ref{thm:partnership-balance}, because the marginal cost is $\frac1n$ at $x = \frac12$.
 \end{proof}

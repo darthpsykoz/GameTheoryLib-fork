@@ -5,6 +5,7 @@ public import GameTheoryLib.NormalForm.ConcaveVI
 public import GameTheoryLib.NormalForm.Constrained
 public import GameTheoryLib.NormalForm.ConstrainedPiLp
 public import GameTheoryLib.NormalForm.ContinuousGames
+public import GameTheoryLib.NormalForm.Contract
 public import GameTheoryLib.NormalForm.Correlated
 public import GameTheoryLib.NormalForm.Decomposition
 public import GameTheoryLib.NormalForm.Dominance
@@ -16,6 +17,7 @@ public import GameTheoryLib.NormalForm.Improvement
 public import GameTheoryLib.NormalForm.MixedStrategy
 public import GameTheoryLib.NormalForm.MoreStrategies
 public import GameTheoryLib.NormalForm.Pareto
+public import GameTheoryLib.NormalForm.Partnership
 public import GameTheoryLib.NormalForm.Perfect
 public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
@@ -39,5 +41,6 @@ games, including existence of equilibria, perfect and proper equilibria, rationa
 strategies, dominance and its order, improvement dynamics, potential and congestion games,
 weakly acyclic games, supermodular games, smoothness, Stackelberg commitment,
 variational inequalities, Hodge decomposition, rules of a game that lead to a goal,
-votes over options on a line, and minimax theory.
+votes over options on a line, contracts and partnerships with hidden actions,
+and minimax theory.
 -/

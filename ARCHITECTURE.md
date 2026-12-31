@@ -142,6 +142,7 @@ GameTheoryLib/
 │   ├── Constrained.lean                  ConstrainedGame & toStrategicGame
 │   ├── ConstrainedPiLp.lean              PiLp 2 product feasibility & profile equivalence
 │   ├── ContinuousGames.lean              mixed equilibria of continuous games
+│   ├── Contract.lean                     contracts with an agent whose action is hidden
 │   ├── Correlated.lean                   departure functions, CE, CCE, product laws & perturbations
 │   ├── Dominance.lean                    strict dominance, IESDS, dominance-solvable uniqueness
 │   ├── EliminationOrder.lean             orders of elimination & paths of best replies
@@ -151,6 +152,7 @@ GameTheoryLib/
 │   ├── Improvement.lean                  Improves, maximal paths, existence & Nash ↔ no improvement
 │   ├── MoreStrategies.lean               maxmin & minmax with more strategies for one player
 │   ├── Pareto.lean                       Pareto dominance, existence & payoff-sum maximizers
+│   ├── Partnership.lean                  partners with hidden efforts who share the output
 │   ├── Perfect.lean                      perturbed games & existence of perfect equilibria
 │   ├── Proper.lean                       equilibria in which costly mistakes are less likely
 │   ├── Rationalizable.lean               rationalizable strategies & dominance by mixed strategies
@@ -587,6 +589,7 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
   NormalForm/Basic ──► NormalForm/Implementation
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked
+  NormalForm/Constrained ──► NormalForm/Partnership
   MathlibExtras/SimplexProjection + NormalForm/MixedStrategy ──► NormalForm/EquilibriumManifold
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
   MathlibExtras/KakutaniFan + NormalForm/Perfect ──► NormalForm/Proper

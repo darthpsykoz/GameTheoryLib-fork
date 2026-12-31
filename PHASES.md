@@ -15,7 +15,7 @@ proved results.
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2P | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
-| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3N | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
+| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Q | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
@@ -1035,6 +1035,27 @@ are broken in favor of the inspector.
 
 **Plan & Read.** [Implementation notes](plans/3N.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
 [Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[ASZ02]` §§4.1 and 5.2. Historical: `[Mas66]`.
+
+### 3O Infinite games of perfect information
+
+- [x] **Find out if one player can always win a game that never ends.** Two players
+  [choose elements of a set](GameTheoryLib/Dynamic/InfiniteGame.lean), one after the other. The first player wins if the infinite
+  sequence lies in a target set.
+  - If the target is open or closed, then one of the players can always win (`canForce_or_of_isOpen`, `canForce_or_of_isClosed`).
+  - For payoffs, the game has a value if the sets below each level are open or closed (`iSup_iInf_play_eq`). This covers
+    all games with a fixed number of moves (`iSup_iInf_play_eq_of_finite`).
+  - A player who moves infinitely often can avoid any countable set (`canForce_compl_of_countable`).
+- [x] **Show that an assumption is necessary.** The axiom of choice gives a target such that
+  [no player can always win](GameTheoryLib/Dynamic/UndeterminedGame.lean) (`exists_not_canForce`).
+
+**Example.** Two players [write the digits of a number](GameTheoryLib/Examples/Dynamic/IrrationalNumber.lean). The second player can always
+make it irrational.
+
+**Boundary.** Martin's theorem on Borel sets is not included. There is a
+[separate Lean formalization](https://arxiv.org/abs/2502.03432) of it (`[Man25]`), which also contains the open and closed case.
+
+**Plan & Read.** [Implementation notes](plans/3O.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
+[Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[Myc92]` §§2–4. Historical: `[GS53]`.
 
 ---
 

@@ -751,3 +751,30 @@ example {b : ℝ} (hb : 0 ≤ b) (n m : ℕ) : ∃ σ : List Bool → unitInterv
     (cost_optimal_blindGame hb n m k)⟩
 
 end SequentialInspection
+
+section InfiniteGames
+
+open InfiniteGame
+
+variable {P : Type*} [Nonempty P] {T : Set ℕ} {X : Set (ℕ → P)}
+
+-- If the target is decided after `n` choices, then one of the players can always win.
+example {n : ℕ} (h : ∀ p q : ℕ → P, (∀ k < n, p k = q k) → p ∈ X → q ∈ X) :
+    CanForce T X ∨ CanForce Tᶜ Xᶜ := by
+  let : TopologicalSpace P := ⊥
+  have : DiscreteTopology P := ⟨rfl⟩
+  refine canForce_or_of_isOpen (isOpen_iff_mem_nhds.mpr fun p hp => ?_)
+  have hopen : IsOpen {q : ℕ → P | ∀ k ∈ Finset.range n, q k = p k} := by
+    simp only [Set.ofPred_forall]
+    exact isOpen_biInter_finset fun k _ =>
+      (isOpen_discrete ({p k} : Set P)).preimage (continuous_apply (A := fun _ : ℕ => P) k)
+  exact Filter.mem_of_superset (hopen.mem_nhds fun _ _ => rfl) fun q hq =>
+    h p q (fun k hk => (hq k (Finset.mem_range.mpr hk)).symm) hp
+
+-- A target that nobody can force is neither open nor closed.
+example [TopologicalSpace P] [DiscreteTopology P] (h : ¬ CanForce T X) (h' : ¬ CanForce Tᶜ Xᶜ) :
+    ¬ IsOpen X ∧ ¬ IsClosed X :=
+  ⟨fun hX => (canForce_or_of_isOpen hX).elim h h', fun hX =>
+    (canForce_or_of_isClosed hX).elim h h'⟩
+
+end InfiniteGames

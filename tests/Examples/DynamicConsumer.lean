@@ -144,6 +144,18 @@ example (n : ℕ) :
 
 end Invariance
 
+section IrrationalNumber
+
+open InfiniteGame IrrationalNumber
+
+-- The first player can write an irrational number as well.
+example : CanForce {n | Even n} periodicᶜ :=
+  canForce_compl_of_countable
+    (Set.infinite_of_injective_forall_mem (f := fun n => 2 * n) (fun _ _ h => by simpa using h)
+      fun n => by simp) countable_periodic
+
+end IrrationalNumber
+
 section MoveOrder
 
 open DynamicGame Minimax OrderDual MatchingPennies

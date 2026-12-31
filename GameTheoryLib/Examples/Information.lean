@@ -17,6 +17,7 @@ public import GameTheoryLib.Examples.Information.StationRing
 public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation
 public import GameTheoryLib.Examples.Information.TwoAnnouncements
+public import GameTheoryLib.Examples.Information.TwoPartners
 public import GameTheoryLib.Examples.Information.TwoSources
 public import GameTheoryLib.Examples.Information.UniformAuction
 public import GameTheoryLib.Examples.Information.UnsharedNews

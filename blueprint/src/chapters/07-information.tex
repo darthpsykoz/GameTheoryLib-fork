@@ -1833,3 +1833,104 @@ In this section, $F$ is a field, and each player $i$ has a point $v_i \in F$. Th
   \uses{thm:private-computation}
   This is Theorem~\ref{thm:private-computation} for $t = 1$.
 \end{proof}
+
+\section{Trade with private values}
+
+There are $n$ players. The values $v_i$ of the players for one unit of a good are independent. Player $i$ knows only $v_i$, which lies in the interval $[l_i, h_i]$. The laws of the values can be different, and they can have atoms.
+
+\begin{definition}[Trading mechanisms]
+  \label{def:trading-mechanism}
+  \lean{GameTheoryLib.TradingMechanism, GameTheoryLib.TradingMechanism.meanAmount, GameTheoryLib.TradingMechanism.meanMoney, GameTheoryLib.TradingMechanism.payoff, GameTheoryLib.TradingMechanism.HasFiniteMoney, GameTheoryLib.TradingMechanism.IsIncentiveCompatible, GameTheoryLib.TradingMechanism.IsIndividuallyRational, GameTheoryLib.TradingMechanism.IsBudgetBalanced, GameTheoryLib.IsEfficientRule, GameTheoryLib.IsEfficientTradePossible}
+  \leanok
+  A mechanism asks for all values. For the answers $w$, player $i$ gets the amount $q_i(w)$ of the good and the money $m_i(w)$. Both can be negative. The payoff is $v_i q_i(w) + m_i(w)$, on average over the values of the others. We use three conditions~\cite[\S2]{AusubelCramtonDeneckere2002}. No type of a player gains from
+  a lie. No type of a player has a negative payoff. The mean of $\sum_i m_i$ is at most zero.
+
+  Let $K$ be a set of possible amounts. The rule $q$ is \emph{efficient} if $q(w)$ is always a point of $K$ for which the gain $S(w) = \sum_i w_i q_i(w)$ is as large as possible. Here $q$ is measurable and bounded.
+\end{definition}
+
+\begin{lemma}[Payoffs up to a constant]
+  \label{lem:payoff-equivalence}
+  \lean{GameTheoryLib.TradingMechanism.IsIncentiveCompatible.monotoneOn_meanAmount, GameTheoryLib.TradingMechanism.IsIncentiveCompatible.exists_payoff_eq_add}
+  \leanok
+  \uses{def:trading-mechanism}
+  Take two mechanisms with the same amounts such that nobody gains from a lie in either of them. Then for each player, the payoffs of all types differ by the same constant.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:small-increments}
+  Let $U$ be the payoff of a player and let $Q$ be the mean amount. For $x \le y$, the increment $U(y) - U(x)$ lies between $(y - x) Q(x)$ and $(y - x) Q(y)$. This is true for both mechanisms. Apply Lemma~\ref{lem:small-increments} to the difference.
+\end{proof}
+
+\begin{theorem}[When is efficient trade possible?]
+  \label{thm:efficient-trade}
+  \lean{GameTheoryLib.groves, GameTheoryLib.IsEfficientRule.isIncentiveCompatible_groves, GameTheoryLib.IsEfficientRule.payoff_groves_self, GameTheoryLib.IsEfficientRule.exists_money_iff, GameTheoryLib.IsEfficientRule.isEfficientTradePossible_iff, GameTheoryLib.TradingMechanism.exists_sum_money_eq}
+  \leanok
+  \uses{def:trading-mechanism}
+  Let $S_i(v)$ be the mean of the gain if player $i$ has the value $v$. There is an efficient mechanism with the three conditions if and only if
+  \[ (n - 1) \, \mathbb{E}[S] \le \sum_i \inf_v S_i(v). \]
+  This is due to Williams~\cite[Theorem~1]{AusubelCramtonDeneckere2002}. If $n \ge 2$, then the money of each mechanism can be changed such that $\sum_i m_i$ is constant and the mean money of each type of each player is the same.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:payoff-equivalence}
+  Let $m_i(w) = S(w) - w_i q_i(w) - c_i$. These are the payments of Groves. Then nobody gains from a lie, and the payoff of player $i$ is $S_i(v) - c_i$. By Lemma~\ref{lem:payoff-equivalence}, all other payments give the same payoffs for some constants $c_i$. Everybody takes part if and only if $c_i \le \inf_v S_i(v)$. The sum of the payoffs has the mean $n \mathbb{E}[S] - \sum_i c_i$. The good only gives $\mathbb{E}[S]$, and the rest is money. So no money comes from outside if and only if $(n - 1) \mathbb{E}[S] \le \sum_i c_i$.
+
+  For the last part, let $M_i(v)$ be the mean money of player $i$ with the value $v$. Arrange the players in a circle. Player $i$ gets $M_i(w_i)$ and pays $M_j(w_j) - \mathbb{E}[M_j]$ for the next player $j$.
+\end{proof}
+
+\begin{theorem}[Myerson and Satterthwaite]
+  \label{thm:myerson-satterthwaite}
+  \lean{GameTheoryLib.oneUnitTrades, GameTheoryLib.tradeIfHigher, GameTheoryLib.isEfficientRule_tradeIfHigher, GameTheoryLib.isEfficientTradePossible_oneUnit, GameTheoryLib.isEfficientTradePossible_oneUnit_iff}
+  \leanok
+  \uses{def:trading-mechanism}
+  Player $0$ can sell one unit of the good to player $1$. Let $l_i < h_i$, and let each open interval in $[l_i, h_i]$ have a positive probability. Then efficient trade is possible if and only if $h_0 \le l_1$ or $h_1 \le l_0$~\cite[Corollary~1]{AusubelCramtonDeneckere2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:efficient-trade}
+  The gain is $(w_1 - w_0)^+$. The type of the seller that expects the least is $h_0$, and for the buyer it is $l_1$. If $h_0 > l_1$, then
+  \[ (w_1 - h_0)^+ + (l_1 - w_0)^+ \le (w_1 - w_0)^+ \]
+  for all possible values. If also $h_1 > l_0$, then both values can be in the common part of the two intervals with $w_0 < w_1$. There the left side is zero and the right side is positive. So the inequality of Theorem~\ref{thm:efficient-trade} fails. The other direction also follows from Theorem~\ref{thm:efficient-trade}.
+\end{proof}
+
+\begin{theorem}[Partners who split up]
+  \label{thm:partnership}
+  \lean{GameTheoryLib.shareChanges, GameTheoryLib.highestGetsAll, GameTheoryLib.isEfficientRule_highestGetsAll, GameTheoryLib.meanHighest, GameTheoryLib.isEfficientTradePossible_partners_iff, GameTheoryLib.convex_setOf_isEfficientTradePossible, GameTheoryLib.isEfficientTradePossible_equalShares, GameTheoryLib.not_isEfficientTradePossible_oneOwner}
+  \leanok
+  \uses{def:trading-mechanism, def:sealed-bid-auction}
+  Let $n \ge 2$. Player $i$ owns the share $r_i$ of the good, and the whole good should go to the player with the highest value. Let $Y_i$ be the highest value of the others. This is possible if and only if
+  \[ (n - 1) \, \mathbb{E}[\max_j v_j] \le \sum_i \inf_v \left( \mathbb{E}[\max(v, Y_i)] - r_i v \right). \]
+  \begin{enumerate}
+    \item The shares for which this is possible form a convex set.
+    \item If all values have the same law, then it is possible for equal shares.
+    \item Let all values lie in the same interval $[a, b]$ with $a < b$, and let each open interval in it have a positive probability for each player. If one player owns everything, then it is not possible.
+  \end{enumerate}
+  These results are due to Cramton, Gibbons and Klemperer~\cite[Theorem~3 and Corollary~2]{AusubelCramtonDeneckere2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:efficient-trade}
+  The gain is $\max_j w_j - \sum_j r_j w_j$. Insert it into Theorem~\ref{thm:efficient-trade}. The terms with $\mathbb{E}[v_j]$ cancel. Each infimum is a concave function of $r$, and this gives part~(1).
+
+  For part~(2), all infima are equal. So it is enough that $(n - 1) \max_j w_j + v \le \sum_i \max(v, Y_i)$ for each $v$ and all $w$. This is true, because $Y_i = \max_j w_j$ for all players without the highest value.
+
+  For part~(3), use the type $b$ of the owner and the type $a$ of the others. The owner gives zero, and the others give $\mathbb{E}[Y_i]$. This is less than $\mathbb{E}[\max_j v_j]$, because player $i$ has the highest value with a positive probability.
+\end{proof}
+
+\begin{proposition}[Two partners with uniform values]
+  \label{prop:two-partners}
+  \lean{GameTheoryLib.Examples.TwoPartners.areValuesBetween, GameTheoryLib.Examples.TwoPartners.meanHighest_eq, GameTheoryLib.Examples.TwoPartners.integral_highest, GameTheoryLib.Examples.TwoPartners.isEfficientTradePossible_iff, GameTheoryLib.Examples.TwoPartners.not_isEfficientTradePossible_oneUnit}
+  \leanok
+  \uses{def:trading-mechanism, thm:partnership, thm:myerson-satterthwaite}
+  Two partners have uniform values on $[0, 1]$ and the shares $x$ and $1 - x$. They can split up if and only if $|x - 1/2| \le \sqrt{3} / 6$. So no share can be larger than about $0.79$. A seller and a buyer with uniform values on $[0, 1]$ cannot always trade when they should.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:partnership, thm:myerson-satterthwaite}
+  We have $\mathbb{E}[\max(v, Y_i)] = (1 + v^2) / 2$. The smallest value of $(1 + v^2) / 2 - r v$ is $(1 - r^2) / 2$, for $v = r$. The condition is $2/3 \le (1 - x^2) / 2 + (1 - (1 - x)^2) / 2$.
+\end{proof}

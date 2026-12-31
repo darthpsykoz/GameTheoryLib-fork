@@ -465,3 +465,23 @@ example {v : Fin 3 → F} (hv : Function.Injective v) (hv0 : ∀ i, v i ≠ 0) (
   exact ⟨φ, fun r => hφ r 0 (mem_singleton_self 0)⟩
 
 end PrivateComputation
+
+section Trade
+
+open MeasureTheory Set TradingMechanism
+
+variable {N : Type*} [Fintype N] [DecidableEq N] {μ : N → Measure ℝ}
+  [∀ i, IsProbabilityMeasure (μ i)] {lo hi : N → ℝ}
+
+-- For each efficient rule, some payments make sure that nobody wants to lie.
+example (h : AreValuesBetween μ lo hi) {K : Set (N → ℝ)} {q : (N → ℝ) → N → ℝ}
+    (hq : IsEfficientRule K lo hi q) : ∃ m, IsIncentiveCompatible ⟨q, m⟩ μ lo hi :=
+  ⟨_, hq.isIncentiveCompatible_groves h 0⟩
+
+-- If the highest type of the seller has a lower value than all types of the buyer, then they trade.
+example {μ : Fin 2 → Measure ℝ} [∀ i, IsProbabilityMeasure (μ i)]
+    (h : AreValuesBetween μ ![1, 4] ![3, 5]) :
+    IsEfficientTradePossible oneUnitTrades μ ![1, 4] ![3, 5] :=
+  isEfficientTradePossible_oneUnit h (.inl (show (3 : ℝ) ≤ 4 by norm_num))
+
+end Trade

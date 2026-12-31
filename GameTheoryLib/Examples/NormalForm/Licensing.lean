@@ -362,6 +362,16 @@ Reference: Kamien, *Patent Licensing* (1992), §3. -/
 noncomputable def feeValue (e K n k : ℝ) : ℝ :=
   licensed e K n k ^ 2 - unlicensed e K n (k - 1) ^ 2
 
+/-- The value of a license, if there are at most `K` licenses.
+
+Reference: Kamien, *Patent Licensing* (1992), equation (22), which lacks the factor `n`. -/
+theorem feeValue_of_le (hn : 0 ≤ n) (hk : k ≤ K) :
+    feeValue e K n k = e ^ 2 * (n * (n + 2 + 2 * (K - k)) / (n + 1) ^ 2) := by
+  have hn' : n + 1 ≠ 0 := by positivity
+  rw [feeValue, licensed, unlicensed, ite_eq_left hk, ite_eq_left (by linarith)]
+  field_simp
+  ring
+
 /-- **Who buys a license.** The firms in `S` buy and the others do not. This is an equilibrium if
 and only if the fee is not above the value for the firms in `S`, and not below the value for one
 more firm. -/

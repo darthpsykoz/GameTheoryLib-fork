@@ -72,6 +72,8 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{The equilibrium manifold:}
         \leanmod{GameTheoryLib.MathlibExtras.SimplexProjection},
         \leanmod{GameTheoryLib.NormalForm.EquilibriumManifold}.
+  \item \textbf{Proper equilibria:}
+        \leanmod{GameTheoryLib.NormalForm.Proper}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -3018,4 +3020,64 @@ $u \in \mathbb{R}^{A \times N}$, where $A = \prod_i A_i$.
   \leanok
   The expected payoff is $t p q$ if the players take part with the probabilities $p$ and $q$. For $t = 0$, both can toss a coin. For $t > 0$, no equilibrium is near this
   profile.
+\end{proof}
+
+\section{Proper equilibria}
+
+\begin{definition}[Proper equilibrium]
+  \label{def:proper-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.IsEpsilonProper, GameTheoryLib.StrategicGame.IsProperEquilibrium}
+  \leanok
+  \uses{def:strategic-game, def:strategic-mixed-extension}
+  Let $U_i(a, \mu_{-i})$ be the payoff of the action $a$. A mixed profile $\mu$ is \emph{$\varepsilon$-proper} if everybody uses all actions, and $U_i(a, \mu_{-i}) < U_i(b, \mu_{-i})$ implies $\mu_i(a) \le \varepsilon \mu_i(b)$. A \emph{proper equilibrium} is a limit of $\varepsilon_k$-proper
+  profiles with $\varepsilon_k > 0$ and $\varepsilon_k \to 0$~\cite[\S3.5.5]{BasarOlsder1999}. This is due to~\cite{Myerson1978}.
+\end{definition}
+
+\begin{theorem}[Proper equilibria]
+  \label{thm:proper-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.exists_isEpsilonProper, GameTheoryLib.StrategicGame.exists_isProperEquilibrium, GameTheoryLib.StrategicGame.IsProperEquilibrium.isPerfectEquilibrium, GameTheoryLib.StrategicGame.IsProperEquilibrium.isNashEquilibrium, GameTheoryLib.StrategicGame.IsNashEquilibrium.isProperEquilibrium}
+  \leanok
+  \uses{def:proper-equilibrium, def:perfect-equilibrium, def:nash-eq}
+  Consider a game with finitely many players and actions.
+  \begin{enumerate}
+    \item If every player has at least one action, then there is an $\varepsilon$-proper profile for each $\varepsilon > 0$, and there is a proper equilibrium.
+    \item Every proper equilibrium is perfect, so it is a Nash equilibrium~\cite[Proposition~3.15]{BasarOlsder1999}. A mixed Nash equilibrium in which everybody uses all actions is proper.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kakutani-fan, thm:perfect-equilibrium}
+  Let $\varepsilon \le 1$. Let $\Phi(\mu)$ consist of the profiles $\nu$ with $\nu_i(a) \ge \varepsilon^{|A_i|} / |A_i|$ for all $i$ and $a$, such that $U_i(a, \mu_{-i}) < U_i(b, \mu_{-i})$ implies $\nu_i(a) \le \varepsilon \nu_i(b)$. This set is convex. It is not empty: let $\nu_i(a)$ be proportional to
+  $\varepsilon^{r(a)}$, where $r(a)$ is the number of actions that are better than $a$ against $\mu$. The payoffs are continuous, so the graph of $\Phi$ is closed. By Theorem~\ref{thm:kakutani-fan}, $\Phi$ has a fixed point, and it is $\varepsilon$-proper. For $\varepsilon \to 0$, a subsequence
+  converges by compactness.
+
+  Let $\nu^k \to \mu$ be $\varepsilon_k$-proper. If $a$ is not a best reply to $\nu^k$, then $\nu^k_i(a) \le \varepsilon_k$. For large $k$, this is impossible if $\mu_i(a) > 0$. So $\mu_i$ is a best reply to $\nu^k$, and $\mu$ is perfect by Theorem~\ref{thm:perfect-equilibrium}.
+\end{proof}
+
+\begin{proposition}[A costly mistake]
+  \label{prop:costly-mistake}
+  \lean{GameTheoryLib.Examples.CostlyMistake.isPerfectEquilibrium_refuse, GameTheoryLib.Examples.CostlyMistake.isProperEquilibrium_iff_eq}
+  \leanok
+  \uses{def:proper-equilibrium, def:perfect-equilibrium}
+  Two players receive the same payoff
+  \begin{center}
+  \begin{tabular}{l|ccc}
+    \hline
+     & $L$ & $M$ & $R$ \\
+    \hline
+    $L$ & $1$ & $0$ & $-9$ \\
+    $M$ & $0$ & $0$ & $-7$ \\
+    $R$ & $-9$ & $-7$ & $-7$ \\
+    \hline
+  \end{tabular}
+  \end{center}
+  Then $(M, M)$ is a perfect equilibrium, but the only proper equilibrium is $(L, L)$~\cite[Remark~3.16]{BasarOlsder1999}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:proper-equilibrium, thm:perfect-equilibrium}
+  If the other player uses $L$ and $R$ with the same small probability, then $M$ is a best reply. In an $\varepsilon$-proper profile, $R$ is worse than $M$, so it has at most $\varepsilon$ times the probability of $M$. Then $R$ is also worse than $L$ for $\varepsilon < \frac13$, so it has at most $\varepsilon$ times the
+  probability of $L$. So $L$ is better than $M$, and the probabilities of $M$ and $R$ are at most $\varepsilon$.
 \end{proof}

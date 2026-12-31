@@ -160,6 +160,18 @@ example : ∃ a, (∀ n, a ∈ CorrelatedOpponents.game.mixedSurvivors n 2) ∧
 
 end CorrelatedOpponents
 
+section CostlyMistake
+
+-- Not every perfect equilibrium is proper.
+example : ∃ μ, CostlyMistake.game.IsPerfectEquilibrium μ ∧
+    ¬ CostlyMistake.game.IsProperEquilibrium μ := by
+  refine ⟨_, CostlyMistake.isPerfectEquilibrium_refuse, fun h => ?_⟩
+  have := congrArg (fun p : MixedStrategy (Fin 3) => p.weights 0)
+    (congrFun (CostlyMistake.isProperEquilibrium_iff_eq.1 h) 0)
+  simp at this
+
+end CostlyMistake
+
 section Coupled
 
 open CoupledQuadratic

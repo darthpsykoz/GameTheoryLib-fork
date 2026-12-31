@@ -35,6 +35,7 @@ public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable
 public import GameTheoryLib.NormalForm.Replicator
+public import GameTheoryLib.NormalForm.ReplicatorPaths
 public import GameTheoryLib.NormalForm.Satisfaction
 public import GameTheoryLib.NormalForm.SinglePeaked
 public import GameTheoryLib.NormalForm.Smoothness

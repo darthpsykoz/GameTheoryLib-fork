@@ -969,6 +969,13 @@ example (x : G.mixedExtension.Profile) (i : N) (c : G.strategy i)
     rw [deviate, ← h, Function.update_eq_self]
   rw [replicator, h₁, sub_self, mul_zero]
 
+-- An action that is always worse than another one disappears.
+example [∀ i, Finite (G.strategy i)] {y : ℝ → G.mixedExtension.Profile} (hy : G.IsReplicatorPath y)
+    (h₀ : ∀ i c, 0 < (y 0 i).weights c) {i : N} {b c : G.strategy i}
+    (h : ∀ a, G.payoff (deviate a i b) i < G.payoff (deviate a i c) i) :
+    Filter.Tendsto (fun t => (y t i).weights b) Filter.atTop (nhds 0) :=
+  hy.tendsto_weights_zero (h₀ i c) h
+
 end Replicator
 
 section Satisfaction

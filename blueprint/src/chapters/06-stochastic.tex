@@ -3764,3 +3764,63 @@ Throughout this section, each player's stage payoffs are bounded.
   \uses{thm:small-steps-dominant}
   Use Theorem~\ref{thm:small-steps-dominant} with $g = 1/16$ and $\delta = 1/100$. The sum is $2 e^{-49/8} < 2/300$.
 \end{proof}
+
+\begin{theorem}[Limits of the replicator dynamics]
+  \label{thm:multi-replicator-limits}
+  \lean{GameTheoryLib.StrategicGame.replicator_eq_zero_iff, GameTheoryLib.StrategicGame.replicator_eq_zero_of_isNashEquilibrium, GameTheoryLib.StrategicGame.IsReplicatorPath.weights_pos, GameTheoryLib.StrategicGame.IsReplicatorPath.weights_eq_zero, GameTheoryLib.StrategicGame.IsReplicatorPath.isNashEquilibrium_of_tendsto, GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_weights_zero}
+  \leanok
+  \uses{thm:multi-replicator, def:nash-eq}
+  Take the replicator dynamics from Theorem~\ref{thm:multi-replicator} for a game with finitely many players.
+  \begin{enumerate}
+    \item A profile $x$ is a rest point if and only if $u_i(c, x_{-i}) = u_i(x)$ for all $i$ and all $c$ with $x_i(c) > 0$. So each equilibrium is a rest point.
+  \end{enumerate}
+  Now let each player have finitely many actions, and let $y$ be a path.
+  \begin{enumerate}
+    \setcounter{enumi}{1}
+    \item If $y_i(0)(c) > 0$, then $y_i(t)(c) > 0$ for all $t \ge 0$. If $y_i(0)(c) = 0$, then $y_i(t)(c) = 0$ for all $t \ge 0$.
+    \item If all actions are in use at the time $0$ and $y(t)$ converges, then the limit is an equilibrium.
+    \item If $u_i(b, a_{-i}) < u_i(c, a_{-i})$ for all $a$, and $y_i(0)(c) > 0$, then $y_i(t)(b) \to 0$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The growth rate $u_i(c, y_{-i}) - u_i(y)$ is bounded. This gives the second part. If the limit $z$ satisfies $u_i(c, z_{-i}) > u_i(z)$, then $y_i(c)$ grows exponentially from some time on, but it is at most $1$. For the last part, the ratio $y_i(b) / y_i(c)$ shrinks exponentially.
+\end{proof}
+
+\begin{theorem}[Replicator dynamics with opposite interests]
+  \label{thm:multi-replicator-zero-sum}
+  \lean{GameTheoryLib.StrategicGame.IsReplicatorPath.hasDerivWithinAt_relEntropy, GameTheoryLib.StrategicGame.IsReplicatorPath.antitoneOn_relEntropy, GameTheoryLib.StrategicGame.IsReplicatorPath.relEntropy_eq, GameTheoryLib.StrategicGame.IsReplicatorPath.eq_of_tendsto}
+  \leanok
+  \uses{thm:multi-replicator, def:nash-eq}
+  Take a finite game with two players and a constant sum of the payoffs. Let $p$ be an equilibrium, let $y$ be a path of the replicator dynamics, and let $D(t) = \sum_i \sum_c p_i(c) \log (p_i(c) / y_i(t)(c))$.
+  \begin{enumerate}
+    \item If $y(0)$ uses all actions of $p$, then $D$ does not grow for $t \ge 0$.
+    \item If $p$ and $y(0)$ use all actions, then $D$ is constant for $t \ge 0$.
+    \item If $p$ and $y(0)$ use all actions and $y(t)$ converges to $z$, then $y(t) = z$ for all $t \ge 0$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:multi-replicator-limits}
+  The derivative of $D$ is $\sum_i (u_i(y) - u_i(p_i, y_{-i}))$. For two players and a constant sum, $u_i(p_i, y_j)$ is this constant minus $u_j(y_j, p_i)$, which is at most $u_j(p)$. So the derivative is at most $0$. If $p$ uses all actions, then there is equality. In the last part, $z$ is an equilibrium by Theorem~\ref{thm:multi-replicator-limits}. Since $p$ uses all actions, each action of a player gives the same payoff against $z$. So the function $D$ for $z$ instead of $p$ is constant, and it converges to $0$.
+\end{proof}
+
+\begin{theorem}[Matching pennies with positive payoffs]
+  \label{thm:circling-pennies}
+  \lean{GameTheoryLib.Examples.CirclingPennies.game, GameTheoryLib.Examples.CirclingPennies.sum_payoff, GameTheoryLib.Examples.CirclingPennies.payoff_mem, GameTheoryLib.Examples.CirclingPennies.not_isNashEquilibrium, GameTheoryLib.Examples.CirclingPennies.center, GameTheoryLib.Examples.CirclingPennies.isNashEquilibrium_center, GameTheoryLib.Examples.CirclingPennies.not_tendsto, GameTheoryLib.Examples.CirclingPennies.exists_far_le}
+  \leanok
+  \uses{thm:multi-replicator, def:small-steps, def:nash-eq}
+  In matching pennies, let the winner get $3/4$ and the other player $1/4$. No pure profile is an equilibrium, and the uniform mixed strategies are an equilibrium.
+  \begin{enumerate}
+    \item If a path of the replicator dynamics uses all actions at the start and does not start at this equilibrium, then it does not converge.
+    \item For cross learning with a step $l \in (0, 1]$, there are $C$ and $0 < q < 1$ such that the strategies are $\delta$-close to a pure profile after $t$ rounds, except with a probability of at most $C q^t / \sqrt{\delta}$. This holds for all first strategies, all $t$ and all $0 < \delta \le 1$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:multi-replicator-limits, thm:multi-replicator-zero-sum, thm:reinforcement}
+  If the path converges, then it is constant by Theorem~\ref{thm:multi-replicator-zero-sum}. Then it starts at an equilibrium that uses all actions, and both actions give the same payoff. So it starts at the uniform strategies. The second part is Theorem~\ref{thm:reinforcement}.
+\end{proof}

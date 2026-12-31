@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -252,6 +252,8 @@ goes to zero exponentially (`exists_far_le_cross` in [Reinforcement.lean](../Gam
 profile with a positive probability at the start (`exists_forall_le_close_cross`). So the result does not have to be an equilibrium. Only for smaller and
 smaller steps, the replicator dynamics describe the rule, and only for a fixed time (`exists_sq_le_mul` in
 [SmallSteps.lean](../GameTheoryLib/Repeated/Learning/SmallSteps.lean)). The payoffs must be positive: if all payoffs are zero, then the strategies never change.
+In matching pennies with positive payoffs, the replicator dynamics do not converge, but cross learning settles (`not_tendsto` and `exists_far_le` in
+[CirclingPennies.lean](../GameTheoryLib/Examples/Repeated/CirclingPennies.lean)).
 
 **Two misprints.** In the second formula of (6.10), the payoff must be the one of the action that was used, $`u_{j',t}`$ and not $`u_{i',t}`$. Otherwise, the
 probabilities do not add up to one in general. In the line before the result of (6.15), the sum has the payoffs with a minus sign and is also subtracted. One of

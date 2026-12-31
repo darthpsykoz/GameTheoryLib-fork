@@ -19,6 +19,18 @@ example (q : SignType → GameTheoryLib.MixedStrategy Bool) :
 
 end BigMatch
 
+section CirclingPennies
+
+open Filter GameTheoryLib.Examples.CirclingPennies
+
+-- From each start that uses both sides and is not the center, there is a path without a limit.
+example (x : game.mixedExtension.Profile) (h₀ : ∀ i c, 0 < (x i).weights c) (hx : x ≠ center) :
+    ∃ y, game.IsReplicatorPath y ∧ y 0 = x ∧ ∀ z, ¬Tendsto y atTop (nhds z) := by
+  obtain ⟨y, hy, rfl⟩ := StrategicGame.exists_isReplicatorPath x
+  exact ⟨y, hy, rfl, not_tendsto hy h₀ hx⟩
+
+end CirclingPennies
+
 section CoordinationPlay
 
 open GameTheoryLib.Examples GameTheoryLib.StochasticGame

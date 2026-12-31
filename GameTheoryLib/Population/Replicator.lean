@@ -4,14 +4,11 @@ public import GameTheoryLib.MathlibExtras.RelativeEntropy
 public import GameTheoryLib.Population.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
+import GameTheoryLib.MathlibExtras.GrowthRate
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -45,34 +42,6 @@ Reference: Sandholm, *Population Games and Deterministic Evolutionary Dynamics* 
 
 variable {G : PopulationGame A} {x : ℝ → StdSimplex ℝ A} {t : ℝ}
 
-/-- A function on `[0, ∞)` whose derivative is never negative is monotone. -/
-private theorem monotoneOn_Ici {f f' : ℝ → ℝ}
-    (hf : ∀ t, 0 ≤ t → HasDerivWithinAt f (f' t) (Ici 0) t) (hf' : ∀ t, 0 ≤ t → 0 ≤ f' t) :
-    MonotoneOn f (Ici 0) := by
-  refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
-    (fun t ht => (hf t ht).continuousWithinAt) (f' := f') (fun t ht => ?_) fun t ht => ?_
-  all_goals rw [interior_Ici] at ht
-  · rw [interior_Ici]
-    exact (hf t ht.le).mono Ioi_subset_Ici_self
-  · exact hf' t ht.le
-
-/-- If the growth rate of a nonnegative function is at least `c`, then the function grows at least
-exponentially with the rate `c`. -/
-private theorem mul_exp_le {f g : ℝ → ℝ} {c : ℝ}
-    (hf : ∀ t, 0 ≤ t → HasDerivWithinAt f (f t * g t) (Ici 0) t) (hf₀ : ∀ t, 0 ≤ t → 0 ≤ f t)
-    (hg : ∀ t, 0 ≤ t → c ≤ g t) (ht : 0 ≤ t) : f 0 * Real.exp (c * t) ≤ f t := by
-  have hd (s : ℝ) (hs : 0 ≤ s) : HasDerivWithinAt (fun s => f s * Real.exp (-(c * s)))
-      (f s * Real.exp (-(c * s)) * (g s - c)) (Ici 0) s := by
-    have h₁ : HasDerivAt (fun s => Real.exp (-(c * s))) (Real.exp (-(c * s)) * -c) s := by
-      simpa using (((hasDerivAt_id s).const_mul c).neg).exp
-    exact ((hf s hs).mul h₁.hasDerivWithinAt).congr_deriv (by ring)
-  have h₁ := monotoneOn_Ici hd (fun s hs => mul_nonneg
-    (mul_nonneg (hf₀ s hs) (Real.exp_pos _).le) (sub_nonneg.mpr (hg s hs))) self_mem_Ici ht ht
-  simp only [mul_zero, neg_zero, Real.exp_zero, mul_one] at h₁
-  calc f 0 * Real.exp (c * t) ≤ f t * Real.exp (-(c * t)) * Real.exp (c * t) :=
-        mul_le_mul_of_nonneg_right h₁ (Real.exp_pos _).le
-    _ = f t := by rw [mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]
-
 namespace IsReplicatorSolution
 
 /-- The dynamics do not depend on time, so a later part of a solution is a solution. -/
@@ -98,36 +67,15 @@ theorem hasDerivWithinAt_relEntropy [Fintype A]
     (h : G.IsReplicatorSolution x) {p : StdSimplex ℝ A} (ht : 0 ≤ t)
     (hp : ∀ a, 0 < p.weights a → 0 < (x t).weights a) :
     HasDerivWithinAt (fun s => relEntropy p (x s))
-      (G.groupPayoff (x t) (x t) - G.groupPayoff p (x t)) (Ici 0) t := by
-  have hsum : G.groupPayoff (x t) (x t) - G.groupPayoff p (x t) =
-      ∑ a, p.weights a * (G.groupPayoff (x t) (x t) - G.payoff (x t) a) := by
-    simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, StdSimplex.total_of_fintype,
-      one_mul, ← groupPayoff_eq_sum]
-  rw [hsum]
-  refine HasDerivWithinAt.fun_sum fun a _ => ?_
-  rcases (p.weights_nonneg a).eq_or_lt with ha | ha
-  · simp only [← ha, zero_mul]
-    exact hasDerivWithinAt_const _ _ _
-  · have hx := hp a ha
-    have h₁ := ((hasDerivWithinAt_const t (Ici 0) (p.weights a)).fun_div (h t ht a) hx.ne').log
-      (div_pos ha hx).ne'
-    refine (h₁.const_mul (p.weights a)).congr_deriv ?_
-    have h₂ := hx.ne'
-    have h₃ := ha.ne'
-    field_simp
-    ring
+      (G.groupPayoff (x t) (x t) - G.groupPayoff p (x t)) (Ici 0) t :=
+  hasDerivWithinAt_relEntropy_of_rate (h t ht) hp
 
 /-- An action that is in use cannot earn more than the average payoff by a fixed amount forever. -/
 theorem exists_payoff_sub_lt (h : G.IsReplicatorSolution x) {a : A} (ha : 0 < (x 0).weights a)
     {c : ℝ} (hc : 0 < c) :
-    ∃ t, 0 ≤ t ∧ G.payoff (x t) a - G.groupPayoff (x t) (x t) < c := by
-  by_contra! hge
-  -- Otherwise the share of `a` would grow exponentially.
-  have hinf : Tendsto (fun t => (x 0).weights a * Real.exp (c * t)) atTop atTop :=
-    (Real.tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop hc)).const_mul_atTop ha
-  obtain ⟨t, ht, ht₀⟩ := ((hinf.eventually_gt_atTop 1).and (eventually_ge_atTop 0)).exists
-  have hle := mul_exp_le (fun s hs => h s hs a) (fun s _ => (x s).weights_nonneg a) hge ht₀
-  exact absurd (hle.trans ((x t).weights_apply_le_one a)) (not_le.mpr ht)
+    ∃ t, 0 ≤ t ∧ G.payoff (x t) a - G.groupPayoff (x t) (x t) < c :=
+  exists_rate_lt (fun t ht => h t ht a) (fun t _ => (x t).weights_nonneg a)
+    (fun t _ => (x t).weights_apply_le_one a) ha hc
 
 section Finite
 
@@ -160,19 +108,10 @@ Reference: Sandholm, *Population Games and Deterministic Evolutionary Dynamics* 
 theorem weights_eq_zero (h : G.IsReplicatorSolution x) {a : A} (ha : (x 0).weights a = 0)
     (ht : 0 ≤ t) : (x t).weights a = 0 := by
   obtain ⟨C, hC⟩ := exists_abs_sub_le hG
-  have hd (s : ℝ) (hs : 0 ≤ s) : HasDerivWithinAt
-      (fun s => -((x s).weights a * Real.exp (-(C * s))))
-      ((x s).weights a * Real.exp (-(C * s)) *
-        (C - (G.payoff (x s) a - G.groupPayoff (x s) (x s)))) (Ici 0) s := by
-    have h₁ : HasDerivAt (fun s => Real.exp (-(C * s))) (Real.exp (-(C * s)) * -C) s := by
-      simpa using (((hasDerivAt_id s).const_mul C).neg).exp
-    exact ((h s hs a).mul h₁.hasDerivWithinAt).neg.congr_deriv (by ring)
-  have h₁ := monotoneOn_Ici hd (fun s _ => mul_nonneg
-    (mul_nonneg ((x s).weights_nonneg a) (Real.exp_pos _).le)
-    (sub_nonneg.mpr (abs_le.mp (hC (x s) a)).2)) self_mem_Ici ht ht
-  simp only [ha, zero_mul, neg_zero] at h₁
-  refine le_antisymm ?_ ((x t).weights_nonneg a)
-  exact nonpos_of_mul_nonpos_left (neg_nonneg.mp h₁) (Real.exp_pos _)
+  have h₁ := le_mul_exp (fun s hs => h s hs a) (fun s _ => (x s).weights_nonneg a)
+    (fun s _ => (abs_le.mp (hC (x s) a)).2) ht
+  rw [ha, zero_mul] at h₁
+  exact le_antisymm h₁ ((x t).weights_nonneg a)
 
 /-- If every action is in use at time `0` and the state converges, then the limit is a Nash
 equilibrium.

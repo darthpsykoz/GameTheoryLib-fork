@@ -90,6 +90,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.BetterReplySecure}, \leanmod{GameTheoryLib.NormalForm.DiscontinuousExistence} and \leanmod{GameTheoryLib.NormalForm.RecursiveUpset}.
   \item \textbf{Mixed equilibria if the payoffs can jump:}
         \leanmod{GameTheoryLib.NormalForm.DiscontinuousMixed} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineMixed}.
+  \item \textbf{Random places for three sellers:}
+        \leanmod{GameTheoryLib.NormalForm.ThreeSellers}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -5651,4 +5653,43 @@ Let there be finitely many players. In the first three statements, the set of ac
   Let the first player choose $x$ at random. If $x < \frac12$ has at most the probability $\frac13$, then $y = 1$ holds the first player to at most $\frac13$. Otherwise there is some $t < \frac12$ such that $x < t$ has more than the probability $\frac13$, and then $y = t$ holds the first player to at most $\frac13$.
 
   Now let the second player choose $y$ at random, and let $p$ be the probability of $y < 1$. If $p > \frac13$, then the first player gets $p$ with $x = 1$. Let $p \le \frac13$. If $y < \frac12$ has the probability zero, then $x = 0$ gives at least $1 - p$. Otherwise there is some $t < \frac12$ such that $y < t$ has a positive probability, and $x = t$ gives more than $1 - 2p \ge \frac13$. So the first player can always get more than $\frac13$. In an equilibrium, the payoff of the first player would be more than $\frac13$ and at most $\frac13$.
+\end{proof}
+
+\section{Random places for three sellers}
+
+Three sellers choose places on the line $[0, 1]$, and each customer goes to the nearest seller, as in Definition~\ref{def:places-game}.
+
+\begin{definition}[The middle half]
+  \label{def:middle-half}
+  \lean{GameTheoryLib.middleHalf, GameTheoryLib.integral_middleHalf}
+  \leanok
+  Let $\mu$ be the mixed strategy that chooses a place in $[\frac14, \frac34]$, where all places have the same probability. So the average of a measurable function $f$ is $2 \int_{1/4}^{3/4} f(t) \, \mathrm{d}t$.
+\end{definition}
+
+\begin{lemma}[All places in the middle are equally good]
+  \label{lem:middle-half-share}
+  \lean{GameTheoryLib.integral_share_middleHalf, GameTheoryLib.integral_share_middleHalf_lt}
+  \leanok
+  \uses{def:middle-half, def:places-game}
+  Let two sellers choose their places independently with $\mu$, and let the third one choose the place $a \in [0, 1]$. The average share of the third one is $\frac13$ if $\frac14 \le a \le \frac34$, and less than $\frac13$ otherwise.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:places-shares}
+  Let $u < v$ be the places of the other two. We can leave out the cases $u = v$, $u = a$ and $v = a$, because they have the probability zero. The share at $a$ is $\frac{a + u}{2}$ if $a < u$, $\frac{v - u}{2}$ if $u < a < v$, and $1 - \frac{a + v}{2}$ if $v < a$. For a fixed $u$, the average over $v$ is a quadratic polynomial in $u$ on both sides of $a$. The average over $u$ is then $\frac13$ if $\frac14 \le a \le \frac34$. For $a < \frac14$, it is $\frac{a}{2} + \frac{5}{24}$, and for $a > \frac34$, it is $\frac{1 - a}{2} + \frac{5}{24}$. Both are less than $\frac13$.
+\end{proof}
+
+\begin{theorem}[The equilibrium of three sellers]
+  \label{thm:three-sellers}
+  \lean{GameTheoryLib.payoff_three_middleHalf, GameTheoryLib.isNashEquilibrium_three_middleHalf}
+  \leanok
+  \uses{def:middle-half, def:places-game, def:measure-extension, def:nash-eq}
+  If all three sellers use the mixed strategy $\mu$, then this is a Nash equilibrium in mixed strategies, and each seller gets $\frac13$ on average. This result of Shaked is reported in~\cite[\S4.1]{GabszewiczThisse1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:middle-half-share, lem:places-shares}
+  By Lemma~\ref{lem:middle-half-share}, each place in $[\frac14, \frac34]$ gives $\frac13$ against the other two. So $\mu$ also gives $\frac13$, and no place gives more. For mixed deviations, it is enough to look at fixed places.
 \end{proof}

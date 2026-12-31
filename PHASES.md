@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BB | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BC | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1449,6 +1449,16 @@ In 2AA, three sellers on a street have no stable places. Is there an equilibrium
 - [x] **[A game without a mixed equilibrium](GameTheoryLib/Examples/NormalForm/NoMixedEquilibrium.lean).** The game of Sion and Wolfe is better-reply secure in pure strategies, but it has no equilibrium, also not in mixed strategies. So the condition has to hold for the game with mixed strategies.
 
 **Plan & Read.** [Implementation plan](plans/2BB.md). `[LT11]` §2.2.6 with the [errata](plans/LT11-errata.md#mixed-equilibria-and-better-replies), `[BO99]` §4.3, `[GT92]` §4.1 (historical: `[Ren99]`, `[SW57]`).
+
+### 2BC Random places for three sellers
+
+In 2BB, three sellers on a street have an equilibrium with random places, but the theorem does not say which one. Here is a simple one.
+
+- [x] **[All places in the middle are equally good](GameTheoryLib/NormalForm/ThreeSellers.lean).** Let two sellers take random places in the middle half of the street, from $1/4$ to $3/4$, all with the same probability. Then the third seller gets on average $1/3$ of the customers at each place in the middle half
+  (`integral_share_middleHalf`), and less at all other places (`integral_share_middleHalf_lt`).
+- [x] **[The equilibrium](GameTheoryLib/NormalForm/ThreeSellers.lean).** So it is a Nash equilibrium that all three sellers do this (`isNashEquilibrium_three_middleHalf`). Each of them gets $1/3$ on average (`payoff_three_middleHalf`).
+
+**Plan & Read.** [Implementation plan](plans/2BC.md). `[GT92]` §4.1.
 
 ---
 

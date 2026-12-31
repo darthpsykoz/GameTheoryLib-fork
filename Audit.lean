@@ -1871,6 +1871,12 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.NoMixedEquilibrium.not_isNashEquilibrium
 #print axioms GameTheoryLib.Examples.NoMixedEquilibrium.not_isMixedBetterReplySecure
 
+-- Phase 2BC · Random places for three sellers
+#print axioms GameTheoryLib.integral_share_middleHalf
+#print axioms GameTheoryLib.integral_share_middleHalf_lt
+#print axioms GameTheoryLib.payoff_three_middleHalf
+#print axioms GameTheoryLib.isNashEquilibrium_three_middleHalf
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

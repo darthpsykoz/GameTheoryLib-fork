@@ -1112,3 +1112,19 @@ example {G : StrategicGame (Fin 2) ℝ} [∀ i, MeasurableSpace (G.strategy i)]
   exact (h.continuousAt.eventually (eventually_gt_nhds hlt)).mono fun y hy => hy.le
 
 end DiscontinuousMixed
+
+section ThreeSellers
+
+-- Three sellers have no stable places, but the random places in the middle half are stable.
+example : (¬ ∃ x, (placesGame (Fin 3)).IsNashEquilibrium x) ∧
+    (placesGame (Fin 3)).measureExtension.IsNashEquilibrium fun _ => middleHalf :=
+  ⟨fun h => by simpa using (exists_isNashEquilibrium_places_iff 3).1 h,
+    isNashEquilibrium_three_middleHalf⟩
+
+-- The average place is the center of the line.
+example : ∫ b : Set.Icc (0 : ℝ) 1, (b : ℝ)
+    ∂(middleHalf : MeasureTheory.Measure (Set.Icc (0 : ℝ) 1)) = 1 / 2 := by
+  rw [integral_middleHalf measurable_id', integral_id]
+  norm_num
+
+end ThreeSellers

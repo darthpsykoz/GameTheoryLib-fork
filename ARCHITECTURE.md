@@ -222,6 +222,7 @@ GameTheoryLib/
 │   ├── PlacesOnLineCount.lean            numbers of sellers with stable places (Phase 2AA)
 │   ├── PlacesOnLineMarkets.lean          left and right markets of these sellers (Phase 2AA)
 │   ├── PlacesOnLineMixed.lean            sellers with random places (Phase 2BB)
+│   ├── ThreeSellers.lean                 the random places of three sellers (Phase 2BC)
 │   ├── VirtualImplementation.lean       rules that lead almost always to a goal (Phase 2AY)
 │   ├── WeaklyAcyclic.lean                weakly acyclic games & random improvements
 │   ├── Experiments.lean                  players who learn by trying other actions (Phase 2AR)
@@ -785,6 +786,7 @@ Active module flow:
   MathlibExtras/{ProbabilityMeasureFixedPoint, ProductMeasure, WeakLowerBound}
     + NormalForm/{ContinuousGames, DiscontinuousExistence} ──► NormalForm/DiscontinuousMixed
   NormalForm/{DiscontinuousMixed, PlacesOnLineMarkets} ──► NormalForm/PlacesOnLineMixed
+  MathlibExtras/ProductMeasure + NormalForm/{PlacesOnLine, PlacesOnLineMixed} ──► NormalForm/ThreeSellers
   MathlibExtras/{KyFan, StdSimplex} ──► MathlibExtras/SimplexProduct
   MathlibExtras/SimplexProduct + MeanField/Basic ──► MeanField/Existence
   NormalForm/ConcaveVI ──► NormalForm/VariationalStability

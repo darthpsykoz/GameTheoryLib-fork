@@ -59,6 +59,7 @@ public import GameTheoryLib.NormalForm.StrictlyPerfect
 public import GameTheoryLib.NormalForm.StrongEquilibrium
 public import GameTheoryLib.NormalForm.Supermodular
 public import GameTheoryLib.NormalForm.SupermodularRationalizable
+public import GameTheoryLib.NormalForm.ThreeSellers
 public import GameTheoryLib.NormalForm.TwoPlayer
 public import GameTheoryLib.NormalForm.Undominated
 public import GameTheoryLib.NormalForm.VariationalStability

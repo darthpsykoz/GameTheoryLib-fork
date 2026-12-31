@@ -685,7 +685,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8S)
+-- Phase 8 · Coalitional games (8A–8T)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -781,6 +781,12 @@ run_cmd do
 #print axioms GameTheoryLib.CoalitionalGame.HasTransfer.eq_of_unanimityGame
 #print axioms GameTheoryLib.CoalitionalGame.SatisfiesDubeyAxioms.eq_shapleyValue
 #print axioms GameTheoryLib.CoalitionalGame.HasTransfer.eq_banzhafValue
+#print axioms GameTheoryLib.CoalitionalGame.IsRepresentation.exists_isHomogeneous
+#print axioms GameTheoryLib.CoalitionalGame.IsStrongVotingGame.isRepresentation_quota_iff
+#print axioms GameTheoryLib.CoalitionalGame.IsStrongVotingGame.quota_le_quota_of_mem_nucleolus
+#print axioms GameTheoryLib.CoalitionalGame.IsStrongVotingGame.isRepresentation_of_mem_nucleolus
+#print axioms GameTheoryLib.CoalitionalGame.IsStrongVotingGame.mem_nucleolus_of_isHomogeneous
+#print axioms GameTheoryLib.CoalitionalGame.IsStrongVotingGame.isHomogeneous_of_mem_nucleolus
 #print axioms GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover
 #print axioms GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le
 #print axioms GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff
@@ -1305,6 +1311,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CoreAxioms.without_superadditive
 #print axioms GameTheoryLib.Examples.CoreAxioms.without_weaklyConsistent
 #print axioms GameTheoryLib.Examples.Windfall.not_isCoalitionallyMonotone
+#print axioms GameTheoryLib.Examples.Parliament.nucleolus_six
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq

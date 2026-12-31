@@ -154,6 +154,19 @@ example : ![2, -1, 0] ∉ (PairGame.game (0 : ℚ) 0 (-1)).core := by
 
 end PairGame
 
+section Parliament
+
+-- The nucleolus can describe a game although no weights are homogeneous.
+example : ∃ x ∈ Parliament.six.nucleolus,
+    Parliament.six.IsRepresentation (Parliament.six.quota x) x ∧ ¬ Parliament.six.IsHomogeneous x := by
+  have h := CoalitionalGame.isRepresentation_majorityGame (q := 5) (by norm_num)
+    ![2, 2, 2, 1, 1, 1]
+  have hx := Parliament.nucleolus_six.ge rfl
+  have h' := Parliament.isStrongVotingGame_six.isRepresentation_of_mem_nucleolus hx h
+  exact ⟨_, hx, h', Parliament.not_isHomogeneous_six h'⟩
+
+end Parliament
+
 section RicherOffer
 
 open BargainingGame

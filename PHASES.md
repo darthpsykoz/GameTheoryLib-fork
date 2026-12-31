@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Q | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8S | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8T | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2457,6 +2457,23 @@ of these members had the power $1/462$ before, and $4/2145$ after it, which is l
 
 **Plan & Read.** [Implementation plan](plans/8.md#8s-voting-games-and-power). `[MSZ20]` §19.6 and Exercise 18.12, `[Str94]` §§1 and 3, and
 `[Win02]` §6 (historical: `[DS79]`, `[Dub75]`, `[SS54]`).
+
+### 8T Weights in majority games
+
+- [x] **Which weights describe the players?** In a [weighted majority game](GameTheoryLib/Coalitional/WeightedMajority.lean), a coalition
+  wins if its weights reach a quota. Different weights can give the same game. Let exactly one of two complementary
+  coalitions win. If the game has any weights, then the nucleolus is such a vector of weights
+  (`isRepresentation_of_mem_nucleolus`). Among all weights with sum one, it makes the lightest winning coalition as heavy as
+  possible (`quota_le_quota_of_mem_nucleolus`).
+- [x] **Homogeneous weights.** Suppose that some weights are the same for all minimal winning coalitions. Then the nucleolus
+  has this property too (`isHomogeneous_of_mem_nucleolus`). It is the only such vector with sum one in which null players
+  have no weight (`mem_nucleolus_of_isHomogeneous`).
+
+**Example.** Three [parties](GameTheoryLib/Examples/Coalitional/Parliament.lean) have $4$, $4$ and $1$ seats, but the nucleolus gives
+them the same weight. For six parties with $2,2,2,1,1,1$ seats, no weights are homogeneous. There the nucleolus is proportional to the
+seats.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8t-weights-in-majority-games). `[MSZ20]` §21.7 (historical: `[Pel68]`).
 
 ---
 

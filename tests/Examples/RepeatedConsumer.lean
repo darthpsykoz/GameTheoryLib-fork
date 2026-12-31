@@ -515,6 +515,24 @@ example : ¬ PlanarTargets.game.IsApproachable (PlanarTargets.target (2 / 3)) :=
 
 end PlanarTargets
 
+section PowerCooperation
+
+open GameTheoryLib.Examples.PowerControl
+open scoped NNReal
+
+-- Two patient users can keep the powers of the agreement.
+example : ∃ δ₀ < 1, ∀ δ, δ₀ ≤ δ → ∀ (h₀ : 0 ≤ δ) (h₁ : δ < 1),
+    (repeatedPowerGame (fun _ : Fin 2 => 1) 1 (fun _ => 1)
+      (fun x => Real.exp (-(1 / 2 / x))) h₀ h₁).IsSubgamePerfect
+        ((grimPlan _ _ _ _ h₀ h₁ (1 / 2 : ℝ≥0) (1 / 3)).profile true) := by
+  refine exists_isSubgamePerfect_grimPlan (fun _ => one_pos) one_pos (fun _ => one_pos) ?_
+    (fun _ => (Real.exp_pos _).le) (by norm_num) ?_ (by norm_num)
+  · rw [show ((1 / 2 : ℝ≥0) : ℝ) = 1 / 2 by norm_num]
+    exact isPeak_exp (by norm_num)
+  · convert isTarget_exp (b := 1) (c := 1 / 2) (by norm_num) (by norm_num) using 1 <;> norm_num
+
+end PowerCooperation
+
 section PrisonersDilemma
 
 open RepeatedPrisonersDilemma

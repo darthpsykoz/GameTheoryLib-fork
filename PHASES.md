@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10H | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -3265,6 +3265,23 @@ and 3.3, `[MSZ20]` ch. 13 and `[Fri71]` §§III–IV, VI–VII.
 all long games gives them only the payoffs of mutual defection.
 
 **Plan & Read.** [Implementation plan](plans/10H.md). `[MSZ20]` §13.8.
+
+### 10I Power control again and again
+
+This continues the power control of 2K. The same transmitters share a channel in every round. After each round, the game stops with a fixed
+probability. The users only see the total power at the receiver.
+
+- [x] **The exact condition.** All users keep [lower powers](GameTheoryLib/Examples/Repeated/PowerCooperation.lean) because a deviation ends the
+  agreement for all time. This is a subgame-perfect equilibrium if and only if the probability to stop is small enough
+  (`PowerControl.isSubgamePerfect_grimPlan_iff`).
+- [x] **The condition of the book.** It is stronger than necessary (`PowerControl.isSubgamePerfect_grimPlan_of_le`).
+- [x] **Patient users.** If the agreement is different from the equilibrium of one round, then patient users can keep it
+  (`PowerControl.exists_isSubgamePerfect_grimPlan`).
+
+**Example.** The users must [remember a deviation](GameTheoryLib/Examples/Repeated/PowerForgiveness.lean). If they only look at the last round, then one
+user can end the punishment too early.
+
+**Plan & Read.** [Implementation plan](plans/10I.md). `[LT11]` §7.6.1 with the [errata](plans/LT11-errata.md#repeated-power-control).
 
 ---
 

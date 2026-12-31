@@ -1,13 +1,13 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [10I](10I.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions, and so does one on convergence.
+of the equilibrium need more assumptions, and so does one on convergence. One formula for a strategy needs a correction.
 
 | Finding | Book | Status |
 |---|---|---|
@@ -15,6 +15,7 @@ of the equilibrium need more assumptions, and so does one on convergence.
 | [Submodular games](#submodular-games) | Theorem 59, §2.2.4 | False for three players, counterexample and two-player case proved |
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
+| [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
 
 ## Existence for standard best responses
 
@@ -81,3 +82,25 @@ lowers its power to $3/4$, not $1$ (`PowerControl.isNashEquilibrium_limited_iff`
 
 **Repair.** There is exactly one equilibrium. It is the fixed point of the best responses cut off at the limits, and
 iterating them converges to it (`PowerControl.existsUnique_isNashEquilibrium_boundedGame`).
+
+## Repeated power control
+
+Theorem 185 gives a plan for a game with many rounds. All users see the total power $`\omega=\sigma^2+\sum_i\eta_ip_i`$ at the receiver. The formula (7.27)
+says that a user has the power of the agreement if $`\omega(t)=2\sigma^2/(1-(K-1)\gamma^*)`$, and the power of the equilibrium of one round
+otherwise.
+
+**The number.** In the agreement, each received power is $`\sigma^2\gamma^*/(1-(K-1)\gamma^*)`$ by (7.28). So the total is
+$`\sigma^2(1+\gamma^*)/(1-(K-1)\gamma^*)`$ (`PowerControl.signal_equalPowers`). The printed number has $2$ instead of
+$`1+\gamma^*`$. The same number is in (7.33) and in the text on page 201. Both are equal only for $`\gamma^*=1`$, and this is not possible for
+two or more users.
+
+**The memory.** The formula only uses one total. The text says that a user plays the punishment if a deviation was detected, and this can also mean
+for all time. If the users only look at the last round, then the plan is not a subgame-perfect equilibrium in general, even with the right number.
+
+**Counterexample.** Take two users with noise, gains and rates equal to one, $`f(x)=e^{-1/(4x)}`$ and $`\lambda=1/10`$. Then
+$`\beta^*=1/4`$ and $`\gamma^*=1/5`$, and the condition (7.26) is true. In the punishment, both users should have the power $1/3$. If one user takes $1/6$, then the
+total is $3/2$, as in the agreement. So the punishment ends, and this user gains (`PowerControl.grim_but_not_forgetful` in
+[PowerForgiveness.lean](../GameTheoryLib/Examples/Repeated/PowerForgiveness.lean)).
+
+**Repair.** A user has the power of the agreement only if the total was the right one in all earlier rounds. Then (7.26) is enough
+(`PowerControl.isSubgamePerfect_grimPlan_of_le`). The exact condition is weaker (`PowerControl.isSubgamePerfect_grimPlan_iff`).

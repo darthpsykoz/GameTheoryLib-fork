@@ -74,6 +74,9 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{No known end (Phases~10G and~10H).}
         \leanmod{GameTheoryLib.Repeated.LongRun} studies average payoffs over many rounds, and
         strategies that are good for all long games or for all patient players.
+  \item \textbf{Repeated power control (Phase~10I).}
+        \leanmod{GameTheoryLib.Examples.Repeated.PowerCooperation} finds out when transmitters who
+        meet again use lower powers.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -3395,4 +3398,58 @@ Throughout this section, each player's stage payoffs are bounded.
   \leanok
   \uses{thm:exact-patient, thm:exact-long}
   Mutual defection is the only equilibrium of the stage game, and cooperation gives more than the minmax value.
+\end{proof}
+
+\section{Power control again and again}
+
+\begin{definition}[The repeated power control game]
+  \label{def:grim-plan}
+  \lean{GameTheoryLib.Examples.PowerControl.repeatedPowerGame, GameTheoryLib.Examples.PowerControl.equalPowers, GameTheoryLib.Examples.PowerControl.signal, GameTheoryLib.Examples.PowerControl.grimPlan, GameTheoryLib.Examples.PowerControl.signal_equalPowers, GameTheoryLib.Examples.PowerControl.signal_update_eq_iff}
+  \leanok
+  \uses{def:repeated-game, def:pure-promises}
+  Users $1, \ldots, K$ play the power control game of Theorem~\ref{thm:power-control} in every round. After each round, the game goes on with the probability $\delta$. The users only see the total power $s + \sum_i h_i p_i$ at the receiver. For a ratio $g$ with $(K - 1) g < 1$, all
+  users have this ratio if each received power is $s g / (1 - (K - 1) g)$. Then the total is $s (1 + g) / (1 - (K - 1) g)$. If exactly one user changes the power, then the total changes.
+
+  In the \emph{grim plan} for the ratios $\gamma$ and $\beta$, all users have the ratio $\gamma$ as long as the total was the right one in all earlier rounds. After any other total, they have the ratio $\beta$ for all time~\cite[\S7.6.1]{LasaulceTembine2011}.
+\end{definition}
+
+\begin{theorem}[When is the agreement stable?]
+  \label{thm:grim-plan}
+  \lean{GameTheoryLib.Examples.PowerControl.isSubgamePerfect_grimPlan_iff, GameTheoryLib.Examples.PowerControl.isSubgamePerfect_grimPlan_of_le, GameTheoryLib.Examples.PowerControl.exists_isSubgamePerfect_grimPlan}
+  \leanok
+  \uses{def:grim-plan, def:power-plan}
+  Let $f \ge 0$, and let $\beta$ be the ratio of the equilibrium of one round, with $(K - 1) \beta < 1$. Let $\gamma$ be the only ratio that maximizes $v(x) = f(x) (1 - (K - 1) x) / x$ over all $x \ge 0$ with $(K - 1) x < 1$.
+  \begin{enumerate}
+    \item The grim plan is a subgame-perfect equilibrium if and only if
+          \[ (1 - \delta) \Bigl( \frac{f(\beta)}{\beta} (1 - (K - 1) \gamma) - v(\beta) \Bigr) \le v(\gamma) - v(\beta). \]
+    \item For $K \ge 2$, this is true if
+          \[ 1 - \delta \le \frac{1 - (K - 1) \gamma}{(K - 1) \gamma} \cdot \frac{f(\gamma)}{f(\beta)} - \frac{1 - (K - 1) \beta}{(K - 1) \beta}. \]
+          This is the condition of the book~\cite[Theorem~185]{LasaulceTembine2011}.
+    \item If $\gamma \ne \beta$, then the grim plan is a subgame-perfect equilibrium for all $\delta < 1$ close to one.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:pure-self-generation, thm:power-control}
+  It is enough to look at one deviation in one round. After a deviation from the agreement, all users know that something is wrong. The payoffs are $R_i h_i / s$ times $v(\gamma)$ for the agreement, $v(\beta)$ for the punishment, and at most $\frac{f(\beta)}{\beta} (1 - (K - 1) \gamma)$ for a round with
+  a deviation. The user gets this bound with the ratio $\beta$. This gives the first part. During the punishment, all users play an equilibrium of one round, and the next state does not depend on their powers.
+
+  For the second part, multiply the condition by $(K - 1) f(\beta)$. The right side becomes $v(\gamma) - v(\beta)$. On the left side, $(K - 1) f(\beta)$ is larger than the gain $(K - 1) (\beta - \gamma) f(\beta) / \beta$. For the third part, $v(\gamma) > v(\beta)$.
+\end{proof}
+
+\begin{proposition}[A plan that forgets]
+  \label{prop:forgetful-plan}
+  \lean{GameTheoryLib.Examples.PowerControl.forgetfulPlan, GameTheoryLib.Examples.PowerControl.grim_but_not_forgetful}
+  \leanok
+  \uses{def:grim-plan}
+  In the \emph{forgetful plan}, the users only look at the total of the last round. Let there be two users with noise, gains and rates equal to $1$, let $f(x) = e^{-1/(4x)}$ and $\delta = 9/10$. Then $\beta = 1/4$ and $\gamma = 1/5$. The grim plan is a subgame-perfect equilibrium, but the forgetful plan is
+  not.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:grim-plan, prop:power-hierarchy-outage, thm:pure-self-generation, thm:power-control}
+  The condition of the book is $1/10 \le 4 e^{-1/4} - 3$. For the forgetful plan, look at a round with punishment. Both users should have the power $1/3$. If one user takes $1/6$, then the total is $3/2$ as in the agreement, and the punishment ends. The user gets $6 e^{-2}$ in this round and $4 e^{-5/4}$ later,
+  and $\frac{1}{10} \cdot 6 e^{-2} + \frac{9}{10} \cdot 4 e^{-5/4} > 3 e^{-1}$.
 \end{proof}

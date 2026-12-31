@@ -1,5 +1,7 @@
 module
 
+public import GameTheoryLib.Examples.Population.CancellingRules
+public import GameTheoryLib.Examples.Population.ChannelLearning
 public import GameTheoryLib.Examples.Population.CrowdedBar
 public import GameTheoryLib.Examples.Population.HawkDove
 public import GameTheoryLib.Examples.Population.HawksWithRoles

@@ -8,6 +8,40 @@ open scoped Topology
 
 -- Keep sections sorted alphabetically by topic.
 
+section CancellingRules
+
+-- Both rules rest only at the equilibrium, but a population that uses both rests at another state.
+example : CancellingRules.game.HasNashStationarity CancellingRules.first ∧
+    CancellingRules.game.HasNashStationarity CancellingRules.second ∧
+    ∃ x, ¬ CancellingRules.game.IsNashEquilibrium x ∧
+      ∀ a, drift (mixture (fun _ => 1 / 2) ![CancellingRules.first, CancellingRules.second]) x a =
+        0 := by
+  refine ⟨CancellingRules.hasNashStationarity_first, CancellingRules.hasNashStationarity_second,
+    ?_⟩
+  by_contra! h
+  refine CancellingRules.not_hasNashStationarity_mixture fun x => ⟨fun hx => ?_, fun hx a => ?_⟩
+  · by_contra hne
+    obtain ⟨a, ha⟩ := h x hne
+    exact ha (hx a)
+  · simp [drift_mixture, Fin.sum_univ_two, (CancellingRules.hasNashStationarity_first x).2 hx a,
+      (CancellingRules.hasNashStationarity_second x).2 hx a]
+
+end CancellingRules
+
+section ChannelLearning
+
+-- All users start on the second channel and compare the rates. In the long run, more than 60
+-- percent are on the first channel.
+example : ∃ x, IsRevisionPath ((loadGame ChannelLearning.rate).comparisonRule 1) x ∧
+    x 0 = .single 1 ∧ ∀ᶠ t in atTop, 3 / 5 < (x t).weights 0 := by
+  obtain ⟨x, hx, h₀⟩ := ChannelLearning.exists_isRevisionPath le_rfl (.single 1)
+  refine ⟨x, hx, h₀, ?_⟩
+  have h := ((StdSimplex.continuous_weights_apply ℝ 0).tendsto _).comp
+    (ChannelLearning.tendsto_comparisonRule one_pos hx)
+  exact h.eventually_const_lt (by norm_num [ChannelLearning.balanced_weights])
+
+end ChannelLearning
+
 section CrowdedBar
 
 -- The payoffs are not continuous. Otherwise there would be a Nash equilibrium.

@@ -395,6 +395,76 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   For a share $p$ of hawks, the equilibrium earns $\frac{c}{2} \left(p - \frac{v}{c}\right)^2$ more than the average. In the second part, both roles mix.
 \end{proof}
 
+\section{Rules for changing the action}
+
+\begin{definition}[Rules and their drift]
+  \label{def:revision-rule}
+  \lean{GameTheoryLib.PopulationGame.drift, GameTheoryLib.PopulationGame.IsRevisionPath, GameTheoryLib.PopulationGame.HasNashStationarity, GameTheoryLib.PopulationGame.HasPositiveCorrelation, GameTheoryLib.PopulationGame.excessPayoffRule, GameTheoryLib.PopulationGame.comparisonRule, GameTheoryLib.PopulationGame.imitationRule, GameTheoryLib.PopulationGame.mixture}
+  \leanok
+  \uses{def:population-game}
+  Let there be finitely many actions. A rule gives the rate $\rho_{ba}(x)$ at which agents switch from $b$ to $a$ in the state $x$. The \emph{drift} is
+  \[ V_a(x) = \sum_b x_b \rho_{ba}(x) - x_a \sum_b \rho_{ab}(x), \]
+  and a path follows the rule if $\dot x = V(x)$ for all $t \ge 0$~\cite[\S 6.7]{LasaulceTembine2011}. A rule has \emph{Nash stationarity} if the drift is zero exactly at the Nash equilibria. It has \emph{positive correlation} if $\sum_a V_a(x) F_a(x) > 0$ whenever the drift is not zero. We write $r_+ = \max(0, r)$. The \emph{excess payoff rule} has $\rho_{ba}(x) = (F_a(x) - x \cdot F(x))_+$. The \emph{comparison rule} with the exponent $\gamma$ has $\rho_{ba}(x) = (F_a(x) - F_b(x))_+^\gamma$. The \emph{imitation rule} has $\rho_{ba}(x) = x_a (F_a(x) - F_b(x))_+$. A \emph{mixture} of rules has the rates $\sum_i w_i \rho^i_{ba}(x)$.
+\end{definition}
+
+\begin{theorem}[Rest points of the rules]
+  \label{thm:revision-rules}
+  \lean{GameTheoryLib.PopulationGame.hasNashStationarity_excessPayoffRule, GameTheoryLib.PopulationGame.hasPositiveCorrelation_excessPayoffRule, GameTheoryLib.PopulationGame.hasNashStationarity_comparisonRule, GameTheoryLib.PopulationGame.hasPositiveCorrelation_comparisonRule, GameTheoryLib.PopulationGame.drift_imitationRule, GameTheoryLib.PopulationGame.isRevisionPath_imitationRule_iff, GameTheoryLib.PopulationGame.hasPositiveCorrelation_imitationRule}
+  \leanok
+  \uses{def:revision-rule, def:replicator}
+  The excess payoff rule and the comparison rule with an exponent $\gamma > 0$ have Nash stationarity and positive correlation. The imitation rule has positive correlation, and its paths are the paths of the replicator dynamics~\cite[\S 6.7]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The sum $\sum_a V_a F_a$ is equal to $\sum_{a, b} x_b \rho_{ba} (F_a - F_b)$. If agents only switch to better actions, then all terms are at least zero. If the sum is zero, then nobody switches. For the comparison rule, this means that each action in use has the highest payoff. For the excess payoff rule, the sum is equal to $\sum_a (F_a - x \cdot F)_+^2$.
+\end{proof}
+
+\begin{theorem}[Mixed populations]
+  \label{thm:revision-mixture}
+  \lean{GameTheoryLib.PopulationGame.drift_mixture, GameTheoryLib.PopulationGame.hasPositiveCorrelation_mixture, GameTheoryLib.PopulationGame.hasNashStationarity_mixture}
+  \leanok
+  \uses{def:revision-rule}
+  Take a mixture of finitely many rules with weights $w_i \ge 0$. Let all rules have positive correlation, and let their drifts be zero at each Nash equilibrium. If a rule with a positive weight has Nash stationarity, then the mixture has Nash stationarity and positive correlation. This is Proposition~174 of~\cite{LasaulceTembine2011} with positive correlation as an extra assumption.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The sum $\sum_a V_a F_a$ of the mixture is the weighted sum for all rules. If the drift of the mixture is zero, then all terms with a positive weight are zero, so the drifts of these rules are zero.
+\end{proof}
+
+\begin{theorem}[Learning in potential games]
+  \label{thm:revision-potential}
+  \lean{GameTheoryLib.PopulationGame.IsPotential, GameTheoryLib.PopulationGame.isPotential_matching, GameTheoryLib.PopulationGame.isPotential_loadGame, GameTheoryLib.PopulationGame.drift_eq_zero_of_mapClusterPt, GameTheoryLib.PopulationGame.IsRevisionPath.isNashEquilibrium_of_mapClusterPt, GameTheoryLib.PopulationGame.IsRevisionPath.tendsto_of_unique, GameTheoryLib.PopulationGame.IsRevisionPath.isNashEquilibrium_of_commonInterest, GameTheoryLib.PopulationGame.exists_forall_tendsto_loadGame}
+  \leanok
+  \uses{def:revision-rule}
+  A function $P$ of the state is a \emph{potential} if, whenever the shares change at the rates $v_a$, the function $P$ changes at the rate $\sum_a v_a F_a$. In random matching with $u(a, b) = u(b, a)$, half of the average payoff is a potential. If $F_a(x) = c_a(x_a)$ with continuous $c_a$, then $\sum_a \int_0^{x_a} c_a(s) \, ds$ is a potential.
+
+  Let the payoffs, the drift and the potential be continuous. If the rule has positive correlation, then the drift is zero in each limit point of each path. With Nash stationarity, each limit point is a Nash equilibrium.
+
+  Let there be at least one action, and let $F_a(x) = c_a(x_a)$ with continuous and strictly decreasing functions $c_a$. Then there is exactly one Nash equilibrium. If the drift is continuous and the rule has positive correlation and Nash stationarity, then each path converges to it.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:population-existence, thm:contractive-games}
+  The potential never decreases along a path, and it is bounded, so it converges. Suppose that the drift is not zero in a limit point. Then the potential increases at least at a rate $c > 0$ close to this point. The shares change at most at a fixed rate. So each time that the path comes close to the point, it stays close for a fixed time, and the potential increases by a fixed amount. This happens again and again, which is not possible. In the last part, the game is strictly contractive.
+\end{proof}
+
+\begin{theorem}[Existence of paths]
+  \label{thm:revision-existence}
+  \lean{GameTheoryLib.PopulationGame.IsLipschitzRule, GameTheoryLib.PopulationGame.IsLipschitzRule.exists_isRevisionPath, GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_excessPayoffRule, GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_comparisonRule}
+  \leanok
+  \uses{def:revision-rule}
+  Let the rates of a rule be Lipschitz in the state and not negative. Then a path starts at each state, and it exists for all $t \ge 0$. If payoffs are Lipschitz, then this holds for the excess payoff rule and for the comparison rule with an exponent $\gamma \ge 1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:replicator-exists}
+  There is a Lipschitz map from $\mathbb{R}^A$ to the simplex that keeps the points of the simplex. The equation with this map has a solution for all $t \ge 0$. Its shares add up to one. While a share is not positive, it does not decrease, because no agent leaves an action that nobody uses. So the solution stays in the simplex.
+\end{proof}
+
 \section{Examples}
 
 \begin{theorem}[No common barrier]
@@ -465,4 +535,32 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \leanok
   \uses{thm:jansen-test}
   The equal shares earn $1/n$ in each state. Let $z$ be a rest point with a positive average payoff. If a type is in use, then it earns something, so the type before it is in use. So all types are in use. This shows that a rest point that does not use all types earns zero, and Theorem~\ref{thm:jansen-test} applies. It also shows that each Nash equilibrium uses all types, so all shares are $1/n$. For $n \ge 4$, let half of the population have one type and the other half the next type. This group earns $1/4 \ge 1/n$ against itself, so the equal shares are not evolutionarily stable.
+\end{proof}
+
+\begin{theorem}[Two rules that cancel each other]
+  \label{thm:cancelling-rules}
+  \lean{GameTheoryLib.Examples.CancellingRules.isNashEquilibrium_iff, GameTheoryLib.Examples.CancellingRules.hasNashStationarity_first, GameTheoryLib.Examples.CancellingRules.hasNashStationarity_second, GameTheoryLib.Examples.CancellingRules.drift_mixture_mixed, GameTheoryLib.Examples.CancellingRules.not_hasNashStationarity_mixture}
+  \leanok
+  \uses{def:revision-rule}
+  There is a game with three actions and two rules with Nash stationarity such that the mixture with the weights $1/2$ and $1/2$ does not have Nash stationarity. So Proposition~174 of~\cite{LasaulceTembine2011} needs an extra assumption.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:revision-mixture}
+  The third action earns $1$ and the others earn $0$. The first rule moves agents from the first action to the second at the rate $1$, from the second to the third at the rate $1/4$, and from the third to the first at the rate $x_1 / 2$. The second rule is the same with the first two actions exchanged. In the state $(1/4, 1/4, 1/2)$, their drifts are $(-3/16, 3/16, 0)$ and $(3/16, -3/16, 0)$.
+\end{proof}
+
+\begin{theorem}[Two channels]
+  \label{thm:channel-learning}
+  \lean{GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff, GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule, GameTheoryLib.Examples.ChannelLearning.exists_isRevisionPath, GameTheoryLib.Examples.ChannelLearning.isReplicatorSolution_crowded, GameTheoryLib.Examples.ChannelLearning.tendsto_few_compare}
+  \leanok
+  \uses{def:revision-rule, def:replicator}
+  The users of a network choose one of two channels. If the share $s$ of the users is on a channel, then the data rates are $5 - 3s$ for the first channel and $4 - 3s$ for the second one. In the only equilibrium, the shares are $2/3$ and $1/3$. If all users are on the second channel, then they stay there in the replicator dynamics. All paths of the comparison rule with an exponent $\gamma > 0$ converge to the equilibrium. For $\gamma \ge 1$, such a path starts at each state. If $1/100$ of the users uses the comparison rule and $99/100$ use the imitation rule, then all paths also converge to the equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:revision-rules, thm:revision-mixture, thm:revision-potential, thm:revision-existence, thm:replicator-limits}
+  The rates fall with the load, so Theorem~\ref{thm:revision-potential} applies. For the last part, use Theorem~\ref{thm:revision-mixture}. An action that nobody uses is never imitated.
 \end{proof}

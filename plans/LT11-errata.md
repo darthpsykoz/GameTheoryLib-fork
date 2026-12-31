@@ -114,3 +114,19 @@ rate of $1/10$ each and start with $19/20$, then both always transmit after one 
 (`AccessAdjustment.adjust_iterate_crowded`).
 
 **Repair.** The steps converge if all users start at or below the smallest solution, for example with zero (`AccessAdjustment.tendsto_adjust`).
+
+## Mixed learning rules
+
+Proposition 174 is about a population in which several learning rules are in use. It says: if each rule rests exactly at the equilibria, then the whole
+population also rests exactly at the equilibria. The proof says that at each other state, one of the rules is not at rest. But the movements of
+different rules can cancel each other.
+
+**Counterexample.** There are three actions. The last one always earns $1$, and the others earn $0$. One rule moves agents from the first action to the
+second one, from there to the third one, and back to the first one, with the rates $1$, $1/4$ and $x_1/2$. The other rule is the same with the first
+two actions exchanged. Each rule rests only at the equilibrium. If each rule is used by one half of the population, then the shares $1/4$, $1/4$ and
+$1/2$ do not change. This is not an equilibrium (`CancellingRules.not_hasNashStationarity_mixture` in
+[CancellingRules.lean](../GameTheoryLib/Examples/Population/CancellingRules.lean)).
+
+**Repair.** Assume also that agents move to better actions on average, for each rule. Then the movements cannot cancel each other
+(`PopulationGame.hasNashStationarity_mixture`). The rules (6.28) and (6.29) and the pairwise comparison have this property. So the remark after the
+proposition is right: a few players who compare are enough if all others imitate.

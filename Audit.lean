@@ -1088,7 +1088,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9F)
+-- Phase 9 · Population games (9A–9B, 9E–9G)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1123,6 +1123,16 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsPermanent.existsUnique_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.IsPermanent.tendsto_timeAverage
 #print axioms GameTheoryLib.PopulationGame.isPermanent_of_forall_groupPayoff_lt
+#print axioms GameTheoryLib.PopulationGame.hasNashStationarity_excessPayoffRule
+#print axioms GameTheoryLib.PopulationGame.hasNashStationarity_comparisonRule
+#print axioms GameTheoryLib.PopulationGame.drift_imitationRule
+#print axioms GameTheoryLib.PopulationGame.hasNashStationarity_mixture
+#print axioms GameTheoryLib.PopulationGame.IsRevisionPath.isNashEquilibrium_of_mapClusterPt
+#print axioms GameTheoryLib.PopulationGame.IsRevisionPath.isNashEquilibrium_of_commonInterest
+#print axioms GameTheoryLib.PopulationGame.exists_forall_tendsto_loadGame
+#print axioms GameTheoryLib.PopulationGame.IsLipschitzRule.exists_isRevisionPath
+#print axioms GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_excessPayoffRule
+#print axioms GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_comparisonRule
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_exists
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_ofGames_iff
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_forall_resistsMutants
@@ -1810,6 +1820,10 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.kalaiSmorodinsky_richerOffer
 
 -- Headline worked examples · Population
+#print axioms GameTheoryLib.Examples.CancellingRules.not_hasNashStationarity_mixture
+#print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
+#print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule
+#print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_few_compare
 #print axioms GameTheoryLib.Examples.CrowdedBar.not_isNashEquilibrium
 #print axioms GameTheoryLib.Examples.HawkDove.isGloballyEvolutionarilyStable_balance
 #print axioms GameTheoryLib.Examples.HawkDove.tendsto_balance

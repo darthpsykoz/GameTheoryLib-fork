@@ -184,8 +184,8 @@ theorem le_sum_influence (W : Finset (Finset N)) {p : ℝ} (hp : p = #W / 2 ^ Fi
 /-- **Some vote matters.** If yes and no have the same probability in a random vote, then some
 player has at least the influence `1 / n`, where `n` is the number of players.
 
-Reference: Linial, *Game-Theoretic Aspects of Computing* (1994), §4.1, page 1375. The source also
-states the better bound `c * log n / n` of Kahn, Kalai and Linial, which is not proved here. -/
+Reference: Linial, *Game-Theoretic Aspects of Computing* (1994), §4.1, page 1375. The
+better bound `c * log n / n` of Kahn, Kalai and Linial is in `InfluenceLogBound`. -/
 theorem exists_one_div_le_influence (W : Finset (Finset N)) (hW : 2 * #W = 2 ^ Fintype.card N) :
     ∃ i, 1 / (Fintype.card N : ℝ) ≤ influence W {i} := by
   have hp : (1 / 2 : ℝ) = #W / 2 ^ Fintype.card N := by

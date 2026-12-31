@@ -796,4 +796,13 @@ example {N : Type*} [Fintype N] [DecidableEq N] (W : Finset (Finset N))
   rw [h₁] at h
   linarith
 
+-- If yes and no have the same probability, then some player has at least the influence
+-- `log n / (6 * n)`.
+example {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (W : Finset (Finset N))
+    (hW : (1 / 2 : ℝ) = W.card / 2 ^ Fintype.card N) :
+    ∃ i, Real.log (Fintype.card N) / (6 * Fintype.card N) ≤ influence W {i} := by
+  obtain ⟨i, hi⟩ := exists_log_div_le_influence W hW
+  refine ⟨i, le_trans (le_of_eq ?_) hi⟩
+  ring
+
 end Influence

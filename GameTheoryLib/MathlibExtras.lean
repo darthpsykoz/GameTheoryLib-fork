@@ -13,6 +13,7 @@ public import GameTheoryLib.MathlibExtras.ConnectedHull
 public import GameTheoryLib.MathlibExtras.ConvexApproximation
 public import GameTheoryLib.MathlibExtras.ConvexDuality
 public import GameTheoryLib.MathlibExtras.CoordinateSeparation
+public import GameTheoryLib.MathlibExtras.CubeVariance
 public import GameTheoryLib.MathlibExtras.DiscountedChain
 public import GameTheoryLib.MathlibExtras.DiscountedComparison
 public import GameTheoryLib.MathlibExtras.DiscountedExpectation

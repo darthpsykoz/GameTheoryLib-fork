@@ -165,6 +165,7 @@ GameTheoryLib/
 │   ├── Partnership.lean                  partners with hidden efforts who share the output
 │   ├── PartnershipShares.lean            shares that make efficient efforts an equilibrium
 │   ├── Perfect.lean                      perturbed games & existence of perfect equilibria
+│   ├── LogitEquilibrium.lean             equilibria of players who make small mistakes (Phase 2AP)
 │   ├── PhantomVoters.lean                all votes on a line without a reason to lie (Moulin)
 │   ├── Proper.lean                       equilibria in which costly mistakes are less likely
 │   ├── Rationalizable.lean               rationalizable strategies & dominance by mixed strategies
@@ -666,11 +667,13 @@ Active module flow:
   NormalForm/Contract ──► NormalForm/IncentivePay
   MathlibExtras/SimplexProjection + NormalForm/MixedStrategy ──► NormalForm/EquilibriumManifold
   NormalForm/{Existence, MixedStrategy} ──► NormalForm/Perfect
+  MathlibExtras/{Brouwer, GibbsLaw} + NormalForm/Potential/Mixed ──► NormalForm/LogitEquilibrium
   MathlibExtras/KakutaniFan + NormalForm/Perfect ──► NormalForm/Proper
   MathlibExtras/LinearProgramming + NormalForm/{EliminationOrder, Perfect} ──► NormalForm/Undominated
   MathlibExtras/{DiscountedChain, StationaryLaw} ──► MathlibExtras/AbsorbingChain
   MathlibExtras/AbsorbingChain + NormalForm/Potential/BestResponse ──► NormalForm/WeaklyAcyclic
   NormalForm/Potential/BestResponse ──► NormalForm/Potential/BestResponsePlay
+  MathlibExtras/RelativeEntropy ──► MathlibExtras/GibbsLaw
   MathlibExtras/{GibbsLaw, MixingChain} + NormalForm/Potential/Basic ──► NormalForm/Potential/LogitPlay
   NormalForm/Improvement ──► NormalForm/Satisfaction
   NormalForm/TwoPlayer ──► NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/Timeliness

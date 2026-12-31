@@ -1539,6 +1539,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.HuntTogether.exists_eventually_hare
 #print axioms GameTheoryLib.Examples.HuntTogether.exists_eventually_stag
 
+-- Phase 2AP · Logit equilibria
+#print axioms GameTheoryLib.MathlibExtras.eq_gibbs_iff
+#print axioms GameTheoryLib.StrategicGame.exists_isLogitEquilibrium
+#print axioms GameTheoryLib.StrategicGame.IsLogitEquilibrium.expectedPayoff_deviate_le
+#print axioms GameTheoryLib.StrategicGame.isLogitEquilibrium_iff
+#print axioms GameTheoryLib.StrategicGame.isNashEquilibrium_of_tendsto_isLogitEquilibrium
+#print axioms GameTheoryLib.StrategicGame.IsExactPotential.isLogitEquilibrium
+#print axioms GameTheoryLib.TwoPlayerGame.isLogitEquilibrium_unique
+#print axioms GameTheoryLib.Examples.UnevenPennies.rowWeight_eq_half
+#print axioms GameTheoryLib.Examples.UnevenPennies.half_lt_rowWeight
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

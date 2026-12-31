@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AO | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AP | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AE | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1260,6 +1260,23 @@ In each step, one player is drawn at random and chooses a new action. Better act
 better, if everybody helps. But with few mistakes, they mostly hunt hares, if the stag is worth less than all hares together.
 
 **Plan & Read.** [Implementation plan](plans/2AO.md). `[LT11]` §5.4.
+
+### 2AP Logit equilibria
+
+All players know the mixed strategies of the others, but they make mistakes. Better actions are more frequent.
+
+- [x] **[Existence](GameTheoryLib/NormalForm/LogitEquilibrium.lean).** Each finite game has a logit equilibrium
+  (`StrategicGame.exists_isLogitEquilibrium`). A two-player zero-sum game has only one (`TwoPlayerGame.isLogitEquilibrium_unique`).
+- [x] **[Almost a Nash equilibrium](GameTheoryLib/NormalForm/LogitEquilibrium.lean).** With the noise $\eta$ and $n$ own actions, nobody gains more than
+  $\eta\log n$ (`StrategicGame.IsLogitEquilibrium.expectedPayoff_deviate_le`). If the noise goes to zero, then the limits are Nash equilibria
+  (`StrategicGame.isNashEquilibrium_of_tendsto_isLogitEquilibrium`).
+- [x] **[Entropy](GameTheoryLib/NormalForm/LogitEquilibrium.lean).** Logit equilibria are the Nash equilibria if $\eta$ times the entropy of the own
+  strategy is added to the payoff (`StrategicGame.isLogitEquilibrium_iff`).
+
+**Example.** In [matching pennies](GameTheoryLib/Examples/NormalForm/UnevenPennies.lean), let one side have a higher prize for the row player. In the Nash
+equilibrium, this does not change the behavior of the row player. In the logit equilibrium, the row player shows this side more often.
+
+**Plan & Read.** [Implementation plan](plans/2AP.md). `[LT11]` §1.5.4.4 and §5.4.1.
 
 ---
 

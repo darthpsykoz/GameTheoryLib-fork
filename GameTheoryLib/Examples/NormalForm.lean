@@ -72,6 +72,7 @@ public import GameTheoryLib.Examples.NormalForm.TwoMothers
 public import GameTheoryLib.Examples.NormalForm.TwoStations
 public import GameTheoryLib.Examples.NormalForm.TwoRoute
 public import GameTheoryLib.Examples.NormalForm.UnboundedPotential
+public import GameTheoryLib.Examples.NormalForm.UnevenPennies
 public import GameTheoryLib.Examples.NormalForm.WeakDominance
 public import GameTheoryLib.Examples.NormalForm.WeakInterference
 public import GameTheoryLib.Examples.NormalForm.WeightedPrisonersDilemma

@@ -16,6 +16,7 @@ public import GameTheoryLib.ExtensiveForm.Sequential
 public import GameTheoryLib.ExtensiveForm.SequentialSubgame
 public import GameTheoryLib.ExtensiveForm.Simultaneous
 public import GameTheoryLib.ExtensiveForm.Subgame
+public import GameTheoryLib.ExtensiveForm.SubgameBeliefs
 public import GameTheoryLib.ExtensiveForm.VetoCore
 public import GameTheoryLib.ExtensiveForm.VetoVoting
 public import GameTheoryLib.ExtensiveForm.Visits

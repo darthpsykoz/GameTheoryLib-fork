@@ -18,7 +18,7 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AN | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
@@ -3121,6 +3121,21 @@ users, also if there is none without an order.
 
 **Plan & Read.** [Implementation notes](plans/6J.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
 [Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[LT11]` §7.5.
+
+### 6K Sequential equilibria in subgames
+
+In 6F, sequential equilibria are subgame perfect if there is perfect information. Now the players only need perfect recall.
+
+- [x] **Beliefs in a subgame.** Consistent beliefs are [right in every subgame](GameTheoryLib/ExtensiveForm/SubgameBeliefs.lean), also if play never reaches it
+  (`IsConsistent.visitSum_update_subgame`). The reason is that a subgame keeps whole information sets.
+- [x] **Sequential equilibria are subgame perfect** (`IsSequentialEquilibrium.isBehavioralSubgamePerfect`). The same is true for the perfect equilibria of the agent form
+  (`isBehavioralSubgamePerfect_of_isPerfectEquilibrium`).
+- [x] **Existence.** Each finite game with perfect recall has a subgame-perfect equilibrium in behavioral strategies (`exists_isBehavioralSubgamePerfect`). Every branch of a chance move needs a positive probability.
+
+**Example.** The converse is false. In the [hidden entry](GameTheoryLib/Examples/ExtensiveForm/HiddenEntry.lean) of 6E, an empty threat is subgame perfect, but it is not part of a sequential equilibrium.
+
+**Plan & Read.** [Implementation notes](plans/6K.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` §§7.3 and 7.4.
 
 ---
 

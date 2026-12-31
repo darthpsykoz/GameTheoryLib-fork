@@ -23,11 +23,12 @@ and Osborne and Rubinstein~\cite[Chs.~6, 11]{OsborneRubinstein1994}:
   \item \textbf{Board games (Phase~6D).}
         \leanmod{GameTheoryLib.ExtensiveForm.BoardGame.Zermelo} proves Zermelo's
         theorem for games on positions that can repeat.
-  \item \textbf{Sequential equilibria (Phases~6E and~6F):}
+  \item \textbf{Sequential equilibria (Phases~6E, 6F and~6K):}
         \leanmod{GameTheoryLib.ExtensiveForm.Visits} computes the value of a deviation.
         \leanmod{GameTheoryLib.ExtensiveForm.Sequential} defines beliefs and sequential equilibria.
         \leanmod{GameTheoryLib.ExtensiveForm.AgentForm} proves existence.
         \leanmod{GameTheoryLib.ExtensiveForm.SequentialSubgame} compares them with subgame-perfect and Nash equilibria.
+        \leanmod{GameTheoryLib.ExtensiveForm.SubgameBeliefs} shows that they are subgame perfect.
   \item \textbf{The value of information (Phase~6G):}
         \leanmod{GameTheoryLib.ExtensiveForm.AddedInformation} splits information sets. This gives more strategies
         to a player, and \leanmod{GameTheoryLib.NormalForm.MoreStrategies} studies the effect.
@@ -661,6 +662,33 @@ of player $i$ from $x$ on.
   $b^n$ have a convergent subsequence. If only the move at $h$ changes, then the payoff changes by $P_{b^n}(h)$ times the average
   gain for the beliefs. Divide by $P_{b^n}(h) > 0$ and let $n \to \infty$. So no player gains with one move, and
   Theorem~\ref{thm:one-move-deviation} applies.
+\end{proof}
+
+\begin{lemma}[Beliefs in a subgame]
+  \label{lem:subgame-beliefs}
+  \lean{GameTheoryLib.GameTree.Path.IsSubgame.exists_visitSum_eq, GameTheoryLib.GameTree.PerfectRecall.subtree, GameTheoryLib.ExtensiveGame.IsConsistent.visitSum_update_subgame}
+  \leanok
+  \uses{def:sequential-equilibrium, def:subgame-spe}
+  Let player $i$ have perfect recall, and let all branches of chance moves have positive probabilities. Let $(b, \mu)$ be a consistent assessment, let $\beta$ be a behavioral strategy of player $i$, and let $r$ be a subgame. Then player $i$ also has perfect recall in $r$. Let play start in $r$ with the profile $(\beta, b_{-i})$. If it reaches an information set $h$ of player $i$ with a positive probability, then $\mu_h$ is the conditional probability of its nodes.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let first $b$ use all actions. The subgame contains all nodes of $h$. So their probabilities in the whole game are the probabilities in $r$, multiplied by the probability to reach $r$, which is positive. So $\mu_h$ is the conditional probability in $r$ for $b$. With perfect recall, $\beta$ changes the probabilities of all nodes of $h$ by the same factor. In general, take the limit of the assessments in the definition of consistency. We multiply by the probability to reach $h$, so that both sides are continuous.
+\end{proof}
+
+\begin{theorem}[Sequential equilibria are subgame perfect]
+  \label{thm:sequential-subgame-perfect}
+  \lean{GameTheoryLib.ExtensiveGame.IsConsistent.isBehavioralSubgamePerfect, GameTheoryLib.ExtensiveGame.IsSequentialEquilibrium.isBehavioralSubgamePerfect, GameTheoryLib.ExtensiveGame.isBehavioralSubgamePerfect_of_isPerfectEquilibrium, GameTheoryLib.ExtensiveGame.exists_isBehavioralSubgamePerfect}
+  \leanok
+  \uses{def:sequential-equilibrium, def:subgame-spe, def:perfect-equilibrium}
+  Let all players have perfect recall, and let all branches of chance moves have positive probabilities. If $(b, \mu)$ is a sequential equilibrium, then in every subgame no player can gain with another behavioral strategy. If there are finitely many players, then this also holds for each perfect equilibrium $b$ of the agent form, and there is such a profile $b$~\cite[Theorems~7.33 and~7.37]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:subgame-beliefs, thm:one-move-deviation, thm:sequential-existence}
+  The gain from a new strategy in the subgame is a sum over the information sets $h$ of the player. By Lemma~\ref{lem:subgame-beliefs}, each term is the probability to reach $h$ times the average gain from one move for the belief $\mu_h$. By Theorem~\ref{thm:one-move-deviation}, this average is at most zero. The rest follows from Theorem~\ref{thm:sequential-existence}.
 \end{proof}
 
 \begin{proposition}[An empty threat that subgames do not reveal]

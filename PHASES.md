@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AT | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AD | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3812,6 +3812,19 @@ by one of the set.
   buyer gets more if the seller gets more (`SellerAndTwoBuyers.isStableFor_iff_exists_curve`).
 
 **Plan & Read.** [Implementation plan](plans/8AC.md). `[Luc92]` §§2, 4 and 6.1.
+
+### 8AD Influence on a vote
+
+Each player votes yes or no, and a rule gives the answer. The influence of a group is the probability that the group can still decide the answer if all others vote at random and the group votes last.
+
+- [x] **[Influence](GameTheoryLib/Coalitional/Influence.lean).** The influence is the sum of what the group can add to the probabilities of yes and no (`Coalitional.influence_eq_add`). For one player in
+  a voting game, it is the index of Banzhaf (`Coalitional.influence_singleton_eq_banzhafValue`).
+- [x] **[Monotone rules](GameTheoryLib/Coalitional/Influence.lean).** For each rule, there is a monotone rule with the same probability of yes in which no group has more influence
+  (`Coalitional.exists_isUpperSet_influence_le`).
+- [x] **[Hart's bound](GameTheoryLib/Coalitional/InfluenceBound.lean).** Let $p$ be the probability of yes. The influences of all players have at least the sum $`2p\log_2(1/p)`$ (`Coalitional.le_sum_influence`),
+  and this bound cannot be better (`Coalitional.sum_influence_superset`). For $p=1/2$, some player has at least the influence $1/n$ (`Coalitional.exists_one_div_le_influence`).
+
+**Plan & Read.** [Implementation plan](plans/8AD.md). `[Lin94]` §4.1.
 
 ---
 

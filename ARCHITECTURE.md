@@ -632,6 +632,8 @@ GameTheoryLib/
 │   ├── Agenda.lean                       sequences of votes & the top cycle (Phase 8AB)
 │   ├── AgendaVoting.lean                 voters who look ahead (Phase 8AB)
 │   ├── StableSet.lean                    the stable sets of von Neumann & Morgenstern (Phase 8AC)
+│   ├── Influence.lean                    how often a group can decide a vote (Phase 8AD)
+│   ├── InfluenceBound.lean               not all influences are small (Hart, Phase 8AD)
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
@@ -1001,6 +1003,7 @@ Active module flow:
   Coalitional/WeightedMajority ──► Coalitional/Nakamura ──► Coalitional/SpatialVoting ──► Coalitional/VotingChaos
   Coalitional/Nakamura ──► Coalitional/Agenda ──► Coalitional/AgendaVoting
   Coalitional/{Domination, WeightedMajority} ──► Coalitional/StableSet
+  Coalitional/VotingGame ──► Coalitional/Influence ──► Coalitional/InfluenceBound
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley

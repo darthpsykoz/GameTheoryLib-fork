@@ -22,6 +22,8 @@ public import GameTheoryLib.Coalitional.Dual
 public import GameTheoryLib.Coalitional.ExchangeEconomy
 public import GameTheoryLib.Coalitional.Flow
 public import GameTheoryLib.Coalitional.HartMasColell
+public import GameTheoryLib.Coalitional.Influence
+public import GameTheoryLib.Coalitional.InfluenceBound
 public import GameTheoryLib.Coalitional.Kohlberg
 public import GameTheoryLib.Coalitional.LeastCore
 public import GameTheoryLib.Coalitional.MarginalVector
@@ -59,6 +61,7 @@ core, the nucleolus, bankruptcy problems, coalition structures, the bargaining s
 market games, assignment games, flow games, spanning tree games, voting games, votes over several
 options, weighted majority games, dual games, cost sharing, sequencing games, the Weber set,
 weighted Shapley values, probabilistic values, the Owen value, and the Myerson value.
+The influence of players and groups on a vote.
 
 Games without transferable utility, their core, and exchange economies. Bargaining games, in which
 only all players together can reach an agreement, with the solutions of Nash and of Kalai and

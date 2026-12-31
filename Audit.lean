@@ -1093,7 +1093,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9J)
+-- Phase 9 · Population games (9A–9B, 9E–9K)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1154,6 +1154,7 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsNashEquilibrium.withTolls_iff
 #print axioms GameTheoryLib.PopulationGame.exists_tolls_welfare
 #print axioms GameTheoryLib.PopulationGame.exists_toll_neg_and_pos
+#print axioms GameTheoryLib.PopulationGame.IsNashEquilibrium.welfare_le_two_mul
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_exists
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_ofGames_iff
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_forall_resistsMutants
@@ -1882,6 +1883,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.BaseStations.welfare_le_of_equal_noise
 #print axioms GameTheoryLib.Examples.BaseStations.isNashEquilibrium_tolls_iff
 #print axioms GameTheoryLib.Examples.BaseStations.welfare_single_lt
+#print axioms GameTheoryLib.Examples.BaseStations.welfare_le_two_mul
+#print axioms GameTheoryLib.Examples.BaseStations.exists_welfare_lt
 #print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_few_compare

@@ -197,10 +197,28 @@ example : ∃ β : Bool → ℝ, ∀ x,
     (by rintro (_ | _) <;> simp [z])).1 hx
   simp [h, z]
 
--- If the state changes, then tolls from the difference of the payoffs cannot all be free.
+-- If the state changes, then tolls from the difference of the payoffs cannot all be nonnegative.
 example [Finite A] {c : A → ℝ → ℝ} (hc : ∀ a, StrictAntiOn (c a) (Set.Icc 0 1)) (h : x ≠ p) :
     ¬∀ a, 0 ≤ c a (p.weights a) - c a (x.weights a) := fun h₀ => by
   obtain ⟨⟨a, ha⟩, -⟩ := exists_toll_neg_and_pos hc h fun _ => rfl
   exact (h₀ a).not_gt ha
+
+-- The users of an action share a value with a group of size `1 / 4` that never moves. At an
+-- equilibrium, the users get at least half of the best total.
+example [Finite A] {v : A → ℝ} (hv : ∀ a, 0 ≤ v a)
+    (hx : (loadGame fun a s => v a / (s + 1 / 4)).IsNashEquilibrium x) :
+    (loadGame fun a s => v a / (s + 1 / 4)).welfare p ≤
+      2 * (loadGame fun a s => v a / (s + 1 / 4)).welfare x := by
+  refine hx.welfare_le_two_mul (fun a s hs t _ h => ?_) (fun a s hs => ?_)
+    (fun a s hs t ht h => ?_) p
+  · have := hs.1
+    exact div_le_div_of_nonneg_left (hv a) (by linarith) (by linarith)
+  · have := hs.1
+    exact div_nonneg (hv a) (by linarith)
+  · have h₁ := hs.1
+    have h₂ := ht.1
+    simp only [mul_div_assoc']
+    rw [div_le_div_iff₀ (by linarith) (by linarith)]
+    nlinarith [mul_nonneg (hv a) (sub_nonneg.2 h)]
 
 end Tolls

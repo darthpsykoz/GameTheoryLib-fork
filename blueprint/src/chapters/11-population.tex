@@ -566,6 +566,19 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   Let $x \ne z$ be two equilibria. Since the shares add up to one, there are actions with $x_a < z_a$ and $z_b < x_b$. Then $c_b(x_b) \ge c_a(x_a) > c_a(z_a) \ge c_b(z_b) > c_b(x_b)$, a contradiction. With the tolls of the second part, all actions earn $k$ in the state $z$. With the tolls of the third part, the action $a$ earns $c_a(x_a)$ in $z$, and this is the highest payoff for all actions that $x$ uses. For the last part, take a state $z$ with the highest total payoff, and let $k$ be the smallest number $c_a(z_a)$.
 \end{proof}
 
+\begin{theorem}[The price of anarchy is at most two]
+  \label{thm:population-anarchy}
+  \lean{GameTheoryLib.PopulationGame.IsNashEquilibrium.welfare_le_two_mul}
+  \leanok
+  \uses{def:population-game, thm:population-tolls}
+  Let there be finitely many actions with the payoffs $F_a(x) = c_a(x_a)$. On $[0, 1]$, let each $c_a$ be nonnegative and nonincreasing, and let $s \, c_a(s)$ be nondecreasing. If $x$ is a Nash equilibrium, then $\sum_a y_a c_a(y_a) \le 2 \sum_a x_a c_a(x_a)$ for each state $y$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $r$ be the total payoff at $x$. All actions earn at most $r$ there. If $y_a \le x_a$, then $y_a c_a(y_a) \le x_a c_a(x_a) \le x_a r$. If $y_a \ge x_a$, then $y_a c_a(y_a) \le y_a c_a(x_a) \le y_a r$. So the total payoff at $y$ is at most $\sum_a (x_a + y_a) r = 2 r$.
+\end{proof}
+
 \section{Examples}
 
 \begin{theorem}[No common barrier]
@@ -687,4 +700,18 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 \begin{proof}
   \leanok
   The rate falls with $\sigma_s / (K P) + x_s$. So at an equilibrium, this sum has one value $\nu$ at all stations in use, and it is at least $\nu$ at the others. By Theorem~\ref{thm:water-filling}, there is exactly one level for which the shares add up to one. The function $x \log(1 + P / (\sigma + K P x))$ is concave for $x \ge 0$, so Jensen's inequality gives the second part. The third part and the toll in the last part follow from Theorem~\ref{thm:population-tolls}, since $-p(n / r)$ increases with $r$. The equal split is better since $(1 + P / 3)^2 < (1 + P / 2)(1 + P / 4)$.
+\end{proof}
+
+\begin{theorem}[The price of anarchy for base stations]
+  \label{thm:many-base-stations}
+  \lean{GameTheoryLib.Examples.BaseStations.monotoneOn_mul_rate, GameTheoryLib.Examples.BaseStations.welfare_le_two_mul, GameTheoryLib.Examples.BaseStations.exists_welfare_lt}
+  \leanok
+  \uses{thm:base-stations, thm:population-tolls, def:population-game}
+  In the game of Theorem~\ref{thm:base-stations}, the total rate at the equilibrium is at least half of the total rate in any other state. No factor $\rho < 2$ is enough: there are finitely many stations, numbers $K$ and $P$, an equilibrium $x$ and a state $y$ such that the total rate at $y$ is more than $\rho$ times the total rate at $x$. The ratio of the best total rate and the total rate at a state is defined in~\cite[equation (8.29)]{LasaulceTembine2011}, without a bound.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:population-anarchy}
+  Since $1 + t u \le (1 + u)^t$ for $t \ge 1$ and $u \ge 0$, the total rate of a station does not fall if it gets more users. So Theorem~\ref{thm:population-anarchy} applies. For the second part, let $\delta > 0$ be small, $P = \delta^2$ and $K P = 1$. One station has the noise $\delta^2$, and $N > 1 / \delta^2$ others have the noise $1 + \delta^2$. Then all users are at the first station in the equilibrium, and the total rate is at most $P$. If only the share $\delta$ stays there and the others divide equally, then the total rate is at least $(2 - 6 \delta) P$.
 \end{proof}

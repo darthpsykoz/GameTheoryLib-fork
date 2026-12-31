@@ -866,7 +866,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8Z)
+-- Phase 8 · Coalitional games (8A–8Z, 8AA)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -1628,6 +1628,20 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoAllies.owenValue_unanimityGame
 #print axioms GameTheoryLib.Examples.Middleman.myersonValue_twoLinks
 #print axioms GameTheoryLib.Examples.VotingCycle.defeats_add_one
+
+-- Votes in a space (8AA)
+#print axioms GameTheoryLib.CoalitionalGame.isStableOption_iff
+#print axioms GameTheoryLib.CoalitionalGame.IsStableOption.eq
+#print axioms GameTheoryLib.CoalitionalGame.IsStableOption.exists_eq
+#print axioms GameTheoryLib.CoalitionalGame.forall_exists_isStableOption_iff
+#print axioms GameTheoryLib.CoalitionalGame.forall_exists_isStableOption_majorityGame_iff
+#print axioms GameTheoryLib.CoalitionalGame.transGen_defeats
+#print axioms GameTheoryLib.CoalitionalGame.forall_transGen_defeats_iff
+#print axioms GameTheoryLib.Examples.VotingPlane.transGen_triangle
+#print axioms GameTheoryLib.Examples.VotingPlane.isStableOption_cross_iff
+#print axioms GameTheoryLib.Examples.VotingPlane.exists_isStableOption_plane
+#print axioms GameTheoryLib.Examples.VotingPlane.exists_forall_not_isStableOption_space
+
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq

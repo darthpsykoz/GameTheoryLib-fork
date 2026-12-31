@@ -39,7 +39,9 @@ public import GameTheoryLib.Coalitional.ShapleyConsistency
 public import GameTheoryLib.Coalitional.ShapleyMarginal
 public import GameTheoryLib.Coalitional.ShapleyValue
 public import GameTheoryLib.Coalitional.SpanningTree
+public import GameTheoryLib.Coalitional.SpatialVoting
 public import GameTheoryLib.Coalitional.TotallyBalanced
+public import GameTheoryLib.Coalitional.VotingChaos
 public import GameTheoryLib.Coalitional.VotingGame
 public import GameTheoryLib.Coalitional.WeberSet
 public import GameTheoryLib.Coalitional.WeightedMajority

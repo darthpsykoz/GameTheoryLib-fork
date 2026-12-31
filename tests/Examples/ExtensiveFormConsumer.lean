@@ -152,3 +152,16 @@ example : game.toNormalForm.mixedMaxmin .row ≤ informed.game.toNormalForm.mixe
   onlyFor_informed.mixedMaxmin_le
 
 end UnwelcomeInformation
+
+section TwoMothers
+
+open GameTheoryLib.Examples.TwoMothers
+
+-- If the child is worth 3 to the mother and 1 to the other woman, then the price 2 works.
+example : ∃ p : (solomonRules 2 1).Plan,
+    (solomonRules 2 1).IsSubgamePerfect (moneyValue 3 1 1) p ∧
+      (solomonRules 2 1).outcome p = (1, 0) :=
+  SequentialRules.isResult_iff.1 ((implements_solomonRules (h := 3) (l := 1) (p := 2) (e := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1 _).1 rfl)
+
+end TwoMothers

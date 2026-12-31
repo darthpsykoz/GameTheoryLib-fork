@@ -430,3 +430,24 @@ example {j : N} (h : D.OnlyFor j) (hij : ∀ k, k = j ∨ k = i)
   exact h.givesMoreStrategies.expectedPayoff_le_of_zeroSum hij hz hμ hμ'
 
 end AddedInformation
+
+section Implementation
+
+variable {N A Θ : Type*} {v : Θ → N → A → ℕ} {F : Θ → Set A} {t : SequentialRules N A}
+
+-- If the preferences are the same in two states, then the good outcomes are the same.
+example (h : t.Implements v F) {θ θ' : Θ} (hv : v θ = v θ') : F θ = F θ' :=
+  Set.ext fun a => by rw [h θ a, h θ' a, hv]
+
+-- With one player, the results are the best outcomes among those that the player can choose.
+example {f : ℕ → A} {u : Unit → A → ℕ} {a : A} :
+    (SequentialRules.ask () ℕ fun m => .result (f m)).IsResult u a ↔
+      ∃ m, (∀ k, u () (f k) ≤ u () (f m)) ∧ a = f m := by
+  constructor
+  · rintro ⟨r, hr, m, hm, rfl⟩
+    have : r = f := funext hr
+    exact ⟨m, this ▸ hm, by rw [this]⟩
+  · rintro ⟨m, hm, rfl⟩
+    exact ⟨f, fun _ => rfl, m, hm, rfl⟩
+
+end Implementation

@@ -18,7 +18,7 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5V | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6H | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
@@ -2115,6 +2115,23 @@ gets one unit in every equilibrium.
 
 **Plan & Read.** [Implementation notes](plans/6G.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
 [Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` §5.7.
+
+### 6H Rules in several steps that lead to a goal
+
+This continues 2R. The rules of the planner now ask one player after another, and all earlier answers are public.
+
+- [x] **Look ahead.** The outcomes of the subgame-perfect equilibria are the [results of looking ahead](GameTheoryLib/ExtensiveForm/Implementation.lean)
+  step by step (`SequentialRules.isResult_iff`). The sets of answers can be infinite.
+- [x] **A necessary condition.** If an outcome is good in one state and not in another one, then a chain of outcomes leads from it to a change of the
+  preferences (`SequentialRules.Implements.hasIndirectSwitch`). Maskin's condition asks for a chain with one step
+  (`SequentialRules.isMaskinMonotonic_iff`).
+
+**Examples.** The goal of a [committee](GameTheoryLib/Examples/ExtensiveForm/Committee.lean) is not monotonic, but two steps lead to it. King Solomon
+[cannot reach his goal](GameTheoryLib/Examples/ExtensiveForm/SolomonPays.lean) in this way without payments. If the women can pay, then two questions
+are enough, and nobody pays in the end.
+
+**Plan & Read.** [Implementation notes](plans/6H.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[Palf02]` §2.2.
 
 ---
 

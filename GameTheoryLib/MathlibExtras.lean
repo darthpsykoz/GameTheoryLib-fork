@@ -6,6 +6,7 @@ public import GameTheoryLib.MathlibExtras.AverageTracking
 public import GameTheoryLib.MathlibExtras.Berge
 public import GameTheoryLib.MathlibExtras.Brouwer
 public import GameTheoryLib.MathlibExtras.ConcaveEnvelope
+public import GameTheoryLib.MathlibExtras.ConnectedHull
 public import GameTheoryLib.MathlibExtras.ConvexApproximation
 public import GameTheoryLib.MathlibExtras.ConvexDuality
 public import GameTheoryLib.MathlibExtras.CoordinateSeparation

@@ -471,6 +471,32 @@ inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in wh
   The convex hull of $\varphi(U)$ is compact, and $J$ is an affine function on it. By Theorem~\ref{thm:few-actions}, there are an optimal point $x$ and an optimal mixture of $n + 1$ actions $w_i$. By Carath\'eodory's theorem, $x$ is a mixture of $n + 1$ vectors $\varphi(u_i)$. The same mixture of the actions $u_i$ costs at most $v$.
 \end{proof}
 
+\begin{lemma}[Fenchel and Bunt]
+  \label{lem:connected-hull}
+  \lean{GameTheoryLib.MathlibExtras.exists_fin_of_isPreconnected}
+  \leanok
+  Let $K$ be a connected set in a real space of dimension at most $n$, with $n > 0$. Then each point in the convex hull of $K$ is a mixture of $n$ points of $K$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  By Carath\'eodory's theorem, the point is $x = \sum_i w_i z_i$ with affinely independent points $z_i \in K$ and $w_i > 0$. Assume that these are $n + 1$ points. Let $b_i(y)$ be the barycentric coordinates of $y \in K$. If the largest ratio $b_i(y) / w_i$ is attained for two indices, then subtract the coordinates of $y$, divided by this ratio, from the weights. Two weights become zero, and $y$ replaces these two points. If the largest ratio is always attained for only one index, then this index divides $K$ into open parts. The point $z_i$ is in the part of $i$, so at least two parts are not empty. This is not possible for a connected set.
+\end{proof}
+
+\begin{theorem}[Connected sets of actions]
+  \label{thm:separable-connected}
+  \lean{GameTheoryLib.ZeroSumGame.exists_optimal_mixtures_of_connected}
+  \leanok
+  \uses{def:saddle-point}
+  Let $U$ and $W$ be compact, connected and not empty. Let $J(u, w) = \sum_{i = 1}^n f_i(u) g_i(w)$ with continuous functions $f_i$ and $g_i$, and $n > 0$. Then both players have optimal mixtures of $n$ actions~\cite[p.~755]{Raghavan1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:separable-costs, lem:connected-hull}
+  Theorem~\ref{thm:separable-costs} gives optimal mixtures of $n + 1$ actions. The cost of a mixture depends only on the average of the vectors $f(u)$ or $g(w)$. These vectors form connected sets, so Lemma~\ref{lem:connected-hull} gives mixtures of $n$ actions with the same averages.
+\end{proof}
+
 \begin{proposition}[An antenna array and a jammer]
   \label{prop:antenna-array}
   \lean{GameTheoryLib.Examples.AntennaArray.gain, GameTheoryLib.Examples.AntennaArray.game, GameTheoryLib.Examples.AntennaArray.direction, GameTheoryLib.Examples.AntennaArray.average_jammer, GameTheoryLib.Examples.AntennaArray.average_receiver, GameTheoryLib.Examples.AntennaArray.exists_directions}

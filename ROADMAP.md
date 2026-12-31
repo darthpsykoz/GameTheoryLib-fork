@@ -144,7 +144,8 @@ $n + 1$ actions in an optimal [random choice](GameTheoryLib/NormalForm/ZeroSum/F
 for [one antenna](GameTheoryLib/Examples/NormalForm/OneAntenna.lean) in the plane.
 
 In 1J, the cost depends on only $n$ numbers of the minimizer, for example as a polynomial of degree $n$. Then
-[both players](GameTheoryLib/NormalForm/ZeroSum/Separable.lean) have optimal random choices between $n + 1$ actions. An application is
+[both players](GameTheoryLib/NormalForm/ZeroSum/Separable.lean) have optimal random choices between $n + 1$ actions. For a sum of $n$ products
+and connected sets of actions, $n$ actions are enough. An application is
 [a jammer](GameTheoryLib/Examples/NormalForm/AntennaArray.lean) that disturbs an array of antennas.
 
 In 2A, [every maximal strict improvement path](GameTheoryLib/NormalForm/Potential/Basic.lean)

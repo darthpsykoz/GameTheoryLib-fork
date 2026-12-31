@@ -16,6 +16,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Patient searchers](#patient-searchers) | Ch. 27 `[McRo94]`, §2, p. 910 | False if all offers are bad, counterexample proved |
 | [One bound for all mutants](#one-bound-for-all-mutants) | Ch. 28 `[HaSe94]`, Result 7, p. 944 | First part false, counterexample and two repairs proved |
 | [The share of the mutants](#the-share-of-the-mutants) | Ch. 28 `[HaSe94]`, Result 8, pp. 945–946 | Assumption missing, counterexample and repair proved |
+| [A share of mutants that grows](#a-share-of-mutants-that-grows) | Ch. 28 `[HaSe94]`, Result 16, p. 961, and proof of Result 15, p. 960 | Result 16 false, counterexample proved. Gap in the proof of Result 15, special case proved |
 | [Voting rules with fixed votes](#voting-rules-with-fixed-votes) | Ch. 31 `[Mou94]`, §2.2, p. 1104 | Two assumptions missing, corrected version proved |
 | [Veto power](#veto-power) | Ch. 31 `[Mou94]`, equation (9), p. 1119 | Misprint, corrected version used |
 | [Costs that grow](#costs-that-grow) | Ch. 34 `[You94]`, proof of Theorem 4, p. 1211 | One step of the proof is wrong, theorem stands, repair proved |
@@ -112,6 +113,23 @@ $\varepsilon r-r^2$, all other conditions hold for $p=0$, but there is no unifor
 
 **Repair.** Assume that $E(r;p,p,\varepsilon)$ does not depend on $\varepsilon$. The library proves this version
 (`FieldGame.IsStrictEquilibrium.hasUniformInvasionBarrier`), with slightly different conditions on the derivatives, see [9](9.md).
+
+## A share of mutants that grows
+
+In the model of §5.3, genes determine the strategies, and all agents without the mutant gene use an evolutionarily stable strategy $p$. Result 16
+says that the share $b$ of the mutant gene never grows if the population is close to a state without mutants. This is false. Let two agents
+earn $2$ for different actions and $1$ for equal actions, so $p=(\frac12,\frac12)$. Let there be two old variants of the gene. An agent with one
+mutant gene uses the second action if the other gene is the first old variant, and the first action if it is the second old variant. An agent with
+two mutant genes uses the second action. For the shares $`(1-b)(\frac12-\frac{3b}8)`$, $`(1-b)(\frac12+\frac{3b}8)`$ and $b$, the mean probability of the second action
+is $`\frac12-\frac{b^2}4+\frac{3b^3}4`$, and the mutant genes have the mean probability $`\frac12+\frac b8+\frac{3b^2}8`$. So they earn more than the average for each small $b>0$, and
+their share grows (`frequently_alleleShare_lt` in [DriftAway.lean](../GameTheoryLib/Examples/Population/DriftAway.lean)).
+
+The proof of Result 15 contains the same step: for a small $b(0)$, the share $b(t)$ does not grow. The bound on $b$ there depends on the mean strategies
+$`u_t`$ and $`v_t`$ of the agents with one and with two mutant genes. They change with $t$, and $`u_t`$ can be as close to $p$ as $b$ is to zero. So the proof
+has a gap. We do not know if Result 15 is true in general.
+
+**Repair.** If all agents with one mutant gene use the same strategy, and all agents with two mutant genes use the same strategy, then the proof
+works, and Result 15 is true (`GeneModel.resistsMutants_iff_forall_isStableAt`). These cases are also enough to show that $p$ must be evolutionarily stable.
 
 ## Voting rules with fixed votes
 

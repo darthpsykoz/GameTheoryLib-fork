@@ -23,6 +23,7 @@ public import GameTheoryLib.Population.Essential
 public import GameTheoryLib.Population.Existence
 public import GameTheoryLib.Population.FictitiousPlay
 public import GameTheoryLib.Population.Gain
+public import GameTheoryLib.Population.Genes
 public import GameTheoryLib.Population.Logit
 public import GameTheoryLib.Population.LogitLearning
 public import GameTheoryLib.Population.LogitRule

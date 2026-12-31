@@ -6,6 +6,7 @@ public import GameTheoryLib.Examples.Population.ChannelChoiceDynamics
 public import GameTheoryLib.Examples.Population.ChannelLearning
 public import GameTheoryLib.Examples.Population.CrowdedBar
 public import GameTheoryLib.Examples.Population.CrowdedChannels
+public import GameTheoryLib.Examples.Population.DriftAway
 public import GameTheoryLib.Examples.Population.HawkDove
 public import GameTheoryLib.Examples.Population.HawksWithRoles
 public import GameTheoryLib.Examples.Population.HelpInACircle

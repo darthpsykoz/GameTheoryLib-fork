@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AT | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AD | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AE | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3825,6 +3825,19 @@ Each player votes yes or no, and a rule gives the answer. The influence of a gro
   and this bound cannot be better (`Coalitional.sum_influence_superset`). For $p=1/2$, some player has at least the influence $1/n$ (`Coalitional.exists_one_div_le_influence`).
 
 **Plan & Read.** [Implementation plan](plans/8AD.md). `[Lin94]` §4.1.
+
+### 8AE The theorem of Kahn, Kalai and Linial
+
+Let $n$ players vote at random, and let $p$ be the probability of yes. Hart's bound gives a player with an influence of the order $1/n$. In fact, there is always a player with an influence of the order $\log n/n$.
+
+- [x] **[Small effects on a cube](GameTheoryLib/MathlibExtras/CubeVariance.lean).** A logarithmic Sobolev inequality for the cube (`MathlibExtras.mean_sq_mul_log_le`), and a lower bound for the sum of the squares of all effects
+  if the effect of each coordinate is small (`MathlibExtras.cubeVariance_mul_log_le`).
+- [x] **[One player](GameTheoryLib/Coalitional/InfluenceLogBound.lean).** Some player has at least the influence $`\frac{2}{3}p(1-p)\log n/n`$ (`Coalitional.exists_log_div_le_influence`). There is a similar bound for the sum of the squares
+  (`Coalitional.sq_le_card_mul_sum_influence_sq`).
+- [x] **[Small groups](GameTheoryLib/Coalitional/InfluenceLogBound.lean).** Some group of at most $k$ players can reduce the probability of no by the factor $`e^{-pk\log n/(3n)}`$ (`Coalitional.exists_le_card_reachable`).
+  So a small part of the players can have almost all influence (`Coalitional.exists_le_influence`).
+
+**Plan & Read.** [Implementation plan](plans/8AE.md). `[Lin94]` §4.1, `[FS07]`, `[Ross06]`.
 
 ---
 

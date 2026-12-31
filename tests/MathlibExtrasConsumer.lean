@@ -215,6 +215,17 @@ example (i j : ι) (h : ∀ x ∈ F, ∀ y ∈ F, x i < y i → x j ≤ y j) :
 
 end CoordinateSeparation
 
+section CubeVariance
+
+-- If no coordinate has an effect, then the entropy of `f ^ 2` is not positive.
+example {N : Type*} [Fintype N] [DecidableEq N] {f : Finset N → ℝ}
+    (h : ∀ i S, cubeDiff i f S = 0) :
+    cubeMean (fun S => f S ^ 2 * Real.log (f S ^ 2)) ≤
+      cubeMean (fun S => f S ^ 2) * Real.log (cubeMean fun S => f S ^ 2) := by
+  simpa [h, cubeMean] using mean_sq_mul_log_le f
+
+end CubeVariance
+
 section DiscountedChains
 
 open Convexity MeasureTheory

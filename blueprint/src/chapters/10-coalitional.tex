@@ -35,8 +35,9 @@ players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains 
 several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes in a space are in
 \leanmod{GameTheoryLib.Coalitional.SpatialVoting} and \leanmod{GameTheoryLib.Coalitional.VotingChaos}. Sequences of votes are in
 \leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
-\leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence} and
-\leanmod{GameTheoryLib.Coalitional.InfluenceBound}. Games without transferable utility
+\leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
+\leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
+\leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -3045,4 +3046,58 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   Let $e(W)$ be the number of pairs $(S, i)$ such that $S \in W$, and $S$ stays in $W$ if $i$ changes the vote. Then $\sum_i I(\{i\}) = 2 (n |W| - e(W)) / 2^n$. So we have to show $e(W) \le |W| \log_2 |W|$. Use induction on the number of players. Divide $W$ into the groups with and without a player $j$, with the sizes $a \le b$. At most $2 a$ pairs belong to $j$. So the claim follows from
   \[ a \log_2 a + b \log_2 b + 2 a \le (a + b) \log_2 (a + b). \]
   This holds because $\log_2 (a + b) \ge \log_2 a + 1$ and $\log_2 (1 + a / b) \ge a / b$.
+\end{proof}
+
+\begin{lemma}[Small effects on a cube]
+  \label{lem:cube-variance}
+  \lean{GameTheoryLib.MathlibExtras.cubeMean, GameTheoryLib.MathlibExtras.cubeDiff, GameTheoryLib.MathlibExtras.cubeVariance, GameTheoryLib.MathlibExtras.cubeMean_symmDiff, GameTheoryLib.MathlibExtras.mean_sq_mul_log_le, GameTheoryLib.MathlibExtras.cubeVariance_mul_log_le}
+  \leanok
+  Let $f$ be a function on the subsets of a finite set $N$, and let $\mathbb{E}$ be the mean over all subsets. Let $f_i(S)$ be the difference between $f(S)$ and the value of $f$ at the set that we get if $i$ enters or leaves $S$.
+  \begin{enumerate}
+    \item $\mathbb{E}[f^2 \log f^2] \le \mathbb{E}[f^2] \log \mathbb{E}[f^2] + \sum_i \mathbb{E}[f_i^2]$.
+    \item Let $v$ be the variance of $f$, and let $B = \sum_i (\mathbb{E}|f_i| / 2)^2$. If $B > 0$, then $v \log (v / B) \le \sum_i \mathbb{E}[f_i^2]$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For~(1), take the average of $f^2$ over one coordinate after the other. In each step, use the inequality for two numbers,
+  \[ \tfrac{1}{2}(a^2 \log a^2 + b^2 \log b^2) \le m \log m + (a - b)^2, \qquad m = \tfrac{1}{2}(a^2 + b^2). \]
+  The root of the average does not have larger differences than $f$. For~(2), take the average of $f$ itself over one coordinate after the other, and let $d_j$ be the change in the step for $j$. The changes are orthogonal. So $\sum_j \mathbb{E}[d_j^2] = v$, and the sums of the squared differences also add up. Moreover, $\mathbb{E}|d_j| \le \mathbb{E}|f_j| / 2$. If a function has a small mean size, but not a small mean square, then its square has a large entropy. So use~(1) for each $d_j$, and add. The idea of~(2) is from~\cite{FalikSamorodnitsky2007,Rossignol2006}.
+\end{proof}
+
+\begin{theorem}[Kahn, Kalai and Linial]
+  \label{thm:kkl}
+  \lean{GameTheoryLib.Coalitional.sq_le_card_mul_sum_influence_sq, GameTheoryLib.Coalitional.exists_log_div_le_influence}
+  \leanok
+  \uses{def:influence}
+  Let $n$ players vote at random, and let $p = |W| / 2^n$ be the probability of yes. Then
+  \[ n \sum_i I(\{i\})^2 \ge \bigl(\tfrac{2}{3} p (1 - p) \log n\bigr)^2. \]
+  If $n \ge 1$, then some player has at least the influence $\frac{2}{3} p (1 - p) \log n / n$~\cite[Theorems~4.1 and~4.2]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:cube-variance, thm:influence, thm:hart-influence}
+  Let $f$ be one for yes and zero for no. Its variance is $v = p (1 - p)$, and $\mathbb{E}|f_i| = \mathbb{E}[f_i^2] = I(\{i\})$. Let $Q$ be the sum of the squares of the influences, and suppose that the claim is wrong. Then the sum of all influences is smaller than $\frac{2}{3} v \log n$. By Hart's bound, $Q > 0$. The lemma gives $\log (4 v / Q) < \frac{2}{3} \log n$. But $\log n \le 6 n^{1/6}$ and $v \le \frac{1}{4}$ give $4 v / Q \ge n^{2/3}$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Small groups with a large influence]
+  \label{thm:small-group-influence}
+  \lean{GameTheoryLib.Coalitional.exists_le_card_reachable, GameTheoryLib.Coalitional.exists_le_influence}
+  \leanok
+  \uses{def:influence}
+  Let $n$ players vote at random, and let $p$ be the probability of yes. Let $k$ be a natural number.
+  \begin{enumerate}
+    \item There is a group with at most $k$ players that cannot reach yes with a probability of at most $(1 - p) e^{-p k \log n / (3 n)}$.
+    \item There is a group with at most $2 k$ players whose influence is at least
+      \[ 1 - (1 - p) e^{-p k \log n / (3 n)} - p\, e^{-(1 - p) k \log n / (3 n)}. \]
+  \end{enumerate}
+  So for a fixed $p$ between zero and one, a group has almost all influence if $k$ is large compared with $n / \log n$~\cite[Corollary~4.1]{Linial1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kkl, thm:influence, lem:cube-variance}
+  Take a player with the largest influence and let this player always help yes. This increases the probability of yes by at least one half of the influence. Repeat this $k$ times for the new rule. By Theorem~\ref{thm:kkl}, each step multiplies the probability of no by at most $1 - p \log n / (3 n)$. This gives~(1). For~(2), use~(1) for yes and for no, and take both groups together.
 \end{proof}

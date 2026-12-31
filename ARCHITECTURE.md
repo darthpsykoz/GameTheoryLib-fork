@@ -73,6 +73,7 @@ GameTheoryLib/
 │   ├── ConvexApproximation.lean          Euclidean balls and Hausdorff approximation from within
 │   ├── ConvexDuality.lean                Slater's condition, strong duality & convex KKT conditions
 │   ├── CoordinateSeparation.lean         opposite rankings and strict coordinate minima
+│   ├── CubeVariance.lean                 small effects of single coordinates on a cube (Phase 8AE)
 │   ├── DiscountedChain.lean              discounted sums as expectations over paths
 │   ├── DiscountedComparison.lean         bounded gaps and Markov averages on arbitrary memory spaces
 │   ├── DiscountedExpectation.lean        bounded Bellman values with arbitrary states and finite draws
@@ -634,6 +635,7 @@ GameTheoryLib/
 │   ├── StableSet.lean                    the stable sets of von Neumann & Morgenstern (Phase 8AC)
 │   ├── Influence.lean                    how often a group can decide a vote (Phase 8AD)
 │   ├── InfluenceBound.lean               not all influences are small (Hart, Phase 8AD)
+│   ├── InfluenceLogBound.lean            some influence is of the order log n / n (Phase 8AE)
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
@@ -1004,6 +1006,7 @@ Active module flow:
   Coalitional/Nakamura ──► Coalitional/Agenda ──► Coalitional/AgendaVoting
   Coalitional/{Domination, WeightedMajority} ──► Coalitional/StableSet
   Coalitional/VotingGame ──► Coalitional/Influence ──► Coalitional/InfluenceBound
+  MathlibExtras/CubeVariance + Coalitional/InfluenceBound ──► Coalitional/InfluenceLogBound
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley

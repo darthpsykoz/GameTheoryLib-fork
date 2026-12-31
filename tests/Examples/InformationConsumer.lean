@@ -116,6 +116,18 @@ example : 0 < game.interimPayoff profile 0 0 ∧ 0 < game.interimPayoff profile 
 
 end IncompatibleBeliefs
 
+section KnownGain
+
+open KnownGain
+
+-- The values are between two and three. The seller gets two at once, also from patient buyers.
+example : IsStationaryEquilibrium (law 2 3) 3 (99 / 100) (accept 2 (99 / 100)) (price 2)
+    (profit 2 3) ∧ price 2 3 = 2 ∧ profit 2 3 3 = 2 :=
+  ⟨isStationaryEquilibrium (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+    price_eq (by norm_num), profit_eq (by norm_num)⟩
+
+end KnownGain
+
 section Lemons
 
 open GameTheoryLib.Examples.Lemons UniformAuction MeasureTheory Set
@@ -130,17 +142,18 @@ example : ∃ x, IsPossibleSale uniform 0 1 (fun s => 3 * s) (fun _ => 1) x :=
 
 end Lemons
 
-section KnownGain
+section LyingSensor
 
-open KnownGain
+open GameTheoryLib.Examples.LyingSensor
 
--- The values are between two and three. The seller gets two at once, also from patient buyers.
-example : IsStationaryEquilibrium (law 2 3) 3 (99 / 100) (accept 2 (99 / 100)) (price 2)
-    (profit 2 3) ∧ price 2 3 = 2 ∧ profit 2 3 3 = 2 :=
-  ⟨isStationaryEquilibrium (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num),
-    price_eq (by norm_num), profit_eq (by norm_num)⟩
+-- If all good sensors see a danger, then all good sensors report an alarm after two rounds.
+example (b : ℕ → Fin 4 → Fin 4 → (reportProtocol (Fin 4) false 1).Message) (i : Fin 4)
+    (hi : i ≠ 3) :
+    (reportProtocol (Fin 4) false 1).decide i ((reportProtocol (Fin 4) false 1).run {3}
+      (fun j => Decidable.decide (j ≠ 3)) b 2 i) = true :=
+  reachesAgreement_four.1.decide_eq (by simp) (fun j hj => by simpa using hj) (by simpa using hi)
 
-end KnownGain
+end LyingSensor
 
 section PatientBuyers
 
@@ -236,6 +249,19 @@ example : (secondPriceFee (1 / 8) equalTieRule).revenue (fun _ : Fin 3 => unifor
 
 end ReservePrice
 
+section SecretVeto
+
+open GameTheoryLib.Examples.SecretVeto
+
+-- One share alone is possible for all secrets.
+example (i : Fin 3) (s : ZMod 5) :
+    ∃ c : Fin 1 → ZMod 5, secretShare point s c i = secretShare point 4 (fun _ : Fin 1 => 2) i := by
+  obtain ⟨c, hc⟩ := exists_secretShare_eq point_injective point_ne_zero (T := {i}) (t := 1)
+    (by simp) s (secretShare point 4 (fun _ : Fin 1 => 2))
+  exact ⟨c, hc i (Finset.mem_singleton_self i)⟩
+
+end SecretVeto
+
 section SharedMistake
 
 open SharedMistake
@@ -246,6 +272,17 @@ example : Disjoint (space.minimalFor true .dry) (space.minimalFor false .dry) :=
   exact fun h => Weather.noConfusion h
 
 end SharedMistake
+
+section StationRing
+
+open GameTheoryLib.Examples.StationRing
+
+-- Two stations can always leave the dense network, and the others are still connected.
+example {S : Finset (Fin 6)} (hS : S.card ≤ 2) : (dense.induce {i | i ∉ S}).Preconnected := by
+  obtain ⟨P, hP, h⟩ := exists_dense
+  exact h.preconnected hP (by simpa using hS)
+
+end StationRing
 
 section SuspiciousReading
 
@@ -381,40 +418,3 @@ example (μ : Convexity.StdSimplex ℝ Bool) (hμ : ∀ t, 0 < μ.weights t) (h 
   fun he => h.not_ge ((exists_isScreeningEquilibrium_iff_le hμ).1 he)
 
 end Warranty
-
-section LyingSensor
-
-open GameTheoryLib.Examples.LyingSensor
-
--- If all good sensors see a danger, then all good sensors report an alarm after two rounds.
-example (b : ℕ → Fin 4 → Fin 4 → (reportProtocol (Fin 4) false 1).Message) (i : Fin 4)
-    (hi : i ≠ 3) :
-    (reportProtocol (Fin 4) false 1).decide i ((reportProtocol (Fin 4) false 1).run {3}
-      (fun j => Decidable.decide (j ≠ 3)) b 2 i) = true :=
-  reachesAgreement_four.1.decide_eq (by simp) (fun j hj => by simpa using hj) (by simpa using hi)
-
-end LyingSensor
-
-section StationRing
-
-open GameTheoryLib.Examples.StationRing
-
--- Two stations can always leave the dense network, and the others are still connected.
-example {S : Finset (Fin 6)} (hS : S.card ≤ 2) : (dense.induce {i | i ∉ S}).Preconnected := by
-  obtain ⟨P, hP, h⟩ := exists_dense
-  exact h.preconnected hP (by simpa using hS)
-
-end StationRing
-
-section SecretVeto
-
-open GameTheoryLib.Examples.SecretVeto
-
--- One share alone is possible for all secrets.
-example (i : Fin 3) (s : ZMod 5) :
-    ∃ c : Fin 1 → ZMod 5, secretShare point s c i = secretShare point 4 (fun _ : Fin 1 => 2) i := by
-  obtain ⟨c, hc⟩ := exists_secretShare_eq point_injective point_ne_zero (T := {i}) (t := 1)
-    (by simp) s (secretShare point 4 (fun _ : Fin 1 => 2))
-  exact ⟨c, hc i (Finset.mem_singleton_self i)⟩
-
-end SecretVeto

@@ -14,4 +14,4 @@ Follow `[LT11]`, §9.3.3 (pages 262–264).
    $1$, $2$ and $3$. Then the first disturbs the second, the second disturbs the third, and the third disturbs the first.
 5. At most one transmission is successful for each receiver. So C3 has the best sum of payoffs, as the book says.
 
-Not covered: equilibria in mixed strategies for a price, and the numbers of equilibria.
+Not covered: the numbers of equilibria. Equilibria in mixed strategies for a price are in [2AJ](2AJ.md).

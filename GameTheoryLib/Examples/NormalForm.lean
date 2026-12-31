@@ -47,6 +47,7 @@ public import GameTheoryLib.Examples.NormalForm.QuadraticMinimax
 public import GameTheoryLib.Examples.NormalForm.QuadraticSaddle
 public import GameTheoryLib.Examples.NormalForm.RandomAccess
 public import GameTheoryLib.Examples.NormalForm.RandomAccessCount
+public import GameTheoryLib.Examples.NormalForm.RandomAccessRegret
 public import GameTheoryLib.Examples.NormalForm.RandomAccessStability
 public import GameTheoryLib.Examples.NormalForm.SecondBest
 public import GameTheoryLib.Examples.NormalForm.SensorAndIntruder

@@ -8,37 +8,6 @@ open GameTheoryLib GameTheoryLib.MathlibExtras GameTheoryLib.Examples Set
 
 -- Keep sections sorted alphabetically by topic.
 
-section AntennaArray
-
-open AntennaArray
-
--- With the same weight for all four antennas, the average power is 4. The largest power is 16.
-example (u : Circle) :
-    ∑ j : Fin 4, (1 / 4 : ℝ) * gain (fun _ : Fin 4 => 1) (direction j * u⁻¹) = 4 ∧
-      gain (fun _ : Fin 4 => 1) 1 = 16 := by
-  constructor
-  · have h := average_jammer (fun _ : Fin 4 => 1) u
-    norm_num at h ⊢
-    exact h
-  · norm_num [gain]
-
-end AntennaArray
-
-section ChannelHopping
-
-open ChannelHopping MatrixGame
-
--- Splitting the power is as good as choosing a channel at random.
-example : IsOptimalColumn arrives (1 / 2) ![0, 0, 1] ∧
-    IsOptimalColumn arrives (1 / 2) ![1 / 2, 1 / 2, 0] := by
-  constructor <;> refine isOptimalColumn_iff.2 ⟨fun w => ?_, ?_, rfl⟩
-  · fin_cases w <;> norm_num
-  · norm_num [Fin.sum_univ_three]
-  · fin_cases w <;> norm_num
-  · norm_num [Fin.sum_univ_three]
-
-end ChannelHopping
-
 section AccessAdjustment
 
 open AccessAdjustment Filter Topology
@@ -62,19 +31,21 @@ example {ρ : Fin 3 → ℝ} (hρ : ∀ i, 0 < ρ i) (h : ∃ x, IsAccessSolutio
 
 end AccessAdjustment
 
-section ChannelLoads
+section AntennaArray
 
-open ChannelLoads
+open AntennaArray
 
--- Two channels are good enough for two users each. So three users can be satisfied, but not five.
-example {rate : Bool → ℕ → ℝ} (hM : ∀ c n, 1 ≤ rate c n ↔ n ≤ 2) :
-    (∃ σ, (loadGame (Fin 3) rate).IsSatisfactionEquilibrium (fun _ => 1) σ) ∧
-      ¬ ∃ σ, (loadGame (Fin 5) rate).IsSatisfactionEquilibrium (fun _ => 1) σ := by
-  rw [exists_isSatisfactionEquilibrium_iff (M := fun _ => 2) hM,
-    exists_isSatisfactionEquilibrium_iff (M := fun _ => 2) hM]
-  decide
+-- With the same weight for all four antennas, the average power is 4. The largest power is 16.
+example (u : Circle) :
+    ∑ j : Fin 4, (1 / 4 : ℝ) * gain (fun _ : Fin 4 => 1) (direction j * u⁻¹) = 4 ∧
+      gain (fun _ : Fin 4 => 1) 1 = 16 := by
+  constructor
+  · have h := average_jammer (fun _ : Fin 4 => 1) u
+    norm_num at h ⊢
+    exact h
+  · norm_num [gain]
 
-end ChannelLoads
+end AntennaArray
 
 section AverageVote
 
@@ -147,6 +118,69 @@ example (v : PayoffSpace (action Bool Bool) ℝ)
   matchingPennies_no_pareto_alignment ⟨v, hd, he⟩
 
 end BimatrixComparison
+
+section ChannelChoice
+
+open ChannelChoice
+
+-- Two users and three channels have six pure equilibria.
+example : {p : Fin 2 → Fin 3 | (channelGame (Fin 2) (Fin 3)).IsNashEquilibrium p}.ncard = 6 := by
+  rw [ncard_pure (by simp)]
+  rfl
+
+-- If two of three users always choose the first channel, then the third user has to be alone.
+example (μ : Fin 3 → MixedStrategy Bool) (h₀ : (μ 0).weights true = 1)
+    (h₁ : (μ 1).weights true = 1)
+    (h : (channelGame (Fin 3) Bool).mixedExtension.IsNashEquilibrium μ) :
+    (μ 2).weights false = 1 := by
+  rcases isNashEquilibrium_two_iff.1 h with ⟨-, i, hi⟩ | h
+  · have hsum (i : Fin 3) := sum_weights (μ i)
+    simp only [Fintype.sum_bool] at hsum
+    fin_cases i
+    · have hi : (μ 0).weights false = 1 := hi
+      linarith [hsum 0]
+    · have hi : (μ 1).weights false = 1 := hi
+      linarith [hsum 1]
+    · exact hi
+  · rw [h 0] at h₀
+    norm_num at h₀
+
+-- Three users who toss a coin are successful with probability one quarter.
+example (μ : Fin 3 → MixedStrategy Bool) (h : ∀ i c, (μ i).weights c = 1 / Fintype.card Bool) :
+    (channelGame (Fin 3) Bool).expectedPayoff μ 0 = 1 / 4 := by
+  rw [expectedPayoff_uniform h]
+  norm_num
+
+end ChannelChoice
+
+section ChannelHopping
+
+open ChannelHopping MatrixGame
+
+-- Splitting the power is as good as choosing a channel at random.
+example : IsOptimalColumn arrives (1 / 2) ![0, 0, 1] ∧
+    IsOptimalColumn arrives (1 / 2) ![1 / 2, 1 / 2, 0] := by
+  constructor <;> refine isOptimalColumn_iff.2 ⟨fun w => ?_, ?_, rfl⟩
+  · fin_cases w <;> norm_num
+  · norm_num [Fin.sum_univ_three]
+  · fin_cases w <;> norm_num
+  · norm_num [Fin.sum_univ_three]
+
+end ChannelHopping
+
+section ChannelLoads
+
+open ChannelLoads
+
+-- Two channels are good enough for two users each. So three users can be satisfied, but not five.
+example {rate : Bool → ℕ → ℝ} (hM : ∀ c n, 1 ≤ rate c n ↔ n ≤ 2) :
+    (∃ σ, (loadGame (Fin 3) rate).IsSatisfactionEquilibrium (fun _ => 1) σ) ∧
+      ¬ ∃ σ, (loadGame (Fin 5) rate).IsSatisfactionEquilibrium (fun _ => 1) σ := by
+  rw [exists_isSatisfactionEquilibrium_iff (M := fun _ => 2) hM,
+    exists_isSatisfactionEquilibrium_iff (M := fun _ => 2) hM]
+  decide
+
+end ChannelLoads
 
 section Commitment
 
@@ -325,6 +359,24 @@ example : ¬ ∃ σ, Examples.CyclicSubmodular.game.IsNashEquilibrium σ :=
 
 end CyclicSubmodular
 
+section EnergyBudget
+
+open EnergyBudget
+
+-- Three slots, and two users who can transmit once and twice. Then no slot is lost.
+example : ∃ x : Fin 3 → Bool → ℝ, IsStrongEquilibrium (fun i => if i then 2 else 1) x ∧
+    ∑ i, payoff x i = 3 := by
+  obtain ⟨f, hf⟩ := (exists_isFeasible_schedule_iff (T := 3) (N := Bool)
+    (E := fun i => if i then 2 else 1) (by simp)).2 (by simp)
+  exact ⟨_, isStrongEquilibrium_schedule hf, (sum_payoff_eq_iff hf.1).2 ⟨f, rfl⟩⟩
+
+-- Half a unit of energy is not enough to fill a slot alone.
+example : ¬ ∃ f : Fin 1 → Bool, IsFeasible (fun _ => 1 / 2) (schedule f) := by
+  rw [exists_isFeasible_schedule_iff (fun _ => by norm_num)]
+  norm_num [Nat.floor_eq_zero.2 (show (1 / 2 : ℝ) < 1 by norm_num)]
+
+end EnergyBudget
+
 section FrankWolfeZigzag
 
 open GameTheoryLib.Examples.FrankWolfeZigzag
@@ -456,93 +508,6 @@ example : ∃ S, electionWinners S = {Candidate.x} ∧ ∀ i, IsHigh (value i) (
 
 end HonestBallots
 
-section PowerLevels
-
-open PowerLevels
-
--- The level that wins the direct votes does not respect the four other users.
-example : ¬ ∀ T : Finset (Fin 10), 8 * T.card +
-    10 * ({b | ∀ i ∈ T, value i 0 < value i b} : Finset (Fin 8)).card ≤ 10 * 8 :=
-  fun h => absurd ((minority_principle_iff 0).1 h) (by decide)
-
-end PowerLevels
-
-section TwoStations
-
-open TwoStations
-
--- If both providers can choose, then they do not stay at one third and two thirds.
-example : ¬ ((∀ x' ∈ Set.Icc (0 : ℝ) 1, placeProfit 1 x' (2 / 3) ≤ placeProfit 1 (1 / 3) (2 / 3)) ∧
-    ∀ y' ∈ Set.Icc (0 : ℝ) 1, placeProfit 1 y' (1 / 3) ≤ placeProfit 1 (2 / 3) (1 / 3)) := by
-  rw [places_are_ends_iff one_pos (by constructor <;> norm_num) (by constructor <;> norm_num)]
-  norm_num
-
-example : ¬ ∃ p q, IsPriceEquilibrium (marketShare (fun d => 1 * d) (1 / 3) (2 / 3)) p q :=
-  no_linear_prices_at_thirds
-
-end TwoStations
-
-section RandomAccess
-
-open RandomAccess
-
--- Three users, a reward of three quarters and a cost of one quarter: there are seven equilibria.
-example : {μ : Fin 3 → MixedStrategy Bool | (accessGame (fun _ => 3 / 4)
-    fun _ => 1 / 4).mixedExtension.IsNashEquilibrium μ}.ncard = 7 := by
-  rw [ncard_isNashEquilibrium (by norm_num) (by norm_num)]
-  rfl
-
--- In one of them, everybody transmits with the probability one half.
-example : IsAccessEquilibrium (fun _ : Fin 3 => 1 / 4) fun _ => 1 / 2 := by
-  refine (isAccessEquilibrium_iff fun _ => by constructor <;> norm_num).2 (Or.inr
-    ⟨Finset.univ, by simp, 1 / 8, by norm_num, by norm_num, by norm_num, by simp⟩)
-
-end RandomAccess
-
-section ChannelChoice
-
-open ChannelChoice
-
--- Two users and three channels have six pure equilibria.
-example : {p : Fin 2 → Fin 3 | (channelGame (Fin 2) (Fin 3)).IsNashEquilibrium p}.ncard = 6 := by
-  rw [ncard_pure (by simp)]
-  rfl
-
--- If two of three users always choose the first channel, then the third user has to be alone.
-example (μ : Fin 3 → MixedStrategy Bool) (h₀ : (μ 0).weights true = 1)
-    (h₁ : (μ 1).weights true = 1)
-    (h : (channelGame (Fin 3) Bool).mixedExtension.IsNashEquilibrium μ) :
-    (μ 2).weights false = 1 := by
-  rcases isNashEquilibrium_two_iff.1 h with ⟨-, i, hi⟩ | h
-  · have hsum (i : Fin 3) := sum_weights (μ i)
-    simp only [Fintype.sum_bool] at hsum
-    fin_cases i
-    · have hi : (μ 0).weights false = 1 := hi
-      linarith [hsum 0]
-    · have hi : (μ 1).weights false = 1 := hi
-      linarith [hsum 1]
-    · exact hi
-  · rw [h 0] at h₀
-    norm_num at h₀
-
--- Three users who toss a coin are successful with probability one quarter.
-example (μ : Fin 3 → MixedStrategy Bool) (h : ∀ i c, (μ i).weights c = 1 / Fintype.card Bool) :
-    (channelGame (Fin 3) Bool).expectedPayoff μ 0 = 1 / 4 := by
-  rw [expectedPayoff_uniform h]
-  norm_num
-
-end ChannelChoice
-
-section SixStations
-
--- Two different equilibria for six stations.
-example : IsBalanced (SixStations.places (1 / 8) (3 * (1 / 8))) ∧
-    IsBalanced (SixStations.places (1 / 7) (3 * (1 / 7))) :=
-  ⟨SixStations.isBalanced_six le_rfl (by norm_num),
-    SixStations.isBalanced_six (by norm_num) (by norm_num)⟩
-
-end SixStations
-
 section InfiniteLine
 
 -- Neighbours who prefer to agree have an exact potential, although it is not the sum over all pairs.
@@ -557,17 +522,6 @@ example (c : ℝ) : ¬InfiniteLine.agreementGame.IsExactPotential fun _ : ℤ �
 
 end InfiniteLine
 
-section LargestNumber
-
--- The finiteness assumption of Nash's theorem cannot be dropped.
-example : ¬ ∀ G : StrategicGame.{0, 0, 0} (Fin 2) ℝ, (∀ i, Nonempty (G.strategy i)) →
-    ∃ μ, G.mixedExtension.IsNashEquilibrium μ := by
-  intro h
-  obtain ⟨μ, hμ⟩ := h LargestNumber.game fun _ => ⟨(0 : ℕ)⟩
-  exact LargestNumber.not_isNashEquilibrium_mixedExtension μ hμ
-
-end LargestNumber
-
 section InterferingLinks
 
 open InterferingLinks
@@ -579,6 +533,17 @@ example : ¬ ∀ s : Fin 3 → ℝ, (∀ i, 0 ≤ s i) →
   norm_num
 
 end InterferingLinks
+
+section LargestNumber
+
+-- The finiteness assumption of Nash's theorem cannot be dropped.
+example : ¬ ∀ G : StrategicGame.{0, 0, 0} (Fin 2) ℝ, (∀ i, Nonempty (G.strategy i)) →
+    ∃ μ, G.mixedExtension.IsNashEquilibrium μ := by
+  intro h
+  obtain ⟨μ, hμ⟩ := h LargestNumber.game fun _ => ⟨(0 : ℕ)⟩
+  exact LargestNumber.not_isNashEquilibrium_mixedExtension μ hμ
+
+end LargestNumber
 
 section LayeredVideo
 
@@ -706,20 +671,6 @@ example : ∃ μ, NothingToLose.game.mixedExtension.IsNashEquilibrium μ ∧
 
 end NothingToLose
 
-section StatusQuo
-
-open StatusQuo
-
--- Three voters want `2`, `3` and `4`, and the present state is `1`. The outcome is `2`.
-example : IsOutcome 1 ![2, 3, 4] 2 :=
-  isOutcome_of_forall_ge (i := (0 : Fin 3)) (by decide) (by decide)
-
--- If one of them wants `0` instead, then nothing changes.
-example : IsOutcome 1 ![0, 3, 4] 1 :=
-  isOutcome_self (i := (0 : Fin 3)) (j := 1) (by decide) (by decide)
-
-end StatusQuo
-
 section OneAntenna
 
 -- In the plane, three users already need the same range as all users.
@@ -829,6 +780,17 @@ example {p : Fin 2 → Icc (1 / 6 : ℝ≥0) (1 / 3)} :
 
 end PowerControl
 
+section PowerLevels
+
+open PowerLevels
+
+-- The level that wins the direct votes does not respect the four other users.
+example : ¬ ∀ T : Finset (Fin 10), 8 * T.card +
+    10 * ({b | ∀ i ∈ T, value i 0 < value i b} : Finset (Fin 8)).card ≤ 10 * 8 :=
+  fun h => absurd ((minority_principle_iff 0).1 h) (by decide)
+
+end PowerLevels
+
 section PriceCompetition
 
 open Examples.PriceCompetition
@@ -852,6 +814,45 @@ example : (∃ σ, game.IsNashEquilibrium σ) ∧
   ⟨isPseudoPotential.exists_isNashEquilibrium, exists_infinite_best_response_path⟩
 
 end PseudoPotentialCycle
+
+section RandomAccess
+
+open RandomAccess
+
+-- Three users, a reward of three quarters and a cost of one quarter: there are seven equilibria.
+example : {μ : Fin 3 → MixedStrategy Bool | (accessGame (fun _ => 3 / 4)
+    fun _ => 1 / 4).mixedExtension.IsNashEquilibrium μ}.ncard = 7 := by
+  rw [ncard_isNashEquilibrium (by norm_num) (by norm_num)]
+  rfl
+
+-- In one of them, everybody transmits with the probability one half.
+example : IsAccessEquilibrium (fun _ : Fin 3 => 1 / 4) fun _ => 1 / 2 := by
+  refine (isAccessEquilibrium_iff fun _ => by constructor <;> norm_num).2 (Or.inr
+    ⟨Finset.univ, by simp, 1 / 8, by norm_num, by norm_num, by norm_num, by simp⟩)
+
+end RandomAccess
+
+section RandomAccessRegret
+
+open RandomAccessRegret SpatialAccess
+
+-- Three users in a circle have an equilibrium by chance. By fixed actions, they have none.
+example : ∃ x, ∃ hx : x ∈ Set.Ioo (0 : ℝ) 1,
+    (regretGame (fun j i : ZMod 3 => i = j + 1) (1 / 2) 0 0).mixedExtension.IsNashEquilibrium
+      fun _ => RandomAccess.coin x ⟨hx.1.le, hx.2.le⟩ := by
+  obtain ⟨x, hx, -, h⟩ := exists_isNashEquilibrium_regular (d := fun j i : ZMod 3 => i = j + 1)
+    (δ := 1 / 2) (γ := 0) (κ := 0) (m := 1) (by decide) (by norm_num) (by norm_num) one_ne_zero
+    fun i => Set.ncard_eq_one.2 ⟨i - 1, Set.ext fun j => by
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff, eq_sub_iff_add_eq, eq_comm]⟩
+  exact ⟨x, hx, h⟩
+
+-- Three users who all disturb each other have seven equilibria, also with regret.
+example : {μ : Fin 3 → MixedStrategy Bool | (regretGame (· ≠ ·) (1 / 4) (1 / 4)
+    (1 / 4)).mixedExtension.IsNashEquilibrium μ}.ncard = 7 := by
+  rw [ncard_isNashEquilibrium_regret (by norm_num) (by norm_num)]
+  norm_num
+
+end RandomAccessRegret
 
 section RectangularHarmonic
 
@@ -934,47 +935,6 @@ example : ∃ P : SecondBest.game.Profile → Convexity.StdSimplex ℝ SecondBes
 
 end SecondBest
 
-section SpatialAccess
-
-open SpatialAccess
-
--- Three users in a circle cannot find a stable state, but four can.
-example : (¬ ∃ p, (spatialGame (Disturbs (N := ZMod 3) id fun r j => r = j ∨ r = j + 1)
-      (1 / 2)).IsNashEquilibrium p) ∧
-    ∃ p, (spatialGame (Disturbs (N := ZMod 4) id fun r j => r = j ∨ r = j + 1)
-      (1 / 2)).IsNashEquilibrium p := by
-  rw [exists_isNashEquilibrium_circle_iff (by norm_num) (by norm_num) (by norm_num),
-    exists_isNashEquilibrium_circle_iff (by norm_num) (by norm_num) (by norm_num)]
-  decide
-
--- All users send to one receiver, and exactly one of them transmits. No price below one changes this.
-example {N : Type*} [DecidableEq N] (i : N) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
-    (spatialGame (Disturbs (fun _ : N => ()) fun _ _ => True) c).IsNashEquilibrium
-      fun j => decide (j = i) := by
-  refine isNashEquilibrium_of_covers hc₀ hc₁ (fun j k hj hk h => h.1 ?_) fun _ => ⟨i, by simp⟩
-  simp only [decide_eq_true_eq] at hj hk
-  exact hk.trans hj.symm
-
-end SpatialAccess
-
-section EnergyBudget
-
-open EnergyBudget
-
--- Three slots, and two users who can transmit once and twice. Then no slot is lost.
-example : ∃ x : Fin 3 → Bool → ℝ, IsStrongEquilibrium (fun i => if i then 2 else 1) x ∧
-    ∑ i, payoff x i = 3 := by
-  obtain ⟨f, hf⟩ := (exists_isFeasible_schedule_iff (T := 3) (N := Bool)
-    (E := fun i => if i then 2 else 1) (by simp)).2 (by simp)
-  exact ⟨_, isStrongEquilibrium_schedule hf, (sum_payoff_eq_iff hf.1).2 ⟨f, rfl⟩⟩
-
--- Half a unit of energy is not enough to fill a slot alone.
-example : ¬ ∃ f : Fin 1 → Bool, IsFeasible (fun _ => 1 / 2) (schedule f) := by
-  rw [exists_isFeasible_schedule_iff (fun _ => by norm_num)]
-  norm_num [Nat.floor_eq_zero.2 (show (1 / 2 : ℝ) < 1 by norm_num)]
-
-end EnergyBudget
-
 section ServiceDemands
 
 open ServiceDemands PowerControl RandomAccess
@@ -1014,6 +974,39 @@ example : ((relays (Fin 2)).game fun _ s =>
 
 end SharedRelays
 
+section SixStations
+
+-- Two different equilibria for six stations.
+example : IsBalanced (SixStations.places (1 / 8) (3 * (1 / 8))) ∧
+    IsBalanced (SixStations.places (1 / 7) (3 * (1 / 7))) :=
+  ⟨SixStations.isBalanced_six le_rfl (by norm_num),
+    SixStations.isBalanced_six (by norm_num) (by norm_num)⟩
+
+end SixStations
+
+section SpatialAccess
+
+open SpatialAccess
+
+-- Three users in a circle cannot find a stable state, but four can.
+example : (¬ ∃ p, (spatialGame (Disturbs (N := ZMod 3) id fun r j => r = j ∨ r = j + 1)
+      (1 / 2)).IsNashEquilibrium p) ∧
+    ∃ p, (spatialGame (Disturbs (N := ZMod 4) id fun r j => r = j ∨ r = j + 1)
+      (1 / 2)).IsNashEquilibrium p := by
+  rw [exists_isNashEquilibrium_circle_iff (by norm_num) (by norm_num) (by norm_num),
+    exists_isNashEquilibrium_circle_iff (by norm_num) (by norm_num) (by norm_num)]
+  decide
+
+-- All users send to one receiver, and exactly one of them transmits. No price below one changes this.
+example {N : Type*} [DecidableEq N] (i : N) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
+    (spatialGame (Disturbs (fun _ : N => ()) fun _ _ => True) c).IsNashEquilibrium
+      fun j => decide (j = i) := by
+  refine isNashEquilibrium_of_covers hc₀ hc₁ (fun j k hj hk h => h.1 ?_) fun _ => ⟨i, by simp⟩
+  simp only [decide_eq_true_eq] at hj hk
+  exact hk.trans hj.symm
+
+end SpatialAccess
+
 section SquareRootLoss
 
 open Examples.SquareRootLoss Set
@@ -1023,6 +1016,20 @@ example (x : Icc (0 : ℝ) 1) (hx : SolvesVI (Icc 0 1) field x) : (x : ℝ) = 0 
   isVariationallyStable.mem_of_solvesVI hx
 
 end SquareRootLoss
+
+section StatusQuo
+
+open StatusQuo
+
+-- Three voters want `2`, `3` and `4`, and the present state is `1`. The outcome is `2`.
+example : IsOutcome 1 ![2, 3, 4] 2 :=
+  isOutcome_of_forall_ge (i := (0 : Fin 3)) (by decide) (by decide)
+
+-- If one of them wants `0` instead, then nothing changes.
+example : IsOutcome 1 ![0, 3, 4] 1 :=
+  isOutcome_self (i := (0 : Fin 3)) (j := 1) (by decide) (by decide)
+
+end StatusQuo
 
 section ThreeRoads
 
@@ -1115,6 +1122,21 @@ example : ¬ ∃ u ∈ Icc (-1 : ℝ) 1, ∃ w ∈ Icc (-1 : ℝ) 1,
   norm_num
 
 end TwoRouteAndMinimax
+
+section TwoStations
+
+open TwoStations
+
+-- If both providers can choose, then they do not stay at one third and two thirds.
+example : ¬ ((∀ x' ∈ Set.Icc (0 : ℝ) 1, placeProfit 1 x' (2 / 3) ≤ placeProfit 1 (1 / 3) (2 / 3)) ∧
+    ∀ y' ∈ Set.Icc (0 : ℝ) 1, placeProfit 1 y' (1 / 3) ≤ placeProfit 1 (2 / 3) (1 / 3)) := by
+  rw [places_are_ends_iff one_pos (by constructor <;> norm_num) (by constructor <;> norm_num)]
+  norm_num
+
+example : ¬ ∃ p q, IsPriceEquilibrium (marketShare (fun d => 1 * d) (1 / 3) (2 / 3)) p q :=
+  no_linear_prices_at_thirds
+
+end TwoStations
 
 section UnboundedPotential
 

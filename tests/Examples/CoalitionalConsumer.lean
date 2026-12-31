@@ -499,3 +499,14 @@ example : ![3, 3] ∉ OnePrice.market.game.core := by
   norm_num
 
 end OnePrice
+
+section UnequalPairs
+
+-- Equal shares are not in the bargaining set, because the pairs are not equal.
+example : ![5 / 3, 5 / 3, 5 / 3] ∉ UnequalPairs.game.bargainingSet ⊤ := by
+  rw [UnequalPairs.bargainingSet_eq, Set.mem_singleton_iff]
+  intro h
+  have h₁ := congrFun h 0
+  norm_num at h₁
+
+end UnequalPairs

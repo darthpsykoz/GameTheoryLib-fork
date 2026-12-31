@@ -613,6 +613,7 @@ GameTheoryLib/
 │   │   ├── Weights.lean                    equal gains with the largest sum, for some weights
 │   │   └── Welfare.lean                    agreements with the largest welfare
 │   ├── BargainingSet.lean                objections, the nucleolus & convex games
+│   ├── ThreePlayers.lean                 the bargaining set with three players (Phase 8AR)
 │   ├── CoalitionStructure.lean           cores of partitions & the superadditive cover
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
@@ -1067,7 +1068,7 @@ Active module flow:
   Coalitional/WeberSet ──► Coalitional/OwenValue
   Coalitional/{CoalitionStructure, ShapleyConsistency} ──► Coalitional/MyersonValue
   Coalitional/Convex ──► Coalitional/CoalitionStructure
-  Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet
+  Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet ──► Coalitional/ThreePlayers
   Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms
   Coalitional/Convex ──► Coalitional/TotallyBalanced
   Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market ──► Coalitional/DirectMarket

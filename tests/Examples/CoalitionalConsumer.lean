@@ -354,6 +354,20 @@ example (b : Fin 3) : ∃ a, (game 1).Defeats (value 1) a b := ⟨_, defeats_add
 
 end VotingCycle
 
+section VotingPlane
+
+open CoalitionalGame VotingPlane
+
+-- The three voters can go from the first corner to a budget that all of them dislike.
+example : Relation.TransGen ((game 3 2 two_pos).Defeats (spatialValue triangle))
+    !₂[100, 100] !₂[0, 0] := transGen_triangle _ _
+
+-- If the options are on a line, then a majority of three voters always has a stable option.
+example (v : Fin 3 → ℝ) : ∃ x, (game 3 2 two_pos).IsStableOption v x :=
+  (forall_exists_isStableOption_majorityGame_iff two_pos (by simp)).2 (by simp) v
+
+end VotingPlane
+
 section WeightedGlove
 
 open CoalitionalGame

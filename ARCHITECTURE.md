@@ -538,6 +538,8 @@ GameTheoryLib/
 │   ├── MyersonValue.lean                 the Shapley value for players in a network
 │   ├── VotingGame.lean                   winning coalitions, vetoes & power indices
 │   ├── Nakamura.lean                     votes over several options & Nakamura's theorem
+│   ├── SpatialVoting.lean                votes in a space & the number of safe dimensions (Phase 8AA)
+│   ├── VotingChaos.lean                  McKelvey's theorem on chains of votes (Phase 8AA)
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
@@ -813,7 +815,7 @@ Active module flow:
   MathlibExtras/SortedValues + Coalitional/MarginalVector ──► Coalitional/Nucleolus
   MathlibExtras/LinearProgramming + Coalitional/{Balanced, Nucleolus} ──► Coalitional/Kohlberg ──► Coalitional/Bankruptcy
   Coalitional/{Kohlberg, LeastCore, VotingGame} ──► Coalitional/WeightedMajority
-  Coalitional/WeightedMajority ──► Coalitional/Nakamura
+  Coalitional/WeightedMajority ──► Coalitional/Nakamura ──► Coalitional/SpatialVoting ──► Coalitional/VotingChaos
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley

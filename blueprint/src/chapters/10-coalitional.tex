@@ -32,7 +32,8 @@ a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Random orders of the 
 \leanmod{GameTheoryLib.Coalitional.WeightedShapley}. The probabilistic values of \leanmod{GameTheoryLib.Coalitional.ProbabilisticValue}
 include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.OwenValue} contains the Owen value. For
 players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Votes over
-several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}. Games without transferable utility
+several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes in a space are in
+\leanmod{GameTheoryLib.Coalitional.SpatialVoting} and \leanmod{GameTheoryLib.Coalitional.VotingChaos}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2748,4 +2749,95 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{prop:nakamura-quota}
   Only the voter $i$ with $a + i = n - 1$ does not like $a + 1$ better than $a$.
+\end{proof}
+
+\section{Votes in a space}
+
+\begin{definition}[Stable options]
+  \label{def:stable-option}
+  \lean{GameTheoryLib.CoalitionalGame.spatialValue, GameTheoryLib.CoalitionalGame.IsStableOption}
+  \leanok
+  \uses{def:nakamura-number}
+  The options are the points of a real inner product space $E$. Voter $i$ has an ideal point $v_i$ and values the option $x$ at $-\|x - v_i\|$. An option is \emph{stable} if no option defeats it. These options are also called the core of the vote~\cite[\S6]{Straffin1994}.
+\end{definition}
+
+\begin{theorem}[A test for stable options]
+  \label{thm:stable-option}
+  \lean{GameTheoryLib.CoalitionalGame.dist_add_lt_dist_iff, GameTheoryLib.CoalitionalGame.exists_defeats_iff, GameTheoryLib.CoalitionalGame.isStableOption_iff}
+  \leanok
+  \uses{def:stable-option}
+  An option $x$ is defeated if and only if there are a winning coalition $S$ and a vector $u$ with $\langle u, v_i - x \rangle > 0$ for all $i \in S$. If $E$ is complete, then $x$ is stable if and only if $x$ is in the convex hull of $\{v_i : i \in S\}$ for each winning coalition $S$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The option $x + u$ is closer to $v_i$ than $x$ if and only if $\|u\|^2 < 2 \langle u, v_i - x \rangle$. This is true for a short vector in the direction $u$ if the inner product is positive. The second part is the separation of a point from a compact convex set.
+\end{proof}
+
+\begin{theorem}[Stable options are an exception]
+  \label{thm:stable-option-unique}
+  \lean{GameTheoryLib.CoalitionalGame.IsStableOption.eq, GameTheoryLib.CoalitionalGame.IsStableOption.exists_eq}
+  \leanok
+  \uses{def:stable-option}
+  Let there be finitely many voters, and for each coalition, let the coalition or its complement win. Then there is at most one stable option, and it is the ideal point of some voter~\cite[Theorem~6.1a]{Straffin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-option}
+  Let $x$ and $y$ be two stable options. If the voters who are closer to $y$ win, then $y$ defeats $x$. Otherwise the other voters win, and $\langle x - y, v_i - y \rangle > 0$ for them. So $y$ is defeated. For the second part, choose a vector $u$ that is not orthogonal to any $v_i - x$. Then the voters are on two sides of a hyperplane
+  through $x$, and one side wins.
+\end{proof}
+
+\begin{theorem}[The dimension and the Nakamura number]
+  \label{thm:stable-option-dimension}
+  \lean{GameTheoryLib.CoalitionalGame.exists_isStableOption, GameTheoryLib.CoalitionalGame.exists_forall_not_isStableOption, GameTheoryLib.CoalitionalGame.forall_exists_isStableOption_iff, GameTheoryLib.CoalitionalGame.forall_exists_isStableOption_majorityGame_iff}
+  \leanok
+  \uses{def:stable-option, def:nakamura-number, def:weighted-majority}
+  Let there be finitely many voters and at least one, and let $E$ have the dimension $d$. There is a stable option for all ideal points if and only if $d + 1 < \nu$. If $n$ players vote and $q$ votes are needed, with $0 < q \le n$, then this holds if and only if $(d + 1) (n - q) < n$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-option, prop:nakamura-quota, thm:nakamura}
+  If $d + 1 < \nu$, then each $d + 1$ winning coalitions have a common member. The ideal point of this member is in all their convex hulls. By Helly's theorem, all the convex hulls have a common point.
+
+  Otherwise, let $T_1, \ldots, T_k$ be winning coalitions without a common member, with $k \le d + 1$. Take the corners $b_1, \ldots, b_{d + 1}$ of a simplex. Voter $i$ gets the ideal point $b_j$ for some $j$ with $i \notin T_j$. Then the convex hull of $T_j$ is in the face without $b_j$. No point of the simplex is in all these faces and has the
+  weight zero at the corners that are not used. So no option is stable.
+\end{proof}
+
+\begin{theorem}[McKelvey]
+  \label{thm:mckelvey}
+  \lean{GameTheoryLib.CoalitionalGame.transGen_defeats, GameTheoryLib.CoalitionalGame.forall_transGen_defeats_iff}
+  \leanok
+  \uses{def:stable-option}
+  Let there be finitely many voters who win all together, and let $E$ have a finite dimension. No option is stable if and only if for all $x$ and $y$, there is a chain of votes from $x$ to $y$ in which each new option defeats the last one~\cite[Theorem~6.2]{Straffin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-option}
+  Let $R$ be the set of all options that can be reached from $x$. Assume that $R$ is bounded, and take the smallest ball that contains $R$, with the center $o$ and the radius $r$. The center is defeated, so there are a unit vector $u$, a number $c > 0$ and a winning coalition $S$ with $\langle u, v_i - o \rangle \ge c$ for all $i \in S$. Let
+  $y \in R$ and $a = \langle u, y - o \rangle$. If $a < c$, then $S$ can move $y$ by $s u$ for all $0 < s < 2 (c - a)$, and the new option is again in the ball. For $s = c - a$ or $s = c - 2a$, this gives a better bound for $\|y - o\|$. If $a \ge c / 2$, then $y$ is closer to $o + \frac{c}{2} u$ than to $o$. In all cases,
+  $\|y - o - \frac{c}{2} u\|^2 \le r^2 - \frac{c^2}{4}$. So there is a smaller ball, which is not possible.
+
+  So $R$ is not bounded. Then some option in $R$ is so far from all voters that all of them like $y$ better.
+\end{proof}
+
+\begin{proposition}[Votes in the plane]
+  \label{prop:voting-plane}
+  \lean{GameTheoryLib.Examples.VotingPlane.game, GameTheoryLib.Examples.VotingPlane.worth_game, GameTheoryLib.Examples.VotingPlane.triangle, GameTheoryLib.Examples.VotingPlane.not_isStableOption_triangle, GameTheoryLib.Examples.VotingPlane.transGen_triangle, GameTheoryLib.Examples.VotingPlane.cross, GameTheoryLib.Examples.VotingPlane.isStableOption_cross_iff, GameTheoryLib.Examples.VotingPlane.exists_isStableOption_plane, GameTheoryLib.Examples.VotingPlane.exists_forall_not_isStableOption_space}
+  \leanok
+  \uses{def:stable-option, def:weighted-majority}
+  \begin{enumerate}
+    \item Let three voters decide by majority, with the ideal points $(0, 0)$, $(1, 0)$ and $(0, 1)$. Then no option in the plane is stable, and a chain of votes leads from each option to each other option.
+    \item Let five voters decide by majority, with the ideal points $(0, 0)$, $(\pm 1, 0)$ and $(0, \pm 1)$. Then only $(0, 0)$ is stable.
+    \item Let three of four voters have to agree. In the plane, there is always a stable option. In a space with three dimensions, there is no stable option for some ideal points.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-option, thm:stable-option-unique, thm:stable-option-dimension, thm:mckelvey}
+  For the triangle, each two voters are on one side of a line through a given point, for some choice of the two. In the second part, three voters include the center or two opposite voters.
 \end{proof}

@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3053,6 +3053,25 @@ thirds.
 in which every option is defeated by the next one. For three voters, this is Condorcet's paradox.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8z-votes-over-several-options). `[Mou94]` §1.4 (historical: `[Nak75]`).
+
+### 8AA Votes in a space
+
+The options are the points of a space, and each voter likes options that are closer to an ideal point. An option is stable if no option defeats it.
+
+- [x] **Stable options.** An option is [stable](GameTheoryLib/Coalitional/SpatialVoting.lean) if and only if it is in the convex hull of the ideal
+  points of each winning coalition (`isStableOption_iff`).
+- [x] **Stable options are an exception.** With majorities and an odd number of voters, there is at most one stable option, and it is the ideal point of
+  a voter (`IsStableOption.eq`, `IsStableOption.exists_eq`).
+- [x] **How many dimensions are safe?** In dimension $d$, there is a stable option for all ideal points if and only if the Nakamura number is larger than
+  $d + 1$ (`forall_exists_isStableOption_iff`). If $n$ players vote and $q$ votes are needed, then the condition is $(d + 1) (n - q) < n$
+  (`forall_exists_isStableOption_majorityGame_iff`).
+- [x] **McKelvey's theorem.** If no option is stable, then a [chain of votes](GameTheoryLib/Coalitional/VotingChaos.lean) leads from each option to each
+  other option (`transGen_defeats`). So the person who sets the agenda has full control.
+
+**Example.** The ideal points of three voters are the corners of a [triangle](GameTheoryLib/Examples/Coalitional/VotingPlane.lean). Then no budget is
+stable. If one of five voters is in the center of the others, then only the center is stable.
+
+**Plan & Read.** [Implementation plan](plans/8AA.md). `[Str94]` §6.
 
 ---
 

@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Examples.Population.CrowdedBar
 public import GameTheoryLib.Examples.Population.HawkDove
+public import GameTheoryLib.Examples.Population.HawksWithRoles
 public import GameTheoryLib.Examples.Population.NoCommonBarrier
 public import GameTheoryLib.Examples.Population.RockPaperScissors
 public import GameTheoryLib.Examples.Population.RootPayoffs

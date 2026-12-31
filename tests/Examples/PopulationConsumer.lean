@@ -82,3 +82,35 @@ example {x : ℝ → StdSimplex ℝ (Fin 3)}
     TwoRounds.isEliminated_compl 1 (by simp)
 
 end TwoRounds
+
+section HawksWithRoles
+
+open AsymmetricConflict
+
+-- With roles, it is not stable that owners and intruders both mix hawk and dove.
+example : ¬ (HawksWithRoles.ownership 1 2).IsEvolutionarilyStable
+    (fun | .inl _ => HawksWithRoles.balance 1 2 one_pos one_lt_two
+         | .inr _ => HawksWithRoles.balance 1 2 one_pos one_lt_two) := by
+  have hne (a : Fin 2) : HawksWithRoles.balance 1 2 one_pos one_lt_two ≠ .single a := fun h => by
+    have h₁ := congrArg (fun x : StdSimplex ℝ (Fin 2) => x.weights 1) h
+    fin_cases a <;> norm_num [HawksWithRoles.balance, StdSimplex.duple] at h₁
+  intro h
+  rcases (HawksWithRoles.isEvolutionarilyStable_ownership_iff one_pos one_lt_two).1 h with h | h
+  · exact hne 1 (congrFun h (.inl ()))
+  · exact hne 0 (congrFun h (.inl ()))
+
+-- Two players want to do the same. If both actions are in use, then the state does not
+-- resist all mutants, because the move from one action to the other earns a positive payoff
+-- against itself.
+example {x : StdSimplex ℝ (Fin 2)} (hx : ∀ a, x.weights a ≠ 0) :
+    ¬ (matching (![![1, 0], ![0, 1]] : Fin 2 → Fin 2 → ℝ)).ResistsMutants x := by
+  intro h
+  have h₁ := h.sum_mul_lt_zero (z := ![1, -1]) (fun a ha => absurd ha (hx a)) (by simp)
+    fun h => by simpa using congrFun h 0
+  norm_num [Fin.sum_univ_two] at h₁
+
+-- A game with two actions has only finitely many states that resist all mutants.
+example (u : Fin 2 → Fin 2 → ℝ) : {x | (matching u).ResistsMutants x}.Finite :=
+  finite_setOf_resistsMutants u
+
+end HawksWithRoles

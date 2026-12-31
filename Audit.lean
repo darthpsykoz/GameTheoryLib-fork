@@ -1043,7 +1043,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B)
+-- Phase 9 · Population games (9A–9B, 9E)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1069,6 +1069,13 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsEvolutionarilyStable.eventually_tendsto
 #print axioms GameTheoryLib.PopulationGame.IsStrictlyContractive.exists_forall_tendsto
 #print axioms GameTheoryLib.PopulationGame.IsLipschitz.isNashEquilibrium_of_forall_mem
+#print axioms GameTheoryLib.PopulationGame.finite_setOf_resistsMutants
+#print axioms GameTheoryLib.PopulationGame.IsNashEquilibrium.resistsMutants_iff_sum_mul_lt_zero
+#print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_exists
+#print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_ofGames_iff
+#print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_forall_resistsMutants
+#print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_behavior
+#print axioms GameTheoryLib.AsymmetricConflict.behavior_eq_single_or
 
 -- Phase 10A · Pure discounted games and Nash reversion
 #print axioms GameTheoryLib.MathlibExtras.discounted_tsum_le
@@ -1696,6 +1703,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.HawkDove.isGloballyEvolutionarilyStable_balance
 #print axioms GameTheoryLib.Examples.HawkDove.tendsto_balance
 #print axioms GameTheoryLib.Examples.HawkDove.not_isEvolutionarilyStable_hawks
+#print axioms GameTheoryLib.Examples.HawksWithRoles.isEvolutionarilyStable_ownership_iff
+#print axioms GameTheoryLib.Examples.HawksWithRoles.isEvolutionarilyStable_weather_iff
+#print axioms GameTheoryLib.Examples.HawksWithRoles.not_resistsMutants_plans
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.resistsMutants_state
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.not_isEvolutionarilyStable_state
 #print axioms GameTheoryLib.Examples.RockPaperScissors.tendsto_center

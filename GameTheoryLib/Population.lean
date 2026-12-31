@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Population.Carrier
 public import GameTheoryLib.Population.Contractive
 public import GameTheoryLib.Population.Convergence
 public import GameTheoryLib.Population.Defs
@@ -8,6 +9,7 @@ public import GameTheoryLib.Population.Equilibrium
 public import GameTheoryLib.Population.Existence
 public import GameTheoryLib.Population.NormalForm
 public import GameTheoryLib.Population.Replicator
+public import GameTheoryLib.Population.Roles
 public import GameTheoryLib.Population.Stability
 
 /-!

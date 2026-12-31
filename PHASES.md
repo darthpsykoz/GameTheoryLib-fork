@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3185,6 +3185,26 @@ uses the same action in the long run.
 **Plan & Read.** [Implementation plan](plans/9.md#9b-replicator-dynamics). `[San15]` Theorems 13.3 and
 13.10, Lemma 13.1, §§13.5.1.3, 13.7.5.1, 13.8.1 and 13.9.1. The source proves many of these results for
 all imitative dynamics.
+
+### 9E Conflicts with roles
+
+- [x] **Find the stable behaviors if members of a population have roles.**
+  An [asymmetric conflict](GameTheoryLib/Population/Roles.lean) is a meeting of two members who know their roles, such as owner and intruder. A behavior
+  gives a mixed choice for each role. Suppose that two members in the same role never meet. Then a behavior is evolutionarily stable if and only if each
+  role has one choice that is better than all others (`AsymmetricConflict.isEvolutionarilyStable_iff_exists`). This is Selten's theorem. If the roles
+  are the two sides of several games, then the stable behaviors are the strict Nash equilibria of these games
+  (`AsymmetricConflict.isEvolutionarilyStable_ofGames_iff`).
+- [x] **Compare behaviors with complete plans.** A plan gives a choice for each role. If a mixture of plans resists all mutants, then its behavior is
+  stable (`AsymmetricConflict.isEvolutionarilyStable_behavior`), but at most one role mixes its choices
+  (`AsymmetricConflict.behavior_eq_single_or`).
+- [x] **Haigh's test.** In random matching, only finitely many states resist all mutants (`PopulationGame.finite_setOf_resistsMutants`). If a Nash
+  equilibrium uses all of its best replies, then [a matrix](GameTheoryLib/Population/Carrier.lean) decides if it resists all mutants
+  (`PopulationGame.IsNashEquilibrium.resistsMutants_iff_sum_mul_lt_zero`).
+
+**Example.** In a conflict of [hawks and doves](GameTheoryLib/Examples/Population/HawksWithRoles.lean), either all owners are hawks and all intruders are
+doves, or the other way around. If both animals see the weather instead, then there is one stable behavior, but no mixture of plans resists all mutants.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9e-conflicts-with-roles). `[HaSe94]` §§3.4 and 6.
 
 ---
 

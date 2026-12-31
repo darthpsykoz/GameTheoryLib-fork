@@ -226,3 +226,35 @@ example : IsValue (fun u w : Bool => if u = w then (1 : ℝ) else 0) (1 / 2) := 
   · cases u <;> norm_num
 
 end MatrixValue
+
+section MeasureExtension
+
+open MeasureTheory
+
+variable {U : Type u} {W : Type v} [MeasurableSpace U] [MeasurableSpace W]
+
+-- If each action has the same average cost, then the measures are a saddle point.
+example {G : ZeroSumGame U W ℝ} (hG : Measurable (Function.uncurry G.cost))
+    (hC : ∀ u w, |G.cost u w| ≤ 1) {μ : ProbabilityMeasure U} {ν : ProbabilityMeasure W}
+    (hμ : ∀ w, ∫ u, G.cost u w ∂(μ : Measure U) = 0)
+    (hν : ∀ u, ∫ w, G.cost u w ∂(ν : Measure W) = 0) :
+    G.measureExtension.IsSaddlePoint μ ν :=
+  ((ZeroSumGame.isSaddlePoint_measureExtension_iff hG hC).2
+    ⟨fun w => (hμ w).le, fun u => (hν u).ge⟩).1
+
+end MeasureExtension
+
+section Timeliness
+
+open Timeliness
+
+-- Any other random inspection time has at least the same cost against the best violation.
+example (μ : MeasureTheory.ProbabilityMeasure unitInterval) :
+    Real.exp (-1) ≤ hiddenGame.measureExtension.cost μ violation :=
+  isSaddlePoint_hiddenGame.2.symm.trans_le (isSaddlePoint_hiddenGame.1 μ violation)
+
+-- With four visible inspections, the violation is found after a quarter of the time.
+example (q : MixedStrategy (Fin 4)) : (visibleGame 4).cost (equalDistances 4) q ≤ 1 / 4 :=
+  (isSaddlePoint_visibleGame.1 _ q).trans_eq (by exact_mod_cast isSaddlePoint_visibleGame.2)
+
+end Timeliness

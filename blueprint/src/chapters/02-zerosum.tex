@@ -3,8 +3,10 @@
 
 This chapter develops Phase~1 of GameTheoryLib: pure security values and saddle-point
 interchangeability (\leanmod{GameTheoryLib.NormalForm.ZeroSum.SaddlePoint}), mixed extensions and
-support optimality (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MixedStrategy}), and Sion's and
-von~Neumann's minimax theorems (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Minimax}).
+support optimality (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MixedStrategy}), Sion's and
+von~Neumann's minimax theorems (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Minimax}), probability measures on
+infinite sets of actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MeasureExtension}), and the timing of
+inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}).
 
 \section{Pure saddle points and security values}
 
@@ -220,4 +222,117 @@ von~Neumann's minimax theorems (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Minima
   (including the affine boundary $\gamma = 1$), whereas for $\gamma^2 < 1$
   cancelling the disturbance via $u = -w$ and testing $w = \pm 1$ rules out every
   saddle.
+\end{proof}
+
+\section{Random actions and the timing of inspections}
+
+\begin{definition}[Random actions]
+  \label{def:zero-sum-measure-extension}
+  \lean{GameTheoryLib.ZeroSumGame.measureExtension}
+  \leanok
+  \uses{def:saddle-point}
+  Let $U$ and $W$ be measurable spaces. The players choose probability measures $\mu$ on $U$ and $\nu$ on $W$, and draw their
+  actions independently. The cost is $\int c(u, w) \, d(\mu \otimes \nu)$.
+\end{definition}
+
+\begin{theorem}[Comparison with fixed actions]
+  \label{thm:measure-saddle}
+  \lean{GameTheoryLib.ZeroSumGame.isSaddlePoint_measureExtension_iff}
+  \leanok
+  \uses{def:zero-sum-measure-extension}
+  Let $c$ be bounded and measurable. Then $(\mu, \nu)$ is a saddle point with the value $v$ if and only if
+  \[
+    \int c(u, w) \, d\mu(u) \le v \text{ for all } w \in W, \qquad
+    \int c(u, w) \, d\nu(w) \ge v \text{ for all } u \in U.
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For one direction, use point masses as deviations. For the other direction, integrate the inequalities over the action of the
+  other player and use Fubini's theorem.
+\end{proof}
+
+\begin{definition}[Timeliness games]
+  \label{def:timeliness}
+  \lean{GameTheoryLib.Timeliness.hiddenGame, GameTheoryLib.Timeliness.Schedule, GameTheoryLib.Timeliness.visibleGame}
+  \leanok
+  \uses{def:mixed-strategy, def:saddle-point}
+  An inspectee breaks the rules once in $[0, 1]$, and the next inspection finds the violation. The inspectee maximizes the time until
+  then~\cite[\S4.2]{AvenhausVonStengelZamir2002},~\cite{Diamond1982}.
+  \begin{enumerate}
+    \item \emph{Hidden inspection}: the inspector chooses $t \in [0, 1]$ and the inspectee chooses $s \in [0, 1]$ at the same time.
+      There is also an inspection at time $1$. The cost is $t - s$ if $s < t$, and $1 - s$ if $t \le s$.
+    \item \emph{Visible inspections}: the inspector chooses times $0 = t_0 \le t_1 \le \dots \le t_m = 1$. The inspectee chooses at random
+      the number $k < m$ of an inspection and breaks the rules right after it. The cost is the mean of $t_{k+1} - t_k$.
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}[Fixed times are not enough]
+  \label{prop:no-fixed-time}
+  \lean{GameTheoryLib.Timeliness.not_isSaddlePoint_hiddenGame}
+  \leanok
+  \uses{def:timeliness, def:saddle-point}
+  The game with a hidden inspection has no saddle point in fixed times.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let $(t, s)$ be a saddle point. A violation at time $0$ or $t$ shows that the cost is at least $\frac{1}{2}$. So
+  $s \le \frac{1}{2}$, and an inspection at the time $s + \frac{1}{4}$ gives the cost $\frac{1}{4}$.
+\end{proof}
+
+\begin{theorem}[One hidden inspection]
+  \label{thm:hidden-inspection}
+  \lean{GameTheoryLib.Timeliness.isSaddlePoint_hiddenGame, GameTheoryLib.Timeliness.inspection_Iic, GameTheoryLib.Timeliness.violation_Iic, GameTheoryLib.Timeliness.integral_inspection_le, GameTheoryLib.Timeliness.le_integral_violation}
+  \leanok
+  \uses{def:timeliness, def:zero-sum-measure-extension}
+  The value is $\frac{1}{e}$. For times up to $1 - \frac{1}{e}$, the optimal inspection has the distribution function $-\ln(1 - t)$, and the
+  optimal violation has the distribution function $\frac{1}{e (1 - s)}$. Neither of them takes place
+  later~\cite[Theorem~4.3]{AvenhausVonStengelZamir2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:measure-saddle}
+  Let $x$ be uniformly random in $[0, 1]$. The inspection is at $T = 1 - e^{-x}$, and the violation is at
+  $S = 1 - e^{-1} / \max(x, e^{-1})$. The cost is $1 - s$, minus $1 - t$ if $s < t$.
+
+  Fix $s$. If $s \ge 1 - e^{-1}$, then the cost is at most $1 - s \le e^{-1}$. Otherwise, let $z = -\ln(1 - s)$. Then the mean cost is
+  \[
+    1 - s - \int_z^1 e^{-x} \, dx = e^{-1}.
+  \]
+  Now fix $t$. The mean of $1 - S$ is $2 e^{-1}$, and the event $S < t$ has at most the probability $e^{-1} / (1 - t)$. So the mean cost is at
+  least $2 e^{-1} - e^{-1} = e^{-1}$. Then use Theorem~\ref{thm:measure-saddle}.
+\end{proof}
+
+\begin{theorem}[Visible inspections]
+  \label{thm:visible-inspections}
+  \lean{GameTheoryLib.Timeliness.isSaddlePoint_visibleGame, GameTheoryLib.Timeliness.hidden_lt_visible}
+  \leanok
+  \uses{def:mixed-strategy, def:timeliness, def:saddle-point, def:zero-sum-measure-extension}
+  Let $m \ge 1$. The times $t_k = \frac{k}{m}$ and a uniformly random $k$ are a saddle point with the value $\frac{1}{m}$. For $m = 2$, this is
+  more than the value $\frac{1}{e}$ for one hidden inspection.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:hidden-inspection}
+  With equal distances, the cost is always $\frac{1}{m}$. For a uniformly random $k$, the cost is $\frac{1}{m} \sum_k (t_{k+1} - t_k) = \frac{1}{m}$ for
+  all times.
+\end{proof}
+
+\begin{proposition}[One round in the night]
+  \label{prop:night-round}
+  \lean{GameTheoryLib.Examples.NightRound.best_round, GameTheoryLib.Examples.NightRound.uniform_round, GameTheoryLib.Examples.NightRound.visible_round}
+  \leanok
+  \uses{def:mixed-strategy, def:timeliness}
+  A guard makes one round in a night of eight hours. If the thief sees the guard, then a theft is noticed after four hours. After a theft at the
+  start, a uniformly random round also takes four hours on average. With the best random time, it takes less than three hours for each time of the theft.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:hidden-inspection, thm:visible-inspections}
+  $8 / e < 3$, and the mean of a uniformly random number in $[0, 1]$ is $\frac{1}{2}$.
 \end{proof}

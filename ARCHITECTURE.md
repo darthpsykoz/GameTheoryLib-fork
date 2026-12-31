@@ -171,11 +171,13 @@ GameTheoryLib/
 │   ├── ZeroSum/                          zero-sum normal-form theory
 │   │   ├── SaddlePoint.lean                pure saddles, security values & interchangeability
 │   │   ├── MixedStrategy.lean              expected cost, mixedExtension & support optimality
+│   │   ├── MeasureExtension.lean           probability measures on infinite sets of actions
 │   │   ├── Minimax.lean                    Sion continuous minimax & von Neumann finite minimax
 │   │   ├── MatrixValue.lean                the value of a matrix game as a ratio of determinants
 │   │   ├── Stackelberg.lean                minimizing leader & upper security value
 │   │   ├── Quadratic.lean                  convex–concave quadratic saddles & Schur complements
-│   │   └── StateQuadratic.lean             state-parameterized feedback gains & quadratic value matrices
+│   │   ├── StateQuadratic.lean             state-parameterized feedback gains & quadratic value matrices
+│   │   └── Timeliness.lean                 the time until an inspection finds a violation (Phase 1G)
 │   ├── Decomposition.lean              (umbrella)
 │   └── Decomposition/                    Candogan–Menache–Ozdaglar–Parrilo decomposition (2D, C1–3)
 │       ├── PayoffSpace.lean                fixed-action PayoffSpace A ℝ & StrategicGame.ofPayoff
@@ -526,6 +528,7 @@ Active module flow:
   MathlibExtras/LinearProgramming + NormalForm/{EliminationOrder, Perfect} ──► NormalForm/Undominated
   MathlibExtras/{DiscountedChain, StationaryLaw} ──► MathlibExtras/AbsorbingChain
   MathlibExtras/AbsorbingChain + NormalForm/Potential/BestResponse ──► NormalForm/WeaklyAcyclic
+  NormalForm/TwoPlayer ──► NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/Timeliness
   NormalForm/{Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
   MathlibExtras/VariationalInequality + MeanField/Flow ──► MeanField/Variational
   MathlibExtras/MonotoneVI + MeanField/Variational ──► MeanField/Monotone

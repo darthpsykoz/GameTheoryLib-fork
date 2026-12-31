@@ -18,6 +18,7 @@ public import GameTheoryLib.Examples.NormalForm.MatchingPennies
 public import GameTheoryLib.Examples.NormalForm.MatchingPenniesExit
 public import GameTheoryLib.Examples.NormalForm.MaxCut
 public import GameTheoryLib.Examples.NormalForm.MixedMatchingPennies
+public import GameTheoryLib.Examples.NormalForm.NightRound
 public import GameTheoryLib.Examples.NormalForm.NoBestReply
 public import GameTheoryLib.Examples.NormalForm.NothingToLose
 public import GameTheoryLib.Examples.NormalForm.PotentialClasses

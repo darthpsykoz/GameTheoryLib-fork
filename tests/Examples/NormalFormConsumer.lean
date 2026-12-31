@@ -419,6 +419,17 @@ example (c : Fin 5 → Fin 5 → ℤ) (hc : ∀ i j, c i j = c j i) :
 
 end MaxCut
 
+section NightRound
+
+-- A hidden round at the best random time is more than one hour better than a visible round.
+example (s : unitInterval) :
+    8 * ∫ t, Timeliness.hiddenGame.cost t s ∂(Timeliness.inspection : MeasureTheory.Measure unitInterval) + 1 <
+      8 * (Timeliness.visibleGame 2).cost (Timeliness.equalDistances 2) .barycenter := by
+  rw [NightRound.visible_round]
+  linarith [NightRound.best_round s]
+
+end NightRound
+
 section NoBestReply
 
 -- Without best responses, a game with countably many profiles and no best-response cycle

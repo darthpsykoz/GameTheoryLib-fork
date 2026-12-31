@@ -166,7 +166,7 @@ noncomputable def fullPowerRate (W r : Q → ℝ) (s : N → Q → ℝ) (i : N) 
     (amplifiedNoise v (fullPowerFactor u W r x) r s) i q x
 
 /-- The function `a * t / (b + c * t)` is concave for `0 ≤ t`. -/
-private theorem concaveOn_mul_div {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hc : 0 ≤ c) :
+theorem concaveOn_mul_div {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hc : 0 ≤ c) :
     ConcaveOn ℝ (Set.Ici 0) fun t => a * t / (b + c * t) := by
   -- Every tangent is above the function.
   have key {t z : ℝ} (ht : 0 ≤ t) (hz : 0 ≤ z) :

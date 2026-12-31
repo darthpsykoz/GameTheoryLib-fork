@@ -1595,6 +1595,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.KeepTrying.equilibriumChance_eq
 #print axioms GameTheoryLib.Examples.KeepTrying.equilibriumChance_lt
 
+-- Phase 2AS · Relays that send estimates
+#print axioms GameTheoryLib.Examples.ParallelChannels.estimateRatio_eq
+#print axioms GameTheoryLib.Examples.ParallelChannels.one_add_estimateRatio
+#print axioms GameTheoryLib.Examples.ParallelChannels.concaveOn_estimateRatio
+#print axioms GameTheoryLib.Examples.ParallelChannels.interferenceRate_le
+#print axioms GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_estimated
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

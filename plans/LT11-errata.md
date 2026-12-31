@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -9,7 +9,7 @@ Young (2004), to which the book refers for the proofs, were not read.
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
 of the equilibrium need more assumptions, and so do six on convergence and one on mixed learning rules. One rule for
 learning converges, although the text says the opposite. Two formulas for
-strategies and one formula for a relay need a correction. One statement on the sign of prices is wrong.
+strategies and two formulas for relays need a correction. One statement on the sign of prices is wrong.
 The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 
 | Finding | Book | Status |
@@ -28,6 +28,7 @@ The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 | [Too many users leave](#too-many-users-leave) | Proposition 175, §6.8 | Assumption missing, counterexample and repair proved |
 | [Convergence in random access](#random-access) | §9.2.1.6, after equation (9.16) | False for some starts, counterexample and repair proved |
 | [Requests to a server](#requests-to-a-server) | §9.5.1, table for state 0 and first slot of the equilibrium strategy | Misprints, corrected version proved |
+| [Relays that send estimates](#relays-that-send-estimates) | §8.4.2, equation (8.37) | A term is missing; the theorem is proved with and without it |
 | [The factor of a relay](#the-factor-of-a-relay) | §8.4.3, after equation (8.40) | Misprint, corrected version used |
 | [The sign of the prices](#the-sign-of-the-prices) | §8.3.2, before equation (8.28) | Impossible except in one case, proved; repair proved |
 
@@ -162,6 +163,20 @@ the strategy is optimal (`ServerRequests.value_zero` in [ServerRequests.lean](..
 at (TD, W). In the figure, the server then stays free, but in the table, it goes to state 1. We follow the figure and the text. Also, the text says
 that state 1 waits for transmitter 1. In the figure, the server goes there if only the transmitter with the second coordinate sends a request. So the
 two transmitters change places there. This does not matter for the results, because both have the same position.
+
+## Relays that send estimates
+
+The rate (8.37) is for a receiver that combines the direct signal with an estimate from the relay. Both signals contain the signal of the other user, so their
+disturbances are correlated. The denominator of (8.37) and the noise (8.38) take this into account, but the numerator does not. For user 1 with the powers
+$x=\theta_1P_1$ and $y=\theta_2P_2$, the term $`-2xy\mathrm{Re}(h_{11}h_{1r}^*h_{21}^*h_{2r})`$ is missing there.
+
+**Counterexample.** Let all gains, the powers $x$ and $y$, and the noises be one. If the receiver knew the exact signal of the relay, then the ratio of signal and
+noise would be $2/3$. With the estimate, (8.37) gives more than $2/3$ if the relay has enough power (in
+[NormalFormConsumer.lean](../tests/Examples/NormalFormConsumer.lean)).
+
+**Repair.** With this term, the ratio agrees with the determinants of the covariance matrices (`one_add_estimateRatio`), and an estimate is never better than the
+signal itself (`estimateRatio_le`). Theorem 190 is true with and without the term (`exists_isNashEquilibrium_estimated` in
+[RelaysWithEstimates.lean](../GameTheoryLib/Examples/NormalForm/RelaysWithEstimates.lean)).
 
 ## The factor of a relay
 

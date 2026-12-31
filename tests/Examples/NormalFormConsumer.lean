@@ -978,6 +978,27 @@ example : ∃ μ : Convexity.StdSimplex ℝ (∀ i, BinaryActions i),
 
 end RectangularHarmonic
 
+section RelaysWithEstimates
+
+open ParallelChannels
+
+-- All gains, powers and noises are one, and the relay has the power `100`. The formula without the
+-- correlation gives more than the exact signal of the relay could give.
+example : estimateRatio 1 1 1 1 2 2 100 1 ≤ 2 / 3 ∧ 2 / 3 < estimateRatio 0 1 1 1 2 2 100 1 := by
+  constructor
+  · refine (estimateRatio_le two_pos (by norm_num) (by norm_num) zero_le_one).trans_eq ?_
+    norm_num [jointGain, correlation]
+  · norm_num [estimateRatio, compressionNoise, jointGain, correlation]
+
+-- Two users and three channels, with arbitrary complex gains.
+example (h : Fin 2 → Fin 2 → Fin 3 → ℂ) (u : Fin 2 → Fin 3 → ℂ) :
+    ∃ σ, (game (fun _ => 1) (estimatedRate h u 1 (fun _ _ => 1) (fun _ => 1)
+      fun _ _ => 1)).toStrategicGame.IsNashEquilibrium σ :=
+  exists_isNashEquilibrium_estimated ⟨zero_le_one, le_rfl⟩ (fun _ _ => zero_le_one)
+    (fun _ => one_pos) (fun _ _ => one_pos) fun _ => zero_le_one
+
+end RelaysWithEstimates
+
 section ScalarQuadraticSaddle
 
 open QuadraticSaddle

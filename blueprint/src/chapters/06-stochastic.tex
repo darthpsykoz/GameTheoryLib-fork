@@ -71,6 +71,9 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{A fixed number of rounds (Phase~10F).}
         \leanmod{GameTheoryLib.Repeated.Finite} shows when cooperation is possible in a
         repeated game that ends after $T$ rounds.
+  \item \textbf{No known end (Phase~10G).}
+        \leanmod{GameTheoryLib.Repeated.LongRun} studies average payoffs over many rounds, and
+        strategies that are good for all long games.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -3193,7 +3196,7 @@ Throughout this section, each player's stage payoffs are bounded.
 
 \begin{theorem}[Rewards and punishments]
   \label{thm:finite-plan}
-  \lean{GameTheoryLib.FinitelyRepeated.plan, GameTheoryLib.FinitelyRepeated.play_plan, GameTheoryLib.FinitelyRepeated.isNashEquilibrium_plan, GameTheoryLib.FinitelyRepeated.exists_isNashEquilibrium_of_forall}
+  \lean{GameTheoryLib.FinitelyRepeated.plan, GameTheoryLib.FinitelyRepeated.play_plan, GameTheoryLib.FinitelyRepeated.play_deviate_plan, GameTheoryLib.FinitelyRepeated.isNashEquilibrium_plan, GameTheoryLib.FinitelyRepeated.exists_isNashEquilibrium_of_forall}
   \leanok
   \uses{def:finitely-repeated, def:nash-eq}
   Let $x_0, x_1, \dots$ be actions, and let $C \le T$ be such that $x_t$ is a Nash equilibrium of $S$ for $C \le t < T$. If one player $i$ deviates before round $C$, then the others
@@ -3271,4 +3274,78 @@ Throughout this section, each player's stage payoffs are bounded.
   \uses{thm:finite-no-reward, thm:finite-folk}
   In the prisoners' dilemma, the only equilibrium gives both players exactly the minmax value, so Theorem~\ref{thm:finite-no-reward} applies. In the game of chicken, the minmax value is at most $2$. Each player gets $7$ in one of the two
   equilibria in which only one player is brave, so Theorem~\ref{thm:finite-folk} applies.
+\end{proof}
+
+\section{Repeated games without a known end}
+
+\begin{definition}[Long-run and uniform equilibria]
+  \label{def:long-run}
+  \lean{GameTheoryLib.StrategicGame.ForeverProfile, GameTheoryLib.StrategicGame.IsLongRunEquilibrium, GameTheoryLib.StrategicGame.IsUniformEquilibrium, GameTheoryLib.StrategicGame.IsUniformEquilibrium.isLongRunEquilibrium}
+  \leanok
+  \uses{def:finitely-repeated, def:repeated-game}
+  Let $\gamma^T_i(\sigma)$ be the average payoff of player $i$ over the first $T$ rounds. Let $\gamma^T(\sigma) \to v$. Then $\sigma$ is a \emph{long-run equilibrium} with payoff $v$ if
+  $\limsup_T \gamma^T_i(\tau, \sigma_{-i}) \le v_i$ for all players $i$ and strategies $\tau$~\cite[Definition~13.16]{MaschlerSolanZamir2020}. It is a \emph{uniform equilibrium} if
+  $\limsup_T \sup_\tau \gamma^T_i(\tau, \sigma_{-i}) \le v_i$ for all $i$~\cite[Definition~13.30]{MaschlerSolanZamir2020}. Every uniform equilibrium is a long-run equilibrium.
+\end{definition}
+
+\begin{lemma}[Averages and discounted averages]
+  \label{lem:abel-average}
+  \lean{GameTheoryLib.MathlibExtras.discountedAverage_le_of_average_le, GameTheoryLib.MathlibExtras.eventually_discountedAverage_le, GameTheoryLib.MathlibExtras.tendsto_discountedAverage}
+  \leanok
+  Let $|r_t| \le M$, and let the average of the first $n$ terms be at most $c$ for all $n \ge n_0$. Then
+  $(1 - \delta) \sum_t \delta^t r_t \le c + (1 - \delta) n_0 (M + |c|)$. So if the averages converge, then the discounted averages have the same limit for
+  $\delta \to 1$~\cite[Theorem~13.33]{MaschlerSolanZamir2020}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  No partial sum of $r_t - c$ is larger than $n_0 (M + |c|)$. By summation by parts, the discounted sum of $r_t - c$ is not larger either.
+\end{proof}
+
+\begin{theorem}[Uniform equilibria are robust]
+  \label{thm:uniform-robust}
+  \lean{GameTheoryLib.StrategicGame.IsUniformEquilibrium.eventually_le, GameTheoryLib.StrategicGame.IsUniformEquilibrium.tendsto_payoffAt, GameTheoryLib.StrategicGame.IsUniformEquilibrium.eventually_payoffAt_le}
+  \leanok
+  \uses{def:long-run, def:repeated-game}
+  Let $\sigma$ be a uniform equilibrium of finitely many players, and let $\varepsilon > 0$. If $T$ is large enough, then no player can gain more than $\varepsilon$ in the game with $T$ rounds. If the payoffs are bounded and the discount
+  factor is close enough to one, then no player can gain more than $\varepsilon$ in the discounted game~\cite[Theorem~13.34]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:abel-average}
+  The first part follows from the definition. In Lemma~\ref{lem:abel-average}, the error depends only on $n_0$, $M$ and $c$, so the bound is the same for all deviations.
+\end{proof}
+
+\begin{theorem}[The folk theorem for the long run]
+  \label{thm:long-run-folk}
+  \lean{GameTheoryLib.StrategicGame.exists_isUniformEquilibrium, GameTheoryLib.StrategicGame.IsLongRunEquilibrium.pureMinmax_le, GameTheoryLib.StrategicGame.IsLongRunEquilibrium.mem_closure, GameTheoryLib.StrategicGame.exists_isLongRunEquilibrium_iff, GameTheoryLib.StrategicGame.exists_isUniformEquilibrium_iff, GameTheoryLib.StrategicGame.isClosed_feasiblePayoffs}
+  \leanok
+  \uses{def:long-run, def:pure-minmax, thm:pure-convexification}
+  Let there be finitely many players with bounded payoffs. Every feasible payoff vector $v$ with $v_i \ge m_i$ for all $i$ is the payoff of a uniform equilibrium. If the set of feasible payoffs is closed, for example for finitely many actions, then long-run
+  equilibria have no other payoffs~\cite[Theorems~13.17 and~13.19]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-plan, lem:average-tracking}
+  By Carath\'eodory's theorem and Lemma~\ref{lem:average-tracking}, there is a path whose total payoffs follow $v$ up to a constant. After a deviation of player $i$, the others punish this player forever. In round $t$ they choose actions that give $i$ at most
+  $m_i + \frac{1}{t + 1}$. So a deviation gives at most $T v_i + K + \sum_{t < T} \frac{1}{t + 1}$ in $T$ rounds, where $K$ does not depend on the deviation. For the converse, a player can always secure $m_i - \varepsilon$ in each round, and averages of payoffs
+  are feasible.
+\end{proof}
+
+\begin{proposition}[Punishments that come too late]
+  \label{prop:late-punishment}
+  \lean{GameTheoryLib.Examples.LatePunishment.isLongRunEquilibrium_late, GameTheoryLib.Examples.LatePunishment.not_isUniformEquilibrium_late, GameTheoryLib.Examples.LatePunishment.prisonersDilemma_cooperation}
+  \leanok
+  \uses{def:long-run}
+  There is a game of two players with a long-run equilibrium that is not a uniform equilibrium. In the prisoners' dilemma, full cooperation is the payoff of a uniform equilibrium. The first game is a simpler version
+  of~\cite[Example~13.20]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:long-run-folk}
+  Player $1$ can take a prize of $1$ in each round, unless player $2$ guards it. Let player $1$ never take the prize. If it is taken in round $k$, then let player $2$ guard it after round $(k + 1)^2$. Every deviation gives only finitely many prizes, so its
+  average payoff goes to $0$. But in $2k$ rounds, player $1$ can take $k$ prizes in the second half. The second claim follows from Theorem~\ref{thm:long-run-folk}.
 \end{proof}

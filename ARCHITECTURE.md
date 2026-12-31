@@ -60,6 +60,7 @@ GameTheoryLib.lean                      (umbrella) exports all reusable theory p
 GameTheoryLib/
 ├── MathlibExtras.lean                  (umbrella)
 ├── MathlibExtras/                      general math with ZERO game semantics (staged for Mathlib; sorted)
+│   ├── AbelAverage.lean                  long averages & discounted averages
 │   ├── AbsorbingChain.lean               random walks that end in a sink
 │   ├── AverageTracking.lean              sequences in which each object has a given frequency
 │   ├── Berge.lean                        Berge's maximum theorem
@@ -312,6 +313,10 @@ GameTheoryLib/
 │   │   ├── Informed.lean                   splitting strategies of the informed player
 │   │   ├── Uninformed.lean                 steering strategies of the uninformed player
 │   │   └── Value.lean                      finite and uniform values (Aumann–Maschler)
+│   ├── LongRun.lean                    (umbrella)
+│   ├── LongRun/                          average payoffs without a known end (Phase 10G)
+│   │   ├── Defs.lean                       long-run & uniform equilibria, link to long & discounted games
+│   │   └── FolkTheorem.lean                folk theorem & all equilibrium payoffs
 │   ├── PublicMonitoring.lean           (umbrella)
 │   ├── PublicMonitoring/                 repeated games with public signals
 │   │   ├── Defs.lean                       PublicGame, signal promises and the generating operator
@@ -588,6 +593,9 @@ Active module flow:
   MathlibExtras/CoordinateSeparation + Repeated/Discounted/PureFolk ──► NonEquivalentUtilities
   Repeated/Discounted/{OneShot, PureMinmax} ──► Repeated/Finite/Defs
   MathlibExtras/AverageTracking + Repeated/Finite/Defs ──► Repeated/Finite/FolkTheorem
+  MathlibExtras/DiscountedStream ──► MathlibExtras/AbelAverage
+  MathlibExtras/AbelAverage + Repeated/Finite/Defs ──► Repeated/LongRun/Defs
+  Repeated/{LongRun/Defs, Finite/FolkTheorem, Discounted/MixedBlock} ──► Repeated/LongRun/FolkTheorem
   MathlibExtras/{DiscountedExpectation, DiscountedTrajectory, ProductLaw} + NormalForm/MixedStrategy
       + Repeated/Discounted/OneShot ──► Behavioral ──► BehavioralGeneration
   NormalForm/ZeroSum/Minimax + Repeated/Discounted/PureMinmax ──► MixedMinmax

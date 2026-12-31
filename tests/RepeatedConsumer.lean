@@ -225,6 +225,31 @@ example [Fintype N] [∀ i, Fintype (S.strategy i)] [∀ i, Nonempty (S.strategy
 
 end FixedHorizon
 
+section LongRun
+
+open Filter StrategicGame Topology
+
+variable {N : Type*} [Finite N] [DecidableEq N] {S : StrategicGame N ℝ}
+
+-- With finitely many actions, exactly the feasible payoffs above the minmax values can be reached.
+example [Finite S.Profile] {v : N → ℝ} : (∃ σ, S.IsUniformEquilibrium σ v) ↔
+    v ∈ S.feasiblePayoffs ∧ ∀ i, S.pureMinmax i ≤ v i :=
+  (exists_isUniformEquilibrium_iff S.boundedPayoff_of_finite isClosed_feasiblePayoffs).trans
+    (exists_isLongRunEquilibrium_iff S.boundedPayoff_of_finite isClosed_feasiblePayoffs)
+
+-- The same strategies are almost an equilibrium in long games and for patient players.
+example (hb : ∀ i, S.BoundedPayoff i) {σ : S.ForeverProfile} {v : N → ℝ}
+    (h : S.IsUniformEquilibrium σ v) (i : N) :
+    (∀ᶠ T in atTop, ∀ τ : (S.finitelyRepeated T).strategy i,
+      (S.finitelyRepeated T).payoff (deviate (G := S.finitelyRepeated T) σ i τ) i ≤
+        (S.finitelyRepeated T).payoff σ i + 1 / 100) ∧
+    ∀ᶠ δ in 𝓝[<] (1 : ℝ), ∀ τ, (S.repeated 0 le_rfl zero_lt_one).payoffAt δ
+      (Function.update σ i τ) i ≤ (S.repeated 0 le_rfl zero_lt_one).payoffAt δ σ i + 1 / 100 :=
+  ⟨(h.eventually_le (by norm_num)).mono fun _ h => h i,
+    (h.eventually_payoffAt_le hb (by norm_num)).mono fun _ h => h i⟩
+
+end LongRun
+
 section Gradient
 
 variable [Fintype S] [DecidableEq S] [∀ i, Fintype (A i)] {μ : StdSimplex ℝ S}

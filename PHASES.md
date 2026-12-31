@@ -2565,6 +2565,22 @@ and 3.3, `[MSZ20]` ch. 13 and `[Fri71]` §§III–IV, VI–VII.
 
 **Plan & Read.** [Implementation plan](plans/10F.md). `[MSZ20]` §§13.3 and 13.4 (historical: `[BK85]`).
 
+### 10G Repeated games without a known end
+
+- [x] [Two notions of equilibrium](GameTheoryLib/Repeated/LongRun/Defs.lean) for average payoffs. In a long-run equilibrium, no
+  deviation is better in the limit. In a uniform equilibrium, the same number of rounds is enough for all deviations. A
+  uniform equilibrium is almost an equilibrium of every long game (`IsUniformEquilibrium.eventually_le`), and of the
+  discounted games with patient players (`IsUniformEquilibrium.eventually_payoffAt_le`).
+- [x] **The folk theorem for the long run.** Every feasible payoff that gives everybody at least the minmax value is
+  [the payoff of a uniform equilibrium](GameTheoryLib/Repeated/LongRun/FolkTheorem.lean) (`exists_isUniformEquilibrium`). If the
+  set of feasible payoffs is closed, then there are no other payoffs (`exists_isLongRunEquilibrium_iff`).
+- [x] [If the averages of a bounded sequence converge](GameTheoryLib/MathlibExtras/AbelAverage.lean), then its discounted averages have the
+  same limit (`tendsto_discountedAverage`).
+- [x] [Punishments that come later and later](GameTheoryLib/Examples/Repeated/LatePunishment.lean) give a long-run equilibrium that is not
+  uniform.
+
+**Plan & Read.** [Implementation plan](plans/10G.md). `[MSZ20]` §§13.5 and 13.8.
+
 ---
 
 ## Completion checks

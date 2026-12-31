@@ -4,7 +4,10 @@ public import GameTheoryLib.MathlibExtras.EmpiricalLaw
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Geometry.Convex.ConvexSpace.Topology
 
+import GameTheoryLib.MathlibExtras.SimplexTopology
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -30,6 +33,7 @@ namespace GameTheoryLib.MathlibExtras
 public section
 
 open Convexity Set
+open scoped Topology
 
 variable {A : Type*} [Fintype A]
 
@@ -109,6 +113,37 @@ theorem l1Dist_tilt_le (p : StdSimplex ℝ A) (S T : A → ℝ) :
   refine (Finset.sum_le_sum fun a _ => key a).trans_eq ?_
   rw [← Finset.mul_sum, Finset.sum_add_distrib, StdSimplex.total_of_fintype,
     StdSimplex.total_of_fintype]
+  ring
+
+/-- The tilted point is continuous in the scores. -/
+theorem continuous_tilt (p : StdSimplex ℝ A) : Continuous (tilt p) := by
+  refine continuous_iff_continuousAt.2 fun S => (nhds_basis_weights _).tendsto_right_iff.2
+    fun δ hδ => ?_
+  filter_upwards [Metric.ball_mem_nhds S (show 0 < δ / 4 by linarith)] with T hT a
+  rw [Metric.mem_ball, dist_eq_norm] at hT
+  exact ((Finset.single_le_sum (f := fun a => |(tilt p T).weights a - (tilt p S).weights a|)
+    (fun _ _ => abs_nonneg _) (Finset.mem_univ a)).trans (l1Dist_tilt_le p T S)).trans_lt
+      (by linarith)
+
+/-- An action has a positive weight after the tilt if and only if it has one before. -/
+theorem weights_tilt_pos_iff (p : StdSimplex ℝ A) (S : A → ℝ) (a : A) :
+    0 < (tilt p S).weights a ↔ 0 < p.weights a := by
+  rw [tilt_weights, div_pos_iff_of_pos_right (mass_pos p S),
+    mul_pos_iff_of_pos_right (Real.exp_pos _)]
+
+/-- The scores can be read off from the tilted point, up to a common number: the difference of two
+scores is the difference of the logarithms of the growth factors. -/
+theorem log_weights_tilt_sub (p : StdSimplex ℝ A) (S : A → ℝ) {a b : A} (ha : 0 < p.weights a)
+    (hb : 0 < p.weights b) :
+    Real.log ((tilt p S).weights a / p.weights a) - Real.log ((tilt p S).weights b / p.weights b) =
+      S a - S b := by
+  have h (c : A) (hc : 0 < p.weights c) : Real.log ((tilt p S).weights c / p.weights c) =
+      S c - Real.log (mass p S) := by
+    rw [tilt_weights, ← Real.log_exp (S c), ← Real.log_div (Real.exp_pos _).ne' (mass_pos p S).ne']
+    congr 1
+    rw [Real.log_exp]
+    field_simp
+  rw [h a ha, h b hb]
   ring
 
 /-- If the scores have the derivative `v`, then the weight of `a` grows with the rate `v a` minus

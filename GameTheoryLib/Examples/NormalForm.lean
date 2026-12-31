@@ -41,6 +41,7 @@ public import GameTheoryLib.Examples.NormalForm.MixedMatchingPennies
 public import GameTheoryLib.Examples.NormalForm.MultipleAntennas
 public import GameTheoryLib.Examples.NormalForm.MultipleAntennasFading
 public import GameTheoryLib.Examples.NormalForm.MultipleAntennasFixed
+public import GameTheoryLib.Examples.NormalForm.MultipleAntennasPlay
 public import GameTheoryLib.Examples.NormalForm.NightRound
 public import GameTheoryLib.Examples.NormalForm.NoBestReply
 public import GameTheoryLib.Examples.NormalForm.NothingToLose

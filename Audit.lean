@@ -1719,6 +1719,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fixed_budget
 #print axioms GameTheoryLib.Examples.MultipleAntennas.existsUnique_isNashEquilibrium_fixed_temporal
 
+-- Phase 2AX · Repeated water-filling with several antennas
+#print axioms GameTheoryLib.Examples.MultipleAntennas.isExactPotential
+#print axioms GameTheoryLib.Examples.MultipleAntennas.isNashEquilibrium_iff_isMaxOn
+#print axioms GameTheoryLib.Examples.MultipleAntennas.hasUniqueReplies_fixed
+#print axioms GameTheoryLib.Examples.MultipleAntennas.tendsto_potential
+#print axioms GameTheoryLib.Examples.MultipleAntennas.tendsto_equilibrium
+#print axioms GameTheoryLib.Examples.MultipleAntennas.tendsto_covariance_fixed
+#print axioms GameTheoryLib.Examples.MultipleAntennas.tendsto_potential_budget
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio
@@ -2143,6 +2152,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto
 #print axioms GameTheoryLib.Examples.OwnStations.tendsto_own
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own
+#print axioms GameTheoryLib.MathlibExtras.IsSimplexPath.eq_of_eq
+#print axioms GameTheoryLib.MathlibExtras.IsSimplexPath.eventually_mem
+#print axioms GameTheoryLib.MathlibExtras.volume_le_of_forall_mem
+#print axioms GameTheoryLib.ClassGame.IsRevisionPath.eq_of_eq
+#print axioms GameTheoryLib.ClassGame.exists_isReplicatorPath_and_forall_eq
+#print axioms GameTheoryLib.ClassGame.isAsymptoticallyStable_iff
+#print axioms GameTheoryLib.StrategicGame.exists_isReplicatorPath_and_forall_eq
+#print axioms GameTheoryLib.StrategicGame.isAsymptoticallyStable_iff
+#print axioms GameTheoryLib.Examples.ChannelChoice.isAsymptoticallyStable_iff
+#print axioms GameTheoryLib.Examples.ChannelChoice.not_isAsymptoticallyStable
 #print axioms GameTheoryLib.Examples.OwnStations.exists_forall_tendsto_own_bestResponse
 #print axioms GameTheoryLib.Examples.ChannelLearning.isNashEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule

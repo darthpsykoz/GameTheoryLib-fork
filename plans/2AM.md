@@ -18,4 +18,4 @@ proof is our own.
 We do not prove that the powers of the single users converge. We prove that their limits are equilibria, and that the sum rate and the received powers
 converge. If there is only one equilibrium, then the powers converge to it (`IsTurnPlay.tendsto_of_unique`). By [2AN](2AN.md), this is the case for almost all gains.
 
-Not covered: several antennas, and users who change at the same time.
+Several antennas follow in [2AX](2AX.md). Not covered: users who change at the same time.

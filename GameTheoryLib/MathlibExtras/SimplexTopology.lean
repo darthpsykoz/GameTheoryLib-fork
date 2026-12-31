@@ -32,6 +32,20 @@ theorem nhds_basis_weights [Finite ι] (x : StdSimplex ℝ ι) :
   ext y
   simp [dist_pi_lt_iff hδ, Real.dist_eq]
 
+/-- The same for families of distributions: the families whose weights all differ from those of `p`
+by less than `δ` form a basis of neighborhoods. -/
+theorem nhds_basis_weights_pi {Θ : Type*} [Finite Θ] {A : Θ → Type*} [∀ θ, Finite (A θ)]
+    (p : ∀ θ, StdSimplex ℝ (A θ)) : (𝓝 p).HasBasis (fun δ : ℝ => 0 < δ)
+      fun δ => {y | ∀ θ a, |(y θ).weights a - (p θ).weights a| < δ} := by
+  have := Fintype.ofFinite Θ
+  have := fun θ => Fintype.ofFinite (A θ)
+  have hind : Topology.IsInducing fun (y : ∀ θ, StdSimplex ℝ (A θ)) θ => ⇑(y θ).weights :=
+    .piMap fun θ => (StdSimplex.isEmbedding_toFun_comp_weights ℝ (A θ)).isInducing
+  rw [hind.nhds_eq_comap]
+  refine (Metric.nhds_basis_ball.comap _).congr (fun _ => Iff.rfl) fun δ hδ => ?_
+  ext y
+  simp [dist_pi_lt_iff hδ, Real.dist_eq]
+
 /-- A mixture with a small weight on `y` is close to `x`. -/
 theorem tendsto_mix (x y : StdSimplex ℝ ι) : Tendsto (mix x y) (𝓝[>] 0) (𝓝 x) := by
   have h : ContinuousOn (mix x y) (Icc 0 1) := by

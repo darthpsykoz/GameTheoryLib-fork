@@ -137,9 +137,9 @@ theorem onlyPower_spatial {A : Type*} [Fintype A] {P : ℝ} : OnlyPower (spatial
 /-- **At an equilibrium, no user wastes power.** If a direction `u` does not reach the receiver,
 then the covariance matrix is zero in this direction. -/
 theorem mulVec_eq_zero_of_isNashEquilibrium (hp : ∀ s, 0 < p s)
-    (hC : IsRegular (Measure.dirac ()) (fun _ => h) C) (hC' : ∀ i, OnlyPower (C i))
+    (hC : IsRegular (Measure.dirac ()) (fun _ => h) C)
     {σ : (fixedGame h p r C).toStrategicGame.Profile}
-    (hσ : (fixedGame h p r C).toStrategicGame.IsNashEquilibrium σ) {i : N}
+    (hσ : (fixedGame h p r C).toStrategicGame.IsNashEquilibrium σ) {i : N} (hC' : OnlyPower (C i))
     (hi : h i ≠ 0) (s : S) {u : T i → ℂ} (hu : h i *ᵥ u = 0) : (σ i).val s *ᵥ u = 0 := by
   classical
   by_contra hne
@@ -208,7 +208,7 @@ theorem mulVec_eq_zero_of_isNashEquilibrium (hp : ∀ s, 0 < p s)
       Matrix.smul_mul, Matrix.mul_one]
   let y : S → Matrix (T i) (T i) ℂ := update (σ i).val s Q'
   have hy : y ∈ C i := by
-    refine hC' i _ (σ i).property y (fun t => ?_) fun t => ?_
+    refine hC' _ (σ i).property y (fun t => ?_) fun t => ?_
     · rcases eq_or_ne t s with rfl | ht
       · rwa [show y t = Q' from update_self _ _ _]
       · rw [show y t = (σ i).val t from update_of_ne ht _ _]
@@ -227,6 +227,33 @@ theorem mulVec_eq_zero_of_isNashEquilibrium (hp : ∀ s, 0 < p s)
     exact h₁.not_gt (mul_pos (hp s) (mul_pos hδ (trace_inv_mul_pos hX hi)))
   · rw [show y t = (σ i).val t from update_of_ne ht _ _]
     simp
+
+omit [Fintype R] [DecidableEq R] in
+private theorem mul_eq_zero_of_forall {A B : Type*} [Fintype A] {g : Matrix R A ℂ}
+    {D : Matrix A A ℂ} (hg : ∀ u : A → ℂ, g *ᵥ u = 0 → D *ᵥ u = 0) {E : Matrix A B ℂ}
+    (hE : g * E = 0) : D * E = 0 := by
+  ext a b
+  have h₁ : g *ᵥ (fun c => E c b) = 0 := funext fun a => congrFun (congrFun hE a) b
+  exact congrFun (hg _ h₁) a
+
+omit [Fintype R] [DecidableEq R] in
+/-- Let `D` be the difference of two covariance matrices with the same received signal. If `D` is
+zero in all directions that do not reach the receiver, then `D` is zero. -/
+theorem eq_zero_of_signal_eq_zero {A : Type*} [Fintype A] {g : Matrix R A ℂ} {D : Matrix A A ℂ}
+    (hD : D.IsHermitian) (hg : ∀ u : A → ℂ, g *ᵥ u = 0 → D *ᵥ u = 0) (h : g * D * gᴴ = 0) :
+    D = 0 := by
+  have h₂ : D * (D * gᴴ) = 0 := mul_eq_zero_of_forall hg (by rwa [← Matrix.mul_assoc])
+  have h₃ : g * (D * D) = 0 := by
+    have := congrArg conjTranspose h₂
+    simpa only [conjTranspose_mul, conjTranspose_conjTranspose, hD.eq, conjTranspose_zero,
+      Matrix.mul_assoc] using this
+  have h₄ : D * (D * D) = 0 := mul_eq_zero_of_forall hg h₃
+  have h₅ : D * D = 0 := by
+    have h₆ : (D * D)ᴴ * (D * D) = 0 := by
+      rw [conjTranspose_mul, hD.eq, Matrix.mul_assoc, h₄, Matrix.mul_zero]
+    exact conjTranspose_mul_self_eq_zero.1 h₆
+  have h₆ : Dᴴ * D = 0 := by rw [hD.eq, h₅]
+  exact conjTranspose_mul_self_eq_zero.1 h₆
 
 /-- **One user after the other.** If no channel is zero and all orders have a positive probability,
 then there is exactly one equilibrium. It is also the only correlated equilibrium. The numbers
@@ -255,39 +282,12 @@ theorem exists_only_equilibrium_fixed (hp : ∀ s, 0 < p s) (hr : ∀ s, Injecti
   have hσ' : (fixedGame h p r C).toStrategicGame.IsNashEquilibrium σ :=
     (isNashEquilibrium_congr fun s _ => .of_forall fun _ j => hsig s j).2 hτ
   refine funext fun i => Subtype.ext (funext fun s => sub_eq_zero.1 ?_)
-  set D := (σ i).val s - (τ i).val s with hD
-  have hDh : D.IsHermitian := (hC.posSemidef i _ (σ i).property s).1.sub
-    (hC.posSemidef i _ (τ i).property s).1
-  have hD₁ {u : T i → ℂ} (hu : h i *ᵥ u = 0) : D *ᵥ u = 0 := by
-    rw [hD, sub_mulVec, mulVec_eq_zero_of_isNashEquilibrium hp hC hC' hσ' (hh i) s hu,
-      mulVec_eq_zero_of_isNashEquilibrium hp hC hC' hτ (hh i) s hu, sub_zero]
-  have hD₂ {A : Matrix (T i) (T i) ℂ} (hA : h i * A = 0) : D * A = 0 := by
-    ext a b
-    have h₁ : h i *ᵥ (fun c => A c b) = 0 := by
-      funext a
-      exact congrFun (congrFun hA a) b
-    exact congrFun (hD₁ h₁) a
-  have hD₃ {A : Matrix (T i) R ℂ} (hA : h i * A = 0) : D * A = 0 := by
-    ext a b
-    have h₁ : h i *ᵥ (fun c => A c b) = 0 := by
-      funext a
-      exact congrFun (congrFun hA a) b
-    exact congrFun (hD₁ h₁) a
-  have h₁ : h i * (D * (h i)ᴴ) = 0 := by
-    have := sub_eq_zero.2 (hsig s i)
-    simpa only [signal, ← Matrix.sub_mul, ← Matrix.mul_sub, Matrix.mul_assoc] using this
-  have h₂ : D * (D * (h i)ᴴ) = 0 := hD₃ h₁
-  have h₃ : h i * (D * D) = 0 := by
-    have := congrArg conjTranspose h₂
-    simpa only [conjTranspose_mul, conjTranspose_conjTranspose, hDh.eq, conjTranspose_zero,
-      Matrix.mul_assoc] using this
-  have h₄ : D * (D * D) = 0 := hD₂ h₃
-  have h₅ : D * D = 0 := by
-    have h₆ : (D * D)ᴴ * (D * D) = 0 := by
-      rw [conjTranspose_mul, hDh.eq, Matrix.mul_assoc, h₄, Matrix.mul_zero]
-    exact conjTranspose_mul_self_eq_zero.1 h₆
-  have h₆ : Dᴴ * D = 0 := by rw [hDh.eq, h₅]
-  exact conjTranspose_mul_self_eq_zero.1 h₆
+  refine eq_zero_of_signal_eq_zero (g := h i) ((hC.posSemidef i _ (σ i).property s).1.sub
+    (hC.posSemidef i _ (τ i).property s).1) (fun u hu => ?_) ?_
+  · rw [sub_mulVec, mulVec_eq_zero_of_isNashEquilibrium hp hC hσ' (hC' i) (hh i) s hu,
+      mulVec_eq_zero_of_isNashEquilibrium hp hC hτ (hC' i) (hh i) s hu, sub_zero]
+  · rw [Matrix.mul_sub, Matrix.sub_mul]
+    exact sub_eq_zero.2 (hsig s i)
 
 /-- **One user after the other, with a budget for the average power.**
 

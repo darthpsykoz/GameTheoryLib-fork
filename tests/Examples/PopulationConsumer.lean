@@ -46,6 +46,22 @@ example : CancellingRules.game.HasNashStationarity CancellingRules.first ∧
 
 end CancellingRules
 
+section ChannelChoice
+
+open ChannelChoice
+
+-- Three users share two channels. In each assignment, some user can move without a loss. So no
+-- profile attracts all paths that start close to it.
+example (μ : Fin 3 → MixedStrategy (Fin 2)) :
+    ¬(channelGame (Fin 3) (Fin 2)).IsAsymptoticallyStable μ :=
+  not_isAsymptoticallyStable (by simp) μ
+
+-- With as many channels as users, one channel for each user is stable.
+example : (channelGame (Fin 3) (Fin 3)).IsAsymptoticallyStable fun i => .single i :=
+  isAsymptoticallyStable_iff.2 ⟨id, Function.bijective_id, rfl⟩
+
+end ChannelChoice
+
 section ChannelLearning
 
 -- All users start on the second channel and compare the rates. In the long run, more than 60

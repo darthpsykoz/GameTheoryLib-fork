@@ -167,7 +167,8 @@ private theorem integrable_trace_covariance (hC : IsRegular ν H C) (I : Finset 
   exact integrable_finsetSum _ fun i _ => integrable_trace_signal hC i x
 
 omit [Fintype N] [DecidableEq N] [Fintype S] in
-private theorem integrable_logDet_covariance (hC : IsRegular ν H C) (I : Finset N)
+/-- The sum rate of the users in `I`, as a function of the channel, has a finite average. -/
+theorem integrable_logDet_covariance (hC : IsRegular ν H C) (I : Finset N)
     {x : ∀ i, Matrix (T i) (T i) ℂ} (hx : ∀ i, (x i).PosSemidef) :
     Integrable (fun ω => logDet (covariance (H ω) I x)) ν :=
   integrable_logDet (aestronglyMeasurable_covariance hC I x)
@@ -419,9 +420,13 @@ private theorem abs_logDet_covariance_le {h : ∀ i, Matrix R (T i) ℂ} {I : Fi
     (RCLike.nonneg_iff.1 (posSemidef_signal (hx i)).trace_nonneg).1).trans ?_
   exact Finset.sum_le_sum fun i _ => (le_abs_self _).trans (abs_trace_signal_le (hc i))
 
-/-- The payoffs are continuous. -/
-theorem continuousOn_payoff (hC : IsRegular ν H C) (i : N) :
-    ContinuousOn (fun x => (game ν H p r C).payoff x i) (univ.pi C) := by
+omit [Fintype N] [Fintype S] [DecidableEq N] in
+/-- The average sum rate of the users in `I` for the signal `s` is continuous. -/
+theorem continuousOn_integral_logDet_covariance [Finite N] [Finite S] (hC : IsRegular ν H C)
+    (I : Finset N) (s : S) : ContinuousOn (fun x : ∀ i, S → Matrix (T i) (T i) ℂ =>
+      ∫ ω, logDet (covariance (H ω) I fun j => x j s) ∂ν) (univ.pi C) := by
+  have := Fintype.ofFinite N
+  have := Fintype.ofFinite S
   -- One number bounds all entries of all feasible matrices.
   have hb (j : N) : ∃ c, ∀ x ∈ C j, ∀ s a b, ‖x s a b‖ ≤ c := by
     obtain ⟨c, hc⟩ := (hC.isCompact j).exists_bound_of_continuousOn
@@ -443,9 +448,8 @@ theorem continuousOn_payoff (hC : IsRegular ν H C) (i : N) :
       (Finset.single_le_sum (f := fun j => |c j|) (fun j _ => abs_nonneg _) (Finset.mem_univ j))
   have hpsd (x : ∀ i, S → Matrix (T i) (T i) ℂ) (hx : x ∈ univ.pi C) (s : S) (j : N) :
       (x j s).PosSemidef := hC.posSemidef j _ (hx j (mem_univ j)) s
-  have hcont (ω : Ω) (I : Finset N) (s : S) :
-      ContinuousOn (fun x : ∀ i, S → Matrix (T i) (T i) ℂ =>
-        logDet (covariance (H ω) I fun j => x j s)) (univ.pi C) := by
+  have hcont (ω : Ω) : ContinuousOn (fun x : ∀ i, S → Matrix (T i) (T i) ℂ =>
+      logDet (covariance (H ω) I fun j => x j s)) (univ.pi C) := by
     have h₁ : Continuous fun x : ∀ i, S → Matrix (T i) (T i) ℂ =>
         RCLike.re (covariance (H ω) I fun j => x j s).det :=
       RCLike.continuous_re.comp (continuous_const.add (continuous_finsetSum _ fun j _ =>
@@ -456,19 +460,22 @@ theorem continuousOn_payoff (hC : IsRegular ν H C) (i : N) :
       simpa using PosDef.one.add_posSemidef
         (posSemidef_covariance_sub_one (h := H ω) (I := I) (hpsd x hx s))
     exact (RCLike.pos_iff.1 h₂.det_pos).1.ne'
-  refine continuousOn_finsetSum _ fun s _ => ContinuousOn.const_mul ?_ _
   have _ (j : N) : FirstCountableTopology (Matrix (T j) (T j) ℂ) :=
     inferInstanceAs (FirstCountableTopology (T j → T j → ℂ))
-  refine continuousOn_of_dominated
-    (bound := fun ω => 2 * ∑ j, (∑ j, |c j|) * strength (H ω) j) (fun x hx => ?_) (fun x hx => ?_)
-    ((integrable_finsetSum _ fun j _ => (integrable_strength hC j).const_mul _).const_mul 2)
-    (.of_forall fun ω => (hcont ω _ s).sub (hcont ω _ s))
-  · exact (integrable_logDet_covariance hC _ (hpsd x hx s)).aestronglyMeasurable.sub
-      (integrable_logDet_covariance hC _ (hpsd x hx s)).aestronglyMeasurable
-  · refine .of_forall fun ω => (norm_sub_le _ _).trans ?_
-    rw [two_mul]
-    exact add_le_add (abs_logDet_covariance_le (hpsd x hx s) (hc' x hx s))
-      (abs_logDet_covariance_le (hpsd x hx s) (hc' x hx s))
+  exact continuousOn_of_dominated (bound := fun ω => ∑ j, (∑ j, |c j|) * strength (H ω) j)
+    (fun x hx => (integrable_logDet_covariance hC _ (hpsd x hx s)).aestronglyMeasurable)
+    (fun x hx => .of_forall fun ω => abs_logDet_covariance_le (hpsd x hx s) (hc' x hx s))
+    (integrable_finsetSum _ fun j _ => (integrable_strength hC j).const_mul _) (.of_forall hcont)
+
+/-- The payoffs are continuous. -/
+theorem continuousOn_payoff (hC : IsRegular ν H C) (i : N) :
+    ContinuousOn (fun x => (game ν H p r C).payoff x i) (univ.pi C) := by
+  refine continuousOn_finsetSum _ fun s _ => ContinuousOn.const_mul ?_ _
+  have h (I : Finset N) (x : ∀ i, S → Matrix (T i) (T i) ℂ) (hx : x ∈ univ.pi C) :=
+    integrable_logDet_covariance hC I fun j => hC.posSemidef j _ (hx j (mem_univ j)) s
+  exact ((continuousOn_integral_logDet_covariance hC _ s).sub
+    (continuousOn_integral_logDet_covariance hC _ s)).congr fun x hx =>
+      integral_sub (h _ x hx) (h _ x hx)
 
 /-- The payoffs are concave in the own action. -/
 theorem concaveOn_ownPayoff (hC : IsRegular ν H C) (hp : ∀ s, 0 ≤ p s)

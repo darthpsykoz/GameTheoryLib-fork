@@ -20,4 +20,4 @@ only look at positive gains. So the result holds with probability one for each l
 
 If all gains are equal, then there can be infinitely many equilibria (`infinite_equilibria` in 2AK, where the cross gain is one).
 
-Not covered: several antennas.
+Several antennas follow in [2AW](2AW.md).

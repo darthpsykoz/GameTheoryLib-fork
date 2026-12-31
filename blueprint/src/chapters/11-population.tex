@@ -1176,6 +1176,70 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   The highest payoffs are at most $3/4$, and the sum of the payoffs is $1$. So the gain is at most $2 \cdot 3/4 - 1 = 1/2$, and Theorem~\ref{thm:players-fictitious-play} applies.
 \end{proof}
 
+\begin{theorem}[One path from each start]
+  \label{thm:one-path}
+  \lean{GameTheoryLib.MathlibExtras.IsSimplexPath, GameTheoryLib.MathlibExtras.IsSimplexPath.exists_abs_sub_le, GameTheoryLib.MathlibExtras.IsSimplexPath.eq_of_eq, GameTheoryLib.MathlibExtras.IsSimplexPath.eventually_mem, GameTheoryLib.MathlibExtras.exists_forall_mem_of_isCompact, GameTheoryLib.ClassGame.exists_abs_weights_sub_le, GameTheoryLib.ClassGame.exists_isReplicatorPath_and_forall_eq, GameTheoryLib.ClassGame.exists_forall_mem_of_isCompact, GameTheoryLib.ClassGame.IsRevisionPath.eq_of_eq, GameTheoryLib.ClassGame.IsRevisionPath.eventually_mem, GameTheoryLib.StrategicGame.exists_isReplicatorPath_and_forall_eq}
+  \leanok
+  \uses{def:class-replicator, def:class-revision, thm:multi-replicator}
+  Let the weights of a state in a finite product of simplices change with rates that are Lipschitz in the state.
+  \begin{enumerate}
+    \item There is a number $L$ such that two paths whose weights differ by at most $\delta$ at the time $s$ differ by at most $\delta e^{L |t - s|}$ at the time $t$. So two paths that meet are equal at all times $t \ge 0$.
+    \item For each fixed time, the present state depends continuously on the start.
+    \item Suppose that the paths that start close to $p$ stay close to $p$. If a path from each start in a compact set $K$ converges to $p$, then the paths from $K$ converge uniformly.
+  \end{enumerate}
+  This holds for the replicator dynamics with finitely many classes and Lipschitz payoffs, and in each finite game. There, exactly one path starts at each state. It also holds for the rules of Definition~\ref{def:class-revision} with Lipschitz rates.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-advantage}
+  The first part is Gr\"onwall's inequality, forward and backward in time. It gives the second part. For the third part, the path from $x \in K$ is very close to $p$ at some time. By the second part, this also holds for all paths that start close to $x$, and then they stay close to $p$. Since $K$ is compact, finitely many such times are enough. The replicator dynamics have a path from each start by Theorem~\ref{thm:class-advantage}.
+\end{proof}
+
+\begin{lemma}[Motions that cannot shrink volume]
+  \label{lem:shear-flow}
+  \lean{GameTheoryLib.MathlibExtras.exists_measurePreserving_norm_sub_le, GameTheoryLib.MathlibExtras.volume_le_of_forall_mem}
+  \leanok
+  Let $v : \mathbb{R}^n \to \mathbb{R}^n$ be bounded and Lipschitz, and let $v_i(x)$ not depend on $x_i$. Let $C$ be compact and $T \ge 0$. If from each point of $B$ there is a solution of $\dot y = v(y)$ with $y(T) \in C$, then the volume of $B$ is at most the volume of $C$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  In a short time $h$, move one coordinate after the other, each by $h$ times its speed. Each of these moves is a shear, so it preserves volume. After $T / h$ steps, the error is at most a constant times $h$. So $B$ has at most the volume of a small neighborhood of $C$. Let $h \to 0$.
+\end{proof}
+
+\begin{theorem}[Only strict equilibria attract]
+  \label{thm:only-strict-attract}
+  \lean{GameTheoryLib.ClassGame.IsAsymptoticallyStable, GameTheoryLib.ClassGame.IsEvolutionarilyStable.isAsymptoticallyStable, GameTheoryLib.ClassGame.IsStrictEquilibrium.isAsymptoticallyStable, GameTheoryLib.ClassGame.IsAsymptoticallyStable.eventually_eq, GameTheoryLib.ClassGame.isAsymptoticallyStable_iff, GameTheoryLib.StrategicGame.IsAsymptoticallyStable, GameTheoryLib.StrategicGame.isAsymptoticallyStable_toClassGame_iff, GameTheoryLib.StrategicGame.isAsymptoticallyStable_iff}
+  \leanok
+  \uses{def:class-stability, def:class-replicator, thm:multi-replicator, thm:players-as-classes}
+  A state is \emph{asymptotically stable} for the replicator dynamics if the paths that start close to it stay close to it and converge to it~\cite[page~949]{HammersteinSelten1994}.
+  \begin{enumerate}
+    \item Let there be finitely many classes and actions, and let the payoffs be Lipschitz. Suppose that the payoffs of a class do not depend on the choices in this class. Then a state is asymptotically stable if and only if it is a strict equilibrium, where each class uses only one action.
+    \item In a finite game, a mixed profile is asymptotically stable if and only if it is a strict equilibrium in pure actions.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:one-path, lem:shear-flow, thm:class-stability, thm:players-as-classes}
+  By Theorem~\ref{thm:class-stability}, strict equilibria are asymptotically stable. Conversely, let $p$ be asymptotically stable. For the actions that $p$ uses, take the logarithms of the ratios of the shares as coordinates, with one action of each class as the reference. The speed of a coordinate is a difference of payoffs of one class, so it does not depend on this coordinate. By Theorem~\ref{thm:one-path}, a small cube around $p$ is carried into a smaller cube. By Lemma~\ref{lem:shear-flow}, this is only possible if there are no coordinates. So $p$ is pure, and it is an equilibrium. If another action were as good, then the states between the two actions would be rest points close to $p$.
+\end{proof}
+
+\begin{proposition}[Users who learn which channel to use]
+  \label{prop:channel-choice-dynamics}
+  \lean{GameTheoryLib.Examples.ChannelChoice.isStrictNashEquilibrium_iff, GameTheoryLib.Examples.ChannelChoice.isAsymptoticallyStable_iff, GameTheoryLib.Examples.ChannelChoice.not_isAsymptoticallyStable}
+  \leanok
+  \uses{def:channel-choice, thm:only-strict-attract}
+  In the game of Definition~\ref{def:channel-choice}, let there be at least one user and at least two channels, and finitely many of both. A mixed profile is asymptotically stable for the replicator dynamics if and only if it puts exactly one user on each channel. So if the number of users is not the number of channels, then there is no such profile.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:only-strict-attract}
+  If a channel is free, then a user can move there without a loss. If two users share a channel, then each of them can move without a loss. So only the assignments with one user on each channel are strict equilibria.
+\end{proof}
+
 \begin{definition}[Logit dynamics with classes]
   \label{def:class-logit}
   \lean{GameTheoryLib.ClassGame.IsLogitState, GameTheoryLib.ClassGame.IsLogitPath, GameTheoryLib.ClassGame.isLogitPath_iff, GameTheoryLib.ClassGame.isLogitPath_const_iff}

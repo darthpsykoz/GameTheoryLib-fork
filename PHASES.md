@@ -14,14 +14,14 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AW | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AX | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AO | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9R | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9T | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -1378,6 +1378,19 @@ Each user chooses a covariance matrix for its antennas. The rates are averages o
   channels that are not zero. The book says that it need not be unique.
 
 **Plan & Read.** [Implementation plan](plans/2AW.md). `[LT11]` §§8.2.1 and 8.2.2 with the [errata](plans/LT11-errata.md#several-antennas).
+
+### 2AX Repeated water-filling with several antennas
+
+All users of 2AW send to the same receiver, and each one treats the others as noise. They take turns, and each one chooses the best covariance matrix. Where does this lead?
+
+- [x] **[A potential](GameTheoryLib/Examples/NormalForm/MultipleAntennasPlay.lean).** The sum rate with successive decoding is an exact potential
+  (`MultipleAntennas.isExactPotential`). The equilibria are its maxima (`MultipleAntennas.isNashEquilibrium_iff_isMaxOn`).
+- [x] **[The sum rate converges](GameTheoryLib/Examples/NormalForm/MultipleAntennasPlay.lean)** to its maximum from each start, if each user has only one best reply
+  (`MultipleAntennas.tendsto_potential`). This is true for all fixed channels that are not zero (`MultipleAntennas.tendsto_potential_budget`).
+- [x] **[What else converges](GameTheoryLib/Examples/NormalForm/MultipleAntennasPlay.lean).** For fixed channels, the covariance matrix of the received signals converges, also if
+  there are many equilibria. If the channel tells the matrices of all users apart, then the matrices converge to the only equilibrium.
+
+**Plan & Read.** [Implementation plan](plans/2AX.md). `[LT11]` §8.2.1.1.
 
 ---
 
@@ -3995,6 +4008,34 @@ Users of different classes do not always choose a best action, but better action
 **Example.** In [matching pennies](GameTheoryLib/Examples/Repeated/CirclingPennies.lean), each path converges to the Nash equilibrium, for all levels of the noise.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9r-the-logit-rule-with-several-classes). `[LT11]` §3.5.4.
+
+### 9S One path from each start
+
+Can two paths of the replicator dynamics meet? Does a small change of the start change the whole path?
+
+- [x] **[Paths do not meet](GameTheoryLib/MathlibExtras/SimplexFlowStart.lean).** For Lipschitz rates, the distance of two paths grows or falls at most exponentially. So exactly one path of the
+  replicator dynamics starts at each state, with several classes (`ClassGame.exists_isReplicatorPath_and_forall_eq`) and in each finite game
+  (`StrategicGame.exists_isReplicatorPath_and_forall_eq`). Two paths of another rule with Lipschitz rates do not meet either (`ClassGame.IsRevisionPath.eq_of_eq`).
+- [x] **[Continuity](GameTheoryLib/Population/ClassAttraction.lean).** For each fixed time, the present state depends continuously on the start. A stable state that attracts all paths from a compact
+  set attracts them uniformly (`ClassGame.exists_forall_mem_of_isCompact`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9s-one-path-from-each-start). `[San15]` §13.
+
+### 9T Only strict equilibria attract
+
+By 9N, a strict equilibrium attracts all paths of the replicator dynamics that start close to it. Is there any other profile with this property?
+
+- [x] **[Finite games](GameTheoryLib/Population/PlayersAttraction.lean).** No. A mixed profile is asymptotically stable if and only if it is a strict equilibrium in pure actions
+  (`StrategicGame.isAsymptoticallyStable_iff`).
+- [x] **[Several classes](GameTheoryLib/Population/ClassAttraction.lean).** The same is true if the payoffs of a class do not depend on the choices in this class
+  (`ClassGame.isAsymptoticallyStable_iff`). Without this condition, a mixed state can attract, as in hawk-dove.
+- [x] **[Volumes](GameTheoryLib/MathlibExtras/ShearFlow.lean).** If the speed of each coordinate does not depend on this coordinate, then a motion cannot shrink volume
+  (`MathlibExtras.volume_le_of_forall_mem`).
+
+**Example.** Users learn [which channel to use](GameTheoryLib/Examples/Population/ChannelChoiceDynamics.lean). If the number of users is not the number of channels, then no profile attracts
+all paths that start close to it.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9t-only-strict-equilibria-attract). `[HaSe94]` page 949.
 
 ---
 

@@ -383,6 +383,20 @@ example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : Congestio
     G.isExactPotential_rosenthalPotential).isNashEquilibrium_of_isFictitiousPlayPath
       (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hx hz
 
+-- A finite game without an equilibrium in pure actions has no asymptotically stable profile.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+    [∀ i, Finite (G.strategy i)] (h : ∀ a, ¬G.IsNashEquilibrium a) (p : G.mixedExtension.Profile) :
+    ¬G.IsAsymptoticallyStable p := fun hp => by
+  obtain ⟨a, ha, -⟩ := StrategicGame.isAsymptoticallyStable_iff.1 hp
+  exact h a ha.isNashEquilibrium
+
+-- A path that is at an equilibrium at some time was always there.
+example {N : Type*} [Fintype N] [DecidableEq N] {G : StrategicGame N ℝ}
+    [∀ i, Finite (G.strategy i)] {y : ℝ → G.mixedExtension.Profile} (hy : G.IsReplicatorPath y)
+    {p : G.mixedExtension.Profile} (hp : G.IsReplicatorPath fun _ => p) {s t : ℝ} (hs : 0 ≤ s)
+    (ht : 0 ≤ t) (h : y s = p) : y t = p :=
+  hy.eq_of_eq hp hs ht h
+
 -- With mistakes, the players of a congestion game come close to logit equilibria.
 example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : CongestionGame N R ℝ)
     [∀ i, Fintype (G.toStrategicGame.strategy i)] [∀ i, Nonempty (G.toStrategicGame.strategy i)]

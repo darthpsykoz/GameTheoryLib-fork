@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Examples.Population.BaseStations
 public import GameTheoryLib.Examples.Population.CancellingRules
+public import GameTheoryLib.Examples.Population.ChannelChoiceDynamics
 public import GameTheoryLib.Examples.Population.ChannelLearning
 public import GameTheoryLib.Examples.Population.CrowdedBar
 public import GameTheoryLib.Examples.Population.CrowdedChannels

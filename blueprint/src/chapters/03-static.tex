@@ -4616,7 +4616,7 @@ outcomes.
     \item In each step, one user changes to the best response. In every $B$ steps, each user has a turn. Then $\sum_q \log(s_q + \sum_j h_{jq} p_{jq})$ converges to its maximum over all feasible powers, from every start.
     \item The received power on each channel converges to its value at the equilibria.
   \end{enumerate}
-  For several antennas and a fixed order, this is claimed in~\cite[\S8.2.1.1]{LasaulceTembine2011}.
+  For several antennas, see Theorem~\ref{thm:multiple-antennas-play}.
 \end{theorem}
 
 \begin{proof}
@@ -4767,6 +4767,26 @@ outcomes.
   \leanok
   \uses{thm:multiple-antennas, thm:multiple-antennas-fading}
   For the second part, at an equilibrium $Q_i^s u = 0$ if $H_i u = 0$. Otherwise the user could remove the direction $u$ and use the power for all directions. Let $A$ be the difference of the matrices of a user in two equilibria. Then $A u = 0$ if $H_i u = 0$, and $H_i A H_i^* = 0$ by Theorem~\ref{thm:multiple-antennas}. So $A A H_i^* = 0$, then $H_i A A = 0$ and $A^3 = 0$. Since $A$ is Hermitian, $A = 0$.
+\end{proof}
+
+\begin{theorem}[Repeated water-filling with several antennas]
+  \label{thm:multiple-antennas-play}
+  \lean{GameTheoryLib.Examples.MultipleAntennas.sameTime, GameTheoryLib.Examples.MultipleAntennas.sumRate, GameTheoryLib.Examples.MultipleAntennas.isExactPotential, GameTheoryLib.Examples.MultipleAntennas.sumRate_eq, GameTheoryLib.Examples.MultipleAntennas.isNashEquilibrium_iff_isMaxOn, GameTheoryLib.Examples.MultipleAntennas.SeparatesEach, GameTheoryLib.Examples.MultipleAntennas.HasUniqueReplies, GameTheoryLib.Examples.MultipleAntennas.SeparatesEach.hasUniqueReplies, GameTheoryLib.Examples.MultipleAntennas.hasUniqueReplies_fixed, GameTheoryLib.Examples.MultipleAntennas.tendsto_potential, GameTheoryLib.Examples.MultipleAntennas.tendsto_equilibrium, GameTheoryLib.Examples.MultipleAntennas.tendsto_covariance_fixed, GameTheoryLib.Examples.MultipleAntennas.tendsto_potential_budget}
+  \leanok
+  \uses{thm:multiple-antennas, thm:multiple-antennas-fixed, def:potential-games, def:nash-eq, thm:turn-play}
+  In Theorem~\ref{thm:multiple-antennas}, let the receiver treat all other users as noise, and let all $p_s$ be positive. Let $R(Q)$ be the average of $\log \det (I + \sum_i H_i Q_i^s H_i^*)$ over the signals and the channels.
+  \begin{enumerate}
+    \item $R$ is an exact potential. A profile is an equilibrium if and only if it maximizes $R$ over all feasible profiles.
+    \item Let each user have only one best reply to the matrices of the others. In each step, one user changes to the best reply. In every $B$ steps, each user has a turn. Then $R$ converges to its maximum from every start. This is claimed in~\cite[\S8.2.1.1]{LasaulceTembine2011}.
+    \item The best replies are unique if, for each user $i$, $H_i A H_i^* = 0$ for almost all channels only if $A = 0$. They are also unique for fixed channels $H_i \ne 0$ if only the power counts for the sets of the users, for example with a budget for the sum of the powers of all antennas.
+    \item In the second case of~(3), the covariance matrix $\sum_i H_i Q_i^s H_i^*$ of the received signals converges to its value at the equilibria. If the channel has the property from the third part of Theorem~\ref{thm:multiple-antennas}, then the matrices converge to the only equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:multiple-antennas, thm:multiple-antennas-fixed, thm:turn-play}
+  The interference of user $i$ does not depend on $Q_i$, so $R$ is a potential. By Theorem~\ref{thm:multiple-antennas}, all equilibria have the same received signals, so they have the same value of $R$. A maximum exists, and it is an equilibrium. A best reply is an equilibrium of the game in which each other user has only one choice. So~(3) follows from Theorems~\ref{thm:multiple-antennas} and~\ref{thm:multiple-antennas-fixed}. The rest follows from Theorem~\ref{thm:turn-play}.
 \end{proof}
 
 \begin{definition}[Gibbs law]

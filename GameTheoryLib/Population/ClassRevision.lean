@@ -4,6 +4,7 @@ public import GameTheoryLib.MathlibExtras.SimplexFlow
 public import GameTheoryLib.Population.ClassReplicator
 
 import GameTheoryLib.MathlibExtras.Dissipation
+import GameTheoryLib.MathlibExtras.SimplexFlowStart
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -167,18 +168,36 @@ theorem continuous_comparisonRule (hG : ∀ θ a, Continuous fun x => G.payoff x
 
 variable [Fintype Θ]
 
+private theorem isLipschitz_drift (hρ : ∀ θ b a, IsLipschitzOnStates fun x => ρ x θ b a) (θ : Θ)
+    (a : A θ) : IsLipschitzOnStates fun x => drift ρ x θ a :=
+  (IsLipschitzOnStates.sum _ fun b _ => (IsLipschitzOnStates.weights θ b).mul (hρ θ b a)).sub
+    ((IsLipschitzOnStates.weights θ a).mul (IsLipschitzOnStates.sum _ fun b _ => hρ θ a b))
+
 /-- **Existence of paths.** If the rates are Lipschitz in the state and never negative, then a path
 starts at each state. -/
 theorem exists_isRevisionPath (hρ : ∀ θ b a, IsLipschitzOnStates fun x => ρ x θ b a)
     (hρ₀ : ∀ x θ b a, 0 ≤ ρ x θ b a) (p : ∀ θ, StdSimplex ℝ (A θ)) :
     ∃ y, IsRevisionPath ρ y ∧ y 0 = p := by
-  have h₁ (θ : Θ) (a : A θ) : IsLipschitzOnStates fun x => drift ρ x θ a :=
-    (IsLipschitzOnStates.sum _ fun b _ => (IsLipschitzOnStates.weights θ b).mul (hρ θ b a)).sub
-      ((IsLipschitzOnStates.weights θ a).mul (IsLipschitzOnStates.sum _ fun b _ => hρ θ a b))
-  obtain ⟨y, hy₀, hy⟩ := exists_simplexPath h₁ (sum_drift ρ) (fun x θ a ha => by
+  obtain ⟨y, hy₀, hy⟩ := exists_simplexPath (isLipschitz_drift hρ) (sum_drift ρ) (fun x θ a ha => by
     rw [drift, PopulationGame.drift, ha, zero_mul, sub_zero]
     exact Finset.sum_nonneg fun b _ => mul_nonneg ((x θ).weights_nonneg b) (hρ₀ x θ b a)) p
   exact ⟨y, hy, hy₀⟩
+
+/-- **Paths do not meet.** If the rates are Lipschitz in the state, then two paths that are in the
+same state at one time are in the same state at each time. In particular, only one path starts at
+each state. -/
+theorem IsRevisionPath.eq_of_eq (hρ : ∀ θ b a, IsLipschitzOnStates fun x => ρ x θ b a)
+    {z : ℝ → ∀ θ, StdSimplex ℝ (A θ)} (hy : IsRevisionPath ρ y) (hz : IsRevisionPath ρ z) {s t : ℝ}
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (h : y s = z s) : y t = z t :=
+  IsSimplexPath.eq_of_eq (isLipschitz_drift hρ) hy hz hs ht h
+
+/-- For each fixed time, the present state depends continuously on the start, if the rates are
+Lipschitz in the state. -/
+theorem IsRevisionPath.eventually_mem (hρ : ∀ θ b a, IsLipschitzOnStates fun x => ρ x θ b a)
+    (hy : IsRevisionPath ρ y) {t : ℝ} (ht : 0 ≤ t) {U : Set (∀ θ, StdSimplex ℝ (A θ))}
+    (hU : U ∈ 𝓝 (y t)) :
+    ∀ᶠ x in 𝓝 (y 0), ∀ z, IsRevisionPath ρ z → z 0 = x → z t ∈ U :=
+  IsSimplexPath.eventually_mem (isLipschitz_drift hρ) hy ht hU
 
 /-- For Lipschitz payoffs, the rates of the excess payoff rule are Lipschitz. -/
 theorem isLipschitzOnStates_excessPayoffRule

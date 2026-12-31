@@ -39,6 +39,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
+Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}.
 
 \section{Imputations and the core}
 
@@ -3234,4 +3235,79 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:coin-product, thm:coin-game}
   For $p > 0$, we have $q_y(S_j) - p \ge p \log (q_y(S_j) / p)$. Add this over all $j$, and use Theorem~\ref{thm:coin-product}. This gives~(1). For~(2), each player is outside of exactly $\binom{n - 1}{k}$ groups with $k$ players, and $\binom{n}{k} - \binom{n - 1}{k} = \frac{k}{n} \binom{n}{k}$.
+\end{proof}
+
+\section{Market prices in large economies}
+
+\begin{definition}[Competitive equilibrium]
+  \label{def:competitive}
+  \lean{GameTheoryLib.ExchangeEconomy.IsStable, GameTheoryLib.ExchangeEconomy.IsCompetitive, GameTheoryLib.ExchangeEconomy.replicate, GameTheoryLib.LikesMixtures}
+  \leanok
+  \uses{thm:exchange-economy}
+  Consider an exchange economy with the players $N$. Player $i$ owns $\omega_i \ge 0$ and has the utility $u_i$. An allocation $z$ of all goods is \emph{stable} if no nonempty coalition can share its own goods such that all members do better. It is a \emph{competitive equilibrium} with the prices $p$ if $p \cdot z_i \le p \cdot \omega_i$ for all $i$, and $u_i(x) > u_i(z_i)$ implies $p \cdot x > p \cdot \omega_i$ for all bundles $x \ge 0$~\cite[(7.6)]{Kannai1992}. In the economy with $r$ copies, there are $r$ players with the goods and the utility of each player $i$. A player \emph{likes mixtures} if $u_i(a x + b y) > \min(u_i(x), u_i(y))$ for all bundles $x \ne y$ and $a, b > 0$ with $a + b = 1$.
+\end{definition}
+
+\begin{theorem}[Market prices are stable]
+  \label{thm:competitive-stable}
+  \lean{GameTheoryLib.ExchangeEconomy.IsCompetitive.isStable, GameTheoryLib.ExchangeEconomy.copies_mem_allocations, GameTheoryLib.ExchangeEconomy.IsCompetitive.replicate, GameTheoryLib.ExchangeEconomy.not_isStable_of_embedding}
+  \leanok
+  \uses{def:competitive}
+  Each competitive equilibrium is stable. If each copy gets the bundle of the original player, then it is also a competitive equilibrium of the economy with $r$ copies, for the same prices~\cite[§7]{Kannai1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If all members of a coalition get better bundles, then these bundles cost more than all goods of the coalition are worth.
+\end{proof}
+
+\begin{theorem}[Debreu and Scarf]
+  \label{thm:debreu-scarf}
+  \lean{GameTheoryLib.ExchangeEconomy.exists_isCompetitive_of_forall_isStable, GameTheoryLib.ExchangeEconomy.forall_isStable_iff}
+  \leanok
+  \uses{def:competitive}
+  Let there be at least one player and one good. Let each player own something of each good, and let each $u_i$ be strictly increasing. Give each copy of player $i$ the bundle $z_i$. This is stable for each number of copies if and only if $z$ is a competitive equilibrium for some prices $p$. If it is stable for each number of copies, then we can choose $p \ge 0$ with $p \ne 0$~\cite[§1]{Anderson1992}, \cite[§7]{Kannai1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:competitive-stable}
+  One direction is Theorem~\ref{thm:competitive-stable}. For the other one, let $\Gamma$ be the set of all $v$ such that $\omega_i + v \ge 0$ and $u_i(\omega_i + v) > u_i(z_i)$ for some $i$.
+
+  First, $0$ is not in the convex hull of $\Gamma$. Suppose that $\sum_j w_j v_j = 0$ with weights $w_j > 0$ and $v_j \in \Gamma$ for the player $i_j$. For a large number $n$, take $a_j = \lceil n w_j \rceil$ copies of $i_j$, and give each of them $\omega_{i_j} + \frac{n w_j}{a_j} v_j$. These bundles use exactly the goods of this coalition. For $n \to \infty$, they converge to $\omega_{i_j} + v_j$. So for large $n$, all members do better, because $u_{i_j}$ is continuous. This is a contradiction.
+
+  If we add a nonnegative vector to an element of $\Gamma$, then it stays in $\Gamma$. So the open convex set of all $v + e$, with $v$ in the convex hull and all $e_l > 0$, does not contain $0$. A hyperplane gives $p$ with $p \cdot (v + e) > 0$ for all these vectors. It follows that $p \ge 0$, $p \ne 0$, and $p \cdot v \ge 0$ for $v \in \Gamma$. Bundles that are a little larger than $z_i$ are better than $z_i$. So $p \cdot z_i \ge p \cdot \omega_i$, and the sums over $i$ are equal. So $p \cdot z_i = p \cdot \omega_i$. Now let $x$ be better than $z_i$, with $p \cdot x = p \cdot \omega_i > 0$. Then $c x$ is still better for some $c < 1$, but it costs less than $p \cdot \omega_i$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Equal bundles, and existence]
+  \label{thm:competitive-existence}
+  \lean{GameTheoryLib.ExchangeEconomy.IsStable.eq_of_copies, GameTheoryLib.ExchangeEconomy.isStable_replicate_of_succ, GameTheoryLib.ExchangeEconomy.exists_isCompetitive}
+  \leanok
+  \uses{def:competitive}
+  Let each $u_i$ be strictly increasing, and let all players like mixtures.
+  \begin{enumerate}
+    \item In each stable allocation of the economy with $r$ copies, all copies of the same player get the same bundle.
+    \item Let there be at least one player and one good, and let each player own something of each good. Then there is a competitive equilibrium with prices $p \ge 0$, $p \ne 0$~\cite[§7]{Kannai1992}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:debreu-scarf, thm:competitive-stable, thm:exchange-economy}
+  For~(1), take for each player the copy with the worst bundle, and give it the average of the bundles of all copies. This uses the own goods of these copies. No member gets a worse bundle, and if the copies of some player get different bundles, then the copy of this player gets a better one. This member can give a small part to all members, and then all do better.
+
+  For~(2), there is a stable allocation for each number $r$ of copies by Theorem~\ref{thm:exchange-economy}. By~(1), it gives one bundle to each player of the original economy. If such an allocation is stable for $r + 1$ copies, then it is stable for $r$ copies. So we have a decreasing sequence of nonempty compact sets, and some allocation is in all of them. Use Theorem~\ref{thm:debreu-scarf}.
+\end{proof}
+
+\begin{proposition}[Two traders]
+  \label{prop:edgeworth-box}
+  \lean{GameTheoryLib.Examples.EdgeworthBox.economy, GameTheoryLib.Examples.EdgeworthBox.share, GameTheoryLib.Examples.EdgeworthBox.isCompetitive_equal, GameTheoryLib.Examples.EdgeworthBox.isStable_unequal, GameTheoryLib.Examples.EdgeworthBox.not_isCompetitive, GameTheoryLib.Examples.EdgeworthBox.exists_not_isStable}
+  \leanok
+  \uses{def:competitive}
+  Two traders own $(3, 1)$ and $(1, 3)$, and both have the utility $\sqrt{x} + \sqrt{y}$. With equal prices, both get $(2, 2)$ in a competitive equilibrium. The allocation with $(1.9, 1.9)$ and $(2.1, 2.1)$ is stable, but it is not a competitive equilibrium for any prices. For some number of copies, it is not stable.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:debreu-scarf}
+  A bundle that is better than $(a, a)$ has more than $2 a$ units. So both traders together cannot do better, and one trader alone has only the utility $\sqrt{3} + 1 < 2 \sqrt{1.9}$. If there were prices, then $(1.9, 1.9)$ would cost as much as $(3, 1)$. But then $(\frac{9}{4}, \frac{8}{5})$ is better and costs less. The last part follows from Theorem~\ref{thm:debreu-scarf}.
 \end{proof}

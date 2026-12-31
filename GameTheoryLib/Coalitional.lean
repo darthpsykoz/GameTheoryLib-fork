@@ -21,6 +21,7 @@ public import GameTheoryLib.Coalitional.Defs
 public import GameTheoryLib.Coalitional.Dividend
 public import GameTheoryLib.Coalitional.Domination
 public import GameTheoryLib.Coalitional.Dual
+public import GameTheoryLib.Coalitional.EqualTreatment
 public import GameTheoryLib.Coalitional.ExchangeEconomy
 public import GameTheoryLib.Coalitional.Flow
 public import GameTheoryLib.Coalitional.HartMasColell
@@ -31,6 +32,7 @@ public import GameTheoryLib.Coalitional.Kohlberg
 public import GameTheoryLib.Coalitional.LeastCore
 public import GameTheoryLib.Coalitional.MarginalVector
 public import GameTheoryLib.Coalitional.Market
+public import GameTheoryLib.Coalitional.MarketPrices
 public import GameTheoryLib.Coalitional.MultilinearExtension
 public import GameTheoryLib.Coalitional.MyersonValue
 public import GameTheoryLib.Coalitional.NTU

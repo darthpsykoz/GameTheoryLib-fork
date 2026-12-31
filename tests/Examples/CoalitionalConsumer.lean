@@ -19,6 +19,16 @@ example : ∃ σ : CoalitionalSolution (Fin 3), IsFeasible σ ∧ IsNonempty σ 
 
 end CoreAxioms
 
+section EdgeworthBox
+
+open GameTheoryLib.Examples.EdgeworthBox
+
+-- The equal prices are also stable for five traders of each kind.
+example : (economy.replicate 5).IsStable fun i => share 2 i.1 :=
+  (isCompetitive_equal.replicate 5).isStable
+
+end EdgeworthBox
+
 section ExpensivePair
 
 open CoalitionalGame

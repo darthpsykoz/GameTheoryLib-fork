@@ -602,6 +602,8 @@ GameTheoryLib/
 │   ├── Dividend.lean                     dividends & unanimity games
 │   ├── Domination.lean                   undominated imputations & stable sets
 │   ├── ExchangeEconomy.lean              stable allocations of goods without money
+│   ├── MarketPrices.lean                 market prices & the theorem of Debreu and Scarf (Phase 8AI)
+│   ├── EqualTreatment.lean               equal bundles for equal players & market prices exist (Phase 8AI)
 │   ├── Flow.lean                         flows through the edges of a coalition
 │   ├── HartMasColell.lean                Hart–Mas-Colell potential of a coalition
 │   ├── Kohlberg.lean                     the prenucleolus by balanced collections, null players
@@ -1028,7 +1030,7 @@ Active module flow:
   MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
   MathlibExtras/KakutaniFan ──► MathlibExtras/KKMS
   MathlibExtras/KKMS + Coalitional/Balanced ──► Coalitional/NTU
-  Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy
+  Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy ──► Coalitional/MarketPrices ──► Coalitional/EqualTreatment
   Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/Core ──► Coalitional/SpanningTree

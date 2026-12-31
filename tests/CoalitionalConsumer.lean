@@ -841,6 +841,20 @@ example {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (W : Finset (Finset
 
 end Influence
 
+section MarketPrices
+
+-- If an allocation has market prices, then no two players can do better with their own goods.
+example {N L : Type*} [Fintype N] [Fintype L] [DecidableEq N] {E : ExchangeEconomy N L} {p : L → ℝ}
+    {z z' : N → L → ℝ} (h : E.IsCompetitive p z) {i j : N} (hz' : z' ∈ E.allocations {i, j}) :
+    E.utility i (z' i) ≤ E.utility i (z i) ∨ E.utility j (z' j) ≤ E.utility j (z j) := by
+  obtain ⟨k, hk, hle⟩ := h.isStable.2 {i, j} (by simp) z' hz'
+  rcases Finset.mem_insert.1 hk with rfl | hk
+  · exact Or.inl hle
+  · obtain rfl := Finset.mem_singleton.1 hk
+    exact Or.inr hle
+
+end MarketPrices
+
 section Tribes
 
 open GameTheoryLib.Coalitional

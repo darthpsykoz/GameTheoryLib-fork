@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8T | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10H | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -2706,6 +2706,20 @@ and 3.3, `[MSZ20]` ch. 13 and `[Fri71]` §§III–IV, VI–VII.
   uniform.
 
 **Plan & Read.** [Implementation plan](plans/10G.md). `[MSZ20]` §§13.5 and 13.8.
+
+### 10H One plan for all patient players or for all long games
+
+- [x] **Patient players.** [One plan](GameTheoryLib/Repeated/LongRun/ExactEquilibrium.lean) is an equilibrium for all discount factors
+  close to one, and nobody gains anything from a deviation. Every feasible payoff that gives everybody more than the minmax value is
+  the limit of the payoffs of such a plan (`exists_forall_patient_isNashEquilibrium`).
+- [x] **Long games.** Let one plan be an equilibrium for every large number of rounds. Then from some round on, each
+  round is an equilibrium of the stage game (`eventually_isNashEquilibrium_play`). For finitely many action profiles, the payoffs of such plans are the
+  mixtures of the equilibrium payoffs of the stage game (`exists_forall_long_isNashEquilibrium_iff`).
+
+**Example.** In the [prisoners' dilemma](GameTheoryLib/Examples/Repeated/OnePlan.lean), one plan lets all patient players cooperate. A plan for
+all long games gives them only the payoffs of mutual defection.
+
+**Plan & Read.** [Implementation plan](plans/10H.md). `[MSZ20]` §13.8.
 
 ---
 

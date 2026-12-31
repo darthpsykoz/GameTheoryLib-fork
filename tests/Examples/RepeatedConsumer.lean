@@ -424,6 +424,28 @@ example {μ : StdSimplex ℝ Bool} (hμ : μ.weights true = 1 / 2) :
 
 end OneMistake
 
+section OnePlan
+
+open Filter Topology
+
+-- Patient players can get 3 each by one plan, but no plan for all long games gives this.
+example : (∃ σ : (PotentialPrisonersDilemma.game 5 3 1 0 : StrategicGame Bool ℝ).ForeverProfile,
+      ∀ i, Tendsto (fun δ => ((PotentialPrisonersDilemma.game 5 3 1 0).repeated 0 le_rfl
+        zero_lt_one).payoffAt δ σ i) (𝓝[<] 1) (𝓝 3)) ∧
+    ¬ ∃ σ : (PotentialPrisonersDilemma.game 5 3 1 0 : StrategicGame Bool ℝ).ForeverProfile,
+      (∀ᶠ T in atTop, ((PotentialPrisonersDilemma.game 5 3 1 0).finitelyRepeated
+        T).IsNashEquilibrium σ) ∧ ∀ i, Tendsto (fun T =>
+          ((PotentialPrisonersDilemma.game 5 3 1 0).finitelyRepeated T).payoff σ i)
+            atTop (𝓝 ((fun _ => 3) i)) := by
+  refine ⟨?_, fun h => ?_⟩
+  · obtain ⟨σ, -, h⟩ := OnePlan.patient_cooperation (t := 5) (r := 3) (p := 1) (s := 0)
+      (by norm_num) (by norm_num)
+    exact ⟨σ, h⟩
+  · have := congrFun ((OnePlan.long_payoff_iff (by norm_num) (by norm_num)).1 h) false
+    norm_num at this
+
+end OnePlan
+
 section OnlineLearning
 
 open NoRegret Set

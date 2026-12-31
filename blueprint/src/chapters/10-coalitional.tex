@@ -13,7 +13,8 @@ The Shapley value is in \leanmod{GameTheoryLib.Coalitional.ShapleyValue} and
 \leanmod{GameTheoryLib.Coalitional.MarginalVector} and \leanmod{GameTheoryLib.Coalitional.Convex}, and
 balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}, with their covers in
 \leanmod{GameTheoryLib.Coalitional.BalancedCover}. The least core is in \leanmod{GameTheoryLib.Coalitional.LeastCore}. The nucleolus is in
-\leanmod{GameTheoryLib.Coalitional.Nucleolus} and \leanmod{GameTheoryLib.Coalitional.Kohlberg}, and
+\leanmod{GameTheoryLib.Coalitional.Nucleolus} and \leanmod{GameTheoryLib.Coalitional.Kohlberg}, its use as a vector of
+weights in \leanmod{GameTheoryLib.Coalitional.WeightedMajority}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
 \leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
@@ -2112,4 +2113,73 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   \uses{thm:shapley-shubik-index, thm:shapley-axioms}
   Let $k$ of $r$ other members be necessary. A member without a veto is needed by exactly $\binom{r - 1}{k - 1}$ losing coalitions, and all of them have $5 + k - 1$ members. The power of the permanent members follows from efficiency and symmetry.
+\end{proof}
+
+\section{Weights in majority games}
+
+\begin{definition}[Weighted majority games]
+  \label{def:weighted-majority}
+  \lean{GameTheoryLib.CoalitionalGame.IsMinimalWinning, GameTheoryLib.CoalitionalGame.IsRepresentation, GameTheoryLib.CoalitionalGame.IsHomogeneous, GameTheoryLib.CoalitionalGame.quota, GameTheoryLib.CoalitionalGame.IsStrongVotingGame, GameTheoryLib.CoalitionalGame.majorityGame, GameTheoryLib.CoalitionalGame.isRepresentation_majorityGame, GameTheoryLib.CoalitionalGame.isStrongVotingGame_majorityGame}
+  \leanok
+  \uses{def:voting-game}
+  A voting game is \emph{strong} if exactly one of two complementary coalitions wins. A quota $q$ and weights $w \ge 0$ \emph{represent} the game if a coalition $S$ wins exactly for $w(S) \ge q$. The weights are \emph{homogeneous} if all
+  minimal winning coalitions have the same weight. Let $q(w)$ be the smallest weight of a minimal winning coalition~\cite[Definitions~21.40--21.49]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{lemma}[Quotas]
+  \label{lem:majority-quota}
+  \lean{GameTheoryLib.CoalitionalGame.quota_le, GameTheoryLib.CoalitionalGame.exists_sum_eq_quota, GameTheoryLib.CoalitionalGame.IsHomogeneous.sum_eq_quota, GameTheoryLib.CoalitionalGame.IsRepresentation.quota, GameTheoryLib.CoalitionalGame.IsStrongVotingGame.isRepresentation_quota_iff, GameTheoryLib.CoalitionalGame.IsRepresentation.exists_isHomogeneous}
+  \leanok
+  \uses{def:weighted-majority}
+  \begin{enumerate}
+    \item If $q$ and $w$ represent a game in which some coalition wins, then $q(w)$ and $w$ represent it too~\cite[Exercise~21.43]{MaschlerSolanZamir2020}.
+    \item Let $w(N) = 1$ and $w \ge 0$ in a strong voting game. Then $q(w)$ and $w$ represent the game if and only if $q(w) > \frac12$~\cite[Theorem~21.50]{MaschlerSolanZamir2020}.
+    \item If homogeneous weights represent a game, then they still do so if all null players get the weight $0$~\cite[Theorem~21.53]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For the second part, let $S$ be a minimal winning coalition with the weight $q(w)$. The others lose, so $1 - q(w) < q(w)$. Conversely, if $S$ loses, then the others win, and $w(S) \le 1 - q(w) < q(w)$. For the third part, a minimal winning coalition
+  contains no null player.
+\end{proof}
+
+\begin{theorem}[The nucleolus as weights]
+  \label{thm:nucleolus-weights}
+  \lean{GameTheoryLib.CoalitionalGame.IsStrongVotingGame.existsUnique_mem_nucleolus, GameTheoryLib.CoalitionalGame.IsStrongVotingGame.quota_le_quota_of_mem_nucleolus, GameTheoryLib.CoalitionalGame.IsStrongVotingGame.isRepresentation_of_mem_nucleolus, GameTheoryLib.CoalitionalGame.IsStrongVotingGame.mem_nucleolus_of_isHomogeneous, GameTheoryLib.CoalitionalGame.IsStrongVotingGame.isHomogeneous_of_mem_nucleolus}
+  \leanok
+  \uses{def:weighted-majority, def:nucleolus}
+  A strong voting game has exactly one nucleolus $x$.
+  \begin{enumerate}
+    \item It has the largest quota: $q(w) \le q(x)$ for all $w \ge 0$ with $w(N) = 1$~\cite[Theorem~21.51]{MaschlerSolanZamir2020}.
+    \item If any weights represent the game, then $q(x)$ and $x$ represent it~\cite[Theorem~21.52]{MaschlerSolanZamir2020}. This is due to~\cite{Peleg1968}.
+    \item If homogeneous weights represent the game, then $x$ is homogeneous. It is the only homogeneous representation with $x(N) = 1$ in which null players have the weight $0$~\cite[Theorem~21.54]{MaschlerSolanZamir2020}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:majority-quota, thm:nucleolus-unique, thm:nucleolus-least-core}
+  An imputation $w$ is in the $\varepsilon$-core for $\varepsilon = 1 - q(w)$, so the nucleolus is there too. If $w$ is not an imputation, then some player wins alone and gets $1$ in the nucleolus. This gives the first part, and the second part follows from
+  Lemma~\ref{lem:majority-quota}.
+
+  For the third part, let $y$ be homogeneous weights with $y(N) = 1$ and without weight for null players. Suppose that $x \ne y$. Go from $y$ through $x$ to the first point $z$ at which a player $j$ with $y_j > 0$ has $z_j = 0$. For each minimal winning coalition $S$,
+  $x(S) \ge q(x) \ge q(y) = y(S)$, so $z(S) \ge q(y) > \frac12$. Since $j$ is not a null player, there is a losing coalition $S \not\ni j$ for which $S \cup \{j\}$ wins. The coalition $N \setminus S$ wins too. So $1 < z(S \cup \{j\}) + z(N \setminus S) = 1 + z_j = 1$, a
+  contradiction.
+\end{proof}
+
+\begin{proposition}[Seats in a parliament]
+  \label{prop:parliament}
+  \lean{GameTheoryLib.Examples.Parliament.isStrongVotingGame_three, GameTheoryLib.Examples.Parliament.isStrongVotingGame_six, GameTheoryLib.Examples.Parliament.nucleolus_three, GameTheoryLib.Examples.Parliament.not_isHomogeneous_six, GameTheoryLib.Examples.Parliament.nucleolus_six}
+  \leanok
+  \uses{def:weighted-majority, def:nucleolus}
+  Three parties have $4$, $4$ and $1$ seats, and $5$ seats are a majority. The nucleolus is $(\frac13, \frac13, \frac13)$~\cite[Example~21.44]{MaschlerSolanZamir2020}. Now let six parties have $2, 2, 2, 1, 1, 1$ seats, and let $5$ seats be a majority. Then no homogeneous weights
+  represent the game~\cite[Exercise~21.41]{MaschlerSolanZamir2020}. The nucleolus is $\frac19 (2, 2, 2, 1, 1, 1)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nucleolus-weights, lem:majority-quota, thm:nucleolus-core}
+  In the first game, any two parties win, and equal weights are homogeneous. In the second game, homogeneous weights would be equal within both groups, say $a$ and $b$. Then $3a = 2a + b = a + 3b$, so all weights are $0$. The nucleolus is also equal within both groups, and its quota is at least $\frac59$. So
+  $2a + b \ge \frac59$, $a + 3b \ge \frac59$ and $3a + 3b = 1$. The only solution is $a = \frac29$ and $b = \frac19$.
 \end{proof}

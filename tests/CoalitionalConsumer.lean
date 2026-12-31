@@ -621,3 +621,38 @@ example (i : Fin 3) :
   norm_num
 
 end VotingGames
+
+section WeightedMajority
+
+open CoalitionalGame
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+-- If all players have one vote, then the nucleolus gives them the same weight.
+example {m : ℕ} (hN : Fintype.card N = 2 * m + 1) :
+    (majorityGame (m + 1) m.succ_pos fun _ : N => 1).nucleolus =
+      {fun _ => (1 / Fintype.card N : ℝ)} := by
+  have hG := isStrongVotingGame_majorityGame (N := N) (votes := fun _ => 1) m.succ_pos
+    (by simp only [Finset.sum_const, Finset.card_univ, smul_eq_mul, hN]; omega)
+  obtain ⟨x, hx, -⟩ := hG.existsUnique_mem_nucleolus
+  refine nucleolus_subsingleton.eq_singleton_of_mem ?_
+  have hx₁ : ∑ i, x i = 1 := hx.1.1.trans hG.worth_univ
+  suffices x = fun _ => 1 / (Fintype.card N : ℝ) from this ▸ hx
+  funext i
+  have h (j : N) : x j = x i := by
+    refine AreInterchangeable.eq_of_mem_nucleolus (fun S hj hi => ?_) hx
+    simp only [majorityGame, Finset.sum_insert hj, Finset.sum_insert hi]
+  simp only [h, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hx₁
+  rw [eq_div_iff (by simp [hN]; positivity), mul_comm]
+  exact hx₁
+
+-- Two vectors of homogeneous weights with sum one are equal, if null players have no weight.
+example {G : CoalitionalGame N ℝ} (hG : G.IsStrongVotingGame) {p q : ℝ} {x y : N → ℝ}
+    (hx : G.IsRepresentation p x) (hy : G.IsRepresentation q y) (hx' : G.IsHomogeneous x)
+    (hy' : G.IsHomogeneous y) (hn : ∀ i, G.IsNullPlayer i → x i = 0 ∧ y i = 0)
+    (hx₁ : ∑ i, x i = 1) (hy₁ : ∑ i, y i = 1) : x = y :=
+  nucleolus_subsingleton
+    (hG.mem_nucleolus_of_isHomogeneous hx hx' (fun i hi => (hn i hi).1) hx₁)
+    (hG.mem_nucleolus_of_isHomogeneous hy hy' (fun i hi => (hn i hi).2) hy₁)
+
+end WeightedMajority

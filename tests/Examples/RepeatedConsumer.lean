@@ -227,6 +227,22 @@ example (p : Convexity.StdSimplex ℝ (Fin 2)) (hp : p.weights 0 = 1 / 4) :
 
 end HiddenState
 
+section LatePunishment
+
+-- A long-run equilibrium need not be a uniform equilibrium, although some uniform equilibrium
+-- has the same payoffs.
+example : (∃ σ, LatePunishment.game.IsLongRunEquilibrium σ (fun _ => 0) ∧
+      ¬ LatePunishment.game.IsUniformEquilibrium σ fun _ => 0) ∧
+    ∃ σ, LatePunishment.game.IsUniformEquilibrium σ fun _ => 0 := by
+  let : Finite LatePunishment.game.Profile := inferInstanceAs (Finite (Bool → Bool))
+  exact ⟨⟨_, LatePunishment.isLongRunEquilibrium_late,
+      LatePunishment.not_isUniformEquilibrium_late _⟩,
+    (StrategicGame.exists_isUniformEquilibrium_iff
+      (StrategicGame.boundedPayoff_of_finite _) StrategicGame.isClosed_feasiblePayoffs).2
+      ⟨_, LatePunishment.isLongRunEquilibrium_late⟩⟩
+
+end LatePunishment
+
 section MinimaxVsNashReversion
 
 open MinimaxVsNashReversion

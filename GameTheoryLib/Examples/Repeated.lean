@@ -12,6 +12,7 @@ public import GameTheoryLib.Examples.Repeated.FictitiousPlayStep
 public import GameTheoryLib.Examples.Repeated.FictitiousPlayTransform
 public import GameTheoryLib.Examples.Repeated.FixedHorizon
 public import GameTheoryLib.Examples.Repeated.HiddenState
+public import GameTheoryLib.Examples.Repeated.LatePunishment
 public import GameTheoryLib.Examples.Repeated.LogisticHedge
 public import GameTheoryLib.Examples.Repeated.MinimaxVsNashReversion
 public import GameTheoryLib.Examples.Repeated.MixedMinimaxPunishment

@@ -1292,6 +1292,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.FixedHorizon.prisonersDilemma_play
 #print axioms GameTheoryLib.Examples.FixedHorizon.chicken_cooperation
 
+-- Phase 10G · Repeated games without a known end
+#print axioms GameTheoryLib.MathlibExtras.tendsto_discountedAverage
+#print axioms GameTheoryLib.StrategicGame.IsUniformEquilibrium.eventually_le
+#print axioms GameTheoryLib.StrategicGame.IsUniformEquilibrium.eventually_payoffAt_le
+#print axioms GameTheoryLib.StrategicGame.exists_isUniformEquilibrium
+#print axioms GameTheoryLib.StrategicGame.exists_isLongRunEquilibrium_iff
+#print axioms GameTheoryLib.Examples.LatePunishment.isLongRunEquilibrium_late
+#print axioms GameTheoryLib.Examples.LatePunishment.not_isUniformEquilibrium_late
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

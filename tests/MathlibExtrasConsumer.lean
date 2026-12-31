@@ -5,6 +5,17 @@ open GameTheoryLib.MathlibExtras
 
 -- Keep sections sorted alphabetically by topic.
 
+section AbelAverage
+
+-- The sequence `1, 0, 1, 0, ...` has the average `1 / 2`, for both kinds of averages.
+example (h : Filter.Tendsto (fun n : ℕ => (∑ t ∈ Finset.range n, if Even t then (1 : ℝ) else 0) / n)
+    Filter.atTop (nhds (1 / 2))) :
+    Filter.Tendsto (fun δ => discountedAverage δ fun t => if Even t then 1 else 0)
+      (nhdsWithin 1 (Set.Iio 1)) (nhds (1 / 2)) :=
+  tendsto_discountedAverage (M := 1) (fun t => by split_ifs <;> simp) h
+
+end AbelAverage
+
 section AbsorbingChain
 
 open Filter MeasureTheory

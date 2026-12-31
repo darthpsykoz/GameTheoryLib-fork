@@ -38,7 +38,7 @@ open StrategicGame
 variable {N : Type*} {S : StrategicGame N ℝ}
 
 /-- For each feasible payoff vector, there is a path of play whose total payoffs follow it. -/
-private theorem exists_path [Fintype N] {v : N → ℝ} (hv : v ∈ S.feasiblePayoffs) :
+theorem exists_path [Fintype N] {v : N → ℝ} (hv : v ∈ S.feasiblePayoffs) :
     ∃ y : ℕ → S.Profile, ∀ i (M : ℝ), (∀ a, |S.payoff a i| ≤ M) → ∀ n : ℕ,
       |∑ t ∈ Finset.range n, S.payoff (y t) i - n * v i| ≤ ((Fintype.card N : ℝ) + 1) ^ 2 * M := by
   obtain ⟨ι, _, z, w, hz, hind, hw, hw₁, rfl⟩ := eq_pos_convex_span_of_mem_convexHull hv
@@ -103,8 +103,8 @@ private theorem exists_equilibrium_of_rewards [Fintype N] [Nonempty N] {M D g : 
   have hhead (i : N) {t : ℕ} (ht : t ≤ C) :
       ∑ s ∈ Finset.range t, S.payoff (x s) i = ∑ s ∈ Finset.range t, S.payoff (y s) i :=
     Finset.sum_congr rfl fun s hs => by rw [hx₁ ((Finset.mem_range.1 hs).trans_le ht)]
-  refine ⟨plan x C p (C + L), isNashEquilibrium_plan (Nat.le_add_right C L) (w := d)
-    (fun t ht _ => ?_) hp fun i t ht b => ?_, fun i => ?_⟩
+  refine ⟨plan x C (fun j _ => p j) (C + L), isNashEquilibrium_plan (Nat.le_add_right C L) (w := d)
+    (fun t ht _ => ?_) (fun i _ => hp i) fun i t ht b => ?_, fun i => ?_⟩
   · obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le ht
     rw [hx₂]
     exact hβ _

@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.MathlibExtras.AbelAverage
 public import GameTheoryLib.MathlibExtras.AbsorbingChain
 public import GameTheoryLib.MathlibExtras.AverageTracking
 public import GameTheoryLib.MathlibExtras.Berge

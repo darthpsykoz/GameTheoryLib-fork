@@ -161,6 +161,7 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
 - **[Repeated](GameTheoryLib/Repeated.lean)** (including
   [Discounted](GameTheoryLib/Repeated/Discounted.lean),
   [Finite](GameTheoryLib/Repeated/Finite.lean),
+  [LongRun](GameTheoryLib/Repeated/LongRun.lean),
   [PublicMonitoring](GameTheoryLib/Repeated/PublicMonitoring.lean),
   [PrivateMonitoring](GameTheoryLib/Repeated/PrivateMonitoring.lean),
   [Stochastic](GameTheoryLib/Repeated/Stochastic.lean),
@@ -171,7 +172,7 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   [Learning](GameTheoryLib/Repeated/Learning.lean)):
   discounted repeated games (one-shot deviations, Nash reversion, optimal
   penal codes and folk theorems for pure and mixed minmax without public
-  randomization), the folk theorem for a fixed number of rounds, perfect public equilibria under noisy monitoring,
+  randomization), folk theorems for a fixed and for an unknown number of rounds, perfect public equilibria under noisy monitoring,
   self-generation, Blackwell comparison with public correlation, half-space
   bounds, Hausdorff limits and the public monitoring folk theorem,
   belief-free equilibria under private monitoring, two-player strong

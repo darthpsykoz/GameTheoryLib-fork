@@ -278,4 +278,9 @@ example (μ : Convexity.StdSimplex ℝ Bool) (h : 1 / 2 < μ.weights true) :
   rw [typePayoff_separating.2, typePayoff_pooling]
   linarith
 
+-- If two buyers make offers and more than half of the cars are good, then there is no equilibrium.
+example (μ : Convexity.StdSimplex ℝ Bool) (hμ : ∀ t, 0 < μ.weights t) (h : 1 / 2 < μ.weights true) :
+    ¬ ∃ (m : Fin 2 → Finset (NNReal × ℝ)) (χ : _), IsScreeningEquilibrium μ quality cost m χ :=
+  fun he => h.not_ge ((exists_isScreeningEquilibrium_iff_le hμ).1 he)
+
 end Warranty

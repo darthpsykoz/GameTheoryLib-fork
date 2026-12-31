@@ -18,6 +18,7 @@ public import GameTheoryLib.Examples.Information.TwoSources
 public import GameTheoryLib.Examples.Information.UniformAuction
 public import GameTheoryLib.Examples.Information.UnsharedNews
 public import GameTheoryLib.Examples.Information.Warranty
+public import GameTheoryLib.Examples.Information.WarrantyOffers
 
 /-!
 # Information and team examples

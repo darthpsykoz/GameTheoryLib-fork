@@ -3,6 +3,7 @@ module
 public import GameTheoryLib.Information.Communication.CheapTalk
 public import GameTheoryLib.Information.Communication.MarketSignalling
 public import GameTheoryLib.Information.Communication.Persuasion
+public import GameTheoryLib.Information.Communication.Screening
 public import GameTheoryLib.Information.Communication.Signalling
 
 /-!

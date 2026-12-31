@@ -19,6 +19,8 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Signals that have a cost (Phase~5U).}
         \leanmod{GameTheoryLib.Information.Communication.Signalling} and
         \leanmod{GameTheoryLib.Information.Communication.MarketSignalling} treat signals that show the type of the sender.
+  \item \textbf{Buyers who offer contracts (Phase~5V).}
+        \leanmod{GameTheoryLib.Information.Communication.Screening} treats the same market if the buyers move first.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
@@ -1547,4 +1549,56 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   \leanok
   \uses{thm:signalling-market}
   The payoffs follow from the definitions. The equilibrium without signals is not the separating one, so it fails the criterion by Theorem~\ref{thm:signalling-market}.
+\end{proof}
+
+\begin{definition}[Buyers who offer contracts]
+  \label{def:screening}
+  \lean{GameTheoryLib.SignallingGame.sellerValue, GameTheoryLib.SignallingGame.buyerGain, GameTheoryLib.SignallingGame.IsOffered, GameTheoryLib.SignallingGame.IsBestContract, GameTheoryLib.SignallingGame.buyerProfit, GameTheoryLib.SignallingGame.IsScreeningEquilibrium}
+  \leanok
+  Several buyers each offer a finite set of contracts $(s, w)$ with a signal $s \ge 0$ and a price $w$. The seller knows the quality $\theta_L$ or $\theta_H$ and chooses one contract or none. The payoff of the seller is $w - c(s)$ with the costs $c_L$ or $c_H$, and it is $0$ without a contract. The buyer of the chosen contract gets the quality minus $w$. An \emph{equilibrium} consists of offers and of a rule for the seller that gives a best choice for all possible offers, such that no buyer has more expected profit with other offers~\cite[\S6]{KrepsSobel1994}.
+\end{definition}
+
+\begin{theorem}[Only one outcome with offers]
+  \label{thm:screening-outcome}
+  \lean{GameTheoryLib.SignallingGame.IsScreeningEquilibrium.buyerProfit_eq_zero, GameTheoryLib.SignallingGame.IsScreeningEquilibrium.exists_choice_eq}
+  \leanok
+  \uses{def:screening, def:signalling-market}
+  Let there be at least two buyers. Let both qualities have a positive probability, let the costs be as in Definition~\ref{def:signalling-market}, and let $c_L(0) < \theta_L$ and $c_H(0) < \theta_L$. In each equilibrium, no buyer has a profit, the low quality chooses the contract $(0, \theta_L)$, and the high quality chooses $(s_1, \theta_H)$~\cite[\S6]{KrepsSobel1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let the total profit be positive. Some buyer has less than the total profit. This buyer can offer the chosen contracts of both qualities with slightly higher prices, and the signal of the high quality a little higher. Then both qualities come to this buyer, who has almost the total profit. This is a contradiction.
+
+  Each quality gets at least $\theta_L - c(0)$. Otherwise a buyer could offer the signal $0$ with a price a little below $\theta_L$, and would have a profit from each quality. So both qualities choose a contract. Let $(s_H, w_H)$ be the one of the high quality. If $w_H < \theta_H$, then a buyer who does not have the low quality could offer a slightly higher signal and price that only the high quality likes better. So $w_H \ge \theta_H$. The low quality has the price $w_L \ge \theta_L$, and there is no profit, so $w_H = \theta_H$ and $w_L = \theta_L$. Then the low quality uses the signal $0$. It does not imitate, so $s_H \ge s_1$. If $s_H > s_1$, then a buyer could offer a signal between them with a price a little below $\theta_H$.
+\end{proof}
+
+\begin{theorem}[When an equilibrium with offers exists]
+  \label{thm:screening-existence}
+  \lean{GameTheoryLib.SignallingGame.exists_isScreeningEquilibrium_iff, GameTheoryLib.SignallingGame.not_exists_isScreeningEquilibrium}
+  \leanok
+  \uses{def:screening, def:signalling-market}
+  Let the assumptions of Theorem~\ref{thm:screening-outcome} hold, and let $p$ be the probability of the low quality. An equilibrium exists if and only if $p c_L(s) - c_H(s) \le p c_L(s_1) - c_H(s_1)$ for all $s \le s_1$. So if $p (\theta_H - \theta_L) < c_H(s_1) - c_H(0)$, then there is no equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:screening-outcome}
+  Let the condition fail for $s$. A buyer can offer $(0, \theta_L + x)$ and $(s, w)$ with $w - c_L(s)$ a little below $\theta_L + x - c_L(0)$. Without the small differences, the profit is zero for $x = (1 - p)(c_L(s_1) - c_L(s))$, and the high quality gets $\theta_L + x + c_L(s) - c_L(0) - c_H(s)$. This is more than $\theta_H - c_H(s_1)$ exactly if the condition fails. So a slightly smaller $x$ gives a profit.
+
+  Conversely, let all buyers offer $(0, \theta_L)$ and $(s_1, \theta_H)$, and let the seller keep these contracts if nothing is strictly better. Let a buyer make other offers. If the low quality gets $x$ more than before, then the buyer loses at least $x$ with it. If the high quality takes a contract $(s, w)$ with $s \ge s_1$, then $w \ge \theta_H$, and there is no profit. If $s \le s_1$, then the low quality gets at least $w - c_L(s)$, and the condition shows that the loss is at least as large as the profit. The last part is the condition for $s = 0$.
+\end{proof}
+
+\begin{proposition}[Offers for a used car]
+  \label{prop:warranty-offers}
+  \lean{GameTheoryLib.Examples.Warranty.cost_zero_lt, GameTheoryLib.Examples.Warranty.exists_isScreeningEquilibrium_iff_le}
+  \leanok
+  \uses{def:screening, prop:warranty}
+  Let the qualities be $1$ and $2$, and let the costs be $s$ and $s / 2$, as in Proposition~\ref{prop:warranty}. For a share $0 < x < 1$ of the high quality, an equilibrium with offers exists if and only if $x \le \frac12$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:screening-existence}
+  The condition of Theorem~\ref{thm:screening-existence} is $(\frac12 - x)(1 - s) \ge 0$ for all $s \le 1$.
 \end{proof}

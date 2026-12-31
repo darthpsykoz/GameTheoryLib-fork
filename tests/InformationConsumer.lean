@@ -395,3 +395,21 @@ example {win : (N → ℝ) → N → ℝ} (hwin : IsHighestBidRule win) {μ : Me
   exact ⟨r, isEquilibrium_secondPriceFee hwin h hr0 fun j => rivalLaw_const_eq μ i j ▸ hr⟩
 
 end Auctions
+
+section Screening
+
+open SignallingGame
+open scoped NNReal
+
+-- In each equilibrium with offers, a good of low quality gives the seller the same payoff.
+example {N : Type*} [Finite N] [DecidableEq N] [Nontrivial N] {θ : Bool → ℝ} {c : Bool → ℝ≥0 → ℝ}
+    {μ : Convexity.StdSimplex ℝ Bool} {s₁ : ℝ≥0} {m : N → Finset (ℝ≥0 × ℝ)}
+    {χ : (N → Finset (ℝ≥0 × ℝ)) → Bool → Option (N × ℝ≥0 × ℝ)}
+    (h : IsScreeningEquilibrium μ θ c m χ) (hM : IsRegularMarket θ c s₁)
+    (hμ : ∀ t, 0 < μ.weights t) (hpart : ∀ t, c t 0 < θ false) :
+    sellerValue c false (χ m false) = θ false - c false 0 := by
+  obtain ⟨i, j, h1, -⟩ := h.exists_choice_eq hM hμ hpart
+  rw [h1]
+  rfl
+
+end Screening

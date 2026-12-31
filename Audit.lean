@@ -701,6 +701,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.Warranty.typePayoff_pooling
 #print axioms GameTheoryLib.Examples.Warranty.failsIntuitiveCriterion_pooling
 
+-- Phase 5V · Buyers who offer contracts
+#print axioms GameTheoryLib.SignallingGame.IsScreeningEquilibrium.buyerProfit_eq_zero
+#print axioms GameTheoryLib.SignallingGame.IsScreeningEquilibrium.exists_choice_eq
+#print axioms GameTheoryLib.SignallingGame.exists_isScreeningEquilibrium_iff
+#print axioms GameTheoryLib.SignallingGame.not_exists_isScreeningEquilibrium
+#print axioms GameTheoryLib.Examples.Warranty.exists_isScreeningEquilibrium_iff_le
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

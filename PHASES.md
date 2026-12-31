@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2W | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5U | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5V | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1955,6 +1955,22 @@ A sender knows the own type and sends a signal. The cost of the signal depends o
 good cars. If more than half of the cars are good, then both types would like it better if there were no warranties.
 
 **Plan and reading.** [Implementation plan](plans/5U.md) · [Consumer tests](tests/InformationConsumer.lean) · `[KrSo94]` §§2–5.
+
+### 5V Buyers who offer contracts
+
+The market is that of 5U, but the buyers move first. Several buyers offer contracts, each with a signal and a price. Then the seller, who knows the
+quality, chooses one of them or none.
+
+- [x] **Only one outcome.** In each [equilibrium](GameTheoryLib/Information/Communication/Screening.lean) in pure strategies, no buyer has a profit
+  (`IsScreeningEquilibrium.buyerProfit_eq_zero`). The outcome is the one of 5U: the low quality uses no signal, and the high quality uses the smallest
+  signal that is not worth imitating (`IsScreeningEquilibrium.exists_choice_eq`).
+- [x] **Existence.** An equilibrium does not always exist. There is an exact condition on the costs and the share of the low quality
+  (`exists_isScreeningEquilibrium_iff`). If the low quality is rare, then there is no equilibrium (`not_exists_isScreeningEquilibrium`).
+
+**Example.** Buyers offer contracts with a [warranty](GameTheoryLib/Examples/Information/WarrantyOffers.lean) for used cars. An equilibrium exists if
+and only if at most half of the cars are good.
+
+**Plan and reading.** [Implementation plan](plans/5V.md) · [Consumer tests](tests/InformationConsumer.lean) · `[KrSo94]` §6.
 
 ## 6 Extensive-form games
 

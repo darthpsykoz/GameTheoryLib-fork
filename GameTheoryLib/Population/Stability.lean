@@ -536,7 +536,10 @@ theorem isEvolutionarilyStable_matching_iff [Finite A] :
     (eventually_nhdsWithin_of_forall fun y hy => h y hy)
 
 /-- In random matching, let `x` resist all mutants. Then there is no other Nash equilibrium
-whose actions are all best replies to `x`. -/
+whose actions are all best replies to `x`.
+
+Reference: Hammerstein & Selten, *Game Theory and Evolutionary Biology* (1994), Result 2, for two
+states that resist all mutants. -/
 theorem ResistsMutants.eq_of_isNashEquilibrium (h : (matching u).ResistsMutants x)
     (hy : (matching u).IsNashEquilibrium y)
     (hyx : ∀ a ∈ y.weights.support, (matching u).payoff x a = (matching u).groupPayoff x x) :

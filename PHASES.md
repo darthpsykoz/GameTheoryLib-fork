@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AC | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AD | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1072,6 +1072,21 @@ Several users share some channels. A user is successful if nobody else chooses t
   (`ChannelChoice.exists_isNashEquilibrium_payoff_iff`).
 
 **Plan & Read.** [Implementation plan](plans/2AC.md). `[LT11]` §9.3.
+
+### 2AD A price for power
+
+This continues the power control of 2K. Without a price, all users of a channel use too much power. Now each user [pays for each unit of
+power](GameTheoryLib/Examples/NormalForm/PowerPricing.lean). The success rate is concave for all possible ratios.
+
+- [x] **Existence.** The game is supermodular, so it has an equilibrium for all prices (`PowerControl.isSupermodular_pricedGame`,
+  `PowerControl.exists_isNashEquilibrium_priced`).
+- [x] **Uniqueness.** With positive prices, there is exactly one equilibrium (`PowerControl.existsUnique_isNashEquilibrium_priced`). The source does not
+  prove this. If prices go up, then no user uses more power (`PowerControl.IsNashEquilibrium.le_of_price_le`).
+- [x] **The right prices.** Take the powers that are best for all users if they have the same received power. With an explicit price for each user,
+  these powers are the only equilibrium (`PowerControl.isNashEquilibrium_cooperationPrice_iff`). Then each user has a higher payoff than without prices,
+  if we do not count the payments (`PowerControl.efficiency_lt_of_isTarget`).
+
+**Plan & Read.** [Implementation plan](plans/2AD.md). `[LT11]` §7.4.
 
 ---
 

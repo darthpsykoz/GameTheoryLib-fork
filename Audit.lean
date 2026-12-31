@@ -95,7 +95,7 @@ run_cmd do
 #print axioms GameTheoryLib.nonempty_iInter_of_convex_iUnion
 #print axioms GameTheoryLib.existsUnique_infDist_eq
 
--- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA–2AC)
+-- Phase 2 · Static non-zero-sum games (2A–2Z, 2AA–2AD)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -1352,6 +1352,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ChannelChoice.expectedPayoff_uniform
 #print axioms GameTheoryLib.Examples.ChannelChoice.isNashEquilibrium_two_iff
 #print axioms GameTheoryLib.Examples.ChannelChoice.exists_isNashEquilibrium_payoff_iff
+
+-- A price for power (2AD)
+#print axioms GameTheoryLib.Examples.PowerControl.isSupermodular_pricedGame
+#print axioms GameTheoryLib.Examples.PowerControl.IsNashEquilibrium.le_of_price_le
+#print axioms GameTheoryLib.Examples.PowerControl.existsUnique_isNashEquilibrium_priced
+#print axioms GameTheoryLib.Examples.PowerControl.isNashEquilibrium_cooperationPrice_iff
+#print axioms GameTheoryLib.Examples.PowerControl.efficiency_lt_of_isTarget
 
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares

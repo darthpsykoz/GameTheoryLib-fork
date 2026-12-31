@@ -1,4 +1,5 @@
 import GameTheoryLib.NormalForm
+import GameTheoryLib.Examples.ExtensiveForm.PowerHierarchyOutage
 import GameTheoryLib.Examples.NormalForm
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -731,6 +732,43 @@ example {h : Fin 2 → ℝ≥0} (hh : ∀ i, 0 < h i) {c : ℝ≥0} (hc : 0 < c)
     (∃ p, (game h 1 (fun _ => 1) fun x => Real.exp (-(c / x))).IsNashEquilibrium p) ↔ c < 1 := by
   rw [exists_isNashEquilibrium_iff hh one_pos (fun _ => one_pos) (isPeak_exp (by exact_mod_cast hc))]
   norm_num
+
+-- Two users have noise, gains and rates equal to one, and powers between `1 / 6` and `1 / 3`. For
+-- the price `4 * exp (-5 / 4)`, the only equilibrium is the power `1 / 4` for both users. Without
+-- a price, both would use `1 / 3`.
+example {p : Fin 2 → Icc (1 / 6 : ℝ≥0) (1 / 3)} :
+    (pricedGame (fun _ : Fin 2 => 1) 1 (fun _ => 1) (fun x => Real.exp (-(1 / 4 / x)))
+      (fun _ => 4 * Real.exp (-(5 / 4))) (fun _ => 1 / 6) fun _ => 1 / 3).IsNashEquilibrium p ↔
+      ∀ i, (p i : ℝ≥0) = 1 / 4 := by
+  have hγ : IsTarget (fun x => Real.exp (-(1 / 4 / x))) ((Fintype.card (Fin 2) : ℝ) - 1)
+      (1 / 5) := by
+    have h := isTarget_exp (b := 1) (c := 1 / 4) (by norm_num) zero_le_one
+    norm_num at h ⊢
+    exact h
+  have hp (i : Fin 2) : equalPowers (fun _ : Fin 2 => 1) 1 (1 / 5) i = 1 / 4 := by
+    refine NNReal.coe_injective ?_
+    have h := mul_equalPowers (N := Fin 2) (h := fun _ => 1) (s := 1) (fun _ => one_pos)
+      (by norm_num : (0 : ℝ) ≤ 1 / 5) (by norm_num) i
+    norm_num at h ⊢
+    exact h
+  have h := isNashEquilibrium_cooperationPrice_iff (h := fun _ : Fin 2 => 1) (s := 1)
+    (R := fun _ => 1) (L := fun _ => 1 / 6) (P := fun _ => 1 / 3) (p := p) (fun _ => one_pos)
+    one_pos (fun _ => one_pos) (isConcaveAbove_exp (c := 1 / 4) (by norm_num))
+    (fun i => by
+      have hI : interference (fun _ : Fin 2 => 1) 1 (fun _ => (1 / 3 : ℝ≥0)) i = 4 / 3 := by
+        refine NNReal.coe_injective ?_
+        fin_cases i <;> simp [interference] <;> norm_num
+      rw [hI]
+      norm_num) hγ (by norm_num) fun i => by
+        rw [hp]
+        exact ⟨NNReal.coe_le_coe.1 (by norm_num), NNReal.coe_le_coe.1 (by norm_num)⟩
+  have hprice : cooperationPrice (fun _ : Fin 2 => 1) 1 (fun _ => 1)
+      (fun x => Real.exp (-(1 / 4 / x))) (1 / 5) = fun _ => 4 * Real.exp (-(5 / 4)) := by
+    funext i
+    norm_num [cooperationPrice]
+    ring
+  rw [hprice] at h
+  simpa only [hp] using h
 
 end PowerControl
 

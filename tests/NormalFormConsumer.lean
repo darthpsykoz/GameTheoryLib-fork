@@ -744,6 +744,25 @@ example : ∃ P : G.Profile → Convexity.StdSimplex ℝ G.Profile, IsRandomWalk
 
 end WeaklyAcyclic
 
+section Implementation
+
+variable {N A Θ : Type*} [Fintype N] [DecidableEq N] {v : Θ → N → A → ℝ} {F : Θ → Set A}
+
+-- If the payoffs are the same in two states, then rules can only lead to the same outcomes.
+example {M : Mechanism N A} (h : M.Implements v F) {θ θ' : Θ} (hv : v θ = v θ') : F θ = F θ' :=
+  Set.Subset.antisymm (fun a ha => h.isMaskinMonotonic θ θ' a ha fun _ _ hb => hv ▸ hb)
+    fun a ha => h.isMaskinMonotonic θ' θ a ha fun _ _ hb => hv ▸ hb
+
+-- Under Maskin's rules, no equilibrium has an outcome that can be improved for everybody.
+example [Nonempty N] (h3 : 3 ≤ Fintype.card N) (θ : Θ)
+    {m : ((maskinMechanism v (weaklyEfficient v)).game (v θ)).Profile}
+    (hm : ((maskinMechanism v (weaklyEfficient v)).game (v θ)).IsNashEquilibrium m) (b : A) :
+    ∃ i, v θ i b ≤ v θ i ((maskinMechanism v (weaklyEfficient v)).outcome m) := by
+  by_contra! hb
+  exact (implements_weaklyEfficient v h3 θ _).2 ⟨m, hm, rfl⟩ ⟨b, hb⟩
+
+end Implementation
+
 section EquilibriumManifold
 
 open Convexity Filter StrategicGame Topology

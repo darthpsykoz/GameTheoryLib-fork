@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Q | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2R | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -781,6 +781,21 @@ every profile is an equilibrium. For each $t > 0$, only two of them are left.
 fear this harm, it is a perfect equilibrium that both refuse. In the only proper equilibrium, both agree.
 
 **Plan & Read.** [Implementation plan](plans/2Q.md). `[BO99]` §3.5.5 (historical: `[Mye78]`).
+
+### 2R Rules that lead to a goal
+
+- [x] **Only monotonic goals.** A planner writes the [rules of a game](GameTheoryLib/NormalForm/Implementation.lean) but does not know the
+  payoffs. Suppose that the equilibria always give exactly the good outcomes. Then a good outcome stays good if no player starts to like another
+  outcome better (`Mechanism.Implements.isMaskinMonotonic`).
+- [x] **Maskin's theorem.** With three or more players, such rules exist for every monotonic goal without a veto
+  (`IsMaskinMonotonic.implements_maskinMechanism`, `exists_implements_iff_isMaskinMonotonic`).
+- [x] **Efficiency.** With three or more players, there are rules whose equilibria give exactly the outcomes that cannot be improved for all
+  players (`implements_weaklyEfficient`).
+
+**Example.** King Solomon wants to give a child to its [true mother](GameTheoryLib/Examples/NormalForm/TwoMothers.lean). This goal is not
+monotonic, so no rules lead to it in every equilibrium.
+
+**Plan & Read.** [Implementation plan](plans/2R.md). `[Palf02]` §2.1 (historical: `[Mas99]`).
 
 ---
 

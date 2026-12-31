@@ -674,6 +674,17 @@ example : ∃ μ, TwoMistakes.game.mixedExtension.IsNashEquilibrium μ ∧
 
 end TwoMistakes
 
+section TwoMothers
+
+open TwoMothers
+
+-- Both women can lie in an equilibrium, and then the wrong woman receives the child.
+example : ∃ m, (nameTheMother.game (value 0)).IsNashEquilibrium m ∧
+    nameTheMother.outcome m ∉ goal 0 :=
+  ⟨_, isNashEquilibrium_const 0 1, by simp [goal, nameTheMother]⟩
+
+end TwoMothers
+
 section TwoRouteAndMinimax
 
 example : TwoRoute.network.rosenthalPotential (fun i => i) -

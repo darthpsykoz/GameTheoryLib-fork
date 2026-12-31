@@ -74,6 +74,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.EquilibriumManifold}.
   \item \textbf{Proper equilibria:}
         \leanmod{GameTheoryLib.NormalForm.Proper}.
+  \item \textbf{Rules that lead to a goal:}
+        \leanmod{GameTheoryLib.NormalForm.Implementation}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -3080,4 +3082,93 @@ $u \in \mathbb{R}^{A \times N}$, where $A = \prod_i A_i$.
   \uses{thm:proper-equilibrium, thm:perfect-equilibrium}
   If the other player uses $L$ and $R$ with the same small probability, then $M$ is a best reply. In an $\varepsilon$-proper profile, $R$ is worse than $M$, so it has at most $\varepsilon$ times the probability of $M$. Then $R$ is also worse than $L$ for $\varepsilon < \frac13$, so it has at most $\varepsilon$ times the
   probability of $L$. So $L$ is better than $M$, and the probabilities of $M$ and $R$ are at most $\varepsilon$.
+\end{proof}
+
+\section{Rules that lead to a goal}
+
+A planner wants a good outcome in a set $A$. Which outcomes are good depends on a state $\theta \in \Theta$, which the players know and the planner does not. In state $\theta$, player $i$ values the outcome $a$ at $v_i(\theta, a)$. A \emph{goal} $F$ assigns to each state the set $F(\theta) \subseteq A$ of good
+outcomes.
+
+\begin{definition}[Implementation]
+  \label{def:implementation}
+  \lean{GameTheoryLib.Mechanism, GameTheoryLib.Mechanism.game, GameTheoryLib.Mechanism.Implements}
+  \leanok
+  \uses{def:strategic-game, def:nash-eq}
+  A \emph{mechanism} consists of a set $M_i$ of messages for each player and a function $g : \prod_i M_i \to A$. In state $\theta$, the players play the game with the payoffs $v_i(\theta, g(m))$. The mechanism \emph{implements} $F$ if, for each $\theta$, the outcomes of the pure Nash equilibria are exactly the
+  elements of $F(\theta)$~\cite[\S2.1]{Palfrey2002}.
+\end{definition}
+
+\begin{definition}[Monotonic goals and vetoes]
+  \label{def:maskin-monotonic}
+  \lean{GameTheoryLib.IsMaskinMonotonic, GameTheoryLib.HasNoVetoPower}
+  \leanok
+  A goal $F$ is \emph{monotonic} if $a \in F(\theta)$ implies $a \in F(\theta')$ whenever, for all $i$ and $b$, $v_i(\theta, b) \le v_i(\theta, a)$ implies $v_i(\theta', b) \le v_i(\theta', a)$. It has \emph{no veto} if $a \in F(\theta)$ whenever $a$ is best in state $\theta$ for all players but
+  one~\cite[Definitions~6 and~8]{Palfrey2002}.
+\end{definition}
+
+\begin{theorem}[Only monotonic goals]
+  \label{thm:maskin-necessary}
+  \lean{GameTheoryLib.Mechanism.Implements.isMaskinMonotonic}
+  \leanok
+  \uses{def:implementation, def:maskin-monotonic}
+  If a mechanism implements $F$, then $F$ is monotonic~\cite[Theorem~7]{Palfrey2002}. This is due to~\cite{Maskin1999}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $m$ be an equilibrium in state $\theta$ with the outcome $a$. No player can reach an outcome that is better than $a$ in state $\theta$. By assumption, these outcomes are also not better in state $\theta'$. So $m$ is an equilibrium in state $\theta'$.
+\end{proof}
+
+\begin{theorem}[Maskin's theorem]
+  \label{thm:maskin}
+  \lean{GameTheoryLib.IsMaskinMonotonic.implements_maskinMechanism, GameTheoryLib.exists_implements_iff_isMaskinMonotonic}
+  \leanok
+  \uses{def:implementation, def:maskin-monotonic}
+  Let there be three or more players, and let $F$ have no veto. Then some mechanism implements $F$ if and only if $F$ is monotonic~\cite[Theorem~9]{Palfrey2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:maskin-necessary}
+  Each player sends a state, an outcome and a number. The others agree against $j$ if they all send the same $(\theta', a, 0)$ with $a \in F(\theta')$. Then the outcome is the wish $b$ of $j$ if $v_j(\theta', b) \le v_j(\theta', a)$, and $a$ otherwise. If there is no such agreement, then a player with the highest number
+  chooses.
+
+  Let $a \in F(\theta)$. If all players send $(\theta, a, 0)$, then nobody can reach a better outcome.
+
+  Let $m$ be an equilibrium in state $\theta$ with the outcome $a$. If the others do not agree against $i$, then $i$ can reach every outcome with a high number, so $a$ is best for $i$. There are three players or more, so the others agree against everybody, or against at most one player. In the first case, all send
+  $(\theta', a, 0)$. Player $i$ can reach every $b$ with $v_i(\theta', b) \le v_i(\theta', a)$, so $a \in F(\theta)$ because $F$ is monotonic. In the second case, $a$ is best for all players but one, and $F$ has no veto.
+\end{proof}
+
+\begin{theorem}[Efficiency]
+  \label{thm:implement-efficiency}
+  \lean{GameTheoryLib.isMaskinMonotonic_weaklyEfficient, GameTheoryLib.implements_weaklyEfficient, GameTheoryLib.hasNoVetoPower_of_forall_exists_lt}
+  \leanok
+  \uses{def:implementation, def:maskin-monotonic}
+  Let there be three or more players.
+  \begin{enumerate}
+    \item Some mechanism implements the set of all outcomes $a$ for which no outcome is better than $a$ for all players.
+    \item If no outcome is ever best for two players, then every goal has no veto.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:maskin}
+  If $b$ is better than $a$ for all players in state $\theta'$, and nobody started to like $b$ better, then $b$ was already better for all in state $\theta$. So the goal is monotonic. If $a$ is best for one player, then no outcome is better for all, so there is no veto. For the second part, all players but one are at least two
+  players.
+\end{proof}
+
+\begin{proposition}[King Solomon]
+  \label{prop:two-mothers}
+  \lean{GameTheoryLib.Examples.TwoMothers.not_isMaskinMonotonic, GameTheoryLib.Examples.TwoMothers.not_implements, GameTheoryLib.Examples.TwoMothers.isNashEquilibrium_const}
+  \leanok
+  \uses{def:implementation, def:maskin-monotonic}
+  Two women want a child. The true mother would rather give the child away than have it divided, and the other woman would not. The goal to give the child to the true mother is not monotonic, so no mechanism implements it~\cite[\S2.1.3]{Palfrey2002}. If both women have to name the mother, and all are killed if their answers
+  differ, then the truth is an equilibrium, but the same lie of both women is also one.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:maskin-necessary}
+  Let the other woman be the mother instead. Then no woman starts to like a decision better than to give the child to the first one. So this decision would have to stay good.
 \end{proof}

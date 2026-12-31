@@ -3,7 +3,7 @@
 Follow `[Lin94]`, Example 4.6 (pages 1382–1383) and Example 4.7 (page 1384).
 
 1. **The baton game.** In [BatonGame.lean](../GameTheoryLib/Coalitional/BatonGame.lean), the state of the game is the list of the earlier holders, the holder and the set of all others. The plan of the group sees all of it. The source says that the best plan is to pass the baton out of the group. We prove it.
-2. **The recursion.** Use the recursion of the source. In the text of our copy, one of the initial conditions is $f(s,s+1)=0$. This cannot be right: for $s=0$, the last player is a member of the group. We use $f(0,t)=1$ for $t\ge1$.
+2. **The recursion.** Use the recursion of the source. On page 1383, one of the initial conditions is $f(s,s+1)=0$, see the [errata](HGT-errata.md#the-start-of-the-baton-game). This cannot be right: for $s=0$, the last player is a member of the group. We use $f(0,t)=1$ for $t\ge1$.
 3. **The upper bound.** Compare $f$ with $t/(\varepsilon(s+1)^{1-\varepsilon})$ by induction. Then choose $\varepsilon=1/\log(s+1)$.
 4. **The equality game.** In [EqualityGame.lean](../GameTheoryLib/Coalitional/EqualityGame.lean), a number is a pair. This replaces the remainder modulo $\sqrt n$. Count the numbers for which a cheating player succeeds.
 5. **The lower bound for two players.** The product inequality of [8AG](8AG.md) gives it directly.

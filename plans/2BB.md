@@ -11,4 +11,4 @@ Follow `[LT11]`, §2.2.6. The source gives no proof. The paper of Reny (`[Ren99]
 
 **Differences from the source.** Theorem 66 asks that the game itself is better-reply secure. This is not enough, see the [errata](LT11-errata.md#mixed-equilibria-and-better-replies). We ask this for the game with mixed strategies. We also ask that the payoffs are measurable and bounded. The actions do not need to be convex. The condition with safe replies and the result on random places are not in the sources that we used.
 
-Not covered: the equilibrium for three sellers in a closed form.
+For the equilibrium of three sellers in a closed form, see [2BC](2BC.md).

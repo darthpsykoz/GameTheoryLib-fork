@@ -11,7 +11,7 @@ Follow `[GT92]`, §4.1 (pages 299–300). This continues [2Z](2Z.md) (two seller
    sellers and for all numbers from four on. For two, four and five sellers, this is the only equilibrium, up to the order of the sellers.
 6. The numbers in [SixStations.lean](../GameTheoryLib/Examples/NormalForm/SixStations.lean) are our own.
 
-**A finding about the source.** For at least six sellers, the source says that the equilibria are characterized by four conditions: (i) at most two
+**A finding about the source** (see the [errata](HGT-errata.md#six-and-more-sellers))**.** For at least six sellers, the source says that the equilibria are characterized by four conditions: (i) at most two
 sellers have the same place, (ii) the sellers at the borders are in pairs, (iii) sellers in pairs have equal sales, and (iv) sellers who are alone
 have at least these sales, and at most two times these sales. The conditions are necessary (`IsBalanced.card_le_two`,
 `IsBalanced.share_le_two_mul`), but not enough. The places `1/4, 1/4, 1/3, 2/3, 3/4, 3/4` satisfy all four conditions with the sales `7/48` and

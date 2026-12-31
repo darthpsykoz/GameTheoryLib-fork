@@ -20,7 +20,7 @@ This needs no dynamic programming. The source assumes a finite second moment. We
 have infinite expected costs.
 
 **The discount factor.** The source says that a more patient searcher is pickier. This needs $x+k\ge0$. If all offers are bad, then a more patient searcher values the later costs more. See
-`GameTheoryLib/Examples/Information/PickySearcher.lean`.
+`GameTheoryLib/Examples/Information/PickySearcher.lean` and the [errata](HGT-errata.md#patient-searchers).
 
 ## Prices
 

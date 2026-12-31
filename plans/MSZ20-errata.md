@@ -3,9 +3,9 @@
 These are GameTheoryLib's working notes on Maschler, Solan & Zamir, *Game
 Theory*, 2nd edition, Cambridge University Press (2020). “Proved” refers to the
 Lean statement or counterexample. Numbers and pages follow the printed book.
-Only §§9.4, 10.5, 14.1–14.8, 16.6, 18.8 and 18.9 and the exercises that these notes and the Lean files cite were read with these
+Only §§9.4, 10.5, 13.6–13.8, 14.1–14.8, 16.6, 18.8 and 18.9 and the exercises that these notes and the Lean files cite were read with these
 notes in mind, for the Lean formalizations of [Bayesian games](5L.md), of [games without a common prior](5Q.md), of [approachability](5B.md), of
-[repeated games with incomplete information](5H.md), of [bargaining](8.md#8l-the-properties-of-the-nash-solution) and of
+[repeated games with incomplete information](5H.md), of [repeated games with discounting](10B1.md), of [bargaining](8.md#8l-the-properties-of-the-nash-solution) and of
 [network games](8.md#8j-network-games).
 
 Blackwell's Theorem 14.14 stands. The library proves it for every B-set, and Theorem 14.24 for convex
@@ -15,6 +15,7 @@ targets.
 |---|---|---|
 | [Example 9.55](#example-955) | (9.101), p. 371 | Profit corrected in Lean, conclusions stand |
 | [Example 10.41](#example-1041) | p. 420 | Two payoffs corrected in Lean, equilibrium stands |
+| [Theorem 13.26](#theorem-1326) | p. 555 | Missing assumption for three or more players, counterexample proved for pure strategies, repaired theorems proved |
 | [Target inside a ball](#target-inside-a-ball) | Proof of Theorem 14.14, p. 589 | Missing step, counterexample and repaired theorem proved |
 | [Cross-references](#cross-references) | pp. 588, 597, 602 and 615–627 | Misprints |
 | [Proposition 14.36](#proposition-1436) | p. 603 | Misprints, not in Lean |
@@ -23,6 +24,7 @@ targets.
 | [Exercise 14.33 (o)](#exercise-1433-o) | p. 627 | Holds up to every $\varepsilon>0$. Proved for a strategy that depends on $\varepsilon$ |
 | [Example 16.25](#example-1625) | p. 691 | The solution is not efficient, another example proved |
 | [Theorem 18.69](#theorem-1869) | p. 774 | Needs a condition on the sign of the worths, corrected theorem proved |
+| [Theorem 21.25](#theorem-2125) | p. 864 | Needs a nonempty collection, small gap |
 | [Exercise 21.27](#exercise-2127) | p. 895 | False for the nucleolus, counterexample proved, proved for the prenucleolus |
 
 ## Example 9.55
@@ -41,6 +43,26 @@ In the last state, Player 2 gets $56/45$ in the equilibrium, not $70/45$. This i
 second type of Player 2 expects $\tfrac45\cdot\tfrac4{45}+\tfrac15\cdot\tfrac{56}{45}=\tfrac8{25}$, not $86/225$. The equilibrium and the other expected
 payoffs are correct. [IncompatibleBeliefs.lean](../GameTheoryLib/Examples/Information/IncompatibleBeliefs.lean) proves the four values
 (`interimPayoff_profile`).
+
+## Theorem 13.26
+
+The folk theorem for subgame-perfect equilibria and patient players only asks for one feasible payoff vector in which every player
+gets more than the minmax value. This is enough for two players, but not for three.
+
+Let three players choose between two actions. If all choose the same action, then each gets one, and otherwise each gets zero. Two
+players can choose different actions, so the minmax values are zero. The payoff vector $(1,1,1)$ satisfies the assumption. But in
+each situation, some player gets at least $\tfrac14$ in the current round with the better one of the two actions. All players have the
+same payoffs, so each subgame-perfect equilibrium gives each player at least $\tfrac14$, for each discount factor. Hence no equilibrium
+comes close to $(\tfrac18,\tfrac18,\tfrac18)$. This game is from Fudenberg and Maskin (1986), see `[MS06]` §3.4.1.
+
+[MinimaxVsNashReversion.lean](../GameTheoryLib/Examples/Repeated/MinimaxVsNashReversion.lean) proves this for pure strategies
+(`three_spe_lower_bound` and `three_counterexample`), where the bound is even one. The bound $\tfrac14$ for mixed strategies is from
+`[MS06]` and not in Lean.
+
+**Repair.** For three or more players, one needs rewards that can punish each player alone. It is enough that the set of feasible payoffs
+has interior points, or that no two players have equivalent payoffs. The library proves both versions for pure actions
+([NonEquivalentUtilities.lean](../GameTheoryLib/Repeated/Discounted/NonEquivalentUtilities.lean)), and the first one also for mixed
+actions ([MixedFolk.lean](../GameTheoryLib/Repeated/Discounted/MixedFolk.lean)).
 
 ## Target inside a ball
 
@@ -167,6 +189,12 @@ The theorem holds with the condition $`v(\{i\})\ge0`$ for all players $i$. In th
 replace negative numbers by zero. [Flow.lean](../GameTheoryLib/Coalitional/Flow.lean) proves this
 (`isTotallyBalanced_and_nonneg_iff_exists_flowProblem`). In the same way, Corollary 18.76 needs the condition for its last
 statement.
+
+## Theorem 21.25
+
+The theorem says that a collection of coalitions is balanced if and only if the system (21.78) is tight. The empty collection has no
+inequalities, so its system is tight. But for a nonempty set of players it is not balanced, because the weights for each player would
+have to add up to one. So the collection must not be empty. This does not matter for the results on the nucleolus.
 
 ## Exercise 21.27
 

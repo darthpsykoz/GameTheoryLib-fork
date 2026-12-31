@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [2AZ](2AZ.md), [2BA](2BA.md), [2BB](2BB.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [9X](9.md#9x-the-strongest-signal-wins), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AH](2AH.md), [2AJ](2AJ.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [2AT](2AT.md), [2AU](2AU.md), [2AW](2AW.md), [2AZ](2AZ.md), [2BA](2BA.md), [2BB](2BB.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [9X](9.md#9x-the-strongest-signal-wins), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -16,6 +16,7 @@ The time in Proposition 152 is too short for many players.
 With several antennas, two theorems need conditions on the channel, and one game has only one equilibrium although the book says that it need not.
 Without costs for power, the stable state is not an interior state.
 Strong equilibria are not the same as Pareto-optimal Nash equilibria.
+The number of schedules for a shared channel is too small, because the users have names.
 
 | Finding | Book | Status |
 |---|---|---|
@@ -40,6 +41,8 @@ Strong equilibria are not the same as Pareto-optimal Nash equilibria.
 | [Too many users leave](#too-many-users-leave) | Proposition 175, §6.8 | Assumption missing, counterexample and repair proved |
 | [Several antennas](#several-antennas) | §8.2.1.2, page 216, and Theorems 187 and 188, §8.2.2 | One statement false if all orders have a positive probability and no channel is zero; missing conditions in the theorems; repairs proved |
 | [Convergence in random access](#random-access) | §9.2.1.6, after equation (9.16) | False for some starts, counterexample and repair proved |
+| [Alone on the channel](#alone-on-the-channel) | §9.2.5, page 257 | Misprint, no effect on the results |
+| [The number of schedules](#the-number-of-schedules) | §9.4, page 267 | Wrong number, not in Lean |
 | [Requests to a server](#requests-to-a-server) | §9.5.1, table for state 0 and first slot of the equilibrium strategy | Misprints, corrected version proved |
 | [Relays that send estimates](#relays-that-send-estimates) | §8.4.2, equation (8.37) | A term is missing; the theorem is proved with and without it |
 | [The factor of a relay](#the-factor-of-a-relay) | §8.4.3, after equation (8.40) | Misprint, corrected version used |
@@ -199,6 +202,20 @@ is not a best one.
 **Repair.** Assume also that agents move to better actions on average, for each rule. Then the movements cannot cancel each other
 (`PopulationGame.hasNashStationarity_mixture`). The rules (6.28) and (6.29) and the pairwise comparison have this property. So the remark after the
 proposition is right for the weighted sum: a few players who compare are enough if all others imitate.
+
+## Alone on the channel
+
+In the game with regret, the first list item after (9.34) says that a user who transmits alone gets the utility $1$. By (9.34), it is $1-\delta$, because
+the transmission costs $\delta$. The results of the section do not use this number.
+
+## The number of schedules
+
+Page 267 says that the number of TDM policies is the Stirling number $S(T,K)$. This is the number of ways to split $T$ slots into $K$ nonempty parts
+without names. But in Definition 193, the part $i$ belongs to the user $i$. So there are $K!S(T,K)$ policies in which each user has a slot. For
+$T=K=2$, there are two policies and not one: the first user takes the first slot or the second one. If a user can also get no slot, then
+there are $K^T$ policies.
+
+This correction is not in Lean. The library only proves that all these $K^T$ policies are different equilibria if each user has enough energy, see [2AH](2AH.md).
 
 ## Requests to a server
 

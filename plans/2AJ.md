@@ -7,7 +7,7 @@ Follow `[LT11]`, §9.2.5 (pages 257–258), with the disturbance of §9.3.3 (pag
 2. The threshold $\frac{\gamma + \delta}{1 + \gamma + \kappa}$ is the number $\beta_r$ of the book.
 3. The book counts the equilibria in three groups: $K$ pure ones, $2^K - (K + 2)$ in which some users wait and at least two decide by chance, and one in which all
    decide by chance. The sum is $2^K - 1$, as in 2AB. We prove the sum for all $K \ge 1$.
-4. The book says that a user who transmits alone gets the utility $1$. By (9.34), it is $1 - \delta$.
+4. The book says that a user who transmits alone gets the utility $1$. By (9.34), it is $1 - \delta$, see the [errata](LT11-errata.md#alone-on-the-channel).
 5. The results for users with the same number of neighbors are our own. They show that the users in an odd circle, who have no pure equilibrium with a
    price (2AI), have one by chance.
 

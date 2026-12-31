@@ -81,15 +81,19 @@ import GameTheoryLib.Papers
 
 Paper wrappers have their own theorem count and stay outside the root import.
 
-Corrections to other papers and books are in the notes on
+Corrections to other papers and books are listed in the
+[errata of the sources](plans/ERRATA.md). There are notes on
 [the translation of Bondareva (1963)](plans/Bon63-errata.md), on the core,
 [Christodoulou and Koutsoupias (2005)](plans/CK05-errata.md), on the price of
 anarchy,
 [Geist et al. (2022)](plans/GPL22-errata.md), on mean field games,
+[the Handbook of Game Theory](plans/HGT-errata.md), on several chapters,
 [Kamenica and Gentzkow (2011)](plans/KG11-errata.md), on Bayesian persuasion,
+[Lã, Chew and Soong (2016)](plans/LCS16-errata.md), on potential games,
 [Lasaulce and Tembine (2011)](plans/LT11-errata.md), on power control,
 submodular games and best-response dynamics,
 [Leonardos et al. (2022)](plans/LOPP22-errata.md), on Markov potential games,
+[Mailath and Samuelson (2006)](plans/MS06-errata.md), on private monitoring,
 [Maschler, Solan and Zamir (2020)](plans/MSZ20-errata.md), on approachability
 and incomplete information,
 [Mertikopoulos and Zhou (2019)](plans/MZ19-errata.md), on learning,

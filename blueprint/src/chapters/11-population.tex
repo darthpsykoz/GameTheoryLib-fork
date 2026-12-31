@@ -544,6 +544,28 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   For a contractive game with $F(x) = Ax$, the function $x \cdot F - \eta \sum_a x_a \log x_a - \eta \log Z$ has the same derivative minus $V \cdot AV$, and $V \cdot AV \le 0$. In both cases, use Theorem~\ref{thm:revision-limit-points}.
 \end{proof}
 
+\section{Tolls}
+
+\begin{theorem}[Tolls lead to any state]
+  \label{thm:population-tolls}
+  \lean{GameTheoryLib.PopulationGame.withTolls, GameTheoryLib.PopulationGame.isNashEquilibrium_loadGame_unique, GameTheoryLib.PopulationGame.isNashEquilibrium_withTolls_iff, GameTheoryLib.PopulationGame.IsNashEquilibrium.exists_toll_eq, GameTheoryLib.PopulationGame.IsNashEquilibrium.withTolls_iff, GameTheoryLib.PopulationGame.welfare, GameTheoryLib.PopulationGame.exists_tolls_welfare, GameTheoryLib.PopulationGame.exists_toll_neg_and_pos}
+  \leanok
+  \uses{def:population-game}
+  Let there be finitely many actions with the payoffs $F_a(x) = c_a(x_a)$, where each $c_a$ falls strictly on $[0, 1]$. With the \emph{tolls} $\beta_a$, the payoffs are $c_a(x_a) - \beta_a$.
+  \begin{enumerate}
+    \item There is at most one Nash equilibrium.
+    \item Let $z$ be a state, and let $\beta_a = c_a(z_a) - k$ for a number $k$. Then $z$ is the only Nash equilibrium with these tolls. If all actions are in use in $z$, then no other tolls make $z$ an equilibrium.
+    \item Let $x$ be an equilibrium without tolls, let $z$ use only actions that $x$ uses, and let $\beta_a = c_a(z_a) - c_a(x_a)$. Then $z$ is the only Nash equilibrium with these tolls~\cite[equation (8.28)]{LasaulceTembine2011}.
+    \item If $x \ne z$ and $\beta_a = c_a(z_a) - c_a(x_a)$, then some tolls are negative and some are positive.
+    \item Let there be at least one action, and let the $c_a$ be continuous on $[0, 1]$. Then there are tolls $\beta_a \ge 0$ with only one Nash equilibrium, and this state has the highest total payoff $\sum_a x_a c_a(x_a)$ of all states.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $x \ne z$ be two equilibria. Since the shares add up to one, there are actions with $x_a < z_a$ and $z_b < x_b$. Then $c_b(x_b) \ge c_a(x_a) > c_a(z_a) \ge c_b(z_b) > c_b(x_b)$, a contradiction. With the tolls of the second part, all actions earn $k$ in the state $z$. With the tolls of the third part, the action $a$ earns $c_a(x_a)$ in $z$, and this is the highest payoff for all actions that $x$ uses. For the last part, take a state $z$ with the highest total payoff, and let $k$ be the smallest number $c_a(z_a)$.
+\end{proof}
+
 \section{Examples}
 
 \begin{theorem}[No common barrier]
@@ -646,4 +668,23 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \leanok
   \uses{thm:revision-rules, thm:revision-mixture, thm:revision-potential, thm:revision-existence, thm:replicator-limits, thm:logit-rest-points, thm:logit-learning}
   The rates fall with the load, so Theorem~\ref{thm:revision-potential} applies. For the mixture of two rules, use Theorem~\ref{thm:revision-mixture}. An action that nobody uses is never imitated. For the logit rule, use Theorems~\ref{thm:logit-learning} and~\ref{thm:logit-rest-points}. In the equilibrium, both channels give the rate $3$, so the logit choice is $(1/2, 1/2)$.
+\end{proof}
+
+\begin{theorem}[The choice of a base station]
+  \label{thm:base-stations}
+  \lean{GameTheoryLib.Examples.BaseStations.rate, GameTheoryLib.Examples.BaseStations.isNashEquilibrium_iff_waterFill, GameTheoryLib.Examples.BaseStations.isNashEquilibrium_iff_formula, GameTheoryLib.Examples.BaseStations.existsUnique_isNashEquilibrium, GameTheoryLib.Examples.BaseStations.concaveOn_mul_rate, GameTheoryLib.Examples.BaseStations.welfare_le_of_equal_noise, GameTheoryLib.Examples.BaseStations.isNashEquilibrium_timePayoff_iff, GameTheoryLib.Examples.BaseStations.isNashEquilibrium_tolls_iff, GameTheoryLib.Examples.BaseStations.isNashEquilibrium_single, GameTheoryLib.Examples.BaseStations.welfare_single_lt, GameTheoryLib.Examples.BaseStations.isNashEquilibrium_toll_iff}
+  \leanok
+  \uses{def:population-game, thm:population-tolls, thm:water-filling}
+  Users choose one of finitely many base stations, and there is at least one. If the share $x_s$ of the users is at the station $s$, then each of them has the rate $\log(1 + P / (\sigma_s + K P x_s))$~\cite[equation (8.24)]{LasaulceTembine2011}. Here $K > 0$ is the number of users, $P > 0$ is their power, and $\sigma_s > 0$ is the noise.
+  \begin{enumerate}
+    \item There is exactly one Nash equilibrium. It is $x_s = \max(\nu - \sigma_s / (K P), 0)$ for some level $\nu$. If the $S$ numbers $\frac{1}{S} + \frac{1}{S} \sum_t \frac{\sigma_t - \sigma_s}{K P}$ are not negative, then they are the shares at the equilibrium.
+    \item If all stations have the same noise, then the equilibrium has the highest total rate.
+    \item Let each user pay a price $p(n / r)$ for the time of $n > 0$ bits at the rate $r$, where $p$ is strictly increasing on the positive numbers. This does not change the equilibrium. If all stations have users at the equilibrium $x$, then the tolls of~\cite[equation (8.28)]{LasaulceTembine2011} make any given state $z$ the only equilibrium.
+    \item Let there be two stations with the noise $1$ and $3$, and let $K P = 2$. At the equilibrium, all users are at the first station. The total rate is higher if they divide equally. The toll $\log(1 + P / 2) - \log(1 + P / 4)$ for the first station makes this the only equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The rate falls with $\sigma_s / (K P) + x_s$. So at an equilibrium, this sum has one value $\nu$ at all stations in use, and it is at least $\nu$ at the others. By Theorem~\ref{thm:water-filling}, there is exactly one level for which the shares add up to one. The function $x \log(1 + P / (\sigma + K P x))$ is concave for $x \ge 0$, so Jensen's inequality gives the second part. The third part and the toll in the last part follow from Theorem~\ref{thm:population-tolls}, since $-p(n / r)$ increases with $r$. The equal split is better since $(1 + P / 3)^2 < (1 + P / 2)(1 + P / 4)$.
 \end{proof}

@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Examples.Population.BaseStations
 public import GameTheoryLib.Examples.Population.CancellingRules
 public import GameTheoryLib.Examples.Population.ChannelLearning
 public import GameTheoryLib.Examples.Population.CrowdedBar

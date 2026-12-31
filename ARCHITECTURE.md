@@ -584,7 +584,8 @@ GameTheoryLib/
 │   ├── RevisionExistence.lean            paths of these rules exist for all times (Phase 9G)
 │   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
 │   ├── Stability.lean                    evolutionary stability & contractive games
-│   └── TimeAverage.lean                  averages over time, permanent dynamics (Phase 9F)
+│   ├── TimeAverage.lean                  averages over time, permanent dynamics (Phase 9F)
+│   └── Tolls.lean                        tolls that lead to any state, total payoffs (Phase 9J)
 │
 ├── Papers.lean                         (opt-in umbrella) results in publication order
 ├── Papers/
@@ -901,6 +902,7 @@ Active module flow:
   Population/Revision ──► Population/LongRun
   Population/{Equilibrium, LongRun, Stability} ──► Population/Potential
   Population/{LongRun, Potential} ──► Population/ContractiveLearning
+  Population/Potential ──► Population/Tolls
   MathlibExtras/Brouwer + Population/RevisionExistence ──► Population/Logit
   Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier

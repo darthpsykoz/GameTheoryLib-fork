@@ -180,3 +180,27 @@ example [Fintype A] [Nonempty A] {u : A → A → ℝ} (h : (matching u).IsContr
   simpa using (hc.comp (hz x hx)).sub (hc.comp (hz y hy))
 
 end Revision
+
+section Tolls
+
+-- One of two roads takes much more time, so nobody wants to use it. With tolls, half of the traffic
+-- uses it.
+example : ∃ β : Bool → ℝ, ∀ x,
+    (loadGame (withTolls (fun b s => cond b (-s) (-s - 10)) β)).IsNashEquilibrium x →
+      x.weights true = x.weights false := by
+  let z : StdSimplex ℝ Bool := ⟨Finsupp.equivFunOnFinite.symm fun _ => 1 / 2, fun s => by simp, by
+    rw [Finsupp.sum_fintype _ _ fun _ => rfl]
+    simp⟩
+  refine ⟨fun b => cond b (-(1 / 2)) (-(1 / 2) - 10), fun x hx => ?_⟩
+  have h := (isNashEquilibrium_withTolls_iff (z := z) (k := 0)
+    (by rintro (_ | _) s - t - h <;> simp only [Bool.cond_true, Bool.cond_false] <;> linarith)
+    (by rintro (_ | _) <;> simp [z])).1 hx
+  simp [h, z]
+
+-- If the state changes, then tolls from the difference of the payoffs cannot all be free.
+example [Finite A] {c : A → ℝ → ℝ} (hc : ∀ a, StrictAntiOn (c a) (Set.Icc 0 1)) (h : x ≠ p) :
+    ¬∀ a, 0 ≤ c a (p.weights a) - c a (x.weights a) := fun h₀ => by
+  obtain ⟨⟨a, ha⟩, -⟩ := exists_toll_neg_and_pos hc h fun _ => rfl
+  exact (h₀ a).not_gt ha
+
+end Tolls

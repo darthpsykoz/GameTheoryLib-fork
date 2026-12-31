@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AH | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AI | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AD | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1152,6 +1152,21 @@ transmissions](GameTheoryLib/Examples/NormalForm/EnergyBudget.lean).
 - [x] **The number of equilibria.** There can be $K^T$ or more (`EnergyBudget.exists_many_equilibria`).
 
 **Plan & Read.** [Implementation plan](plans/2AH.md). `[LT11]` §9.4.
+
+### 2AI Users who only disturb receivers near them
+
+In a large network, a receiver only hears the [users near it](GameTheoryLib/Examples/NormalForm/SpatialAccess.lean). So user A can disturb user B, although
+user B does not disturb user A. Is there still an equilibrium with fixed actions?
+
+- [x] **Equilibria are stable sets.** If each transmission has a price between zero and one, then the equilibria are exactly the stable sets of von Neumann
+  and Morgenstern for the relation "disturbs" (`SpatialAccess.isNashEquilibrium_iff_isStableFor`).
+- [x] **Existence.** There is an equilibrium if users only disturb each other mutually (`SpatialAccess.exists_isNashEquilibrium_of_symmetric`). There is
+  exactly one if no circle of users disturb each other (`SpatialAccess.existsUnique_isNashEquilibrium`). For users in one circle, there is an
+  equilibrium if and only if their number is even (`SpatialAccess.exists_isNashEquilibrium_circle_iff`).
+- [x] **Successful transmissions.** If each receiver hears a user and all transmissions are successful, then this is an equilibrium for each price
+  (`SpatialAccess.isNashEquilibrium_of_covers`). There is at most one success for each receiver (`SpatialAccess.sum_payoff_le`).
+
+**Plan & Read.** [Implementation plan](plans/2AI.md). `[LT11]` §9.3.3.
 
 ---
 

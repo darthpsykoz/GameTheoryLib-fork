@@ -20,4 +20,5 @@ each user (§9.2.3), and with a cost for collisions only (§9.2.4). One game cov
    lower bound for every number of users.
 
 Not covered: costs equal to zero (§9.2.1), more than one power level, the first user as a leader, correlated equilibria, regret costs (§9.2.5), and
-several receivers (§9.3). Limited energy (§9.4) is in [2AH](2AH.md). Satisfaction solutions (§9.2.1.6) are in [2AF](2AF.md).
+several receivers (§9.3). Limited energy (§9.4) is in [2AH](2AH.md),
+and random access in space (§9.3.3) in [2AI](2AI.md). Satisfaction solutions (§9.2.1.6) are in [2AF](2AF.md).

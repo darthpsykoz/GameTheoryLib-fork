@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9F | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3407,6 +3407,20 @@ all imitative dynamics.
 doves, or the other way around. If both animals see the weather instead, then there is one stable behavior, but no mixture of plans resists all mutants.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9e-conflicts-with-roles). `[HaSe94]` §§3.4 and 6.
+
+### 9F Averages over time
+
+- [x] **The replicator dynamics do not always converge, but their averages can.** In random matching, suppose that no share comes close to zero in the
+  long run. Then there is an equilibrium that uses all actions (`PopulationGame.IsReplicatorSolution.exists_isNashEquilibrium`). If there is only one,
+  then the [averages over time](GameTheoryLib/Population/TimeAverage.lean) of the shares converge to it
+  (`PopulationGame.IsReplicatorSolution.tendsto_timeAverage`). The average payoff converges to its payoff.
+- [x] **Permanent dynamics.** If the shares have one lower bound in the long run for all paths, then there is exactly one equilibrium that uses all actions
+  (`PopulationGame.IsPermanent.existsUnique_isNashEquilibrium`).
+
+**Example.** In [rock, paper, scissors](GameTheoryLib/Examples/Population/RockPaperScissors.lean), let a win be worth as much as a loss costs. Then the
+shares do not converge to the equilibrium, but their averages do (`RockPaperScissors.tendsto_timeAverage`).
+
+**Plan & Read.** [Implementation plan](plans/9.md#9f-averages-over-time). `[HaSe94]` §5.2.
 
 ---
 

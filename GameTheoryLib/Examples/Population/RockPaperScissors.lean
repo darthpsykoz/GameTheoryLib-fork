@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Population.Convergence
+public import GameTheoryLib.Population.TimeAverage
 
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.FinCases
@@ -15,7 +16,7 @@ A win yields `w` and a loss costs `l`. The state in which all three actions are 
 always a Nash equilibrium. If `w > l`, the replicator dynamics converge to it from every state that
 uses all actions. If `w ≤ l`, no path converges to it, except the constant one. Along paths that use
 all actions, the relative entropy of the equilibrium is constant if `w = l`, and it never decreases
-if `w < l`.
+if `w < l`. For `w = l`, the averages of the shares over time still converge to the equilibrium.
 
 Reference: Sandholm, *Population Games and Deterministic Evolutionary Dynamics* (2015), Example
 13.20 for the game, Section 13.7.5.1 for `w > l`, Section 13.5.1.4 for `w = l`, and Example 13.26
@@ -169,6 +170,53 @@ theorem not_tendsto_center (h : w ≤ l) (hx : (matching (payoffs w l)).IsReplic
     have h₃ := tendsto_nhds_unique h₁ h₂
     rw [center_weights] at h₃
     norm_num at h₃
+
+/-- If a win is worth as much as a loss costs, then no share comes close to zero along a path that
+uses all actions. -/
+theorem exists_forall_le_weights (hx : (matching (payoffs w w)).IsReplicatorSolution x)
+    (h₀ : ∀ a, 0 < (x 0).weights a) : ∃ ε > (0 : ℝ), ∀ t, 0 ≤ t → ∀ a, ε ≤ (x t).weights a := by
+  refine ⟨Real.exp (-3 * relEntropy center (x 0) - 3 * Real.log 3), Real.exp_pos _,
+    fun t ht a => ?_⟩
+  have hpos (b : Fin 3) := hx.weights_pos (continuous_payoff_matching _) (h₀ b) ht
+  have hlog (b : Fin 3) : Real.log ((x t).weights b) ≤ 0 :=
+    Real.log_nonpos (hpos b).le ((x t).weights_apply_le_one b)
+  have hdiv (b : Fin 3) :
+      Real.log (1 / 3 / (x t).weights b) = -Real.log 3 - Real.log ((x t).weights b) := by
+    rw [Real.log_div (by norm_num) (hpos b).ne', one_div, Real.log_inv]
+  have h₁ : relEntropy center (x 0) = 1 / 3 * (-3 * Real.log 3 - Real.log ((x t).weights 0) -
+      Real.log ((x t).weights 1) - Real.log ((x t).weights 2)) := by
+    rw [← relEntropy_eq hx h₀ ht, relEntropy, Fin.sum_univ_three]
+    simp only [center_weights, hdiv]
+    ring
+  rw [← Real.le_log_iff_exp_le (hpos a), h₁]
+  have h₂ := hlog 0
+  have h₃ := hlog 1
+  have h₄ := hlog 2
+  fin_cases a <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> linarith
+
+/-- **The averages converge although the shares do not.** If a win is worth as much as a loss costs,
+then the average of each share over time converges to `1 / 3`, for each path that uses all
+actions. -/
+theorem tendsto_timeAverage (hw : 0 < w) (hx : (matching (payoffs w w)).IsReplicatorSolution x)
+    (h₀ : ∀ a, 0 < (x 0).weights a) (a : Fin 3) :
+    Tendsto (fun T => T⁻¹ * ∫ t in 0..T, (x t).weights a) atTop (𝓝 (1 / 3)) := by
+  obtain ⟨ε, hε, h⟩ := exists_forall_le_weights hx h₀
+  rw [← center_weights a]
+  refine hx.tendsto_timeAverage h₀ hε ((eventually_ge_atTop 0).mono h) (fun q hq hq₀ => ?_) a
+  -- All actions have the same payoff at such an equilibrium.
+  have key (b : Fin 3) := hq.payoff_eq (Finsupp.mem_support_iff.2 (hq₀ b).ne')
+  have h₁ := (key 0).trans (key 1).symm
+  have h₂ := (key 1).trans (key 2).symm
+  simp only [matching, iConvexComb_eq_univ_sum, Fin.sum_univ_three] at h₁ h₂
+  simp only [payoffs, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h₁ h₂
+  have h₃ := total q
+  have h₄ : q.weights 0 + q.weights 1 = 2 * q.weights 2 :=
+    mul_left_cancel₀ hw.ne' (by linarith)
+  have h₅ : q.weights 1 + q.weights 2 = 2 * q.weights 0 :=
+    mul_left_cancel₀ hw.ne' (by linarith)
+  refine StdSimplex.weights_inj.1 (Finsupp.ext fun b => ?_)
+  rw [center_weights]
+  fin_cases b <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> linarith
 
 end
 

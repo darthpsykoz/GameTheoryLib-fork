@@ -3,7 +3,8 @@ import GameTheoryLib.Population
 import GameTheoryLib.Examples.Population
 import Mathlib.Tactic.NormNum
 
-open Convexity GameTheoryLib GameTheoryLib.Examples PopulationGame
+open Convexity GameTheoryLib GameTheoryLib.Examples PopulationGame Filter
+open scoped Topology
 
 -- Keep sections sorted alphabetically by topic.
 
@@ -55,6 +56,15 @@ example : ¬ (matching (RockPaperScissors.payoffs 1 1)).IsGloballyEvolutionarily
     norm_num [RockPaperScissors.center, Convexity.StdSimplex.weights_barycenter_apply] at this
   rw [← sub_pos, RockPaperScissors.groupPayoff_center_sub] at h₁
   norm_num at h₁
+
+-- The averages over time converge to the equilibrium, but the shares do not.
+example {x : ℝ → StdSimplex ℝ (Fin 3)}
+    (hx : (matching (RockPaperScissors.payoffs 1 1)).IsReplicatorSolution x)
+    (h₀ : ∀ a, 0 < (x 0).weights a) (h₁ : x 0 ≠ RockPaperScissors.center) :
+    (∀ a, Tendsto (fun T => T⁻¹ * ∫ t in 0..T, (x t).weights a) atTop (𝓝 (1 / 3))) ∧
+      ¬ Tendsto x atTop (𝓝 RockPaperScissors.center) :=
+  ⟨RockPaperScissors.tendsto_timeAverage one_pos hx h₀,
+    RockPaperScissors.not_tendsto_center le_rfl hx h₁⟩
 
 end RockPaperScissors
 

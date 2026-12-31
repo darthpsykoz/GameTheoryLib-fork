@@ -271,6 +271,36 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   If it stayed nearby, the share of $a$ would grow exponentially.
 \end{proof}
 
+\begin{theorem}[Averages over time]
+  \label{thm:time-average}
+  \lean{GameTheoryLib.PopulationGame.IsReplicatorSolution.exists_isNashEquilibrium, GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage, GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage_payoff}
+  \leanok
+  \uses{def:replicator, def:population-game}
+  In random matching with finitely many actions, let $x$ be a path of the replicator dynamics that uses all actions at time zero. Suppose that there is an $\varepsilon > 0$ such that all shares are at least $\varepsilon$ from some time on. Then there is a Nash equilibrium that uses all actions. If $p$ is the only one, then for each action $a$
+  \[ \lim_{T \to \infty} \frac{1}{T} \int_0^T x_a(t) \, dt = p_a, \]
+  and the average payoff of the population over time converges to the payoff of $p$~\cite[Result 11]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:replicator-limits}
+  The derivative of $\log x_a$ is the payoff of $a$ minus the average payoff. Payoffs are linear in the state. So the payoff of $a$ against the average state until $T$, minus the average payoff until $T$, is $\frac{1}{T} (\log x_a(T) - \log x_a(0))$. This converges to zero. So in each limit of the average states, all actions have the same payoff, and all shares are positive. The space of states is compact.
+\end{proof}
+
+\begin{theorem}[Permanent dynamics]
+  \label{thm:permanent}
+  \lean{GameTheoryLib.PopulationGame.IsPermanent, GameTheoryLib.PopulationGame.IsPermanent.existsUnique_isNashEquilibrium, GameTheoryLib.PopulationGame.IsPermanent.tendsto_timeAverage}
+  \leanok
+  \uses{def:replicator, def:population-game}
+  The dynamics are \emph{permanent} if there is an $\varepsilon > 0$ such that, on each path that uses all actions at time zero, all shares are at least $\varepsilon$ from some time on. In random matching with finitely many actions, but at least one, permanent dynamics have exactly one Nash equilibrium that uses all actions. The averages over time converge to it on each path that uses all actions at time zero~\cite[Result 12]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:time-average, thm:replicator-exists, thm:replicator-limits}
+  There is a path, so Theorem~\ref{thm:time-average} gives an equilibrium. If there were two, then all states on the line through them that use all actions would also be equilibria. Some of them have a share of $\varepsilon / 2$, and the constant paths there contradict permanence.
+\end{proof}
+
 \section{Conflicts with roles}
 
 \begin{theorem}[Haigh's test]
@@ -385,12 +415,13 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 
 \begin{theorem}[Rock, paper, scissors]
   \label{thm:rps-replicator}
-  \lean{GameTheoryLib.Examples.RockPaperScissors.isNashEquilibrium_center, GameTheoryLib.Examples.RockPaperScissors.isGloballyEvolutionarilyStable_center, GameTheoryLib.Examples.RockPaperScissors.tendsto_center, GameTheoryLib.Examples.RockPaperScissors.monotoneOn_relEntropy, GameTheoryLib.Examples.RockPaperScissors.relEntropy_eq, GameTheoryLib.Examples.RockPaperScissors.not_tendsto_center}
+  \lean{GameTheoryLib.Examples.RockPaperScissors.isNashEquilibrium_center, GameTheoryLib.Examples.RockPaperScissors.isGloballyEvolutionarilyStable_center, GameTheoryLib.Examples.RockPaperScissors.tendsto_center, GameTheoryLib.Examples.RockPaperScissors.monotoneOn_relEntropy, GameTheoryLib.Examples.RockPaperScissors.relEntropy_eq, GameTheoryLib.Examples.RockPaperScissors.not_tendsto_center, GameTheoryLib.Examples.RockPaperScissors.exists_forall_le_weights, GameTheoryLib.Examples.RockPaperScissors.tendsto_timeAverage}
   \leanok
-  \uses{thm:replicator-convergence}
+  \uses{thm:replicator-convergence, thm:time-average}
   A win yields $w$ and a loss costs $l$. The state $(1/3, 1/3, 1/3)$ is a Nash equilibrium. If $w > l$,
   it is globally evolutionarily stable, and it attracts every path that uses all three actions. If
-  $w \le l$, no path converges to it, except the constant one. The game
+  $w \le l$, no path converges to it, except the constant one. If $w = l > 0$, then the averages over time
+  converge to it on each path that uses all three actions. The game
   is~\cite[Example~13.20]{Sandholm2015}, and the case $w < l$ is Example~13.26. There, the paths approach a
   cycle along the edges, which is not proved here.
 \end{theorem}
@@ -399,5 +430,6 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \leanok
   In the state $y$, the equilibrium earns $\frac{w - l}{2} \sum_a (y_a - 1/3)^2$ more than the average.
   If $w \le l$ and all actions are in use, the relative entropy does not decrease, so it cannot tend to
-  zero. If an action is not in use at time zero, it never appears.
+  zero. If an action is not in use at time zero, it never appears. For $w = l$, the relative entropy is
+  constant, so no share comes close to zero, and Theorem~\ref{thm:time-average} applies.
 \end{proof}

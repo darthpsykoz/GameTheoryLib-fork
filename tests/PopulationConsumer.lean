@@ -81,6 +81,15 @@ example {u : A → A → ℝ} (hK : ∀ a b, |u a b| ≤ K) (h : (matching u).Re
   exact ⟨x, hx, rfl, (h.isGloballyEvolutionarilyStable hp).tendsto (continuous_payoff_matching u)
     hx fun a _ => hy a⟩
 
+-- If the dynamics are permanent, then an equilibrium that uses all actions is the only one, and it is
+-- also the limit of the averages over time.
+example [Nonempty A] {u : A → A → ℝ} (h : (matching u).IsPermanent) :
+    ∃ p, (matching u).IsNashEquilibrium p ∧ ∀ x, (matching u).IsReplicatorSolution x →
+      (∀ a, 0 < (x 0).weights a) → ∀ a,
+        Tendsto (fun T => T⁻¹ * ∫ t in 0..T, (x t).weights a) atTop (𝓝 (p.weights a)) := by
+  obtain ⟨p, ⟨hp, hp₀⟩, -⟩ := h.existsUnique_isNashEquilibrium
+  exact ⟨p, hp, fun x hx h₀ => h.tendsto_timeAverage hp hp₀ hx h₀⟩
+
 -- A strictly dominated action becomes rare.
 example (hG : ∀ a, Continuous fun x => G.payoff x a) {x : ℝ → StdSimplex ℝ A}
     (hx : G.IsReplicatorSolution x) {a b : A} (hab : ∀ y, G.payoff y a < G.payoff y b)

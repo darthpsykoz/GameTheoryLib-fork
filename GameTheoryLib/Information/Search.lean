@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Information.Search.Advertising
 public import GameTheoryLib.Information.Search.Market
 public import GameTheoryLib.Information.Search.ReservationValue
 public import GameTheoryLib.Information.Search.SampleSize
@@ -18,4 +19,6 @@ production, then their prices can be different.
 
 `SeveralPrices` and `SampleSize` treat buyers who decide at the start how many prices they see. If
 some of them see one price and some see two, then equal sellers also ask different prices.
+
+In `Advertising`, the buyers do not search. Sellers send them messages with their prices.
 -/

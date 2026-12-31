@@ -40,7 +40,7 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Common knowledge (Phase~5O).}
         \leanmod{GameTheoryLib.Information.Knowledge} treats what players know about each other,
         and the agreement theorem.
-  \item \textbf{Search (Phases~5AP and~5AQ).}
+  \item \textbf{Search (Phases~5AP--5AR).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         and the prices in a market where buyers search.
 \end{itemize}
@@ -2287,6 +2287,7 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
 
 \begin{proof}
   \leanok
+  \uses{lem:atomless}
   Part~(1) is direct. For~(2) and~(3), let the sellers earn something. If a price had a positive probability, then a slightly lower price would earn more. So prices close to the top almost only sell to buyers who see one price, and the profit is $q (v - c)$. For $q = 0$, this is a contradiction, so nobody asks more than $c$. For $q > 0$, let $S(p)$ be the share of the prices above $p$. Then $(p - c) (q + 2 (1 - q) S(p)) \le q (v - c)$ for all $p \in (c, v]$, with equality for almost all prices of the sellers. The bound for $S(p)$ falls in $p$, so there is equality whenever $S(p) < 1$. This gives $S$, and $S$ gives the law.
 \end{proof}
 
@@ -2316,4 +2317,69 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
   \leanok
   \uses{thm:price-equilibrium}
   The gain from one more price is the mean of $\max(L - x, 0)$, where $L$ is the lowest price up to now and $x$ is a new price. It falls, because $L$ falls. This proves~(1). For~(2) and~(3), a second price does not help if all prices are equal. For~(4), write both prices with their ranks. The gain is a double integral, and its value is $(v - c) g(a)$. For~(5), we have $g(a) \le a$ and $g(t^2 - 1) \le 2 / (t - 1)$, and $g(3) = (10 \ln 2 - 6) / 9 > \frac{1}{10}$. So the equation $(v - c) g(a) = k$ has a solution below $3$ and a solution above $3$.
+\end{proof}
+
+\section{Prices that sellers advertise}
+
+\begin{definition}[Messages with prices]
+  \label{def:ad-equilibrium}
+  \lean{GameTheoryLib.Search.tieShare, GameTheoryLib.Search.saleChance, GameTheoryLib.Search.adRevenue, GameTheoryLib.Search.IsAdEquilibrium, GameTheoryLib.Search.adLaw, GameTheoryLib.Search.isFiniteMeasure_adLaw}
+  \leanok
+  Buyers want one unit and pay at most $a$. A unit costs $c < a$. A seller pays $b > 0$ for a message with a price, and the message reaches one random buyer, who buys at the lowest received price. Let $A(S)$ be the number of messages per buyer with a price in $S$. The number of messages that a buyer receives has a Poisson law. So a message with the price $p \le a$ earns $(p - c) e^{-A(-\infty, p)} t(A\{p\})$, where $t(m) = (1 - e^{-m}) / m$ and $t(0) = 1$. A finite measure $A$ is an \emph{equilibrium} if no message earns more than $b$, and almost all messages of the sellers earn $b$.
+\end{definition}
+
+\begin{lemma}[No message]
+  \label{lem:no-message}
+  \lean{GameTheoryLib.Search.tendsto_chance_no_message}
+  \leanok
+  Let $m_n / n \to x$. If $m_n$ messages reach $n$ buyers at random, then the chance $(1 - 1/n)^{m_n}$ of a buyer to receive none of them converges to $e^{-x}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Take logarithms and use $n \ln(1 - 1/n) \to -1$.
+\end{proof}
+
+\begin{lemma}[Measures without atoms]
+  \label{lem:atomless}
+  \lean{GameTheoryLib.MathlibExtras.continuous_measureReal_Iic, GameTheoryLib.MathlibExtras.exists_measureReal_Ioc_lt}
+  \leanok
+  Let $\mu$ be a finite measure on $\mathbb{R}$ without atoms. Then $\mu(-\infty, x]$ is continuous in $x$. If $\mu(-\infty, x] > 0$ and almost all points have a property, then for each $\varepsilon > 0$ there is a point $y \le x$ with this property and $\mu(y, x] < \varepsilon$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  A monotone function is continuous if it has no jumps. For the second part, take $t \le x$ with $0 < \mu(t, x] < \varepsilon$. Some point of $(t, x]$ has the property.
+\end{proof}
+
+\begin{theorem}[The advertised prices]
+  \label{thm:ad-equilibrium}
+  \lean{GameTheoryLib.Search.adLaw_real_Iic, GameTheoryLib.Search.IsAdEquilibrium.measureReal_Iic, GameTheoryLib.Search.isAdEquilibrium_adLaw, GameTheoryLib.Search.isAdEquilibrium_iff}
+  \leanok
+  \uses{def:ad-equilibrium}
+  There is exactly one equilibrium. It satisfies $A(-\infty, p] = \max(0, \ln((p - c) / b))$ for $c < p \le a$, and it has no messages with other prices. So for $b < a - c$, sellers advertise all prices from $c + b$ to $a$~\cite[§3]{McMillanRothschild1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:atomless}
+  If many messages had the same price, then a slightly lower price would earn more. So $A$ has no atoms, and $(p - c) e^{-A(-\infty, p]} \le b$ for $p \in (c, a]$, with equality for almost all messages. Hence $A(-\infty, p] \ge \ln((p - c) / b)$. If $A(-\infty, p]$ were larger than $\max(0, \ln((p - c) / b))$, then by Lemma~\ref{lem:atomless} there would be a message with a price below $p$, with equality, and with almost as many cheaper messages. But the logarithm rises in $p$, a contradiction. On the other hand, the image of the length on $[0, \ln((a - c) / b)]$ under $u \mapsto c + b e^u$ is an equilibrium.
+\end{proof}
+
+\begin{theorem}[The number of messages]
+  \label{thm:ad-welfare}
+  \lean{GameTheoryLib.Search.IsAdEquilibrium.measureReal_univ, GameTheoryLib.Search.IsAdEquilibrium.exp_neg_measureReal_univ, GameTheoryLib.Search.adSurplus, GameTheoryLib.Search.IsAdEquilibrium.adSurplus_lt}
+  \leanok
+  \uses{def:ad-equilibrium}
+  Let $N$ be the number of messages per buyer in the equilibrium.
+  \begin{enumerate}
+    \item If $b \le a - c$, then the share $b / (a - c)$ of the buyers receives no message.
+    \item With $n$ messages per buyer, society gains $(a - c) (1 - e^{-n}) - b n$ per buyer. Among all $n \ge 0$, only $n = N$ is best.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ad-equilibrium}
+  Theorem~\ref{thm:ad-equilibrium} gives $N = \max(0, \ln((a - c) / b))$. This proves~(1). For~(2), use $1 + x < e^x$ for $x = N - n \ne 0$.
 \end{proof}

@@ -34,6 +34,18 @@ example {n : ℕ} {P : Fin (n + 1) → Convexity.StdSimplex ℝ (Fin (n + 1))}
 
 end AbsorbingChain
 
+section Atomless
+
+open MeasureTheory
+
+-- Without atoms, some point divides the measure into two equal parts.
+example {μ : Measure ℝ} [IsProbabilityMeasure μ] (h₀ : ∀ x, μ.real {x} = 0) {s t : ℝ}
+    (hs : μ.real (Set.Iic s) ≤ 1 / 2) (ht : 1 / 2 ≤ μ.real (Set.Iic t)) :
+    ∃ x, μ.real (Set.Iic x) = 1 / 2 :=
+  mem_range_of_exists_le_of_exists_ge (continuous_measureReal_Iic h₀) ⟨s, hs⟩ ⟨t, ht⟩
+
+end Atomless
+
 section AverageTracking
 
 -- Two objects with the weights `p` and `1 - p`: the first one can appear about `n * p` times.

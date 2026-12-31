@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9O | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9P | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3811,6 +3811,22 @@ The replicator dynamics never find an action that nobody uses. Do other rules he
 start. Users who imitate can stay at a wrong station forever.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9o-other-rules-for-several-classes). `[LT11]` §3.5.4.
+
+### 9P The best response dynamics
+
+Some agents change their action at each time, and they always choose a best action. The best action can jump. Is there still a path, and where does it go?
+
+- [x] **[Paths and rest points](GameTheoryLib/Population/BestResponse.lean).** For Lipschitz payoffs, a path starts at each state
+  (`ClassGame.exists_isBestResponsePath`). A path can rest at a state exactly if the state is an equilibrium (`ClassGame.isBestResponsePath_const_iff`).
+- [x] **[Potential games](GameTheoryLib/Population/BestResponse.lean).** If the payoffs come from a potential that is Lipschitz, then each limit point is an
+  equilibrium (`ClassGame.IsBestResponsePath.isNashEquilibrium_of_mapClusterPt`). In the load games from 9N, the loads converge from each start.
+- [x] **[Finite potential games](GameTheoryLib/Population/PlayersPotential.lean).** For players with mixed strategies, a weighted potential of the game gives a
+  potential of the classes. So with best responses and with the comparison rule, all limit points are equilibria
+  (`StrategicGame.IsWeightedPotential.isNashEquilibrium_of_mapClusterPt`). This includes all congestion games.
+
+**Example.** Users who always change to a best [base station](GameTheoryLib/Examples/Population/OwnStations.lean) learn to use their own station from each start.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9p-the-best-response-dynamics). `[LT11]` §3.5.4.
 
 ---
 

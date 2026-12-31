@@ -1,3 +1,4 @@
+import GameTheoryLib.NormalForm.Potential.Congestion
 import GameTheoryLib.Population
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -296,6 +297,21 @@ example [Finite A] [Nonempty A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A �
     (fun _ _ _ _ _ h => neg_lt_neg h) (fun _ => continuousOn_neg) hw
     (ClassGame.continuous_drift hρc) hρ' hρ hx⟩
 
+-- Along the best response dynamics, the loads of the roads converge from each start.
+example [Finite A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A → ℝ) (x : Θ → StdSimplex ℝ A) :
+    ∃ z : StdSimplex ℝ A, ∃ y, (ClassGame.loadGame w fun θ a s => -s + e θ a).IsBestResponsePath y ∧
+      y 0 = x ∧ Tendsto (fun t => w.iConvexComb (y t)) atTop (𝓝 z) := by
+  obtain ⟨y, hy, hy₀⟩ := ClassGame.exists_isBestResponsePath_loadGame (w := w)
+    (c := fun θ a s => -s + e θ a) (K := 1) (fun θ a s _ t _ => by
+      rw [add_sub_add_right_eq_sub, neg_sub_neg, abs_sub_comm, one_mul]) x
+  have : Nonempty A := by
+    obtain ⟨a, -⟩ := (w.iConvexComb x).support_weights_nonempty
+    exact ⟨a⟩
+  obtain ⟨p, hp⟩ := ClassGame.exists_isNashEquilibrium_loadGame (w := w)
+    (c := fun θ a s => -s + e θ a) fun θ a => by fun_prop
+  exact ⟨_, y, hy, hy₀, hy.tendsto_loads (d := fun _ s => -s)
+    (fun _ _ _ _ _ h => neg_lt_neg h) (fun _ => continuousOn_neg) hw hp⟩
+
 end Classes
 
 section Players
@@ -327,5 +343,17 @@ example {x : sameSide.mixedExtension.Profile} (hx : ∀ b, x 0 ≠ .single b) :
     ¬sameSide.toClassGame.ResistsMutants (fun _ => 1) x := fun h => by
   obtain ⟨a, -, rfl⟩ := (StrategicGame.resistsMutants_toClassGame_iff fun _ => one_pos).1 h
   exact hx (a 0) rfl
+
+-- In each finite congestion game, the best response dynamics have a path from each start, and all
+-- limit points of a path are equilibria.
+example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : CongestionGame N R ℝ)
+    [∀ i, Finite (G.toStrategicGame.strategy i)] (p : G.toStrategicGame.mixedExtension.Profile) :
+    ∃ y, G.toStrategicGame.toClassGame.IsBestResponsePath y ∧ y 0 = p ∧
+      ∀ z, MapClusterPt z atTop y → G.toStrategicGame.mixedExtension.IsNashEquilibrium z := by
+  obtain ⟨y, hy, hy₀⟩ := StrategicGame.exists_isBestResponsePath_toClassGame p
+  exact ⟨y, hy, hy₀, fun z hz =>
+    (StrategicGame.isWeightedPotential_one_iff.2
+      G.isExactPotential_rosenthalPotential).isNashEquilibrium_of_mapClusterPt
+        (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hy hz⟩
 
 end Players

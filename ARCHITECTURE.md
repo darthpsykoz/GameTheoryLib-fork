@@ -583,6 +583,7 @@ GameTheoryLib/
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
+│   ├── BestResponse.lean                 best response dynamics with several classes (Phase 9P)
 │   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9E)
 │   ├── ClassReplicator.lean              replicator dynamics with several classes (Phase 9N)
 │   ├── ClassRevision.lean                rules for changing the action with several classes (Phase 9O)
@@ -602,6 +603,7 @@ GameTheoryLib/
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
 │   ├── Players.lean                      the players of a game as classes, folk theorem (Phase 9N)
+│   ├── PlayersPotential.lean             learning in finite potential games (Phase 9P)
 │   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
 │   ├── PriceOfAnarchy.lean               the total payoff at an equilibrium of a load game (Phase 9K)
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
@@ -944,8 +946,10 @@ Active module flow:
   MathlibExtras/SimplexProduct + Population/Potential ──► Population/Classes
   MathlibExtras/{Dissipation, GlobalSolution, GrowthRate, Tilt} + Population/Classes ──► Population/ClassReplicator
   MathlibExtras/{Dissipation, SimplexFlow} + Population/ClassReplicator ──► Population/ClassRevision
+  MathlibExtras/Dissipation + Population/ClassRevision ──► Population/BestResponse
   Population/ClassReplicator ──► Population/ClassStability
   NormalForm/Replicator + Population/ClassStability ──► Population/Players
+  NormalForm/Potential/Mixed + Population/{BestResponse, Players} ──► Population/PlayersPotential
   MathlibExtras/{Brouwer, GibbsLaw} + Population/RevisionExistence ──► Population/Logit
   Population/{Contractive, Logit, LongRun, Potential} ──► Population/LogitLearning
   Population/Stability ──► Population/Carrier

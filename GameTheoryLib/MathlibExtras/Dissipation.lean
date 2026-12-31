@@ -3,12 +3,15 @@ module
 public import GameTheoryLib.MathlibExtras.StdSimplex
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Geometry.Convex.ConvexSpace.Topology
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Topology.UniformSpace.HeineCantor
@@ -29,7 +32,7 @@ namespace GameTheoryLib.MathlibExtras
 public section
 
 open Convexity Filter Set
-open scoped Topology
+open scoped NNReal Topology
 
 /-- **Barbalat's lemma.** Let `V` be a nonnegative function on `[0, ∞)` with the derivative `-g`. If
 `g` is nonnegative and uniformly continuous, then `g` tends to zero. -/
@@ -70,13 +73,13 @@ theorem tendsto_zero_of_hasDerivWithinAt_neg {V g : ℝ → ℝ}
     csInf_le hbdd ⟨t + d / 2, add_nonneg ht₀ (by linarith), rfl⟩
   linarith
 
-/-- Let a path in a product of simplices have a bounded speed. Then every continuous function of the
-path is uniformly continuous in time. -/
-theorem uniformContinuousOn_comp_path {Θ : Type*} {A : Θ → Type*} [Finite Θ] [∀ θ, Finite (A θ)]
-    {φ : (∀ θ, StdSimplex ℝ (A θ)) → ℝ} (hφ : Continuous φ) {y : ℝ → ∀ θ, StdSimplex ℝ (A θ)}
-    {v : ℝ → ∀ θ, A θ → ℝ} {C : ℝ}
-    (hy : ∀ t, 0 ≤ t → ∀ θ a, HasDerivWithinAt (fun s => (y s θ).weights a) (v t θ a) (Ici 0) t)
-    (hC : ∀ t, 0 ≤ t → ∀ θ a, |v t θ a| ≤ C) :
+/-- Let the weights of a path in a product of simplices be Lipschitz in time. Then every continuous
+function of the path is uniformly continuous in time. -/
+theorem uniformContinuousOn_comp_of_abs_sub_le {Θ : Type*} {A : Θ → Type*} [Finite Θ]
+    [∀ θ, Finite (A θ)] {φ : (∀ θ, StdSimplex ℝ (A θ)) → ℝ} (hφ : Continuous φ)
+    {y : ℝ → ∀ θ, StdSimplex ℝ (A θ)} {C : ℝ}
+    (hy : ∀ s, 0 ≤ s → ∀ t, 0 ≤ t → ∀ θ a,
+      |(y s θ).weights a - (y t θ).weights a| ≤ C * |s - t|) :
     UniformContinuousOn (fun t => φ (y t)) (Ici 0) := by
   have := Fintype.ofFinite Θ
   have := fun θ => Fintype.ofFinite (A θ)
@@ -104,11 +107,42 @@ theorem uniformContinuousOn_comp_path {Θ : Type*} {A : Θ → Type*} [Finite Θ
   · simpa only [hinv] using this
   rw [lt_div_iff₀ hC₁] at hst
   refine (dist_pi_le_iff (by positivity)).2 (fun p => ?_) |>.trans_lt hst
-  have h₁ := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (𝕜 := ℝ)
-    (f := fun s => (y s p.1).weights p.2) (C := |C| + 1) (fun r hr => hy r hr p.1 p.2)
-    (fun r hr => (hC r hr p.1 p.2).trans (by linarith [le_abs_self C])) (convex_Ici 0) ht hs
   rw [mul_comm]
-  exact h₁
+  exact (hy s hs t ht p.1 p.2).trans
+    (mul_le_mul_of_nonneg_right (by linarith [le_abs_self C]) (abs_nonneg _))
+
+/-- Let a path in a product of simplices have a bounded speed. Then every continuous function of the
+path is uniformly continuous in time. -/
+theorem uniformContinuousOn_comp_path {Θ : Type*} {A : Θ → Type*} [Finite Θ] [∀ θ, Finite (A θ)]
+    {φ : (∀ θ, StdSimplex ℝ (A θ)) → ℝ} (hφ : Continuous φ) {y : ℝ → ∀ θ, StdSimplex ℝ (A θ)}
+    {v : ℝ → ∀ θ, A θ → ℝ} {C : ℝ}
+    (hy : ∀ t, 0 ≤ t → ∀ θ a, HasDerivWithinAt (fun s => (y s θ).weights a) (v t θ a) (Ici 0) t)
+    (hC : ∀ t, 0 ≤ t → ∀ θ a, |v t θ a| ≤ C) :
+    UniformContinuousOn (fun t => φ (y t)) (Ici 0) :=
+  uniformContinuousOn_comp_of_abs_sub_le hφ fun _ hs _ ht θ a =>
+    Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (𝕜 := ℝ)
+      (f := fun s => (y s θ).weights a) (fun r hr => hy r hr θ a) (fun r hr => hC r hr θ a)
+      (convex_Ici 0) ht hs
+
+/-- Let `f` be Lipschitz on `[0, ∞)`, and let `f` have the derivative `g` at almost all times. If
+`g` is continuous, then `f` has the derivative `g` at all times. -/
+theorem hasDerivWithinAt_of_ae {f g : ℝ → ℝ} {K : ℝ≥0} (hf : LipschitzOnWith K f (Ici 0))
+    (hg : ContinuousOn g (Ici 0)) (hfg : ∀ᵐ t, 0 < t → HasDerivAt f (g t) t) {t : ℝ}
+    (ht : 0 ≤ t) : HasDerivWithinAt f (g t) (Ici 0) t := by
+  have hg' : Continuous fun s => g (max s 0) :=
+    hg.comp_continuous (continuous_id.max continuous_const) fun s => le_max_right _ _
+  have h₁ (s : ℝ) (hs : 0 ≤ s) : f s = f 0 + ∫ r in 0..s, g (max r 0) := by
+    have h₂ : AbsolutelyContinuousOnInterval f 0 s :=
+      (hf.mono (by rw [uIcc_of_le hs]; exact Icc_subset_Ici_self)).absolutelyContinuousOnInterval
+    rw [← sub_eq_iff_eq_add', ← h₂.integral_deriv_eq_sub]
+    refine intervalIntegral.integral_congr_ae ?_
+    filter_upwards [hfg] with r hr hrs
+    rw [uIoc_of_le hs] at hrs
+    rw [(hr hrs.1).deriv, max_eq_left hrs.1.le]
+  have h₂ := ((hg'.integral_hasStrictDerivAt 0 t).hasDerivAt.const_add (f 0)).hasDerivWithinAt
+    (s := Ici 0)
+  rw [max_eq_left ht] at h₂
+  exact h₂.congr h₁ (h₁ t ht)
 
 end
 

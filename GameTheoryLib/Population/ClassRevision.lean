@@ -327,16 +327,6 @@ theorem isPotential_loadGame (hd : ∀ b, Continuous (d b)) :
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun θ _ => Finset.sum_congr rfl fun b _ => by ring
 
-/-- The potential of a load game is continuous. -/
-private theorem continuous_potential (hd : ∀ b, Continuous (d b)) :
-    Continuous fun x : Θ → StdSimplex ℝ B =>
-      (∑ b, ∫ s in 0..(w.iConvexComb x).weights b, d b s) +
-        ∑ θ, w.weights θ * ∑ b, (x θ).weights b * e θ b :=
-  (continuous_finsetSum _ fun b _ => (intervalIntegral.continuous_primitive
-    (fun r s => (hd b).intervalIntegrable r s) 0).comp (continuous_load b)).add
-      (continuous_finsetSum _ fun θ _ => continuous_const.mul
-        (continuous_finsetSum _ fun b _ => (continuous_weights θ b).mul continuous_const))
-
 /-- The payoffs of a load game are Lipschitz in the state, if they are Lipschitz in the load. -/
 theorem isLipschitzOnStates_payoff_loadGame {c : Θ → B → ℝ → ℝ} {K : ℝ}
     (hc : ∀ θ b, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, |c θ b s - c θ b t| ≤ K * |s - t|)
@@ -346,6 +336,44 @@ theorem isLipschitzOnStates_payoff_loadGame {c : Θ → B → ℝ → ℝ} {K : 
   simp only [weights_load]
   exact IsLipschitzOnStates.sum _ fun ψ _ =>
     (IsLipschitzOnStates.const _).mul (IsLipschitzOnStates.weights (A := fun _ => B) ψ b)
+
+/-- A load game has a potential that is Lipschitz in the state, if the common part of the payoff is
+continuous on `[0, 1]`. -/
+theorem exists_isPotential_loadGame (hd : ∀ b, ContinuousOn (d b) (Icc 0 1)) :
+    ∃ P, IsLipschitzOnStates P ∧
+      (loadGame w fun θ b s => d b s + e θ b).IsPotential w.weights P := by
+  -- Outside of `[0, 1]`, the common part does not matter, so make it continuous there.
+  let d' (b : B) : ℝ → ℝ := IccExtend zero_le_one ((Icc (0 : ℝ) 1).domRestrict (d b))
+  have hd' (b : B) : Continuous (d' b) :=
+    (continuousOn_iff_continuous_domRestrict.1 (hd b)).Icc_extend'
+  have heq : (loadGame w fun θ b s => d b s + e θ b) = loadGame w fun θ b s => d' b s + e θ b := by
+    simp only [loadGame, mk.injEq]
+    funext x θ b
+    rw [show d' b _ = _ from IccExtend_of_mem _ _ (weights_mem (w.iConvexComb x) b),
+      domRestrict_apply]
+  rw [heq]
+  refine ⟨_, ?_, isPotential_loadGame hd'⟩
+  have hw (θ : Θ) (b : B) : IsLipschitzOnStates fun x : Θ → StdSimplex ℝ B => (x θ).weights b :=
+    IsLipschitzOnStates.weights (A := fun _ => B) θ b
+  refine (IsLipschitzOnStates.sum _ fun b _ => ?_).add (IsLipschitzOnStates.sum _ fun θ _ =>
+    (IsLipschitzOnStates.const _).mul (IsLipschitzOnStates.sum _ fun b _ =>
+      (hw θ b).mul (IsLipschitzOnStates.const _)))
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn (hd' b).continuousOn
+    (s := Icc (0 : ℝ) 1)
+  refine IsLipschitzOnStates.comp (f := fun x : Θ → StdSimplex ℝ B => (w.iConvexComb x).weights b)
+    (h := fun r => ∫ s in 0..r, d' b s) (C := C) ?_ fun x y => ?_
+  · simp only [weights_load]
+    exact IsLipschitzOnStates.sum _ fun θ _ => (IsLipschitzOnStates.const _).mul (hw θ b)
+  · rw [intervalIntegral.integral_interval_sub_left ((hd' b).intervalIntegrable _ _)
+      ((hd' b).intervalIntegrable _ _)]
+    exact intervalIntegral.norm_integral_le_of_norm_le_const fun s hs => hC s
+      (uIcc_subset_Icc (weights_mem _ b) (weights_mem _ b) (uIoc_subset_uIcc hs))
+
+omit [Fintype B] [Fintype Θ] in
+/-- The loads are continuous in the state. -/
+theorem continuous_iConvexComb_state [Finite B] [Finite Θ] :
+    Continuous fun x : Θ → StdSimplex ℝ B => w.iConvexComb x :=
+  (StdSimplex.isEmbedding_toFun_comp_weights ℝ B).continuous_iff.2 (continuous_pi continuous_load)
 
 omit [Fintype Θ] in
 /-- **A continuous function that is the same at all equilibria** of a load game tends to this value
@@ -361,20 +389,9 @@ theorem IsRevisionPath.tendsto_of_loadGame [Finite Θ] {Y : Type*} [TopologicalS
     (hc : ∀ x, (loadGame w fun θ b s => d b s + e θ b).IsNashEquilibrium x → φ x = c) :
     Tendsto (fun t => φ (y t)) atTop (𝓝 c) := by
   have := Fintype.ofFinite Θ
-  -- Outside of `[0, 1]`, the common part does not matter, so make it continuous there.
-  let d' (b : B) : ℝ → ℝ := IccExtend zero_le_one ((Icc (0 : ℝ) 1).domRestrict (d b))
-  have hd' (b : B) : Continuous (d' b) :=
-    (continuousOn_iff_continuous_domRestrict.1 (hd b)).Icc_extend'
-  have heq : (loadGame w fun θ b s => d b s + e θ b) = loadGame w fun θ b s => d' b s + e θ b := by
-    simp only [loadGame, mk.injEq]
-    funext x θ b
-    rw [show d' b _ = _ from IccExtend_of_mem _ _ (weights_mem (w.iConvexComb x) b),
-      domRestrict_apply]
-  have hG := continuous_payoff_loadGame (w := w) (c := fun θ b s => d b s + e θ b) fun θ b =>
-    (hd b).add continuousOn_const
-  rw [heq] at hρ hρ' hc hG
-  exact hy.tendsto_of_forall_isNashEquilibrium hw (isPotential_loadGame hd')
-    (continuous_potential hd') hG hρc hρ hρ' hφ hc
+  obtain ⟨P, hPl, hP⟩ := exists_isPotential_loadGame (w := w) (e := e) hd
+  exact hy.tendsto_of_forall_isNashEquilibrium hw hP hPl.continuous
+    (continuous_payoff_loadGame fun θ b => (hd b).add continuousOn_const) hρc hρ hρ' hφ hc
 
 omit [Fintype Θ] in
 /-- **The loads converge from each start.** Let the common part of the payoff fall with the load.
@@ -388,9 +405,8 @@ theorem IsRevisionPath.tendsto_loads [Finite Θ] (hd : ∀ b, StrictAntiOn (d b)
     {y : ℝ → Θ → StdSimplex ℝ B} (hy : IsRevisionPath ρ y) {p : Θ → StdSimplex ℝ B}
     (hp : (loadGame w fun θ b s => d b s + e θ b).IsNashEquilibrium p) :
     Tendsto (fun t => w.iConvexComb (y t)) atTop (𝓝 (w.iConvexComb p)) :=
-  hy.tendsto_of_loadGame hdc hw hρc hρ hρ'
-    ((StdSimplex.isEmbedding_toFun_comp_weights ℝ B).continuous_iff.2
-      (continuous_pi continuous_load)) fun _ hx => iConvexComb_eq_of_isNashEquilibrium hd hx hp
+  hy.tendsto_of_loadGame hdc hw hρc hρ hρ' continuous_iConvexComb_state
+    fun _ hx => iConvexComb_eq_of_isNashEquilibrium hd hx hp
 
 end Loads
 

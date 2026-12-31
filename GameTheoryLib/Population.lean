@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Population.BestResponse
 public import GameTheoryLib.Population.Carrier
 public import GameTheoryLib.Population.ClassReplicator
 public import GameTheoryLib.Population.ClassRevision
@@ -19,6 +20,7 @@ public import GameTheoryLib.Population.LongRun
 public import GameTheoryLib.Population.NormalForm
 public import GameTheoryLib.Population.Permanence
 public import GameTheoryLib.Population.Players
+public import GameTheoryLib.Population.PlayersPotential
 public import GameTheoryLib.Population.Potential
 public import GameTheoryLib.Population.PriceOfAnarchy
 public import GameTheoryLib.Population.Replicator

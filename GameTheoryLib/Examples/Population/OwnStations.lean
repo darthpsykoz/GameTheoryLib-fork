@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Examples.Population.BaseStations
+public import GameTheoryLib.Population.BestResponse
 public import GameTheoryLib.Population.ClassRevision
 public import GameTheoryLib.Population.ClassStability
 
@@ -32,7 +33,8 @@ The replicator dynamics need some users at their own station at the start. If al
 place are together at one station, then they can stay there forever
 (`exists_isReplicatorPath_stay`). This does not happen if the users compare the payoffs of all
 stations. Then they learn to use their own station from each start
-(`exists_forall_tendsto_own`).
+(`exists_forall_tendsto_own`). The same is true if they always change to a best station
+(`exists_forall_tendsto_own_bestResponse`).
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §3.5.3.2 for
 several classes and §8.3.2 for the choice of a base station. The example is our own.
@@ -227,6 +229,31 @@ theorem exists_forall_tendsto_own [Fintype B] (hσ₀ : 0 < σ₀) (hK : 0 < K) 
   exact ((isStrictEquilibrium_own hP hα hg hown hw).isGloballyEvolutionarilyStable
     (fun s => (BaseStations.strictAntiOn_rate hσ hK hP s).antitoneOn) hw₀).eq_of_isNashEquilibrium
       hw₀ hz
+
+/-- **Best responses lead to the own station from each start.** Let all stations have the same
+noise, let the same number of users be in each place, and let the gain from each place be best to
+the own station. Then a path of the best response dynamics starts at each state, and all paths
+converge to the state where all users are at their own station. -/
+theorem exists_forall_tendsto_own_bestResponse [Finite B] (hσ₀ : 0 < σ₀) (hK : 0 < K) (hP : 0 < P)
+    (hα : 0 < α) (hg : ∀ θ s, 0 < g θ s) (hown : ∀ θ s, s ≠ θ → g θ s < g θ θ)
+    {w : StdSimplex ℝ B} (hw : ∀ θ ψ, w.weights θ = w.weights ψ) (x : B → StdSimplex ℝ B) :
+    (∃ y, (game (fun _ => σ₀) K P α g w).IsBestResponsePath y ∧ y 0 = x) ∧
+      ∀ y, (game (fun _ => σ₀) K P α g w).IsBestResponsePath y →
+        Tendsto y atTop (𝓝 fun θ => .single θ) := by
+  have := Fintype.ofFinite B
+  have hw₀ (θ : B) : 0 < w.weights θ := by
+    obtain ⟨ψ, hψ⟩ := w.support_weights_nonempty
+    rw [hw θ ψ]
+    exact (w.weights_nonneg ψ).lt_of_ne (Finsupp.mem_support_iff.1 hψ).symm
+  have hσ (s : B) : 0 < (fun _ => σ₀ : B → ℝ) s := hσ₀
+  obtain ⟨C, hC⟩ := exists_lipschitz (B := B) hσ hK hP
+  refine ⟨exists_isBestResponsePath_loadGame (fun θ s a ha b hb => by
+    rw [add_sub_add_right_eq_sub]
+    exact hC s a ha b hb) x, fun y hy => ?_⟩
+  exact hy.tendsto_of_loadGame (φ := id) (fun s => continuousOn_rate hσ hK hP s) hw₀ continuous_id
+    fun z hz => ((isStrictEquilibrium_own hP hα hg hown hw).isGloballyEvolutionarilyStable
+      (fun s => (BaseStations.strictAntiOn_rate hσ hK hP s).antitoneOn)
+        hw₀).eq_of_isNashEquilibrium hw₀ hz
 
 end Own
 

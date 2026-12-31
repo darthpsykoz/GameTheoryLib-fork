@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8T | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8U | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10H | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2544,6 +2544,24 @@ them the same weight. For six parties with $2,2,2,1,1,1$ seats, no weights are h
 seats.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8t-weights-in-majority-games). `[MSZ20]` §21.7 (historical: `[Pel68]`).
+
+### 8U Sharing costs and savings
+
+- [x] **Dual games.** In the [dual game](GameTheoryLib/Coalitional/Dual.lean), a coalition is worth what the group loses without it. The
+  Shapley value is the same (`shapleyValue_dual`). If the worths are costs, then the core of the dual game contains the payments
+  for which no coalition can save by leaving (`mem_core_dual_iff`).
+- [x] **Common facilities.** A [facility](GameTheoryLib/Coalitional/CostSharing.lean) has several parts with costs and users. With the
+  Shapley value, the users of each part share its cost equally (`shapleyValue_costGame`). No coalition pays more than its own cost
+  (`sum_shapleyValue_costGame_le`). Runways and roads without cycles are special cases.
+- [x] **Queues.** Customers with jobs of different lengths can [change their places](GameTheoryLib/Coalitional/Sequencing.lean). The best
+  order collects the positive savings of pairs (`isGreatest_saving`). The game is convex (`isConvex_sequencingGame`). Two ways to
+  share the savings are in the core: the Shapley value, and equal shares for each pair (`equalGainSplit_mem_core`).
+
+**Examples.** Eight planes share a [runway](GameTheoryLib/Examples/Coalitional/Runway.lean). Three customers wait for an
+[architect](GameTheoryLib/Examples/Coalitional/Queue.lean).
+
+**Plan & Read.** [Implementation plan](plans/8.md#8u-sharing-costs-and-savings). `[MSZ20]` §17.1.6 and Exercises 18.15, 19.17–19.19
+and 19.30 (historical: `[CPT89]`).
 
 ---
 

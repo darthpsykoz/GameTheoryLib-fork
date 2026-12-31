@@ -167,6 +167,23 @@ example : ∃ x ∈ Parliament.six.nucleolus,
 
 end Parliament
 
+section Queue
+
+open CoalitionalGame
+
+-- There are two different ways to share the savings such that no coalition can do better.
+example : (sequencingGame Queue.time Queue.loss).shapleyValue ∈
+      (sequencingGame Queue.time Queue.loss).core ∧
+    equalGainSplit Queue.time Queue.loss ∈ (sequencingGame Queue.time Queue.loss).core ∧
+    (sequencingGame Queue.time Queue.loss).shapleyValue ≠ equalGainSplit Queue.time Queue.loss := by
+  refine ⟨(isConvex_sequencingGame _ _).shapleyValue_mem_core, equalGainSplit_mem_core _ _,
+    fun h => ?_⟩
+  have := congrFun h 0
+  rw [Queue.shapleyValue_eq, Queue.equalGainSplit_eq] at this
+  norm_num at this
+
+end Queue
+
 section RicherOffer
 
 open BargainingGame
@@ -181,6 +198,19 @@ example : smallOffer.alternatives ⊆ richerOffer.alternatives ∧
   norm_num at this
 
 end RicherOffer
+
+section Runway
+
+open CoalitionalGame
+
+-- The two planes that need the whole runway pay 2500, which is less than its cost.
+example : (costGame Runway.cost Runway.users).shapleyValue 6 +
+    (costGame Runway.cost Runway.users).shapleyValue 7 = 2500 := by
+  rw [Runway.shapleyValue_eq]
+  change (1250 : ℝ) + 1250 = 2500
+  norm_num
+
+end Runway
 
 section SecurityCouncil
 

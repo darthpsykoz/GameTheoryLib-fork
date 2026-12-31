@@ -12,7 +12,9 @@ public import GameTheoryLib.Examples.Coalitional.NashAxioms
 public import GameTheoryLib.Examples.Coalitional.NewFamily
 public import GameTheoryLib.Examples.Coalitional.PairGame
 public import GameTheoryLib.Examples.Coalitional.Parliament
+public import GameTheoryLib.Examples.Coalitional.Queue
 public import GameTheoryLib.Examples.Coalitional.RicherOffer
+public import GameTheoryLib.Examples.Coalitional.Runway
 public import GameTheoryLib.Examples.Coalitional.SecurityCouncil
 public import GameTheoryLib.Examples.Coalitional.SquareGame
 public import GameTheoryLib.Examples.Coalitional.Talmud

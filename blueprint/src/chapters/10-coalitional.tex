@@ -25,7 +25,9 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 They include the assignment games of \leanmod{GameTheoryLib.Coalitional.Assignment}, whose prices are in
 \leanmod{GameTheoryLib.Coalitional.AssignmentPrices}, and new players in \leanmod{GameTheoryLib.Coalitional.AssignmentEntrants}.
 \leanmod{GameTheoryLib.Coalitional.Flow} and \leanmod{GameTheoryLib.Coalitional.SpanningTree} study games on networks, with
-the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. Games without transferable utility
+the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. Dual games are in
+\leanmod{GameTheoryLib.Coalitional.Dual}. They help to share costs in \leanmod{GameTheoryLib.Coalitional.CostSharing} and the savings in
+a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 
 \section{Imputations and the core}
@@ -2182,4 +2184,137 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \uses{thm:nucleolus-weights, lem:majority-quota, thm:nucleolus-core}
   In the first game, any two parties win, and equal weights are homogeneous. In the second game, homogeneous weights would be equal within both groups, say $a$ and $b$. Then $3a = 2a + b = a + 3b$, so all weights are $0$. The nucleolus is also equal within both groups, and its quota is at least $\frac59$. So
   $2a + b \ge \frac59$, $a + 3b \ge \frac59$ and $3a + 3b = 1$. The only solution is $a = \frac29$ and $b = \frac19$.
+\end{proof}
+
+\section{Sharing costs and savings}
+
+\begin{definition}[Dual game]
+  \label{def:dual-game}
+  \lean{GameTheoryLib.CoalitionalGame.dual, GameTheoryLib.CoalitionalGame.dual_worth, GameTheoryLib.CoalitionalGame.dual_dual}
+  \leanok
+  \uses{def:coalitional-game}
+  The dual of a game $v$ is $v^*(S) = v(N) - v(N \setminus S)$. It satisfies $v^{**} = v$~\cite[Exercise~19.17]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Value and core of the dual game]
+  \label{thm:dual-game}
+  \lean{GameTheoryLib.CoalitionalGame.shapleyValue_dual, GameTheoryLib.CoalitionalGame.mem_core_dual_iff, GameTheoryLib.CoalitionalGame.isConvex_dual_iff}
+  \leanok
+  \uses{def:dual-game, def:shapley-value, def:core, def:convex-game}
+  \begin{enumerate}
+    \item The Shapley values of $v$ and $v^*$ are the same~\cite[Exercise~19.17]{MaschlerSolanZamir2020}.
+    \item The core of $v^*$ consists of all $x$ with $x(N) = v(N)$ and $x(S) \le v(S)$ for all $S$.
+    \item The game $v^*$ is convex if and only if $v(S \cup T) + v(S \cap T) \le v(S) + v(T)$ for all $S$ and $T$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $i \notin S$, let $S' = N \setminus (S \cup \{i\})$. Then $v^*(S \cup \{i\}) - v^*(S) = v(S' \cup \{i\}) - v(S')$. The formula for the Shapley value gives $S$ and $S'$ the same weight. The other two parts follow from the complements of the coalitions.
+\end{proof}
+
+\begin{definition}[Cost game of a facility]
+  \label{def:cost-game}
+  \lean{GameTheoryLib.CoalitionalGame.costGame, GameTheoryLib.CoalitionalGame.roadUsers}
+  \leanok
+  \uses{def:coalitional-game}
+  A facility has parts $e$ with costs $k_e$ and sets of users $U_e \subseteq N$. The cost of a coalition $S$ is $c(S) = \sum_{e : U_e \cap S \ne \emptyset} k_e$. For a graph with a town and the homes of the players, the users of a road $e$ are the players who cannot reach
+  the town without $e$.
+\end{definition}
+
+\begin{theorem}[Equal shares for each part]
+  \label{thm:cost-shares}
+  \lean{GameTheoryLib.CoalitionalGame.dual_costGame_worth, GameTheoryLib.CoalitionalGame.shapleyValue_costGame, GameTheoryLib.CoalitionalGame.isConvex_dual_costGame, GameTheoryLib.CoalitionalGame.sum_shapleyValue_costGame_le}
+  \leanok
+  \uses{def:cost-game, def:dual-game, def:shapley-value, def:convex-game}
+  The Shapley value of player $i$ in the cost game is $\sum_{e : i \in U_e} k_e / |U_e|$. If all $k_e \ge 0$, then the dual game is convex, and no coalition pays more than $c(S)$ with the Shapley value.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:dual-game, lem:dividend, thm:convex-shapley}
+  In the dual game, $S$ is worth the sum of $k_e$ over all $e$ with $\emptyset \ne U_e \subseteq S$. So the dividend of $T$ is the sum of $k_e$ over all $e$ with $U_e = T$. The Shapley value shares each dividend equally.
+\end{proof}
+
+\begin{theorem}[Runways and roads]
+  \label{thm:runway-roads}
+  \lean{GameTheoryLib.CoalitionalGame.costGame_runway_worth, GameTheoryLib.CoalitionalGame.mem_roadUsers_iff, GameTheoryLib.CoalitionalGame.shapleyValue_costGame_road, GameTheoryLib.CoalitionalGame.isLeast_costGame_road}
+  \leanok
+  \uses{def:cost-game, def:shapley-value}
+  \begin{enumerate}
+    \item Let each plane use the segments of a runway up to its last one. Then $c(S)$ is the cost of the segments up to the last one that $S$ needs~\cite[Exercise~19.18]{MaschlerSolanZamir2020}.
+    \item In a tree, the users of a road are the players who have it on their path to the town. With the Shapley value, each player pays an equal share of every road on this path~\cite[Exercise~19.19]{MaschlerSolanZamir2020}.
+    \item In a tree with $k \ge 0$, $c(S)$ is the least cost of a set of roads that connects all homes of $S$ to the town.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:cost-shares}
+  Paths in a tree are unique, so all roads on a path are necessary. Every set of roads that connects $S$ to the town contains all roads that are necessary for some member. These roads are also enough.
+\end{proof}
+
+\begin{proposition}[Eight planes]
+  \label{prop:runway}
+  \lean{GameTheoryLib.Examples.Runway.cost, GameTheoryLib.Examples.Runway.last, GameTheoryLib.Examples.Runway.users, GameTheoryLib.Examples.Runway.shapleyValue_eq, GameTheoryLib.Examples.Runway.shared, GameTheoryLib.Examples.Runway.core_shared_eq_empty_and_dual_nonempty}
+  \leanok
+  \uses{def:cost-game, def:shapley-value, def:core, def:dual-game}
+  A runway has segments with the costs $2000$, $1200$, $900$ and $1000$. Two planes need only the first segment, three need two segments, one needs three, and two need all. With the Shapley value they pay $250$, $450$, $750$ and $1250$ each~\cite[Exercise~19.18]{MaschlerSolanZamir2020}.
+  For one segment and two planes, the core of the cost game is empty, but the core of its dual is not~\cite[Exercise~18.15]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:cost-shares, thm:convex-core}
+  The segments have $8$, $6$, $3$ and $2$ users. In the second game, each plane alone costs as much as both together.
+\end{proof}
+
+\begin{definition}[Sequencing game]
+  \label{def:sequencing-game}
+  \lean{GameTheoryLib.CoalitionalGame.completionTime, GameTheoryLib.CoalitionalGame.IsAdmissibleOrder, GameTheoryLib.CoalitionalGame.saving, GameTheoryLib.CoalitionalGame.swapGain, GameTheoryLib.CoalitionalGame.sequencingGame, GameTheoryLib.CoalitionalGame.equalGainSplit}
+  \leanok
+  \uses{def:coalitional-game}
+  Customers wait in a queue in the order of $N$. The job of $i$ takes the time $p_i$, and $i$ loses $a_i$ per unit of time until it is done. A new order is allowed for $S$ if everybody outside of $S$ keeps the same customers in front~\cite[\S 17.1.6]{MaschlerSolanZamir2020}. For $i < j$, let
+  $g_{ij} = \max(0, a_j p_i - a_i p_j)$. The worth of $S$ is the sum of $g_{ij}$ over all $i < j$ with $\{i, \ldots, j\} \subseteq S$. In the equal split, $i$ and $j$ get $g_{ij} / 2$ each.
+\end{definition}
+
+\begin{theorem}[The best order]
+  \label{thm:sequencing-best}
+  \lean{GameTheoryLib.CoalitionalGame.isGreatest_saving}
+  \leanok
+  \uses{def:sequencing-game}
+  Let $p_i > 0$ for all $i$. The worth of $S$ is the largest amount that $S$ can save with an allowed order.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  An allowed order saves the sum of $a_j p_i - a_i p_j$ over all $i < j$ that change their order. For such a pair, all customers from $i$ to $j$ are members. This gives the upper bound. For the best order, sort the customers of each group of neighbours in $S$ by $a_i / p_i$, with the largest first.
+\end{proof}
+
+\begin{theorem}[How to share the savings]
+  \label{thm:sequencing-shares}
+  \lean{GameTheoryLib.CoalitionalGame.isConvex_sequencingGame, GameTheoryLib.CoalitionalGame.shapleyValue_sequencingGame, GameTheoryLib.CoalitionalGame.equalGainSplit_mem_core}
+  \leanok
+  \uses{def:sequencing-game, def:convex-game, def:shapley-value, def:core}
+  A sequencing game is convex, so its Shapley value is in the core. The Shapley value shares each $g_{ij}$ equally among all customers from $i$ to $j$. The equal split of each $g_{ij}$ between $i$ and $j$ is also in the core. Sequencing games are due to~\cite{CurielPederzoliTijs1989}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:cost-shares, thm:dual-game}
+  The game is the dual of the cost game with a part for each pair $i < j$, the cost $g_{ij}$ and the users $\{i, \ldots, j\}$. In the equal split, $S$ gets at least $g_{ij}$ for each pair in $S$.
+\end{proof}
+
+\begin{proposition}[Three customers of an architect]
+  \label{prop:queue}
+  \lean{GameTheoryLib.Examples.Queue.time, GameTheoryLib.Examples.Queue.loss, GameTheoryLib.Examples.Queue.worth_eq, GameTheoryLib.Examples.Queue.shapleyValue_eq, GameTheoryLib.Examples.Queue.equalGainSplit_eq}
+  \leanok
+  \uses{def:sequencing-game, def:shapley-value}
+  Let $p = (3, 4, 2)$ and $a = (2000, 1500, 3000)$. The last two customers can save $9000$, and all three can save $14000$~\cite[\S 17.1.6]{MaschlerSolanZamir2020}. The Shapley value is $(5000, 18500, 18500) / 3$, and the equal split is $(2500, 4500, 7000)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sequencing-shares}
+  Here $g_{12} = 0$, $g_{13} = 5000$ and $g_{23} = 9000$.
 \end{proof}

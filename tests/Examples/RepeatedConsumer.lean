@@ -790,6 +790,27 @@ example : ∃ τ : Plan, ∃ δ > 0, ∀ᶠ n in atTop, gain (lastAction fun o =
 
 end ServerRequests
 
+section ShapleyCycle
+
+open GameTheoryLib.Examples.ShapleyCycle Filter StrategicGame
+open scoped Topology
+
+-- The play of the book starts with the first two actions. Its beliefs have no limit.
+example : ∃ s : ℕ → game.toStrategicGame.Profile, s 0 .row = (0 : Fin 3) ∧ s 0 .col = (0 : Fin 3) ∧
+    game.toStrategicGame.IsFictitiousPlay s ∧
+      ∀ z, ¬ Tendsto (game.toStrategicGame.beliefs s) atTop (𝓝 z) := by
+  have (i : TwoPlayer) : Finite (game.toStrategicGame.strategy i) := by
+    cases i <;> exact inferInstanceAs (Finite (Fin 3))
+  obtain ⟨s, h₀, hs⟩ := exists_isFictitiousPlay (G := game.toStrategicGame)
+    (game.profile (0 : Fin 3) (0 : Fin 3))
+  have hr : s 0 .row = (0 : Fin 3) := congrFun h₀ .row
+  have hc : s 0 .col = (0 : Fin 3) := congrFun h₀ .col
+  refine ⟨s, hr, hc, hs, not_tendsto_beliefs hs ?_⟩
+  rw [hr, hc]
+  exact fun h => absurd h (by decide : (0 : Fin 3) ≠ 0 + 1)
+
+end ShapleyCycle
+
 section SharedReceiver
 
 open GameTheoryLib.Examples.SharedReceiver

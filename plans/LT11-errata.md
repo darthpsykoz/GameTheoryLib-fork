@@ -223,7 +223,8 @@ does not converge in rock, paper, scissors, and they refer to Shapley (1964). In
 [RockPaperScissorsPlay.lean](../GameTheoryLib/Examples/Repeated/RockPaperScissorsPlay.lean)). By Robinson's theorem, such a result holds in each finite zero-sum game with only one
 equilibrium. The actions themselves do not settle. But this is not what Definition 144 asks for.
 
-In the game of Shapley, the sum of the payoffs is not constant: the players get $(2,1)$, $(1,2)$ or $(0,0)$ (*Handbook of Game Theory*, vol. 3, ch. 44, §12). His paper was not read.
+In the game of Shapley, the sum of the payoffs is not constant: the players get $(2,1)$, $(1,2)$ or $(0,0)$ (*Handbook of Game Theory*, vol. 3, ch. 44, §12). There, the
+frequencies do not converge for a good start (`not_tendsto_beliefs` in [ShapleyCycle.lean](../GameTheoryLib/Examples/Repeated/ShapleyCycle.lean)). His paper was not read.
 
 ## Costs of a change
 

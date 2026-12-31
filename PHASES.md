@@ -15,7 +15,7 @@ proved results.
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2O | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
-| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L, 3M | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
+| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3N | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
@@ -978,6 +978,27 @@ with probability $5/28$.
 
 **Plan & Read.** [Implementation notes](plans/3M.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
 [Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[ASZ02]` §4.1. Historical: `[Dre62]` and `[vSt91]`.
+
+### 3N Announced inspections
+
+- [x] **Find out if an inspector should announce the inspection strategy.** As in 3M, there are $n$ stages, $m$
+  inspections, and at most one violation. But now a detected violation is also
+  [bad for the inspector](GameTheoryLib/Dynamic/AnnouncedInspection.lean), with a loss $a<1$. So the game is not zero-sum.
+  - Both players mix at each stage with some, but not enough inspections left, and the probabilities are unique in a
+    subgame-perfect equilibrium (`isSubgamePerfect_iff`). Both payoffs have explicit formulas
+    (`IsSubgamePerfect.payoff_eq`).
+  - If the inspector announces a strategy at the start, then the same strategy is optimal. The inspectee behaves legally
+    as long as inspections are left (`isStackelbergEquilibrium_announcement`). The inspectee gets the same as before, and
+    the inspector gets more (`IsSubgamePerfect.payoff_lt_announcement`).
+
+**Example.** A food inspector can [visit a restaurant once in two weeks](GameTheoryLib/Examples/Dynamic/SpotCheck.lean),
+with $a=1/2$ and $b=1$. The inspector expects $-2/3$ with a secret plan and $-1/3$ with a published plan.
+
+**Boundary.** The inspectee is indifferent between legal behavior and a violation. The best announcement assumes that ties
+are broken in favor of the inspector.
+
+**Plan & Read.** [Implementation notes](plans/3N.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
+[Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[ASZ02]` §§4.1 and 5.2. Historical: `[Mas66]`.
 
 ---
 

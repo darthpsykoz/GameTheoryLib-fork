@@ -316,6 +316,12 @@ run_cmd do
 #print axioms GameTheoryLib.SequentialInspection.cost_optimal
 #print axioms GameTheoryLib.SequentialInspection.isSaddlePoint_blindGame
 
+-- Phase 3 · Announced inspections (3N)
+#print axioms GameTheoryLib.SequentialInspection.isSubgamePerfect_iff
+#print axioms GameTheoryLib.SequentialInspection.isSubgamePerfect_announcement
+#print axioms GameTheoryLib.SequentialInspection.isStackelbergEquilibrium_announcement
+#print axioms GameTheoryLib.SequentialInspection.IsSubgamePerfect.payoff_lt_announcement
+
 -- Phase 4 · Quadratic games (4A)
 #print axioms GameTheoryLib.MathlibExtras.posDef_schurComplement_right
 #print axioms GameTheoryLib.MathlibExtras.isUnit_fromBlocks_neg
@@ -1033,6 +1039,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_nashSolution
 #print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_weightedNashSolution
 #print axioms GameTheoryLib.Examples.TestBan.cost_le
+#print axioms GameTheoryLib.Examples.SpotCheck.isStackelbergEquilibrium_published
 
 -- Headline worked examples · ExtensiveForm
 #print axioms GameTheoryLib.Examples.EntryDeterrence.isNashEquilibrium_iff

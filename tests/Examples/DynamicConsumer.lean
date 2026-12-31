@@ -255,6 +255,18 @@ example : SplitTheUnit.game.weightedNashSolution (fun i => (bif i then 3 else 1 
 
 end SplitTheUnit
 
+section SpotCheck
+
+open SequentialInspection
+
+-- Publishing the plan halves the loss of the inspector.
+example {σ τ : LegalStrategy} (h : IsSubgamePerfect (1 / 2) 1 2 1 σ τ) :
+    2 * SpotCheck.game.payoff₁ (announcement 1 2 1) legal = SpotCheck.game.payoff₁ σ τ := by
+  rw [SpotCheck.payoff_published.1, (SpotCheck.payoff_equilibrium h).1]
+  norm_num
+
+end SpotCheck
+
 section TestBan
 
 open SequentialInspection

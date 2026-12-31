@@ -197,6 +197,7 @@ GameTheoryLib/
 ├── Dynamic.lean                        (umbrella)
 ├── Dynamic/                            state-space multi-stage & control games
 │   ├── AlternatingOffers.lean            bargaining with alternating offers (Phase 3L)
+│   ├── AnnouncedInspection.lean          inspections with a loss for both players (Phase 3N)
 │   ├── Defs.lean                         DynamicGame, History, JointRule, trajectory, totalCost, costToGo
 │   ├── Observation.lean                  causal observations, policies & refinement decoders
 │   ├── Invariance.lean                   stationary controlledPre, IsControlledInvariant, safetySet, reachSet (`Invariance` ns)
@@ -648,6 +649,7 @@ Active module flow:
   NormalForm/Smoothness + Repeated/NoRegret/CoarseCorrelated ──► Repeated/NoRegret/PriceOfAnarchy
   NormalForm/ZeroSum/SaddlePoint ──► Dynamic/Guarantees
   NormalForm/TwoPlayer ──► Dynamic/SequentialInspection
+  Dynamic/SequentialInspection + NormalForm/Stackelberg ──► Dynamic/AnnouncedInspection
   Dynamic/Defs ──► Dynamic/Observation ──► Dynamic/{Guarantees, FeedbackNash}
   Dynamic/Guarantees ──► Dynamic/{Minimax, Reachability}
   Dynamic/{FeedbackNash, Minimax} ──► Dynamic/Existence

@@ -22,7 +22,8 @@ This chapter develops Phase~3 of GameTheoryLib:
   \item \textbf{Bargaining with alternating offers:}
         \leanmod{GameTheoryLib.Dynamic.AlternatingOffers}.
   \item \textbf{A limited number of inspections:}
-        \leanmod{GameTheoryLib.Dynamic.SequentialInspection}.
+        \leanmod{GameTheoryLib.Dynamic.SequentialInspection},
+        \leanmod{GameTheoryLib.Dynamic.AnnouncedInspection}.
 \end{itemize}
 
 \section{Finite-horizon dynamics and causal observations}
@@ -945,4 +946,99 @@ game in which the players can agree on every division of one unit.
   \leanok
   \uses{thm:sequential-inspection}
   $s(10, 2) = 56$ and $s(9, 1) = 10$.
+\end{proof}
+
+\section{Announced inspections}
+
+\begin{definition}[Inspections with a loss for both players]
+  \label{def:announced-inspection}
+  \lean{GameTheoryLib.SequentialInspection.LegalStrategy, GameTheoryLib.SequentialInspection.gain, GameTheoryLib.SequentialInspection.continuation, GameTheoryLib.SequentialInspection.IsSubgamePerfect}
+  \leanok
+  \uses{def:nash-eq}
+  There are $n$ stages and $m$ inspections, and the inspectee can break the rules once. A violation without an inspection
+  gives $-1$ to the inspector and $1$ to the inspectee. If the inspector catches the inspectee, then the inspector gets $-a$ and
+  the inspectee gets $-b$, where $0 < a < 1$ and $b > 0$. Without a violation, both get zero. The game ends after a violation.
+  If no inspections are left, then the inspectee breaks the rules. If there are enough inspections for all stages, then the inspectee behaves
+  legally. Otherwise, both players choose probabilities, which can depend on the earlier
+  inspections~\cite[\S4.1, Figure~3]{AvenhausVonStengelZamir2002}.
+
+  Two strategies are \emph{subgame perfect} if they are a Nash equilibrium after every history of inspections with legal
+  behavior.
+\end{definition}
+
+\begin{lemma}[The value depends strictly on the inspections and the penalty]
+  \label{lem:inspection-strict}
+  \lean{GameTheoryLib.SequentialInspection.weight_lt_weight, GameTheoryLib.SequentialInspection.value_one_lt_value_one, GameTheoryLib.SequentialInspection.value_one_succ_lt, GameTheoryLib.SequentialInspection.value_legal, GameTheoryLib.SequentialInspection.value_violation}
+  \leanok
+  \uses{def:inspection-value}
+  Let $v_c(n, m)$ be the number $v(n, m, 1)$ of Definition~\ref{def:inspection-value} with $c$ in place of $b$, where $c > -1$.
+  \begin{enumerate}
+    \item If $m < n$, then $v_c(n, m + 1) < v_c(n, m)$.
+    \item If $0 < m < n$ and $c < c'$, then $v_{c'}(n, m) < v_c(n, m)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:inspection-value}
+  The two equations in the proof of Lemma~\ref{lem:inspection-value} also hold for $c > -1$, and $s(n, m) > 0$ for $m \le n$. By the
+  first one, $v_c(n + 1, m + 1)$ is an average of $v_c(n, m)$ and $v_c(n, m + 1)$ with positive weights. So~(1) follows by
+  induction on $n$. For~(2), Pascal's rule and induction show that $s(n, m)$ is strictly increasing in $c$.
+\end{proof}
+
+\begin{theorem}[Equilibrium of the inspection game]
+  \label{thm:announced-inspection-equilibrium}
+  \lean{GameTheoryLib.SequentialInspection.isSubgamePerfect_iff, GameTheoryLib.SequentialInspection.isSubgamePerfect_announcement, GameTheoryLib.SequentialInspection.IsSubgamePerfect.payoff_eq}
+  \leanok
+  \uses{def:announced-inspection, def:inspection-value}
+  Two strategies are subgame perfect if and only if at each stage with $m'$ inspections and $n'$ stages left, where $0 < m' < n'$, the
+  inspector uses the probability $p$ of Definition~\ref{def:inspection-value} for the penalty $b$, and the inspectee uses the
+  probability $q$ for $-a$ in place of $b$. Such strategies exist. The inspector gets $-v_{-a}(n, m)$ and the inspectee gets
+  $v_b(n, m)$~\cite[Theorem~4.1]{AvenhausVonStengelZamir2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:inspection-strict}
+  With these probabilities, each player makes the other one indifferent at every stage. So the payoff of each player does not
+  depend on the own strategy, which gives an equilibrium. For the converse, use induction on the number of stages left. By the induction
+  hypothesis, the payoffs after this stage do not depend on the own strategy. So the probabilities at this stage are an equilibrium of a
+  $2 \times 2$ game. By Lemma~\ref{lem:inspection-strict}, the inspector wants to inspect only if there is a violation, and the
+  inspectee wants to break the rules only if there is no inspection. So both probabilities lie strictly between zero and one, and both
+  players are indifferent.
+\end{proof}
+
+\begin{theorem}[The best announcement]
+  \label{thm:announced-inspection}
+  \lean{GameTheoryLib.SequentialInspection.isStackelbergEquilibrium_announcement, GameTheoryLib.SequentialInspection.payoff_announcement, GameTheoryLib.SequentialInspection.IsSubgamePerfect.payoff_lt_announcement}
+  \leanok
+  \uses{def:announced-inspection, def:inspection-value, def:stackelberg}
+  Let the inspector announce a strategy at the start, and let the inspectee break ties in favor of the inspector. Then the equilibrium
+  strategy is an optimal announcement, and legal behavior is a best reply. The inspectee gets $v_b(n, m)$ as before. The inspector gets
+  $-v_b(n, m)$. For $0 < m < n$, this is more than in the equilibrium~\cite[\S5.2]{AvenhausVonStengelZamir2002},~\cite{Maschler1966}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:announced-inspection-equilibrium, lem:inspection-strict}
+  The loss of the inspector is at least the payoff of the inspectee: a detected violation gives $a > 0 > -b$, and the numbers
+  agree in all other cases. Whatever the inspector announces, the inspectee can get $v_b(n, m)$ by making the inspector indifferent in the
+  zero-sum game with the penalty $b$. So the loss is at least $v_b(n, m)$. For the equilibrium strategy, legal behavior is a best
+  reply. Then no violation is detected, so the loss of the inspector is equal to the payoff of the inspectee.
+\end{proof}
+
+\begin{proposition}[One inspection in two weeks]
+  \label{prop:spot-check}
+  \lean{GameTheoryLib.Examples.SpotCheck.first_week, GameTheoryLib.Examples.SpotCheck.payoff_equilibrium, GameTheoryLib.Examples.SpotCheck.payoff_published, GameTheoryLib.Examples.SpotCheck.isStackelbergEquilibrium_published}
+  \leanok
+  \uses{def:announced-inspection, def:stackelberg}
+  Let $n = 2$, $m = 1$, $a = \frac{1}{2}$ and $b = 1$. In the equilibrium, there is an inspection in the first week with the probability
+  $\frac{1}{3}$ and a violation with the probability $\frac{2}{3}$. The payoffs are $-\frac{2}{3}$ and $\frac{1}{3}$. With the best announcement,
+  the payoffs are $-\frac{1}{3}$ and $\frac{1}{3}$~\cite[Figure~7]{AvenhausVonStengelZamir2002}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:announced-inspection-equilibrium, thm:announced-inspection}
+  $s(2, 1) = 3$ for $b = 1$, and $s(2, 1) = \frac{3}{2}$ for $-\frac{1}{2}$ in place of $b$.
 \end{proof}

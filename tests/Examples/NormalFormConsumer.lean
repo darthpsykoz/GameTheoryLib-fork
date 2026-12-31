@@ -685,6 +685,18 @@ example : ∃ P : SecondBest.game.Profile → Convexity.StdSimplex ℝ SecondBes
 
 end SecondBest
 
+section SharedRelays
+
+open SharedRelays
+
+-- Two relays with equal shares only choose half of the efficient effort.
+example : ((relays (Fin 2)).game fun _ s =>
+    (relays (Fin 2)).output s / Fintype.card (Fin 2)).toStrategicGame.IsNashEquilibrium
+      (same (Fin 2) (x := 1 / 4) (by norm_num)) :=
+  isNashEquilibrium_equal_shares _ _ (by norm_num)
+
+end SharedRelays
+
 section SquareRootLoss
 
 open Examples.SquareRootLoss Set

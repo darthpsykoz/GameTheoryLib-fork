@@ -763,6 +763,22 @@ example [Nonempty N] (h3 : 3 ≤ Fintype.card N) (θ : Θ)
 
 end Implementation
 
+section HiddenActions
+
+variable {A S : Type*} [Fintype S] {P : ContractProblem A S} {a : A} {pay : S → ℝ}
+
+-- If both are neutral to risk, then a hidden action costs the principal nothing.
+example (h : P.IsFirstBest a pay) {c : A → ℝ} (hU : ∀ a x, P.agentUtility a x = x - c a)
+    (hW : ∀ x, P.principalUtility x = x) :
+    ∃ pay', P.IsSecondBest a pay' ∧ P.principalPayoff a pay' = P.principalPayoff a pay := by
+  have hW' : P.principalUtility = id := funext hW
+  obtain ⟨h₁, -, h₂⟩ := h.isSecondBest_fee (H := fun a => -c a) (K := fun _ => 1)
+    (fun _ => one_pos) (fun a x => by rw [hU]; ring)
+    (by rw [hW']; exact concaveOn_id convex_univ) (by rw [hW']; exact strictMono_id) rfl
+  exact ⟨_, h₁, h₂⟩
+
+end HiddenActions
+
 section SinglePeaked
 
 variable {N A : Type*} [Fintype N] [LinearOrder A] {u : N → A → ℝ} {p : N → A}

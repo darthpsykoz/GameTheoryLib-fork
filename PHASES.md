@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1J | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2S | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2T | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -857,6 +857,22 @@ monotonic, so no rules lead to it in every equilibrium.
 reports is chosen, then one of them gains by a false report. With the median, the truth is an equilibrium.
 
 **Plan & Read.** [Implementation plan](plans/2S.md). `[Mou94]` §§1.3 and 2.2, and `[GT92]` §4.1.
+
+### 2T Hidden actions
+
+- [x] **Contracts.** A principal hires an [agent](GameTheoryLib/NormalForm/Contract.lean) and sees only the output, not the action. If the agent is
+  neutral to risk, then the principal can sell the output for a fixed fee and loses nothing (`IsFirstBest.isSecondBest_fee`). If the agent does
+  not like risk and prefers another action at each constant wage, then the principal loses something (`IsSecondBest.principalPayoff_lt`).
+- [x] **Partnerships.** [Partners](GameTheoryLib/NormalForm/Partnership.lean) choose efforts and share the output. Let the efforts matter only
+  through one number, and let more effort be costly for some partner. Then no way to share the whole output makes efficient efforts an equilibrium
+  (`IsEfficient.marginal_cost_eq_zero`).
+- [x] **Increasing shares.** If more effort makes high outputs more likely, then the shares cannot all increase with the output
+  (`IsEfficient.exists_not_monotone`).
+
+**Example.** [Relays](GameTheoryLib/Examples/NormalForm/SharedRelays.lean) share the reward for a delivered message. With equal shares, each of $n$
+relays chooses only the share $1 / n$ of the efficient effort. No other way to share gives efficient efforts.
+
+**Plan & Read.** [Implementation plan](plans/2T.md). `[DR94]` §§2.1, 3 and 5.1.
 
 ---
 

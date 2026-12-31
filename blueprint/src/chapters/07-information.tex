@@ -25,9 +25,10 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Communication.RoundProtocol},
         \leanmod{GameTheoryLib.Information.Communication.ByzantineAgreement} and
         \leanmod{GameTheoryLib.Information.Communication.MessageRelay} treat private messages in rounds, also in a network.
-  \item \textbf{Computing with secret numbers (Phase~5Y).}
+  \item \textbf{Computing with secret numbers (Phases~5Y and~5AT).}
         \leanmod{GameTheoryLib.Information.Communication.SecretSharing} and
         \leanmod{GameTheoryLib.Information.Communication.PrivateComputation} treat shares of a secret, and sums and products of shared secrets.
+        \leanmod{GameTheoryLib.Information.Communication.PrivacyLimit} shows that this needs a majority.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
@@ -2420,4 +2421,42 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
 \begin{proof}
   \leanok
   This follows from the formula in Theorem~\ref{thm:market-bargaining}.
+\end{proof}
+
+\section{Private computation needs a majority}
+
+\begin{definition}[Private protocols]
+  \label{def:random-protocol}
+  \lean{GameTheoryLib.RandomProtocol, GameTheoryLib.RandomProtocol.received, GameTheoryLib.RandomProtocol.Computes, GameTheoryLib.RandomProtocol.IsPrivateAgainst, GameTheoryLib.RandomProtocol.IsPrivate}
+  \leanok
+  Player $i$ has a secret number $x_i$ and makes a random choice $r_i$. In each round, each player sends a private message to each player. It depends on the own number, the own choice and the messages that arrived before. At the end, player $i$ computes $f_i(x)$. A group $T$ \emph{learns nothing else} if the following holds for all $x$ and $x'$ with $x_i = x'_i$ and $f_i(x) = f_i(x')$ for $i \in T$: everything that $T$ sees for $x$ and some choices is also possible for $x'$ and some choices. The protocol is \emph{$t$-private} if this holds for all groups of at most $t$ players~\cite[§3.3]{Linial1994}.
+\end{definition}
+
+In Theorem~\ref{thm:private-computation}, the group sees the same things with equal probabilities. This is a stronger form of privacy. So a negative result for the weak form also holds for the strong form.
+
+\begin{lemma}[Two groups]
+  \label{lem:two-groups}
+  \lean{GameTheoryLib.RandomProtocol.eq_of_isPrivateAgainst}
+  \leanok
+  \uses{def:random-protocol}
+  Let the group $T$ and the group $T^c$ of all others learn nothing else. Let $x$ and $y$ be lists of secret numbers, and let $(x_T, y)$ be the list with the numbers $x_i$ for $i \in T$ and $y_i$ for $i \notin T$. Suppose that $f_i(x) = f_i(x_T, y)$ for $i \in T$ and $f_i(x) = f_i(y_T, x)$ for $i \notin T$. Then $f_i(y) = f_i(y_T, x)$ for $i \in T$, and $f_i(y) = f_i(x_T, y)$ for $i \notin T$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Take a run for $x$. There is a run for $(x_T, y)$ in which $T$ sees the same, and a run for $(y_T, x)$ in which $T^c$ sees the same. So the messages between the two groups are the same in all three runs. Now take the choices of $T$ from the third run and the choices of $T^c$ from the second run. By induction over the rounds, each player sees the same as in the own run. This is a run for $y$, and the players compute the results of these two runs.
+\end{proof}
+
+\begin{theorem}[No private ``or'']
+  \label{thm:no-private-or}
+  \lean{GameTheoryLib.RandomProtocol.not_isPrivate_or, GameTheoryLib.RandomProtocol.not_isPrivate_and, GameTheoryLib.Examples.TwoProviders.no_private_veto, GameTheoryLib.Examples.TwoProviders.tellAll, GameTheoryLib.Examples.TwoProviders.computes_differ, GameTheoryLib.Examples.TwoProviders.isPrivate_differ}
+  \leanok
+  \uses{def:random-protocol}
+  Let there be at least two and at most $2 t$ players, and let each player say yes or no. No $t$-private protocol tells all players if somebody says yes~\cite[§3.3]{Linial1994}, and no $t$-private protocol tells them if everybody says yes. But two players can find out in private if their answers are different.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:two-groups}
+  Divide the players into two groups with at most $t$ players each. For ``or'', let all say yes in $x$ and no in $y$. If only one group changes from $x$ to $y$, then the result is still yes. By Lemma~\ref{lem:two-groups}, the result for $y$ is also yes, a contradiction. For ``and'', exchange yes and no. In the last part, both players tell their answers. The own answer and the result already show the other answer.
 \end{proof}

@@ -466,6 +466,18 @@ example {v : Fin 3 → F} (hv : Function.Injective v) (hv0 : ∀ i, v i ≠ 0) (
 
 end PrivateComputation
 
+section PrivacyLimit
+
+open RandomProtocol
+
+-- Four players cannot compute "or" in private if any two of them can work together.
+example (P : RandomProtocol (Fin 4) Bool Prop) (hP : P.Computes fun _ x => ∃ i, x i = true) :
+    ∃ T : Finset (Fin 4), T.card ≤ 2 ∧ ¬P.IsPrivateAgainst (fun _ x => ∃ i, x i = true) T := by
+  by_contra! h
+  exact not_isPrivate_or (t := 2) (by simp) P hP h
+
+end PrivacyLimit
+
 section Trade
 
 open MeasureTheory Set TradingMechanism

@@ -945,6 +945,14 @@ run_cmd do
 #print axioms GameTheoryLib.Search.tendsto_marketShare
 #print axioms GameTheoryLib.Search.tendsto_marketShare_of_number
 
+-- Phase 5AT · Private computation needs a majority
+#print axioms GameTheoryLib.RandomProtocol.eq_of_isPrivateAgainst
+#print axioms GameTheoryLib.RandomProtocol.not_isPrivate_or
+#print axioms GameTheoryLib.RandomProtocol.not_isPrivate_and
+#print axioms GameTheoryLib.Examples.TwoProviders.no_private_veto
+#print axioms GameTheoryLib.Examples.TwoProviders.computes_differ
+#print axioms GameTheoryLib.Examples.TwoProviders.isPrivate_differ
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

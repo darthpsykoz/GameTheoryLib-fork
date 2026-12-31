@@ -84,6 +84,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.Proper} and \leanmod{GameTheoryLib.NormalForm.StrictlyPerfect}.
   \item \textbf{Rules that lead to a goal:}
         \leanmod{GameTheoryLib.NormalForm.Implementation}, \leanmod{GameTheoryLib.NormalForm.FavoriteLottery} and \leanmod{GameTheoryLib.NormalForm.VirtualImplementation}.
+  \item \textbf{Equilibria that no group can break:}
+        \leanmod{GameTheoryLib.NormalForm.StrongEquilibrium} and \leanmod{GameTheoryLib.NormalForm.Potential.StrongCongestion}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -5390,4 +5392,72 @@ The outcome can now be a lottery over a finite set $A$, and players compare lott
   \leanok
   \uses{thm:maskin-necessary, thm:abreu-matsushima}
   If only the type of friend $0$ changes, then restaurant $0$ is still the best one for this friend, and nothing changes for the others. But the goal changes. So it is not monotonic. The six types of the three friends have the six different orders of the restaurants, so Theorem~\ref{thm:abreu-matsushima} applies.
+\end{proof}
+
+\section{Equilibria that no group can break}
+
+\begin{definition}[Strong equilibrium]
+  \label{def:game-strong-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.IsStrongEquilibrium, GameTheoryLib.StrategicGame.IsStrongUpTo}
+  \leanok
+  \uses{def:strategic-game}
+  A profile $p$ is a \emph{strong equilibrium} if, for each nonempty group $S$ of players and each profile $q$ with $q_i = p_i$ for all $i \notin S$, some $i \in S$ has $u_i(q) \le u_i(p)$. It is \emph{strong for groups of at most $k$ players} if this holds for all finite groups of at most $k$ players~\cite[\S 1.5.4.2]{LasaulceTembine2011}.
+\end{definition}
+
+\begin{proposition}[Groups of one player and of two players]
+  \label{prop:game-strong-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.isStrongUpTo_one_iff, GameTheoryLib.StrategicGame.isStrongUpTo_card_iff, GameTheoryLib.StrategicGame.IsStrongEquilibrium.isNashEquilibrium, GameTheoryLib.StrategicGame.IsStrongEquilibrium.exists_payoff_le, GameTheoryLib.StrategicGame.isStrongEquilibrium_iff_of_card_eq_two, GameTheoryLib.StrategicGame.IsNashEquilibrium.isStrongEquilibrium_of_card_eq_two}
+  \leanok
+  \uses{def:game-strong-equilibrium, def:nash-eq, def:cmop-pareto}
+  A profile is strong for groups of one player if and only if it is a Nash equilibrium. For $n$ players, it is strong for groups of at most $n$ players if and only if it is a strong equilibrium. For two players, the strong equilibria are the Nash equilibria $p$ for which no profile is better for both players. For example, this holds if $p$ is Pareto optimal. The source states a similar claim for any number of players~\cite[Theorem~33]{LasaulceTembine2011}, but it only holds for two.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  A group of two players consists of all players, and a group of one player is covered by the definition of a Nash equilibrium.
+\end{proof}
+
+\begin{theorem}[One resource for each player]
+  \label{thm:strong-congestion}
+  \lean{GameTheoryLib.CongestionGame.isStrongEquilibrium_of_isNashEquilibrium, GameTheoryLib.CongestionGame.isStrongEquilibrium_iff, GameTheoryLib.CongestionGame.exists_isStrongEquilibrium}
+  \leanok
+  \uses{def:game-strong-equilibrium, def:congestion-game, def:nash-eq}
+  Take a congestion game in which each action uses exactly one resource and the costs do not decrease with the number of users. The costs are in a linearly ordered abelian group. Then the strong equilibria are the same as the Nash equilibria. If there are finitely many profiles and at least one, then there is a strong equilibrium. This is due to~\cite{HolzmanLawYone1997}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:rosenthal-potential, prop:game-strong-equilibrium}
+  Let $\sigma$ be a Nash equilibrium. Let a group change its actions such that all its members pay less, and let $\sigma'$ be the new profile.
+
+  First, let some resource $r$ have more users in $\sigma'$ than in $\sigma$. Then some player $i$ is new at $r$, and $i$ is in the group. If only $i$ had changed, then $r$ would have $\ell_r(\sigma) + 1 \le \ell_r(\sigma')$ users. So $i$ pays in $\sigma'$ at least the cost after a change alone, and this is at least the cost in $\sigma$. This is a contradiction.
+
+  Now let no resource have more users. The total number of users is the same, so each resource has the same number of users as before. So the total cost of all players is the same. The players outside of the group pay the same as before, but all members of the group pay less. This is a contradiction.
+\end{proof}
+
+\begin{proposition}[Two of three]
+  \label{prop:two-of-three}
+  \lean{GameTheoryLib.Examples.TwoOfThree.isNashEquilibrium_agreement, GameTheoryLib.Examples.TwoOfThree.isParetoOptimal_agreement, GameTheoryLib.Examples.TwoOfThree.agreement_not_strong, GameTheoryLib.Examples.TwoOfThree.strong_not_paretoOptimal}
+  \leanok
+  \uses{def:game-strong-equilibrium, def:nash-eq, def:cmop-pareto}
+  In some game with three players, a Nash equilibrium is Pareto optimal but not strong for groups of two players. In some game with two players, a strong equilibrium is not Pareto optimal.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  In the first game, everybody gets one unit if all three players keep an agreement. If only the first two leave it, then they get two units each, and the third one gets nothing. In all other cases, nobody gets anything. In the second game, the first player chooses the payoff of the second player and always gets nothing.
+\end{proof}
+
+\begin{proposition}[Channels]
+  \label{prop:channel-agreement}
+  \lean{GameTheoryLib.Examples.ChannelAgreement.isStrongEquilibrium_channelGame_iff, GameTheoryLib.Examples.ChannelAgreement.isStrongEquilibrium_sharedChannels_iff}
+  \leanok
+  \uses{def:game-strong-equilibrium, def:channel-choice, prop:shared-channels}
+  Each user chooses one channel. If a user is successful only when alone, then a choice is a strong equilibrium if and only if all users are alone or all channels are used. If channel $c$ costs $q_c + w k$ for each of its $k$ users, with $w \ge 0$, then all pure Nash equilibria are strong.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:strong-congestion, thm:channel-choice-pure}
+  Both games are congestion games with one resource for each action. In the first one, a user who is alone has the cost $-1$, and all others have the cost $0$. Now use Theorem~\ref{thm:strong-congestion}, and Theorem~\ref{thm:channel-choice-pure} for the Nash equilibria.
 \end{proof}

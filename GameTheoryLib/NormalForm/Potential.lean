@@ -16,6 +16,7 @@ public import GameTheoryLib.NormalForm.Potential.LogitTime
 public import GameTheoryLib.NormalForm.Potential.Mixed
 public import GameTheoryLib.NormalForm.Potential.MovingCosts
 public import GameTheoryLib.NormalForm.Potential.Ordinal
+public import GameTheoryLib.NormalForm.Potential.StrongCongestion
 public import GameTheoryLib.NormalForm.Potential.Weighted
 
 /-!

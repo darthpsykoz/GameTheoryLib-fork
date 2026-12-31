@@ -51,6 +51,7 @@ public import GameTheoryLib.NormalForm.Smoothness
 public import GameTheoryLib.NormalForm.Stackelberg
 public import GameTheoryLib.NormalForm.StandardBestResponse
 public import GameTheoryLib.NormalForm.StrictlyPerfect
+public import GameTheoryLib.NormalForm.StrongEquilibrium
 public import GameTheoryLib.NormalForm.Supermodular
 public import GameTheoryLib.NormalForm.SupermodularRationalizable
 public import GameTheoryLib.NormalForm.TwoPlayer

@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AY | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1409,6 +1409,19 @@ In 2R, only monotonic goals can be reached exactly. What if the goal only has to
 **Example.** Three friends choose a [restaurant](GameTheoryLib/Examples/NormalForm/SecondChoice.lean), and the goal depends on the second choice of one friend. No rules reach this goal in every equilibrium, but some rules reach it almost always.
 
 **Plan & Read.** [Implementation plan](plans/2AY.md). `[Palf02]` §2.3 (historical: `[AM92]`).
+
+### 2AZ Equilibria that no group can break
+
+In a Nash equilibrium, no single player gains from a change. But a group of players may gain if its members change together. In a *strong equilibrium*, this is not possible.
+
+- [x] **[Groups of each size](GameTheoryLib/NormalForm/StrongEquilibrium.lean).** With groups of one player, we get the Nash equilibria (`StrategicGame.isStrongUpTo_one_iff`). With groups of all sizes, we get the strong equilibria (`StrategicGame.isStrongUpTo_card_iff`).
+- [x] **[Two players](GameTheoryLib/NormalForm/StrongEquilibrium.lean).** For two players, the strong equilibria are the Nash equilibria that cannot be improved for both players (`StrategicGame.isStrongEquilibrium_iff_of_card_eq_two`).
+- [x] **[One resource for each player](GameTheoryLib/NormalForm/Potential/StrongCongestion.lean).** Let each player use exactly one resource, and let the costs not decrease with the number of users. Then every Nash equilibrium is strong (`CongestionGame.isStrongEquilibrium_iff`), and strong equilibria exist
+  (`CongestionGame.exists_isStrongEquilibrium`). This is a theorem of Holzman and Law-Yone.
+
+**Examples.** [Two of three](GameTheoryLib/Examples/NormalForm/TwoOfThree.lean): a Pareto-optimal Nash equilibrium of three players that two of them can break. [Channels](GameTheoryLib/Examples/NormalForm/ChannelAgreement.lean): no group of users can agree on better channels than in an equilibrium.
+
+**Plan & Read.** [Implementation plan](plans/2AZ.md). `[LT11]` §1.5.4.2 (historical: `[HL97]`).
 
 ---
 

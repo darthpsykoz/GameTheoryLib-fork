@@ -119,6 +119,17 @@ example (v : PayoffSpace (action Bool Bool) ℝ)
 
 end BimatrixComparison
 
+section ChannelAgreement
+
+open GameTheoryLib.Examples.ChannelAgreement
+
+-- Three users on two channels: if both channels are used, then no group can do better.
+example : (ChannelChoice.channelGame (Fin 3) (Fin 2)).IsStrongEquilibrium
+    (![0, 0, 1] : Fin 3 → Fin 2) :=
+  isStrongEquilibrium_channelGame_iff.2 (.inr (by decide))
+
+end ChannelAgreement
+
 section ChannelChoice
 
 open ChannelChoice
@@ -1304,6 +1315,17 @@ example : ∃ m, (nameTheMother.game (value 0)).IsNashEquilibrium m ∧
   ⟨_, isNashEquilibrium_const 0 1, by simp [goal, nameTheMother]⟩
 
 end TwoMothers
+
+section TwoOfThree
+
+open GameTheoryLib.Examples.TwoOfThree
+
+-- A Pareto-optimal Nash equilibrium does not need to be strong.
+example : ∃ p, game.IsNashEquilibrium p ∧ game.IsParetoOptimal p ∧ ¬ game.IsStrongEquilibrium p :=
+  ⟨agreement, isNashEquilibrium_agreement, isParetoOptimal_agreement,
+    fun h => agreement_not_strong (h.isStrongUpTo 2)⟩
+
+end TwoOfThree
 
 section TwoRouteAndMinimax
 

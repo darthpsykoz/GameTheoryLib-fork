@@ -8,6 +8,7 @@ public import GameTheoryLib.Examples.NormalForm.CMOP11
 public import GameTheoryLib.Examples.NormalForm.ChannelChoice
 public import GameTheoryLib.Examples.NormalForm.ChannelHopping
 public import GameTheoryLib.Examples.NormalForm.ChannelLoads
+public import GameTheoryLib.Examples.NormalForm.ChannelsWithRelays
 public import GameTheoryLib.Examples.NormalForm.ConcavePotentialTies
 public import GameTheoryLib.Examples.NormalForm.Coordination
 public import GameTheoryLib.Examples.NormalForm.CorrelatedOpponents
@@ -35,6 +36,7 @@ public import GameTheoryLib.Examples.NormalForm.NightRound
 public import GameTheoryLib.Examples.NormalForm.NoBestReply
 public import GameTheoryLib.Examples.NormalForm.NothingToLose
 public import GameTheoryLib.Examples.NormalForm.OneAntenna
+public import GameTheoryLib.Examples.NormalForm.ParallelChannels
 public import GameTheoryLib.Examples.NormalForm.PotentialClasses
 public import GameTheoryLib.Examples.NormalForm.PotentialPrisonersDilemma
 public import GameTheoryLib.Examples.NormalForm.PowerAllocation
@@ -60,6 +62,7 @@ public import GameTheoryLib.Examples.NormalForm.Stackelberg
 public import GameTheoryLib.Examples.NormalForm.StatusQuo
 public import GameTheoryLib.Examples.NormalForm.ThreeRoads
 public import GameTheoryLib.Examples.NormalForm.TippingPoint
+public import GameTheoryLib.Examples.NormalForm.TwoBands
 public import GameTheoryLib.Examples.NormalForm.TwoChannels
 public import GameTheoryLib.Examples.NormalForm.TwoMistakes
 public import GameTheoryLib.Examples.NormalForm.TwoMothers

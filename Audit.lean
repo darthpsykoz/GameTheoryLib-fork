@@ -1490,6 +1490,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RandomAccessRegret.ncard_isNashEquilibrium_regret
 #print axioms GameTheoryLib.Examples.RandomAccessRegret.payoff_lt_single
 
+-- Phase 2AK · Power allocation with relays
+#print axioms GameTheoryLib.MathlibExtras.fixedPoints_clampedAffine_infinite_or
+#print axioms GameTheoryLib.Examples.ParallelChannels.isNashEquilibrium_iff_waterFill
+#print axioms GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_amplified
+#print axioms GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_decoded
+#print axioms GameTheoryLib.Examples.ParallelChannels.existsUnique_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.ParallelChannels.equilibria_infinite_or
+#print axioms GameTheoryLib.Examples.ParallelChannels.exists_tendsto_reply
+#print axioms GameTheoryLib.Examples.ParallelChannels.ncard_equilibria_of_lt
+#print axioms GameTheoryLib.Examples.ParallelChannels.ncard_equilibria_eq_two
+#print axioms GameTheoryLib.Examples.ParallelChannels.ncard_equilibria_eq_three
+#print axioms GameTheoryLib.Examples.ParallelChannels.infinite_equilibria
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

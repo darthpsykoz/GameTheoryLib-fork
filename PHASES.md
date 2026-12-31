@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AM | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AN | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10K | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4020,6 +4020,18 @@ In 8AG, a group can change the result of a random choice. Two examples show how 
 - [x] **[Two players cannot do better](GameTheoryLib/Coalitional/EqualityGame.lean).** If two players flip coins and an answer has the probability $p$, then one of them can raise it to at least $\sqrt{p}$ (`Coalitional.CoinGame.exists_sqrt_le_best`). This is sharp (`Coalitional.CoinGame.exists_best_eq`).
 
 **Plan & Read.** [Implementation plan](plans/8AM.md). `[Lin94]` §§4.3 and 4.4.
+
+### 8AN Elections that no small group can rig
+
+By 8AG, in each coin-flipping game some groups of $k$ of the $n$ players have an influence of at least the order $k/n$. Is there a game in which no group of this size has more? In the baton game of 8AM, our bound has an additional factor $\log n$.
+
+- [x] **[Good elections](GameTheoryLib/Coalitional/HardToRig.lean).** Let $δ < 1/3$. For each number $n$ of players, there is an election such that each group of $k ≤ δ n$ players wins with a probability of at most $C k/n$. The constant $C$ only depends on $δ$ (`Coalitional.ElectionTree.exists_win_le`).
+- [x] **[Fair coins](GameTheoryLib/Coalitional/HardToRig.lean).** So there is a coin-flipping game in which both answers have the probability $1/2$, and each such group can add at most $C k/n$ to the probability of an answer (`Coalitional.CoinGame.exists_best_le`).
+  For groups with at most a tenth of the players, $C=2$ is enough (`Coalitional.CoinGame.exists_best_le_two`).
+
+The proof takes a random tree. It shows that good trees exist, but it does not give one.
+
+**Plan & Read.** [Implementation plan](plans/8AN.md). `[Lin94]` §4.3.
 
 ---
 

@@ -664,6 +664,7 @@ GameTheoryLib/
 │   ├── CoinFlipping.lean                 groups that change the result of a coin-flipping game (Phase 8AG)
 │   ├── BatonGame.lean                    a random election in which the last holder wins (Phase 8AM)
 │   ├── EqualityGame.lean                 two players who compare random numbers (Phase 8AM)
+│   ├── HardToRig.lean                    elections that no small group can rig (Phase 8AN)
 │   ├── Committees.lean                   votes in committees of committees (Phase 8AH)
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
@@ -1050,7 +1051,7 @@ Active module flow:
   MathlibExtras/CubeVariance + Coalitional/InfluenceBound ──► Coalitional/InfluenceLogBound
   Coalitional/Influence ──► Coalitional/Tribes ──► Coalitional/Committees
   Coalitional/CoinFlipping                 (only uses Mathlib)
-  Coalitional/CoinFlipping ──► Coalitional/EqualityGame
+  Coalitional/CoinFlipping ──► Coalitional/{EqualityGame, HardToRig}
   Coalitional/BatonGame                    (only uses Mathlib)
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet

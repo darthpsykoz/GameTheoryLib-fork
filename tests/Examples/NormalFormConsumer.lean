@@ -492,6 +492,17 @@ example : ∃ μ, NothingToLose.game.mixedExtension.IsNashEquilibrium μ ∧
 
 end NothingToLose
 
+section OneAntenna
+
+-- In the plane, three users already need the same range as all users.
+example {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hne : K.Nonempty) :
+    ∃ (z : ℝ × ℝ) (r : ℝ) (a : Fin 3 → K), K ⊆ Metric.closedBall z r ∧
+      ∀ z' r', (∀ i, (a i : ℝ × ℝ) ∈ Metric.closedBall z' r') → r ≤ r' := by
+  have h := OneAntenna.exists_place hK hne
+  rwa [Module.finrank_prod, Module.finrank_self] at h
+
+end OneAntenna
+
 section PotentialClasses
 
 open Examples.PotentialClasses

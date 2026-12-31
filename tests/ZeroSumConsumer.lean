@@ -247,6 +247,24 @@ example [DecidableEq U] {M : Matrix U U ℝ} {v : ℝ} (hM : IsCompletelyMixed M
 
 end CompletelyMixed
 
+section FewActions
+
+-- For a convex cost on an interval, two random actions of the other player are enough.
+example {W : Type*} [TopologicalSpace W] [CompactSpace W] [Nonempty W] {G : ZeroSumGame ℝ W ℝ}
+    (hconv : ∀ w, ConvexOn ℝ (Set.Icc 0 1) fun u => G.cost u w)
+    (hcont : ∀ w, Continuous fun u => G.cost u w) (hW : ∀ u, Continuous (G.cost u)) :
+    ∃ (v : ℝ) (u : ℝ) (a : Fin 2 → W) (q : Fin 2 → ℝ), (∀ i, 0 ≤ q i) ∧ q 0 + q 1 = 1 ∧
+      (∀ w, G.cost u w ≤ v) ∧
+        ∀ u' ∈ Set.Icc (0 : ℝ) 1, v ≤ q 0 * G.cost u' (a 0) + q 1 * G.cost u' (a 1) := by
+  have h := G.exists_optimal_mixture isCompact_Icc ⟨0, by simp⟩ hconv
+    (fun w => (hcont w).continuousOn) fun u _ => hW u
+  rw [Module.finrank_self] at h
+  obtain ⟨v, u, a, q, -, hq, hq₁, hle, hopt, -⟩ := h
+  exact ⟨v, u, a, q, hq, by simpa [Fin.sum_univ_two] using hq₁, hle,
+    fun u' hu' => by simpa [Fin.sum_univ_two] using hopt u' hu'⟩
+
+end FewActions
+
 section MeasureExtension
 
 open MeasureTheory

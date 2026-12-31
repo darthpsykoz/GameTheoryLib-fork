@@ -24,6 +24,7 @@ public import GameTheoryLib.Examples.NormalForm.MixedMatchingPennies
 public import GameTheoryLib.Examples.NormalForm.NightRound
 public import GameTheoryLib.Examples.NormalForm.NoBestReply
 public import GameTheoryLib.Examples.NormalForm.NothingToLose
+public import GameTheoryLib.Examples.NormalForm.OneAntenna
 public import GameTheoryLib.Examples.NormalForm.PotentialClasses
 public import GameTheoryLib.Examples.NormalForm.PotentialPrisonersDilemma
 public import GameTheoryLib.Examples.NormalForm.PowerAllocation

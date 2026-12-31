@@ -6,8 +6,9 @@ interchangeability (\leanmod{GameTheoryLib.NormalForm.ZeroSum.SaddlePoint}), mix
 support optimality (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MixedStrategy}), Sion's and
 von~Neumann's minimax theorems (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Minimax}), probability measures on
 infinite sets of actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MeasureExtension}), the timing of
-inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), and games in which all actions are needed
-(\leanmod{GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed}).
+inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in which all actions are needed
+(\leanmod{GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed}), and games in which a few random actions are enough
+(\leanmod{GameTheoryLib.NormalForm.ZeroSum.FewActions}).
 
 \section{Pure saddle points and security values}
 
@@ -413,4 +414,41 @@ inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), and games i
   \leanok
   \uses{thm:z-matrix-game}
   All rows and all columns have the sum $1 - n g$, so equal probabilities are optimal.
+\end{proof}
+
+\section{A few random actions are enough}
+
+\begin{theorem}[Convex costs]
+  \label{thm:few-actions}
+  \lean{GameTheoryLib.ZeroSumGame.exists_mixture_lt, GameTheoryLib.ZeroSumGame.exists_mixture_le, GameTheoryLib.ZeroSumGame.exists_optimal_mixture}
+  \leanok
+  \uses{def:saddle-point}
+  Let $C$ be a compact convex set in a real space of dimension $n$, not empty, and let $W$ be a set. Let the cost $J(u, w)$ be continuous and convex in $u \in C$ for each $w \in W$.
+  \begin{enumerate}
+    \item If for each $u \in C$ there is $w \in W$ with $J(u, w) > r$, then there are $w_0, \ldots, w_n \in W$ and probabilities $q_0, \ldots, q_n$ with $\sum_i q_i J(u, w_i) > r$ for all $u \in C$.
+    \item Let $W$ also be compact and not empty, and let $J(u, w)$ be continuous in $w$ for each $u \in C$. Then there are a number $v$, a point $u^* \in C$, actions $w_0, \ldots, w_n$ and probabilities $q_0, \ldots, q_n$ with $J(u^*, w) \le v \le \sum_i q_i J(u, w_i)$ for all $w \in W$ and $u \in C$. If $q_i > 0$, then
+      $J(u^*, w_i) = v$~\cite[p.~756]{Raghavan1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sion-saddle}
+  The sets $\{u \in C : J(u, w) \le r\}$ are compact and convex, and they have no common point. By Helly's theorem, this is already true for some $n + 1$ actions. The game with mixtures of these actions has a saddle point by Theorem~\ref{thm:sion-saddle}, and its cost is more than $r$. This is the first part.
+
+  The function $\max_w J(u, w)$ is lower semicontinuous, so it has a minimum $v$ at some $u^*$. For $r = v - \frac{1}{k + 1}$, the mixtures of the first part form compact sets that decrease in $k$. A common element is optimal.
+\end{proof}
+
+\begin{proposition}[One antenna for all users]
+  \label{prop:one-antenna}
+  \lean{GameTheoryLib.Examples.OneAntenna.game, GameTheoryLib.Examples.OneAntenna.exists_place}
+  \leanok
+  \uses{def:saddle-point}
+  Let $K$ be a compact set in a normed space of dimension $n$, not empty. There are a closed ball with some radius $r$ that contains $K$, and $n + 1$ points of $K$ such that no closed ball with a radius below $r$ contains these points.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:few-actions}
+  Use Theorem~\ref{thm:few-actions} for the distance between the center $u$ and a point $w \in K$. If a ball with the center $u$ contains all $w_i$, then its radius is at least $\sum_i q_i \|u - w_i\| \ge r$.
 \end{proof}

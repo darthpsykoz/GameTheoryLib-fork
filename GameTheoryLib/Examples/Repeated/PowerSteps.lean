@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.Repeated.Learning.FictitiousPlayRationalizable
+public import GameTheoryLib.Repeated.NoRegret.RationalizablePlay
 public import Mathlib.Data.Fintype.Order
 
 import Mathlib.Tactic.FinCases
@@ -19,6 +20,10 @@ A link needs more power if the other link uses more power. So the game is superm
 pure equilibrium has the power `4` for both links. So each fictitious play uses these powers from
 some round on (`exists_forall_eq`), and this round does not depend on the first choices.
 
+There is also no other correlated equilibrium (`isCorrelatedEquilibrium_iff`). So the links find
+these powers in almost all rounds if they use regret matching with inertia
+(`ae_tendsto_empiricalPlay`).
+
 This is a version of power control with finitely many levels, compare Lasaulce & Tembine, *Game
 Theory and Learning for Wireless Networks* (2011), Section 7.3. The numbers are our own.
 -/
@@ -27,7 +32,8 @@ namespace GameTheoryLib.Examples.PowerSteps
 
 @[expose] public section
 
-open StrategicGame
+open Convexity Filter MeasureTheory StrategicGame
+open scoped Topology
 
 /-- The square of the distance to the wanted quality, `3 * a = 8 + b`, with a minus sign. -/
 def cost (a b : Fin 8) : ℤ := (3 * a.val - (8 + b.val)) ^ 2
@@ -86,6 +92,49 @@ power `4` for both links. This holds for all first choices and for all ways to b
 theorem exists_forall_eq :
     ∃ T, ∀ s, game.IsFictitiousPlay s → ∀ t ≥ T, s t = middle :=
   isSupermodular.exists_forall_eq_fictitiousPlay fun _ => eq_middle
+
+/-- No other power is rationalizable, also if the beliefs are correlated. -/
+theorem correlatedRationalizable_subset (i : Fin 2) :
+    game.correlatedRationalizable i ⊆ {middle i} :=
+  isSupermodular.correlatedRationalizable_subset_of_finite (fun _ => eq_middle) i
+
+/-- The only correlated equilibrium always recommends the power `4`. -/
+theorem isCorrelatedEquilibrium_iff {μ : StdSimplex ℝ game.Profile} :
+    game.IsCorrelatedEquilibrium μ ↔ μ = .single middle :=
+  isCorrelatedEquilibrium_iff_eq_single correlatedRationalizable_subset
+
+/-! ### Regret matching -/
+
+instance (i : Fin 2) : Fintype (game.strategy i) := inferInstanceAs (Fintype (Fin 8))
+
+instance : Fintype game.Profile := inferInstanceAs (Fintype (Fin 2 → Fin 8))
+
+instance (i : Fin 2) : MeasurableSpace (game.strategy i) := ⊤
+
+instance (i : Fin 2) : MeasurableSingletonClass (game.strategy i) := ⟨fun _ => trivial⟩
+
+/-- A change of the power never gains more than `225`. -/
+theorem abs_gain_le (i : Fin 2) (s : game.Profile) (b : game.strategy i) :
+    |game.gain i s b| ≤ 225 := by
+  have key : ∀ a b : Fin 8, 0 ≤ cost a b ∧ cost a b ≤ 225 := by decide
+  have h₁ : game.payoff (deviate s i b) i = -(cost b (s (1 - i)) : ℝ) := payoff_deviate s i b
+  have h₂ : game.payoff s i = -(cost (s i) (s (1 - i)) : ℝ) := rfl
+  have h₃ : (0 : ℝ) ≤ cost b (s (1 - i)) ∧ (cost b (s (1 - i)) : ℝ) ≤ 225 := by
+    exact_mod_cast key b (s (1 - i))
+  have h₄ : (0 : ℝ) ≤ cost (s i) (s (1 - i)) ∧ (cost (s i) (s (1 - i)) : ℝ) ≤ 225 := by
+    exact_mod_cast key (s i) (s (1 - i))
+  rw [gain, h₁, h₂, abs_le]
+  constructor <;> linarith [h₃.1, h₃.2, h₄.1, h₄.2]
+
+/-- **Regret matching finds the right powers.** If both links use regret matching with inertia,
+then, almost surely, both use the power `4` in almost all rounds. -/
+theorem ae_tendsto_empiricalPlay {σ : ∀ i, game.PlayStrategy i}
+    (h : ∀ i, game.IsInertialMatching i 1600 (σ i)) : ∀ᵐ x ∂game.playLaw σ,
+      Tendsto (fun n => (game.empiricalPlay x n).weights middle) atTop (𝓝 1) :=
+  ae_tendsto_empiricalPlay_of_isInertialMatching correlatedRationalizable_subset
+    (B := fun _ => 225) abs_gain_le (fun i => by
+      change ((Fintype.card (Fin 8) : ℝ) - 1) * 225 < 1600
+      norm_num) h
 
 end
 

@@ -4,6 +4,7 @@ public import GameTheoryLib.NormalForm.Rationalizable
 public import GameTheoryLib.NormalForm.Supermodular
 
 import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Semicontinuity.Basic
 
 /-!
 # Rationalizable actions in supermodular games
@@ -107,6 +108,20 @@ theorem IsSupermodular.correlatedRationalizable_subset (hG : G.IsSupermodular)
   obtain rfl := hz σ hσ
   obtain rfl := hz τ hτ
   exact fun a ha => (h i a ha).2.antisymm (h i a ha).1
+
+omit [∀ i, TopologicalSpace (G.strategy i)] [∀ i, CompactSpace (G.strategy i)]
+  [∀ i, ClosedIciTopology (G.strategy i)] [∀ i, ClosedIicTopology (G.strategy i)] in
+/-- If a finite supermodular game has only one pure equilibrium, then no other action is
+rationalizable. -/
+theorem IsSupermodular.correlatedRationalizable_subset_of_finite [∀ i, Finite (G.strategy i)]
+    (hG : G.IsSupermodular) {z : G.Profile} (hz : ∀ σ, G.IsNashEquilibrium σ → σ = z) (i : N) :
+    G.correlatedRationalizable i ⊆ {z i} := by
+  let _ (i : N) : TopologicalSpace (G.strategy i) := ⊥
+  have (i : N) : DiscreteTopology (G.strategy i) := ⟨rfl⟩
+  have (i : N) : ClosedIciTopology (G.strategy i) := ⟨fun _ => isClosed_discrete _⟩
+  have (i : N) : ClosedIicTopology (G.strategy i) := ⟨fun _ => isClosed_discrete _⟩
+  exact hG.correlatedRationalizable_subset
+    (fun _ _ => continuous_of_discreteTopology.upperSemicontinuous) hz i
 
 end
 

@@ -10,6 +10,7 @@ public import GameTheoryLib.NormalForm.ConstrainedPiLp
 public import GameTheoryLib.NormalForm.ContinuousGames
 public import GameTheoryLib.NormalForm.Contract
 public import GameTheoryLib.NormalForm.Correlated
+public import GameTheoryLib.NormalForm.CorrelatedRationalizable
 public import GameTheoryLib.NormalForm.Decomposition
 public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.EliminationOrder

@@ -159,6 +159,7 @@ GameTheoryLib/
 │   ├── ContinuousGames.lean              mixed equilibria of continuous games
 │   ├── Contract.lean                     contracts with an agent whose action is hidden
 │   ├── Correlated.lean                   departure functions, CE, CCE, product laws & perturbations
+│   ├── CorrelatedRationalizable.lean     correlated equilibria use rationalizable actions (Phase 5AN)
 │   ├── Dominance.lean                    strict dominance, IESDS, dominance-solvable uniqueness
 │   ├── EliminationOrder.lean             orders of elimination & paths of best replies
 │   ├── EquilibriumManifold.lean          all pairs of a game & an equilibrium (Kohlberg–Mertens)
@@ -477,6 +478,7 @@ GameTheoryLib/
 │   │   ├── RegretMatching.lean             regrets of actions and of switches (Phase 5M)
 │   │   ├── CorrelatedPlay.lean             from vanishing regrets to correlated equilibria
 │   │   ├── Inertia.lean                    regret matching that starts from the last action
+│   │   ├── RationalizablePlay.lean         play when only one outcome is rationalizable (Phase 5AN)
 │   │   └── ZeroSum.lean                    empirical marginal gap and minimax errors
 │   ├── Learning.lean                   (umbrella)
 │   └── Learning/                         convergence of play to equilibria (Phase 5F)
@@ -713,6 +715,7 @@ Active module flow:
   NormalForm/TwoPlayer ──► NormalForm/ZeroSum/MeasureExtension ──► NormalForm/ZeroSum/Timeliness
   NormalForm/{Dominance, Existence, MixedStrategy, ZeroSum/Minimax} ──► NormalForm/Rationalizable
   NormalForm/{Rationalizable, Supermodular} ──► NormalForm/SupermodularRationalizable
+  NormalForm/{Correlated, SupermodularRationalizable} ──► NormalForm/CorrelatedRationalizable
   MathlibExtras/VariationalInequality + MeanField/Flow ──► MeanField/Variational
   MathlibExtras/MonotoneVI + MeanField/Variational ──► MeanField/Monotone
   MathlibExtras/Mixture + MeanField/Monotone ──► MeanField/Potential
@@ -859,6 +862,7 @@ Active module flow:
   MathlibExtras/{OrthantDrift, StationaryLaw} + NormalForm/MixedStrategy ──► Repeated/NoRegret/RegretMatching
   NormalForm/Correlated + Repeated/NoRegret/{Defs, RegretMatching} ──► Repeated/NoRegret/CorrelatedPlay
   MathlibExtras/LazyProduct + Repeated/NoRegret/CorrelatedPlay ──► Repeated/NoRegret/Inertia
+  NormalForm/CorrelatedRationalizable + Repeated/NoRegret/Inertia ──► Repeated/NoRegret/RationalizablePlay
   NormalForm/MixedStrategy + MathlibExtras/TrajectoryMeasure ──► Repeated/Approachability/Defs
   NormalForm/ZeroSum/Minimax + Repeated/Approachability/Defs ──► Repeated/Approachability/Response
   MathlibExtras/MetricProjection + Repeated/Approachability/Response ──► Repeated/Approachability/Steering ──► Basic ──► BSet

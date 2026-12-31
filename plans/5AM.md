@@ -21,4 +21,4 @@ known theorem of Milgrom and Roberts (1990). The two papers were not read.
 **Example.** In [PowerSteps.lean](../GameTheoryLib/Examples/Repeated/PowerSteps.lean), a link with the power $a$ has the quality $a/(8+b)$, where $b$ is the power of the other
 link. Each link wants the quality $1/3$. The numbers are our own.
 
-Not covered: a bound for the number of rounds, and other learning rules.
+Not covered: a bound for the number of rounds, and other learning rules. Regret matching is in [5AN](5AN.md).

@@ -875,6 +875,17 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.IsSupermodular.exists_forall_eq_fictitiousPlay
 #print axioms GameTheoryLib.Examples.PowerSteps.exists_forall_eq
 
+-- Phase 5AN · Regret matching and rationalizable actions
+#print axioms GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium.mem_correlatedRationalizable
+#print axioms GameTheoryLib.StrategicGame.isCorrelatedEquilibrium_iff_eq_single
+#print axioms GameTheoryLib.StrategicGame.IsDominanceSolvable.exists_forall_isCorrelatedEquilibrium_iff
+#print axioms GameTheoryLib.StrategicGame.IsSupermodular.exists_isNashEquilibrium_bounds_correlated
+#print axioms GameTheoryLib.StrategicGame.IsSupermodular.isCorrelatedEquilibrium_iff_eq_single
+#print axioms GameTheoryLib.StrategicGame.tendsto_share_not_rationalizable
+#print axioms GameTheoryLib.StrategicGame.ae_tendsto_empiricalPlay_of_isInertialMatching
+#print axioms GameTheoryLib.Examples.PowerSteps.isCorrelatedEquilibrium_iff
+#print axioms GameTheoryLib.Examples.PowerSteps.ae_tendsto_empiricalPlay
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

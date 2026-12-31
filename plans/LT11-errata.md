@@ -221,7 +221,8 @@ does not converge in rock, paper, scissors, and they refer to Shapley (1964). In
 
 **The opposite is true.** In each fictitious play of this game, the frequencies converge to one third for each action (`tendsto_beliefs` in
 [RockPaperScissorsPlay.lean](../GameTheoryLib/Examples/Repeated/RockPaperScissorsPlay.lean)). By Robinson's theorem, such a result holds in each finite zero-sum game with only one
-equilibrium. The actions themselves do not settle. But this is not what Definition 144 asks for.
+equilibrium. The actions themselves do not settle. But this is not what Definition 144 asks for. Table 6.2 of the book
+(page 178) also lists zero-sum games as a case where fictitious play converges in frequencies.
 
 In the game of Shapley, the sum of the payoffs is not constant: the players get $(2,1)$, $(1,2)$ or $(0,0)$ (*Handbook of Game Theory*, vol. 3, ch. 44, §12). There, the
 frequencies do not converge for a good start (`not_tendsto_beliefs` in [ShapleyCycle.lean](../GameTheoryLib/Examples/Repeated/ShapleyCycle.lean)). His paper was not read.

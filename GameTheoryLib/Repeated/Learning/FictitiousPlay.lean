@@ -10,7 +10,7 @@ import GameTheoryLib.MathlibExtras.MultiAffine
 import GameTheoryLib.MathlibExtras.StepSizes
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -687,6 +687,37 @@ theorem HasIdenticalInterests.hasFictitiousPlayProperty (h : G.HasIdenticalInter
   rw [hu.hasFictitiousPlayProperty_iff]
   have hexact : (G.withPayoff fun σ _ => u σ).IsExactPotential u := fun _ _ _ => rfl
   exact hexact.hasFictitiousPlayProperty
+
+/-! ### Limit points -/
+
+omit [∀ i, Finite (G.strategy i)] in
+private theorem continuous_expectedPayoff [∀ i, Finite (G.strategy i)] (i : N) :
+    Continuous fun x : G.mixedExtension.Profile => G.expectedPayoff x i := by
+  have := fun i => Fintype.ofFinite (G.strategy i)
+  simp only [expectedPayoff_eq_sum]
+  exact continuous_finsetSum _ fun a _ => (continuous_finsetProd _ fun j _ =>
+    (StdSimplex.continuous_weights_apply ℝ (a j)).comp (continuous_apply j)).mul continuous_const
+
+/-- If a play converges in beliefs to equilibrium, then all limit points of the beliefs are Nash
+equilibria. -/
+theorem ConvergesInBeliefs.isNashEquilibrium_of_mapClusterPt (h : G.ConvergesInBeliefs s)
+    {z : G.mixedExtension.Profile} (hz : MapClusterPt z atTop (G.beliefs s)) :
+    G.mixedExtension.IsNashEquilibrium z := by
+  intro i q
+  refine le_of_forall_pos_le_add fun ε hε => ?_
+  have hc : IsClosed {x : G.mixedExtension.Profile |
+      G.expectedPayoff (deviate (G := G.mixedExtension) x i q) i ≤ G.expectedPayoff x i + ε} :=
+    isClosed_le ((continuous_expectedPayoff i).comp (continuous_id.update i continuous_const))
+      ((continuous_expectedPayoff i).add continuous_const)
+  exact hc.mem_of_mapClusterPt hz ((h ε hε).mono fun t ht => ht i q)
+
+/-- If a play converges in beliefs to equilibrium, and there is only one equilibrium in mixed
+strategies, then the beliefs converge to it. -/
+theorem ConvergesInBeliefs.tendsto_of_unique (h : G.ConvergesInBeliefs s)
+    {z : G.mixedExtension.Profile} (hz : ∀ p, G.mixedExtension.IsNashEquilibrium p → p = z) :
+    Tendsto (G.beliefs s) atTop (𝓝 z) :=
+  isCompact_univ.tendsto_nhds_of_unique_mapClusterPt (by simp) fun q _ hq =>
+    hz q (h.isNashEquilibrium_of_mapClusterPt hq)
 
 end
 

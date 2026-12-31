@@ -212,7 +212,7 @@ theorem sum_expectedPayoff {k : ℝ} (hk : ∀ a, ∑ i, G.payoff a i = k)
 /-- With two players, the payoff of an action is an average over the actions of the other player. -/
 theorem exists_payoff_eq_iConvexComb (hN : Fintype.card N = 2)
     (x₀ : G.mixedExtension.Profile) (i : N)
-    (c : G.strategy i) : ∃ j, ∃ v : G.strategy j → ℝ, ∀ x : G.mixedExtension.Profile,
+    (c : G.strategy i) : ∃ j, i ≠ j ∧ ∃ v : G.strategy j → ℝ, ∀ x : G.mixedExtension.Profile,
       G.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) i =
         (x j).iConvexComb v := by
   obtain ⟨j, hij, huniv⟩ : ∃ j, i ≠ j ∧ (Finset.univ : Finset N) = {i, j} := by
@@ -226,7 +226,7 @@ theorem exists_payoff_eq_iConvexComb (hN : Fintype.card N = 2)
   let G' : StrategicGame N ℝ := ⟨G.strategy, fun a _ => G.payoff a i⟩
   let x₁ : G'.mixedExtension.Profile :=
     deviate (G := G.mixedExtension) x₀ i (StdSimplex.single c)
-  refine ⟨j, fun b => G'.expectedPayoff (deviate (G := G'.mixedExtension) x₁ j (.single b)) j,
+  refine ⟨j, hij, fun b => G'.expectedPayoff (deviate (G := G'.mixedExtension) x₁ j (.single b)) j,
     fun x => ?_⟩
   refine Eq.trans ?_ (G'.expectedPayoff_update x₁ j (x j))
   change G'.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) j = _

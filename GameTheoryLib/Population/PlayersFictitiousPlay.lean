@@ -91,7 +91,7 @@ theorem hasAffinePayoffs_toClassGame (hN : Fintype.card N = 2) :
   intro i c
   by_cases hne : Nonempty G.mixedExtension.Profile
   · obtain ⟨x₀⟩ := hne
-    obtain ⟨j, v, hv⟩ := exists_payoff_eq_iConvexComb hN x₀ i c
+    obtain ⟨j, -, v, hv⟩ := exists_payoff_eq_iConvexComb hN x₀ i c
     refine ⟨0, Function.update (fun _ _ => 0) j v, fun x => ?_⟩
     rw [zero_add, Finset.sum_eq_single j]
     · rw [Function.update_self]

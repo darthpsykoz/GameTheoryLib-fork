@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [2AS](2AS.md), [5AE](5AE.md), [5AF](5AF.md), [5AG](5AG.md), [5AH](5AH.md), [5AI](5AI.md), [5AJ](5AJ.md), [5AK](5AK.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [9L](9.md#9l-leaving-crowded-places), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -11,6 +11,7 @@ of the equilibrium need more assumptions, and so do six on convergence and one o
 learning converges, although the text says the opposite. Two formulas for
 strategies and two formulas for relays need a correction. One statement on the sign of prices is wrong.
 The words for the noise in §1.5.4.4 and §5.4 are exchanged. In the average joint play on page 108, one index is wrong.
+Fictitious play converges in rock, paper, scissors, although the book says the opposite.
 
 | Finding | Book | Status |
 |---|---|---|
@@ -19,6 +20,7 @@ The words for the noise in §1.5.4.4 and §5.4 are exchanged. In the average joi
 | [Submodular games](#submodular-games) | Theorem 59, §2.2.4 | False for three players, counterexample and two-player case proved |
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
 | [The temperature](#the-temperature) | Pages 32, 139 and 169, and the set $S^K$ on page 141 | Misprints, no effect on the results |
+| [Fictitious play in rock, paper, scissors](#fictitious-play-in-rock-paper-scissors) | §5.3.1.2 and Table 5.1, page 131 | False, the opposite proved |
 | [Costs of a change](#costs-of-a-change) | Theorem 155, §5.5 | Assumption missing, counterexample and repair proved |
 | [Learning to share](#learning-to-share) | Theorem 156 and Example 157, §5.6.2 | Assumption missing and end false in general; counterexamples and repair proved |
 | [Cross learning](#cross-learning) | §6.4.2, after equation (6.10) | False for payoffs between zero and one, the opposite proved |
@@ -211,6 +213,17 @@ of the temperature. Page 169 has the same mistake for $`1/\epsilon`$.
 
 On page 141, the numbers $`x_a`$ in the definition of $S^K$ count the players, so their sum is $K$ and not $n$. The proof on page 142 also has $n$ instead
 of $K$ in some multinomial coefficients.
+
+## Fictitious play in rock, paper, scissors
+
+Definition 144 says that fictitious play converges if the frequencies of the actions converge. The text after it and the caption of Table 5.1 (page 131) say that fictitious play
+does not converge in rock, paper, scissors, and they refer to Shapley (1964). In the table, the winner gets one and the loser pays one. This is a zero-sum game.
+
+**The opposite is true.** In each fictitious play of this game, the frequencies converge to one third for each action (`tendsto_beliefs` in
+[RockPaperScissorsPlay.lean](../GameTheoryLib/Examples/Repeated/RockPaperScissorsPlay.lean)). By Robinson's theorem, such a result holds in each finite zero-sum game with only one
+equilibrium. The actions themselves do not settle. But this is not what Definition 144 asks for.
+
+In the game of Shapley, the sum of the payoffs is not constant: the players get $(2,1)$, $(1,2)$ or $(0,0)$ (*Handbook of Game Theory*, vol. 3, ch. 44, §12). His paper was not read.
 
 ## Costs of a change
 

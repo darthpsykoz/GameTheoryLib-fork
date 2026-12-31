@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AJ | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AK | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1796,7 +1796,7 @@ but $(1,1)$ achieves $0$.
 
 ## 5 Stochastic and repeated games
 
-Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AJ belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
+Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AK belong to `Repeated/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
@@ -2595,6 +2595,23 @@ equilibrium.
 
 **Plan and reading.** [Implementation plan](plans/5AJ.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[LT11]` §3.5.4 with the
 [errata](plans/LT11-errata.md#the-average-joint-play).
+
+### 5AK Fictitious play in zero-sum games
+
+In [fictitious play](GameTheoryLib/Repeated/Learning/ZeroSumPlay.lean), each player chooses a best action against the past choices of the other player. What does this give if
+one player wins what the other one loses?
+
+- [x] **Robinson's theorem.** In each finite matrix game, the past choices are nearly optimal strategies after enough rounds (`MatrixGame.exists_forall_isValue_sum_le`). The
+  number of rounds does not depend on the play. Small errors are allowed: each choice only has to be best up to a constant for the sum of the past payoffs.
+- [x] **The value.** The average payoff of the best row against the past columns converges to the value (`MatrixGame.tendsto_iSup_fictitiousPlay`).
+- [x] **[Games](GameTheoryLib/Repeated/Learning/FictitiousPlayZeroSum.lean).** Each finite game with two players and a constant sum of the payoffs has the fictitious play property
+  (`StrategicGame.hasFictitiousPlayProperty_of_sum_eq`). If there is only one equilibrium, then the beliefs converge to it (`StrategicGame.IsFictitiousPlay.tendsto_beliefs`).
+- [x] **A shorter proof for 2×2 games.** Miyasawa's theorem from 5F now uses Robinson's theorem. The long calculation for zero-sum 2×2 games is not needed any more.
+
+**Example.** In [rock, paper, scissors](GameTheoryLib/Examples/Repeated/RockPaperScissorsPlay.lean), each player uses each action one third of the time in the long run. A
+textbook says the opposite, see the [errata](plans/LT11-errata.md#fictitious-play-in-rock-paper-scissors).
+
+**Plan and reading.** [Implementation plan](plans/5AK.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[Rag94]` §3 · `[LT11]` §5.3.1.2.
 
 ## 6 Extensive-form games
 

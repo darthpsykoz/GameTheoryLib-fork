@@ -847,6 +847,16 @@ run_cmd do
 #print axioms GameTheoryLib.StrategicGame.IsReplicatorPath.tendsto_averageStrategy
 #print axioms GameTheoryLib.Examples.CirclingPennies.tendsto_averageStrategy
 
+-- Phase 5AK · Fictitious play in zero-sum games
+#print axioms GameTheoryLib.MatrixGame.exists_forall_sum_sub_sum_le
+#print axioms GameTheoryLib.MatrixGame.exists_forall_isValue_sum_le
+#print axioms GameTheoryLib.MatrixGame.tendsto_iSup_fictitiousPlay
+#print axioms GameTheoryLib.MatrixGame.tendsto_iInf_fictitiousPlay
+#print axioms GameTheoryLib.StrategicGame.exists_forall_isApproxNashEquilibrium_beliefs
+#print axioms GameTheoryLib.StrategicGame.hasFictitiousPlayProperty_of_sum_eq
+#print axioms GameTheoryLib.StrategicGame.IsFictitiousPlay.tendsto_beliefs
+#print axioms GameTheoryLib.Examples.RockPaperScissorsPlay.tendsto_beliefs
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

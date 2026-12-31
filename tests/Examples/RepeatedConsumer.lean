@@ -733,6 +733,22 @@ example {T : ℕ} (hT : 0 < T) (p q : ℕ → MixedStrategy Bool)
 
 end RepeatedMatchingPennies
 
+section RockPaperScissorsPlay
+
+open GameTheoryLib.Examples.RockPaperScissorsPlay Convexity Filter
+
+-- In the long run, each player uses paper between 33% and 34% of the time.
+example {s : ℕ → game.Profile} (hs : game.IsFictitiousPlay s) (i : Fin 2) :
+    ∀ᶠ t in atTop, (game.beliefs s t i).weights (1 : Fin 3) ∈ Set.Ioo (33 / 100 : ℝ) (34 / 100) := by
+  have : Finite (game.strategy i) := inferInstanceAs (Finite (Fin 3))
+  have h := ((StdSimplex.continuous_weights_apply ℝ (1 : Fin 3)).tendsto _).comp
+    ((continuous_apply i).tendsto _ |>.comp (tendsto_beliefs hs))
+  refine h.eventually (isOpen_Ioo.mem_nhds ?_)
+  exact (center_weights i (1 : Fin 3)) ▸ (by norm_num :
+    (1 / 3 : ℝ) ∈ Set.Ioo (33 / 100 : ℝ) (34 / 100))
+
+end RockPaperScissorsPlay
+
 section SatisfiedLinks
 
 open GameTheoryLib.Examples.SatisfiedLinks

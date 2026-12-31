@@ -437,6 +437,7 @@ GameTheoryLib/
 │   ├── CoalitionStructure.lean           cores of partitions & the superadditive cover
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
+│   ├── CoreAxioms.lean                   the only solution with the properties of the core
 │   ├── Defs.lean                         CoalitionalGame & the module of games
 │   ├── Dividend.lean                     dividends & unanimity games
 │   ├── Domination.lean                   undominated imputations & stable sets
@@ -685,7 +686,7 @@ Active module flow:
   MathlibExtras/LinearProgramming + Coalitional/{Balanced, Nucleolus} ──► Coalitional/Kohlberg ──► Coalitional/Bankruptcy
   Coalitional/Convex ──► Coalitional/CoalitionStructure
   Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet
-  Coalitional/Kohlberg ──► Coalitional/ReducedGame
+  Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms
   Coalitional/Convex ──► Coalitional/TotallyBalanced
   Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market
   MathlibExtras/LinearProgramming + Coalitional/TotallyBalanced ──► Coalitional/Assignment ──► Coalitional/AssignmentPrices ──► Coalitional/AssignmentEntrants

@@ -16,7 +16,8 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
 \leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
 \leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets, and
-\leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler. The totally balanced games of
+\leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler, which help to single out the core in
+\leanmod{GameTheoryLib.Coalitional.CoreAxioms}. The totally balanced games of
 \leanmod{GameTheoryLib.Coalitional.TotallyBalanced} are the games of the markets in \leanmod{GameTheoryLib.Coalitional.Market}.
 They include the assignment games of \leanmod{GameTheoryLib.Coalitional.Assignment}, whose prices are in
 \leanmod{GameTheoryLib.Coalitional.AssignmentPrices}, and new players in \leanmod{GameTheoryLib.Coalitional.AssignmentEntrants}.
@@ -1846,4 +1847,81 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \leanok
   Without the new family, the best matching is $(2, 2), (3, 1)$. The equations of Theorem~\ref{thm:assignment-stable} for the pairs of both matchings, together with
   a few inequalities, give the bounds.
+\end{proof}
+
+\section{The properties of the core}
+
+\begin{definition}[Solutions and their properties]
+  \label{def:core-axioms}
+  \lean{GameTheoryLib.CoalitionalSolution, GameTheoryLib.CoalitionalGame.reducedAlong, GameTheoryLib.CoalitionalGame.reducedAlong_subtype, GameTheoryLib.CoalitionalSolution.IsFeasible, GameTheoryLib.CoalitionalSolution.IsNonempty, GameTheoryLib.CoalitionalSolution.IsIndividuallyRational, GameTheoryLib.CoalitionalSolution.IsSuperadditive, GameTheoryLib.CoalitionalSolution.IsWeaklyConsistent, GameTheoryLib.CoalitionalSolution.SatisfiesCoreAxioms}
+  \leanok
+  \uses{def:core, def:coalitional-game, def:reduced-game}
+  Let $U$ be a set of people. A \emph{solution} $\sigma$ assigns a set $\sigma(N, v) \subseteq \R^N$ to each game $(N, v)$ with a finite set $N \subseteq U$. For
+  $x \in \R^N$ and $S \subseteq N$, let $v_{x,S}(S) = v(N) - x(N \setminus S)$ and $v_{x,S}(R) = \max_{Q \subseteq N \setminus S} (v(R \cup Q) - x(Q))$ for
+  $\emptyset \ne R \subsetneq S$. If $x(N) = v(N)$, then this is the reduced game of Definition~\ref{def:reduced-game}. For all games with a nonempty core and all
+  $x \in \sigma(N, v)$, let
+  \begin{enumerate}
+    \item $x(N) \le v(N)$ (\emph{feasible});
+    \item $\sigma(N, v) \ne \emptyset$ (\emph{nonempty});
+    \item $x_i \ge v(\{i\})$ for all $i$ (\emph{individually rational});
+    \item $x + y \in \sigma(N, v + w)$ for all $y \in \sigma(N, w)$, if the core of $w$ is not empty (\emph{superadditive});
+    \item $(x_i)_{i \in S} \in \sigma(S, v_{x,S})$ for $1 \le |S| \le 2$, where the core of $v_{x,S}$ is not empty (\emph{weakly consistent}).
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}[New shares for some players]
+  \label{lem:core-glue}
+  \lean{GameTheoryLib.CoalitionalGame.comp_mem_core_reducedAlong, GameTheoryLib.CoalitionalGame.extend_mem_core}
+  \leanok
+  \uses{def:core-axioms, def:core}
+  Let $x$ be in the core of $v$. Then $(x_i)_{i \in S}$ is in the core of $v_{x,S}$. If the players in $S$ get another vector from this core, and the others still get
+  $x_i$, then the result is in the core of $v$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The worth of $R \cup Q$ is at most $v_{x,S}(R) + x(Q)$ for $\emptyset \ne R \subsetneq S$ and $Q \subseteq N \setminus S$. For $R = S$ and $R = \emptyset$, the sum of the
+  payoffs does not change.
+\end{proof}
+
+\begin{theorem}[Peleg's theorem]
+  \label{thm:peleg-core}
+  \lean{GameTheoryLib.CoalitionalSolution.subset_core, GameTheoryLib.CoalitionalGame.add_mem_core, GameTheoryLib.CoalitionalGame.exists_add_eq_core_singleton, GameTheoryLib.CoalitionalSolution.satisfiesCoreAxioms_core, GameTheoryLib.CoalitionalSolution.satisfiesCoreAxioms_iff}
+  \leanok
+  \uses{def:core-axioms, def:core}
+  Let $|U| \ge 3$. A solution has the five properties of Definition~\ref{def:core-axioms} if and only if $\sigma(N, v)$ is the core of $v$ for each game with a nonempty
+  core~\cite[Theorem~2.2.1]{Peleg1992}. The theorem is due to~\cite{Peleg1986}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:core-glue}
+  Let $x \in \sigma(N, v)$. For $S = \{i\}$, individual rationality gives $x_i \ge v(N) - x(N \setminus \{i\})$. So $x(N) = v(N)$. For $i \in T$ and $j \notin T$, the reduced
+  game of $\{i, j\}$ gives $x_i \ge v(T) - x(T \setminus \{i\})$. So $x$ is in the core.
+
+  Now let $x$ be in the core and $|N| \ge 3$. Let $w(S) = v(S)$ for $|S| \le 1$ and $w(S) = x(S)$ for all other $S$. The core of $w$ is $\{x\}$, because all
+  $N \setminus \{i\}$ get exactly $x(N \setminus \{i\})$. The core of $v - w$ is $\{0\}$, because each player gets at least $0$. So $x \in \sigma(N, w)$ and
+  $0 \in \sigma(N, v - w)$, and their sum $x$ is in $\sigma(N, v)$. If $|N| \le 2$, add players who are worth nothing and get nothing. The reduced game on $N$ is then the
+  first game again.
+\end{proof}
+
+\begin{proposition}[No property can be left out]
+  \label{prop:core-axioms-needed}
+  \lean{GameTheoryLib.Examples.CoreAxioms.without_nonempty, GameTheoryLib.Examples.CoreAxioms.without_individuallyRational, GameTheoryLib.Examples.CoreAxioms.without_superadditive, GameTheoryLib.Examples.CoreAxioms.without_weaklyConsistent}
+  \leanok
+  \uses{def:core-axioms, def:core}
+  Let $|U| = 3$. For each of the properties (2)--(5), there is a feasible solution that does not have it, but has the other three:
+  \begin{enumerate}
+    \item without property (2): $\sigma(N, v) = \emptyset$;
+    \item without property (3): all feasible payoffs if $|N| = 1$, and the core otherwise;
+    \item without property (4): the payoffs in the core that are best for one fixed player;
+    \item without property (5): all imputations.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:core-glue, thm:peleg-core}
+  By Lemma~\ref{lem:core-glue}, a better share of the fixed player in a reduced game gives a better share in the whole game. So the third solution is weakly consistent. The last
+  two solutions differ from the core if two of three players are worth $1$ together. So by Theorem~\ref{thm:peleg-core}, one of the properties fails.
 \end{proof}

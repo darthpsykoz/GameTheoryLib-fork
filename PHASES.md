@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5O | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E, 6F | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8P | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Q | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10E | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2311,6 +2311,24 @@ balanced. So Scarf's condition is not necessary.
 is at least $3$. The price of another house can fall.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8p-new-players-in-assignment-games). `[RS92]` §4.3 (historical: `[Mo88]`).
+
+### 8Q The properties of the core
+
+- [x] **Compare games with different players.** A [solution](GameTheoryLib/Coalitional/CoreAxioms.lean) assigns a set of payoff
+  vectors to each game that some people play. In the reduced game of some players, all of them together get what the others leave
+  over. If they share this in another way that is in the core of the reduced game, then the result is still in the core
+  (`extend_mem_core`).
+- [x] **Single out the core.** Let there be at least three people. The core is the only feasible solution with four properties
+  (`satisfiesCoreAxioms_iff`). Each game with a nonempty core has a solution. Nobody gets less than alone. Solutions of two games
+  add up. The shares of one or two players are a solution of their reduced game.
+- [x] **Show that each property is needed.** For each of the four properties, there is
+  [another solution](GameTheoryLib/Examples/Coalitional/CoreAxioms.lean) with the three others (`without_nonempty`,
+  `without_individuallyRational`, `without_superadditive`, `without_weaklyConsistent`).
+
+**Example.** Let two of three players be worth one unit together. The best core payoff for one of these two players satisfies all
+properties except superadditivity, and the set of all imputations satisfies all except the one about reduced games.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8q-the-properties-of-the-core). `[Pel92]` §§2.1 and 2.2 (historical: `[Pel86]`).
 
 ---
 

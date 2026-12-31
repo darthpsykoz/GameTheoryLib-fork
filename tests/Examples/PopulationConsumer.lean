@@ -168,6 +168,14 @@ example : (∀ p, ¬ (matching (HelpInACircle.payoffs 5)).IsEvolutionarilyStable
 
 end HelpInACircle
 
+section IrregularState
+
+-- After a change of one payoff by 1/100, the stable state is gone.
+example : ¬∃ x, (matching (IrregularState.payoff (1 / 100))).ResistsMutants x := fun ⟨x, hx⟩ =>
+  IrregularState.not_resistsMutants (by norm_num) x hx
+
+end IrregularState
+
 section ManyBaseStations
 
 open GameTheoryLib.Examples.BaseStations

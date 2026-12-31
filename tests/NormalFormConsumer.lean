@@ -718,6 +718,13 @@ example {μ : G.mixedExtension.Profile} (h : G.IsProperEquilibrium μ)
     (fun σ => by rw [Convexity.iConvexComb_single]; exact (hab σ).le)
     ⟨σ, by rw [Convexity.iConvexComb_single]; exact hab σ⟩
 
+-- If there is only one equilibrium, then all refinements agree.
+example [∀ i, Nonempty (G.strategy i)] {μ : G.mixedExtension.Profile}
+    (h : ∀ ν, G.mixedExtension.IsNashEquilibrium ν → ν = μ) :
+    G.IsStrictlyPerfectEquilibrium μ ∧ G.IsProperEquilibrium μ := by
+  obtain ⟨ν, hν⟩ := G.exists_isProperEquilibrium
+  exact ⟨StrategicGame.isStrictlyPerfectEquilibrium_of_forall_eq h, h ν hν.isNashEquilibrium ▸ hν⟩
+
 end Refinements
 
 section LogitEquilibria

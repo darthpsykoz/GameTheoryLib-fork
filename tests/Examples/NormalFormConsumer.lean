@@ -713,6 +713,22 @@ example (c : Fin 5 → Fin 5 → ℤ) (hc : ∀ i j, c i j = c j i) :
 
 end MaxCut
 
+section MistakesDecide
+
+-- There is a perfect equilibrium, but it is not strictly perfect.
+example : ∃ μ, MistakesDecide.game.IsPerfectEquilibrium μ ∧
+    ¬ MistakesDecide.game.IsStrictlyPerfectEquilibrium μ := by
+  have : ∀ i, Finite (MistakesDecide.game.strategy i) := by
+    rintro (_ | _)
+    exacts [inferInstanceAs (Finite (Fin 2)), inferInstanceAs (Finite (Fin 3))]
+  have : ∀ i, Nonempty (MistakesDecide.game.strategy i) := by
+    rintro (_ | _)
+    exacts [inferInstanceAs (Nonempty (Fin 2)), inferInstanceAs (Nonempty (Fin 3))]
+  obtain ⟨μ, hμ⟩ := MistakesDecide.game.exists_isPerfectEquilibrium
+  exact ⟨μ, hμ, MistakesDecide.not_isStrictlyPerfectEquilibrium μ⟩
+
+end MistakesDecide
+
 section NightRound
 
 -- A hidden round at the best random time is more than one hour better than a visible round.

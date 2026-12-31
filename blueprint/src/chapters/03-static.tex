@@ -81,7 +81,7 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.MathlibExtras.SimplexProjection},
         \leanmod{GameTheoryLib.NormalForm.EquilibriumManifold}.
   \item \textbf{Proper equilibria:}
-        \leanmod{GameTheoryLib.NormalForm.Proper}.
+        \leanmod{GameTheoryLib.NormalForm.Proper} and \leanmod{GameTheoryLib.NormalForm.StrictlyPerfect}.
   \item \textbf{Rules that lead to a goal:}
         \leanmod{GameTheoryLib.NormalForm.Implementation}.
   \item \textbf{Votes over options on a line:}
@@ -3172,6 +3172,42 @@ $u \in \mathbb{R}^{A \times N}$, where $A = \prod_i A_i$.
   \uses{thm:proper-equilibrium, thm:perfect-equilibrium}
   If the other player uses $L$ and $R$ with the same small probability, then $M$ is a best reply. In an $\varepsilon$-proper profile, $R$ is worse than $M$, so it has at most $\varepsilon$ times the probability of $M$. Then $R$ is also worse than $L$ for $\varepsilon < \frac13$, so it has at most $\varepsilon$ times the
   probability of $L$. So $L$ is better than $M$, and the probabilities of $M$ and $R$ are at most $\varepsilon$.
+\end{proof}
+
+\begin{definition}[Strictly perfect equilibrium]
+  \label{def:strictly-perfect-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.IsStrictlyPerfectEquilibrium}
+  \leanok
+  \uses{def:perfect-equilibrium}
+  A mixed profile $\mu$ is a \emph{strictly perfect equilibrium} if for each $\eta > 0$ there is a $\delta > 0$ such that the following holds. For all bounds with $0 < \varepsilon_i(a) < \delta$, the perturbed game has an equilibrium $\nu$ with $|\nu_i(a) - \mu_i(a)| < \eta$ for all $i$ and $a$. This is due to~\cite{Okada1981}.
+\end{definition}
+
+\begin{theorem}[Strictly perfect equilibria]
+  \label{thm:strictly-perfect-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.IsStrictlyPerfectEquilibrium.isPerfectEquilibrium, GameTheoryLib.StrategicGame.IsStrictlyPerfectEquilibrium.isNashEquilibrium, GameTheoryLib.StrategicGame.isStrictlyPerfectEquilibrium_of_forall_eq, GameTheoryLib.Examples.MistakesDecide.not_isStrictlyPerfectEquilibrium}
+  \leanok
+  \uses{def:strictly-perfect-equilibrium, def:nash-eq}
+  \begin{enumerate}
+    \item Every strictly perfect equilibrium is perfect. In a finite game, it is a Nash equilibrium.
+    \item If a finite game has only one Nash equilibrium in mixed strategies, then this equilibrium is strictly perfect.
+    \item The following game has no strictly perfect equilibrium.
+  \begin{center}
+  \begin{tabular}{l|ccc}
+    \hline
+     & $L$ & $M$ & $R$ \\
+    \hline
+    $T$ & $1, 1$ & $1, 0$ & $0, 0$ \\
+    $B$ & $1, 1$ & $0, 0$ & $1, 0$ \\
+    \hline
+  \end{tabular}
+  \end{center}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:perfect-equilibrium}
+  For the first part, take bounds that go to zero. For the second part, suppose that the equilibria of some perturbed games stay away from $\mu$ although the bounds go to zero. By compactness, a subsequence converges, and the limit is a perfect equilibrium. So it is a Nash equilibrium different from $\mu$, a contradiction. In the example, the column player uses $M$ and $R$ only by mistake. If $M$ is the more likely mistake, then the row player uses $B$ only by mistake. If $R$ is more likely, then the row player uses $T$ only by mistake. No profile is close to both.
 \end{proof}
 
 \section{Rules that lead to a goal}

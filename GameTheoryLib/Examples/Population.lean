@@ -9,6 +9,7 @@ public import GameTheoryLib.Examples.Population.CrowdedChannels
 public import GameTheoryLib.Examples.Population.HawkDove
 public import GameTheoryLib.Examples.Population.HawksWithRoles
 public import GameTheoryLib.Examples.Population.HelpInACircle
+public import GameTheoryLib.Examples.Population.IrregularState
 public import GameTheoryLib.Examples.Population.ManyBaseStations
 public import GameTheoryLib.Examples.Population.NoCommonBarrier
 public import GameTheoryLib.Examples.Population.OwnStations

@@ -37,6 +37,7 @@ public import GameTheoryLib.Examples.NormalForm.LuckyOutput
 public import GameTheoryLib.Examples.NormalForm.MatchingPennies
 public import GameTheoryLib.Examples.NormalForm.MatchingPenniesExit
 public import GameTheoryLib.Examples.NormalForm.MaxCut
+public import GameTheoryLib.Examples.NormalForm.MistakesDecide
 public import GameTheoryLib.Examples.NormalForm.MixedMatchingPennies
 public import GameTheoryLib.Examples.NormalForm.MultipleAntennas
 public import GameTheoryLib.Examples.NormalForm.MultipleAntennasFading

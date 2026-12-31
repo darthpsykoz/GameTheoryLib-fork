@@ -17,6 +17,7 @@ public import GameTheoryLib.Population.CrowdedPlaces
 public import GameTheoryLib.Population.Defs
 public import GameTheoryLib.Population.Dominance
 public import GameTheoryLib.Population.Equilibrium
+public import GameTheoryLib.Population.Essential
 public import GameTheoryLib.Population.Existence
 public import GameTheoryLib.Population.FictitiousPlay
 public import GameTheoryLib.Population.Gain
@@ -33,6 +34,7 @@ public import GameTheoryLib.Population.PlayersLogit
 public import GameTheoryLib.Population.PlayersPotential
 public import GameTheoryLib.Population.Potential
 public import GameTheoryLib.Population.PriceOfAnarchy
+public import GameTheoryLib.Population.RegularRefinements
 public import GameTheoryLib.Population.Replicator
 public import GameTheoryLib.Population.ReplicatorAverage
 public import GameTheoryLib.Population.Revision

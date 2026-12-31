@@ -11,7 +11,8 @@ and \leanmod{GameTheoryLib.Population.Stability} contains the notions of stabili
 \leanmod{GameTheoryLib.Population.Contractive}. The replicator dynamics are in
 \leanmod{GameTheoryLib.Population.Replicator}, \leanmod{GameTheoryLib.Population.Existence},
 \leanmod{GameTheoryLib.Population.Dominance} and \leanmod{GameTheoryLib.Population.Convergence}.
-Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts with roles are in
+Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of the payoffs are in
+\leanmod{GameTheoryLib.Population.Essential} and \leanmod{GameTheoryLib.Population.RegularRefinements}, and conflicts with roles are in
 \leanmod{GameTheoryLib.Population.Roles}.
 
 \section{States and equilibria}
@@ -337,6 +338,41 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
 \begin{proof}
   \leanok
   For another best reply $y$ to $x$, let $z = y - x$. Then $z \cdot Az = y \cdot Ay - x \cdot Ay$, and this is negative if and only if $x$ is better than $y$ in the state $y$. Conversely, $x + \varepsilon z$ is a state for small $\varepsilon > 0$.
+\end{proof}
+
+\begin{theorem}[Small changes of the payoffs]
+  \label{thm:essential-states}
+  \lean{GameTheoryLib.PopulationGame.IsRegular, GameTheoryLib.PopulationGame.continuous_payoff_matching_pair, GameTheoryLib.PopulationGame.isClosed_setOf_isNashEquilibrium_matching, GameTheoryLib.PopulationGame.ResistsMutants.exists_forall_eq, GameTheoryLib.PopulationGame.ResistsMutants.eventually_exists_resistsMutants, GameTheoryLib.Examples.IrregularState.resistsMutants_single, GameTheoryLib.Examples.IrregularState.not_isRegular, GameTheoryLib.Examples.IrregularState.not_resistsMutants, GameTheoryLib.Examples.IrregularState.not_eventually_exists_resistsMutants}
+  \leanok
+  \uses{thm:ess-matching}
+  Let two agents meet at random and use finitely many actions, with the payoffs $u(a, b)$. A state is \emph{regular} if it uses all actions that are best replies to it. Let $p$ be a regular state that resists all mutants.
+  \begin{enumerate}
+    \item For each neighborhood $U$ of $p$ and all payoffs close enough to $u$, there is a regular state in $U$ that resists all mutants~\cite[Result~4]{HammersteinSelten1994}.
+    \item There is a neighborhood of $p$ that contains at most one Nash equilibrium of each game with payoffs close enough to $u$.
+    \item This fails without regularity. There is a game with three actions and a state that resists all mutants, but games with arbitrarily close payoffs have no state that resists all mutants.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:haigh-test, thm:population-existence}
+  By Theorem~\ref{thm:haigh-test}, $z \cdot uz < 0$ for all $z \ne 0$ with the sum zero that only use actions of $p$. The vectors $z$ of length one are a compact set, so this also holds for payoffs $v$ close to $u$. Close to $p$, all actions that $p$ does not use are worse than the others, also for $v$. So each equilibrium of $v$ close to $p$ is regular and resists all mutants, and there is at most one. For the existence, change the payoff of all unused actions of $p$ to $-M$, for a large number $M$. Then the equilibria only use actions of $p$, and for $u$ the only one is $p$. Limits of equilibria are equilibria. So for $v$ close to $u$, the equilibria are close to $p$.
+
+  For the third part, let the payoffs be $(0, 0, 0)$, $(0, -1, 1)$ and $(\varepsilon, -4, -1)$ in the three rows. For $\varepsilon = 0$, the first action resists all mutants. For $\varepsilon > 0$, a Nash equilibrium uses the last two actions. But $z = (0, 1, -1)$ has $z \cdot uz = 1$.
+\end{proof}
+
+\begin{theorem}[Small mistakes]
+  \label{thm:regular-refinements}
+  \lean{GameTheoryLib.PopulationGame.ResistsMutants.isStrictlyPerfectEquilibrium, GameTheoryLib.PopulationGame.ResistsMutants.isProperEquilibrium}
+  \leanok
+  \uses{thm:essential-states, thm:population-matching, def:strictly-perfect-equilibrium, def:proper-equilibrium}
+  Let $p$ be a regular state that resists all mutants. Then $(p, p)$ is a strictly perfect equilibrium and a proper equilibrium of the symmetric game with two players~\cite[Result~6]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:haigh-test, thm:proper-equilibrium}
+  Choose small probabilities for the actions that $p$ does not use. We look for a small change of the other probabilities such that all actions of $p$ remain equally good. This is a system of linear equations. By Theorem~\ref{thm:haigh-test}, it has at most one solution, and it has as many unknowns as equations. So there is a solution, and it depends linearly on the chosen probabilities. For the first claim, choose the smallest allowed probabilities. For the second claim, take a new game in which the players only choose the probabilities of the unused actions. An $\varepsilon$-proper profile of this game gives an $\varepsilon$-proper profile of the symmetric game close to $(p, p)$.
 \end{proof}
 
 \begin{definition}[Asymmetric conflicts]

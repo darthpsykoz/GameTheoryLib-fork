@@ -623,6 +623,20 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CautiousBidders.revenue_eq
 #print axioms GameTheoryLib.Examples.CautiousBidders.revenue_secondPrice_lt_iff
 
+-- Phase 5T · Reserve prices and entry fees
+#print axioms GameTheoryLib.SealedBidAuction.mul_sub_reservePay_eq
+#print axioms GameTheoryLib.SealedBidAuction.isEquilibrium_firstPriceReserve
+#print axioms GameTheoryLib.SealedBidAuction.isEquilibrium_secondPriceReserve
+#print axioms GameTheoryLib.SealedBidAuction.revenue_firstPriceReserve_eq
+#print axioms GameTheoryLib.SealedBidAuction.exists_mul_rivalLaw_eq
+#print axioms GameTheoryLib.SealedBidAuction.isEquilibrium_secondPriceFee
+#print axioms GameTheoryLib.SealedBidAuction.expectedPayment_secondPriceFee
+#print axioms GameTheoryLib.SealedBidAuction.revenue_secondPriceFee
+#print axioms GameTheoryLib.Examples.ReservePrice.reserveBid_eq
+#print axioms GameTheoryLib.Examples.ReservePrice.revenue_firstPriceReserve_eq_revenueOf
+#print axioms GameTheoryLib.Examples.ReservePrice.revenue_secondPriceFee_eq
+#print axioms GameTheoryLib.Examples.ReservePrice.revenueOf_lt
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

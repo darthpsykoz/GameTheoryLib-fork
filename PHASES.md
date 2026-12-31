@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Q | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5S | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8T | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1258,7 +1258,7 @@ but $(1,1)$ achieves $0$.
 Subphases 5A–5C, 5F–5H, 5K and 5M belong to `Repeated/`. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R and 5S in
+Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
@@ -1750,6 +1750,24 @@ earns more than with second prices if and only if $c < 1$.
 
 **Plan and reading.** [Implementation plan](plans/5S.md) · [Consumer tests](tests/InformationConsumer.lean) ·
 `[MSZ20]` §12.7 and Exercises 12.25–12.27.
+
+### 5T Reserve prices and entry fees
+
+The seller does not have to sell. He can set a lowest price $\rho$, or let every buyer who takes part pay a fee.
+
+- [x] **Reserve price.** Let $Y$ be the highest value of the other buyers. In the
+  [first-price auction](GameTheoryLib/Information/Auctions/Reserve.lean), a buyer with value $v \ge \rho$ bids the mean of
+  $\max(Y, \rho)$, given $Y \le v$ (`isEquilibrium_firstPriceReserve`). In the second-price auction, she bids $v$
+  (`isEquilibrium_secondPriceReserve`). Both auctions give the same revenue (`revenue_firstPriceReserve_eq`).
+- [x] **Entry fee.** In a [second-price auction](GameTheoryLib/Information/Auctions/EntryFee.lean) with a fee, only buyers with a value of
+  at least $r$ take part (`isEquilibrium_secondPriceFee`). For every fee and every buyer, there is such an $r$ (`exists_mul_rivalLaw_eq`).
+- [x] **Comparison.** The fee gives the same payments and the same revenue as the reserve price $r$ (`revenue_secondPriceFee`).
+
+**Example.** The values of $n$ buyers are [uniform](GameTheoryLib/Examples/Information/ReservePrice.lean) on $[0, 1]$. The best reserve price is
+$1/2$ for every $n$. For $n = 2$, the revenue grows from $1/3$ to $5/12$.
+
+**Plan and reading.** [Implementation plan](plans/5T.md) · [Consumer tests](tests/InformationConsumer.lean) ·
+`[MSZ20]` §12.5.4, Example 12.34, and Exercises 12.14 and 12.15.
 
 ## 6 Extensive-form games
 

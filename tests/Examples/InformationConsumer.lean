@@ -142,6 +142,23 @@ example (μ : Convexity.StdSimplex ℝ (Fin 2)) (h : μ.weights 1 = 3 / 10) :
 
 end Prosecutor
 
+section ReservePrice
+
+open GameTheoryLib.Examples.ReservePrice GameTheoryLib.Examples.UniformAuction SealedBidAuction
+
+-- With three buyers, the fee 1 / 8 raises the revenue from 1 / 2 to 17 / 32.
+example : (secondPriceFee (1 / 8) equalTieRule).revenue (fun _ : Fin 3 => uniform)
+      (fun _ => feeBid (1 / 2)) = 17 / 32 ∧
+    (secondPriceReserve 0 equalTieRule).revenue (fun _ : Fin 3 => uniform) (fun _ v => v) =
+      1 / 2 := by
+  have h := revenue_secondPriceFee_eq (N := Fin 3) isHighestBidRule_equalTieRule
+  rw [Fintype.card_fin] at h
+  rw [revenue_secondPriceReserve_eq isHighestBidRule_equalTieRule (by simp), Fintype.card_fin,
+    show (1 / 8 : ℝ) = (1 / 2) ^ 3 by norm_num, h]
+  norm_num [revenueOf]
+
+end ReservePrice
+
 section SharedMistake
 
 open SharedMistake

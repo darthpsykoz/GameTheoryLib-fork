@@ -124,29 +124,37 @@ theorem real_setOf_lt (h : IsValueSpace μ V) (hb : StrictMonoOn b V) {v : ℝ} 
   refine ⟨fun hlt => ((hb.lt_iff_lt hy hv).1 hlt.2).le, fun hle => ⟨hy, ?_⟩⟩
   exact (hb.lt_iff_lt hy hv).2 (lt_of_le_of_ne hle hne)
 
-/-- If higher values bid more, then a buyer who bids `x` wins if and only if the bid of the highest
-other value is below `x`, almost surely. -/
-theorem ae_win [DecidableEq N] (hwin : IsHighestBidRule win) (h : IsValueSpace μ V)
-    (hb : StrictMonoOn b V) (x : ℝ) :
+omit [∀ i, NullSingletonClass (μ i)] in
+/-- All buyers use the same increasing strategy, and almost surely nobody bids `x`. Then a buyer who
+bids `x` wins if and only if the bid of the highest other value is below `x`, almost surely. -/
+theorem ae_win_of_ne [DecidableEq N] (hwin : IsHighestBidRule win) (h : IsValueSpace μ V)
+    (hb : MonotoneOn b V) {x : ℝ} (hne : ∀ᵐ w ∂Measure.pi μ, ∀ j, w j ∈ V → b (w j) ≠ x) :
     ∀ᵐ w ∂Measure.pi μ, win (update (fun j => b (w j)) i x) i =
       (rivalMax i ⁻¹' {y | y ∈ V ∧ b y < x}).indicator 1 w := by
-  have hne : ∀ᵐ w ∂Measure.pi μ, ∀ j, w j ∈ V → b (w j) ≠ x := by
-    by_cases hx : ∃ z ∈ V, b z = x
-    · obtain ⟨z, hz, rfl⟩ := hx
-      filter_upwards [ae_pi_ne (μ := μ) z] with w hw j hj he
-      exact hw j (hb.injOn hj hz he)
-    · exact .of_forall fun w j hj he => hx ⟨_, hj, he⟩
   filter_upwards [h.ae_pi, hne] with w hw hne
   obtain ⟨j, hj, he⟩ := exists_rivalMax_eq i w
   by_cases hlt : b (rivalMax i w) < x
   · rw [indicator_of_mem (by exact ⟨he ▸ hw j, hlt⟩)]
     refine hwin.eq_one _ _ fun k hk => ?_
     rw [update_self, update_of_ne hk]
-    exact (hb.monotoneOn (hw k) (he ▸ hw j) (le_rivalMax hk)).trans_lt hlt
+    exact (hb (hw k) (he ▸ hw j) (le_rivalMax hk)).trans_lt hlt
   · rw [indicator_of_notMem (by exact fun hm => hlt hm.2)]
     refine hwin.eq_zero _ _ j ?_
     rw [update_self, update_of_ne hj]
     exact lt_of_le_of_ne (he ▸ not_lt.1 hlt) (hne j (hw j)).symm
+
+/-- If higher values bid more, then a buyer who bids `x` wins if and only if the bid of the highest
+other value is below `x`, almost surely. -/
+theorem ae_win [DecidableEq N] (hwin : IsHighestBidRule win) (h : IsValueSpace μ V)
+    (hb : StrictMonoOn b V) (x : ℝ) :
+    ∀ᵐ w ∂Measure.pi μ, win (update (fun j => b (w j)) i x) i =
+      (rivalMax i ⁻¹' {y | y ∈ V ∧ b y < x}).indicator 1 w := by
+  refine ae_win_of_ne hwin h hb.monotoneOn ?_
+  by_cases hx : ∃ z ∈ V, b z = x
+  · obtain ⟨z, hz, rfl⟩ := hx
+    filter_upwards [ae_pi_ne (μ := μ) z] with w hw j hj he
+    exact hw j (hb.injOn hj hz he)
+  · exact .of_forall fun w j hj he => hx ⟨_, hj, he⟩
 
 omit [Nontrivial N] [∀ i, NullSingletonClass (μ i)] in
 private theorem integrable_indicator (hV : V.OrdConnected) (hb : MonotoneOn b V) (x : ℝ) :
@@ -169,6 +177,30 @@ theorem integrable_win [DecidableEq N] (hwin : IsHighestBidRule win) (h : IsValu
   obtain ⟨h₁, h₂⟩ := integrable_indicator (μ := μ) (i := i) h.ordConnected hb.monotoneOn x
   have hae := ae_win (i := i) hwin h hb x
   exact ⟨h₁.congr (Filter.EventuallyEq.symm hae), (integral_congr_ae hae).trans h₂⟩
+
+omit [∀ i, NullSingletonClass (μ i)] in
+/-- A payment that is made only by the winner is integrable, if it is bounded whenever the bid of
+the highest other value is below `x`. -/
+theorem integrable_win_mul_of_bdd [DecidableEq N] (hwin : IsHighestBidRule win)
+    (h : IsValueSpace μ V) (hb : MonotoneOn b V) {x : ℝ}
+    (hne : ∀ᵐ w ∂Measure.pi μ, ∀ j, w j ∈ V → b (w j) ≠ x) {f : (N → ℝ) → ℝ} {C : ℝ}
+    (hC : 0 ≤ C) (hf : AEStronglyMeasurable f (Measure.pi μ))
+    (hle : ∀ w, rivalMax i w ∈ V → b (rivalMax i w) < x → |f w| ≤ C) :
+    Integrable (fun w => win (update (fun j => b (w j)) i x) i * f w) (Measure.pi μ) := by
+  have hm : MeasurableSet (rivalMax i ⁻¹' {y | y ∈ V ∧ b y < x} : Set (N → ℝ)) :=
+    measurable_rivalMax i (ordConnected_lower h.ordConnected hb x).measurableSet
+  have hg : Integrable ((rivalMax i ⁻¹' {y | y ∈ V ∧ b y < x}).indicator f) (Measure.pi μ) := by
+    refine .of_bound (hf.indicator hm) C (.of_forall fun w => ?_)
+    by_cases hw : w ∈ rivalMax i ⁻¹' {y | y ∈ V ∧ b y < x}
+    · rw [indicator_of_mem hw]
+      exact hle w hw.1 hw.2
+    · rwa [indicator_of_notMem hw, norm_zero]
+  refine hg.congr ?_
+  filter_upwards [ae_win_of_ne (i := i) hwin h hb hne] with w hw
+  rw [hw]
+  by_cases hw' : w ∈ rivalMax i ⁻¹' {y | y ∈ V ∧ b y < x}
+  · rw [indicator_of_mem hw', indicator_of_mem hw', Pi.one_apply, one_mul]
+  · rw [indicator_of_notMem hw', indicator_of_notMem hw', zero_mul]
 
 omit [Fintype N] [Nontrivial N] in
 /-- If all buyers use the same strictly increasing strategy, then the highest value wins. -/
@@ -208,7 +240,7 @@ theorem mul_sub_integral_nonneg (h : IsValueSpace μ V) {v : ℝ} (hv : v ∈ V)
 
 omit [Nontrivial N] in
 /-- The values of two buyers are different, almost surely. -/
-private theorem ae_pi_ne_self (i : N) :
+theorem ae_pi_ne_self (i : N) :
     ∀ᵐ w ∂Measure.pi μ, ∀ j, j ≠ i → w j ≠ w i := by
   classical
   have hmap := map_update_prod_pi μ i (μ i)

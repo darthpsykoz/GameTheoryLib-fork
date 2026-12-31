@@ -25,6 +25,7 @@ public import GameTheoryLib.Examples.Repeated.OpposingStates
 public import GameTheoryLib.Examples.Repeated.PenniesMatching
 public import GameTheoryLib.Examples.Repeated.PlanarTargets
 public import GameTheoryLib.Examples.Repeated.PowerCooperation
+public import GameTheoryLib.Examples.Repeated.PowerFading
 public import GameTheoryLib.Examples.Repeated.PowerForgiveness
 public import GameTheoryLib.Examples.Repeated.PrisonersDilemma
 public import GameTheoryLib.Examples.Repeated.PrivatePayoffRange

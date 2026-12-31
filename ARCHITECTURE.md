@@ -357,6 +357,7 @@ GameTheoryLib/
 │   │   ├── OneShot.lean                    subgame perfection via one-shot deviations
 │   │   ├── NashReversion.lean              credible punishment and discount thresholds
 │   │   ├── Automaton.lean                  public states, continuation and accessible-state tests
+│   │   ├── ChangingStakes.lean             grim plans if the stakes change (Phase 10J)
 │   │   ├── SelfGeneration.lean             promises and compactness of pure SPE payoffs
 │   │   ├── PenalCodes.lean                 simple strategies and optimal penal codes
 │   │   ├── Convexification.lean            deterministic paths for feasible payoffs
@@ -729,6 +730,7 @@ Active module flow:
   MathlibExtras/DiscountedStream + MathlibExtras/TrajectoryMeasure ──► MathlibExtras/DiscountedTrajectory
   MathlibExtras/DiscountedStream + NormalForm/Basic ──► Repeated/Discounted/Defs ──► OneShot ──► NashReversion
   Repeated/Discounted/OneShot ──► Automaton ──► SelfGeneration ──► PenalCodes
+  Repeated/Discounted/Automaton ──► ChangingStakes
   MathlibExtras/{DiscountedStream, EmpiricalLaw} ──► MathlibExtras/SimplexTracking
   MathlibExtras/{SimplexTracking, ProductLaw} + Repeated/Discounted/PenalCodes
       ──► Repeated/Discounted/Convexification ──► PureMinmax ──► PureFolk

@@ -74,9 +74,10 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{No known end (Phases~10G and~10H).}
         \leanmod{GameTheoryLib.Repeated.LongRun} studies average payoffs over many rounds, and
         strategies that are good for all long games or for all patient players.
-  \item \textbf{Repeated power control (Phase~10I).}
+  \item \textbf{Repeated power control (Phases~10I and~10J).}
         \leanmod{GameTheoryLib.Examples.Repeated.PowerCooperation} finds out when transmitters who
-        meet again use lower powers.
+        meet again use lower powers. \leanmod{GameTheoryLib.Examples.Repeated.PowerFading} lets the
+        channels change.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -3452,6 +3453,56 @@ Throughout this section, each player's stage payoffs are bounded.
   \uses{thm:grim-plan, prop:power-hierarchy-outage, thm:pure-self-generation, thm:power-control}
   The condition of the book is $1/10 \le 4 e^{-1/4} - 3$. For the forgetful plan, look at a round with punishment. Both users should have the power $1/3$. If one user takes $1/6$, then the total is $3/2$ as in the agreement, and the punishment ends. The user gets $6 e^{-2}$ in this round and $4 e^{-5/4}$ later,
   and $\frac{1}{10} \cdot 6 e^{-2} + \frac{9}{10} \cdot 4 e^{-5/4} > 3 e^{-1}$.
+\end{proof}
+
+\begin{theorem}[Repeated games with changing stakes]
+  \label{thm:changing-stakes}
+  \lean{GameTheoryLib.RepeatedGame.stakesPayoff, GameTheoryLib.RepeatedGame.IsSubgamePerfectWith, GameTheoryLib.RepeatedGame.isSubgamePerfectWith_one, GameTheoryLib.RepeatedGame.Automaton.IsGrim, GameTheoryLib.RepeatedGame.isSubgamePerfectWith_of_isGrim, GameTheoryLib.RepeatedGame.forall_isSubgamePerfectWith_iff}
+  \leanok
+  \uses{def:repeated-game, def:pure-promises, def:strategic-game, def:nash-eq}
+  Let the payoffs of the stage game be bounded. In round $t$, the payoff of player $i$ is multiplied by the stakes $w_t^i$. All players play the profile $a$. If exactly one player deviates, then all play $e$ for all time. Here $e$ is a Nash equilibrium of one round with $u_i(e) \le u_i(a)$ for all $i$. Let $0 \le m_i \le M_i$. This plan is a subgame-perfect equilibrium for all stakes with $m_i \le w_t^i \le M_i$ if and only if
+  \[ (1 - \delta) M_i \bigl( u_i(x, a_{-i}) - u_i(a) \bigr) \le \delta m_i \bigl( u_i(a) - u_i(e) \bigr) \]
+  for all players $i$ and all actions $x$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Assume the condition. Compare the payoffs of a deviation with the payoffs of the plan, round by round. Before the first deviation, they are equal. In this round, player $i$ gains at most $\frac{\delta}{1 - \delta} m_i (u_i(a) - u_i(e))$. In each later round, the player loses at least $m_i (u_i(a) - u_i(e))$. During the punishment, nobody gains by a deviation. For the other direction, let the stakes be $M_i$ in the first round and $m_i$ later. Player $i$ plays $x$ first and then follows the punishment.
+\end{proof}
+
+\begin{theorem}[Power control with changing channels]
+  \label{thm:changing-channels}
+  \lean{GameTheoryLib.Examples.PowerControl.efficiency_div_gains, GameTheoryLib.Examples.PowerControl.discountedAverage_efficiency, GameTheoryLib.Examples.PowerControl.forall_isSubgamePerfectWith_grimPlan_iff, GameTheoryLib.Examples.PowerControl.isSubgamePerfectWith_grimPlan_of_le}
+  \leanok
+  \uses{def:grim-plan, def:power-plan, thm:changing-stakes}
+  In Theorem~\ref{thm:grim-plan}, let the channel gains change from round to round. Describe the actions by the received powers. Then the payoff of user $i$ in a round is its gain $h_i > 0$ times the payoff for the gain $1$. Let $D = v(\gamma) - v(\beta)$.
+  \begin{enumerate}
+    \item Let $0 \le m_i \le M_i$. The grim plan is a subgame-perfect equilibrium for all gains between $m_i$ and $M_i$ if and only if, for all $i$,
+          \[ (1 - \delta) M_i \Bigl( \frac{f(\beta)}{\beta} (1 - (K - 1) \gamma) - v(\gamma) \Bigr) \le \delta m_i D. \]
+    \item For $K \ge 2$ and $m_i > 0$, this is true if, for all $i$,
+          \[ 1 - \delta \le \frac{D}{D + \frac{M_i}{m_i} \bigl( (K - 1) f(\beta) - D \bigr)}. \]
+          This is the condition of the book~\cite[Theorem~186]{LasaulceTembine2011}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:power-control}
+  Use Theorem~\ref{thm:changing-stakes} with the channel gains as stakes. The best deviation has the ratio $\beta$. For the second part, the gain of a deviation is at most $(K - 1) f(\beta) - D$.
+\end{proof}
+
+\begin{proposition}[Strong and weak channels]
+  \label{prop:strong-channels}
+  \lean{GameTheoryLib.Examples.PowerControl.strong_channels, GameTheoryLib.Examples.PowerControl.book_bound_lt}
+  \leanok
+  \uses{def:grim-plan, def:power-plan, thm:changing-stakes}
+  Let there be two users with noise and rates equal to $1$, let $f(x) = e^{-1/(4x)}$ and $\delta = 9/10$. Then $\beta = 1/4$ and $\gamma = 1/5$. If all gains are between $1$ and $10$, then the grim plan is a subgame-perfect equilibrium. If the gains can be between $1$ and $15$, then this is not true for all channels. The bound of the book is less than $1/10$ if the gains can be between $1$ and $2$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:changing-channels, prop:power-hierarchy-outage}
+  Let $q = e^{-1/4}$. The condition for the ratio $c$ of the gains is $\frac{c}{10} (\frac{16}{5} - 4 q) \le \frac{9}{10} (4 q - 3)$, and $0.777 < q < 0.781$.
 \end{proof}
 
 \begin{definition}[Two users ask the same server]

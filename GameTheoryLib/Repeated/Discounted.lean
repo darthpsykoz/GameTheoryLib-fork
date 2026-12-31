@@ -3,6 +3,7 @@ module
 public import GameTheoryLib.Repeated.Discounted.Automaton
 public import GameTheoryLib.Repeated.Discounted.Behavioral
 public import GameTheoryLib.Repeated.Discounted.BehavioralGeneration
+public import GameTheoryLib.Repeated.Discounted.ChangingStakes
 public import GameTheoryLib.Repeated.Discounted.Convexification
 public import GameTheoryLib.Repeated.Discounted.Defs
 public import GameTheoryLib.Repeated.Discounted.MixedBlock

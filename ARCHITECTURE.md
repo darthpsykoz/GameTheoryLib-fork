@@ -484,9 +484,11 @@ GameTheoryLib/
 │       ├── Potential.lean                  equilibria of concave potential games
 │       ├── FictitiousPlay.lean             beliefs, Cesàro equivalence & identical-interests FPP
 │       ├── FictitiousPlayTwoPlayer.lean    2-player improvement principle & Miyasawa's 2×2 FPP
+│       ├── FictitiousPlayZeroSum.lean      fictitious play with opposite interests (Phase 5AK)
 │       ├── Reinforcement.lean              players who only know their own payoffs (Phase 5AG)
 │       ├── SharingGame.lean                two players learn to share (Phase 5AF)
-│       └── SmallSteps.lean                 small steps in cross learning (Phase 5AH)
+│       ├── SmallSteps.lean                 small steps in cross learning (Phase 5AH)
+│       └── ZeroSumPlay.lean                Robinson's theorem for matrix games (Phase 5AK)
 ├── ExtensiveForm.lean                  (umbrella)
 ├── ExtensiveForm/                      finite trees, strategic reduction, Kuhn's theorem and subgames
 │   ├── Basic.lean                        InformationSets, GameTree, terminal histories & ExtensiveGame
@@ -865,7 +867,10 @@ Active module flow:
   MathlibExtras/VariationalInequality + Repeated/NoRegret/DualAveraging ──► Repeated/Learning/Convergence
   NormalForm/VariationalStability + Repeated/Learning/Convergence ──► Repeated/Learning/Decentralized ──► Repeated/Learning/Potential
   NormalForm/Potential/Mixed + Repeated/NoRegret/Defs ──► Repeated/Learning/FictitiousPlay
-  NormalForm/Decomposition/Bimatrix + Repeated/Learning/FictitiousPlay ──► Repeated/Learning/FictitiousPlayTwoPlayer
+  NormalForm/{ReplicatorPaths, ZeroSum/MatrixValue} + Repeated/Learning/{FictitiousPlay, ZeroSumPlay}
+      ──► Repeated/Learning/FictitiousPlayZeroSum
+  NormalForm/Decomposition/Bimatrix + Repeated/Learning/{FictitiousPlay, FictitiousPlayZeroSum}
+      ──► Repeated/Learning/FictitiousPlayTwoPlayer
   Repeated/Learning/FictitiousPlayTwoPlayer ──► Repeated/Learning/SharingGame
   MathlibExtras/Mixture + NormalForm/MixedStrategy ──► Repeated/Learning/Reinforcement
   MathlibExtras/{GlobalSolution, Tilt} + NormalForm/MixedStrategy ──► NormalForm/Replicator

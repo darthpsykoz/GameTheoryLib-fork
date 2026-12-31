@@ -1851,9 +1851,65 @@ feasible set of a game with continuous actions. All feedback is exact.
   identical-interests games to Theorem~\ref{thm:fictitious-play}.
 \end{proof}
 
+\begin{theorem}[Robinson's theorem for matrix games]
+  \label{thm:robinson-matrix}
+  \lean{GameTheoryLib.MatrixGame.exists_forall_sum_sub_sum_le, GameTheoryLib.MatrixGame.exists_forall_isValue_sum_le, GameTheoryLib.MatrixGame.tendsto_iSup_fictitiousPlay, GameTheoryLib.MatrixGame.tendsto_iInf_fictitiousPlay}
+  \leanok
+  \uses{lem:matrix-value}
+  Let $A$ be a finite matrix. The row player gets the entries, and the column player pays them. Let $r_t$ and $c_t$ be the choices in the round $t$. Suppose that, for a constant $b$, for all rounds $t$, all rows $i$ and all columns $j$,
+  \[
+    \sum_{s<t} A_{i c_s} \le \sum_{s<t} A_{r_t c_s} + b
+    \quad\text{and}\quad
+    \sum_{s<t} A_{r_s c_t} \le \sum_{s<t} A_{r_s j} + b .
+  \]
+  \begin{enumerate}
+    \item For each $\varepsilon > 0$ there is a number $S$, which does not depend on the choices, such that $\sum_{s<t} A_{i c_s} \le \sum_{s<t} A_{r_s j} + \varepsilon t$ for all $t \ge S$, all $i$ and all $j$.
+    \item Let $v$ be the value. For each $\varepsilon > 0$ there is a number $S$, which does not depend on the choices, such that $\sum_{s<t} A_{i c_s} \le (v + \varepsilon) t$ and $\sum_{s<t} A_{r_s j} \ge (v - \varepsilon) t$ for all $t \ge S$, all $i$ and all $j$.
+    \item If $b = 0$, then $\max_i \frac1t \sum_{s<t} A_{i c_s}$ and $\min_j \frac1t \sum_{s<t} A_{r_s j}$ converge to $v$~\cite[\S 3]{Raghavan1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:matrix-value}
+  This is the proof of Robinson (1951). Let the \emph{gap} be the total payoff of the chosen row minus the total payment for the chosen column. Allow arbitrary totals at the start, and use induction on the number of rows and columns. Cut the time into long blocks. If a row or a column is not chosen in a block, then the gap grows slowly in this block by the induction hypothesis. If all rows and columns are chosen in a block, then all rows have nearly the same total at the end, and so have all columns. Both totals have the same average over the past choices, so the gap is at most the one at the start plus a constant. This gives the first part. For the other parts, compare with optimal strategies.
+\end{proof}
+
+\begin{theorem}[Fictitious play with opposite interests]
+  \label{thm:fictitious-play-zero-sum}
+  \lean{GameTheoryLib.StrategicGame.ConvergesInBeliefs.isNashEquilibrium_of_mapClusterPt, GameTheoryLib.StrategicGame.ConvergesInBeliefs.tendsto_of_unique, GameTheoryLib.StrategicGame.exists_forall_isApproxNashEquilibrium_beliefs, GameTheoryLib.StrategicGame.hasFictitiousPlayProperty_of_sum_eq, GameTheoryLib.StrategicGame.IsFictitiousPlay.tendsto_beliefs, GameTheoryLib.TwoPlayerGame.hasFictitiousPlayProperty_zeroSum}
+  \leanok
+  \uses{thm:fictitious-play, thm:fictitious-play-identical-interests, def:saddle-point}
+  Take a finite game with two players and a constant sum of the payoffs.
+  \begin{enumerate}
+    \item For each $\varepsilon > 0$, the beliefs are an $\varepsilon$-equilibrium after enough rounds. The number of rounds does not depend on the play. So the game has the fictitious play property.
+    \item If there is only one equilibrium in mixed strategies, then the beliefs of each fictitious play converge to it.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:robinson-matrix, thm:fictitious-play}
+  The payoffs of the first player form a matrix, and the choices are best against the past choices. By Theorem~\ref{thm:robinson-matrix}, no two changes of the strategies, one for each player and one at a time, give more than the constant sum plus $\varepsilon$ in total. Now let one of the two strategies stay the same. The second part follows since the strategies form a compact set.
+\end{proof}
+
+\begin{proposition}[Fictitious play in rock, paper, scissors]
+  \label{prop:fictitious-play-rps}
+  \lean{GameTheoryLib.Examples.RockPaperScissorsPlay.sum_payoff, GameTheoryLib.Examples.RockPaperScissorsPlay.isNashEquilibrium_center, GameTheoryLib.Examples.RockPaperScissorsPlay.eq_center, GameTheoryLib.Examples.RockPaperScissorsPlay.tendsto_beliefs}
+  \leanok
+  \uses{thm:fictitious-play}
+  Two players choose rock, paper or scissors. The winner gets one, and the loser pays one. The only equilibrium uses each action with the probability $1/3$, and the beliefs of each fictitious play converge to it. This corrects~\cite[Table 5.1]{LasaulceTembine2011}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:fictitious-play-zero-sum}
+  In each equilibrium, all actions must give the same payoff. This gives the probabilities $1/3$. Now use Theorem~\ref{thm:fictitious-play-zero-sum}.
+\end{proof}
+
 \begin{theorem}[Miyasawa's theorem for $2\times 2$ games with the diagonal property]
   \label{thm:miyasawa-2x2}
-  \lean{GameTheoryLib.TwoPlayerGame.IsNondegenerate, GameTheoryLib.TwoPlayerGame.IsNondegenerate.identicalInterests_or_zeroSum, GameTheoryLib.TwoPlayerGame.hasFictitiousPlayProperty_zeroSum, GameTheoryLib.TwoPlayerGame.IsNondegenerate.hasFictitiousPlayProperty}
+  \lean{GameTheoryLib.TwoPlayerGame.IsNondegenerate, GameTheoryLib.TwoPlayerGame.IsNondegenerate.identicalInterests_or_zeroSum, GameTheoryLib.TwoPlayerGame.IsNondegenerate.hasFictitiousPlayProperty}
   \leanok
   \uses{thm:fictitious-play-identical-interests, def:saddle-point}
   Every $2\times 2$ game with nonzero diagonal payoff differences for both players is
@@ -1864,12 +1920,11 @@ feasible set of a game with continuous actions. All feedback is exact.
 
 \begin{proof}
   \leanok
-  \uses{thm:fictitious-play-identical-interests}
+  \uses{thm:fictitious-play-identical-interests, thm:fictitious-play-zero-sum}
   Rescaling each player's payoffs by the absolute value of their diagonal difference and subtracting
   opponent-dependent constants produces a common matrix up to sign. The identical-payoff case
-  follows from Theorem~\ref{thm:fictitious-play-identical-interests}. For the zero-sum case,
-  boundary equilibria settle directly and interior equilibria satisfy a quadratic Lyapunov bound
-  $H_{t+1}\le H_t+48$, yielding $O(1/\sqrt{t})$ belief convergence.
+  follows from Theorem~\ref{thm:fictitious-play-identical-interests}. The zero-sum case is
+  Theorem~\ref{thm:fictitious-play-zero-sum}.
 \end{proof}
 
 \begin{proposition}[Tie-breaking, improvement principle, and utility transformations]

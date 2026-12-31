@@ -168,7 +168,7 @@ theorem expectedPayoff_averageStrategy (hN : Fintype.card N = 2) (h : IsReplicat
     G.expectedPayoff
         (deviate (G := G.mixedExtension) (averageStrategy y T) i (StdSimplex.single c)) i =
       (averagePlay y T).iConvexComb fun a => G.payoff (deviate a i c) i := by
-  obtain ⟨j, v, hv⟩ := exists_payoff_eq_iConvexComb hN (y 0) i c
+  obtain ⟨j, -, v, hv⟩ := exists_payoff_eq_iConvexComb hN (y 0) i c
   rw [hv, averageStrategy, iConvexComb_timeMean hT
     (fun b => (h.continuousOn_weights j b).mono Icc_subset_Ici_self), h.iConvexComb_averagePlay hT]
   simp only [iConvexComb_independentProduct_deviate, hv]
@@ -183,7 +183,7 @@ theorem isNashEquilibrium_of_tendsto_average (hN : Fintype.card N = 2) (h : IsRe
     G.expectedPayoff (deviate (G := G.mixedExtension) x i (StdSimplex.single c)) i
   have hlim (i : N) (c : G.strategy i) :
       Tendsto (fun T => V (averageStrategy y T) i c) atTop (𝓝 (V z i c)) := by
-    obtain ⟨j, v, hv⟩ := exists_payoff_eq_iConvexComb hN (y 0) i c
+    obtain ⟨j, -, v, hv⟩ := exists_payoff_eq_iConvexComb hN (y 0) i c
     have := Fintype.ofFinite (G.strategy j)
     simp only [V, hv, iConvexComb_eq_univ_sum]
     exact tendsto_finsetSum _ fun b _ => (((StdSimplex.continuous_weights_apply ℝ b).tendsto

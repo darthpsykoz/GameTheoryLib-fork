@@ -638,6 +638,25 @@ example (G : TwoPlayerGame (Fin 2) (Fin 2) ℝ) (h : G.IsNondegenerate) :
     G.toStrategicGame.HasFictitiousPlayProperty :=
   h.hasFictitiousPlayProperty
 
+-- The same holds for all finite zero-sum games.
+example (G : ZeroSumGame (Fin 3) (Fin 5) ℝ) : G.toStrategicGame.HasFictitiousPlayProperty :=
+  TwoPlayerGame.hasFictitiousPlayProperty_zeroSum G
+
+-- The column player may already know the new row. Then the choice is best up to a constant for the
+-- sum over the past rounds. So the payoffs still get close to each other.
+example {ι κ : Type*} [Finite ι] [Finite κ] (A : Matrix ι κ ℝ) (hA : ∀ i j, |A i j| ≤ 1)
+    (r : ℕ → ι) (c : ℕ → κ)
+    (hr : ∀ t i, ∑ s ∈ Finset.range t, A i (c s) ≤ ∑ s ∈ Finset.range t, A (r t) (c s))
+    (hc : ∀ t j, ∑ s ∈ Finset.range (t + 1), A (r s) (c t) ≤
+      ∑ s ∈ Finset.range (t + 1), A (r s) j) :
+    ∃ S : ℕ, ∀ t ≥ S, ∀ i j,
+      ∑ s ∈ Finset.range t, A i (c s) ≤ ∑ s ∈ Finset.range t, A (r s) j + 1 / 100 * t := by
+  obtain ⟨S, hS⟩ := MatrixGame.exists_forall_sum_sub_sum_le A 2 (ε := 1 / 100) (by norm_num)
+  refine ⟨S, hS r c (fun t i => (hr t i).trans (by linarith)) fun t j => ?_⟩
+  have h := hc t j
+  rw [Finset.sum_range_succ, Finset.sum_range_succ] at h
+  linarith [(abs_le.1 (hA (r t) (c t))).1, (abs_le.1 (hA (r t) j)).2]
+
 -- Two players share `10`, and nobody may have more than `9`. If they first ask for `1` and `2`, then
 -- they always share `8` and `2` in the end. This is not the Nash solution `(5, 5)`. If they first ask
 -- for `2` and `1`, then the result is `2` and `8`. So it depends on the start for all weights.

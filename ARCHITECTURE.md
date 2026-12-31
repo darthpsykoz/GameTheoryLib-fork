@@ -453,6 +453,8 @@ GameTheoryLib/
 │   ├── PotentialGames.lean               Shapley values & exact potential games
 │   ├── ReducedGame.lean                  consistency of the core & the prenucleolus
 │   ├── ShapleyAxioms.lean                the four axioms characterize the Shapley value
+│   ├── ShapleyConsistency.lean           balanced contributions & the reduced game of Hart and Mas-Colell
+│   ├── ShapleyMarginal.lean              Young's theorem on marginal contributions
 │   ├── ShapleyValue.lean                 values of a game & its subgames, efficiency
 │   ├── SpanningTree.lean                 sharing the cost of a network
 │   └── TotallyBalanced.lean              cores of all subgames & minima of additive games
@@ -680,6 +682,7 @@ Active module flow:
   NormalForm/Potential/{Constructions, Exact} ──► NormalForm/Potential/Interaction
   NormalForm/Potential/Interaction + Coalitional/ShapleyValue ──► Coalitional/PotentialGames
   Coalitional/ShapleyAxioms ──► Coalitional/MarginalVector
+  Coalitional/ShapleyAxioms ──► Coalitional/ShapleyMarginal ──► Coalitional/ShapleyConsistency
   Coalitional/{Domination, MarginalVector} ──► Coalitional/Convex
   NormalForm/ZeroSum/Minimax + Coalitional/Core ──► Coalitional/Balanced
   MathlibExtras/SortedValues + Coalitional/MarginalVector ──► Coalitional/Nucleolus

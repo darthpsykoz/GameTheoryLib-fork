@@ -131,6 +131,27 @@ example : ¬ CoalitionalGame.SatisfiesShapleyAxioms
   simp [CoalitionalGame.unanimityGame, Finset.univ_fin2, Finset.insert_subset_iff] at this
   exact absurd this (by decide)
 
+-- Efficient and symmetric rules that depend only on marginal contributions are additive.
+example [Fintype N] {φ : CoalitionalGame N K → N → K} (h : CoalitionalGame.SatisfiesYoungAxioms φ)
+    (G H : CoalitionalGame N K) : φ (G + H) = φ G + φ H := by
+  rw [CoalitionalGame.satisfiesYoungAxioms_iff.1 h]
+  exact CoalitionalGame.satisfiesShapleyAxioms_shapleyValue.map_add G H
+
+-- The equal split does not depend only on marginal contributions, so it is not the Shapley value.
+example : ¬ CoalitionalGame.DependsOnMarginals
+    fun (G : CoalitionalGame (Fin 2) ℚ) _ => G.worth Finset.univ / 2 := by
+  intro h
+  have := h (CoalitionalGame.additiveGame ![1, 0]) 0 1 fun S hS => by
+    simp [CoalitionalGame.additiveGame, Finset.sum_insert hS]
+  simp [CoalitionalGame.additiveGame] at this
+
+-- In the reduced game of one player, this player is worth the Shapley value.
+example (G : CoalitionalGame N K) {A : Finset N} {i : N} (hi : i ∈ A) :
+    (CoalitionalGame.hartMasColellReduced CoalitionalGame.shapleyValueOn G A {i}).worth {i} =
+      G.shapleyValueOn A i := by
+  rw [← G.shapleyValueOn_hartMasColellReduced (Finset.singleton_subset_iff.2 hi)
+    (Finset.mem_singleton_self i), ← CoalitionalGame.sum_shapleyValueOn, Finset.sum_singleton]
+
 end ShapleyValue
 
 section PotentialGames

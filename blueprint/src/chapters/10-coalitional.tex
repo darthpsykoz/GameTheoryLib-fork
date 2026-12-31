@@ -6,7 +6,8 @@ coalition can share its worth in any way. \leanmod{GameTheoryLib.Coalitional.Def
 model, and \leanmod{GameTheoryLib.Coalitional.Core} the imputations and the core.
 \leanmod{GameTheoryLib.Coalitional.Domination} relates the core to domination.
 The Shapley value is in \leanmod{GameTheoryLib.Coalitional.ShapleyValue} and
-\leanmod{GameTheoryLib.Coalitional.ShapleyAxioms}, and its link to exact potential games in
+\leanmod{GameTheoryLib.Coalitional.ShapleyAxioms}, two more characterizations in
+\leanmod{GameTheoryLib.Coalitional.ShapleyMarginal} and \leanmod{GameTheoryLib.Coalitional.ShapleyConsistency}, and its link to exact potential games in
 \leanmod{GameTheoryLib.Coalitional.PotentialGames}. Convex games are in
 \leanmod{GameTheoryLib.Coalitional.MarginalVector} and \leanmod{GameTheoryLib.Coalitional.Convex}, and
 balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}, with their covers in
@@ -1924,4 +1925,105 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanm
   \uses{lem:core-glue, thm:peleg-core}
   By Lemma~\ref{lem:core-glue}, a better share of the fixed player in a reduced game gives a better share in the whole game. So the third solution is weakly consistent. The last
   two solutions differ from the core if two of three players are worth $1$ together. So by Theorem~\ref{thm:peleg-core}, one of the properties fails.
+\end{proof}
+
+\section{Two more ways to single out the Shapley value}
+
+\begin{definition}[Marginal contributions]
+  \label{def:marginal-rules}
+  \lean{GameTheoryLib.CoalitionalGame.DependsOnMarginals, GameTheoryLib.CoalitionalGame.IsMonotoneInMarginals, GameTheoryLib.CoalitionalGame.IsCoalitionallyMonotone, GameTheoryLib.CoalitionalGame.SatisfiesYoungAxioms, GameTheoryLib.CoalitionalGame.IsMonotoneInMarginals.dependsOnMarginals, GameTheoryLib.CoalitionalGame.IsMonotoneInMarginals.isCoalitionallyMonotone}
+  \leanok
+  \uses{def:coalitional-game}
+  The \emph{marginal contributions} of player $i$ are the numbers $v(S \cup i) - v(S)$ for $i \notin S$. A rule $\varphi$ gives a vector $\varphi(v) \in \R^N$ to each game. It
+  \begin{enumerate}
+    \item \emph{depends only on marginal contributions} if $\varphi_i(v) = \varphi_i(w)$ whenever $i$ has the same marginal contributions in $v$ and
+          $w$~\cite[Definition~19.26]{MaschlerSolanZamir2020};
+    \item is \emph{monotone in the marginal contributions} if $\varphi_i(v) \le \varphi_i(w)$ whenever no marginal contribution of $i$ is smaller in
+          $w$~\cite[Definition~19.25]{MaschlerSolanZamir2020};
+    \item is \emph{coalitionally monotone} if $\varphi_i(v) \le \varphi_i(w)$ whenever $v(S) \le w(S)$ for all $S \ni i$ and $v(S) = w(S)$ for all other
+          $S$~\cite[\S7]{Young1994}.
+  \end{enumerate}
+  The second property implies the others. A rule has \emph{Young's properties} if it shares $v(N)$, pays interchangeable players equally, and has the first property.
+\end{definition}
+
+\begin{theorem}[Young's theorem]
+  \label{thm:young}
+  \lean{GameTheoryLib.CoalitionalGame.shapleyValueOn_congr, GameTheoryLib.CoalitionalGame.dependsOnMarginals_shapleyValue, GameTheoryLib.CoalitionalGame.isMonotoneInMarginals_shapleyValue, GameTheoryLib.CoalitionalGame.satisfiesYoungAxioms_shapleyValue, GameTheoryLib.CoalitionalGame.satisfiesYoungAxioms_iff}
+  \leanok
+  \uses{def:marginal-rules, def:shapley-value}
+  Let $N$ be finite. The Shapley value is monotone in the marginal contributions. A rule has Young's properties if and only if it is the Shapley
+  value~\cite[Theorems~19.27 and~19.29]{MaschlerSolanZamir2020}. The theorem is due to~\cite{Young1985}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-axioms, lem:dividend}
+  The Shapley value is a sum of marginal contributions with nonnegative weights. Now let two rules have the properties, and let $v = \sum_{R \in s} c_R u_R$ be a combination
+  of unanimity games. We use induction on $|s|$. If $i \notin R$ for some $R \in s$, then $i$ has the same marginal contributions without the term of $R$. So both rules
+  give the same to $i$. All other players belong to every $R \in s$. If $i$ and $j$ are two of them, then a coalition without $i$ or without $j$ is worth nothing, so they
+  are interchangeable. They share the rest equally under both rules.
+\end{proof}
+
+\begin{theorem}[Balanced contributions]
+  \label{thm:balanced-contributions}
+  \lean{GameTheoryLib.CoalitionalGame.shapleyValueOn_sub_erase, GameTheoryLib.CoalitionalGame.eq_shapleyValueOn_of_balanced}
+  \leanok
+  \uses{def:shapley-value}
+  Let $\psi(A) \in \R^A$ be the Shapley value of the subgame of $A$. Then for $i, j \in A$,
+  \[
+    \psi_i(A) - \psi_i(A \setminus j) = \psi_j(A) - \psi_j(A \setminus i).
+  \]
+  If any payoffs $\psi(A)$ for all coalitions $A$ satisfy this for $i \ne j$, and $\sum_{i \in A} \psi_i(A) = v(A)$, then they are the Shapley
+  values. See~\cite[\S5]{Winter2002} and~\cite{Myerson1977}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-marginal}
+  Both sides are $P(A) - P(A \setminus i) - P(A \setminus j) + P(A \setminus \{i, j\})$ for the potential $P$. For the converse, use induction on $|A|$. The equation determines
+  the differences $\psi_i(A) - \psi_j(A)$, and the sum determines the rest.
+\end{proof}
+
+\begin{definition}[The reduced game of Hart and Mas-Colell]
+  \label{def:hmc-reduced}
+  \lean{GameTheoryLib.CoalitionalGame.hartMasColellReduced, GameTheoryLib.CoalitionalGame.additiveGame, GameTheoryLib.CoalitionalGame.SatisfiesConsistencyAxioms}
+  \leanok
+  \uses{def:coalitional-game}
+  Let a rule $\varphi$ give payoffs $\varphi(v, A) \in \R^A$ to the subgame of each coalition $A$. Let $T \subseteq A$ and $Q = A \setminus T$. In the \emph{reduced game} on $T$, a
+  coalition $\emptyset \ne S \subseteq T$ is worth $v(S \cup Q) - \sum_{i \in Q} \varphi_i(v, S \cup Q)$~\cite[Definition~19.33]{MaschlerSolanZamir2020}. The rule is
+  \emph{consistent} if each player in $T$ gets the same in the reduced game as in the subgame of $A$. It is \emph{covariant} if adding the game
+  $S \mapsto \sum_{i \in S} a_i$ adds $a_i$ to the payoff of each player $i$.
+\end{definition}
+
+\begin{theorem}[The theorem of Hart and Mas-Colell]
+  \label{thm:hmc-consistency}
+  \lean{GameTheoryLib.CoalitionalGame.shapleyValueOn_hartMasColellReduced, GameTheoryLib.CoalitionalGame.shapleyValueOn_additiveGame, GameTheoryLib.CoalitionalGame.satisfiesConsistencyAxioms_shapleyValueOn, GameTheoryLib.CoalitionalGame.SatisfiesConsistencyAxioms.eq_shapleyValueOn}
+  \leanok
+  \uses{def:hmc-reduced, def:shapley-value}
+  The Shapley value of the subgames is consistent. It is the only rule that shares $v(A)$ for each coalition $A$, pays interchangeable members of $A$ equally, and is covariant and
+  consistent~\cite[Theorems~19.38 and~19.39]{MaschlerSolanZamir2020}. This is due to~\cite{HartMasColell1989}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:balanced-contributions, thm:shapley-marginal, thm:hart-mas-colell, thm:young}
+  The potential of the reduced game is $P(S \cup Q) - P(Q)$, because its marginal contributions add up to the worths. For $S = T$ this gives the same marginal contributions
+  as in $A$. For the converse, let $T = \{i, j\}$. In the reduced game, $i$ alone is worth $\varphi_i(v, A \setminus j)$. In a game of two players, symmetry and
+  covariance give $\varphi_i - \varphi_j = v(i) - v(j)$. So the rule has balanced contributions, and Theorem~\ref{thm:balanced-contributions} applies.
+\end{proof}
+
+\begin{proposition}[A windfall can hurt players in the core]
+  \label{prop:windfall}
+  \lean{GameTheoryLib.Examples.Windfall.core_gameBefore, GameTheoryLib.Examples.Windfall.core_gameAfter, GameTheoryLib.Examples.Windfall.not_isCoalitionallyMonotone}
+  \leanok
+  \uses{def:marginal-rules, def:core, def:coalitional-game}
+  For five players, no coalitionally monotone rule chooses from the core whenever the core is not empty~\cite[Theorem~4]{Young1994}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let the players be $0, \dots, 4$. Let $v(\{2, 4\}) = v(\{0, 1, 2\}) = 3$, let $v(\{0, 2, 3\}) = v(\{1, 3, 4\}) = v(\{0, 1, 3, 4\}) = 9$ and $v(N) = 11$. Every other coalition is worth as much as
+  the best of these coalitions that it contains. The sum of the five inequalities for the core is $3x(N) \ge 33$, so all are equations. The only core payoff is
+  $(0, 1, 2, 7, 1)$. Now let $\{0, 1, 3, 4\}$ and $N$ be worth $12$. In the same way, the only core payoff is $(3, 0, 0, 6, 3)$. Player $1$ gets less, although only coalitions with
+  this player are worth more.
 \end{proof}

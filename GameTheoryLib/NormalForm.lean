@@ -15,9 +15,11 @@ public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.EliminationOrder
 public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
+public import GameTheoryLib.NormalForm.HotellingLine
 public import GameTheoryLib.NormalForm.Implementation
 public import GameTheoryLib.NormalForm.Improvement
 public import GameTheoryLib.NormalForm.IncentivePay
+public import GameTheoryLib.NormalForm.LocationGame
 public import GameTheoryLib.NormalForm.MixedStrategy
 public import GameTheoryLib.NormalForm.MoreStrategies
 public import GameTheoryLib.NormalForm.Pareto
@@ -43,11 +45,11 @@ public import GameTheoryLib.NormalForm.ZeroSum
 /-!
 # Normal-form games
 
-Strategic, two-player, zero-sum, mixed, correlated, and constrained normal-form
-games, including existence of equilibria, perfect and proper equilibria, rationalizable
-strategies, dominance and its order, improvement dynamics, potential and congestion games,
-weakly acyclic games, supermodular games, smoothness, Stackelberg commitment,
-variational inequalities, Hodge decomposition, rules of a game that lead to a goal,
-votes over options on a line, the veto power of groups, contracts and partnerships with
-hidden actions, and minimax theory.
+Strategic, two-player, zero-sum, mixed, correlated, and constrained normal-form games, including
+existence of equilibria, perfect and proper equilibria, rationalizable strategies, dominance and
+its order, improvement dynamics, potential and congestion games, weakly acyclic games,
+supermodular games, smoothness, Stackelberg commitment, variational inequalities, Hodge
+decomposition, rules of a game that lead to a goal, votes over options on a line, the veto power
+of groups, sellers who choose places and prices, contracts and partnerships with hidden actions,
+and minimax theory.
 -/

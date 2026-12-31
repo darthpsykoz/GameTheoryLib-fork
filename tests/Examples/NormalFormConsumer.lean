@@ -429,6 +429,21 @@ example : ¬ ∀ T : Finset (Fin 10), 8 * T.card +
 
 end PowerLevels
 
+section TwoStations
+
+open TwoStations
+
+-- If both providers can choose, then they do not stay at one third and two thirds.
+example : ¬ ((∀ x' ∈ Set.Icc (0 : ℝ) 1, placeProfit 1 x' (2 / 3) ≤ placeProfit 1 (1 / 3) (2 / 3)) ∧
+    ∀ y' ∈ Set.Icc (0 : ℝ) 1, placeProfit 1 y' (1 / 3) ≤ placeProfit 1 (2 / 3) (1 / 3)) := by
+  rw [places_are_ends_iff one_pos (by constructor <;> norm_num) (by constructor <;> norm_num)]
+  norm_num
+
+example : ¬ ∃ p q, IsPriceEquilibrium (marketShare (fun d => 1 * d) (1 / 3) (2 / 3)) p q :=
+  no_linear_prices_at_thirds
+
+end TwoStations
+
 section InfiniteLine
 
 -- Neighbours who prefer to agree have an exact potential, although it is not the sum over all pairs.

@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Y | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5X | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1006,6 +1006,23 @@ high levels. A majority vote leads to the lowest level. Exactly one level respec
 The [veto core](GameTheoryLib/ExtensiveForm/VetoCore.lean) of 6I is a special case of these stable options (`vetoCore_eq_effectivityCore`).
 
 **Plan & Read.** [Implementation plan](plans/2Y.md). `[Mou94]` §§4.1 and 4.4.
+
+### 2Z Two sellers choose places and prices
+
+Customers live evenly along a line. Two sellers have places on this line and ask prices. A customer also pays for the way to the seller.
+
+- [x] **The same place.** Then both [prices](GameTheoryLib/NormalForm/LocationGame.lean) are zero (`isPriceEquilibrium_self_iff`).
+- [x] **Costs with the square of the distance.** There is exactly one equilibrium of the prices for all places
+  (`existsUnique_isPriceEquilibrium_quadratic`).
+- [x] **Which places do the sellers choose?** With these costs, they choose the two ends of the line (`places_with_prices_are_ends_iff`). More distance means less
+  competition.
+- [x] **Costs with the distance itself.** This is [Hotelling's model](GameTheoryLib/NormalForm/HotellingLine.lean). Here an equilibrium of the prices
+  needs places that are far enough from each other. The theorem gives the exact condition and the prices (`isPriceEquilibrium_linear_iff`). If both
+  sellers have the same distance to their ends, then this distance can be at most one quarter (`exists_isPriceEquilibrium_symmetric_iff`).
+
+**Example.** Two providers place one [base station](GameTheoryLib/Examples/NormalForm/TwoStations.lean) each along a street.
+
+**Plan & Read.** [Implementation plan](plans/2Z.md). `[GT92]` §§2.1.1 and 2.2.2.
 
 ---
 

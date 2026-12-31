@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2X | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Y | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5V | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -984,6 +984,28 @@ Each voter names some candidates, and the candidates with the most votes win. Wi
 votes. With one name for each voter, the votes can be split between three candidates.
 
 **Plan & Read.** [Implementation plan](plans/2X.md). `[Bra94]` §§3–4.
+
+### 2Y The veto power of groups
+
+Some coalitions can force the outcome to be in a set of options. An option is stable if no coalition can force an option that all its members like
+better.
+
+- [x] **When is there a stable option?** If the [veto power](GameTheoryLib/NormalForm/VetoPower.lean) is convex, then there is one for all preferences
+  (Peleg's theorem, `IsConvexEffectivity.effectivityCore_nonempty`). Ties are allowed.
+- [x] **Weights and prices.** Let each member have a weight and each option a price, and let a coalition veto what it can pay for. This is always stable
+  (`effectivityCore_additiveEffectivity_nonempty`).
+- [x] **Small groups keep some power.** There is always an option `a` such that a share `s` of the members never agrees that more than a share `1 - s` of
+  the options is better than `a` (`exists_minority_principle`).
+- [x] **Rules of a game.** The outcomes of strong equilibria are stable (`Mechanism.IsStrongEquilibrium.outcome_mem_effectivityCore`). If the rules
+  always have a strong equilibrium, then a coalition can force a set, or the others can keep the outcome out of it
+  (`Mechanism.effectivity_iff_not_compl`).
+
+**Example.** Ten users choose a [power level](GameTheoryLib/Examples/NormalForm/PowerLevels.lean) for their channel. Six like low levels, and four like
+high levels. A majority vote leads to the lowest level. Exactly one level respects both groups.
+
+The [veto core](GameTheoryLib/ExtensiveForm/VetoCore.lean) of 6I is a special case of these stable options (`vetoCore_eq_effectivityCore`).
+
+**Plan & Read.** [Implementation plan](plans/2Y.md). `[Mou94]` §§4.1 and 4.4.
 
 ---
 

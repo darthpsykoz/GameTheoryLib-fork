@@ -1,8 +1,10 @@
 module
 
 public import GameTheoryLib.ExtensiveForm.VetoVoting
+public import GameTheoryLib.NormalForm.VetoPower
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Set.Card
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
@@ -204,6 +206,29 @@ def vetoCore [Fintype A] [LT U] [DecidableLT U] (u : N → A → U) (β : N → 
     ∑ i ∈ T, β i + ({b | ∀ i ∈ T, u i a < u i b} : Finset A).card < Fintype.card A}
 
 variable [LinearOrder U] {u : N → A → U} {β : N → ℕ}
+
+omit [DecidableEq A] [DecidableEq N] in
+/-- The veto core as a set of stable options. The group `T` can force the outcome to be in `B` if
+its members have enough turns to strike out all other options.
+
+Reference: Moulin, *Social Choice*, in *Handbook of Game Theory* 2 (1994), §4.4. -/
+theorem vetoCore_eq_effectivityCore [Fintype A] (u : N → A → U) (β : N → ℕ) :
+    vetoCore u β = effectivityCore (fun T B => T.Nonempty ∧
+      ∃ T' : Finset N, (T' : Set N) = T ∧ Fintype.card A ≤ ∑ i ∈ T', β i + B.ncard) u := by
+  ext a
+  have hcard (T : Finset N) : (commonlyBetter u (T : Set N) a).ncard =
+      ({b | ∀ i ∈ T, u i a < u i b} : Finset A).card := by
+    rw [← Set.ncard_coe_finset]
+    congr 1
+    ext b
+    simp [commonlyBetter]
+  constructor
+  · rintro h _ ⟨hT, T, rfl, hle⟩
+    rw [hcard] at hle
+    exact (h T (Finset.coe_nonempty.1 hT)).not_ge hle
+  · intro h T hT
+    by_contra! hle
+    exact h T ⟨Finset.coe_nonempty.2 hT, T, rfl, by rwa [hcard]⟩
 
 /-- If sincere voters leave only `a`, then they share the work. -/
 theorem VetoLeaves.exists_isVetoShare [Nonempty N] (hu : ∀ i, Function.Injective (u i))

@@ -910,6 +910,19 @@ of player $i$ from $x$ on.
   The voters \emph{share the work} for $a$ if there is a map $\varphi$ from the other options to the voters such that $u_{\varphi(b)}(b) < u_{\varphi(b)}(a)$ for all $b \ne a$, and $\varphi$ takes each value $i$ exactly $\beta_i$ times~\cite[\S4.2]{Moulin1994}.
 \end{definition}
 
+\begin{proposition}[The veto core consists of stable options]
+  \label{prop:veto-core-effectivity}
+  \lean{GameTheoryLib.vetoCore_eq_effectivityCore}
+  \leanok
+  \uses{def:veto-core, def:effectivity}
+  Let a nonempty finite group $T$ force the set $B$ if $\sum_{i \in T} \beta_i + |B| \ge |A|$. Then the veto core is the set of stable options~\cite[\S4.4]{Moulin1994}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Both conditions say the same.
+\end{proof}
+
 \begin{theorem}[Who is in the veto core?]
   \label{thm:veto-core}
   \lean{GameTheoryLib.mem_vetoCore_iff_exists_isVetoShare, GameTheoryLib.VetoLeaves.exists_isVetoShare, GameTheoryLib.IsVetoShare.exists_vetoLeaves, GameTheoryLib.mem_vetoCore_iff_exists_vetoLeaves, GameTheoryLib.mem_vetoCore_iff_exists_isResult, GameTheoryLib.vetoCore_nonempty}

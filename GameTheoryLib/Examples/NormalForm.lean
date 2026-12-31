@@ -34,6 +34,7 @@ public import GameTheoryLib.Examples.NormalForm.PotentialClasses
 public import GameTheoryLib.Examples.NormalForm.PotentialPrisonersDilemma
 public import GameTheoryLib.Examples.NormalForm.PowerAllocation
 public import GameTheoryLib.Examples.NormalForm.PowerControl
+public import GameTheoryLib.Examples.NormalForm.PowerLevels
 public import GameTheoryLib.Examples.NormalForm.PriceCompetition
 public import GameTheoryLib.Examples.NormalForm.PseudoPotentialCycle
 public import GameTheoryLib.Examples.NormalForm.QuadraticMinimax

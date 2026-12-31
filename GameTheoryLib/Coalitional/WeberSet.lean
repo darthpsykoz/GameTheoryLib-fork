@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
+import GameTheoryLib.MathlibExtras.StdSimplex
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Convex.Topology
@@ -44,17 +45,21 @@ theorem marginalVector_mem_weberSet (G : CoalitionalGame N ℝ) (e : N ≃ Fin (
     G.marginalVector e ∈ G.weberSet :=
   subset_convexHull ℝ _ ⟨e, rfl⟩
 
+/-- Every injective function to a linear order gives the same order as some bijection to the numbers
+below the number of players. -/
+theorem exists_equiv_fin_le_iff {ι : Type*} [LinearOrder ι] {e : N → ι}
+    (he : Function.Injective e) :
+    ∃ g : N ≃ Fin (Fintype.card N), ∀ i j, g i ≤ g j ↔ e i ≤ e j :=
+  letI := LinearOrder.lift' e he
+  ⟨(Fintype.orderIsoFinOfCardEq N rfl).symm.toEquiv,
+    fun _ _ => (Fintype.orderIsoFinOfCardEq N rfl).symm.le_iff_le⟩
+
 /-- An order that is given by any injective function to a linear order also has its marginal vector
 in the Weber set. -/
 theorem marginalVector_mem_weberSet_of_injective {ι : Type*} [LinearOrder ι]
     (G : CoalitionalGame N ℝ) {e : N → ι} (he : Function.Injective e) :
     G.marginalVector e ∈ G.weberSet := by
-  let g : N ≃ Fin (Fintype.card N) :=
-    letI := LinearOrder.lift' e he
-    (Fintype.orderIsoFinOfCardEq N rfl).symm.toEquiv
-  have hg (i j : N) : g i ≤ g j ↔ e i ≤ e j :=
-    letI := LinearOrder.lift' e he
-    (Fintype.orderIsoFinOfCardEq N rfl).symm.le_iff_le
+  obtain ⟨g, hg⟩ := exists_equiv_fin_le_iff he
   have h : G.marginalVector e = G.marginalVector g := by
     ext i
     simp only [marginalVector, ← not_le, hg]
@@ -76,29 +81,8 @@ random-order values. -/
 theorem mem_weberSet_iff [DecidableEq N] : x ∈ G.weberSet ↔
     ∃ p : (N ≃ Fin (Fintype.card N)) → ℝ, (∀ e, 0 ≤ p e) ∧ ∑ e, p e = 1 ∧
       ∀ i, x i = ∑ e, p e * G.marginalVector e i := by
-  constructor
-  · intro hx
-    refine convexHull_min (t := {x | ∃ p : (N ≃ Fin (Fintype.card N)) → ℝ, (∀ e, 0 ≤ p e) ∧
-      ∑ e, p e = 1 ∧ ∀ i, x i = ∑ e, p e * G.marginalVector e i}) ?_ ?_ hx
-    · rintro _ ⟨e, rfl⟩
-      refine ⟨Pi.single e 1, fun e' => ?_, by simp, fun i => ?_⟩
-      · exact (Pi.single_nonneg.2 zero_le_one :
-          (0 : (N ≃ Fin (Fintype.card N)) → ℝ) ≤ Pi.single e 1) e'
-      · rw [Finset.sum_eq_single e (fun e' _ h => by simp [h]) (by simp)]
-        simp
-    · rintro x ⟨p, hp, hp1, hx⟩ y ⟨q, hq, hq1, hy⟩ a b ha hb hab
-      refine ⟨fun e => a * p e + b * q e, fun e => ?_, ?_, fun i => ?_⟩
-      · exact add_nonneg (mul_nonneg ha (hp e)) (mul_nonneg hb (hq e))
-      · rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hp1, hq1, mul_one, mul_one,
-          hab]
-      · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hx i, hy i, Finset.mul_sum, add_mul,
-          Finset.sum_add_distrib, mul_assoc]
-  · rintro ⟨p, hp, hp1, hx⟩
-    have h : x = ∑ e, p e • G.marginalVector e := by
-      ext i
-      simp [hx i, Finset.sum_apply]
-    rw [h]
-    exact G.convex_weberSet.sum_mem (fun e _ => hp e) hp1 fun e _ => G.marginalVector_mem_weberSet e
+  simp only [weberSet, MathlibExtras.mem_convexHull_range_iff, funext_iff, Finset.sum_apply,
+    Pi.smul_apply, smul_eq_mul, eq_comm (a := x _)]
 
 /-- Every vector in the Weber set shares the worth of all players. -/
 theorem sum_eq_of_mem_weberSet (hx : x ∈ G.weberSet) : ∑ i, x i = G.worth Finset.univ := by

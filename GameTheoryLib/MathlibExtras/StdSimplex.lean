@@ -1,12 +1,14 @@
 module
 
 public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Geometry.Convex.ConvexSpace.Module
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Analysis.Convex.Combination
 
 /-!
 # Weighted averages, independent products and simplex geometry
@@ -16,7 +18,8 @@ the standard simplex. A mixture on a dependent sum retains the branch index.
 A convex combination attains the least or greatest possible average exactly
 when each index with positive weight attains the corresponding extremum.
 Only the support of the weights needs to be finite. For finite index types
-we also describe the simplex as a convex set of weight vectors.
+we also describe the simplex as a convex set of weight vectors, and the
+convex hull of finitely many vectors as the set of their averages.
 -/
 
 namespace GameTheoryLib.MathlibExtras
@@ -38,6 +41,32 @@ theorem convex_range_weights [Semiring R] [PartialOrder R] [IsOrderedRing R]
   · exact ⟨fun _ _ => rfl, fun _ _ => rfl⟩
   · exact ⟨fun _ _ => Finset.sum_add_distrib, fun _ _ => by
       simp only [Pi.smul_apply, Finset.smul_sum]⟩
+
+/-- A point is in the convex hull of finitely many vectors if and only if it is an average of all
+these vectors, with nonnegative weights that add up to one. -/
+theorem mem_convexHull_range_iff [Field R] [LinearOrder R] [IsStrictOrderedRing R] [Fintype ι]
+    {E : Type*} [AddCommGroup E] [Module R E] {v : ι → E} {x : E} :
+    x ∈ convexHull R (Set.range v) ↔
+      ∃ p : ι → R, (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧ ∑ i, p i • v i = x := by
+  classical
+  constructor
+  · intro hx
+    refine convexHull_min (t := {x | ∃ p : ι → R, (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧
+      ∑ i, p i • v i = x}) ?_ ?_ hx
+    · rintro _ ⟨i, rfl⟩
+      refine ⟨Pi.single i 1, fun j => ?_, by simp, ?_⟩
+      · exact (Pi.single_nonneg.2 zero_le_one : (0 : ι → R) ≤ Pi.single i 1) j
+      · rw [Finset.sum_eq_single i (fun j _ h => by simp [h]) (by simp)]
+        simp
+    · rintro _ ⟨p, hp, hp1, rfl⟩ _ ⟨q, hq, hq1, rfl⟩ a b ha hb hab
+      refine ⟨fun i => a * p i + b * q i, fun i => ?_, ?_, ?_⟩
+      · exact add_nonneg (mul_nonneg ha (hp i)) (mul_nonneg hb (hq i))
+      · rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hp1, hq1, mul_one,
+          mul_one, hab]
+      · simp only [add_smul, mul_smul, Finset.sum_add_distrib, Finset.smul_sum]
+  · rintro ⟨p, hp, hp1, rfl⟩
+    exact (convex_convexHull R _).sum_mem (fun i _ => hp i) hp1 fun i _ =>
+      subset_convexHull R _ ⟨i, rfl⟩
 
 section Semiring
 

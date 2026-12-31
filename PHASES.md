@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8V | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8W | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10H | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2580,6 +2580,23 @@ and 19.30 (historical: `[CPT89]`).
 
 **Plan & Read.** [Implementation plan](plans/8.md#8v-random-orders-and-weights). `[MoSa02]` §§4 and 5, and `[MSZ20]` Theorem 18.58
 and Remark 18.59 (historical: `[KS87]`, `[Owe72]`, `[Web88]`).
+
+### 8W Probabilistic values
+
+- [x] **Definition by axioms.** A [probabilistic value](GameTheoryLib/Coalitional/ProbabilisticValue.lean) gives each player the expected
+  marginal contribution to a random coalition of the others. For linear rules, there are two equivalent lists of conditions
+  (`probabilisticValue_tfae`).
+- [x] **Weber's theorem.** A probabilistic value shares the worth of all players if and only if it comes from a random order of the players
+  (`sum_probabilisticValue_eq_iff_exists_random_order`). So the weighted Shapley values belong to the Weber set, and in a convex game to
+  the core (`IsConvex.weightedShapleyValue_mem_core`).
+- [x] **Semivalues.** If the names of the players do not matter, then the probabilities only depend on the size of the coalition
+  (`exists_semivalue_iff`). The sums of the payoffs determine a semivalue (`semivalue_eq_of_sum_eq`). The Shapley value is the only
+  semivalue that shares the worth of all players (`semivalue_eq_shapleyValue_iff`).
+
+**Example.** With [three orders](GameTheoryLib/Examples/Coalitional/RandomOrders.lean) of the glove game, two equal players receive
+different amounts. The Banzhaf value of the majority game does not come from a random order.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8w-probabilistic-values). `[MoSa02]` §§3, 4 and 6 (historical: `[DNW81]`, `[Web88]`).
 
 ---
 

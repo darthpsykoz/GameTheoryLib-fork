@@ -1,7 +1,7 @@
 module
 
 public import GameTheoryLib.NormalForm.SupermodularRationalizable
-public import GameTheoryLib.Repeated.Learning.FictitiousPlay
+public import GameTheoryLib.Repeated.Learning.FictitiousPlay.LimitPoints
 
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.SpecificLimits.Basic

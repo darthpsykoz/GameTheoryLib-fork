@@ -32,6 +32,8 @@ public section
 open Filter MeasureTheory Set
 open scoped Topology
 
+universe u
+
 /-- The average of a function of one coordinate. -/
 private theorem integral_pi_eval {N : Type*} [Fintype N] {X : N → Type*}
     [∀ i, MeasurableSpace (X i)] (μ : ∀ i, ProbabilityMeasure (X i)) (i : N) {f : X i → ℝ}

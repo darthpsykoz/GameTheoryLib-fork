@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { brand } from './brand.mjs'
 import { projectMeta } from './meta.mjs'
 
 export const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -9,6 +9,9 @@ export const count = (n, kind) => `${n} ${kind}${n === 1 ? '' : 's'}`
 export const supportPillars = ['MathlibExtras', 'Examples']
 export const orderedPillars = data => [...data.pillars.filter(p => !supportPillars.includes(p)), ...supportPillars]
 export const repo = projectMeta.repo
+// Only deployed main builds can link to a known revision in the canonical repository.
+export const publishedRevision = process.env.GITHUB_REPOSITORY === new URL(repo).pathname.slice(1) &&
+  process.env.GITHUB_REF === 'refs/heads/main' ? process.env.GITHUB_SHA : null
 export const pagesUrl = projectMeta.pagesUrl
 export const docsIndex = 'docs/index.html'
 export const blueprintIndex = 'blueprint/index.html'
@@ -74,12 +77,6 @@ const nav = [
   ['start', 'start.html', 'Get Started'],
 ]
 
-// Inline copy of mark.svg, so that the logo can follow the theme.
-const markSvg = readFileSync(new URL('../assets/mark.svg', import.meta.url), 'utf8').trim()
-  .replaceAll('#4a237a', 'currentColor').replace('fill="#b01e6e"', 'class="mark-dot"')
-export const brand = (size = 26) => `<a class="brand" href="index.html">${
-  markSvg.replace('<svg ', `<svg class="mark" aria-hidden="true" width="${size}" height="${size}" `)}GameTheoryLib</a>`
-
 /** Switches between light and dark; theme.js handles the click and keeps the label current. */
 export const themeButton = (size = 18) => `<button type="button" id="theme" aria-label="Switch theme" title="Switch theme">${
   [['light', 'sun'], ['dark', 'moon']]
@@ -111,7 +108,7 @@ export function layout(data, active, title, description, body, scripts = [], opt
 
   const header = `${opts.missing ? '' : '<a class="skip" href="#main">Skip to content</a>'}
 <header class="topbar"><div class="wrap bar">
-${brand()}
+${brand('index.html')}
 <nav id="nav" aria-label="Main">${nav.map(([id, href, name, children]) => {
   const current = id === active || children?.some(([child]) => child === active)
   const linkHtml = `<a ${current ? 'aria-current="page"' : ''} href="${href}">${name}${children ? icon('chevron', 12, 'nav-caret') : ''}</a>`
@@ -128,19 +125,14 @@ ${themeButton()}
   const chrome = isCanvas ? `${header}\n${body}` : `${header}
 <main id="main">${banner}${body}</main>
 <footer><div class="wrap foot">
-  <div class="foot-brand">${brand(20)}<span>Lean ${esc(data.lean)} · Mathlib · ${esc(projectMeta.license)}</span></div>
+  <div class="foot-brand">${brand('index.html')}<span>Lean ${esc(data.lean)} · Mathlib · ${esc(projectMeta.license)}</span></div>
   <div class="foot-links">
+    <a href="index.html#cite">Cite</a>
     <a href="${docsIndex}"${newTab('docs')}>API Docs${tabArrow('docs')}</a>
     <a href="${blueprintIndex}"${newTab('blueprint')}>Blueprint${tabArrow('blueprint')}</a>
     <a href="${blueprintPdf}">PDF</a>
-    <a href="dependencies.html">Dependencies</a>
-    <a href="examples.html">Examples</a>
-    <a href="papers.html">Papers</a>
-    <a href="formalize.html">Formalize</a>
-    <a href="progress.html">Progress</a>
-    <a href="start.html">Get Started</a>
-    <a href="index.html#cite">Cite</a>
     <a href="${repo}" target="_blank" rel="noopener">GitHub ${icon('north', 12)}</a>
+    <a href="about.html">About</a>
   </div>
 </div></footer>`
 

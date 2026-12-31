@@ -8,6 +8,7 @@ public import GameTheoryLib.Repeated.Learning.FictitiousPlayTwoPlayer
 public import GameTheoryLib.Repeated.Learning.FictitiousPlayZeroSum
 public import GameTheoryLib.Repeated.Learning.Potential
 public import GameTheoryLib.Repeated.Learning.Reinforcement
+public import GameTheoryLib.Repeated.Learning.ReinforcementSettling
 public import GameTheoryLib.Repeated.Learning.SharingGame
 public import GameTheoryLib.Repeated.Learning.SmallSteps
 public import GameTheoryLib.Repeated.Learning.ZeroSumPlay

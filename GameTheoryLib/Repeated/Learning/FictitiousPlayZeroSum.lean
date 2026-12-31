@@ -2,7 +2,7 @@ module
 
 public import GameTheoryLib.NormalForm.ReplicatorPaths
 public import GameTheoryLib.NormalForm.ZeroSum.MatrixValue
-public import GameTheoryLib.Repeated.Learning.FictitiousPlay
+public import GameTheoryLib.Repeated.Learning.FictitiousPlay.LimitPoints
 public import GameTheoryLib.Repeated.Learning.ZeroSumPlay
 
 import Mathlib.Algebra.BigOperators.Field

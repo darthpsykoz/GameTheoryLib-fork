@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Information.Trade.AdverseSelection
 public import GameTheoryLib.Information.Trade.BestTrade
+public import GameTheoryLib.Information.Trade.CoaseBounds
 public import GameTheoryLib.Information.Trade.CoaseConjecture
 public import GameTheoryLib.Information.Trade.Defs
 public import GameTheoryLib.Information.Trade.Efficient

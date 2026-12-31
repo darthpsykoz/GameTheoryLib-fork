@@ -4,7 +4,7 @@
 equilibrium uses all actions with the probability $1/3$. The play starts with the first actions. The text says that the players go around in a cycle, that the runs get at least
 four times longer in each cycle, and that the beliefs do not converge. The proof here does not need the lengths of the runs.
 
-1. In [FictitiousPlay.lean](../GameTheoryLib/Repeated/Learning/FictitiousPlay.lean), let the beliefs of a fictitious play converge to $z$. If the action $b$ is better than $a$
+1. In [LimitPoints.lean](../GameTheoryLib/Repeated/Learning/FictitiousPlay/LimitPoints.lean), let the beliefs of a fictitious play converge to $z$. If the action $b$ is better than $a$
    against $z$, then it is better against the beliefs from some round on. So $a$ is not chosen any more, and its frequency tends to zero. So $a$ is not in use in $z$. This holds
    for each finite game.
 2. In [ShapleyCycle.lean](../GameTheoryLib/Examples/Repeated/ShapleyCycle.lean), a pair is *bad* if both players get nothing. In a good pair, they get three together.

@@ -88,6 +88,7 @@ public import GameTheoryLib.Examples.NormalForm.UnevenPennies
 public import GameTheoryLib.Examples.NormalForm.WeakDominance
 public import GameTheoryLib.Examples.NormalForm.WeakInterference
 public import GameTheoryLib.Examples.NormalForm.WeightedPrisonersDilemma
+public import GameTheoryLib.Examples.NormalForm.MultipleAntennasExistence
 
 /-!
 # Normal-form game examples

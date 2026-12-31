@@ -155,13 +155,15 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   [Auctions](GameTheoryLib/Information/Auctions.lean), and
   [Trade](GameTheoryLib/Information/Trade.lean)):
   static decentralized teams with Radner optimality, statistical experiments
-  with Blackwell garbling comparison for Bayes and minimax risk, and its converse,
-  Bayesian persuasion, cheap talk, Bayesian games with their equilibria,
-  existence and relation to correlated equilibria, auctions and revenue equivalence, trade with
+  with Blackwell comparison for Bayes and minimax risk, the converse
+  for Bayes risk with finite states and signals, Bayesian
+  persuasion, cheap talk, auctions and revenue equivalence, trade with
   private values and the theorem of Myerson and Satterthwaite, common knowledge
   and the agreement theorem,
   and games from information theory and statistics: compression against nature, investment,
   tests against a strategic violator, and inspection games.
+  The Bayesian games module proves existence of equilibria and relates them
+  to correlated equilibria.
 - **[Repeated](GameTheoryLib/Repeated.lean)** (including
   [Discounted](GameTheoryLib/Repeated/Discounted.lean),
   [Finite](GameTheoryLib/Repeated/Finite.lean),
@@ -188,8 +190,9 @@ umbrella import (`GameTheoryLib.MathlibExtras`, `GameTheoryLib.NormalForm`,
   for independent gradient play in Markov potential games, pure self-generation
   and folk theorems for communicating stochastic games, finite-time Hedge
   and dual averaging regret bounds, coarse correlated and zero-sum empirical
-  play, price of anarchy under no-regret play, regret matching and its
-  convergence to correlated equilibria, convergence of dual averaging
+  play, price of anarchy under no-regret play, convergence of empirical
+  play to the set of correlated equilibria under switch regret matching
+  and its inertial variant, convergence of dual averaging
   and fictitious play in games, Blackwell's approachability theorem for convex
   targets and for B-sets, and the theorem of Aumann and Maschler on repeated
   games with one informed player.

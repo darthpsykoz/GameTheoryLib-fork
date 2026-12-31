@@ -20,6 +20,7 @@ proof. `[LT11]` §5.3.1.2 says that fictitious play does not converge in rock, p
 8. The strategies form a compact set. So if there is only one equilibrium, then the beliefs converge to it.
 
 **Older results.** For zero-sum games with two actions for each player, the library had a direct proof with a bound for the rate. The rate was only inside the proof. Now
-`TwoPlayerGame.hasFictitiousPlayProperty_zeroSum` holds for all finite zero-sum games, and the direct proof is gone.
+`TwoPlayerGame.hasFictitiousPlayProperty_zeroSum` holds for all finite zero-sum games. The estimates of the direct proof stay in
+[Interior.lean](../GameTheoryLib/Repeated/Learning/FictitiousPlayTwoPlayer/Interior.lean) and [Gaps.lean](../GameTheoryLib/Repeated/Learning/FictitiousPlayTwoPlayer/Gaps.lean).
 
 Not covered: a bound for the number of rounds, and the game of Shapley, where the beliefs do not converge. The game is in [5AL](5AL.md).

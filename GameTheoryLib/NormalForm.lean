@@ -3,7 +3,10 @@ module
 public import GameTheoryLib.NormalForm.ApprovalElection
 public import GameTheoryLib.NormalForm.ApprovalLevels
 public import GameTheoryLib.NormalForm.ApprovalVoting
+public import GameTheoryLib.NormalForm.ApproximateNash
+public import GameTheoryLib.NormalForm.BallotDominance
 public import GameTheoryLib.NormalForm.Basic
+public import GameTheoryLib.NormalForm.BestResponseEquivalence
 public import GameTheoryLib.NormalForm.ConcaveVI
 public import GameTheoryLib.NormalForm.Constrained
 public import GameTheoryLib.NormalForm.ConstrainedPiLp
@@ -33,6 +36,7 @@ public import GameTheoryLib.NormalForm.Perfect
 public import GameTheoryLib.NormalForm.PhantomVoters
 public import GameTheoryLib.NormalForm.PlacesOnLine
 public import GameTheoryLib.NormalForm.PlacesOnLineCount
+public import GameTheoryLib.NormalForm.PlacesOnLineMarkets
 public import GameTheoryLib.NormalForm.Potential
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable

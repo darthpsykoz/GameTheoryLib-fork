@@ -1,7 +1,11 @@
 module
 
-public import GameTheoryLib.Repeated.Learning.FictitiousPlayTwoPlayer
+public import GameTheoryLib.Repeated.Learning.FictitiousPlay.LimitPoints
+public import GameTheoryLib.Repeated.Learning.FictitiousPlayTwoPlayer.Switching
 
+import Mathlib.Analysis.Normed.Group.Continuity
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith

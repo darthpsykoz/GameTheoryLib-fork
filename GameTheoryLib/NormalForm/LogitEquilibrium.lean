@@ -222,6 +222,8 @@ public section
 
 open Convexity MathlibExtras StrategicGame
 
+universe u
+
 /-- **A zero-sum game has only one logit equilibrium**, for each noise. -/
 theorem isLogitEquilibrium_unique {A B : Type u} {G : TwoPlayerGame A B ℝ}
     [∀ i, Fintype (G.toStrategicGame.strategy i)] [∀ i, Nonempty (G.toStrategicGame.strategy i)]

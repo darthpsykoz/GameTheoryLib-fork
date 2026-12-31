@@ -20,6 +20,8 @@ namespace GameTheoryLib.ZeroSumGame
 
 open MeasureTheory
 
+universe u v
+
 variable {U : Type u} {W : Type v} [MeasurableSpace U] [MeasurableSpace W] {G : ZeroSumGame U W ℝ}
 
 /-- The zero-sum game in which both players choose probability measures. The cost is the expected

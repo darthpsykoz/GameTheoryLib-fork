@@ -161,7 +161,7 @@ private theorem eventWeight_le_one {ι : Type*} (p : StdSimplex ℝ ι) (s : Set
   exact Set.indicator_le_self' (fun _ _ => zero_le_one) i
 
 omit [DecidableEq N] [Fintype N] in
-private theorem ite_none_le (h : 1 - ε ≤ (q i).weights none) :
+private theorem ite_none_le {i : N} (h : 1 - ε ≤ (q i).weights none) :
     ((q i).iConvexComb fun o => if o = none then (0 : ℝ) else 1) ≤ ε := by
   classical
   have h₁ : ((q i).iConvexComb fun o => (if o = none then (0 : ℝ) else 1)) =

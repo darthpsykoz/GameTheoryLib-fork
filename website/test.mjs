@@ -631,7 +631,7 @@ test('both graph views distinguish static teams from Blackwell experiments', () 
     Communication: ['Persuasion', 'CheapTalk'],
     Experiments: ['Defs', 'Posterior', 'Blackwell'],
     Knowledge: ['CommonKnowledge', 'Agreement'],
-    Search: ['Advertising', 'Market', 'ReservationValue', 'SampleSize', 'SeveralPrices', 'StoppingRule'],
+    Search: ['Advertising', 'Bargaining', 'Market', 'ReservationValue', 'SampleSize', 'SeveralPrices', 'StoppingRule'],
     Statistics: ['Redundancy', 'Investment', 'HorseRace', 'InvestmentContest', 'HypothesisTest', 'Inspection'],
     Teams: ['Defs', 'Radner'],
     Trade: ['AdverseSelection', 'BestTrade', 'CoaseBounds', 'CoaseConjecture', 'Defs', 'Efficient', 'FixedPrice', 'Partnership', 'Possible', 'RepeatedOffers', 'SecondBest', 'TwoTraders'],

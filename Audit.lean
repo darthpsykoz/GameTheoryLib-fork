@@ -936,6 +936,14 @@ run_cmd do
 #print axioms GameTheoryLib.Search.IsAdEquilibrium.exp_neg_measureReal_univ
 #print axioms GameTheoryLib.Search.IsAdEquilibrium.adSurplus_lt
 
+-- Phase 5AS · Bargaining in a market
+#print axioms GameTheoryLib.Search.aloneValue_eq
+#print axioms GameTheoryLib.Search.IsMarketEquilibrium.eq_marketShare
+#print axioms GameTheoryLib.Search.isMarketEquilibrium_marketPlan
+#print axioms GameTheoryLib.Search.one_half_lt_marketShare_iff
+#print axioms GameTheoryLib.Search.tendsto_marketShare
+#print axioms GameTheoryLib.Search.tendsto_marketShare_of_number
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

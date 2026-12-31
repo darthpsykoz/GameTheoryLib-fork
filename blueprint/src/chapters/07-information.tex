@@ -40,7 +40,7 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Common knowledge (Phase~5O).}
         \leanmod{GameTheoryLib.Information.Knowledge} treats what players know about each other,
         and the agreement theorem.
-  \item \textbf{Search (Phases~5AP--5AR).}
+  \item \textbf{Search (Phases~5AP--5AS).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         and the prices in a market where buyers search.
 \end{itemize}
@@ -2382,4 +2382,42 @@ There are $n$ players. The values $v_i$ of the players for one unit of a good ar
   \leanok
   \uses{thm:ad-equilibrium}
   Theorem~\ref{thm:ad-equilibrium} gives $N = \max(0, \ln((a - c) / b))$. This proves~(1). For~(2), use $1 + x < e^x$ for $x = N - n \ne 0$.
+\end{proof}
+
+\section{Bargaining in a market}
+
+\begin{definition}[Bargaining with other partners]
+  \label{def:market-bargaining}
+  \lean{GameTheoryLib.Search.MarketPlan, GameTheoryLib.Search.aloneValue, GameTheoryLib.Search.waitValue, GameTheoryLib.Search.offerValue, GameTheoryLib.Search.answerValue, GameTheoryLib.Search.IsMarketEquilibrium}
+  \leanok
+  A seller and a buyer who meet can share one unit. In each period, one of them makes an offer, each with the probability $\frac{1}{2}$. After a rejection, the next period starts, and later payoffs are multiplied by $\delta \in [0, 1)$ per period. In each period, an agent of type $i$ meets a new partner with the probability $m_i \in (0, 1]$ and then leaves the old one. Let $w_i$ be the payoff of type $i$ with a partner, before it is clear who makes the offer. An agent without a partner expects $u_i = m_i w_i + (1 - m_i) \delta u_i$. After a rejection, type $i$ expects $c_i = \delta ((1 - (1 - m_i) m_j) w_i + (1 - m_i) m_j \delta u_i)$, where $j$ is the other type.
+
+  All agents of one type use the same plan in all periods: an offer in $[0, 1]$ and a set of offers that they accept. In a \emph{stationary equilibrium}, the numbers $w_i$ are the payoffs of these plans, and no agent gains by another offer or answer in one period.
+\end{definition}
+
+\begin{theorem}[The shares in a market]
+  \label{thm:market-bargaining}
+  \lean{GameTheoryLib.Search.aloneValue_eq, GameTheoryLib.Search.marketShare, GameTheoryLib.Search.marketPlan, GameTheoryLib.Search.marketShare_pos, GameTheoryLib.Search.marketShare_add, GameTheoryLib.Search.IsMarketEquilibrium.eq_marketShare, GameTheoryLib.Search.isMarketEquilibrium_marketPlan}
+  \leanok
+  \uses{def:market-bargaining}
+  There is a stationary equilibrium. In each one, the first offer is accepted, it is equal to $c_j$, and
+  \[ w_i = \frac{1 - (1 - m_i) \delta}{2 - (2 - m_i - m_j) \delta}. \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  We have $c_i = \kappa_i w_i$ with $0 \le \kappa_i < 1$. No $w_i$ is negative, because one can offer nothing and reject everything. If $c_i + c_j \ge 1$, then $w_i + w_j \le c_i + c_j$, and this is impossible. So the best offer of type $i$ is $c_j$, and it is accepted. This gives $w_i = \frac{1}{2} (1 - c_j + c_i)$, so $w_i + w_j = 1$ and $w_i - c_i = w_j - c_j$. The loss by waiting is $w_i - c_i = w_i K / (1 - (1 - m_i) \delta)$, and $K > 0$ is the same for both types. So the shares are proportional to $1 - (1 - m_i) \delta$. Conversely, these shares and offers satisfy all conditions.
+\end{proof}
+
+\begin{theorem}[Which side gets more]
+  \label{thm:market-bargaining-limit}
+  \lean{GameTheoryLib.Search.one_half_lt_marketShare_iff, GameTheoryLib.Search.aloneValue_marketShare, GameTheoryLib.Search.tendsto_marketShare, GameTheoryLib.Search.tendsto_marketShare_of_number}
+  \leanok
+  \uses{thm:market-bargaining}
+  For $0 < \delta < 1$, the share of type $i$ is more than $\frac{1}{2}$ if and only if $m_i > m_j$. For $\delta \to 1$, it converges to $m_i / (m_i + m_j)$. If there are $n_i$ agents of type $i$, and the same number of agents of both types meet a partner in each period, then the limit is $n_j / (n_i + n_j)$~\cite[§4]{McMillanRothschild1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  This follows from the formula in Theorem~\ref{thm:market-bargaining}.
 \end{proof}

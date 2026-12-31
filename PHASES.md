@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AX | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AR | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AS | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1870,7 +1870,7 @@ Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, 5AO to `
 Phase 5E lives in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L and 5Q in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
-[`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AR in
+[`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS in
 [`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
@@ -2783,6 +2783,18 @@ Buyers do not search. A seller pays $b$ for a message with a price, and the mess
 - [x] **[Measures without atoms](GameTheoryLib/MathlibExtras/Atomless.lean).** The measure of the points up to $x$ is a continuous function of $x$. 5AQ now uses the same file.
 
 **Plan and reading.** [Implementation plan](plans/5AR.md) · [Consumer tests](tests/InformationConsumer.lean) · `[McRo94]` §3.
+
+### 5AS Bargaining in a market
+
+Sellers and buyers look for partners. A pair can share one unit, and in each period a random one of the two makes an offer. After a rejection, both can meet a new partner and then leave the old one. Type $i$ meets a
+partner with the probability $m_i$ per period, and later payoffs are multiplied by $\delta<1$ per period. All agents of one type use the same plan in all periods.
+
+- [x] **[The shares](GameTheoryLib/Information/Search/Bargaining.lean).** There is an equilibrium (`Search.isMarketEquilibrium_marketPlan`). In each equilibrium, the first offer is accepted, and the expected
+  share of type $i$ is $(1-(1-m_i)\delta)/(2-(2-m_1-m_2)\delta)$ (`Search.IsMarketEquilibrium.eq_marketShare`).
+- [x] **[Short periods](GameTheoryLib/Information/Search/Bargaining.lean).** If $\delta\to1$, then the unit is divided in the ratio $m_1:m_2$ (`Search.tendsto_marketShare`). With $n_1$ sellers and $n_2$ buyers in
+  the market, the sellers get $n_2/(n_1+n_2)$ (`Search.tendsto_marketShare_of_number`). So the smaller side gets more, but not all.
+
+**Plan and reading.** [Implementation plan](plans/5AS.md) · [Consumer tests](tests/InformationConsumer.lean) · `[McRo94]` §4.
 
 ## 6 Extensive-form games
 

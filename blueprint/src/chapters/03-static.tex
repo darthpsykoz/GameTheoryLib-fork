@@ -69,6 +69,9 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{Weakly acyclic games:}
         \leanmod{GameTheoryLib.MathlibExtras.AbsorbingChain},
         \leanmod{GameTheoryLib.NormalForm.WeaklyAcyclic}.
+  \item \textbf{The equilibrium manifold:}
+        \leanmod{GameTheoryLib.MathlibExtras.SimplexProjection},
+        \leanmod{GameTheoryLib.NormalForm.EquilibriumManifold}.
 \end{itemize}
 
 \section{Potential and congestion games}
@@ -2921,4 +2924,98 @@ Selten~\cite{Selten1975}. We follow~\cite[\S\S5.4, 5.8 and 7.3]{MaschlerSolanZam
   \uses{lem:absorbing-walk}
   From each other profile, the player who gets nothing can improve with the third action, and then the opponent can too. In the
   first two rows and columns, the best replies are the ones of matching pennies.
+\end{proof}
+
+\section{The equilibrium manifold}
+
+In this section, the finite set of players $N$ and the finite action sets $A_i$ are fixed. A game is then a payoff function
+$u \in \mathbb{R}^{A \times N}$, where $A = \prod_i A_i$.
+
+\begin{definition}[Equilibrium manifold]
+  \label{def:equilibrium-manifold}
+  \lean{GameTheoryLib.StrategicGame.ofPayoffFun, GameTheoryLib.StrategicGame.equilibriumManifold}
+  \leanok
+  \uses{def:nash-eq, def:strategic-mixed-extension}
+  The \emph{equilibrium manifold} is the set of all pairs $(u, \sigma)$ of a payoff function and a mixed Nash equilibrium of the game
+  $u$~\cite[Definition~5.70]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Limits of equilibria]
+  \label{thm:equilibrium-limits}
+  \lean{GameTheoryLib.StrategicGame.continuous_expectedPayoff_ofPayoffFun, GameTheoryLib.StrategicGame.isClosed_equilibriumManifold, GameTheoryLib.StrategicGame.isNashEquilibrium_of_tendsto, GameTheoryLib.StrategicGame.upperHemicontinuous_isNashEquilibrium}
+  \leanok
+  \uses{def:equilibrium-manifold}
+  \begin{enumerate}
+    \item The equilibrium manifold is closed. So if $u_k \to u$ and $\sigma_k \to \sigma$, and each $\sigma_k$ is an equilibrium of
+          $u_k$, then $\sigma$ is an equilibrium of $u$~\cite[Exercise~5.86]{MaschlerSolanZamir2020}.
+    \item The set of equilibria of $u$ is upper hemicontinuous in $u$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Expected payoffs are continuous in $u$ and $\sigma$ together, and an equilibrium is described by weak inequalities between
+  them. The set of mixed profiles is compact, so the projection of a closed set to the space of games is closed.
+\end{proof}
+
+\begin{lemma}[Projection onto the simplex]
+  \label{lem:simplex-projection}
+  \lean{GameTheoryLib.MathlibExtras.simplexProjection, GameTheoryLib.MathlibExtras.simplexProjection_eq_iff, GameTheoryLib.MathlibExtras.continuous_simplexProjection}
+  \leanok
+  For $x \in \mathbb{R}^B$ with a nonempty finite set $B$, let $\Pi(x)$ be the nearest law on $B$ in the Euclidean norm. Then $\Pi(x) = p$ if and only if
+  $\sum_b (x_b - p_b)(q_b - p_b) \le 0$ for every law $q$. The map $\Pi$ is continuous.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:metric-projection}
+  The simplex is nonempty, closed and convex. The metric projection onto such a set does not increase distances.
+\end{proof}
+
+\begin{theorem}[Kohlberg and Mertens]
+  \label{thm:kohlberg-mertens}
+  \lean{GameTheoryLib.StrategicGame.isNashEquilibrium_mixedExtension_iff_simplexProjection, GameTheoryLib.StrategicGame.nonempty_equilibriumManifold_homeomorph, GameTheoryLib.StrategicGame.contractibleSpace_equilibriumManifold}
+  \leanok
+  \uses{def:equilibrium-manifold, lem:simplex-projection}
+  Let the action sets be nonempty.
+  \begin{enumerate}
+    \item Let $U_i(b, \sigma_{-i})$ be the payoff of the action $b$. Then $\sigma$ is an equilibrium if and only if
+          $\sigma_i = \Pi\bigl(\sigma_i + U_i(\cdot, \sigma_{-i})\bigr)$ for every player $i$.
+    \item The equilibrium manifold is homeomorphic to the space $\mathbb{R}^{A \times N}$ of all
+          games~\cite[Theorem~5.71]{MaschlerSolanZamir2020}. This is due to~\cite{KohlbergMertens1986}. In particular, it is
+          contractible.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:equilibrium-limits}
+  By Lemma~\ref{lem:simplex-projection}, the equation in part~(1) says that
+  $\sum_b U_i(b, \sigma_{-i})(q_b - \sigma_i(b)) \le 0$ for every $q$. This means that $\sigma_i$ is a best reply.
+
+  Let $\bar u_i(b)$ be the average of $u_i$ over all profiles in which player $i$ plays $b$. Define
+  \[
+    s_i(u, \sigma)(b) = \sigma_i(b) + U_i(b, \sigma_{-i}) - \bar u_i(b), \qquad
+    \Phi(u, \sigma)_i(a) = u_i(a) + s_i(u, \sigma)(a_i) .
+  \]
+  If a function $g_i(a_i)$ is added to $u_i(a)$, then $U_i(b, \sigma_{-i})$ and $\bar u_i(b)$ both grow by $g_i(b)$. So $s$ does not change, and the
+  average of $v = \Phi(u, \sigma)$ is $\bar v_i = \sigma_i + U_i(\cdot, \sigma_{-i})$. By part~(1), $\sigma$ is an equilibrium of $u$ if and only if
+  $\sigma_i = \Pi(\bar v_i)$ for all $i$. So $v$ determines $\sigma$, and then $u_i(a) = v_i(a) - s_i(v, \sigma)(a_i)$. These formulas define a
+  continuous inverse of $\Phi$ on the space of all games.
+\end{proof}
+
+\begin{proposition}[Equilibria that disappear]
+  \label{prop:tipping-point}
+  \lean{GameTheoryLib.Examples.TippingPoint.isNashEquilibrium_zero, GameTheoryLib.Examples.TippingPoint.isNashEquilibrium_iff_of_pos, GameTheoryLib.Examples.TippingPoint.isNashEquilibrium_iff_of_neg, GameTheoryLib.Examples.TippingPoint.not_lowerHemicontinuousAt}
+  \leanok
+  \uses{def:equilibrium-manifold}
+  Two players receive $t$ each if both take part in a project, and nothing otherwise. For $t = 0$, every mixed profile is an equilibrium. For
+  $t > 0$, both take part for sure in one equilibrium, nobody does in the other one, and there are no more equilibria. For $t < 0$, the equilibria are the profiles in which at
+  least one player never takes part. So the set of equilibria is not lower hemicontinuous at the game with $t = 0$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The expected payoff is $t p q$ if the players take part with the probabilities $p$ and $q$. For $t = 0$, both can toss a coin. For $t > 0$, no equilibrium is near this
+  profile.
 \end{proof}

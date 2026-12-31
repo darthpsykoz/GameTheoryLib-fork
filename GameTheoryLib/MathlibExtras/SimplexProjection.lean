@@ -1,7 +1,8 @@
 module
 
 public import GameTheoryLib.MathlibExtras.StdSimplex
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Geometry.Convex.ConvexSpace.Topology
+public import Mathlib.Topology.Instances.Real.Lemmas
 
 import GameTheoryLib.MathlibExtras.MetricProjection
 import GameTheoryLib.MathlibExtras.NegEntropy
@@ -90,6 +91,19 @@ theorem sum_sub_simplexProjection_mul_le_zero (x : A → ℝ) (q : StdSimplex �
     ∑ a, (x a - (simplexProjection x).weights a) *
       (q.weights a - (simplexProjection x).weights a) ≤ 0 :=
   (simplexProjection_eq_iff x _).mp rfl q
+
+/-- The projection onto the laws is continuous. -/
+@[fun_prop]
+theorem continuous_simplexProjection :
+    Continuous (simplexProjection : (A → ℝ) → StdSimplex ℝ A) := by
+  refine (StdSimplex.isEmbedding_toFun_comp_weights ℝ A).continuous_iff.mpr
+    (continuous_pi fun a => ?_)
+  have h : Continuous fun x : A → ℝ => (metricProjection nonempty_probabilitySimplex
+      isComplete_probabilitySimplex convex_probabilitySimplex (WithLp.toLp 2 x) :
+        EuclideanSpace ℝ A) :=
+    continuous_subtype_val.comp
+      ((lipschitzWith_metricProjection _ _ _).continuous.comp (PiLp.continuous_toLp 2 _))
+  exact (EuclideanSpace.proj (𝕜 := ℝ) a).continuous.comp h
 
 end
 

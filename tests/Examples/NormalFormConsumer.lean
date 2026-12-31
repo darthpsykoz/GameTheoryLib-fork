@@ -632,6 +632,25 @@ example (x : Icc (0 : ℝ) 1) (hx : SolvesVI (Icc 0 1) field x) : (x : ℝ) = 0 
 
 end SquareRootLoss
 
+section TippingPoint
+
+open Convexity StrategicGame
+
+-- If one player always takes part and the other one never does, then this is an equilibrium if and
+-- only if the project does not pay a positive amount.
+example (t : ℝ) : (ofPayoffFun (TippingPoint.pay t)).mixedExtension.IsNashEquilibrium
+    (fun i => .single i) ↔ t ≤ 0 := by
+  rcases lt_trichotomy t 0 with ht | rfl | ht
+  · refine iff_of_true ((TippingPoint.isNashEquilibrium_iff_of_neg ht).mpr ⟨false, ?_⟩) ht.le
+    simp
+  · exact iff_of_true (TippingPoint.isNashEquilibrium_zero _) le_rfl
+  · refine iff_of_false (fun h => ?_) ht.not_ge
+    rcases (TippingPoint.isNashEquilibrium_iff_of_pos ht).mp h with h | h
+    · simpa using h true
+    · simpa using h false
+
+end TippingPoint
+
 section TwoMistakes
 
 -- With three players, an equilibrium without weakly dominated strategies need not be perfect.

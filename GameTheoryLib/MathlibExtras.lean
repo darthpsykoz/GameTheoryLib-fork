@@ -19,6 +19,7 @@ public import GameTheoryLib.MathlibExtras.DiscountedOptimum
 public import GameTheoryLib.MathlibExtras.DiscountedStream
 public import GameTheoryLib.MathlibExtras.DiscountedSum
 public import GameTheoryLib.MathlibExtras.DiscountedTrajectory
+public import GameTheoryLib.MathlibExtras.DriftBound
 public import GameTheoryLib.MathlibExtras.EmpiricalLaw
 public import GameTheoryLib.MathlibExtras.FinsetInversion
 public import GameTheoryLib.MathlibExtras.FirstOrder

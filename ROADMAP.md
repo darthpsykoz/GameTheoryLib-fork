@@ -374,6 +374,9 @@ In 2AQ, a player [pays for each change of the action](GameTheoryLib/NormalForm/P
 total cost stays bounded, and the play comes close to profiles where no change is worth its cost. When two users
 [fill a channel](GameTheoryLib/Examples/NormalForm/FillTheChannel.lean), such costs make their shares more equal.
 
+In 2AR, the players know nothing about the game, but they sometimes [try another action](GameTheoryLib/NormalForm/Experiments.lean). In a finite weakly acyclic
+game, rare experiments lead to a pure Nash equilibrium in almost all steps.
+
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip
 fixed-action finite games and skew-symmetric unilateral-deviation flows with

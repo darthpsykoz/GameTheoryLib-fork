@@ -378,6 +378,22 @@ example {X : Type*} [Finite X] (p : (n : ℕ) → (Fin n → X) → Convexity.St
 
 end DiscountedTrajectories
 
+section DriftBound
+
+open Convexity
+
+-- If `V` goes down by at least `1` outside of a set and does not go up inside, then the expected
+-- number of steps outside of this set is at most the first value of `V`.
+example {X : Type*} {P : X → StdSimplex ℝ X} {V : X → ℝ} (s : Set X) [DecidablePred (· ∈ s)]
+    (hV : ∀ x, 0 ≤ V x) (h : ∀ x, (P x).iConvexComb V + (if x ∈ s then 0 else 1) ≤ V x) (x : X)
+    (n : ℕ) : ∑ t ∈ Finset.range n, ((fun q : StdSimplex ℝ X => q.iConvexComb P)^[t]
+      (.single x)).iConvexComb (fun y => if y ∈ s then (0 : ℝ) else 1) ≤ V x := by
+  have h' := sum_iterate_iConvexComb_le (C := 0) hV (fun y => (h y).trans_eq (add_zero _).symm)
+    (.single x) n
+  rwa [iConvexComb_single, mul_zero, add_zero] at h'
+
+end DriftBound
+
 section EmpiricalLaw
 
 open Convexity

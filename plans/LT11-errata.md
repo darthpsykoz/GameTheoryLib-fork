@@ -1,13 +1,13 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [2AQ](2AQ.md), [2AR](2AR.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
 Young (2004), to which the book refers for the proofs, were not read.
 
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
-of the equilibrium need more assumptions, and so do three on convergence and one on mixed learning rules. Two formulas for
+of the equilibrium need more assumptions, and so do four on convergence and one on mixed learning rules. Two formulas for
 strategies and one formula for a relay need a correction. One statement on the sign of prices is wrong.
 The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 
@@ -18,6 +18,7 @@ The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
 | [The temperature](#the-temperature) | Pages 32, 139 and 169, and the set $S^K$ on page 141 | Misprints, no effect on the results |
 | [Costs of a change](#costs-of-a-change) | Theorem 155, §5.5 | Assumption missing, counterexample and repair proved |
+| [The share of the experiments](#the-share-of-the-experiments) | Theorem 161, §6.3 | Too strong, counterexample and repair proved |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
 | [Mixed learning rules](#mixed-learning-rules) | Proposition 174, §6.7 | False in general, counterexample and repair proved |
@@ -199,3 +200,16 @@ the player moves by $1/2$ in each step. This costs $1/4$ each time, so the sum o
 
 The first line of the last display on page 146 also has a wrong sign. The sum of the costs is at most $`\xi_0-\xi_{T+1}`$, and equality is not true in
 general.
+
+## The share of the experiments
+
+Theorem 161 says that for small $\epsilon$, a Nash equilibrium is played at least $1-\epsilon$ of the time, where $\epsilon$ is the probability of an
+experiment for each player. But all players make experiments, and each experiment can disturb the equilibrium.
+
+**Counterexample.** Three players each have a good and a bad action, and the others do not matter. They start at the equilibrium and never leave it. But an
+experiment is the bad action with probability $1/2$. So the equilibrium is only played with the probability $`(1-\epsilon/2)^3`$, and this is less than
+$1-\epsilon$ for $`0<\epsilon\le1/2`$ (`equilibriumChance_lt` in [KeepTrying.lean](../GameTheoryLib/Examples/NormalForm/KeepTrying.lean)).
+
+**Repair.** For each $\delta>0$, the share is at least $1-\delta$ in the long run if $\epsilon$ is small enough
+(`IsWeaklyAcyclic.exists_forall_share_le` in [Experiments.lean](../GameTheoryLib/NormalForm/Experiments.lean)). The share of the other steps is at most a constant times
+$\epsilon$. This is for the expected number of steps, and for players without an experiment who remember the new payoff.

@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AQ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AR | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AE | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1294,6 +1294,23 @@ One player after the other chooses an action, but each change has a cost. The ga
 costs, both users get a share, and the shares are known exactly.
 
 **Plan & Read.** [Implementation plan](plans/2AQ.md). `[LT11]` §5.5.
+
+### 2AR Learning by experiments
+
+Each player only remembers an action and its payoff. With a small probability $\varepsilon$, a player tries another action, and keeps it if the payoff is
+higher. Nobody has to know the game or the actions of the others.
+
+- [x] **[Almost always an equilibrium](GameTheoryLib/NormalForm/Experiments.lean).** In a finite weakly acyclic game, the expected number of steps without a
+  pure Nash equilibrium in the first $T$ steps is at most $K(\varepsilon T+1/\varepsilon)$. The number $K$ only depends on the game
+  (`StrategicGame.IsWeaklyAcyclic.exists_le_sum_equilibriumChance_uniform`). So the share of the equilibria is as close to one as we like
+  (`StrategicGame.IsWeaklyAcyclic.exists_forall_share_le`).
+- [x] **[Drift bound](GameTheoryLib/MathlibExtras/DriftBound.lean).** If a function on the states of a Markov chain goes down on average, then this bounds the
+  long-run averages (`MathlibExtras.sum_iterate_iConvexComb_le`).
+
+**Example.** Three players [keep trying](GameTheoryLib/Examples/NormalForm/KeepTrying.lean) at an equilibrium. They miss it in more than the share $\varepsilon$ of the
+steps. So Theorem 161 of the book needs a correction.
+
+**Plan & Read.** [Implementation plan](plans/2AR.md). `[LT11]` §6.3.
 
 ---
 

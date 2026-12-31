@@ -563,6 +563,20 @@ example : ¬ ∀ s : Fin 3 → ℝ, (∀ i, 0 ≤ s i) →
 
 end InterferingLinks
 
+section KeepTrying
+
+open KeepTrying
+
+-- With one experiment in ten steps, three players miss the equilibrium in more than a tenth of the
+-- steps, but in less than a sixth.
+example : (game (Fin 3)).equilibriumChance
+    (fun _ => StrategicGame.uniformExperiment Bool (1 / 10)) (start (Fin 3)) 0 ∈
+      Set.Ioo (5 / 6) (9 / 10) := by
+  rw [equilibriumChance_eq ⟨by norm_num, by norm_num⟩]
+  constructor <;> norm_num
+
+end KeepTrying
+
 section LargestNumber
 
 -- The finiteness assumption of Nash's theorem cannot be dropped.

@@ -1560,6 +1560,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.FillTheChannel.isEquilibriumWithCosts_iff
 #print axioms GameTheoryLib.Examples.FillTheChannel.tendsto_loads
 
+-- Phase 2AR · Learning by experiments
+#print axioms GameTheoryLib.MathlibExtras.sum_iterate_iConvexComb_le
+#print axioms GameTheoryLib.StrategicGame.IsWeaklyAcyclic.exists_le_sum_equilibriumChance
+#print axioms GameTheoryLib.StrategicGame.IsWeaklyAcyclic.exists_forall_share_le
+#print axioms GameTheoryLib.Examples.KeepTrying.equilibriumChance_eq
+#print axioms GameTheoryLib.Examples.KeepTrying.equilibriumChance_lt
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

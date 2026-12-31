@@ -80,6 +80,7 @@ GameTheoryLib/
 │   ├── DiscountedSum.lean                discounted sums and occupancies of a finite Markov chain
 │   ├── DiscountedTrajectory.lean         bounds and identities for history-dependent discounted rewards
 │   ├── EmpiricalLaw.lean                 expected ℓ¹ error of independent draws
+│   ├── DriftBound.lean                   long-run averages from a function that goes down (Phase 2AR)
 │   ├── FinsetInversion.lean              inversion of sums over subsets
 │   ├── FirstOrder.lean                   first-order optimality on convex sets and coordinate minima
 │   ├── FrankWolfe.lean                   curvature bounds & Frank–Wolfe rates for value and gap
@@ -184,6 +185,7 @@ GameTheoryLib/
 │   ├── PlacesOnLine.lean                 many sellers who only choose a place (Phase 2AA)
 │   ├── PlacesOnLineCount.lean            numbers of sellers with stable places (Phase 2AA)
 │   ├── WeaklyAcyclic.lean                weakly acyclic games & random improvements
+│   ├── Experiments.lean                  players who learn by trying other actions (Phase 2AR)
 │   ├── Potential.lean                  (umbrella)
 │   ├── Potential/                        potential and congestion games (Phases 2A, 2E–2H, 8C)
 │   │   ├── Basic.lean                      exact / ordinal / generalized potentials & convergence
@@ -673,6 +675,7 @@ Active module flow:
   MathlibExtras/LinearProgramming + NormalForm/{EliminationOrder, Perfect} ──► NormalForm/Undominated
   MathlibExtras/{DiscountedChain, StationaryLaw} ──► MathlibExtras/AbsorbingChain
   MathlibExtras/AbsorbingChain + NormalForm/Potential/BestResponse ──► NormalForm/WeaklyAcyclic
+  MathlibExtras/{DriftBound, EmpiricalLaw, Mixture} + NormalForm/WeaklyAcyclic ──► NormalForm/Experiments
   NormalForm/Potential/BestResponse ──► NormalForm/Potential/BestResponsePlay
   NormalForm/{Constrained, Potential/Approximate} ──► NormalForm/Potential/MovingCosts
   MathlibExtras/RelativeEntropy ──► MathlibExtras/GibbsLaw

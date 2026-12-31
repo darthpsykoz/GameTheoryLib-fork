@@ -1,5 +1,8 @@
 module
 
+public import GameTheoryLib.NormalForm.ApprovalElection
+public import GameTheoryLib.NormalForm.ApprovalLevels
+public import GameTheoryLib.NormalForm.ApprovalVoting
 public import GameTheoryLib.NormalForm.Basic
 public import GameTheoryLib.NormalForm.ConcaveVI
 public import GameTheoryLib.NormalForm.Constrained

@@ -831,6 +831,28 @@ example (hN : Odd (Fintype.card N)) (hu : ∀ i, IsSinglePeaked (u i) (p i))
 
 end SinglePeaked
 
+section ApprovalVoting
+
+variable {A : Type*} [DecidableEq A] [Fintype A] {u : A → ℝ}
+
+-- With approval voting, a voter with exactly one best candidate can name only this one.
+example {R P : Finset A → Finset A → Prop} (h : IsOutcomePreference u R P) {a b : A}
+    (hab : u b < u a) (ha : bestCandidates u = {a}) :
+    IsAdmissibleBallot R P (approvalSystem A) {a} := by
+  refine (isAdmissibleBallot_approvalSystem_iff h ⟨b, a, hab⟩).2 ⟨ha.subset, ?_⟩
+  rw [Finset.disjoint_singleton_right, mem_worstCandidates]
+  exact fun hw => (hw b).not_gt hab
+
+-- The empty ballot is never admissible under plurality voting.
+example (hu : ∃ a b, u a < u b) : ¬ IsAdmissibleBallot
+    (fun X Y => averageValue u Y ≤ averageValue u X)
+    (fun X Y => averageValue u Y < averageValue u X) {1} (∅ : Finset A) := fun h => by
+  obtain ⟨a, -, ha⟩ :=
+    (isAdmissibleBallot_plurality_iff (isOutcomePreference_averageValue u) hu).1 h
+  exact Finset.singleton_ne_empty a ha.symm
+
+end ApprovalVoting
+
 section PhantomVoters
 
 variable {N : Type*} [Fintype N] [DecidableEq N]

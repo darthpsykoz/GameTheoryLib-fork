@@ -401,6 +401,23 @@ example :
 
 end Hodge
 
+section HonestBallots
+
+open HonestBallots
+
+-- A fair lottery breaks ties. Then approval voting has honest ballots that elect `x` alone.
+example : ∃ S, electionWinners S = {Candidate.x} ∧ ∀ i, IsHigh (value i) (S i) := by
+  have h i := isOutcomePreference_averageValue (value i)
+  have hx : IsWeakCondorcetWinner value .x := fun c => by
+    have h0 : ({i | value i .x < value i c} : Finset (Fin 3)) = ∅ :=
+      Finset.filter_eq_empty_iff.2 fun i _ =>
+        (mem_bestCandidates.1 (x_mem_bestCandidates i) c).not_gt
+    simp [h0]
+  obtain ⟨S, hS, -⟩ := hx.exists_isHigh h exists_value_lt
+  exact ⟨S, electionWinners_approval h fun i => (hS i).1, fun i => (hS i).2⟩
+
+end HonestBallots
+
 section InfiniteLine
 
 -- Neighbours who prefer to agree have an exact potential, although it is not the sum over all pairs.

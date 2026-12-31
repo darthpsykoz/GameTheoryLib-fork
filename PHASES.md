@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1L | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2W | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2X | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5V | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -951,6 +951,24 @@ The partners of 2T share the output. There, all efforts have the same effect, an
 additional layer. If each of them gets the value of the own layer, then the efficient efforts are an equilibrium. With equal shares, they are not.
 
 **Plan & Read.** [Implementation plan](plans/2W.md). `[DR94]` §5.1.
+
+### 2X Voting for several candidates
+
+Each voter names some candidates, and the candidates with the most votes win. With approval voting, any number of names is possible.
+
+- [x] **Good ballots.** A voter does not know the other votes. We find all [ballots](GameTheoryLib/NormalForm/ApprovalVoting.lean) that are not
+  dominated, for each fixed set of permitted ballot sizes (`isAdmissibleBallot_iff`). With approval voting, they name all best candidates and no
+  worst one (`isAdmissibleBallot_approvalSystem_iff`).
+- [x] **Honest voters.** A voter is indifferent between candidates on the same [level](GameTheoryLib/NormalForm/ApprovalLevels.lean). With at most
+  three levels, all these ballots of approval voting are sincere. With two levels, there is only one such ballot. No other system always has these
+  properties.
+- [x] **The right winners.** If all voters have two levels, then approval voting [elects](GameTheoryLib/NormalForm/ApprovalElection.lean) exactly the
+  candidates that do not lose a direct vote (`mem_electionWinners_iff_isWeakCondorcetWinner`). Every other system can fail here.
+
+**Example.** For three [voters](GameTheoryLib/Examples/NormalForm/HonestBallots.lean), approval voting always elects the candidate that wins all direct
+votes. With one name for each voter, the votes can be split between three candidates.
+
+**Plan & Read.** [Implementation plan](plans/2X.md). `[Bra94]` §§3–4.
 
 ---
 

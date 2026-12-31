@@ -89,7 +89,7 @@ run_cmd do
 #print axioms GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension
 #print axioms GameTheoryLib.ZeroSumGame.exists_optimal_mixtures_of_connected
 
--- Phase 2 · Static non-zero-sum games (2A–2W)
+-- Phase 2 · Static non-zero-sum games (2A–2X)
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.converges
 #print axioms GameTheoryLib.StrategicGame.IsGeneralizedOrdinalPotential.exists_isNashEquilibrium
 #print axioms GameTheoryLib.StrategicGame.IsExactPotential.exists_eq_add_const
@@ -221,6 +221,16 @@ run_cmd do
 #print axioms GameTheoryLib.Partnership.forall_exists_share_iff
 #print axioms GameTheoryLib.Partnership.IsEfficient.exists_isNashEquilibrium
 #print axioms GameTheoryLib.Partnership.IsEfficient.exists_isNashEquilibrium_of_ratio
+#print axioms GameTheoryLib.ballotDominates_iff
+#print axioms GameTheoryLib.isAdmissibleBallot_iff
+#print axioms GameTheoryLib.isAdmissibleBallot_approvalSystem_iff
+#print axioms GameTheoryLib.forall_isHigh_approvalSystem_iff
+#print axioms GameTheoryLib.existsUnique_isAdmissibleBallot_approvalSystem_iff
+#print axioms GameTheoryLib.exists_not_isHigh_of_ne_approvalSystem
+#print axioms GameTheoryLib.exists_two_isAdmissibleBallot_of_ne_approvalSystem
+#print axioms GameTheoryLib.mem_electionWinners_iff_isWeakCondorcetWinner
+#print axioms GameTheoryLib.exists_majority_not_mem_electionWinners
+#print axioms GameTheoryLib.IsWeakCondorcetWinner.exists_isHigh
 #print axioms GameTheoryLib.StrategicGame.exists_isPerfectEquilibrium
 #print axioms GameTheoryLib.StrategicGame.exists_survives_subset
 #print axioms GameTheoryLib.StrategicGame.IsStrictEliminationResult.eq_survives
@@ -1225,6 +1235,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.StatusQuo.isOutcome_of_forall_ge
 #print axioms GameTheoryLib.Examples.StatusQuo.isOutcome_of_forall_le
 #print axioms GameTheoryLib.Examples.StatusQuo.isStrategyproof
+#print axioms GameTheoryLib.Examples.HonestBallots.electionWinners_approval
+#print axioms GameTheoryLib.Examples.HonestBallots.electionWinners_split
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

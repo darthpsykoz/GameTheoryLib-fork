@@ -186,6 +186,7 @@ GameTheoryLib/
 │   │   ├── MatrixValue.lean                the value of a matrix game as a ratio of determinants
 │   │   ├── CompletelyMixed.lean            games in which all actions are needed (Phase 1H)
 │   │   ├── FewActions.lean                 convex costs & few random actions (Phase 1I)
+│   │   ├── Separable.lean                  costs that depend on a few numbers (Phase 1J)
 │   │   ├── Stackelberg.lean                minimizing leader & upper security value
 │   │   ├── Quadratic.lean                  convex–concave quadratic saddles & Schur complements
 │   │   ├── StateQuadratic.lean             state-parameterized feedback gains & quadratic value matrices
@@ -678,6 +679,7 @@ Active module flow:
   NormalForm/ZeroSum/Minimax ──► NormalForm/ZeroSum/MatrixValue ──► Repeated/Stochastic/Determinant
   NormalForm/ZeroSum/MatrixValue ──► NormalForm/ZeroSum/CompletelyMixed
   NormalForm/ZeroSum/Minimax ──► NormalForm/ZeroSum/FewActions
+  MathlibExtras/ConcaveEnvelope + NormalForm/ZeroSum/{FewActions, MeasureExtension} ──► NormalForm/ZeroSum/Separable
   MathlibExtras/PolynomialBranch + Repeated/Stochastic/{Determinant, Shapley} ──► Repeated/Stochastic/Asymptotic
   MathlibExtras/TrajectoryMeasure ──► Repeated/Stochastic/AdaptiveRate
   Repeated/Stochastic/{Asymptotic, AdaptiveRate, Discounted} ──► Repeated/Stochastic/Undiscounted

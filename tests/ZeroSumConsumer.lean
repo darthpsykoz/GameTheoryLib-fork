@@ -265,6 +265,38 @@ example {W : Type*} [TopologicalSpace W] [CompactSpace W] [Nonempty W] {G : Zero
 
 end FewActions
 
+section Separable
+
+-- A polynomial of degree 2 in `u`: three actions are enough for each player.
+example (f₀ f₁ f₂ : Set.Icc (0 : ℝ) 1 → ℝ) (h₀ : Continuous f₀) (h₁ : Continuous f₁)
+    (h₂ : Continuous f₂) :
+    let G : ZeroSumGame (Set.Icc (0 : ℝ) 1) (Set.Icc (0 : ℝ) 1) ℝ :=
+      ⟨fun u w => f₀ w + f₁ w * u + f₂ w * (u : ℝ) ^ 2⟩
+    ∃ (v : ℝ) (b : Fin 3 → Set.Icc (0 : ℝ) 1) (p : Fin 3 → ℝ) (a : Fin 3 → Set.Icc (0 : ℝ) 1)
+      (q : Fin 3 → ℝ), ((∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1) ∧ ((∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1) ∧
+        (∀ w, ∑ i, p i * G.cost (b i) w ≤ v) ∧ ∀ u, v ≤ ∑ i, q i * G.cost u (a i) := by
+  intro G
+  have h := G.exists_optimal_mixtures (E := ℝ × ℝ) (φ := fun u => ((u : ℝ), (u : ℝ) ^ 2))
+    (by fun_prop)
+    (fun w => (f₁ w • LinearMap.fst ℝ ℝ ℝ + f₂ w • LinearMap.snd ℝ ℝ ℝ).toAffineMap +
+      AffineMap.const ℝ _ (f₀ w))
+    (fun u w => by
+      change f₀ w + f₁ w * u + f₂ w * (u : ℝ) ^ 2 = f₁ w * u + f₂ w * (u : ℝ) ^ 2 + f₀ w
+      ring)
+    (fun u => by
+      change Continuous fun w => f₀ w + f₁ w * u + f₂ w * (u : ℝ) ^ 2
+      fun_prop)
+  rwa [Module.finrank_prod, Module.finrank_self] at h
+
+-- The bound cannot be smaller. Here the cost `u * w` depends on one number, but one action is not
+-- enough.
+example : ∀ u ∈ ({-1, 1} : Set ℝ), ∃ w ∈ ({-1, 1} : Set ℝ), 0 < u * w := by
+  rintro u (rfl | rfl)
+  · exact ⟨-1, by simp, by norm_num⟩
+  · exact ⟨1, by simp, by norm_num⟩
+
+end Separable
+
 section MeasureExtension
 
 open MeasureTheory

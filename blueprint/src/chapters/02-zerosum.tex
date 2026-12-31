@@ -8,7 +8,7 @@ von~Neumann's minimax theorems (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Minima
 infinite sets of actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MeasureExtension}), the timing of
 inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in which all actions are needed
 (\leanmod{GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed}), and games in which a few random actions are enough
-(\leanmod{GameTheoryLib.NormalForm.ZeroSum.FewActions}).
+(\leanmod{GameTheoryLib.NormalForm.ZeroSum.FewActions} and \leanmod{GameTheoryLib.NormalForm.ZeroSum.Separable}).
 
 \section{Pure saddle points and security values}
 
@@ -451,4 +451,40 @@ inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in wh
   \leanok
   \uses{thm:few-actions}
   Use Theorem~\ref{thm:few-actions} for the distance between the center $u$ and a point $w \in K$. If a ball with the center $u$ contains all $w_i$, then its radius is at least $\sum_i q_i \|u - w_i\| \ge r$.
+\end{proof}
+
+\begin{theorem}[Costs that depend on a few numbers]
+  \label{thm:separable-costs}
+  \lean{GameTheoryLib.ZeroSumGame.exists_optimal_mixtures, GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension}
+  \leanok
+  \uses{def:saddle-point, def:zero-sum-measure-extension}
+  Let $U$ and $W$ be compact and not empty, and let $\varphi : U \to E$ be continuous, where $E$ is a real space of dimension $n$. Let $J(u, w)$ be continuous in $w$, and for each $w$ let it be an affine function of $\varphi(u)$. Then there are a number $v$, actions $u_0, \ldots, u_n$ and $w_0, \ldots, w_n$, and probabilities $p_i$ and $q_i$ with
+  \[
+    \sum_i p_i J(u_i, w) \le v \le \sum_i q_i J(u, w_i) \quad \text{for all } u \in U,\ w \in W.
+  \]
+  If $J$ is also measurable and bounded, then these mixtures are a saddle point in probability measures~\cite[p.~755]{Raghavan1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:few-actions, thm:measure-saddle}
+  The convex hull of $\varphi(U)$ is compact, and $J$ is an affine function on it. By Theorem~\ref{thm:few-actions}, there are an optimal point $x$ and an optimal mixture of $n + 1$ actions $w_i$. By Carath\'eodory's theorem, $x$ is a mixture of $n + 1$ vectors $\varphi(u_i)$. The same mixture of the actions $u_i$ costs at most $v$.
+\end{proof}
+
+\begin{proposition}[An antenna array and a jammer]
+  \label{prop:antenna-array}
+  \lean{GameTheoryLib.Examples.AntennaArray.gain, GameTheoryLib.Examples.AntennaArray.game, GameTheoryLib.Examples.AntennaArray.direction, GameTheoryLib.Examples.AntennaArray.average_jammer, GameTheoryLib.Examples.AntennaArray.average_receiver, GameTheoryLib.Examples.AntennaArray.exists_directions}
+  \leanok
+  \uses{def:saddle-point}
+  A receiver with the weights $c_0, \ldots, c_m \in \mathbb{C}$ chooses a direction $u$, and a jammer chooses a direction $w$. Both are complex numbers with the absolute value $1$. The cost is $\left|\sum_k c_k (w / u)^k\right|^2$.
+  \begin{enumerate}
+    \item If one of the players chooses between $m + 1$ directions at equal distances with equal probabilities, then the average cost is $\sum_k |c_k|^2$, for each direction of the other player.
+    \item If only the directions in two compact sets are possible, both not empty, then each player has an optimal random choice between $2 m + 1$ directions.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:separable-costs}
+  The first part follows because the sum of the powers $\zeta^{j (k - l)}$ over $j = 0, \ldots, m$ is zero for $k \ne l$, where $\zeta$ is a primitive root of unity. For the second part, the cost is an affine function of the $m$ complex numbers $u^{-1}, \ldots, u^{-m}$. They have the real dimension $2 m$, so Theorem~\ref{thm:separable-costs} applies.
 \end{proof}

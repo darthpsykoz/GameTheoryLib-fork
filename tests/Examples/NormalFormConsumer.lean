@@ -7,6 +7,22 @@ open GameTheoryLib GameTheoryLib.MathlibExtras GameTheoryLib.Examples Set
 
 -- Keep sections sorted alphabetically by topic.
 
+section AntennaArray
+
+open AntennaArray
+
+-- With the same weight for all four antennas, the average power is 4. The largest power is 16.
+example (u : Circle) :
+    ∑ j : Fin 4, (1 / 4 : ℝ) * gain (fun _ : Fin 4 => 1) (direction j * u⁻¹) = 4 ∧
+      gain (fun _ : Fin 4 => 1) 1 = 16 := by
+  constructor
+  · have h := average_jammer (fun _ : Fin 4 => 1) u
+    norm_num at h ⊢
+    exact h
+  · norm_num [gain]
+
+end AntennaArray
+
 section AverageVote
 
 open AverageVote

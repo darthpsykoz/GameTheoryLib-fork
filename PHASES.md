@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AR | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1311,6 +1311,17 @@ higher. Nobody has to know the game or the actions of the others.
 steps. So Theorem 161 of the book needs a correction.
 
 **Plan & Read.** [Implementation plan](plans/2AR.md). `[LT11]` §6.3.
+
+### 2AS Relays that send estimates
+
+In 2AK, there are relays that amplify and relays that decode. Now a relay sends a [compressed version](GameTheoryLib/Examples/NormalForm/RelaysWithEstimates.lean) of its
+signal. The compression adds noise, and this noise depends on the powers of the users.
+
+- [x] **The rate.** It is concave in the own power (`ParallelChannels.concaveOn_estimateRatio`). For given powers, the relay never makes a rate smaller
+  (`ParallelChannels.interferenceRate_le`), but an estimate is not better than the signal itself (`ParallelChannels.estimateRatio_le`).
+- [x] **Existence.** There is an equilibrium for all gains and any finite number of users (`ParallelChannels.exists_isNashEquilibrium_estimated`).
+
+**Plan & Read.** [Implementation plan](plans/2AS.md). `[LT11]` §8.4.2 with the [errata](plans/LT11-errata.md#relays-that-send-estimates).
 
 ---
 

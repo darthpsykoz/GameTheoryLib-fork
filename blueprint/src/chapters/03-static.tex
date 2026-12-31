@@ -4892,3 +4892,51 @@ outcomes.
   \uses{thm:parallel-channels}
   For fixed powers of the others, the rate is $\log(1 + a t / (b + c t))$ for the own power $t$, with $a, c \ge 0$ and $b > 0$. The fraction is concave in $t$, since every tangent is above it.
 \end{proof}
+
+\begin{definition}[Relays that send estimates]
+  \label{def:estimate-relays}
+  \lean{GameTheoryLib.Examples.ParallelChannels.correlation, GameTheoryLib.Examples.ParallelChannels.jointGain, GameTheoryLib.Examples.ParallelChannels.compressionNoise, GameTheoryLib.Examples.ParallelChannels.estimateRatio, GameTheoryLib.Examples.ParallelChannels.crossPower, GameTheoryLib.Examples.ParallelChannels.estimatedRate}
+  \leanok
+  \uses{def:parallel-channels}
+  Each channel $q$ has a relay with noise $r_q$. The complex gains are $g_{jiq}$ from user $j$ to the receiver of user $i$, and $u_{jq}$ from user $j$ to the relay. The receiver of user $i$ gets the power $W_{iq}$ from the relay and has the noise $s_{iq}$. For user $i$ on channel $q$, let $g = g_{iiq}$, $a = u_{iq}$ and $x = p_{iq}$, and
+  \[ I = s_{iq} + \sum_{j \ne i} \lvert g_{jiq} \rvert^2 p_{jq}, \quad B = r_q + \sum_{j \ne i} \lvert u_{jq} \rvert^2 p_{jq}, \quad m = \sum_{j \ne i} g_{jiq} \overline{u_{jq}} p_{jq}. \]
+  Let $U_\kappa = \lvert g \rvert^2 B + \lvert a \rvert^2 I - 2 \kappa \operatorname{Re}(g \bar a \bar m)$ and $D = I B - \lvert m \rvert^2$, and let $n = x U_1 + D$. The rate is
+  \[ \log \Bigl( 1 + \frac{x (W_{iq} U_\kappa + \lvert g \rvert^2 n)}{W_{iq} D + I n} \Bigr). \]
+  The case $\kappa = 0$ is~\cite[(8.37)]{LasaulceTembine2011} for more than two users, and $n / W_{iq}$ is the noise from the compression~\cite[(8.38)]{LasaulceTembine2011}. For $\kappa = 1$, the receiver takes the correlation of the two disturbances into account.
+\end{definition}
+
+\begin{theorem}[The rate with an estimate]
+  \label{thm:estimate-ratio}
+  \lean{GameTheoryLib.Examples.ParallelChannels.compressionNoise_eq, GameTheoryLib.Examples.ParallelChannels.estimateRatio_nonneg, GameTheoryLib.Examples.ParallelChannels.div_le_estimateRatio, GameTheoryLib.Examples.ParallelChannels.estimateRatio_le, GameTheoryLib.Examples.ParallelChannels.one_add_estimateRatio, GameTheoryLib.Examples.ParallelChannels.estimateRatio_eq, GameTheoryLib.Examples.ParallelChannels.concaveOn_estimateRatio, GameTheoryLib.Examples.ParallelChannels.interferenceRate_le}
+  \leanok
+  \uses{def:estimate-relays}
+  In Definition~\ref{def:estimate-relays}, let $I > 0$, $\lvert m \rvert^2 < I B$, $W_{iq} \ge 0$, $x \ge 0$ and $0 \le \kappa \le 1$. Let $R_\kappa(x)$ be the fraction in the rate.
+  \begin{enumerate}
+    \item $n = (\lvert g \rvert^2 x + I) (\lvert a \rvert^2 x + B) - \lvert g \bar a x + m \rvert^2$.
+    \item $\lvert g \rvert^2 x / I \le R_\kappa(x)$. So for given powers, the relay never makes the rate smaller, if $s_{iq} > 0$ and $r_q > 0$.
+    \item $R_1(x) \le x U_1 / D$, which is the fraction without noise from the compression.
+    \item If $W_{iq} > 0$ and $n' = n / W_{iq}$, then
+          \[ 1 + R_1(x) = \frac{(\lvert g \rvert^2 x + I) (\lvert a \rvert^2 x + B + n') - \lvert g \bar a x + m \rvert^2}{I (B + n') - \lvert m \rvert^2}. \]
+    \item For $W_{iq} > 0$ and one other user, $R_0(x)$ is the fraction in~\cite[(8.37)]{LasaulceTembine2011}.
+    \item $R_\kappa$ is concave for $x \ge 0$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  We have $I U_\kappa - \lvert g \rvert^2 D = \lvert a \rvert^2 I^2 + \lvert g \rvert^2 \lvert m \rvert^2 - 2 \kappa I \operatorname{Re}(g \bar a \bar m) \ge 0$, since this is the square $\lvert a I - g \bar m \rvert^2$ for $\kappa = 1$. This gives the inequalities. For the last part, $R_\kappa(x) = x (u + v x) / (w + z x)$ with $v w \le z u$. For $z > 0$, this is $(v / z) x$ plus a nonnegative multiple of $x / (w + z x)$, and for $z = 0$ it is linear.
+\end{proof}
+
+\begin{theorem}[Equilibria with estimates]
+  \label{thm:estimate-relays}
+  \lean{GameTheoryLib.Examples.ParallelChannels.exists_isNashEquilibrium_estimated}
+  \leanok
+  \uses{def:estimate-relays, def:nash-eq}
+  Let there be finitely many users with $P_i \ge 0$, and let $0 \le \kappa \le 1$, $W_{iq} \ge 0$, $r_q > 0$ and $s_{iq} > 0$. Then the game with the rates from Definition~\ref{def:estimate-relays} has an equilibrium~\cite[Theorem~190]{LasaulceTembine2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:parallel-channels, thm:estimate-ratio}
+  By the inequality of Cauchy and Schwarz, $\lvert m \rvert^2 < I B$. So the rate is the logarithm of a concave function of the own power.
+\end{proof}

@@ -537,7 +537,8 @@ and one. For the player `i`, let the action `c` be better than each other action
 for all actions of the other players. Then in the end, the player uses `c` almost always. If `p`
 is the probability of `c` at the start, then the probability of the opposite is at most
 `exp (-g p / l)`, up to terms for the distance `δ` and the time `t`. This is very small for small
-steps `l`. -/
+steps `l`. The numbers `C` and `q` depend on `l`, so the players may need more time for smaller
+steps. -/
 theorem exists_lt_le_of_dominant [∀ i, Finite (G.strategy i)] [∀ i, Nonempty (G.strategy i)]
     (hG : ∀ a i, G.payoff a i ∈ Set.Ioo (0 : ℝ) 1) (hl : l ∈ Set.Ioc (0 : ℝ) 1) {c : G.strategy i}
     {g : ℝ} (hg : g ∈ Set.Icc (0 : ℝ) 1)

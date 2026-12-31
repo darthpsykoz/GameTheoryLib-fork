@@ -438,6 +438,15 @@ example : ¬ ∀ s : Fin 3 → ℝ, (∀ i, 0 ≤ s i) →
 
 end InterferingLinks
 
+section LuckyOutput
+
+open LuckyOutput
+
+-- The contract pays nothing for the lowest output and more than nothing for the others.
+example : pay 0 = 0 ∧ 0 < pay 2 := ⟨rfl, Real.log_pos (by norm_num)⟩
+
+end LuckyOutput
+
 section MatchingPennies
 
 open GameTheoryLib.Examples.MatchingPennies

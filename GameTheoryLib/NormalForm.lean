@@ -14,6 +14,7 @@ public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
 public import GameTheoryLib.NormalForm.Implementation
 public import GameTheoryLib.NormalForm.Improvement
+public import GameTheoryLib.NormalForm.IncentivePay
 public import GameTheoryLib.NormalForm.MixedStrategy
 public import GameTheoryLib.NormalForm.MoreStrategies
 public import GameTheoryLib.NormalForm.Pareto

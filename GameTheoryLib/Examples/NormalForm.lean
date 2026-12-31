@@ -19,6 +19,7 @@ public import GameTheoryLib.Examples.NormalForm.HodgeDecomposition
 public import GameTheoryLib.Examples.NormalForm.InfiniteLine
 public import GameTheoryLib.Examples.NormalForm.InterferingLinks
 public import GameTheoryLib.Examples.NormalForm.LargestNumber
+public import GameTheoryLib.Examples.NormalForm.LuckyOutput
 public import GameTheoryLib.Examples.NormalForm.MatchingPennies
 public import GameTheoryLib.Examples.NormalForm.MatchingPenniesExit
 public import GameTheoryLib.Examples.NormalForm.MaxCut

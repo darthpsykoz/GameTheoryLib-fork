@@ -4057,6 +4057,19 @@ In 8AL, each member of a coalition has a small cost $ε$. Now the cost $ε$ is f
 
 **Plan & Read.** [Implementation plan](plans/8AO.md). `[Kann92]` §8 and the end of §7.
 
+### 8AP The core and the wages in a direct market
+
+In a [market](GameTheoryLib/Coalitional/Market.lean) with money, prices for the goods give each player a payoff. We compare these competitive payoffs with the core.
+
+- [x] **[Prices are stable](GameTheoryLib/Coalitional/DirectMarket.lean).** In every market, the competitive payoffs are in the core (`Market.competitivePayoffs_subset_core`).
+- [x] **[The direct market](GameTheoryLib/Coalitional/DirectMarket.lean).** The goods are the working hours of the players, and each coalition makes its worth in one hour of common work. The production function is continuous and concave. If a game is totally balanced, then it is the game of its direct market
+  (`CoalitionalGame.IsTotallyBalanced.game_directMarket`).
+- [x] **[The core gives the wages](GameTheoryLib/Coalitional/DirectMarket.lean).** If the core of a game is not empty, then it is exactly the set of competitive payoffs of the direct market (`CoalitionalGame.competitivePayoffs_directMarket`). This is a theorem of Shapley and Shubik.
+
+**Example.** In a [market with one good and two players](GameTheoryLib/Examples/Coalitional/OnePrice.lean), the first player gets between $4$ and $6$ in the core. But only one price clears the market, and it gives $5$. So other markets can have fewer competitive payoffs.
+
+**Plan & Read.** [Implementation plan](plans/8AP.md). `[Kann92]` §7 and `[MSZ20]` §18.4.
+
 ---
 
 ## 9 Population games

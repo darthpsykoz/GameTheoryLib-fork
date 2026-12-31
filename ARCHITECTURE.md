@@ -634,6 +634,7 @@ GameTheoryLib/
 │   ├── StrongEpsilonCore.lean            large markets with smooth utilities (Phase 8AO)
 │   ├── MarginalVector.lean               orders of the players & the Shapley value as an average
 │   ├── Market.lean                       games of markets are totally balanced, and conversely
+│   ├── DirectMarket.lean                 the core as competitive payoffs of the direct market (Phase 8AP)
 │   ├── NTU.lean                          games without transferable utility & Scarf's theorem
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
 │   ├── PotentialGames.lean               Shapley values & exact potential games
@@ -1067,7 +1068,7 @@ Active module flow:
   Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet
   Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms
   Coalitional/Convex ──► Coalitional/TotallyBalanced
-  Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market
+  Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market ──► Coalitional/DirectMarket
   MathlibExtras/LinearProgramming + Coalitional/TotallyBalanced ──► Coalitional/Assignment ──► Coalitional/AssignmentPrices ──► Coalitional/AssignmentEntrants
   MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
   MathlibExtras/KakutaniFan ──► MathlibExtras/KKMS

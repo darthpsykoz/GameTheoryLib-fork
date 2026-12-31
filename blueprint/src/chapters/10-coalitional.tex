@@ -39,7 +39,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
-Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
+Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 
 \section{Imputations and the core}
 
@@ -3781,4 +3781,98 @@ In the $\varepsilon$-core of Definition~\ref{def:least-core}, the cost $\varepsi
 \begin{proof}
   \leanok
   Without player $i$, the others are worth as much as all players together. So $x_i \le \varepsilon$ for all $i$, and the sum over $i$ gives $\frac{k - 1}{2} \le k \varepsilon$. For the converse, let everybody get $\frac{k - 1}{2 k}$. In the market, a group of $n$ players can give two units to $\lfloor n / 2 \rfloor$ members. If $a$ members have more than one unit, then the group makes at most $a$ and at most $n - a$ units of money.
+\end{proof}
+
+We return to markets with money, as in Definition~\ref{def:market}, for finitely many players and goods.
+
+\begin{definition}[Competitive payoffs]
+  \label{def:competitive-payoff}
+  \lean{GameTheoryLib.Market.IsCompetitive, GameTheoryLib.Market.payoff, GameTheoryLib.Market.competitivePayoffs}
+  \leanok
+  \uses{def:market}
+  Take prices $p \in \mathbb{R}^L$ and bundles $x_i \ge 0$ with $\sum_i x_i = \sum_i a_i$. They are \emph{competitive} if $u_i(y) - p \cdot y \le u_i(x_i) - p \cdot x_i$ for each player $i$ and each bundle $y \ge 0$. The \emph{competitive payoff} of player $i$ is then $u_i(x_i) - p \cdot (x_i - a_i)$~\cite[(7.7), (7.8)]{Kannai1992}.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:competitive-payoff-core}
+  \lean{GameTheoryLib.Market.competitivePayoffs_subset_core}
+  \leanok
+  \uses{def:competitive-payoff, def:core}
+  Competitive payoffs are in the core of the game of the market.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-shubik-market}
+  Let a coalition $S$ share its goods with the bundles $y_i$. Add the inequalities for its members. Since $\sum_{i \in S} y_i = \sum_{i \in S} a_i$, the sum $\sum_{i \in S} u_i(y_i)$ is at most the sum of the competitive payoffs in $S$. For all players together, the payments cancel, so the payoffs add up to $\sum_i u_i(x_i) \le v(N)$.
+\end{proof}
+
+\begin{definition}[Direct market]
+  \label{def:direct-market}
+  \lean{GameTheoryLib.CoalitionalGame.timeShares, GameTheoryLib.CoalitionalGame.directProduction, GameTheoryLib.CoalitionalGame.directMarket}
+  \leanok
+  \uses{def:market}
+  Let $v$ be a game with a finite set $N$ of players. For $x \in \mathbb{R}^N$ with $x \ge 0$, let
+  \[
+    u(x) = \max \Bigl\{ \sum_{S} w_S v(S) : w_S \ge 0, \; w_\emptyset = 0, \; \sum_{S \ni i} w_S = x_i \text{ for all } i \Bigr\}.
+  \]
+  In the \emph{direct market} of $v$, the goods are the working hours of the players. Each player owns one unit of the own working time and has the production function $u$~\cite[(18.88)]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:direct-production}
+  \lean{GameTheoryLib.CoalitionalGame.isGreatest_directProduction, GameTheoryLib.CoalitionalGame.directProduction_le, GameTheoryLib.CoalitionalGame.directProduction_add_le, GameTheoryLib.CoalitionalGame.mul_directProduction_le, GameTheoryLib.CoalitionalGame.concaveOn_directProduction, GameTheoryLib.CoalitionalGame.continuousOn_directProduction}
+  \leanok
+  \uses{def:direct-market}
+  The maximum in Definition~\ref{def:direct-market} is attained. For $x, y \ge 0$ and $c \ge 0$, we have $u(x) + u(y) \le u(x + y)$ and $c\,u(x) \le u(c x)$. So $u$ is concave. It is also continuous on the vectors $x \ge 0$. If $v(S) \le \sum_{i \in S} a_i$ for each $S$ whose members all have $x_i \ne 0$, then $u(x) \le a \cdot x$~\cite[Lemma~18.38, Corollary~18.39 and Exercise~18.40]{MaschlerSolanZamir2020}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The weights form a compact set, because $w_S \le x_i$ for $i \in S$. We can add and scale the weights. For the last part, $\sum_S w_S v(S) \le \sum_S w_S \sum_{i \in S} a_i = a \cdot x$.
+
+  For the continuity at $x$, let first $c < u(x)$. If $y \ge 0$ is close to $x$, then $y \ge (1 - d) x$ for a small $d > 0$. So $u(y) \ge (1 - d) u(x) + \sum_i (y_i - (1 - d) x_i) v(\{i\})$, and this is greater than $c$ if $d$ is small and $y$ is close to $x$. Let now $c > u(x)$. The pairs $(w, y)$ of weights $w$ for $y$ with $\sum_S w_S v(S) \ge c$ and $y \le x + 1$ form a compact set. So the vectors $y$ in these pairs form a closed set. It does not contain $x$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:direct-market-game}
+  \lean{GameTheoryLib.CoalitionalGame.worth_game_directMarket, GameTheoryLib.CoalitionalGame.worth_le_worth_directMarket, GameTheoryLib.CoalitionalGame.IsTotallyBalanced.game_directMarket}
+  \leanok
+  \uses{def:direct-market, def:totally-balanced}
+  In the direct market of $v$, each coalition $S$ is worth $u(\mathbf{1}_S) \ge v(S)$. If $v$ is totally balanced, then $v$ is the game of its direct market~\cite[Theorem~18.37]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:direct-production, thm:shapley-shubik-market}
+  By Lemma~\ref{lem:direct-production}, it is best if one member of $S$ hires everybody. The weight one for $S$ gives $v(S)$. If $v$ is totally balanced, then there is $a$ with $\sum_{i \in S} a_i = v(S)$ and $\sum_{i \in R} a_i \ge v(R)$ for all $R \subseteq S$. So $u(\mathbf{1}_S) \le a \cdot \mathbf{1}_S = v(S)$.
+\end{proof}
+
+\begin{theorem}[Shapley and Shubik]
+  \label{thm:core-direct-market}
+  \lean{GameTheoryLib.CoalitionalGame.core_subset_competitivePayoffs, GameTheoryLib.CoalitionalGame.competitivePayoffs_directMarket}
+  \leanok
+  \uses{def:direct-market, def:competitive-payoff, def:core}
+  Each element of the core of $v$ is a competitive payoff of the direct market. If the core is not empty, then it is the set of all competitive payoffs of the direct market~\cite[\S7]{Kannai1992},~\cite{ShapleyShubik1976}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:direct-production, thm:direct-market-game, thm:competitive-payoff-core}
+  Let $a$ be in the core, and take $a$ as the prices. By Lemma~\ref{lem:direct-production}, $u(y) \le a \cdot y$ for all $y \ge 0$. Let each player hire everybody for the part $\frac1n$ of the time. Then the market clears, and nobody makes a profit or a loss, because $u(\frac1n \mathbf{1}) \ge \frac1n v(N) = a \cdot \frac1n \mathbf{1}$. So this is competitive, and player $i$ gets the wage $a_i$.
+
+  Conversely, competitive payoffs are in the core of the game of the direct market, by Theorem~\ref{thm:competitive-payoff-core}. In this game, no coalition is worth less than $v(S)$. If $v$ has a core vector, then this vector is also in the core of that game, so all players together are worth $v(N)$ in both games.
+\end{proof}
+
+\begin{proposition}[Only one price]
+  \label{prop:one-price}
+  \lean{GameTheoryLib.Examples.OnePrice.market, GameTheoryLib.Examples.OnePrice.mem_core_iff, GameTheoryLib.Examples.OnePrice.competitivePayoffs_eq, GameTheoryLib.Examples.OnePrice.core_not_subset_competitivePayoffs}
+  \leanok
+  \uses{def:competitive-payoff, def:core}
+  Let two players have the production function $y (4 - y)$ for one good. Player~1 owns two units, and Player~2 owns nothing. The core consists of all $z$ with $z_1 + z_2 = 6$, $z_1 \ge 4$, and $z_2 \ge 0$. The only competitive payoff is $(5, 1)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Alone, the players make $4$ and $0$. Together, they make the most if each uses one unit. Compare competitive bundles with one unit for each player, and add the two inequalities. This gives $(x_1 - 1)^2 \le 0$. Then each player uses one unit, and the comparison with $2 - p / 2$ units gives $(p - 2)^2 \le 0$.
 \end{proof}

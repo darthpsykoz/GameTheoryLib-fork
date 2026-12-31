@@ -2295,6 +2295,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OddPlayer.technology_kinkedMarket
 #print axioms GameTheoryLib.Examples.OddPlayer.epsilonCore_kinkedMarket_eq_empty
 
+-- Competitive payoffs of the direct market (8AP)
+#print axioms GameTheoryLib.Market.competitivePayoffs_subset_core
+#print axioms GameTheoryLib.CoalitionalGame.continuousOn_directProduction
+#print axioms GameTheoryLib.CoalitionalGame.IsTotallyBalanced.game_directMarket
+#print axioms GameTheoryLib.CoalitionalGame.core_subset_competitivePayoffs
+#print axioms GameTheoryLib.CoalitionalGame.competitivePayoffs_directMarket
+#print axioms GameTheoryLib.Examples.OnePrice.mem_core_iff
+#print axioms GameTheoryLib.Examples.OnePrice.competitivePayoffs_eq
+
 -- Random choices that small groups cannot rig (8AM)
 #print axioms GameTheoryLib.Coalitional.BatonGame.isGreatest_chance
 #print axioms GameTheoryLib.Coalitional.BatonGame.div_le_chance

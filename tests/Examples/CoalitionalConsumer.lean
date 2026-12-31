@@ -175,6 +175,16 @@ example {p p' : Fin 3 → ℝ} (h : IsCompetitive (withoutNew NewFamily.value) N
 
 end NewFamily
 
+section OddPlayer
+
+open GameTheoryLib.Examples.OddPlayer
+
+-- With three players, a cost of one sixth for each player is enough.
+example : ((pairs.replica (2 * 0 + 3)).weakEpsilonCore (1 / 6)).Nonempty :=
+  (weakEpsilonCore_nonempty_iff 0).2 (by norm_num)
+
+end OddPlayer
+
 section PairGame
 
 -- The majority game is the case in which every pair obtains everything.

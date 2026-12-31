@@ -887,6 +887,17 @@ example {T L : Type*} [MeasurableSpace T] [Fintype L] {μ : Measure T} {E : Pref
 
 end ContinuumEconomy
 
+section Technology
+
+-- If the players gain nothing together, then no group is worth more than its members alone.
+example {T : Technology Unit} (hT : T.IsSuperadditive) (hb : T.IsBoundedPerCapita)
+    (h : T.limitWorth = T.worth 1) (s : Unit → ℕ) : T.worth s ≤ s () * T.worth 1 := by
+  obtain ⟨p, hp, hs⟩ := Technology.exists_prices hT hb
+  have h₁ : p () = T.worth 1 := by simpa [h] using hp
+  simpa [h₁] using hs s
+
+end Technology
+
 section Tribes
 
 open GameTheoryLib.Coalitional

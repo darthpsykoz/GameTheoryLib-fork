@@ -30,6 +30,7 @@ public import GameTheoryLib.Coalitional.Influence
 public import GameTheoryLib.Coalitional.InfluenceBound
 public import GameTheoryLib.Coalitional.InfluenceLogBound
 public import GameTheoryLib.Coalitional.Kohlberg
+public import GameTheoryLib.Coalitional.LargeMarket
 public import GameTheoryLib.Coalitional.LeastCore
 public import GameTheoryLib.Coalitional.MarginalVector
 public import GameTheoryLib.Coalitional.Market
@@ -52,10 +53,12 @@ public import GameTheoryLib.Coalitional.ShapleyValue
 public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.SpatialVoting
 public import GameTheoryLib.Coalitional.StableSet
+public import GameTheoryLib.Coalitional.Technology
 public import GameTheoryLib.Coalitional.TotallyBalanced
 public import GameTheoryLib.Coalitional.Tribes
 public import GameTheoryLib.Coalitional.VotingChaos
 public import GameTheoryLib.Coalitional.VotingGame
+public import GameTheoryLib.Coalitional.WeakEpsilonCore
 public import GameTheoryLib.Coalitional.WeberSet
 public import GameTheoryLib.Coalitional.WeightedMajority
 public import GameTheoryLib.Coalitional.WeightedShapley

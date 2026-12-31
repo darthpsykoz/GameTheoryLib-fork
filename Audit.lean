@@ -1081,7 +1081,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8Z, 8AA–8AK)
+-- Phase 8 · Coalitional games (8A–8Z, 8AA–8AL)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -2222,6 +2222,19 @@ run_cmd do
 #print axioms GameTheoryLib.PreferenceEconomy.isStableOn_iff_exists_isCompetitiveOn
 #print axioms GameTheoryLib.Examples.ManyTraders.isStableOn_iff
 #print axioms GameTheoryLib.Examples.ManyTraders.isStableOn_equal
+
+-- Large games almost have a core (8AL)
+#print axioms GameTheoryLib.CoalitionalGame.weakEpsilonCore_nonempty_iff
+#print axioms GameTheoryLib.CoalitionalGame.epsilonCore_subset_weakEpsilonCore
+#print axioms GameTheoryLib.CoalitionalGame.weakEpsilonCore_subset_epsilonCore
+#print axioms GameTheoryLib.Technology.tendsto_worth_div
+#print axioms GameTheoryLib.Technology.exists_prices
+#print axioms GameTheoryLib.Technology.exists_mem_weakEpsilonCore
+#print axioms GameTheoryLib.LargeMarket.worth_replica
+#print axioms GameTheoryLib.LargeMarket.exists_mem_weakEpsilonCore
+#print axioms GameTheoryLib.Examples.OddPlayer.weakEpsilonCore_nonempty_iff
+#print axioms GameTheoryLib.Examples.OddPlayer.core_eq_empty
+#print axioms GameTheoryLib.Examples.OddPlayer.limitWorth_eq
 
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after

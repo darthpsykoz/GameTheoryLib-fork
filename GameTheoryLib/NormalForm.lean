@@ -36,6 +36,7 @@ public import GameTheoryLib.NormalForm.Supermodular
 public import GameTheoryLib.NormalForm.TwoPlayer
 public import GameTheoryLib.NormalForm.Undominated
 public import GameTheoryLib.NormalForm.VariationalStability
+public import GameTheoryLib.NormalForm.VetoPower
 public import GameTheoryLib.NormalForm.WeaklyAcyclic
 public import GameTheoryLib.NormalForm.ZeroSum
 
@@ -47,6 +48,6 @@ games, including existence of equilibria, perfect and proper equilibria, rationa
 strategies, dominance and its order, improvement dynamics, potential and congestion games,
 weakly acyclic games, supermodular games, smoothness, Stackelberg commitment,
 variational inequalities, Hodge decomposition, rules of a game that lead to a goal,
-votes over options on a line, contracts and partnerships with hidden actions,
-and minimax theory.
+votes over options on a line, the veto power of groups, contracts and partnerships with
+hidden actions, and minimax theory.
 -/

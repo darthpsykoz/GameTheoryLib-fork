@@ -77,7 +77,7 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{Rules that lead to a goal:}
         \leanmod{GameTheoryLib.NormalForm.Implementation}.
   \item \textbf{Votes over options on a line:}
-        \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels} and \leanmod{GameTheoryLib.NormalForm.ApprovalElection}.
+        \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection} and \leanmod{GameTheoryLib.NormalForm.VetoPower}.
   \item \textbf{Hidden actions:}
         \leanmod{GameTheoryLib.NormalForm.Contract}, \leanmod{GameTheoryLib.NormalForm.Partnership},
         \leanmod{GameTheoryLib.NormalForm.PartnershipShares}, \leanmod{GameTheoryLib.NormalForm.IncentivePay}.
@@ -3665,4 +3665,79 @@ outcomes.
 \begin{proof}
   \leanok
   With approval voting, all voters name $x$. The second voter does not name $b$, and the third voter does not name $a$.
+\end{proof}
+
+\section{The veto power of groups}
+
+\begin{definition}[Veto power and stable options]
+  \label{def:effectivity}
+  \lean{GameTheoryLib.commonlyBetter, GameTheoryLib.effectivityCore, GameTheoryLib.IsConvexEffectivity}
+  \leanok
+  An \emph{effectivity function} $E$ says which sets $B$ of options a coalition $T$ can force. So $T$ can veto all options outside of $B$. Member $i$ values the option $a$ at $u_i(a)$. The option $a$ is \emph{stable} if no coalition $T$ can force the set $\{b : u_i(b) > u_i(a) \text{ for all } i \in T\}$. The stable options form the \emph{core} of $E$.
+  The veto power is \emph{convex} if the following holds. If $T_1$ can force $B_1$ and $T_2$ can force $B_2$, then $T_1 \cup T_2$ can force $B_1 \cap B_2$, or $T_1 \cap T_2$ can force $B_1 \cup B_2$~\cite[\S4.4]{Moulin1994}.
+\end{definition}
+
+\begin{theorem}[Convex veto power is stable]
+  \label{thm:convex-effectivity}
+  \lean{GameTheoryLib.IsConvexEffectivity.effectivityCore_nonempty}
+  \leanok
+  \uses{def:effectivity}
+  Let the set of options be finite and nonempty, and let $E$ be convex. Let the empty coalition force nothing, let no coalition force $\emptyset$, and let a coalition that can force $B$ also force each larger set. Then there is a stable option for all preferences. Ties are allowed~\cite[Theorem~9]{Moulin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction on the number of options. For one option, the claim is clear. Otherwise, choose a worst option $w_i$ for each member $i$.
+
+  First, we claim that there is an option $x = w_i$ for some $i$ such that no coalition $T$ with $w_j \ne x$ for all $j \in T$ can force $\{x\}$. Otherwise, choose such a coalition $T_x$ for each $x$ in $W = \{w_i\}$. Two different sets $\{x\}$ and $\{y\}$ do not meet, and no coalition can force $\emptyset$. So by convexity, $T_x \cap T_y$ can force $\{x, y\}$. In this way, $\bigcap_{x \in W} T_x$ can force $W$. So this coalition has a member $j$. But then $j \in T_{w_j}$, which is a contradiction.
+
+  Now remove $x$. If $w_i = x$ for some $i \in T$, then $T$ can force $B$ in the new problem if it could force $B \setminus \{x\}$ before. Otherwise, it can force $B$ if it could force $B \cup \{x\}$ before. The new veto power satisfies all assumptions, so it has a stable option $a$. This $a$ is also stable for $E$: if a coalition $T$ can force the set $B$ of options that all its members like better than $a$, and some member of $T$ likes $x$ least, then $x \notin B$. So $T$ could also force $B$ in the new problem.
+\end{proof}
+
+\begin{theorem}[Weights and prices]
+  \label{thm:additive-effectivity}
+  \lean{GameTheoryLib.additiveEffectivity, GameTheoryLib.isConvexEffectivity_additiveEffectivity, GameTheoryLib.effectivityCore_additiveEffectivity_nonempty, GameTheoryLib.exists_minority_principle}
+  \leanok
+  \uses{def:effectivity}
+  \begin{enumerate}
+    \item Let member $i$ have the weight $\beta_i \ge 0$, and let option $a$ have the price $\alpha_a \ge 0$, with $\sum_i \beta_i \le 1$ and $\sum_a \alpha_a \le 1$. Let $T$ force $B$ if $\sum_{i \in T} \beta_i + \sum_{a \in B} \alpha_a > 1$. Then there is a stable option for all preferences~\cite[\S4.4]{Moulin1994}.
+    \item Let $n$ members choose one of $p$ options. Then there is an option $a$ such that $|T|/n + k/p \le 1$ for all groups $T$, where $k$ is the number of options that all members of $T$ like better than $a$. This is the minority principle~\cite[\S4.1]{Moulin1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:convex-effectivity}
+  The weights of $T_1 \cup T_2$ and $T_1 \cap T_2$ have the same sum as those of $T_1$ and $T_2$, and the same holds for the prices. So if $T_1$ can force $B_1$ and $T_2$ can force $B_2$, then all four terms together are more than $2$, and one of the two pairs is more than $1$. For the second part, let all weights be $1/n$ and all prices be $1/p$.
+\end{proof}
+
+\begin{theorem}[Rules with strong equilibria]
+  \label{thm:strong-effectivity}
+  \lean{GameTheoryLib.Mechanism.effectivity, GameTheoryLib.Mechanism.IsStrongEquilibrium, GameTheoryLib.Mechanism.IsStrongEquilibrium.isNashEquilibrium, GameTheoryLib.Mechanism.IsStrongEquilibrium.outcome_mem_effectivityCore, GameTheoryLib.Mechanism.effectivity_iff_not_compl}
+  \leanok
+  \uses{def:effectivity, def:implementation}
+  Under the rules of a game, a nonempty coalition $T$ can force $B$ if its members have messages such that the outcome is in $B$ for all messages of the others. A \emph{strong equilibrium} is a profile of messages from which no nonempty coalition can change so that all its members gain.
+  \begin{enumerate}
+    \item The outcome of a strong equilibrium is stable.
+    \item Let the set of options be finite, and let there be a strong equilibrium for all preferences without ties. Let $T$ and its complement be nonempty. Then $T$ can force $B$ if and only if the complement of $T$ cannot force the complement of $B$.
+  \end{enumerate}
+  This is from~\cite[Theorem~10~(a)]{Moulin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If $T$ can force the options that all its members like better, then it does so and gains. For the second part, two disjoint coalitions cannot force disjoint sets. Conversely, let the members of $T$ like all options in $B$ better than the others, and let the other players like them less. Take a strong equilibrium. If its outcome is in $B$, then the other players cannot leave $B$. So the messages of $T$ force $B$. If its outcome is not in $B$, then in the same way, the messages of the others force the complement of $B$.
+\end{proof}
+
+\begin{proposition}[Ten users choose a power level]
+  \label{prop:power-levels}
+  \lean{GameTheoryLib.Examples.PowerLevels.value, GameTheoryLib.Examples.PowerLevels.majority, GameTheoryLib.Examples.PowerLevels.minority_principle_iff}
+  \leanok
+  \uses{thm:additive-effectivity}
+  Ten users choose one of the power levels $0, \ldots, 7$. Six users like low levels better, and four users like high levels better. Then six users like level $0$ better than all other levels. But level $3$ is the only one that satisfies the minority principle~\cite[\S4.1]{Moulin1994}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The six users like $a$ levels better than level $a$, so $6/10 + a/8 \le 1$ and $a \le 3$. The four users like $7 - a$ levels better, so $4/10 + (7 - a)/8 \le 1$ and $a \ge 3$. By Theorem~\ref{thm:additive-effectivity}, some level satisfies the principle.
 \end{proof}

@@ -883,3 +883,30 @@ example [∀ i, Nonempty (A i)] (x y : equilibriumManifold A) : Joined x y :=
   PathConnectedSpace.joined x y
 
 end EquilibriumManifold
+
+section VetoPower
+
+variable {N A : Type*} [Fintype N] [Fintype A] [Nonempty A]
+
+-- If more than half of the members like `b` better than the option `a` of the minority principle,
+-- then fewer than half of the options are unanimously better for them.
+example (u : N → A → ℕ) : ∃ a, ∀ T : Finset N, Fintype.card N < 2 * T.card →
+    2 * ({b | ∀ i ∈ T, u i a < u i b} : Finset A).card < Fintype.card A := by
+  obtain ⟨a, ha⟩ := exists_minority_principle u
+  refine ⟨a, fun T hT => ?_⟩
+  have h := ha T
+  have hp : 0 < Fintype.card A := Fintype.card_pos
+  by_contra! hle
+  have h1 := Nat.mul_lt_mul_of_pos_right hT hp
+  have h2 := Nat.mul_le_mul_left (Fintype.card N) hle
+  linarith
+
+-- If one member decides alone, then the best options of this member are stable.
+example (M : Mechanism N A) {u : N → A → ℕ} {x : ∀ i, M.message i}
+    (h : M.IsStrongEquilibrium u x) {i : N} (hi : ∀ B : Set A, B.Nonempty → M.effectivity {i} B)
+    (b : A) : u i b ≤ u i (M.outcome x) := by
+  by_contra! hlt
+  exact h.outcome_mem_effectivityCore {i} (hi _ ⟨b, fun j hj => by
+    rwa [Set.mem_singleton_iff.1 hj]⟩)
+
+end VetoPower

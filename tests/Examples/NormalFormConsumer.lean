@@ -418,6 +418,17 @@ example : ∃ S, electionWinners S = {Candidate.x} ∧ ∀ i, IsHigh (value i) (
 
 end HonestBallots
 
+section PowerLevels
+
+open PowerLevels
+
+-- The level that wins the direct votes does not respect the four other users.
+example : ¬ ∀ T : Finset (Fin 10), 8 * T.card +
+    10 * ({b | ∀ i ∈ T, value i 0 < value i b} : Finset (Fin 8)).card ≤ 10 * 8 :=
+  fun h => absurd ((minority_principle_iff 0).1 h) (by decide)
+
+end PowerLevels
+
 section InfiniteLine
 
 -- Neighbours who prefer to agree have an exact potential, although it is not the sum over all pairs.

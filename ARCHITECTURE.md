@@ -171,6 +171,7 @@ GameTheoryLib/
 │   ├── ConcaveVI.lean                    Hilbert-space concave games & variational inequalities
 │   ├── Undominated.lean                  perfect equilibria of two-player games
 │   ├── VariationalStability.lean         stable sets, Nash equilibria & concave potentials
+│   ├── VetoPower.lean                    options that no group can veto (Phase 2Y)
 │   ├── WeaklyAcyclic.lean                weakly acyclic games & random improvements
 │   ├── Potential.lean                  (umbrella)
 │   ├── Potential/                        potential and congestion games (Phases 2A, 2E–2H, 8C)
@@ -606,6 +607,7 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/Dominance ──► NormalForm/EliminationOrder
   NormalForm/Basic ──► NormalForm/Implementation
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked ──► NormalForm/PhantomVoters
+  NormalForm/Implementation ──► NormalForm/VetoPower
   NormalForm/ApprovalVoting ──► NormalForm/ApprovalLevels
   NormalForm/{ApprovalLevels, SinglePeaked} ──► NormalForm/ApprovalElection
   NormalForm/Constrained ──► NormalForm/Partnership ──► NormalForm/PartnershipShares
@@ -667,7 +669,8 @@ Active module flow:
   ExtensiveForm/{AgentForm, BackwardInduction} ──► ExtensiveForm/SequentialSubgame
   NormalForm/ZeroSum/SaddlePoint + ExtensiveForm/BackwardInduction ──► ExtensiveForm/ZeroSum/SaddlePoint
   Dynamic/FeedbackNash + ExtensiveForm/Simultaneous ──► ExtensiveForm/FeedbackNash
-  NormalForm/Implementation ──► ExtensiveForm/Implementation ──► ExtensiveForm/VetoVoting ──► ExtensiveForm/VetoCore
+  NormalForm/Implementation ──► ExtensiveForm/Implementation ──► ExtensiveForm/VetoVoting
+  NormalForm/VetoPower + ExtensiveForm/VetoVoting ──► ExtensiveForm/VetoCore
   MathlibExtras/DiscountedStream + MathlibExtras/TrajectoryMeasure ──► MathlibExtras/DiscountedTrajectory
   MathlibExtras/DiscountedStream + NormalForm/Basic ──► Repeated/Discounted/Defs ──► OneShot ──► NashReversion
   Repeated/Discounted/OneShot ──► Automaton ──► SelfGeneration ──► PenalCodes

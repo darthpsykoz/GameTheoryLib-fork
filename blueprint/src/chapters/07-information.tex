@@ -16,6 +16,9 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Strategic communication (Phase~5E).}
         \leanmod{GameTheoryLib.Information.Communication} finds the value of Bayesian
         persuasion and compares it with finite cheap talk.
+  \item \textbf{Signals that have a cost (Phase~5U).}
+        \leanmod{GameTheoryLib.Information.Communication.Signalling} and
+        \leanmod{GameTheoryLib.Information.Communication.MarketSignalling} treat signals that show the type of the sender.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
@@ -1457,4 +1460,91 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   \leanok
   \uses{lem:reserve-pay, prop:uniform-auction}
   Here $F(t) = t^{n - 1}$, so $p_\rho(v) = ((n - 1) v^n + \rho^n) / n$. Integrate over $v \in [\rho, 1]$. For the maximum, put $t = 2 \rho$ and use $(n + 1) t^n < 1 + n t^{n + 1}$ for $t \ge 0$ with $t \ne 1$. This follows by induction on $n$.
+\end{proof}
+
+\section{Signals that have a cost}
+
+\begin{definition}[Signalling games]
+  \label{def:signalling}
+  \lean{GameTheoryLib.SignallingGame, GameTheoryLib.SignallingGame.IsNashEquilibrium, GameTheoryLib.SignallingGame.IsSenderRational, GameTheoryLib.SignallingGame.IsBestReply, GameTheoryLib.SignallingGame.IsSequentialEquilibrium, GameTheoryLib.SignallingGame.typePayoff}
+  \leanok
+  \uses{lem:bayes-plausibility, def:experiment-garbling}
+  A sender has a type $t$ with the prior $\mu$ and sends a signal $s$. The receiver sees $s$ and answers with $a$. The payoffs are $u(t, s, a)$ and $v(t, s, a)$. Both use random rules $\sigma$ and $\rho$, where each random choice has finitely many outcomes. The rules are a \emph{Nash equilibrium} if no player gains on average with another rule.
+  Together with beliefs $\beta(s)$ about the type, they are a \emph{sequential equilibrium} if each type only sends signals that are best for it, each answer to each signal $s$ is a best reply for $\beta(s)$, and the beliefs after used signals follow from Bayes' rule~\cite[Proposition~3]{KrepsSobel1994}.
+\end{definition}
+
+\begin{theorem}[Nash equilibria of signalling games]
+  \label{thm:signalling-nash}
+  \lean{GameTheoryLib.SignallingGame.isNashEquilibrium_iff, GameTheoryLib.SignallingGame.IsSequentialEquilibrium.isNashEquilibrium, GameTheoryLib.SignallingGame.IsSenderRational.typePayoff_eq, GameTheoryLib.SignallingGame.IsSenderRational.le_typePayoff, GameTheoryLib.SignallingGame.mem_support_iConvexComb}
+  \leanok
+  \uses{def:signalling}
+  Let each type have a positive probability, and let $\beta$ follow from Bayes' rule. The rules are a Nash equilibrium if and only if each type only sends best signals and each answer to a \emph{used} signal $s$ is a best reply for $\beta(s)$~\cite[Proposition~1]{KrepsSobel1994}. So each sequential equilibrium is a Nash equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:bayes-plausibility}
+  A random rule maximizes an average if and only if it is optimal in each case with a positive probability. For the sender, the cases are the types. For the receiver, they are the used signals, and the average over the types is the average over the signals and then over $\beta(s)$.
+\end{proof}
+
+\begin{theorem}[Higher types send higher signals]
+  \label{thm:signalling-monotone}
+  \lean{GameTheoryLib.SignallingGame.replies, GameTheoryLib.SignallingGame.HasSingleCrossing, GameTheoryLib.SignallingGame.IsNashEquilibrium.le_of_lt}
+  \leanok
+  \uses{def:signalling}
+  Let the types and signals be ordered. Assume \emph{single crossing}: if a type $t$ likes $s$ with the answer $\alpha$ at least as much as $s' < s$ with the answer $\alpha'$, then each type $t' > t$ likes it strictly more. Here $\alpha$ and $\alpha'$ are best replies for some beliefs. In a Nash equilibrium in which each type has a positive probability, if $t < t'$ send $s$ and $s'$, then $s \le s'$~\cite[Proposition~2]{KrepsSobel1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:signalling-nash, lem:bayes-plausibility}
+  If $s' < s$, then type $t$ likes $s$ at least as much as $s'$. So type $t'$ likes $s$ strictly more and does not send $s'$.
+\end{proof}
+
+\begin{definition}[The intuitive criterion]
+  \label{def:intuitive-criterion}
+  \lean{GameTheoryLib.SignallingGame.losers, GameTheoryLib.SignallingGame.FailsIntuitiveCriterion}
+  \leanok
+  \uses{def:signalling, thm:signalling-monotone}
+  Let $B(s)$ be the types that get less than in the equilibrium when they send $s$, for each answer that is a best reply for some belief. An equilibrium \emph{fails the intuitive criterion} if there are a signal $s$ and a type $t \notin B(s)$ that gets more than in the equilibrium with $s$, for each answer that is a best reply for some belief without the types in $B(s)$~\cite[p.~857]{KrepsSobel1994}.
+\end{definition}
+
+\begin{definition}[A market with two qualities]
+  \label{def:signalling-market}
+  \lean{GameTheoryLib.SignallingGame.market, GameTheoryLib.SignallingGame.isBestReply_market_iff, GameTheoryLib.SignallingGame.IsRegularMarket, GameTheoryLib.SignallingGame.exists_cost_eq, GameTheoryLib.SignallingGame.separatingRule, GameTheoryLib.SignallingGame.separatingBelief, GameTheoryLib.SignallingGame.separatingPrice}
+  \leanok
+  \uses{def:signalling}
+  A good has the quality $\theta_L < \theta_H$. The seller sends a signal $s \ge 0$ and gets the price $a$ minus the cost $c_L(s)$ or $c_H(s)$. The buyer has the payoff $-(a - \theta)^2$, so the only best reply is the expected quality. The costs are continuous and strictly increasing, $c_L(s) \to \infty$, and $c_L - c_H$ is strictly increasing. Let $s_1$ be the signal with $c_L(s_1) = c_L(0) + \theta_H - \theta_L$. It exists by the intermediate value theorem.
+  In the \emph{separating} rules, the low quality sends $0$, the high quality sends $s_1$, and the price is $\theta_H$ for $s \ge s_1$ and $\theta_L$ otherwise.
+\end{definition}
+
+\begin{theorem}[Only one outcome passes the intuitive criterion]
+  \label{thm:signalling-market}
+  \lean{GameTheoryLib.SignallingGame.IsRegularMarket.isSequentialEquilibrium, GameTheoryLib.SignallingGame.IsRegularMarket.not_failsIntuitiveCriterion, GameTheoryLib.SignallingGame.IsRegularMarket.eq_of_not_failsIntuitiveCriterion, GameTheoryLib.SignallingGame.IsRegularMarket.isSequentialEquilibrium_pooling}
+  \leanok
+  \uses{def:signalling-market, def:intuitive-criterion}
+  The separating rules are a sequential equilibrium and pass the intuitive criterion. Let both qualities have a positive probability. In each sequential equilibrium that passes the intuitive criterion, the low quality sends $0$ and gets $\theta_L$, and the high quality sends $s_1$ and gets $\theta_H$. There is also a sequential equilibrium in which both qualities send $0$ and get the expected quality. For a sender who also proposes the price,
+  see~\cite[Propositions~5 and~6]{KrepsSobel1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:signalling-nash}
+  Let $U_L$ and $U_H$ be the payoffs in an equilibrium that passes the criterion. If $\theta_H - c_L(s) < U_L$, then the low quality is in $B(s)$, so $U_H \ge \theta_H - c_H(s)$. By continuity, this also holds for $\theta_H - c_L(s) \le U_L$. Assume that both qualities send $s$, with the price $a < \theta_H$. Take $s' > s$ with $c_L(s') = c_L(s) + \theta_H - a$. Then $a - c_H(s) = U_H \ge \theta_H - c_H(s')$, so $c_H(s') - c_H(s) \ge c_L(s') - c_L(s)$, a contradiction.
+
+  So the signals are different, and the prices are $\theta_L$ and $\theta_H$. The low quality gets at least $\theta_L - c_L(0)$ with the signal $0$, so it sends $0$. The high quality can use $s_1$ and does not send more. It does not send less, because the low quality would imitate it.
+\end{proof}
+
+\begin{proposition}[A warranty for a used car]
+  \label{prop:warranty}
+  \lean{GameTheoryLib.Examples.Warranty.quality, GameTheoryLib.Examples.Warranty.cost, GameTheoryLib.Examples.Warranty.isRegularMarket, GameTheoryLib.Examples.Warranty.typePayoff_separating, GameTheoryLib.Examples.Warranty.typePayoff_pooling, GameTheoryLib.Examples.Warranty.failsIntuitiveCriterion_pooling}
+  \leanok
+  \uses{def:signalling-market, def:intuitive-criterion}
+  Let the qualities be $1$ and $2$, and let the costs be $s$ and $s / 2$. Then $s_1 = 1$, and the payoffs are $1$ and $\frac32$. If both types send $0$, then both payoffs are $1 + x$, where $x$ is the share of the high quality. For $0 < x < 1$, this equilibrium fails the intuitive criterion. For $x > \frac12$, both types would like it better.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:signalling-market}
+  The payoffs follow from the definitions. The equilibrium without signals is not the separating one, so it fails the criterion by Theorem~\ref{thm:signalling-market}.
 \end{proof}

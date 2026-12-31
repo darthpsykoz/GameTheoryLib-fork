@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2T | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5U | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1860,6 +1860,23 @@ $1/2$ for every $n$. For $n = 2$, the revenue grows from $1/3$ to $5/12$.
 
 **Plan and reading.** [Implementation plan](plans/5T.md) · [Consumer tests](tests/InformationConsumer.lean) ·
 `[MSZ20]` §12.5.4, Example 12.34, and Exercises 12.14 and 12.15.
+
+### 5U Signals that have a cost
+
+A sender knows the own type and sends a signal. The cost of the signal depends on the type, so the signal can show the type.
+
+- [x] **Equilibria.** In a [signalling game](GameTheoryLib/Information/Communication/Signalling.lean), the rules are a Nash equilibrium if and only
+  if each type only sends best signals, and each answer to a used signal is a best reply for the belief from Bayes' rule
+  (`isNashEquilibrium_iff`). If higher types suffer less from higher signals, then higher types send higher signals
+  (`IsNashEquilibrium.le_of_lt`).
+- [x] **Only one outcome.** In a [market](GameTheoryLib/Information/Communication/MarketSignalling.lean) with two qualities, there are many sequential
+  equilibria. Only one outcome passes the intuitive criterion of Cho and Kreps (`IsRegularMarket.eq_of_not_failsIntuitiveCriterion`). The low
+  quality sends no signal, and the high quality sends the smallest signal that is not worth imitating.
+
+**Example.** A seller gives a [warranty](GameTheoryLib/Examples/Information/Warranty.lean) for a used car. The outcome does not depend on the share of
+good cars. If more than half of the cars are good, then both types would like it better if there were no warranties.
+
+**Plan and reading.** [Implementation plan](plans/5U.md) · [Consumer tests](tests/InformationConsumer.lean) · `[KrSo94]` §§2–5.
 
 ## 6 Extensive-form games
 

@@ -565,6 +565,18 @@ run_cmd do
 #print axioms GameTheoryLib.not_isCommonKnowledge_bet
 #print axioms GameTheoryLib.exists_forall_posteriorMean_eq
 
+-- Phase 5P · Belief spaces
+#print axioms GameTheoryLib.BeliefSpace.isCommonBelief_iff
+#print axioms GameTheoryLib.BeliefSpace.isLeast_minimal
+#print axioms GameTheoryLib.BeliefSpace.isLeast_minimalFor
+#print axioms GameTheoryLib.BeliefSpace.isConsistent_iff
+#print axioms GameTheoryLib.BeliefSpace.IsConsistent.isSubspace
+#print axioms GameTheoryLib.BeliefSpace.IsConsistent.eq_of_minimal
+#print axioms GameTheoryLib.BeliefSpace.isCommonBelief_consistentStates
+#print axioms GameTheoryLib.BeliefSpace.isCommonBelief_compl_consistentStates
+#print axioms GameTheoryLib.BeliefSpace.isConsistent_ofPrior
+#print axioms GameTheoryLib.BeliefSpace.believes_ofPrior
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff
@@ -1147,6 +1159,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.DoubleOrNothing.one_lt_growthFactor
 #print axioms GameTheoryLib.Examples.SuspiciousReading.isEquilibrium_iff_eq
 #print axioms GameTheoryLib.Examples.TwoAnnouncements.posteriorMean_second
+#print axioms GameTheoryLib.Examples.SharedMistake.isCommonBelief_consistentStates_dry
 
 -- Headline worked examples · Repeated
 #print axioms GameTheoryLib.Examples.CournotCollusion.collusion_iff

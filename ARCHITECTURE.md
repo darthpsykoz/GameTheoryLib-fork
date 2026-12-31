@@ -252,9 +252,11 @@ GameTheoryLib/
 │   │   ├── Correlated.lean                 signals and recommendations as correlated equilibria
 │   │   └── OneSided.lean                   two players, only one of whom knows the state
 │   ├── Knowledge.lean                  (umbrella)
-│   ├── Knowledge/                        what players know about each other (Phase 5O)
+│   ├── Knowledge/                        what players know about each other (Phases 5O, 5P)
 │   │   ├── CommonKnowledge.lean            knowledge from partitions & common knowledge
-│   │   └── Agreement.lean                  the agreement theorem & announcements
+│   │   ├── Agreement.lean                  the agreement theorem & announcements
+│   │   ├── BeliefSpace.lean                belief spaces, common belief & belief subspaces
+│   │   └── Consistency.lean                consistent distributions & common priors
 │   ├── Statistics.lean                 (umbrella)
 │   ├── Statistics/                       games from information theory & statistics (Phase 5N)
 │   │   ├── Redundancy.lean                 codes against nature, minimax redundancy & capacity
@@ -573,6 +575,8 @@ Active module flow:
   NormalForm/ZeroSum/Minimax + Information/Experiments/Defs ──► Information/Statistics/HypothesisTest
   MathlibExtras/KyFan + Information/Statistics/HypothesisTest ──► Information/Statistics/Inspection
   MathlibExtras/StdSimplex + Information/Knowledge/CommonKnowledge ──► Information/Knowledge/Agreement
+  MathlibExtras/StdSimplex + Information/Knowledge/CommonKnowledge ──► Information/Knowledge/BeliefSpace
+  Information/Knowledge/BeliefSpace ──► Information/Knowledge/Consistency
   MathlibExtras/FirstOrder + Information/Teams/Defs ──► Information/Teams/Radner
   MathlibExtras/StdSimplex ──► Information/Experiments/Defs ──► Information/Experiments/{Blackwell, Posterior}
   MathlibExtras/StdSimplex + Information/Experiments/Blackwell ──► Information/Experiments/BlackwellConverse

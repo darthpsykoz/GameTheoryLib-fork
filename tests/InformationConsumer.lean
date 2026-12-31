@@ -277,3 +277,32 @@ example {A S : Type} [Fintype S] [Finite A] (c : InspectionPayoffs) (P₀ : StdS
   exact ⟨φ, q, r, h, ((InspectionPayoffs.isEquilibrium_iff hW).mp h).1.1⟩
 
 end Statistics
+
+section BeliefSpaces
+
+open Convexity BeliefSpace
+
+variable {N Y : Type*} {M : BeliefSpace N Y} {ω : Y}
+
+-- What is common knowledge under a common prior is also common belief.
+example (P : StdSimplex ℝ Y) (F : N → Setoid Y) (hP : ∀ ω, P.weights ω ≠ 0) {A : Set Y}
+    (h : IsCommonKnowledge F A ω) : (ofPrior P F hP).IsCommonBelief A ω := by
+  intro l _
+  have hB : (ofPrior P F hP).believes = fun i B => knowledge (F i) B :=
+    funext₂ fun i B => believes_ofPrior P F hP i B
+  rw [hB]
+  exact h l
+
+-- With a common prior, all states are consistent.
+example (P : StdSimplex ℝ Y) (F : N → Setoid Y) (hP : ∀ ω, P.weights ω ≠ 0) :
+    (ofPrior P F hP).consistentStates = Set.univ :=
+  Set.eq_univ_of_forall fun ω => ⟨P, isConsistent_ofPrior P F hP, hP ω⟩
+
+-- If all states are linked, then the common prior is unique.
+example (h : ∀ ω, M.minimal ω = Set.univ) {p q : StdSimplex ℝ Y} (hp : M.IsConsistent p)
+    (hq : M.IsConsistent q) : p = q := by
+  refine hp.eq_of_minimal hq (Z := Set.univ) (fun Z' _ ⟨ω, hω⟩ hZ' => ?_) (fun _ _ => trivial)
+    fun _ _ => trivial
+  exact Set.univ_subset_iff.mp ((h ω).symm.trans_subset ((M.isLeast_minimal ω).2 ⟨hZ', hω⟩))
+
+end BeliefSpaces

@@ -71,9 +71,9 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{A fixed number of rounds (Phase~10F).}
         \leanmod{GameTheoryLib.Repeated.Finite} shows when cooperation is possible in a
         repeated game that ends after $T$ rounds.
-  \item \textbf{No known end (Phase~10G).}
+  \item \textbf{No known end (Phases~10G and~10H).}
         \leanmod{GameTheoryLib.Repeated.LongRun} studies average payoffs over many rounds, and
-        strategies that are good for all long games.
+        strategies that are good for all long games or for all patient players.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -3290,16 +3290,16 @@ Throughout this section, each player's stage payoffs are bounded.
 
 \begin{lemma}[Averages and discounted averages]
   \label{lem:abel-average}
-  \lean{GameTheoryLib.MathlibExtras.discountedAverage_le_of_average_le, GameTheoryLib.MathlibExtras.eventually_discountedAverage_le, GameTheoryLib.MathlibExtras.tendsto_discountedAverage}
+  \lean{GameTheoryLib.MathlibExtras.discountedAverage_le_of_sum_le, GameTheoryLib.MathlibExtras.discountedAverage_le_of_average_le, GameTheoryLib.MathlibExtras.eventually_discountedAverage_le, GameTheoryLib.MathlibExtras.tendsto_discountedAverage}
   \leanok
-  Let $|r_t| \le M$, and let the average of the first $n$ terms be at most $c$ for all $n \ge n_0$. Then
+  Let $|r_t| \le M$. If the sum of the first $n$ terms is at most $nc + K$ for all $n$, then $(1 - \delta) \sum_t \delta^t r_t \le c + (1 - \delta) K$. If the average of the first $n$ terms is at most $c$ for all $n \ge n_0$, then
   $(1 - \delta) \sum_t \delta^t r_t \le c + (1 - \delta) n_0 (M + |c|)$. So if the averages converge, then the discounted averages have the same limit for
   $\delta \to 1$~\cite[Theorem~13.33]{MaschlerSolanZamir2020}.
 \end{lemma}
 
 \begin{proof}
   \leanok
-  No partial sum of $r_t - c$ is larger than $n_0 (M + |c|)$. By summation by parts, the discounted sum of $r_t - c$ is not larger either.
+  No partial sum of $r_t - c$ is larger than $K$. By summation by parts, the discounted sum of $r_t - c$ is not larger either. In the second case, take $K = n_0 (M + |c|)$.
 \end{proof}
 
 \begin{theorem}[Uniform equilibria are robust]
@@ -3348,4 +3348,51 @@ Throughout this section, each player's stage payoffs are bounded.
   \uses{thm:long-run-folk}
   Player $1$ can take a prize of $1$ in each round, unless player $2$ guards it. Let player $1$ never take the prize. If it is taken in round $k$, then let player $2$ guard it after round $(k + 1)^2$. Every deviation gives only finitely many prizes, so its
   average payoff goes to $0$. But in $2k$ rounds, player $1$ can take $k$ prizes in the second half. The second claim follows from Theorem~\ref{thm:long-run-folk}.
+\end{proof}
+
+\begin{theorem}[One plan for all patient players]
+  \label{thm:exact-patient}
+  \lean{GameTheoryLib.StrategicGame.exists_forall_patient_isNashEquilibrium}
+  \leanok
+  \uses{def:long-run, def:repeated-game, def:pure-minmax, thm:pure-convexification, def:nash-eq}
+  Let there be finitely many players with bounded payoffs. Let $v$ be a feasible payoff vector with $v_i > m_i$ for all $i$. Then there is one $\sigma$ that is a Nash equilibrium of the discounted game for all discount factors close to one, and its
+  payoffs converge to $v$~\cite[Theorem~13.29]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-plan, lem:average-tracking, lem:abel-average}
+  By Lemma~\ref{lem:average-tracking}, there is a path with $\bigl| \sum_{t < n} u_i(a_t) - n v_i \bigr| \le D$ for all $n$. After a deviation of player $i$, the others hold $i$ to some $d_i < v_i$ forever. In the first $n$ rounds from a deviation on, the total gain is at most
+  $2M + 2D - (n - 1)(v_i - d_i)$. By Lemma~\ref{lem:abel-average}, the discounted gain is not positive if $(1 - \delta)(2M + 2D + v_i - d_i) \le v_i - d_i$. This bound is the same for all deviations.
+\end{proof}
+
+\begin{theorem}[One plan for all long games]
+  \label{thm:exact-long}
+  \lean{GameTheoryLib.FinitelyRepeated.isNashEquilibrium_play_last, GameTheoryLib.StrategicGame.eventually_isNashEquilibrium_play, GameTheoryLib.StrategicGame.exists_forall_long_isNashEquilibrium_iff}
+  \leanok
+  \uses{def:long-run, def:finitely-repeated, def:nash-eq}
+  In every Nash equilibrium of the game with $T \ge 1$ rounds, the last round is a Nash equilibrium of $S$. So if one $\sigma$ is a Nash equilibrium for every large number of rounds, then from some round on every round is a Nash equilibrium of
+  $S$~\cite[Exercise~13.51]{MaschlerSolanZamir2020}. For finitely many players and action profiles, the limits of the average payoffs of such $\sigma$ are exactly the points in the convex hull of the Nash equilibrium payoffs of $S$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:average-tracking}
+  A deviation in the last round has no consequences. For the second part, round $t$ is the last round of the game with $t + 1$ rounds. Without the first rounds, the average payoffs have the same limit, and they are in the convex hull, which is closed. For the converse, follow a path of
+  Nash equilibria from Lemma~\ref{lem:average-tracking}, whatever happens.
+\end{proof}
+
+\begin{proposition}[One plan for the prisoners' dilemma]
+  \label{prop:one-plan}
+  \lean{GameTheoryLib.Examples.OnePlan.patient_cooperation, GameTheoryLib.Examples.OnePlan.long_defection, GameTheoryLib.Examples.OnePlan.long_payoff_iff}
+  \leanok
+  \uses{def:long-run, def:finitely-repeated, def:repeated-game, def:nash-eq}
+  In the prisoners' dilemma, one $\sigma$ is a Nash equilibrium for all discount factors close to one, and its payoffs converge to those of full cooperation. If one $\sigma$ is a Nash equilibrium for every large number of rounds, then both players defect from some round on. The payoffs
+  of such $\sigma$ are those of mutual defection.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:exact-patient, thm:exact-long}
+  Mutual defection is the only equilibrium of the stage game, and cooperation gives more than the minmax value.
 \end{proof}

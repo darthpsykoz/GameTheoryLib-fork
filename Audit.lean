@@ -1366,6 +1366,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.LatePunishment.isLongRunEquilibrium_late
 #print axioms GameTheoryLib.Examples.LatePunishment.not_isUniformEquilibrium_late
 
+-- Phase 10H · One plan for all patient players or for all long games
+#print axioms GameTheoryLib.StrategicGame.exists_forall_patient_isNashEquilibrium
+#print axioms GameTheoryLib.FinitelyRepeated.isNashEquilibrium_play_last
+#print axioms GameTheoryLib.StrategicGame.eventually_isNashEquilibrium_play
+#print axioms GameTheoryLib.StrategicGame.exists_forall_long_isNashEquilibrium_iff
+#print axioms GameTheoryLib.Examples.OnePlan.patient_cooperation
+#print axioms GameTheoryLib.Examples.OnePlan.long_payoff_iff
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

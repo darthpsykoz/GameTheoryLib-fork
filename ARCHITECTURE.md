@@ -323,8 +323,9 @@ GameTheoryLib/
 │   │   ├── Uninformed.lean                 steering strategies of the uninformed player
 │   │   └── Value.lean                      finite and uniform values (Aumann–Maschler)
 │   ├── LongRun.lean                    (umbrella)
-│   ├── LongRun/                          average payoffs without a known end (Phase 10G)
+│   ├── LongRun/                          average payoffs without a known end (Phases 10G & 10H)
 │   │   ├── Defs.lean                       long-run & uniform equilibria, link to long & discounted games
+│   │   ├── ExactEquilibrium.lean           one plan for all patient players or for all long games
 │   │   └── FolkTheorem.lean                folk theorem & all equilibrium payoffs
 │   ├── PublicMonitoring.lean           (umbrella)
 │   ├── PublicMonitoring/                 repeated games with public signals
@@ -614,7 +615,7 @@ Active module flow:
   MathlibExtras/AverageTracking + Repeated/Finite/Defs ──► Repeated/Finite/FolkTheorem
   MathlibExtras/DiscountedStream ──► MathlibExtras/AbelAverage
   MathlibExtras/AbelAverage + Repeated/Finite/Defs ──► Repeated/LongRun/Defs
-  Repeated/{LongRun/Defs, Finite/FolkTheorem, Discounted/MixedBlock} ──► Repeated/LongRun/FolkTheorem
+  Repeated/{LongRun/Defs, Finite/FolkTheorem, Discounted/MixedBlock} ──► Repeated/LongRun/{ExactEquilibrium, FolkTheorem}
   MathlibExtras/{DiscountedExpectation, DiscountedTrajectory, ProductLaw} + NormalForm/MixedStrategy
       + Repeated/Discounted/OneShot ──► Behavioral ──► BehavioralGeneration
   NormalForm/ZeroSum/Minimax + Repeated/Discounted/PureMinmax ──► MixedMinmax

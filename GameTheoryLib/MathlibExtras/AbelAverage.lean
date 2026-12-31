@@ -45,34 +45,20 @@ private theorem tsum_le_of_partial_sums {K : ℝ} (h₀ : 0 ≤ δ) (h₁ : δ <
   have := mul_le_mul_of_nonneg_left (h n) (pow_nonneg h₀ n)
   linarith
 
-/-- If all averages over at least `n₀` steps are at most `c`, then the discounted average is at most
-`c`, up to an error that vanishes for large discount factors.
-
-Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed.), Theorem 13.33. -/
-theorem discountedAverage_le_of_average_le (h₀ : 0 ≤ δ) (h₁ : δ < 1) (hr : ∀ t, |r t| ≤ M)
-    {n₀ : ℕ} (h : ∀ n ≥ n₀, (∑ t ∈ Finset.range n, r t) / n ≤ c) :
-    discountedAverage δ r ≤ c + (1 - δ) * (n₀ * (M + |c|)) := by
-  have hM : 0 ≤ M := (abs_nonneg _).trans (hr 0)
+/-- If the sum of the first `n` numbers is at most `n * c + K` for every `n`, then the discounted
+average is at most `c`, up to an error that vanishes for large discount factors. -/
+theorem discountedAverage_le_of_sum_le {K : ℝ} (h₀ : 0 ≤ δ) (h₁ : δ < 1) (hr : ∀ t, |r t| ≤ M)
+    (h : ∀ n : ℕ, ∑ t ∈ Finset.range n, r t ≤ n * c + K) :
+    discountedAverage δ r ≤ c + (1 - δ) * K := by
   have hs : Summable fun t : ℕ => δ ^ t * r t :=
     .of_norm_bounded ((summable_geometric_of_lt_one h₀ h₁).mul_right M) fun t => by
       rw [norm_mul, Real.norm_of_nonneg (pow_nonneg h₀ t)]
       exact mul_le_mul_of_nonneg_left (hr t) (pow_nonneg h₀ t)
   have hc : Summable fun t : ℕ => δ ^ t * c := (summable_geometric_of_lt_one h₀ h₁).mul_right c
-  have hsum : ∑' t : ℕ, δ ^ t * (r t - c) ≤ n₀ * (M + |c|) := by
+  have hsum : ∑' t : ℕ, δ ^ t * (r t - c) ≤ K := by
     refine tsum_le_of_partial_sums h₀ h₁ (by simpa only [mul_sub] using hs.sub hc) fun n => ?_
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-    rcases lt_or_ge n n₀ with hn | hn
-    · have h₂ : ∑ t ∈ Finset.range n, r t ≤ n * M :=
-        (Finset.sum_le_card_nsmul _ _ M fun t _ => (abs_le.1 (hr t)).2).trans_eq (by simp)
-      calc ∑ t ∈ Finset.range n, r t - n * c ≤ n * (M + |c|) := by
-            have := mul_le_mul_of_nonneg_left (neg_abs_le c) (Nat.cast_nonneg (α := ℝ) n)
-            linarith
-        _ ≤ n₀ * (M + |c|) := by gcongr
-    · refine le_trans ?_ (show (0 : ℝ) ≤ n₀ * (M + |c|) by positivity)
-      rcases Nat.eq_zero_or_pos n with rfl | hn₀
-      · simp
-      · have := (div_le_iff₀ (Nat.cast_pos.2 hn₀)).1 (h n hn)
-        linarith
+    linarith [h n]
   have hsplit : ∑' t : ℕ, δ ^ t * (r t - c) = ∑' t : ℕ, δ ^ t * r t - ∑' t : ℕ, δ ^ t * c := by
     rw [← hs.tsum_sub hc]
     simp only [mul_sub]
@@ -81,6 +67,27 @@ theorem discountedAverage_le_of_average_le (h₀ : 0 ≤ δ) (h₁ : δ < 1) (hr
   rw [discountedAverage] at h₄ ⊢
   rw [hsplit, mul_sub, h₄] at h₃
   linarith
+
+/-- If all averages over at least `n₀` steps are at most `c`, then the discounted average is at most
+`c`, up to an error that vanishes for large discount factors.
+
+Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed.), Theorem 13.33. -/
+theorem discountedAverage_le_of_average_le (h₀ : 0 ≤ δ) (h₁ : δ < 1) (hr : ∀ t, |r t| ≤ M)
+    {n₀ : ℕ} (h : ∀ n ≥ n₀, (∑ t ∈ Finset.range n, r t) / n ≤ c) :
+    discountedAverage δ r ≤ c + (1 - δ) * (n₀ * (M + |c|)) := by
+  have hM : 0 ≤ M := (abs_nonneg _).trans (hr 0)
+  refine discountedAverage_le_of_sum_le h₀ h₁ hr fun n => ?_
+  rcases lt_or_ge n n₀ with hn | hn
+  · have h₂ : ∑ t ∈ Finset.range n, r t ≤ n * M :=
+      (Finset.sum_le_card_nsmul _ _ M fun t _ => (abs_le.1 (hr t)).2).trans_eq (by simp)
+    have h₃ : n * (M + |c|) ≤ n₀ * (M + |c|) := by gcongr
+    have := mul_le_mul_of_nonneg_left (neg_abs_le c) (Nat.cast_nonneg (α := ℝ) n)
+    linarith
+  · have h₂ : (0 : ℝ) ≤ n₀ * (M + |c|) := by positivity
+    rcases Nat.eq_zero_or_pos n with rfl | hn₀
+    · simpa using h₂
+    · have := (div_le_iff₀ (Nat.cast_pos.2 hn₀)).1 (h n hn)
+      linarith
 
 /-- For discount factors close to one, the bounds on long averages carry over to all sequences that
 satisfy them, with the same error. -/

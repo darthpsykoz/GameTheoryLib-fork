@@ -248,6 +248,20 @@ example (hb : ∀ i, S.BoundedPayoff i) {σ : S.ForeverProfile} {v : N → ℝ}
   ⟨(h.eventually_le (by norm_num)).mono fun _ h => h i,
     (h.eventually_payoffAt_le hb (by norm_num)).mono fun _ h => h i⟩
 
+-- The same plan is an equilibrium for all discount factors above some number.
+example (hb : ∀ i, S.BoundedPayoff i) {v : N → ℝ} (hv : v ∈ S.feasiblePayoffs)
+    (hm : ∀ i, S.pureMinmax i < v i) : ∃ σ : S.ForeverProfile, ∃ δ₀ < (1 : ℝ),
+      ∀ δ, δ₀ < δ → ∀ (h₀ : 0 ≤ δ) (h₁ : δ < 1), (S.repeated δ h₀ h₁).IsNashEquilibrium σ := by
+  obtain ⟨σ, hσ, -⟩ := exists_forall_patient_isNashEquilibrium hb hv hm
+  obtain ⟨δ₀, h, hδ⟩ := (mem_nhdsLT_iff_exists_Ioo_subset).1 hσ
+  exact ⟨σ, δ₀, h, fun δ h' h₀ h₁ => hδ ⟨h', h₁⟩ h₀ h₁⟩
+
+-- If the stage game has no equilibrium, then no plan is an equilibrium of all long games.
+example (hS : ∀ a, ¬ S.IsNashEquilibrium a) (σ : S.ForeverProfile) :
+    ¬ ∀ᶠ T in atTop, (S.finitelyRepeated T).IsNashEquilibrium σ := fun h =>
+  let ⟨_, h'⟩ := (eventually_isNashEquilibrium_play h).exists
+  hS _ h'
+
 end LongRun
 
 section Gradient

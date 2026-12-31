@@ -37,17 +37,19 @@ open StrategicGame
 
 variable {N : Type*} {S : StrategicGame N ℝ}
 
-/-- For each feasible payoff vector, there is a path of play whose total payoffs follow it. -/
-theorem exists_path [Fintype N] {v : N → ℝ} (hv : v ∈ S.feasiblePayoffs) :
-    ∃ y : ℕ → S.Profile, ∀ i (M : ℝ), (∀ a, |S.payoff a i| ≤ M) → ∀ n : ℕ,
+/-- For each mixture of the payoff vectors of profiles in `A`, there is a path in `A` whose total
+payoffs follow it. -/
+theorem exists_path_of_mem_convexHull [Fintype N] {A : Set S.Profile} {v : N → ℝ}
+    (hv : v ∈ convexHull ℝ (S.payoff '' A)) :
+    ∃ y : ℕ → S.Profile, (∀ t, y t ∈ A) ∧ ∀ i (M : ℝ), (∀ a, |S.payoff a i| ≤ M) → ∀ n : ℕ,
       |∑ t ∈ Finset.range n, S.payoff (y t) i - n * v i| ≤ ((Fintype.card N : ℝ) + 1) ^ 2 * M := by
   obtain ⟨ι, _, z, w, hz, hind, hw, hw₁, rfl⟩ := eq_pos_convex_span_of_mem_convexHull hv
   have hcard : Fintype.card ι ≤ Fintype.card N + 1 := by
     conv_rhs => rw [← Module.finrank_fintype_fun_eq_card ℝ]
     exact hind.card_le_finrank_succ.trans (Nat.succ_le_succ (Submodule.finrank_le _))
-  choose a ha using fun j => show ∃ b, S.payoff b = z j from hz ⟨j, rfl⟩
+  choose a haA ha using fun j => show ∃ b ∈ A, S.payoff b = z j from hz ⟨j, rfl⟩
   obtain ⟨k, hk⟩ := MathlibExtras.exists_tracking_sequence w (fun j => (hw j).le) hw₁
-  refine ⟨fun t => a (k t), fun i M hM n => ?_⟩
+  refine ⟨fun t => a (k t), fun t => haA _, fun i M hM n => ?_⟩
   have h := hk (fun j => S.payoff (a j) i) M (fun j => hM (a j)) n
   have hM₀ : 0 ≤ M := (abs_nonneg _).trans (hM (a (k 0)))
   have hval : (∑ j, w j • z j) i = ∑ j, w j * S.payoff (a j) i := by
@@ -56,6 +58,13 @@ theorem exists_path [Fintype N] {v : N → ℝ} (hv : v ∈ S.feasiblePayoffs) :
   refine h.trans (mul_le_mul_of_nonneg_right ?_ hM₀)
   have : (Fintype.card ι : ℝ) ≤ Fintype.card N + 1 := by exact_mod_cast hcard
   gcongr
+
+/-- For each feasible payoff vector, there is a path of play whose total payoffs follow it. -/
+theorem exists_path [Fintype N] {v : N → ℝ} (hv : v ∈ S.feasiblePayoffs) :
+    ∃ y : ℕ → S.Profile, ∀ i (M : ℝ), (∀ a, |S.payoff a i| ≤ M) → ∀ n : ℕ,
+      |∑ t ∈ Finset.range n, S.payoff (y t) i - n * v i| ≤ ((Fintype.card N : ℝ) + 1) ^ 2 * M :=
+  let ⟨y, _, hy⟩ := exists_path_of_mem_convexHull (A := Set.univ) (by rwa [Set.image_univ])
+  ⟨y, hy⟩
 
 /-- All players in turn, again and again. -/
 private noncomputable def turn [Fintype N] [Nonempty N] (s : ℕ) : N :=

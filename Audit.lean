@@ -953,6 +953,10 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoProviders.computes_differ
 #print axioms GameTheoryLib.Examples.TwoProviders.isPrivate_differ
 
+-- Phase 5AU · Agreement needs t + 1 rounds
+#print axioms GameTheoryLib.RoundProtocol.ReachesAgreement.lt_rounds
+#print axioms GameTheoryLib.isLeast_rounds
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

@@ -466,6 +466,15 @@ example {v : Fin 3 → F} (hv : Function.Injective v) (hv0 : ∀ i, v i ≠ 0) (
 
 end PrivateComputation
 
+section RoundBound
+
+-- Four sensors cannot agree after one round if one of them can lie.
+example (P : RoundProtocol (Fin 4) Bool) (hP : P.rounds = 1) : ¬P.ReachesAgreement 1 := fun h => by
+  have := h.lt_rounds (by simp)
+  omega
+
+end RoundBound
+
 section PrivacyLimit
 
 open RandomProtocol

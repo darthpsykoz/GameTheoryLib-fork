@@ -418,3 +418,14 @@ example : ∃ G : FieldGame (ℝ × ℝ), ∃ p, G.IsEvolutionarilyStable p ∧
     NoCommonBarrier.not_hasUniformInvasionBarrier⟩
 
 end NoCommonBarrier
+
+section DriftAway
+
+-- Evolutionary stability does not imply that the share of a new gene always falls at the start.
+example : (matching DriftAway.model.fitness).ResistsMutants DriftAway.half ∧
+    ¬ ∀ᶠ x in nhds DriftAway.start,
+      GeneModel.alleleShare (DriftAway.model.next x) 2 ≤ GeneModel.alleleShare x 2 :=
+  ⟨DriftAway.resistsMutants_half, fun h => DriftAway.frequently_alleleShare_lt
+    (h.mono fun _ h => h.not_gt)⟩
+
+end DriftAway

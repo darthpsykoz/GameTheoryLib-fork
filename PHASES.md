@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AR | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AD | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10K | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -4593,6 +4593,20 @@ its share. Is there one bound for all of them? The source says yes, but this is 
   (`FieldGame.IsEvolutionarilyStable.hasUniformInvasionBarrier_Icc`).
 
 **Plan & Read.** [Implementation plan](plans/9.md#9ad-one-bound-for-all-mutants) and [errata](plans/HGT-errata.md#one-bound-for-all-mutants). `[HaSe94]` §4.
+
+### 9AE Strategies that depend on genes
+
+Each agent has two chromosomes with two genes on each of them, and these genes determine its mixed strategy. A child gets one chromosome from each parent, and the two chromosomes of a parent can exchange genes. A *mutant* is a new
+variant of the first gene. A state is stable if the mean strategy stays close to its old value and converges to it when a few mutants appear.
+
+- [x] **[Model](GameTheoryLib/Population/Genes.lean).** The share of a variant of the first gene grows with the mean fitness of the agents who have it (`GeneModel.alleleShare_next`).
+- [x] **[Stable states are equilibria](GameTheoryLib/Population/Genes.lean).** If all mutants use the strategy $s$ and the state is stable, then $s$ earns at most the mean payoff (`GeneModel.IsStableAt.groupPayoff_le`).
+- [x] **[Evolutionary stability](GameTheoryLib/Population/Genes.lean).** Let all agents without mutants use $p$. Then $p$ is evolutionarily stable if and only if the state is stable for all mutants for which only the number
+  of mutant genes matters (`GeneModel.resistsMutants_iff_forall_isStableAt`).
+- [x] **[A share that grows](GameTheoryLib/Examples/Population/DriftAway.lean).** If the strategy of a mutant also depends on the other gene, then the share of the mutants can grow, although $p$ is evolutionarily stable
+  (`DriftAway.frequently_alleleShare_lt`). The source says that this is impossible.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9ae-strategies-that-depend-on-genes) and [errata](plans/HGT-errata.md#a-share-of-mutants-that-grows). `[HaSe94]` §5.3.
 
 ---
 

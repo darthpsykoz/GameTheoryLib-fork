@@ -601,3 +601,15 @@ example {d : ℝ → ℝ} (hd : Continuous d) {p : ℝ}
     fun _ _ => (continuous_const.mul hd).continuousWithinAt
 
 end CommonBarrier
+
+section Genes
+
+-- Let there be only one place for genes, with the variants `false` and `true`. At the start, all
+-- genes are `false`. Then the only gene matters, so every new gene leads back to `p`.
+example {w : Fin 2 → Fin 2 → ℝ} (hw : ∀ a b, 0 < w a b) {p : StdSimplex ℝ (Fin 2)}
+    (hp : (matching w).ResistsMutants p) (u v : StdSimplex ℝ (Fin 2)) :
+    (GeneModel.twoClass hw (c := 0) (by norm_num) true p u v).IsStableAt
+      (StdSimplex.single (false, ())) :=
+  (GeneModel.resistsMutants_iff_forall_isStableAt hw _ (by simp [GeneModel.alleleShare])).1 hp u v
+
+end Genes

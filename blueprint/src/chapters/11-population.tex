@@ -16,6 +16,7 @@ Agents with mixed strategies are in \leanmod{GameTheoryLib.Population.MixedTypes
 Competition with the whole population is in \leanmod{GameTheoryLib.Population.PlayingTheField}.
 One bound for all mutants is the topic of \leanmod{GameTheoryLib.Population.CommonBarrier}.
 Continuously stable strategies are in \leanmod{GameTheoryLib.Population.ContinuousStability}.
+In \leanmod{GameTheoryLib.Population.Genes}, genes determine the strategies.
 Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of the payoffs are in
 \leanmod{GameTheoryLib.Population.Essential} and \leanmod{GameTheoryLib.Population.RegularRefinements}, and conflicts with roles are in
 \leanmod{GameTheoryLib.Population.Roles}.
@@ -1785,4 +1786,78 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, small changes of 
   \leanok
   \uses{thm:continuous-stability}
   The slope is $g(r) = (2 a + b) r$. Use Theorem~\ref{thm:continuous-stability}. If $2 a + b = 0$, then a mutant $q$ gains $a (q - r)^2$, so the two sides of $r$ are equal.
+\end{proof}
+
+\section{Strategies that depend on genes}
+
+\begin{definition}[Two genes]
+  \label{def:gene-model}
+  \lean{GameTheoryLib.GeneModel, GameTheoryLib.GeneModel.mean, GameTheoryLib.GeneModel.payoff, GameTheoryLib.GeneModel.offspring, GameTheoryLib.GeneModel.next, GameTheoryLib.GeneModel.path, GameTheoryLib.GeneModel.alleleShare, GameTheoryLib.GeneModel.IsStableAt}
+  \leanok
+  \uses{def:population-game}
+  There are finitely many variants $i$ of a first gene, and finitely many variants $j$ of a second gene. A \emph{chromosome} is a pair $(i, j)$, and an agent has two chromosomes. An agent with $(i, j)$ and $(k, l)$ uses the mixed strategy $U_{ijkl} = U_{klij} = U_{ilkj}$. In the state $x$, the shares of the chromosomes are $x_{ij}$, and the \emph{mean strategy} is $q(x) = \sum_{ijkl} x_{ij} x_{kl} U_{ijkl}$. The fitness of an agent is $w_{ijkl} = E(U_{ijkl}, q(x))$, where all entries of the matrix $E$ are positive. For $0 \le \rho \le \frac12$, the next state is
+  \[
+    x'_{ij} = \frac{1}{E(q(x), q(x))} \Bigl(\rho \sum_{kl} w_{ilkj} x_{il} x_{kj} + (1 - \rho) \sum_{kl} w_{ijkl} x_{ij} x_{kl}\Bigr).
+  \]
+  A state $y$ is \emph{stable} if for each neighborhood $V$ of $q(y)$ and all starts close enough to $y$, the mean strategies stay in $V$ and converge to $q(y)$~\cite[pages~953--956]{HammersteinSelten1994}.
+\end{definition}
+
+\begin{lemma}[The share of a gene]
+  \label{lem:allele-share}
+  \lean{GameTheoryLib.GeneModel.sum_offspring, GameTheoryLib.GeneModel.alleleShare_next}
+  \leanok
+  \uses{def:gene-model}
+  Let $b_i(x) = \sum_j x_{ij}$. Then $b_i(x') E(q(x), q(x)) = \sum_j x_{ij} \sum_{kl} x_{kl} w_{ijkl}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  In the first sum of $x'_{ij}$, exchange $j$ and $l$ after adding over $j$.
+\end{proof}
+
+\begin{theorem}[Stable states are equilibria]
+  \label{thm:gene-equilibrium}
+  \lean{GameTheoryLib.GeneModel.IsStableAt.groupPayoff_le}
+  \leanok
+  \uses{def:gene-model}
+  Let all agents with the variant $n$ of the first gene use the strategy $s$. If the state $y$ is stable, then $E(s, q(y)) \le E(q(y), q(y))$~\cite[Result~14]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:allele-share}
+  Take a start close to $y$ with $b_n > 0$. By Lemma~\ref{lem:allele-share}, the growth factor of $b_n$ converges to $E(s, q(y)) / E(q(y), q(y))$. It is at most one, because $b_n \le 1$.
+\end{proof}
+
+\begin{theorem}[Evolutionary stability and genes]
+  \label{thm:gene-ess}
+  \lean{GameTheoryLib.GeneModel.twoClass, GameTheoryLib.GeneModel.resistsMutants_iff_forall_isStableAt}
+  \leanok
+  \uses{def:gene-model, def:evolutionary-stability}
+  Let $y$ be a state without the variant $n$ of the first gene. Agents without this variant use $p$, agents with one such gene use $u$, and agents with two such genes use $v$. Then $p$ resists all mutants if and only if $y$ is stable for all $u$ and $v$~\cite[Result~15]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:allele-share, thm:gene-equilibrium, thm:ess-matching}
+  Let $b$ be the share of $n$, $\alpha = (1 - b) p + b u$ and $\beta = (1 - b) u + b v$. The mean strategy is $q = (1 - b) \alpha + b \beta$. By Lemma~\ref{lem:allele-share}, $b$ falls if and only if $b (1 - b) (E(\alpha, q) - E(\beta, q)) > 0$. The difference is
+  \begin{align*}
+    &(1 - b)^3 [E(p, p) - E(u, p)] + (1 - b)^2 b \, [2 E(p, u) - 2 E(u, u) + E(u, p) - E(v, p)] \\
+    &\quad + (1 - b) b^2 [2 E(u, u) - 2 E(v, u) + E(p, v) - E(u, v)] + b^3 [E(u, v) - E(v, v)].
+  \end{align*}
+  If $p$ resists all mutants and $(u, v) \ne (p, p)$, then this is positive for all small $b > 0$. So $b$ falls, and its limit is zero. Conversely, Theorem~\ref{thm:gene-equilibrium} with $u = v = s$ shows that $p$ is an equilibrium. If $v \ne p$ is a best reply with $E(p, v) \le E(v, v)$, then for $u = p$ the difference is $b^3 (E(p, v) - E(v, v)) \le 0$. So $b$ does not fall, and $q = p + b^2 (v - p)$ does not converge to $p$.
+\end{proof}
+
+\begin{theorem}[A share of mutants that grows]
+  \label{thm:drift-away}
+  \lean{GameTheoryLib.Examples.DriftAway.model, GameTheoryLib.Examples.DriftAway.resistsMutants_half, GameTheoryLib.Examples.DriftAway.strategy_eq_half, GameTheoryLib.Examples.DriftAway.weights_start, GameTheoryLib.Examples.DriftAway.frequently_alleleShare_lt}
+  \leanok
+  \uses{def:gene-model, def:evolutionary-stability}
+  Let different actions earn $2$ and equal actions earn $1$, for two actions. Then $p = (\frac12, \frac12)$ resists all mutants. Let the first gene have three variants, and let the second gene have one. All agents without the third variant use $p$. An agent with the third and the first variant uses the second action, an agent with the third and the second variant uses the first action, and an agent with two genes of the third variant uses the second action. In every neighborhood of the state $(\frac12, \frac12, 0)$, there is a state in which the share of the third variant grows. This is a counterexample to~\cite[Result~16]{HammersteinSelten1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:allele-share, thm:ess-matching}
+  Take the shares $(1 - b) (\frac12 - \frac{3 b}{8})$, $(1 - b) (\frac12 + \frac{3 b}{8})$ and $b$ for a small $b > 0$. The mean probability of the second action is $\frac12 - \frac{b^2}{4} + \frac{3 b^3}{4} < \frac12$, so the second action is better. The agents with the third variant use it with the mean probability $\frac12 + \frac b8 + \frac{3 b^2}{8}$, which is more than the mean of the population.
 \end{proof}

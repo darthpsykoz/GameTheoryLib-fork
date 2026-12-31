@@ -1318,6 +1318,9 @@ run_cmd do
 #print axioms GameTheoryLib.FieldGame.IsContinuouslyStable.deriv_invasionSlope_nonpos
 #print axioms GameTheoryLib.FieldGame.exists_forall_abs_sub_le
 #print axioms GameTheoryLib.FieldGame.exists_track
+#print axioms GameTheoryLib.GeneModel.alleleShare_next
+#print axioms GameTheoryLib.GeneModel.IsStableAt.groupPayoff_le
+#print axioms GameTheoryLib.GeneModel.resistsMutants_iff_forall_isStableAt
 #print axioms GameTheoryLib.PopulationGame.IsStrictlyContractive.exists_forall_tendsto
 #print axioms GameTheoryLib.PopulationGame.IsLipschitz.isNashEquilibrium_of_forall_mem
 #print axioms GameTheoryLib.MathlibExtras.iConvexComb_add_entropy_le
@@ -2500,6 +2503,9 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_comparisonRule
 #print axioms GameTheoryLib.Examples.ChannelLearning.tendsto_few_compare
 #print axioms GameTheoryLib.Examples.CrowdedBar.not_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.DriftAway.resistsMutants_half
+#print axioms GameTheoryLib.Examples.DriftAway.strategy_eq_half
+#print axioms GameTheoryLib.Examples.DriftAway.frequently_alleleShare_lt
 #print axioms GameTheoryLib.Examples.HawkDove.isGloballyEvolutionarilyStable_balance
 #print axioms GameTheoryLib.Examples.HawkDove.tendsto_balance
 #print axioms GameTheoryLib.Examples.HawkDove.not_isEvolutionarilyStable_hawks

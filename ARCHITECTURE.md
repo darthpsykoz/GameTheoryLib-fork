@@ -699,6 +699,7 @@ GameTheoryLib/
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
 │   ├── FictitiousPlay.lean               fictitious play in continuous time (Phase 9Q)
 │   ├── Gain.lean                         the highest payoff & the possible gain (Phase 9Q)
+│   ├── Genes.lean                        strategies that depend on genes (Phase 9AE)
 │   ├── Logit.lean                        logit equilibria: Gibbs best replies, existence & uniqueness
 │   ├── LogitLearning.lean                the logit rule in potential & contractive games (Phase 9I)
 │   ├── LogitRule.lean                    the logit rule, rest points as almost equilibria (Phase 9I)
@@ -1140,7 +1141,7 @@ Active module flow:
   MathlibExtras/{Brouwer, GibbsLaw} + Population/{Logit, RevisionExistence} ──► Population/LogitRule
   Population/{BestResponseRate, ClassRevision, LogitRule} ──► Population/ClassLogit
   Population/{Contractive, LogitRule, LongRun, Potential} ──► Population/LogitLearning
-  Population/Stability ──► Population/Carrier
+  Population/Stability ──► Population/{Carrier, Genes}
   Population/{Carrier, Equilibrium} ──► Population/Essential
   NormalForm/{Proper, StrictlyPerfect} + Population/{Essential, NormalForm}
       ──► Population/RegularRefinements

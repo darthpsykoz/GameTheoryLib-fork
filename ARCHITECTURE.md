@@ -636,6 +636,7 @@ GameTheoryLib/
 │   ├── Influence.lean                    how often a group can decide a vote (Phase 8AD)
 │   ├── InfluenceBound.lean               not all influences are small (Hart, Phase 8AD)
 │   ├── InfluenceLogBound.lean            some influence is of the order log n / n (Phase 8AE)
+│   ├── Tribes.lean                       a rule for which all influences have this order (Phase 8AF)
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
@@ -1007,6 +1008,7 @@ Active module flow:
   Coalitional/{Domination, WeightedMajority} ──► Coalitional/StableSet
   Coalitional/VotingGame ──► Coalitional/Influence ──► Coalitional/InfluenceBound
   MathlibExtras/CubeVariance + Coalitional/InfluenceBound ──► Coalitional/InfluenceLogBound
+  Coalitional/Influence ──► Coalitional/Tribes
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley

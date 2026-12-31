@@ -14,4 +14,4 @@ Follow `[Lin94]`, §4.1 (pages 1373–1377).
 
 The theorem of Kahn, Kalai and Linial (some player has at least the influence $c\log n/n$) is in [8AE](8AE.md).
 
-Not covered: the influences in the examples "majority" and "tribes", and games in which the players vote one after the other (§4.3).
+Not covered: the influences in the example "majority", and games in which the players vote one after the other (§4.3).

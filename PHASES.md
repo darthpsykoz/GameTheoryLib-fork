@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AT | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AE | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AF | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3838,6 +3838,18 @@ Let $n$ players vote at random, and let $p$ be the probability of yes. Hart's bo
   So a small part of the players can have almost all influence (`Coalitional.exists_le_influence`).
 
 **Plan & Read.** [Implementation plan](plans/8AE.md). `[Lin94]` §4.1, `[FS07]`, `[Ross06]`.
+
+### 8AF Tribes
+
+The players belong to $m$ tribes with $b$ members each. The answer is yes if some tribe votes yes without exception. This rule shows that the order $\log n/n$ in 8AE cannot be better.
+
+- [x] **[Exact numbers](GameTheoryLib/Coalitional/Tribes.lean).** The probability of no is $`(1-2^{-b})^m`$ (`Coalitional.card_tribes`), and each player has the influence $`2\cdot 2^{-b}(1-2^{-b})^{m-1}`$
+  (`Coalitional.influence_tribes_singleton`). A group has the influence one if it contains a whole tribe and at least one member of each tribe (`Coalitional.influence_tribes_eq_one`).
+- [x] **[Players without a vote](GameTheoryLib/Coalitional/Tribes.lean).** They do not change the influences of the others (`Coalitional.influence_addDummies`).
+- [x] **[The best possible order](GameTheoryLib/Coalitional/Tribes.lean).** For each $n\ge 2$, there is a rule for $n$ players for which yes has a probability between $1/2$ and $3/4$, and each player has at most the influence
+  $`12\log n/n`$ (`Coalitional.exists_influence_le_log_div`).
+
+**Plan & Read.** [Implementation plan](plans/8AF.md). `[Lin94]` §4.1, Example 4.3.
 
 ---
 

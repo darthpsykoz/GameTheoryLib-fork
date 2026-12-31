@@ -11,4 +11,6 @@ Follow `[Lin94]`, §4.1, Theorems 4.1 and 4.2 and Corollary 4.1 (pages 1375–13
    $\log$ is the natural logarithm.
 6. **Corollary 4.1.** The source says that one can use the theorem again and again. We give an explicit bound for groups with at most $k$ players. The rule does not need to be monotone.
 
-Not covered: the example "tribes", which shows that the order $\log n/n$ is the best possible one, votes with more than two options for each player (Theorem 4.3), and games in which the players vote one after the other (§4.3).
+The example "tribes" in [8AF](8AF.md) shows that the order $\log n/n$ is the best possible one.
+
+Not covered: votes with more than two options for each player (Theorem 4.3), and games in which the players vote one after the other (§4.3).

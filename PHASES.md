@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1K | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2T | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2U | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5U | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -888,6 +888,22 @@ reports is chosen, then one of them gains by a false report. With the median, th
 relays chooses only the share $1 / n$ of the efficient effort. No other way to share gives efficient efforts.
 
 **Plan & Read.** [Implementation plan](plans/2T.md). `[DR94]` §§2.1, 3 and 5.1.
+
+### 2U Phantom voters
+
+- [x] **No cycles.** If all voters have a favorite option on a line and like the others less with the distance on each side, then the
+  [majority](GameTheoryLib/NormalForm/SinglePeaked.lean) has no cycles (`MajorityPrefers.trans`).
+- [x] **All rules without a reason to lie.** Voters report their favorite options, and a rule chooses an option. The rules in which no voter can
+  gain by a false report are given by [a number for each group](GameTheoryLib/NormalForm/PhantomVoters.lean) of voters
+  (`isStrategyproof_iff_exists_eq_sup`). In these rules, no group can gain together (`IsStrategyproof.exists_le_of_group`).
+- [x] **Moulin's theorem.** If such a rule treats all $n$ voters in the same way, then it is the median of all votes and $n + 1$ fixed votes, called
+  phantom voters (`isStrategyproof_and_isAnonymous_iff`). If each option can win, then $n - 1$ fixed votes are enough
+  (`isStrategyproof_and_isAnonymous_and_surjective_iff`).
+
+**Example.** If all $n - 1$ fixed votes are for the [present state](GameTheoryLib/Examples/NormalForm/StatusQuo.lean), then the group only leaves it
+when all members want to go in the same direction.
+
+**Plan & Read.** [Implementation plan](plans/2U.md). `[Mou94]` §§1.3 and 2.2.
 
 ---
 

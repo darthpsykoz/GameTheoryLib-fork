@@ -141,6 +141,88 @@ theorem IsMedian.eq_of_odd {p : N → A} {m m' : A} (hN : Odd (Fintype.card N))
     omega
   exact le_antisymm (not_lt.1 (key h' h)) (not_lt.1 (key h h'))
 
+/-! ### The majority has no cycles -/
+
+/-- More than half of the voters like `a` better than `b`.
+
+Reference: Moulin, *Social Choice*, in *Handbook of Game Theory* 2 (1994), §1.3. -/
+def MajorityPrefers [LT U] [DecidableLT U] (u : N → A → U) (a b : A) : Prop :=
+  Fintype.card N < 2 * ({i | u i b < u i a} : Finset N).card
+
+/-- Two groups of voters that are together larger than the number of all voters have a common
+member. -/
+private theorem exists_and_of_card_lt {P Q : N → Prop} [DecidablePred P] [DecidablePred Q]
+    (h : Fintype.card N < ({i | P i} : Finset N).card + ({i | Q i} : Finset N).card) :
+    ∃ i, P i ∧ Q i := by
+  by_contra! hno
+  have hd : Disjoint ({i | P i} : Finset N) ({i | Q i} : Finset N) :=
+    Finset.disjoint_filter.2 fun i _ => hno i
+  have := Finset.card_le_univ (Finset.disjUnion _ _ hd)
+  rw [Finset.card_disjUnion] at this
+  omega
+
+/-- An option between two others is better than one of them. -/
+theorem IsSinglePeaked.lt_or_lt [Preorder U] {u : A → U} {p a b c : A} (h : IsSinglePeaked u p)
+    (hab : a < b) (hbc : b < c) : u a < u b ∨ u c < u b := by
+  rcases le_total b p with hb | hb
+  exacts [.inl (h.lt_of_le_peak hab hb), .inr (h.lt_of_peak_le hb hbc)]
+
+/-- **The majority has no cycles.** If a majority likes `a` better than `b`, and a majority likes
+`b` better than `c`, then a majority likes `a` better than `c`.
+
+Reference: Moulin, *Social Choice*, in *Handbook of Game Theory* 2 (1994), §1.3 (Black). -/
+theorem MajorityPrefers.trans [LinearOrder U] {u : N → A → U} {p : N → A}
+    (hu : ∀ i, IsSinglePeaked (u i) (p i)) {a b c : A} (hab : MajorityPrefers u a b)
+    (hbc : MajorityPrefers u b c) : MajorityPrefers u a c := by
+  by_contra hac
+  rw [MajorityPrefers] at hab hbc hac
+  have hsum := Finset.card_filter_add_card_filter_not (s := Finset.univ) fun i => u i c < u i a
+  simp only [not_lt, Finset.card_univ] at hsum
+  -- For each two of the three votes, some voter agrees with both.
+  obtain ⟨i, hi₁, hi₂⟩ := exists_and_of_card_lt (P := fun i => u i b < u i a)
+    (Q := fun i => u i c < u i b) (by omega)
+  obtain ⟨j, hj₁, hj₂⟩ := exists_and_of_card_lt (P := fun i => u i b < u i a)
+    (Q := fun i => u i a ≤ u i c) (by omega)
+  obtain ⟨k, hk₁, hk₂⟩ := exists_and_of_card_lt (P := fun i => u i c < u i b)
+    (Q := fun i => u i a ≤ u i c) (by omega)
+  -- One of the options lies between the others, and it is not the worst one for this voter.
+  have hne₁ : a ≠ b := fun h => hi₁.ne (by rw [h])
+  have hne₂ : b ≠ c := fun h => hi₂.ne (by rw [h])
+  have hne₃ : a ≠ c := fun h => (hi₂.trans hi₁).ne (by rw [h])
+  have key {v : A → U} {q x y z : A} (h : IsSinglePeaked v q) (hx : v y ≤ v x) (hz : v y ≤ v z) :
+      ¬ (x < y ∧ y < z ∨ z < y ∧ y < x) := by
+    rintro (⟨h₁, h₂⟩ | ⟨h₁, h₂⟩) <;> rcases h.lt_or_lt h₁ h₂ with h | h
+    exacts [h.not_ge hx, h.not_ge hz, h.not_ge hz, h.not_ge hx]
+  have hb := key (hu j) hj₁.le (hj₁.le.trans hj₂)
+  have ha := key (hu k) (hk₂.trans hk₁.le) hk₂
+  have hc := key (hu i) (hi₂.trans hi₁).le hi₂.le
+  rcases hne₁.lt_or_gt with h₁ | h₁ <;> rcases hne₂.lt_or_gt with h₂ | h₂ <;>
+    rcases hne₃.lt_or_gt with h₃ | h₃ <;>
+    first
+    | exact hb (.inl ⟨h₁, h₂⟩)
+    | exact hb (.inr ⟨h₂, h₁⟩)
+    | exact ha (.inl ⟨h₁, h₃⟩)
+    | exact ha (.inr ⟨h₃, h₁⟩)
+    | exact hc (.inl ⟨h₃, h₂⟩)
+    | exact hc (.inr ⟨h₂, h₃⟩)
+
+omit [LinearOrder A] in
+/-- With an odd number of voters who are never indifferent, one of two options always has a
+majority. Together with `MajorityPrefers.trans`, the majority puts all options in an order.
+
+Reference: Moulin, *Social Choice*, in *Handbook of Game Theory* 2 (1994), §1.3 (Black). -/
+theorem majorityPrefers_or_majorityPrefers [LinearOrder U] {u : N → A → U}
+    (hN : Odd (Fintype.card N)) (hu : ∀ i, Function.Injective (u i)) {a b : A} (hab : a ≠ b) :
+    MajorityPrefers u a b ∨ MajorityPrefers u b a := by
+  have hsum := Finset.card_filter_add_card_filter_not (s := Finset.univ) fun i => u i b < u i a
+  have : ({i | ¬ u i b < u i a} : Finset N) = ({i | u i a < u i b} : Finset N) := by
+    ext i
+    simpa using ((hu i).ne hab).le_iff_lt
+  rw [this, Finset.card_univ] at hsum
+  obtain ⟨k, hk⟩ := hN
+  rw [MajorityPrefers, MajorityPrefers]
+  omega
+
 /-! ### The smallest peaks -/
 
 /-- `m` is the `k`-th smallest peak. Equal peaks are counted several times. -/

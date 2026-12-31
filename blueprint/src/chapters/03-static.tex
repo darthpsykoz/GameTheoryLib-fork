@@ -77,7 +77,7 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{Rules that lead to a goal:}
         \leanmod{GameTheoryLib.NormalForm.Implementation}.
   \item \textbf{Votes over options on a line:}
-        \leanmod{GameTheoryLib.NormalForm.SinglePeaked}.
+        \leanmod{GameTheoryLib.NormalForm.SinglePeaked} and \leanmod{GameTheoryLib.NormalForm.PhantomVoters}.
   \item \textbf{Hidden actions:}
         \leanmod{GameTheoryLib.NormalForm.Contract} and \leanmod{GameTheoryLib.NormalForm.Partnership}.
 \end{itemize}
@@ -3243,6 +3243,71 @@ outcomes.
   \leanok
   \uses{thm:kth-peak-truth}
   With the average, the truth gives $x = \frac13$. The third person can report $3$ and get $x = 1$.
+\end{proof}
+
+\begin{theorem}[The majority has no cycles]
+  \label{thm:majority-transitive}
+  \lean{GameTheoryLib.MajorityPrefers, GameTheoryLib.MajorityPrefers.trans, GameTheoryLib.majorityPrefers_or_majorityPrefers}
+  \leanok
+  \uses{def:single-peaked}
+  A majority \emph{prefers} $a$ to $b$ if more than half of the voters like $a$ better than $b$. If all voters have single peaks, then this relation is transitive. For an odd number of voters who are never indifferent, a majority prefers one of two different options to the other one, so all options are in an order~\cite[\S1.3]{Moulin1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let a majority prefer $a$ to $b$ and $b$ to $c$, and let at least half of the voters like $c$ at least as much as $a$. For each two of these three votes, some voter agrees with both. One of the three options lies between the others. The voter who agrees with the two votes against this option would like it less than or as much as both others. This is not possible with a single peak.
+\end{proof}
+
+\begin{theorem}[A number for each group]
+  \label{thm:strategyproof-groups}
+  \lean{GameTheoryLib.IsStrategyproof, GameTheoryLib.isStrategyproof_iff_exists_eq_sup, GameTheoryLib.IsStrategyproof.exists_eq_sup, GameTheoryLib.IsStrategyproof.exists_le_of_group, GameTheoryLib.exists_le_of_group_of_eq_sup}
+  \leanok
+  \uses{def:single-peaked}
+  Let the options $A$ have a smallest and a largest element, and let there be a strictly increasing function $A \to \mathbb{R}$. A rule $f : A^n \to A$ is \emph{strategyproof} if, for each payoff with the peak $p_i$, voter $i$ cannot gain by a report other than $p_i$.
+  \begin{enumerate}
+    \item The rule is strategyproof if and only if there are numbers $a_S \in A$ for all groups $S$ of voters, with $a_S \le a_T$ for $S \subseteq T$, such that $f(p) = \max_S \min(a_S, \min_{i \in S} p_i)$.
+    \item In this case, if the members of a group report something else than their peaks, then at least one of them does not gain~\cite[\S2.2]{Moulin1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Fix the reports of the others. If $f(p) > p_i$, then no report of voter $i$ gives a smaller outcome. An outcome in $[p_i, f(p))$ is better for voter $i$, and an outcome below $p_i$ is better for some payoff with the same peak. The case $f(p) < p_i$ is similar. So the statement $f(p) \ge c$ does not change if all voters with $p_i \ge c$ report the largest option and all others the smallest one.
+  Let $a_S$ be the outcome if $S$ reports the largest option and all others the smallest one. Then $f(p) \ge c$ if and only if $a_{\{i : p_i \ge c\}} \ge c$, and this gives the formula.
+
+  For the second part, let the outcome change from $m$ to $m'$, and let all members gain. If $m' < m$, then all members have $p_i < m$. So the voters with $p_i \ge m$ still report at least $m$, and $m' \ge m$, a contradiction. If $m' > m$, then all members have $p_i > m$. Use the smallest one of $m'$ and their peaks in the same way. By this second part for one voter, each rule with this formula is strategyproof.
+\end{proof}
+
+\begin{theorem}[Phantom voters]
+  \label{thm:phantom-voters}
+  \lean{GameTheoryLib.IsAnonymous, GameTheoryLib.isStrategyproof_and_isAnonymous_iff, GameTheoryLib.isStrategyproof_and_isAnonymous_and_surjective_iff, GameTheoryLib.isStrategyproof_of_isMedian, GameTheoryLib.isAnonymous_of_isMedian}
+  \leanok
+  \uses{def:single-peaked, thm:strategyproof-groups}
+  Let $A$ be as in Theorem~\ref{thm:strategyproof-groups}. A rule treats all voters in the same way if the outcome does not change when voters exchange their reports.
+  \begin{enumerate}
+    \item A rule for $n$ voters is strategyproof and treats all voters in the same way if and only if there are $b_0, \ldots, b_n \in A$ such that $f(p)$ is the median of $p_1, \ldots, p_n, b_0, \ldots, b_n$.
+    \item Let $n \ge 1$. A rule is strategyproof, treats all voters in the same way, and can choose each option, if and only if it is the median of the votes and $n - 1$ fixed votes~\cite[\S2.2]{Moulin1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kth-peak-truth, thm:black-median}
+  Let $b_k$ be the number of a group with $k$ members. Then $f(p) \ge c$ if and only if $b_k \ge c$ for the number $k$ of the votes $p_i \ge c$. For $c = f(p)$, the $k$ votes and $b_k, \ldots, b_n$ are $n + 1$ votes that are at least $f(p)$. In the same way, $n + 1$ votes are at most $f(p)$, so it is the median. If each option can win, then $b_0$ is the smallest option and $b_n$ is the largest one, and they cancel. The converse follows from Theorem~\ref{thm:kth-peak-truth} for the median of all votes.
+\end{proof}
+
+\begin{proposition}[Fixed votes for the present state]
+  \label{prop:status-quo}
+  \lean{GameTheoryLib.Examples.StatusQuo.IsOutcome, GameTheoryLib.Examples.StatusQuo.isOutcome_self, GameTheoryLib.Examples.StatusQuo.isOutcome_of_forall_ge, GameTheoryLib.Examples.StatusQuo.isOutcome_of_forall_le, GameTheoryLib.Examples.StatusQuo.isStrategyproof}
+  \leanok
+  \uses{def:single-peaked, thm:strategyproof-groups}
+  Take the median of $n \ge 1$ votes and $n - 1$ votes for the present state $s$. If all votes are at least $s$, then the smallest vote wins. If all votes are at most $s$, then the largest vote wins. If there are votes on both sides of $s$, then $s$ wins. This rule is strategyproof.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:phantom-voters}
+  Count the votes on both sides of the outcome. The last part follows from Theorem~\ref{thm:phantom-voters}.
 \end{proof}
 
 \section{Hidden actions}

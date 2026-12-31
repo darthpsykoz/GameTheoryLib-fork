@@ -9,7 +9,7 @@ infinite sets of actions (\leanmod{GameTheoryLib.NormalForm.ZeroSum.MeasureExten
 inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in which all actions are needed
 (\leanmod{GameTheoryLib.NormalForm.ZeroSum.CompletelyMixed}), the dimension of the optimal mixtures
 (\leanmod{GameTheoryLib.NormalForm.ZeroSum.OptimalDimension}), and games in which a few random actions are enough
-(\leanmod{GameTheoryLib.NormalForm.ZeroSum.FewActions} and \leanmod{GameTheoryLib.NormalForm.ZeroSum.Separable}).
+(\leanmod{GameTheoryLib.NormalForm.ZeroSum.FewActions}, \leanmod{GameTheoryLib.NormalForm.ZeroSum.Separable} and \leanmod{GameTheoryLib.NormalForm.ZeroSum.AnalyticCost}).
 
 \section{Pure saddle points and security values}
 
@@ -577,4 +577,64 @@ inspections (\leanmod{GameTheoryLib.NormalForm.ZeroSum.Timeliness}), games in wh
   \leanok
   \uses{thm:separable-costs}
   The first part follows because the sum of the powers $\zeta^{j (k - l)}$ over $j = 0, \ldots, m$ is zero for $k \ne l$, where $\zeta$ is a primitive root of unity. For the second part, the cost is an affine function of the $m$ complex numbers $u^{-1}, \ldots, u^{-m}$. They have the real dimension $2 m$, so Theorem~\ref{thm:separable-costs} applies.
+\end{proof}
+
+\section{Costs that depend on the distance}
+
+\begin{theorem}[Ville's theorem]
+  \label{thm:ville}
+  \lean{GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_measureExtension_of_continuous}
+  \leanok
+  \uses{def:saddle-point, def:zero-sum-measure-extension}
+  Let $U$ and $W$ be compact metrizable spaces, both not empty, and let the cost $c : U \times W \to \mathbb{R}$ be continuous. Then the game has a saddle point in probability measures~\cite[pp.~749--750]{Raghavan1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:glicksberg, thm:measure-saddle}
+  View it as a game with two players and use Theorem~\ref{thm:glicksberg}. A deviation to a fixed action only depends on the random action of the other player, so the conditions of Theorem~\ref{thm:measure-saddle} hold.
+\end{proof}
+
+\begin{lemma}[Averages of analytic functions]
+  \label{lem:analytic-average}
+  \lean{GameTheoryLib.MathlibExtras.analyticOnNhd_setIntegral_comp_sub}
+  \leanok
+  Let $\varphi : \mathbb{R} \to \mathbb{R}$ be analytic, let $K \subset \mathbb{R}$ be compact, and let $\nu$ be a finite measure. Then $x \mapsto \int_K \varphi(x - y) \, d\nu(y)$ is analytic.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Fix $x_0$. Each $y_0 \in K$ has a small closed ball $B$ such that one power series gives $\varphi(x - y)$ for all $y \in B$ and all $x$ close to $x_0$. This is a power series in the algebra $C(B)$, so $x \mapsto \varphi(x - \cdot)$ is an analytic map into $C(B)$. The integral over a part of $B$ is a continuous linear map. Finitely many such balls cover $K$.
+\end{proof}
+
+\begin{theorem}[Finitely many actions]
+  \label{thm:analytic-cost}
+  \lean{GameTheoryLib.ZeroSumGame.difference, GameTheoryLib.ZeroSumGame.exists_finset_of_isSaddlePoint_difference, GameTheoryLib.ZeroSumGame.exists_isSaddlePoint_difference}
+  \leanok
+  \uses{def:saddle-point, def:zero-sum-measure-extension}
+  Let $K, L \subset \mathbb{R}$ be compact and not empty. The minimizer chooses $u \in K$, the maximizer chooses $w \in L$, and the cost is $\varphi(u - w)$, where $\varphi : \mathbb{R} \to \mathbb{R}$ is analytic.
+  \begin{enumerate}
+    \item Let $\varphi(x) \to c$ for $x \to \infty$, and let $(\mu, \nu)$ be a saddle point with a value other than $c$. Then $\mu$ and $\nu$ are concentrated on finite sets.
+    \item If $\varphi > 0$ and $c = 0$, then there is a saddle point. The value is positive, so all saddle points are concentrated on finite sets~\cite[p.~757]{Raghavan1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ville, lem:analytic-average, thm:measure-saddle}
+  Let $v$ be the value and $g(x) = \int \varphi(x - w) \, d\nu(w)$. Then $g \ge v$ on $K$ and $\int g \, d\mu = v$, so $g = v$ almost surely for $\mu$. If $g(u) = v$ for infinitely many $u \in K$, then these points have a limit point. By Lemma~\ref{lem:analytic-average} and the identity theorem, $g = v$ on $\mathbb{R}$. But $g(x) \to c$ for $x \to \infty$, so $v = c$, a contradiction. For $\nu$, change the sign of all actions.
+\end{proof}
+
+\begin{proposition}[A sensor and an intruder]
+  \label{prop:sensor-intruder}
+  \lean{GameTheoryLib.Examples.SensorAndIntruder.game, GameTheoryLib.Examples.SensorAndIntruder.exists_finset, GameTheoryLib.Examples.SensorAndIntruder.bell_add_bell_le, GameTheoryLib.Examples.SensorAndIntruder.isSaddlePoint_short, GameTheoryLib.Examples.SensorAndIntruder.exists_isSaddlePoint_short}
+  \leanok
+  \uses{def:saddle-point, def:zero-sum-measure-extension}
+  An intruder chooses $u \in [-a, a]$, and a sensor is at $w \in [-a, a]$. The intruder is noticed with the probability $e^{-(u - w)^2}$. There are optimal random choices, and they all use finitely many places. If $2 a^2 \le 1$, then it is optimal that the sensor is at $0$ and that the intruder uses $a$ and $-a$ with the probability $\frac12$ each. The value is $e^{-a^2}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:analytic-cost, thm:measure-saddle}
+  The first part is Theorem~\ref{thm:analytic-cost}. For the second part, the sensor at $0$ notices each intruder with at least the probability $e^{-a^2}$. If the intruder uses both ends, then a sensor at $w$ notices the intruder with the probability $e^{-a^2} e^{-w^2} \cosh(2 a w) \le e^{-a^2} e^{-(1 - 2 a^2) w^2}$, because $\cosh t \le e^{t^2 / 2}$.
 \end{proof}

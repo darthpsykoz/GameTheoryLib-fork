@@ -227,6 +227,24 @@ example : IsValue (fun u w : Bool => if u = w then (1 : ℝ) else 0) (1 / 2) := 
 
 end MatrixValue
 
+section AnalyticCost
+
+open MeasureTheory
+
+-- For the cost `1 / (1 + (u - w) ^ 2)`, all optimal random choices use finitely many numbers.
+example (μ ν : ProbabilityMeasure (Set.Icc (0 : ℝ) 1))
+    (h : (ZeroSumGame.difference (fun x => (1 + x ^ 2)⁻¹) (Set.Icc 0 1)
+      (Set.Icc 0 1)).measureExtension.IsSaddlePoint μ ν) :
+    ∃ s : Finset (Set.Icc (0 : ℝ) 1), (μ : Measure (Set.Icc (0 : ℝ) 1)) (↑s : Set _)ᶜ = 0 :=
+  ((ZeroSumGame.exists_isSaddlePoint_difference
+    (fun _ _ => (analyticAt_const.add (analyticAt_id.pow 2)).inv (by dsimp; positivity))
+    (fun x => inv_pos.2 (by positivity : 0 < 1 + x ^ 2))
+    (Filter.tendsto_atTop_add_const_left _ _
+      (Filter.tendsto_pow_atTop two_ne_zero)).inv_tendsto_atTop
+    isCompact_Icc isCompact_Icc (by simp) (by simp)).2 μ ν h).2.1
+
+end AnalyticCost
+
 section CompletelyMixed
 
 open MatrixGame

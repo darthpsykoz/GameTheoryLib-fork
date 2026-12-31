@@ -4623,6 +4623,24 @@ outcomes.
   Let $A$ be finite and not empty. For $u : A \to \mathbb{R}$ and a number $\eta$, the \emph{Gibbs law} gives the point $a$ the probability $e^{u(a) / \eta} / \sum_b e^{u(b) / \eta}$.
 \end{definition}
 
+\begin{lemma}[Gibbs law and entropy]
+  \label{lem:gibbs-entropy}
+  \lean{GameTheoryLib.MathlibExtras.gibbs_weights_lt_iff, GameTheoryLib.MathlibExtras.gibbs_eq_mul_log, GameTheoryLib.MathlibExtras.le_sum_gibbs_add, GameTheoryLib.MathlibExtras.sum_mul_sub_eq, GameTheoryLib.MathlibExtras.eq_gibbs_iff, GameTheoryLib.MathlibExtras.sum_gibbs_sub_mul_nonneg, GameTheoryLib.MathlibExtras.gibbs_eq_of_sum_nonpos}
+  \leanok
+  \uses{def:gibbs-law}
+  Let $\eta > 0$, let $g$ and $h$ be the Gibbs laws of $u$ and $v$ on $A$, and let $n$ be the number of points in $A$.
+  \begin{enumerate}
+    \item For each $a$, $u(a) \le \sum_b g_b u(b) + \eta \log n$. We have $g_a < g_b$ if and only if $u(a) < u(b)$.
+    \item The law $g$ is the only law $p$ with the highest value of $\sum_a p_a u(a) - \eta \sum_a p_a \log p_a$~\cite[Lemma 5]{LasaulceTembine2011}.
+    \item $\sum_a (g_a - h_a) (u(a) - v(a)) \ge 0$, with equality only if $g = h$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $Z = \sum_b e^{u(b) / \eta}$. The value in the second part is $\eta \log Z$ minus $\eta$ times the relative entropy of $p$ with respect to $g$. For the third part, add the inequalities of the second part for $g$ and $h$.
+\end{proof}
+
 \begin{lemma}[Little noise]
   \label{lem:gibbs-limit}
   \lean{GameTheoryLib.MathlibExtras.tendsto_gibbs_weights}
@@ -4686,6 +4704,53 @@ outcomes.
 \begin{proof}
   \leanok
   The number of hares times $h$, plus $v$ if all hunt the stag, is an exact potential. It is $v$ if all hunt the stag, $n h$ if all hunt hares, and less than $n h$ at all other profiles.
+\end{proof}
+
+\begin{definition}[Logit equilibrium]
+  \label{def:logit-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.IsLogitEquilibrium, GameTheoryLib.StrategicGame.IsLogitEquilibrium.weights_pos, GameTheoryLib.StrategicGame.IsLogitEquilibrium.weights_lt_iff}
+  \leanok
+  \uses{def:strategic-game, def:strategic-mixed-extension, def:mixed-strategy, def:gibbs-law}
+  Let a game have finitely many players and actions, and let $\eta_i$ be the noise of player $i$. A mixed profile $\mu$ is a \emph{logit equilibrium} if each $\mu_i$ is the Gibbs law with the noise $\eta_i$ of the expected payoffs of the own actions against $\mu_{-i}$~\cite[Definition 150]{LasaulceTembine2011}. Then all actions are in use. If $\eta_i > 0$, then better actions of player $i$ are more frequent.
+\end{definition}
+
+\begin{theorem}[Logit equilibria]
+  \label{thm:logit-equilibrium}
+  \lean{GameTheoryLib.StrategicGame.exists_isLogitEquilibrium, GameTheoryLib.StrategicGame.IsLogitEquilibrium.expectedPayoff_deviate_le, GameTheoryLib.StrategicGame.isLogitEquilibrium_iff, GameTheoryLib.StrategicGame.isNashEquilibrium_of_tendsto_isLogitEquilibrium, GameTheoryLib.StrategicGame.IsExactPotential.isLogitEquilibrium, GameTheoryLib.TwoPlayerGame.isLogitEquilibrium_unique}
+  \leanok
+  \uses{def:logit-equilibrium, def:strategic-mixed-extension, def:nash-eq, def:mixed-strategy, def:potential-games}
+  Let a game have finitely many players and actions.
+  \begin{enumerate}
+    \item There is a logit equilibrium for all numbers $\eta_i$.
+  \end{enumerate}
+  Let $\eta_i > 0$ for each player $i$.
+  \begin{enumerate}
+    \setcounter{enumi}{1}
+    \item At a logit equilibrium, player $i$ gains at most $\eta_i \log n_i$ by a deviation, where $n_i$ is the number of own actions.
+    \item If the noise of all players goes to zero, then the limits of logit equilibria are Nash equilibria.
+    \item The logit equilibria are the profiles where nobody can increase the expected payoff plus $\eta_i$ times the entropy of the own strategy~\cite[Lemma 5]{LasaulceTembine2011}.
+    \item Let the game have an exact potential. If a profile maximizes the expected potential plus $\sum_i \eta_i$ times the entropy of $\mu_i$, then it is a logit equilibrium.
+    \item A two-player zero-sum game has only one logit equilibrium.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:gibbs-entropy, thm:brouwer}
+  The first part follows from Brouwer's theorem. The next four parts follow from Lemma~\ref{lem:gibbs-entropy}. For the last part, let $\mu$ and $\nu$ be two logit equilibria, and let $U_i(a, \mu)$ be the expected payoff of the action $a$. By Lemma~\ref{lem:gibbs-entropy}, $D_i = \sum_a (\mu_i(a) - \nu_i(a)) (U_i(a, \mu) - U_i(a, \nu)) \ge 0$. In a zero-sum game, $D_1 + D_2 = 0$. So $D_1 = D_2 = 0$, and $\mu = \nu$.
+\end{proof}
+
+\begin{theorem}[Matching pennies with a higher prize]
+  \label{thm:uneven-pennies}
+  \lean{GameTheoryLib.Examples.UnevenPennies.pennies, GameTheoryLib.Examples.UnevenPennies.game, GameTheoryLib.Examples.UnevenPennies.rowWeight, GameTheoryLib.Examples.UnevenPennies.colWeight, GameTheoryLib.Examples.UnevenPennies.rowWeight_eq_half, GameTheoryLib.Examples.UnevenPennies.half_lt_rowWeight}
+  \leanok
+  \uses{def:logit-equilibrium, def:strategic-mixed-extension, def:nash-eq, def:mixed-strategy}
+  The row player wins $x > 0$ if both players show heads, and $1$ if both show tails. The column player wins $1$ if they show different sides. In each Nash equilibrium, the row player shows heads with the probability $1/2$. Let $x > 1$ and $\eta_i > 0$. At a logit equilibrium, the row player shows heads with a probability of more than $1/2$, and the column player with a probability of less than $1/2$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Suppose that the row player does not show heads more often than tails at a logit equilibrium. Then the column player shows heads at least as often as tails. Since $x > 1$, heads is better than tails for the row player, a contradiction.
 \end{proof}
 
 \begin{theorem}[Relays with full power]

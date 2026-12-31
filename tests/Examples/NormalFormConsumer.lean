@@ -1199,6 +1199,17 @@ example : ¬ ∃ p q, IsPriceEquilibrium (marketShare (fun d => 1 * d) (1 / 3) (
 
 end TwoStations
 
+section UnevenPennies
+
+open UnevenPennies
+
+-- With a higher prize for heads, no logit equilibrium is a Nash equilibrium.
+example {μ : (game 2).mixedExtension.Profile} (h : (game 2).IsLogitEquilibrium (fun _ => 1) μ) :
+    ¬(game 2).mixedExtension.IsNashEquilibrium μ := fun hμ =>
+  (half_lt_rowWeight one_lt_two (fun _ => one_pos) h).1.ne' (rowWeight_eq_half two_pos hμ)
+
+end UnevenPennies
+
 section UnboundedPotential
 
 open Examples.UnboundedPotential

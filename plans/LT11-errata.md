@@ -1,6 +1,6 @@
 # LT11 · Errata and proof notes
 
-These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
+These are GameTheoryLib's working notes from the Lean formalization ([2K](2K.md), [2O](2O.md), [2AG](2AG.md), [2AL](2AL.md), [2AP](2AP.md), [5AE](5AE.md), [9G](9.md#9g-rules-for-changing-the-action), [9J](9.md#9j-tolls), [10I](10I.md), [10J](10J.md)) of Lasaulce and Tembine, *Game Theory
 and Learning for Wireless Networks: Fundamentals and Applications* (Academic Press, 2011). “Proved” refers to the
 Lean statement or counterexample. Numbers follow the printed book. They were checked in the text of its PDF,
 for the passages that the note and the Lean files cite. The papers of Yates (1995) and Topkis (1979) and the book of
@@ -9,12 +9,14 @@ Young (2004), to which the book refers for the proofs, were not read.
 The definitions and the uniqueness results that the library uses stand. Three statements on existence or on the form
 of the equilibrium need more assumptions, and so do two on convergence and one on mixed learning rules. Two formulas for
 strategies and one formula for a relay need a correction. One statement on the sign of prices is wrong.
+The words for the noise in §1.5.4.4 and §5.4 are exchanged.
 
 | Finding | Book | Status |
 |---|---|---|
 | [Existence for standard best responses](#existence-for-standard-best-responses) | Theorem 74, §2.3.2 | Assumption missing, counterexample and repair proved |
 | [Submodular games](#submodular-games) | Theorem 59, §2.2.4 | False for three players, counterexample and two-player case proved |
 | [Best-response dynamics](#best-response-dynamics) | Theorem 142, §5.2.2 | Assumption missing, counterexample and repair proved |
+| [The temperature](#the-temperature) | Pages 32 and 139, and the set $S^K$ on page 141 | Misprints, no effect on the results |
 | [Limited powers](#limited-powers) | §7.3.2, after equation (7.5) | False in general, counterexample and repair proved |
 | [Repeated power control](#repeated-power-control) | Theorem 185, equation (7.27), §7.6.1 | Wrong number, and the plan must remember all rounds; counterexample and repair proved |
 | [Mixed learning rules](#mixed-learning-rules) | Proposition 174, §6.7 | False in general, counterexample and repair proved |
@@ -171,3 +173,13 @@ some station gets more users. There, the rate falls and the time of a transmissi
 
 **Repair.** Negative prices are payments to the users. With them, the equation works (`BaseStations.isNashEquilibrium_tolls_iff`). Or add the same number
 to all prices. This does not change the equilibrium (`PopulationGame.isNashEquilibrium_withTolls_iff`), and then no price is negative.
+
+## The temperature
+
+Page 139 says that $`1/\epsilon_j`$ corresponds to the temperature, and that high values of $`\epsilon_j`$ are low temperatures. In physics, the weights are
+$`e^{-E/T}`$ with the energy $E$ and the temperature $T$ (in suitable units). So $`\epsilon_j`$ corresponds to the temperature. The rest of the paragraph is
+right: for high $`\epsilon_j`$, the choice is almost uniform. Page 32 calls the factor $\alpha$ in the exponent $\alpha u$ the temperature. It is the inverse
+of the temperature.
+
+On page 141, the numbers $`x_a`$ in the definition of $S^K$ count the players, so their sum is $K$ and not $n$. The proof on page 142 also has $n$ instead
+of $K$ in some multinomial coefficients.

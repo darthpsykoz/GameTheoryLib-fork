@@ -1,7 +1,7 @@
 # 2AO implementation notes · Players who sometimes make mistakes
 
 Follow `[LT11]`, §5.4 (pages 138–143). There, a player chooses an action with a probability proportional to $e^{u/\eta}$, where $u$ is its payoff
-(5.14).
+(5.14). For equilibria of such players, see [2AP](2AP.md).
 
 1. A law $m$ draws one player in each step. Each player has a positive probability. In Proposition 151 of the book, all players have the same
    probability.

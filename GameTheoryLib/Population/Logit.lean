@@ -70,11 +70,8 @@ theorem logit_weights_pos [Nonempty A] (η : ℝ) (u : A → ℝ) (a : A) :
 
 /-- The payoffs are, up to a constant, `η` times the logarithms of the probabilities. -/
 theorem logit_payoff_eq [Nonempty A] (hη : η ≠ 0) (u : A → ℝ) (a : A) :
-    u a = η * Real.log ((logit η u).weights a) + η * Real.log (∑ b, Real.exp (u b / η)) := by
-  have h : ∑ b, Real.exp (u b / η) ≠ 0 := (total_pos η u).ne'
-  rw [logit_weights, Real.log_div (Real.exp_pos _).ne' h, Real.log_exp]
-  field_simp
-  ring
+    u a = η * Real.log ((logit η u).weights a) + η * Real.log (∑ b, Real.exp (u b / η)) :=
+  gibbs_eq_mul_log hη u a
 
 /-- Agents switch to the action `a` at a rate equal to its probability in the logit choice. This
 does not depend on their own action.
@@ -102,38 +99,8 @@ theorem drift_logitRule_eq_zero_iff [Nonempty A] :
 /-- **The logit choice is almost a best reply.** Compared with the logit choice, no action earns
 more than `η * log n` more, where `n` is the number of actions. -/
 theorem le_iConvexComb_logit_add [Nonempty A] (hη : 0 < η) (u : A → ℝ) (a : A) :
-    u a ≤ ∑ b, (logit η u).weights b * u b + η * Real.log (Fintype.card A) := by
-  have hn : (0 : ℝ) < Fintype.card A := Nat.cast_pos.2 Fintype.card_pos
-  let L := logit η u
-  let Z := ∑ b, Real.exp (u b / η)
-  have h₁ : ∑ b, L.weights b * u b =
-      η * ∑ b, L.weights b * Real.log (L.weights b) + η * Real.log Z := by
-    rw [Finset.mul_sum, ← one_mul (η * Real.log Z), ← L.total_of_fintype, Finset.sum_mul,
-      ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    conv_lhs => rw [logit_payoff_eq hη.ne' u b]
-    ring
-  have h₂ : -Real.log (Fintype.card A) ≤ ∑ b, L.weights b * Real.log (L.weights b) := by
-    have h (b : A) : L.weights b - (Fintype.card A : ℝ)⁻¹ ≤
-        L.weights b * Real.log (L.weights b) + L.weights b * Real.log (Fintype.card A) := by
-      have hb : 0 < L.weights b := logit_weights_pos η u b
-      have := mul_le_mul_of_nonneg_left (Real.one_sub_inv_le_log_of_pos (mul_pos hb hn)) hb.le
-      rw [Real.log_mul hb.ne' hn.ne', mul_inv, mul_sub, ← mul_assoc, mul_inv_cancel₀ hb.ne'] at this
-      linarith
-    have := Finset.sum_le_sum fun b (_ : b ∈ Finset.univ) => h b
-    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul,
-      L.total_of_fintype] at this
-    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_inv_cancel₀ hn.ne'] at this
-    linarith
-  have h₃ : u a ≤ η * Real.log Z := by
-    have : u a / η ≤ Real.log Z := by
-      rw [Real.le_log_iff_exp_le (show 0 < Z from total_pos η u)]
-      exact Finset.single_le_sum (f := fun b => Real.exp (u b / η))
-        (fun _ _ => (Real.exp_pos _).le) (Finset.mem_univ a)
-    rwa [div_le_iff₀' hη] at this
-  have h₄ := mul_le_mul_of_nonneg_left h₂ hη.le
-  change u a ≤ ∑ b, L.weights b * u b + _
-  linarith
+    u a ≤ ∑ b, (logit η u).weights b * u b + η * Real.log (Fintype.card A) :=
+  le_sum_gibbs_add hη u a
 
 /-- **The rest points are almost equilibria.** If the logit rule rests at `x`, then no group earns
 more than `η * log n` more than the population, where `n` is the number of actions.

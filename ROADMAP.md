@@ -367,6 +367,9 @@ In 2AO, players [sometimes make mistakes](GameTheoryLib/NormalForm/Potential/Log
 the profiles with the highest potential. When players [hunt together](GameTheoryLib/Examples/NormalForm/HuntTogether.lean), this is not always the best
 equilibrium for them.
 
+In 2AP, all players make mistakes at the same time. Such a [logit equilibrium](GameTheoryLib/NormalForm/LogitEquilibrium.lean) exists in each finite game,
+and it is almost a Nash equilibrium.
+
 In 2D, [`PayoffSpace`](GameTheoryLib/NormalForm/Decomposition/PayoffSpace.lean)
 and [`FlowGraph`](GameTheoryLib/NormalForm/Decomposition/FlowGraph.lean) equip
 fixed-action finite games and skew-symmetric unilateral-deviation flows with

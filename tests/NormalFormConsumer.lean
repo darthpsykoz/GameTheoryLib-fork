@@ -703,6 +703,21 @@ example {μ : G.mixedExtension.Profile} (h : G.IsProperEquilibrium μ)
 
 end Refinements
 
+section LogitEquilibria
+
+open Convexity StrategicGame
+
+-- In each finite game, there is a profile with all actions in use from which nobody gains much.
+example {N : Type*} [Fintype N] [DecidableEq N] (G : StrategicGame N ℝ)
+    [∀ i, Fintype (G.strategy i)] [∀ i, Nonempty (G.strategy i)] {ε : ℝ} (hε : 0 < ε) :
+    ∃ μ : G.mixedExtension.Profile, (∀ i a, 0 < (μ i).weights a) ∧
+      ∀ i p, G.expectedPayoff (deviate μ i p) i ≤
+        G.expectedPayoff μ i + ε * Real.log (Fintype.card (G.strategy i)) := by
+  obtain ⟨μ, hμ⟩ := exists_isLogitEquilibrium G fun _ => ε
+  exact ⟨μ, hμ.weights_pos, fun i p => hμ.expectedPayoff_deviate_le hε p⟩
+
+end LogitEquilibria
+
 section EliminationOrders
 
 variable {N U : Type*} [DecidableEq N] [Finite N] [LinearOrder U] {G : StrategicGame N U}

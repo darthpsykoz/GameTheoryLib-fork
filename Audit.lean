@@ -817,6 +817,17 @@ run_cmd do
 #print axioms GameTheoryLib.exists_isStrongEquilibrium_iff
 #print axioms GameTheoryLib.Examples.ChannelVeto.exists_isStrongEquilibrium_iff
 
+-- Phase 6 · Power control with an order of moves (6J)
+#print axioms GameTheoryLib.UsesPast.existsUnique_play
+#print axioms GameTheoryLib.Examples.PowerControl.isOrderedEquilibrium_iff
+#print axioms GameTheoryLib.Examples.PowerControl.received_eq
+#print axioms GameTheoryLib.Examples.PowerControl.exists_isOrderedEquilibrium
+#print axioms GameTheoryLib.Examples.PowerControl.efficiency_nash_le
+#print axioms GameTheoryLib.Examples.PowerControl.effectiveness_mono
+#print axioms GameTheoryLib.Examples.PowerControl.welfare_perm_le
+#print axioms GameTheoryLib.Examples.PowerControl.order_helps
+#print axioms GameTheoryLib.Examples.PowerControl.two_users
+
 -- Phase 7 · Mean field games (7A–7G)
 #print axioms GameTheoryLib.MeanFieldGame.mem_feasibleFlows_iff
 #print axioms GameTheoryLib.MeanFieldGame.IsDecoupled.mem_flowSet_iff

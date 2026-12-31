@@ -455,6 +455,7 @@ GameTheoryLib/
 │   ├── Behavioral.lean                   behavioral strategies, terminal laws & realization weights
 │   ├── PerfectRecall.lean                own-move records, perfect recall & plans reaching an information set
 │   ├── Kuhn.lean                         realization equivalence & Kuhn's theorem
+│   ├── MovesInOrder.lean                 players who move once, in a fixed order (Phase 6J)
 │   ├── VetoCore.lean                     voters who strike out options and work together (Phase 6I)
 │   ├── VetoVoting.lean                   voters who strike out options in turn (Phase 6I)
 │   ├── Visits.lean                       probabilities of nodes & the value of a deviation

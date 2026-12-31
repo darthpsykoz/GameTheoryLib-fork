@@ -18,7 +18,7 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Y | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6I | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
@@ -2273,6 +2273,24 @@ users who look ahead end with different channels. These two channels form the ve
 
 **Plan & Read.** [Implementation notes](plans/6I.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
 [Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[Mou94]` §§3.3 and 4.2.
+
+### 6J Power control with an order of moves
+
+This continues the power control of 2K. The transmitters now choose their powers [one after the other](GameTheoryLib/ExtensiveForm/MovesInOrder.lean),
+and each one sees the powers of the users before. A user who moves early knows that a higher power makes the later users louder.
+
+- [x] **The equilibrium.** There is an explicit [formula](GameTheoryLib/Examples/ExtensiveForm/PowerHierarchy.lean) for the only subgame-perfect
+  equilibrium (`PowerControl.isOrderedEquilibrium_iff`, `PowerControl.received_eq`).
+- [x] **Everybody gains.** Each user gets at least as much as in the game in which all users move at the same time (`PowerControl.efficiency_nash_le`).
+- [x] **Is it good to be the first?** No. A later position is at least as good as an earlier one (`PowerControl.effectiveness_mono`).
+- [x] **The best order.** The sum of the payoffs is largest if the user with the smallest product of rate and channel gain moves first
+  (`PowerControl.welfare_perm_le`).
+
+**Example.** For the [outage probability](GameTheoryLib/Examples/ExtensiveForm/PowerHierarchyOutage.lean), there is an equilibrium for every number of
+users, also if there is none without an order.
+
+**Plan & Read.** [Implementation notes](plans/6J.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[LT11]` §7.5.
 
 ---
 

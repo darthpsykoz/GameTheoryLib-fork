@@ -6,6 +6,8 @@ public import GameTheoryLib.Examples.ExtensiveForm.Committee
 public import GameTheoryLib.Examples.ExtensiveForm.EntryDeterrence
 public import GameTheoryLib.Examples.ExtensiveForm.HiddenEntry
 public import GameTheoryLib.Examples.ExtensiveForm.ImperfectRecall
+public import GameTheoryLib.Examples.ExtensiveForm.PowerHierarchy
+public import GameTheoryLib.Examples.ExtensiveForm.PowerHierarchyOutage
 public import GameTheoryLib.Examples.ExtensiveForm.SolomonPays
 public import GameTheoryLib.Examples.ExtensiveForm.TwoButtons
 public import GameTheoryLib.Examples.ExtensiveForm.UnwelcomeInformation
@@ -16,5 +18,5 @@ public import GameTheoryLib.Examples.ExtensiveForm.UnwelcomeInformation
 Sequential entry deterrence, also with a hidden scale of the entry, three-move
 centipede, an imperfect-recall counterexample separating mixed and behavioral strategies, a
 sequential equilibrium that is not perfect, rules in several steps for a committee and for King
-Solomon, and users who strike out channels in turn.
+Solomon, users who strike out channels in turn, and transmitters who choose their powers in turn.
 -/

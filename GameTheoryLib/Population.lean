@@ -3,6 +3,7 @@ module
 public import GameTheoryLib.Population.BestResponse
 public import GameTheoryLib.Population.BestResponseRate
 public import GameTheoryLib.Population.Carrier
+public import GameTheoryLib.Population.ClassLogit
 public import GameTheoryLib.Population.ClassReplicator
 public import GameTheoryLib.Population.ClassRevision
 public import GameTheoryLib.Population.ClassStability
@@ -24,6 +25,7 @@ public import GameTheoryLib.Population.NormalForm
 public import GameTheoryLib.Population.Permanence
 public import GameTheoryLib.Population.Players
 public import GameTheoryLib.Population.PlayersFictitiousPlay
+public import GameTheoryLib.Population.PlayersLogit
 public import GameTheoryLib.Population.PlayersPotential
 public import GameTheoryLib.Population.Potential
 public import GameTheoryLib.Population.PriceOfAnarchy

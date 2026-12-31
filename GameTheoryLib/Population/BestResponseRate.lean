@@ -84,15 +84,16 @@ theorem HasAffinePayoffs.isLipschitzOnStates [∀ θ, Fintype (A θ)]
 
 /-- If the state moves in the direction of `q`, then each payoff changes in the direction of its
 value in the state `q`. -/
-private theorem HasAffinePayoffs.hasDerivAt (h : G.HasAffinePayoffs) {t : ℝ}
+theorem HasAffinePayoffs.hasDerivWithinAt (h : G.HasAffinePayoffs) {S : Set ℝ} {t : ℝ}
     {q : ∀ θ, StdSimplex ℝ (A θ)}
-    (hy : ∀ θ a, HasDerivAt (fun s => (y s θ).weights a)
-      ((q θ).weights a - (y t θ).weights a) t) (θ : Θ) (a : A θ) :
-    HasDerivAt (fun s => G.payoff (y s) θ a) (G.payoff q θ a - G.payoff (y t) θ a) t := by
+    (hy : ∀ θ a, HasDerivWithinAt (fun s => (y s θ).weights a)
+      ((q θ).weights a - (y t θ).weights a) S t) (θ : Θ) (a : A θ) :
+    HasDerivWithinAt (fun s => G.payoff (y s) θ a)
+      (G.payoff q θ a - G.payoff (y t) θ a) S t := by
   have := fun θ => Fintype.ofFinite (A θ)
   obtain ⟨c, u, hu⟩ := h θ a
   simp only [hu, iConvexComb_eq_univ_sum]
-  refine ((HasDerivAt.fun_sum fun ψ _ => HasDerivAt.fun_sum fun b _ =>
+  refine ((HasDerivWithinAt.fun_sum fun ψ _ => HasDerivWithinAt.fun_sum fun b _ =>
     (hy ψ b).mul_const (u ψ b)).const_add c).congr_deriv ?_
   simp only [sub_mul, Finset.sum_sub_distrib]
   ring
@@ -113,7 +114,8 @@ private theorem IsBestResponsePath.ae_hasDerivAt_gain (h : G.IsBestResponsePath 
     exact (h ht.le).differentiableAt (Ici_mem_nhds ht)
   filter_upwards [hd, hdiff] with t h ht ht₀
   choose q hq hq' using h ht₀
-  have hF := hG.hasDerivAt hq'
+  have hF (θ : Θ) (a : A θ) := hasDerivWithinAt_univ.1
+    (hG.hasDerivWithinAt (fun θ a => hasDerivWithinAt_univ.2 (hq' θ a)) θ a)
   -- The highest payoff changes like the payoff of the best reply.
   have htop (θ : Θ) : HasDerivAt (fun s => G.topPayoff (y s) θ)
       (∑ a, (q θ).weights a * (G.payoff q θ a - G.payoff (y t) θ a)) t := by

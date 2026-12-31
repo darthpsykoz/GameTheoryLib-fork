@@ -305,6 +305,15 @@ example {Θ : Type*} [Fintype Θ] {w : StdSimplex ℝ Θ} [Finite A] (e : Θ →
       Real.exp (-5) * (ClassGame.loadGame w fun θ a s => -1 * s + e θ a).gain w.weights (y 0) :=
   hy.gain_le_loadGame (r := fun _ => -1) (fun _ => by norm_num) (by norm_num)
 
+-- Drivers who sometimes take a wrong road: the traffic converges from each start.
+example [Fintype A] [Nonempty A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A → ℝ) :
+    ∃ z, ∀ y, (ClassGame.loadGame w fun θ a s => -s + e θ a).IsLogitPath (fun _ => 1 / 10) y →
+      Tendsto y atTop (𝓝 z) := by
+  obtain ⟨z, -, hz⟩ := ClassGame.exists_forall_tendsto_logit_loadGame (e := e)
+    (d := fun _ s => -s) hw (η := fun _ => 1 / 10) (fun _ => by norm_num)
+    (fun _ _ _ _ _ h => neg_le_neg h) fun _ => continuousOn_neg
+  exact ⟨z, hz⟩
+
 -- Along the best response dynamics, the loads of the roads converge from each start.
 example [Finite A] (hw : ∀ θ, 0 < w.weights θ) (e : Θ → A → ℝ) (x : Θ → StdSimplex ℝ A) :
     ∃ z : StdSimplex ℝ A, ∃ y, (ClassGame.loadGame w fun θ a s => -s + e θ a).IsBestResponsePath y ∧
@@ -373,5 +382,16 @@ example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : Congestio
   (StrategicGame.isWeightedPotential_one_iff.2
     G.isExactPotential_rosenthalPotential).isNashEquilibrium_of_isFictitiousPlayPath
       (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hx hz
+
+-- With mistakes, the players of a congestion game come close to logit equilibria.
+example {N R : Type*} [Fintype N] [DecidableEq N] [DecidableEq R] (G : CongestionGame N R ℝ)
+    [∀ i, Fintype (G.toStrategicGame.strategy i)] [∀ i, Nonempty (G.toStrategicGame.strategy i)]
+    {η : N → ℝ} (hη : ∀ i, 0 < η i) {y : ℝ → G.toStrategicGame.mixedExtension.Profile}
+    (hy : G.toStrategicGame.toClassGame.IsLogitPath η y)
+    {μ : G.toStrategicGame.mixedExtension.Profile} (hμ : MapClusterPt μ atTop y) :
+    G.toStrategicGame.IsLogitEquilibrium η μ :=
+  (StrategicGame.isWeightedPotential_one_iff.2
+    G.isExactPotential_rosenthalPotential).isLogitEquilibrium_of_mapClusterPt
+      (w := fun _ => (1 : ℝ)) (fun _ => one_pos) hη hy hμ
 
 end Players

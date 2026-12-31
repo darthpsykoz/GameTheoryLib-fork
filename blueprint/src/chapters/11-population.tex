@@ -1175,3 +1175,96 @@ Haigh's test is in \leanmod{GameTheoryLib.Population.Carrier}, and conflicts wit
   \uses{thm:players-fictitious-play}
   The highest payoffs are at most $3/4$, and the sum of the payoffs is $1$. So the gain is at most $2 \cdot 3/4 - 1 = 1/2$, and Theorem~\ref{thm:players-fictitious-play} applies.
 \end{proof}
+
+\begin{definition}[Logit dynamics with classes]
+  \label{def:class-logit}
+  \lean{GameTheoryLib.ClassGame.IsLogitState, GameTheoryLib.ClassGame.IsLogitPath, GameTheoryLib.ClassGame.isLogitPath_iff, GameTheoryLib.ClassGame.isLogitPath_const_iff}
+  \leanok
+  \uses{def:class-game, def:class-revision, def:logit-rule, def:gibbs-law}
+  Let each class have finitely many actions, and at least one. Let $\eta_\theta$ be the noise of the class $\theta$, and let $L_\theta(x)$ be the Gibbs law with the noise $\eta_\theta$ of the payoffs $F_\theta(x)$. In the \emph{logit dynamics}, $\dot y_\theta = L_\theta(y) - y_\theta$ for all $\theta$ and all $t \ge 0$~\cite[(3.67)]{LasaulceTembine2011}. A \emph{logit state} is a state $x$ with $x_\theta = L_\theta(x)$ for all $\theta$. A path can stay at a state for all times if and only if this is a logit state.
+\end{definition}
+
+\begin{lemma}[Logit gain]
+  \label{lem:logit-gain}
+  \lean{GameTheoryLib.ClassGame.logitGain, GameTheoryLib.ClassGame.logitGain_nonneg, GameTheoryLib.ClassGame.logitGain_eq_zero_iff, GameTheoryLib.ClassGame.gain_le_logitGain_add}
+  \leanok
+  \uses{def:class-logit, def:class-gain}
+  Let there be finitely many classes, and let $\eta_\theta > 0$. For weights $w_\theta$, let $D_\eta(x) = \sum_\theta w_\theta \eta_\theta \sum_a x_{\theta a} \log (x_{\theta a} / L_{\theta a}(x))$. If all $w_\theta \ge 0$, then $D_\eta(x) \ge 0$, and the gain of $x$ is at most $D_\eta(x) + \sum_\theta w_\theta \eta_\theta \log n_\theta$, where $n_\theta$ is the number of actions of the class $\theta$. If all $w_\theta > 0$, then $D_\eta(x) = 0$ if and only if $x$ is a logit state.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The number $\eta_\theta \sum_a x_{\theta a} \log (x_{\theta a} / L_{\theta a}(x))$ is $\eta_\theta \log \sum_b e^{F_{\theta b}(x) / \eta_\theta}$ minus $\sum_a x_{\theta a} F_{\theta a}(x) - \eta_\theta \sum_a x_{\theta a} \log x_{\theta a}$. The first term is at least the highest payoff, and the entropy is at most $\log n_\theta$.
+\end{proof}
+
+\begin{theorem}[Logit states]
+  \label{thm:class-logit-states}
+  \lean{GameTheoryLib.ClassGame.exists_isLogitState, GameTheoryLib.ClassGame.exists_isLogitPath, GameTheoryLib.ClassGame.isNashEquilibrium_of_tendsto_isLogitState, GameTheoryLib.ClassGame.IsContractive.eq_of_isLogitState}
+  \leanok
+  \uses{def:class-logit, def:class-contractive, thm:simplex-path}
+  Let there be finitely many classes.
+  \begin{enumerate}
+    \item If the payoffs are continuous, then there is a logit state for all numbers $\eta_\theta$.
+    \item If the payoffs are Lipschitz in the state and all $\eta_\theta > 0$, then a path of the logit dynamics starts at each state.
+    \item Let the payoffs be continuous, and let the noise of all classes be positive and go to zero. Then each limit of logit states is a Nash equilibrium.
+    \item If the game is contractive for weights $w_\theta > 0$ and all $\eta_\theta > 0$, then there is at most one logit state.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-equilibria, thm:class-revision-rules, lem:logit-gain}
+  For the first part, take the game with the payoffs $L_{\theta a}(x) - x_{\theta a}$. It has a Nash equilibrium $x$ by Theorem~\ref{thm:class-equilibria}. Let $m$ be the payoff of the class $\theta$ there. If $m > 0$, then the actions in use have the difference $m > 0$, and the others have the difference $L_{\theta a}(x) > 0$. But the differences add up to zero. So $m \le 0$, and all differences are zero. The third part follows from Lemma~\ref{lem:logit-gain}. For the last part, let $x$ and $z$ be logit states. Then $\sum_a (L_{\theta a}(z) - L_{\theta a}(x)) (F_{\theta a}(z) - F_{\theta a}(x)) \ge 0$ for each class, and this is zero only if $L_\theta(z) = L_\theta(x)$. In a contractive game, the weighted sum of these numbers is at most zero.
+\end{proof}
+
+\begin{theorem}[The logit dynamics in the long run]
+  \label{thm:class-logit-learning}
+  \lean{GameTheoryLib.MathlibExtras.tendsto_zero_of_hasDerivWithinAt_le, GameTheoryLib.ClassGame.IsLogitPath.weights_pos, GameTheoryLib.ClassGame.IsLogitPath.isLogitState_of_mapClusterPt, GameTheoryLib.ClassGame.IsLogitPath.logitGain_le, GameTheoryLib.ClassGame.IsLogitPath.gain_le, GameTheoryLib.ClassGame.IsContractive.exists_forall_tendsto_logit, GameTheoryLib.ClassGame.exists_forall_tendsto_logit_loadGame}
+  \leanok
+  \uses{def:class-logit, def:class-contractive, thm:class-potential, lem:logit-gain}
+  Let there be finitely many classes, let all $\eta_\theta > 0$ and $w_\theta > 0$, and let $y$ be a path of the logit dynamics.
+  \begin{enumerate}
+    \item Let the payoffs be continuous, and let the game have a continuous potential for the weights $w_\theta$. Then each limit point of $y$ is a logit state.
+    \item Let the payoffs be affine, and let the game be contractive for the weights $w_\theta$. Then $D_\eta(y(t)) \le e^{-t} D_\eta(y(0))$ for $t \ge 0$. There is exactly one logit state, and each path converges to it.
+    \item Take a load game with $c_{\theta b}(s) = d_b(s) + e_{\theta b}$, where all classes have positive shares. Let each $d_b$ be continuous on $[0, 1]$, and let it never grow there. Then there is exactly one logit state, and each path converges to it.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-logit-states, thm:best-response-rate, thm:class-best-response-potential}
+  For $t > 0$, all actions are in use, because $e^t y_{\theta a}(t)$ grows strictly. Let $v = L(y) - y$. By the inequality of Gibbs, $\sum_\theta w_\theta \sum_a v_{\theta a} (F_{\theta a}(y) - \eta_\theta \log y_{\theta a}) \ge D_\eta(y)$. So the potential minus $\sum_\theta w_\theta \eta_\theta \sum_a y_{\theta a} \log y_{\theta a}$ grows at least at the rate $D_\eta$. It is bounded, and $D_\eta$ is continuous in the state, so $D_\eta(y(t)) \to 0$. For affine payoffs, $\frac{d}{dt} D_\eta(y) = A(y, L(y)) - \sum_\theta w_\theta \sum_a v_{\theta a} (F_{\theta a}(y) - \eta_\theta \log y_{\theta a}) \le - D_\eta(y)$. A load game as in the third part is contractive and has a potential. Theorem~\ref{thm:class-logit-states} gives the only logit state.
+\end{proof}
+
+\begin{theorem}[The logit dynamics in finite games]
+  \label{thm:players-logit}
+  \lean{GameTheoryLib.StrategicGame.isLogitState_toClassGame_iff, GameTheoryLib.StrategicGame.exists_isLogitPath_toClassGame, GameTheoryLib.StrategicGame.IsWeightedPotential.isLogitEquilibrium_of_mapClusterPt, GameTheoryLib.StrategicGame.exists_forall_tendsto_logitEquilibrium, GameTheoryLib.StrategicGame.isApproxNashEquilibrium_of_isLogitPath}
+  \leanok
+  \uses{thm:players-as-classes, def:class-logit, def:logit-equilibrium, lem:logit-gain, thm:approximate-improvement}
+  Take a finite game where each player $i$ has at least one action and the noise $\eta_i > 0$. Each player is a class, as in Theorem~\ref{thm:players-as-classes}.
+  \begin{enumerate}
+    \item The logit states are the logit equilibria. A path of the logit dynamics starts at each profile of mixed strategies.
+    \item If the game has a weighted potential with positive weights, then each limit point of a path is a logit equilibrium.
+    \item Let there be two players, and let the sum of their payoffs be constant. Then there is exactly one logit equilibrium, and each path $y$ converges to it. At the time $t \ge 0$, the profile $y(t)$ is an $\epsilon$-equilibrium with $\epsilon = e^{-t} D_\eta(y(0)) + \sum_i \eta_i \log n_i$, where $D_\eta$ has the weights $1$ and $n_i$ is the number of actions of player $i$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:class-logit-states, thm:class-logit-learning, thm:players-potential, thm:players-fictitious-play}
+  The game with classes has a potential by Theorem~\ref{thm:players-potential}. For two players with a constant sum, it is neutral and its payoffs are affine, by Theorem~\ref{thm:players-fictitious-play}. So Theorem~\ref{thm:class-logit-learning} applies.
+\end{proof}
+
+\begin{theorem}[The logit dynamics in matching pennies]
+  \label{thm:pennies-logit}
+  \lean{GameTheoryLib.Examples.CirclingPennies.isLogitEquilibrium_center, GameTheoryLib.Examples.CirclingPennies.tendsto_logit}
+  \leanok
+  \uses{thm:circling-pennies, def:class-logit, def:logit-equilibrium, thm:players-as-classes}
+  In the game of Theorem~\ref{thm:circling-pennies}, each path of the logit dynamics converges to the uniform mixed strategies, for each start and all $\eta_i > 0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:players-logit}
+  Against the uniform strategy, both sides give the same payoff. So the uniform strategies are a logit equilibrium, and Theorem~\ref{thm:players-logit} applies.
+\end{proof}

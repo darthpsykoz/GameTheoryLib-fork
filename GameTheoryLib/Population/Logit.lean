@@ -55,6 +55,10 @@ private theorem total_pos [Nonempty A] (η : ℝ) (u : A → ℝ) : 0 < total η
 noncomputable def logit [Nonempty A] (η : ℝ) (u : A → ℝ) : StdSimplex ℝ A :=
   gibbs η u
 
+/-- The logit choice is the Gibbs law of the payoffs. -/
+theorem logit_eq_gibbs [Nonempty A] (η : ℝ) (u : A → ℝ) : logit η u = gibbs η u := by
+  rfl
+
 /-- The probabilities of the logit choice.
 
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), equation
@@ -244,7 +248,9 @@ private theorem exp_mul_logit_le [Nonempty A] {u v : A → ℝ} {d : ℝ}
         rw [two_mul, Real.exp_add]
         ring
 
-private theorem abs_logit_sub_le [Nonempty A] {u v : A → ℝ} {d : ℝ} (hd : 0 ≤ d)
+/-- If the payoffs change by at most `d` times the noise, then the probabilities of the logit choice
+change by at most `4 * d`. -/
+theorem abs_logit_sub_le [Nonempty A] {u v : A → ℝ} {d : ℝ} (hd : 0 ≤ d)
     (h : ∀ a, |u a / η - v a / η| ≤ d) (a : A) :
     |(logit η u).weights a - (logit η v).weights a| ≤ 4 * d := by
   have h₁ := exp_mul_logit_le h a

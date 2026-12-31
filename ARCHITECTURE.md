@@ -570,7 +570,8 @@ GameTheoryLib/
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
 │   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
-│   └── Stability.lean                    evolutionary stability & contractive games
+│   ├── Stability.lean                    evolutionary stability & contractive games
+│   └── TimeAverage.lean                  averages over time, permanent dynamics (Phase 9F)
 │
 ├── Papers.lean                         (opt-in umbrella) results in publication order
 ├── Papers/
@@ -879,6 +880,7 @@ Active module flow:
   MathlibExtras/MonotoneVI + Population/Stability ──► Population/Contractive
   MathlibExtras/RelativeEntropy ──► Population/Replicator ──► Population/Dominance
   Population/{Contractive, Existence, Replicator, Stability} ──► Population/Convergence
+  Population/Existence ──► Population/TimeAverage
   Population/Stability ──► Population/Carrier
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles
 ```

@@ -11,6 +11,7 @@ public import GameTheoryLib.Population.NormalForm
 public import GameTheoryLib.Population.Replicator
 public import GameTheoryLib.Population.Roles
 public import GameTheoryLib.Population.Stability
+public import GameTheoryLib.Population.TimeAverage
 
 /-!
 # Population games

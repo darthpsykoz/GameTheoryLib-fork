@@ -1088,7 +1088,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E)
+-- Phase 9 · Population games (9A–9B, 9E–9F)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1116,6 +1116,11 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsLipschitz.isNashEquilibrium_of_forall_mem
 #print axioms GameTheoryLib.PopulationGame.finite_setOf_resistsMutants
 #print axioms GameTheoryLib.PopulationGame.IsNashEquilibrium.resistsMutants_iff_sum_mul_lt_zero
+#print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.exists_isNashEquilibrium
+#print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage
+#print axioms GameTheoryLib.PopulationGame.IsReplicatorSolution.tendsto_timeAverage_payoff
+#print axioms GameTheoryLib.PopulationGame.IsPermanent.existsUnique_isNashEquilibrium
+#print axioms GameTheoryLib.PopulationGame.IsPermanent.tendsto_timeAverage
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_exists
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_ofGames_iff
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_forall_resistsMutants
@@ -1814,6 +1819,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.NoCommonBarrier.not_isEvolutionarilyStable_state
 #print axioms GameTheoryLib.Examples.RockPaperScissors.tendsto_center
 #print axioms GameTheoryLib.Examples.RockPaperScissors.not_tendsto_center
+#print axioms GameTheoryLib.Examples.RockPaperScissors.tendsto_timeAverage
 #print axioms GameTheoryLib.Examples.RootPayoffs.isNashEquilibrium_state
 #print axioms GameTheoryLib.Examples.RootPayoffs.groupPayoff_lt_of_eq
 #print axioms GameTheoryLib.Examples.RootPayoffs.not_isEvolutionarilyStable_state

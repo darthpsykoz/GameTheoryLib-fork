@@ -909,3 +909,17 @@ example (M : Mechanism N A) {u : N → A → ℕ} {x : ∀ i, M.message i}
     rwa [Set.mem_singleton_iff.1 hj]⟩)
 
 end VetoPower
+
+section LocationGame
+
+-- With quadratic costs, the prices for the two ends are a Nash equilibrium of the game.
+example : (priceGame (marketShare (fun d => 2 * d ^ 2) 0 1)).toStrategicGame.IsNashEquilibrium
+    ((priceGame _).profile ⟨2, by simp⟩ ⟨2, by simp⟩) := by
+  rw [isNashEquilibrium_priceGame_iff, isPriceEquilibrium_quadratic_iff] <;> norm_num
+
+-- With linear costs, two sellers in the middle of the two halves can still have stable prices.
+example {t : ℝ} (ht : 0 < t) :
+    ∃ p q, IsPriceEquilibrium (marketShare (fun d => t * d) (1 / 4) (1 - 1 / 4)) p q :=
+  (exists_isPriceEquilibrium_symmetric_iff ht (by norm_num) (by norm_num)).2 le_rfl
+
+end LocationGame

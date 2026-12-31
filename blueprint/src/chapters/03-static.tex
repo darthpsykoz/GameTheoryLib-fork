@@ -77,7 +77,7 @@ This chapter develops Phase~2 of GameTheoryLib:
   \item \textbf{Rules that lead to a goal:}
         \leanmod{GameTheoryLib.NormalForm.Implementation}.
   \item \textbf{Votes over options on a line:}
-        \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection} and \leanmod{GameTheoryLib.NormalForm.VetoPower}.
+        \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame} and \leanmod{GameTheoryLib.NormalForm.HotellingLine}.
   \item \textbf{Hidden actions:}
         \leanmod{GameTheoryLib.NormalForm.Contract}, \leanmod{GameTheoryLib.NormalForm.Partnership},
         \leanmod{GameTheoryLib.NormalForm.PartnershipShares}, \leanmod{GameTheoryLib.NormalForm.IncentivePay}.
@@ -3740,4 +3740,87 @@ outcomes.
 \begin{proof}
   \leanok
   The six users like $a$ levels better than level $a$, so $6/10 + a/8 \le 1$ and $a \le 3$. The four users like $7 - a$ levels better, so $4/10 + (7 - a)/8 \le 1$ and $a \ge 3$. By Theorem~\ref{thm:additive-effectivity}, some level satisfies the principle.
+\end{proof}
+
+\section{Two sellers choose places and prices}
+
+\begin{definition}[Two sellers on a line]
+  \label{def:location-game}
+  \lean{GameTheoryLib.marketShare, GameTheoryLib.IsPriceEquilibrium, GameTheoryLib.priceGame, GameTheoryLib.isNashEquilibrium_priceGame_iff}
+  \leanok
+  \uses{def:nash-eq}
+  The customers are spread evenly over $[0,1]$. Two sellers have the places $x$ and $y$ and ask the prices $p \ge 0$ and $q \ge 0$. The way over the distance $d$ costs $c(d)$. The customer at $z$ buys from the first seller if $p + c(|z - x|) < q + c(|z - y|)$. If both sides are equal, then the customer goes to the nearer seller. Let $S$ be the share of the first seller. An \emph{equilibrium of the prices} is a Nash equilibrium of the game with the payoffs $p S$ and $q (1 - S)$~\cite[\S2.1.1]{GabszewiczThisse1992}.
+\end{definition}
+
+\begin{theorem}[The same place]
+  \label{thm:location-same}
+  \lean{GameTheoryLib.isPriceEquilibrium_self_iff}
+  \leanok
+  \uses{def:location-game}
+  If $x = y$, then $p = q = 0$ is the only equilibrium of the prices~\cite[Proposition~1]{GabszewiczThisse1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A customer only looks at the price. If one price is lower than the other, then this seller can ask more, or gains nothing with the price zero and can ask half of the other price. If both prices are equal and positive, then the second seller has no customers and gains by a lower price.
+\end{proof}
+
+\begin{theorem}[Quadratic costs]
+  \label{thm:location-quadratic}
+  \lean{GameTheoryLib.marketShare_quadratic, GameTheoryLib.isPriceEquilibrium_quadratic_iff, GameTheoryLib.existsUnique_isPriceEquilibrium_quadratic, GameTheoryLib.IsPriceEquilibrium.profit_eq}
+  \leanok
+  \uses{def:location-game}
+  Let $c(d) = s d^2$ with $s > 0$, and let $0 \le x < y \le 1$. Then there is exactly one equilibrium of the prices, namely
+  \[ p = \tfrac{1}{3} s (y - x)(2 + x + y), \qquad q = \tfrac{1}{3} s (y - x)(4 - x - y). \]
+  The first seller earns $\tfrac{1}{18} s (y - x)(2 + x + y)^2$, and the second one earns $\tfrac{1}{18} s (y - x)(4 - x - y)^2$~\cite[\S2.1.1]{GabszewiczThisse1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:location-same}
+  Let $D = 2 s (y - x)$ and $A = s (y^2 - x^2) + q$. The first seller has the customers to the left of $(A - p) / D$. So the best price is the larger one of $A / 2$ and $A - D$. In the second case, this seller has all customers. The same holds for the second seller. The four cases give linear equations for $p$ and $q$, and only the case in which both sellers have customers has a solution. The case $x > y$ follows by symmetry, and Theorem~\ref{thm:location-same} is the case $x = y$.
+\end{proof}
+
+\begin{theorem}[The sellers go to the ends]
+  \label{thm:location-ends}
+  \lean{GameTheoryLib.placeProfit, GameTheoryLib.places_are_ends_iff, GameTheoryLib.places_with_prices_are_ends_iff}
+  \leanok
+  \uses{def:location-game}
+  Let the costs be quadratic. Let the sellers first choose places in $[0,1]$, and let the prices then be the equilibrium for these places. Then no seller gains by another place if and only if the places are the two ends of the line~\cite[\S2.2.2]{GabszewiczThisse1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:location-quadratic}
+  Let $x < x' \le y$. Then $(y - x)(2 + x + y)^2 > (y - x')(2 + x' + y)^2$. So the seller on the left gains by a step to the left. In the same way, the seller on the right gains by a step to the right.
+\end{proof}
+
+\begin{theorem}[Linear costs]
+  \label{thm:hotelling}
+  \lean{GameTheoryLib.marketShare_linear, GameTheoryLib.isPriceEquilibrium_linear_iff, GameTheoryLib.exists_isPriceEquilibrium_linear_iff, GameTheoryLib.exists_isPriceEquilibrium_symmetric_iff, GameTheoryLib.profit_lt_of_nearer}
+  \leanok
+  \uses{def:location-game}
+  Let $c(d) = t d$ with $t > 0$, let $0 \le x < y \le 1$, and write $a = x$ and $b = 1 - y$. There is an equilibrium of the prices if and only if
+  \[ \Bigl(1 + \frac{a - b}{3}\Bigr)^2 \ge \frac{4}{3}(a + 2b) \quad\text{and}\quad \Bigl(1 + \frac{b - a}{3}\Bigr)^2 \ge \frac{4}{3}(b + 2a). \]
+  Then it is unique, with $p = t (1 + \frac{a - b}{3})$ and $q = t (1 + \frac{b - a}{3})$~\cite[Proposition~1]{GabszewiczThisse1992}. For $a = b$, the condition is $a \le \frac{1}{4}$. As long as there is an equilibrium, the first seller earns more at a place that is nearer to the other seller.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $\delta = y - x$. If $p < q - t\delta$, then the first seller has all customers and can ask more. If $|p - q| \le t \delta$, then the first seller has the share $(t(x + y) + q - p) / (2t)$. In an equilibrium, both sellers earn something. The first seller can ask a price just below $q - t\delta$ and get all customers, so $q - t\delta \le p S < p$, and in the same way $p - t\delta < q$. So both prices are at the top of a parabola. This gives the two prices, and the two conditions say that $q - t\delta \le p S$ and $p - t\delta \le q (1 - S)$. Conversely, the conditions imply $|p - q| \le t\delta$, and then no other price is better.
+
+  The profit of the first seller is $\frac{1}{18} t (2 + x + y)^2$, and this grows with $x$.
+\end{proof}
+
+\begin{proposition}[Two providers with one station each]
+  \label{prop:two-stations}
+  \lean{GameTheoryLib.Examples.TwoStations.prices_at_ends, GameTheoryLib.Examples.TwoStations.profit_at_ends, GameTheoryLib.Examples.TwoStations.prices_at_thirds, GameTheoryLib.Examples.TwoStations.linear_prices_at_quarters, GameTheoryLib.Examples.TwoStations.no_linear_prices_at_thirds, GameTheoryLib.Examples.TwoStations.undercut_at_thirds}
+  \leanok
+  \uses{thm:location-quadratic, thm:location-ends, thm:hotelling}
+  Two providers have one station each along a street of length one. If the cost of a user is the square of the distance, then the prices are $1$ for stations at the ends, and $\frac{1}{3}$ for stations at $\frac{1}{3}$ and $\frac{2}{3}$. If the cost is the distance, then the prices are $1$ for stations at $\frac{1}{4}$ and $\frac{3}{4}$, and there is no equilibrium for stations at $\frac{1}{3}$ and $\frac{2}{3}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Put the numbers into the theorems. In the last case, a provider who changes from the price $1$ to $\frac{3}{5}$ gets all users and earns $\frac{3}{5}$ instead of $\frac{1}{2}$.
 \end{proof}

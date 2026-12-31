@@ -49,6 +49,7 @@ public import GameTheoryLib.Examples.NormalForm.ThreeRoads
 public import GameTheoryLib.Examples.NormalForm.TippingPoint
 public import GameTheoryLib.Examples.NormalForm.TwoMistakes
 public import GameTheoryLib.Examples.NormalForm.TwoMothers
+public import GameTheoryLib.Examples.NormalForm.TwoStations
 public import GameTheoryLib.Examples.NormalForm.TwoRoute
 public import GameTheoryLib.Examples.NormalForm.UnboundedPotential
 public import GameTheoryLib.Examples.NormalForm.WeakDominance

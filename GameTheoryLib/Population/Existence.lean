@@ -7,7 +7,7 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.ODE.ExistUnique
+import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -18,7 +18,7 @@ import Mathlib.Tactic.Ring
 # Existence and uniqueness for the replicator dynamics
 
 If payoffs are Lipschitz, then exactly one path of the replicator dynamics starts at every state,
-and it exists for all nonnegative times.
+and it exists for all nonnegative times. The path depends continuously on its start.
 
 The proof of existence works with scores. The score of an action is its accumulated payoff, and its
 share is proportional to its initial share times the exponential of its score. The scores solve a
@@ -163,21 +163,21 @@ theorem IsLipschitz.exists_isReplicatorSolution (hK : G.IsLipschitz K) (p : StdS
   rw [tilt_weights]
   field_simp
 
-/-- If payoffs are Lipschitz, then two paths of the replicator dynamics that start at the same state
-agree at all nonnegative times.
-
-Reference: Sandholm, *Population Games and Deterministic Evolutionary Dynamics* (2015), Theorem
-13.3. There, for every mean dynamic with a Lipschitz vector field. -/
-theorem IsReplicatorSolution.eqOn (hK : G.IsLipschitz K) {x y : ℝ → StdSimplex ℝ A}
-    (hx : G.IsReplicatorSolution x) (hy : G.IsReplicatorSolution y) (h₀ : x 0 = y 0) :
-    EqOn x y (Ici 0) := by
-  obtain ⟨L, M, hL, hM⟩ := hK.exists_bound (x 0)
+/-- **Paths depend continuously on the start.** If payoffs are Lipschitz, then the distance between
+two paths of the replicator dynamics grows at most exponentially. The rate `C` is the same for all
+paths. -/
+theorem IsLipschitz.exists_abs_sub_le (hK : G.IsLipschitz K) :
+    ∃ C, ∀ x y, G.IsReplicatorSolution x → G.IsReplicatorSolution y → ∀ t, 0 ≤ t → ∀ a,
+      |(x t).weights a - (y t).weights a| ≤ l1Dist (x 0) (y 0) * Real.exp (C * t) := by
+  rcases isEmpty_or_nonempty (StdSimplex ℝ A) with _ | ⟨⟨p⟩⟩
+  · exact ⟨0, fun x => isEmptyElim (x 0)⟩
+  have : Nonempty (StdSimplex ℝ A) := ⟨p⟩
+  obtain ⟨L, M, hL, hM⟩ := hK.exists_bound p
   let e (z : StdSimplex ℝ A) : A → ℝ := fun a => z.weights a
   have he : Function.Injective e := fun z w h =>
     StdSimplex.weights_inj.mp (Finsupp.ext fun a => congrFun h a)
   let g (z : StdSimplex ℝ A) (a : A) : ℝ :=
     z.weights a * (G.payoff z a - G.groupPayoff z z)
-  have : Nonempty (StdSimplex ℝ A) := ⟨x 0⟩
   let v (w : A → ℝ) : A → ℝ := g (Function.invFun e w)
   have hv (z : StdSimplex ℝ A) : v (e z) = g z :=
     congrArg g (Function.leftInverse_invFun he z)
@@ -243,15 +243,35 @@ theorem IsReplicatorSolution.eqOn (hK : G.IsLipschitz K) {x y : ℝ → StdSimpl
       HasDerivWithinAt (fun s => e (z s)) (v (e (z t))) (Ici 0) t := by
     rw [hv]
     exact hasDerivWithinAt_pi.mpr fun a => hz t ht a
-  intro t ht
-  refine he (ODE_solution_unique_of_mem_Icc_right (a := 0) (b := t) (v := fun _ => v)
+  refine ⟨(2 * M + (2 * L + M) * n : ℝ≥0), fun x y hx hy t ht a => ?_⟩
+  have h₁ : dist (e (x 0)) (e (y 0)) ≤ l1Dist (x 0) (y 0) := by
+    rw [dist_eq_norm, pi_norm_le_iff_of_nonneg (l1Dist_nonneg _ _)]
+    exact fun b => Finset.single_le_sum (f := fun b => |(x 0).weights b - (y 0).weights b|)
+      (fun b _ => abs_nonneg _) (Finset.mem_univ b)
+  have h₂ := dist_le_of_trajectories_ODE_of_mem (a := 0) (b := t) (v := fun _ => v)
     (s := fun _ => range e) (f := fun s => e (x s)) (g := fun s => e (y s))
-    (fun _ _ => hlip) (fun s hs => ?_) (fun s hs => ?_) (fun s _ => ⟨x s, rfl⟩)
-    (fun s hs => ?_) (fun s hs => ?_) (fun s _ => ⟨y s, rfl⟩) (congrArg e h₀) ⟨ht, le_rfl⟩)
-  · exact (hd hx s hs.1).continuousWithinAt.mono Icc_subset_Ici_self
-  · exact (hd hx s hs.1).mono (Ici_subset_Ici.mpr hs.1)
-  · exact (hd hy s hs.1).continuousWithinAt.mono Icc_subset_Ici_self
-  · exact (hd hy s hs.1).mono (Ici_subset_Ici.mpr hs.1)
+    (fun _ _ => hlip) (fun s hs => (hd hx s hs.1).continuousWithinAt.mono Icc_subset_Ici_self)
+    (fun s hs => (hd hx s hs.1).mono (Ici_subset_Ici.mpr hs.1)) (fun s _ => ⟨x s, rfl⟩)
+    (fun s hs => (hd hy s hs.1).continuousWithinAt.mono Icc_subset_Ici_self)
+    (fun s hs => (hd hy s hs.1).mono (Ici_subset_Ici.mpr hs.1)) (fun s _ => ⟨y s, rfl⟩)
+    h₁ t ⟨ht, le_rfl⟩
+  rw [sub_zero, dist_eq_norm] at h₂
+  exact (norm_le_pi_norm (e (x t) - e (y t)) a).trans h₂
+
+/-- If payoffs are Lipschitz, then two paths of the replicator dynamics that start at the same state
+agree at all nonnegative times.
+
+Reference: Sandholm, *Population Games and Deterministic Evolutionary Dynamics* (2015), Theorem
+13.3. There, for every mean dynamic with a Lipschitz vector field. -/
+theorem IsReplicatorSolution.eqOn (hK : G.IsLipschitz K) {x y : ℝ → StdSimplex ℝ A}
+    (hx : G.IsReplicatorSolution x) (hy : G.IsReplicatorSolution y) (h₀ : x 0 = y 0) :
+    EqOn x y (Ici 0) := by
+  obtain ⟨C, hC⟩ := hK.exists_abs_sub_le
+  intro t ht
+  refine StdSimplex.weights_inj.mp (Finsupp.ext fun a => ?_)
+  have h₁ := hC x y hx hy t ht a
+  rw [h₀, show l1Dist (y 0) (y 0) = 0 by simp [l1Dist], zero_mul] at h₁
+  exact sub_eq_zero.mp (abs_nonpos_iff.mp h₁)
 
 end
 

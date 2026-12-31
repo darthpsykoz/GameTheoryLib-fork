@@ -90,6 +90,21 @@ example [Nonempty A] {u : A → A → ℝ} (h : (matching u).IsPermanent) :
   obtain ⟨p, ⟨hp, hp₀⟩, -⟩ := h.existsUnique_isNashEquilibrium
   exact ⟨p, hp, fun x hx h₀ => h.tendsto_timeAverage hp hp₀ hx h₀⟩
 
+-- If a state that uses all actions resists mutants, then the dynamics are permanent.
+example {u : A → A → ℝ} (h : (matching u).ResistsMutants p) (hp : ∀ a, 0 < p.weights a) :
+    (matching u).IsPermanent := by
+  refine isPermanent_of_forall_groupPayoff_lt hp fun z ⟨a, ha⟩ _ =>
+    h.isGloballyEvolutionarilyStable hp z ?_
+  rintro rfl
+  exact (hp a).ne' ha
+
+-- Two paths that start close together are close together at each time.
+example (hK : G.IsLipschitz K) : ∃ C, ∀ x y, G.IsReplicatorSolution x → G.IsReplicatorSolution y →
+    ∀ a, |(x 1).weights a - (y 1).weights a| ≤
+      MathlibExtras.l1Dist (x 0) (y 0) * Real.exp C := by
+  obtain ⟨C, hC⟩ := hK.exists_abs_sub_le
+  exact ⟨C, fun x y hx hy a => by simpa using hC x y hx hy 1 zero_le_one a⟩
+
 -- A strictly dominated action becomes rare.
 example (hG : ∀ a, Continuous fun x => G.payoff x a) {x : ℝ → StdSimplex ℝ A}
     (hx : G.IsReplicatorSolution x) {a b : A} (hab : ∀ y, G.payoff y a < G.payoff y b)

@@ -997,7 +997,8 @@ meet, then no role mixes its choices in a stable behavior. This is Selten's theo
 
 In 9F, the replicator dynamics do not have to converge. If no action almost disappears, then the
 [averages over time](GameTheoryLib/Population/TimeAverage.lean) still converge to the equilibrium that uses all actions. An example is
-[rock, paper, scissors](GameTheoryLib/Examples/Population/RockPaperScissors.lean).
+[rock, paper, scissors](GameTheoryLib/Examples/Population/RockPaperScissors.lean). [Jansen's test](GameTheoryLib/Population/Permanence.lean) shows from
+the rest points at the border that no action almost disappears. An example is [help in a circle](GameTheoryLib/Examples/Population/HelpInACircle.lean).
 
 In 10A, [one-shot deviations](GameTheoryLib/Repeated/Discounted/OneShot.lean) test subgame
 perfection under perfect monitoring and bounded stage payoffs, even with continuous

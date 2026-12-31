@@ -307,6 +307,22 @@ example : ∃ x ∈ Undominated.game.imputations, x ∉ (Undominated.game (U := 
 
 end Undominated
 
+section WeightedGlove
+
+open CoalitionalGame
+
+-- With a very large weight for the owner of the left glove, the others receive almost nothing.
+example : weightedShapleyValue ![98, 1, 1] Glove.game 0 > (0.98 : ℝ) := by
+  rw [Glove.weightedShapleyValue_eq]
+  norm_num
+
+-- If everybody joins with probability one half, there is a pair of gloves in three of eight cases.
+example : (Glove.game (U := ℝ)).multilinearExtension (fun _ => 1 / 2) = 3 / 8 := by
+  rw [Glove.multilinearExtension_eq]
+  norm_num
+
+end WeightedGlove
+
 section Windfall
 
 -- The Shapley value does not always choose from the core, because it is monotone.

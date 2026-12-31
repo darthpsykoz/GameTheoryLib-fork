@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5T | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6G | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8U | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8V | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9B | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10H | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -2562,6 +2562,24 @@ seats.
 
 **Plan & Read.** [Implementation plan](plans/8.md#8u-sharing-costs-and-savings). `[MSZ20]` §17.1.6 and Exercises 18.15, 19.17–19.19
 and 19.30 (historical: `[CPT89]`).
+
+### 8V Random orders and weights
+
+- [x] **The Weber set.** The [Weber set](GameTheoryLib/Coalitional/WeberSet.lean) contains the averages of the marginal vectors, for all
+  probabilities on the orders of the players (`mem_weberSet_iff`). It always contains the core (`core_subset_weberSet`). The two sets are
+  equal if and only if the game is convex (`isConvex_iff_core_eq_weberSet`).
+- [x] **Random coalitions.** The [multilinear extension](GameTheoryLib/Coalitional/MultilinearExtension.lean) is the expected worth of a random
+  coalition. Its integral along the diagonal gives the Shapley value (`shapleyValue_eq_integral`), and its derivatives at one half give
+  the Banzhaf value (`expectedMarginal_half`).
+- [x] **Weights.** With [weighted Shapley values](GameTheoryLib/Coalitional/WeightedShapley.lean), the members of a coalition share its
+  dividend in proportion to their weights. There are formulas with a potential (`weightedShapleyValue_eq_weightedPotential_sub`) and with
+  an integral (`weightedShapleyValue_eq_integral`). A theorem of Kalai and Samet characterizes these values
+  (`satisfiesKalaiSametAxioms_iff`).
+
+**Example.** In the [glove game](GameTheoryLib/Examples/Coalitional/WeightedGlove.lean), a player with a larger weight can receive less.
+
+**Plan & Read.** [Implementation plan](plans/8.md#8v-random-orders-and-weights). `[MoSa02]` §§4 and 5, and `[MSZ20]` Theorem 18.58
+and Remark 18.59 (historical: `[KS87]`, `[Owe72]`, `[Web88]`).
 
 ---
 

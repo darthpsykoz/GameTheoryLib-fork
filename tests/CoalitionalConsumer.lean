@@ -677,3 +677,24 @@ example [LinearOrder N] [LocallyFiniteOrder N] {time loss : N → ℝ}
   exact (Finset.mem_filter.1 hq).2.1
 
 end CostsAndSavings
+
+section Weights
+
+open CoalitionalGame
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+-- If each player always adds the same amount, then the weights do not matter.
+example {G : CoalitionalGame N ℝ} {a w : N → ℝ} (hw : ∀ i, 0 < w i)
+    (h : ∀ i S, i ∉ S → G.worth (insert i S) - G.worth S = a i) : weightedShapleyValue w G = a :=
+  funext fun i => le_antisymm (weightedShapleyValue_le hw fun S hS => (h i S hS).le)
+    (le_weightedShapleyValue hw fun S hS => (h i S hS).ge)
+
+-- If the Weber set has one vector and the core is not empty, then the core has the same vector.
+example {G : CoalitionalGame N ℝ} {x : N → ℝ} (h : G.weberSet = {x}) (hG : G.core.Nonempty) :
+    G.core = {G.shapleyValue} := by
+  have hx : G.shapleyValue = x := by simpa [h] using G.shapleyValue_mem_weberSet
+  rw [hx]
+  exact hG.subset_singleton_iff.1 (h ▸ G.core_subset_weberSet)
+
+end Weights

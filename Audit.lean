@@ -727,7 +727,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8U)
+-- Phase 8 · Coalitional games (8A–8V)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -839,6 +839,18 @@ run_cmd do
 #print axioms GameTheoryLib.CoalitionalGame.isConvex_sequencingGame
 #print axioms GameTheoryLib.CoalitionalGame.shapleyValue_sequencingGame
 #print axioms GameTheoryLib.CoalitionalGame.equalGainSplit_mem_core
+#print axioms GameTheoryLib.CoalitionalGame.mem_weberSet_iff
+#print axioms GameTheoryLib.CoalitionalGame.core_subset_weberSet
+#print axioms GameTheoryLib.CoalitionalGame.isConvex_iff_core_eq_weberSet
+#print axioms GameTheoryLib.CoalitionalGame.shapleyValue_mem_weberSet
+#print axioms GameTheoryLib.CoalitionalGame.multilinearExtension_eq_sum_dividend
+#print axioms GameTheoryLib.CoalitionalGame.hasDerivAt_multilinearExtension
+#print axioms GameTheoryLib.CoalitionalGame.shapleyValue_eq_integral
+#print axioms GameTheoryLib.CoalitionalGame.weightedShapleyValue_eq_weightedPotential_sub
+#print axioms GameTheoryLib.CoalitionalGame.sum_mul_weightedPotential_sub
+#print axioms GameTheoryLib.CoalitionalGame.weightedShapleyValue_eq_integral
+#print axioms GameTheoryLib.CoalitionalGame.le_weightedShapleyValue
+#print axioms GameTheoryLib.CoalitionalGame.satisfiesKalaiSametAxioms_iff
 #print axioms GameTheoryLib.CoalitionalGame.isSuperadditive_superadditiveCover
 #print axioms GameTheoryLib.CoalitionalGame.worth_superadditiveCover_le
 #print axioms GameTheoryLib.CoalitionalGame.superadditiveCover_eq_iff
@@ -1370,6 +1382,8 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.Queue.shapleyValue_eq
 #print axioms GameTheoryLib.Examples.Runway.shapleyValue_eq
 #print axioms GameTheoryLib.Examples.Runway.core_shared_eq_empty_and_dual_nonempty
+#print axioms GameTheoryLib.Examples.Glove.core_ssubset_weberSet
+#print axioms GameTheoryLib.Examples.Glove.weightedShapleyValue_one_one_two
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after
 #print axioms GameTheoryLib.Examples.GloveMarket.core_eq

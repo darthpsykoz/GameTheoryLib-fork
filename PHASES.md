@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AU | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AI | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AJ | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AC | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10J | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -3898,6 +3898,20 @@ In 8O, players exchange goods, and some allocation is stable. In a competitive e
 **Example.** [Two traders](GameTheoryLib/Examples/Coalitional/EdgeworthBox.lean) can agree on a stable allocation without market prices. With enough traders of both kinds, it is not stable any more.
 
 **Plan & Read.** [Implementation plan](plans/8AI.md). `[Kann92]` §7, `[And92]` §1.
+
+### 8AJ Almost market prices
+
+In 8AI, the players like mixtures of bundles, and there are many copies of each player. Now we allow any players, and preferences that are not convex. Then market prices may not exist.
+
+- [x] **[Large sums are almost convex](GameTheoryLib/MathlibExtras/ShapleyFolkman.lean).** Take a point in the convex hull of a sum of sets. It is a sum of points from the convex hulls of the sets, and at most $d$ of these points are not in the sets themselves,
+  where $d$ is the dimension of the space (`exists_sum_eq_of_mem_convexHull_sum`). This is the Shapley–Folkman theorem.
+- [x] **[Almost market prices](GameTheoryLib/Coalitional/PriceGap.lean).** The *price gap* of a player measures how far the own bundle is from the best bundles for the value of the own goods. In a competitive equilibrium, all gaps are zero. Anderson's theorem says that each
+  stable allocation has prices such that all gaps together are at most $4 k M$, for $k$ goods, if no player owns more than $M$ of one good (`PreferenceEconomy.IsStable.exists_sum_priceGap_le`). This does not depend on the number of players.
+- [x] **[Most players have a small gap](GameTheoryLib/Coalitional/PriceGap.lean).** At most $4 k M / ε$ players have a gap of $ε$ or more (`PreferenceEconomy.IsStable.exists_card_priceGap_le`).
+
+**Example.** [Three traders](GameTheoryLib/Examples/Coalitional/ThreeTraders.lean) can each use only one of two goods. There are no market prices. But there is a stable allocation, and with equal prices, its gaps together are at most $1/2$.
+
+**Plan & Read.** [Implementation plan](plans/8AJ.md). `[And92]` §§2–5.
 
 ---
 

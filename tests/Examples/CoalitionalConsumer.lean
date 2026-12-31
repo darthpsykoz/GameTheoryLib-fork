@@ -317,6 +317,18 @@ example {M : Finset (Fin 3 × Fin 3)} {p : Fin 3 → ℝ} (h : IsCompetitive Thr
 
 end ThreeHouses
 
+section ThreeTraders
+
+open GameTheoryLib.Examples.ThreeTraders
+
+-- The general bound for two goods and at most one unit of each.
+example : ∃ p : Fin 2 → ℝ, 0 ≤ p ∧ ∑ l, p l = 1 ∧ ∑ i, economy.priceGap p swap i ≤ 8 := by
+  obtain ⟨p, h₀, h₁, h⟩ :=
+    isStable_swap.exists_sum_priceGap_le isMonotone (M := 1) fun _ _ => le_rfl
+  exact ⟨p, h₀, h₁, h.trans (by norm_num)⟩
+
+end ThreeTraders
+
 section TollRoad
 
 -- The owner of the smallest cut can get everything, or share it with player 1.

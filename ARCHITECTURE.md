@@ -130,6 +130,7 @@ GameTheoryLib/
 │   ├── RelativeEntropy.lean              relative entropy of finite distributions
 │   ├── Riccati.lean                      existence for the Riccati differential equation
 │   ├── SchurComplement.lean              block-matrix Schur complements & invertibility
+│   ├── ShapleyFolkman.lean               the Shapley–Folkman theorem: large sums are almost convex
 │   ├── ShearFlow.lean                    motions that cannot shrink volume (Phase 9T)
 │   ├── SignalInterpolation.lean          interpolation under independent probability rows
 │   ├── SimplexProjection.lean            nearest law to a vector on a finite set
@@ -604,6 +605,7 @@ GameTheoryLib/
 │   ├── ExchangeEconomy.lean              stable allocations of goods without money
 │   ├── MarketPrices.lean                 market prices & the theorem of Debreu and Scarf (Phase 8AI)
 │   ├── EqualTreatment.lean               equal bundles for equal players & market prices exist (Phase 8AI)
+│   ├── PriceGap.lean                     stable allocations almost have market prices (Phase 8AJ)
 │   ├── Flow.lean                         flows through the edges of a coalition
 │   ├── HartMasColell.lean                Hart–Mas-Colell potential of a coalition
 │   ├── Kohlberg.lean                     the prenucleolus by balanced collections, null players
@@ -1031,6 +1033,7 @@ Active module flow:
   MathlibExtras/KakutaniFan ──► MathlibExtras/KKMS
   MathlibExtras/KKMS + Coalitional/Balanced ──► Coalitional/NTU
   Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy ──► Coalitional/MarketPrices ──► Coalitional/EqualTreatment
+  MathlibExtras/ShapleyFolkman + Coalitional/MarketPrices ──► Coalitional/PriceGap
   Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/Core ──► Coalitional/SpanningTree

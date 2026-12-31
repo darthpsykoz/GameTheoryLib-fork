@@ -855,6 +855,21 @@ example {N L : Type*} [Fintype N] [Fintype L] [DecidableEq N] {E : ExchangeEcono
 
 end MarketPrices
 
+section PriceGap
+
+-- If nobody owns anything, then some prices leave no gap in any stable allocation.
+example {N L : Type*} [Fintype N] [Fintype L] [Nonempty N] [Nonempty L] {E : PreferenceEconomy N L}
+    (hE : E.IsMonotone) (h₀ : ∀ i, E.endowment i = 0) {z : N → L → ℝ} (hz : E.IsStable z) :
+    ∃ p : L → ℝ, ∀ i, E.priceGap p z i = 0 := by
+  obtain ⟨p, -, -, hp⟩ := hz.exists_sum_priceGap_le hE (M := 0) (by simp [h₀])
+  rw [mul_zero] at hp
+  exact ⟨p, fun i => (Finset.sum_eq_zero_iff_of_nonneg fun i _ =>
+    PreferenceEconomy.priceGap_nonneg i).1
+      (hp.antisymm (Finset.sum_nonneg fun i _ => PreferenceEconomy.priceGap_nonneg i))
+      i (Finset.mem_univ i)⟩
+
+end PriceGap
+
 section Tribes
 
 open GameTheoryLib.Coalitional

@@ -39,7 +39,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
-Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}.
+Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}.
 
 \section{Imputations and the core}
 
@@ -3310,4 +3310,75 @@ Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanm
   \leanok
   \uses{thm:debreu-scarf}
   A bundle that is better than $(a, a)$ has more than $2 a$ units. So both traders together cannot do better, and one trader alone has only the utility $\sqrt{3} + 1 < 2 \sqrt{1.9}$. If there were prices, then $(1.9, 1.9)$ would cost as much as $(3, 1)$. But then $(\frac{9}{4}, \frac{8}{5})$ is better and costs less. The last part follows from Theorem~\ref{thm:debreu-scarf}.
+\end{proof}
+
+\section{Almost market prices}
+
+\begin{definition}[Price gaps]
+  \label{def:price-gap}
+  \lean{GameTheoryLib.PreferenceEconomy, GameTheoryLib.PreferenceEconomy.allocations, GameTheoryLib.PreferenceEconomy.IsStable, GameTheoryLib.PreferenceEconomy.IsCompetitive, GameTheoryLib.PreferenceEconomy.IsMonotone, GameTheoryLib.PreferenceEconomy.betterCost, GameTheoryLib.PreferenceEconomy.priceGap, GameTheoryLib.ExchangeEconomy.toPreferenceEconomy, GameTheoryLib.ExchangeEconomy.isStable_toPreferenceEconomy, GameTheoryLib.ExchangeEconomy.isCompetitive_toPreferenceEconomy}
+  \leanok
+  \uses{def:competitive, thm:exchange-economy}
+  Now each player $i$ owns $\omega_i \ge 0$ and has any relation $\succ_i$ on bundles. Stable allocations and competitive equilibria are defined as before, with $x \succ_i y$ in place of $u_i(x) > u_i(y)$. The preferences are \emph{monotone} if, for all bundles $y, z \ge 0$ and all $x$ with $x_l > y_l$ for every good $l$, we have $x \succ_i y$, and $y \succ_i z$ implies $x \succ_i z$. The \emph{price gap} of player $i$ at the allocation $z$ and the prices $p$ is
+  \[ g_i(p, z) = | p \cdot z_i - p \cdot \omega_i | + \bigl| \inf \{ p \cdot x - p \cdot \omega_i : x \ge 0,\ x \succ_i z_i \} \bigr|. \]
+  The source counts the second part only if the infimum is negative~\cite[(13)]{Anderson1992}.
+\end{definition}
+
+\begin{proposition}[No gap in equilibrium]
+  \label{prop:no-price-gap}
+  \lean{GameTheoryLib.PreferenceEconomy.IsCompetitive.priceGap_eq_zero, GameTheoryLib.PreferenceEconomy.priceGap_nonneg, GameTheoryLib.PreferenceEconomy.IsMonotone.betterCost_le, GameTheoryLib.PreferenceEconomy.IsMonotone.le_betterCost}
+  \leanok
+  \uses{def:price-gap}
+  Price gaps are not negative. If the preferences are monotone and $z$ is a competitive equilibrium with the prices $p \ge 0$, then $g_i(p, z) = 0$ for all $i$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  We have $p \cdot z_i \le p \cdot \omega_i$ for all $i$, and the sums over $i$ are equal. So $p \cdot z_i = p \cdot \omega_i$. Better bundles cost more than $p \cdot \omega_i$. A little more of each good is better than $z_i$, so the infimum is zero.
+\end{proof}
+
+\begin{theorem}[Shapley--Folkman]
+  \label{thm:shapley-folkman}
+  \lean{GameTheoryLib.MathlibExtras.exists_sum_eq_of_mem_convexHull_sum}
+  \leanok
+  Let $S_1, \dots, S_n$ be sets in a real vector space of finite dimension $d$, and let $x$ be in the convex hull of $S_1 + \dots + S_n$. Then $x = y_1 + \dots + y_n$ with $y_i$ in the convex hull of $S_i$, and at most $d$ of the $y_i$ are not in $S_i$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $x = \sum_i a_i$ with $a_i$ in the convex hull of $S_i$. Let $e_i \in \mathbb{R}^n$ be the unit vectors. The average of the points $(a_i, e_i)$ is in the convex hull of all points $(v, e_i)$ with $v \in S_i$. By Carath\'eodory's theorem, it is a combination of such points that are affinely independent, with positive weights. The sum of the last $n$ coordinates is one for each of these points. So they are also linearly independent, and there are at most $d + n$ of them. The last coordinates show that each $i$ needs at least one point. So at most $d$ of the $i$ need more than one. If $i$ needs only one point, then this point is $y_i \in S_i$.
+\end{proof}
+
+\begin{theorem}[Anderson]
+  \label{thm:anderson-core}
+  \lean{GameTheoryLib.PreferenceEconomy.IsStable.exists_sum_priceGap_le, GameTheoryLib.PreferenceEconomy.IsStable.exists_card_priceGap_le}
+  \leanok
+  \uses{def:price-gap}
+  Let there be at least one player and $k \ge 1$ goods. Let the preferences be monotone, and let $\omega_{i l} \le M$ for each player $i$ and each good $l$. Then for each stable allocation $z$, there are prices $p \ge 0$ with $\sum_l p_l = 1$ and
+  \[ \sum_i g_i(p, z) \le 4 k M . \]
+  So for each $\varepsilon > 0$, at most $4 k M / \varepsilon$ players have a gap of $\varepsilon$ or more~\cite[Theorem~5.1]{Anderson1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-folkman}
+  Let $\Gamma_i$ contain $0$ and all $v$ with $\omega_i + v \ge 0$ and $\omega_i + v \succ_i z_i$. Let $\Gamma = \sum_i \Gamma_i$. A vector $v \in \Gamma$ cannot be negative in each coordinate. Otherwise, the players with $v_i \ne 0$ share $-v$ equally in addition to their bundles $\omega_i + v_i$, and all of them do better.
+
+  Now let $v$ be in the convex hull of $\Gamma$, and write $v = \sum_i y_i$ as in Theorem~\ref{thm:shapley-folkman}. Replace the at most $k$ points $y_i \notin \Gamma_i$ by $0$. All coordinates of $y_i$ are at least $-M$, so each coordinate of the sum grows by at most $k M$. So $v$ has a coordinate that is at least $-k M$. A hyperplane between the convex hull and the vectors with all coordinates less than $-k M$ gives prices $p \ge 0$ with sum one and $p \cdot v \ge -k M$ for all $v \in \Gamma$.
+
+  Let $a_i = p \cdot z_i - p \cdot \omega_i$, and let $b_i$ be the infimum in the gap. Then $\sum_i a_i = 0$, and $b_i \le a_i$, because a little more than $z_i$ is better. By the choice of $p$, we have $\sum_i \min(b_i, 0) \ge -k M$. Finally, $|a_i| + |b_i| \le 2 a_i - 4 \min(b_i, 0)$. The sum over $i$ gives the bound.
+\end{proof}
+
+\begin{proposition}[Three traders]
+  \label{prop:three-traders}
+  \lean{GameTheoryLib.Examples.ThreeTraders.economy, GameTheoryLib.Examples.ThreeTraders.swap, GameTheoryLib.Examples.ThreeTraders.isMonotone, GameTheoryLib.Examples.ThreeTraders.not_isCompetitive, GameTheoryLib.Examples.ThreeTraders.isStable_swap, GameTheoryLib.Examples.ThreeTraders.sum_priceGap_le}
+  \leanok
+  \uses{def:price-gap}
+  Three traders own $(1, 1)$ and like a bundle $(x, y)$ as much as $\max(x, y)$. These preferences are monotone, and there is no competitive equilibrium for any prices. The allocation $(2, 0)$, $(0, 2)$, $(1, 1)$ is stable. For the prices $(\frac12, \frac12)$, the sum of its price gaps is at most $\frac12$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:no-price-gap}
+  Two units of the cheaper good do not cost more than $(1, 1)$. So in an equilibrium, each trader has at least two units of one good. Two traders have the same good, but there are only three units. In a coalition that does better than $(2, 0)$, $(0, 2)$, $(1, 1)$, the first two traders need more than two units of one good, and the third one needs more than one unit. In each case, some good is not enough. With equal prices, all three bundles cost as much as the own goods. Better bundles cost more than $1$ for the first two traders, and more than $\frac12$ for the third one.
 \end{proof}

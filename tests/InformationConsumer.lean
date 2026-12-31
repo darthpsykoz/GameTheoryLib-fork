@@ -367,4 +367,18 @@ example {win : (N → ℝ) → N → ℝ} (hwin : IsHighestBidRule win) {μ : Me
   rw [isUtilityEquilibrium_ownBid_id, hβ] at heq
   exact heq.eq_firstPriceBid hwin h hpos (strictMonoOn_powerBid one_pos h hpos i) i hv
 
+-- The reserve price zero changes no payment.
+example {μ : N → Measure ℝ} [∀ i, IsProbabilityMeasure (μ i)] (h : IsValueSpace μ V) (i : N)
+    (v : ℝ) : reservePay μ i 0 v = allPayBid μ i v := by
+  refine setIntegral_congr_ae measurableSet_Iic ?_
+  filter_upwards [h.ae_rivalLaw] with y hy _ using max_eq_left (h.nonneg y hy)
+
+-- If all values have the same law, then the auction has an equilibrium for every entry fee.
+example {win : (N → ℝ) → N → ℝ} (hwin : IsHighestBidRule win) {μ : Measure ℝ}
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] (h : IsValueSpace (fun _ : N => μ) V) {l : ℝ}
+    (hl : 0 ≤ l) : ∃ r, (secondPriceFee l win).IsEquilibrium (fun _ => μ) V fun _ => feeBid r := by
+  obtain ⟨i⟩ := (inferInstance : Nonempty N)
+  obtain ⟨r, hr0, hr⟩ := exists_mul_rivalLaw_eq (fun _ : N => μ) i hl
+  exact ⟨r, isEquilibrium_secondPriceFee hwin h hr0 fun j => rivalLaw_const_eq μ i j ▸ hr⟩
+
 end Auctions

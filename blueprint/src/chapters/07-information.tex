@@ -19,9 +19,9 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Bayesian games (Phase~5L).}
         \leanmod{GameTheoryLib.Information.Bayesian} treats games with incomplete
         information and a common prior.
-  \item \textbf{Auctions (Phases~5R and~5S).}
+  \item \textbf{Auctions (Phases~5R--5T).}
         \leanmod{GameTheoryLib.Information.Auctions} treats sealed bids for one object,
-        the revenue equivalence theorem, and buyers who avoid risk.
+        the revenue equivalence theorem, buyers who avoid risk, reserve prices and entry fees.
   \item \textbf{Information theory and statistics (Phase~5N).}
         \leanmod{GameTheoryLib.Information.Statistics} treats codes for an unknown source,
         investment, tests and inspections as games.
@@ -1380,4 +1380,81 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   \leanok
   \uses{prop:uniform-auction, thm:auction-uniqueness}
   Here $F(t) = t$ on $[0, 1]$. The revenue is $2 \int_0^1 v^2 / (1 + c) \, dv$, and the second-price auction gives $1/3$.
+\end{proof}
+
+\begin{definition}[Reserve prices and entry fees]
+  \label{def:auction-reserve}
+  \lean{GameTheoryLib.SealedBidAuction.reserveRule, GameTheoryLib.SealedBidAuction.secondPriceReserve, GameTheoryLib.SealedBidAuction.secondPriceFee, GameTheoryLib.SealedBidAuction.feeBid, GameTheoryLib.SealedBidAuction.reservePay}
+  \leanok
+  \uses{def:sealed-bid-auction}
+  With a reserve price $\rho \ge 0$, a bid below $\rho$ never wins. In a first-price auction, the winner pays her bid. In a second-price auction, she pays the highest bid of the others or $\rho$, whichever is higher. With an entry fee $l$ in a second-price auction, a buyer can stay out, and all
+  others pay $l$ in addition to the price~\cite[\S 12.2]{MaschlerSolanZamir2020}. Define
+  \[
+    p_\rho(v) = \mathbb{E}[\max(Y_i, \rho) ; Y_i \le v].
+  \]
+\end{definition}
+
+\begin{lemma}[The payment with a reserve price]
+  \label{lem:reserve-pay}
+  \lean{GameTheoryLib.SealedBidAuction.mul_sub_le_reservePay, GameTheoryLib.SealedBidAuction.mul_sub_reservePay_le, GameTheoryLib.SealedBidAuction.reservePay_self, GameTheoryLib.SealedBidAuction.mul_sub_reservePay_eq}
+  \leanok
+  \uses{def:auction-reserve}
+  Let $F$ be the distribution function of $Y_i$, and let $v \ge \rho$. Then $v F(a) - p_\rho(a) \le v F(v) - p_\rho(v)$ for all $a$. Also, $v F(v) - p_\rho(v) = \int_\rho^v F(t) \, dt$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:small-increments, lem:rival-value}
+  For $x \le y$, the increment of $p_\rho$ lies between $\max(x, \rho) (F(y) - F(x))$ and $\max(y, \rho) (F(y) - F(x))$. This gives the first claim. For the second claim, both sides are $0$ for $v = \rho$. Both increments lie between $(y - x) F(x)$ and $(y - x) F(y)$ for $\rho \le x \le y$, so
+  Lemma~\ref{lem:small-increments} applies to the difference.
+\end{proof}
+
+\begin{theorem}[Auctions with a reserve price]
+  \label{thm:auction-reserve}
+  \lean{GameTheoryLib.SealedBidAuction.reserveBid, GameTheoryLib.SealedBidAuction.measureReal_mul_reserveBid, GameTheoryLib.SealedBidAuction.reserveBid_mem, GameTheoryLib.SealedBidAuction.strictMonoOn_reserveBid, GameTheoryLib.SealedBidAuction.isEquilibrium_firstPriceReserve, GameTheoryLib.SealedBidAuction.isEquilibrium_secondPriceReserve, GameTheoryLib.SealedBidAuction.expectedPayment_secondPriceReserve, GameTheoryLib.SealedBidAuction.revenue_secondPriceReserve, GameTheoryLib.SealedBidAuction.revenue_firstPriceReserve, GameTheoryLib.SealedBidAuction.revenue_firstPriceReserve_eq}
+  \leanok
+  \uses{def:auction-reserve}
+  Let $\rho \ge 0$. In the second-price auction, it is an equilibrium that all buyers bid their values. For the first-price auction, let all values have the same law $\mu$ as in Theorem~\ref{thm:auction-equilibria}. Then the bids $\mathbb{E}[\max(Y_i, \rho) \mid Y_i \le v]$ for
+  $v \ge \rho$ and $v$ for $v < \rho$ form an equilibrium. They are strictly increasing in $v$~\cite[Example~12.34]{MaschlerSolanZamir2020}. If $\mu$ has a finite mean, then both auctions give the expected revenue
+  $\sum_i \int_{[\rho, \infty)} p_\rho \, d\mu$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:reserve-pay, lem:rival-value, thm:revenue-equivalence}
+  The proof is that of Theorem~\ref{thm:auction-equilibria}, with $\max(Y_i, \rho)$ in place of $Y_i$. A buyer with a value $v \ge \rho$ pays $p_\rho(v)$ on average in both auctions, and all others pay nothing. Add the payments.
+\end{proof}
+
+\begin{theorem}[An entry fee does the same as a reserve price]
+  \label{thm:auction-fee}
+  \lean{GameTheoryLib.SealedBidAuction.exists_mul_rivalLaw_eq, GameTheoryLib.SealedBidAuction.isEquilibrium_secondPriceFee, GameTheoryLib.SealedBidAuction.expectedPayment_secondPriceFee, GameTheoryLib.SealedBidAuction.revenue_secondPriceFee}
+  \leanok
+  \uses{def:auction-reserve}
+  Let $l \ge 0$. For every buyer $i$, there is an $r \ge 0$ with $r \, \mathbb{P}(Y_i \le r) = l$. Suppose that the same $r$ has this property for all buyers. Then the second-price auction with the entry fee $l$ has an equilibrium in which a buyer with a value $v \ge r$ bids $v$, and all others stay
+  out~\cite[Example~12.28]{MaschlerSolanZamir2020}. The expected payments are those of the second-price auction with the reserve price $r$. If the values have finite means, then the revenues are also equal.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:rival-value, thm:auction-reserve, thm:revenue-equivalence}
+  The function $r \, \mathbb{P}(Y_i \le r)$ is continuous, zero at $0$ and unbounded. Let $Y_i' = Y_i$ if $Y_i \ge r$, and $Y_i' = 0$ otherwise. This is the highest bid of the others. A buyer with value $v$ who takes part gets at most $\mathbb{E}[\max(v - Y_i', 0)] - l$, and she gets this with the
+  bid $v$. For $v \le r$ this is at most $r \, \mathbb{P}(Y_i \le r) - l = 0$, and for $v \ge r$ it is at least $0$. The payment for $v \ge r$ is $\mathbb{E}[Y_i' ; Y_i \le v] + r \, \mathbb{P}(Y_i \le r) = p_r(v)$.
+\end{proof}
+
+\begin{proposition}[The best reserve price for uniform values]
+  \label{prop:reserve-price}
+  \lean{GameTheoryLib.Examples.ReservePrice.isValueSpace, GameTheoryLib.Examples.ReservePrice.rivalLaw_real_Iic, GameTheoryLib.Examples.ReservePrice.reservePay_eq, GameTheoryLib.Examples.ReservePrice.reserveBid_eq, GameTheoryLib.Examples.ReservePrice.revenueOf, GameTheoryLib.Examples.ReservePrice.revenue_secondPriceReserve_eq, GameTheoryLib.Examples.ReservePrice.revenue_firstPriceReserve_eq_revenueOf, GameTheoryLib.Examples.ReservePrice.revenue_secondPriceFee_eq, GameTheoryLib.Examples.ReservePrice.revenueOf_lt, GameTheoryLib.Examples.ReservePrice.revenueOf_two}
+  \leanok
+  \uses{def:auction-reserve, thm:auction-reserve, thm:auction-fee}
+  The values of $n \ge 2$ buyers are uniform on $[0, 1]$. With the reserve price $\rho \in [0, 1]$, the first-price and the second-price auction give the expected revenue
+  \[
+    \frac{n - 1}{n + 1} + \rho^n - \frac{2 n}{n + 1} \rho^{n + 1}.
+  \]
+  This is largest for $\rho = 1/2$, and only there. The entry fee $2^{-n}$ gives the same revenue as $\rho = 1/2$. For $n = 2$, the revenue is $1/3$ without a reserve price and $5/12$ with the best one~\cite[Example~12.34 and Exercise~12.15]{MaschlerSolanZamir2020}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:reserve-pay, prop:uniform-auction}
+  Here $F(t) = t^{n - 1}$, so $p_\rho(v) = ((n - 1) v^n + \rho^n) / n$. Integrate over $v \in [\rho, 1]$. For the maximum, put $t = 2 \rho$ and use $(n + 1) t^n < 1 + n t^{n + 1}$ for $t \ge 0$ with $t \ne 1$. This follows by induction on $n$.
 \end{proof}

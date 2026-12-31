@@ -67,24 +67,11 @@ private theorem interimPayoff_allPay (hwin : IsHighestBidRule win) (h : IsValueS
 private theorem integrable_win_mul (hwin : IsHighestBidRule win)
     (h : IsValueSpace μ V) (x : ℝ) :
     Integrable (fun w => win (update w i x) i * rivalMax i w) (Measure.pi μ) := by
-  have hm : MeasurableSet (rivalMax i ⁻¹' {y | y ∈ V ∧ y < x} : Set (N → ℝ)) :=
-    measurable_rivalMax i (h.ordConnected.measurableSet.inter measurableSet_Iio)
-  have hg : Integrable ((rivalMax i ⁻¹' {y | y ∈ V ∧ y < x}).indicator (rivalMax i))
-      (Measure.pi μ) := by
-    refine .of_bound ((measurable_rivalMax i).indicator hm).aestronglyMeasurable |x|
-      (.of_forall fun w => ?_)
-    by_cases hw : w ∈ rivalMax i ⁻¹' {y | y ∈ V ∧ y < x}
-    · rw [indicator_of_mem hw, Real.norm_eq_abs, abs_of_nonneg (h.nonneg _ hw.1)]
-      exact hw.2.le.trans (le_abs_self x)
-    · rw [indicator_of_notMem hw, norm_zero]
-      exact abs_nonneg x
-  refine hg.congr ?_
-  filter_upwards [ae_win (b := id) (i := i) hwin h strictMonoOn_id x] with w hw
-  simp only [id_eq] at hw
-  rw [hw]
-  by_cases hw' : w ∈ rivalMax i ⁻¹' {y | y ∈ V ∧ y < x}
-  · rw [indicator_of_mem hw', indicator_of_mem hw', Pi.one_apply, one_mul]
-  · rw [indicator_of_notMem hw', indicator_of_notMem hw', zero_mul]
+  refine integrable_win_mul_of_bdd (b := id) hwin h monotoneOn_id ?_ (abs_nonneg x)
+    (measurable_rivalMax i).aestronglyMeasurable fun w hw hlt => ?_
+  · filter_upwards [ae_pi_ne (μ := μ) x] with w hw j _ using hw j
+  · rw [abs_of_nonneg (h.nonneg _ hw)]
+    exact hlt.le.trans (le_abs_self x)
 
 /-- **Second-price auctions.** All buyers bid their values. The laws can differ between buyers.
 

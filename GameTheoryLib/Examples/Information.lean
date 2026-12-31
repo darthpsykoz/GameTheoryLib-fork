@@ -9,6 +9,7 @@ public import GameTheoryLib.Examples.Information.NonconvexTeam
 public import GameTheoryLib.Examples.Information.PrivateCost
 public import GameTheoryLib.Examples.Information.PrivateMatrix
 public import GameTheoryLib.Examples.Information.Prosecutor
+public import GameTheoryLib.Examples.Information.ReservePrice
 public import GameTheoryLib.Examples.Information.SharedMistake
 public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation
@@ -26,5 +27,5 @@ garblings, persuasion of a judge, news that no experiment can use, biased
 advice, a matrix that only one player knows, quantity competition with a
 private cost, a code for two sources, repeated bets on a coin, an inspector
 who sees a noisy reading, two players who announce their beliefs, and
-auctions with two buyers, who may avoid risk.
+auctions with two buyers, who may avoid risk, and the best reserve price.
 -/

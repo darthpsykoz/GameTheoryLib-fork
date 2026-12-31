@@ -40,6 +40,15 @@ example : ∃ x, IsRevisionPath ((loadGame ChannelLearning.rate).comparisonRule 
     (ChannelLearning.tendsto_comparisonRule one_pos hx)
   exact h.eventually_const_lt (by norm_num [ChannelLearning.balanced_weights])
 
+-- Users with little noise gain at most one percent of a rate unit if they change the channel.
+example : ∃ z : StdSimplex ℝ (Fin 2), z ≠ ChannelLearning.balanced ∧ ∀ a,
+    (loadGame ChannelLearning.rate).payoff z a ≤
+      (loadGame ChannelLearning.rate).groupPayoff z z + 1 / 100 := by
+  obtain ⟨z, hz, h, -⟩ := ChannelLearning.exists_tendsto_logitRule
+    (show (0 : ℝ) < 1 / 100 by norm_num)
+  have := Real.log_le_sub_one_of_pos (zero_lt_two (α := ℝ))
+  exact ⟨z, hz, fun a => (h a).trans (by linarith)⟩
+
 end ChannelLearning
 
 section CrowdedBar
@@ -156,6 +165,12 @@ example {x y : ℝ → StdSimplex ℝ (Fin 3)}
   ⟨RockPaperScissors.tendsto_comparisonRule one_pos le_rfl hx,
     RockPaperScissors.not_tendsto_center le_rfl (isRevisionPath_imitationRule_iff.1 hy)
       (h₀ ▸ h₁)⟩
+
+-- Even with a lot of noise, the logit rule leads to the equilibrium.
+example {x : ℝ → StdSimplex ℝ (Fin 3)}
+    (hx : IsRevisionPath ((matching (RockPaperScissors.payoffs 1 1)).logitRule 100) x) :
+    Tendsto x atTop (𝓝 RockPaperScissors.center) :=
+  RockPaperScissors.tendsto_logitRule le_rfl (by norm_num) hx
 
 end RockPaperScissors
 

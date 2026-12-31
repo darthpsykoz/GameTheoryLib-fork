@@ -1093,7 +1093,7 @@ run_cmd do
 #print axioms GameTheoryLib.SpanningTreeSystem.mem_core_of_next
 #print axioms GameTheoryLib.SpanningTreeSystem.exists_mem_core
 
--- Phase 9 · Population games (9A–9B, 9E–9H)
+-- Phase 9 · Population games (9A–9B, 9E–9I)
 #print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_matching_iff
 #print axioms GameTheoryLib.PopulationGame.exists_isNashEquilibrium
 #print axioms GameTheoryLib.PopulationGame.isEvolutionarilyStable_iff_hasInvasionBarrier
@@ -1141,6 +1141,14 @@ run_cmd do
 #print axioms GameTheoryLib.PopulationGame.IsRevisionPath.eq_zero_of_mapClusterPt
 #print axioms GameTheoryLib.PopulationGame.IsContractive.isNashEquilibrium_of_excessPayoffRule
 #print axioms GameTheoryLib.PopulationGame.IsContractive.isNashEquilibrium_of_comparisonRule
+#print axioms GameTheoryLib.PopulationGame.groupPayoff_le_of_logit_eq
+#print axioms GameTheoryLib.PopulationGame.isNashEquilibrium_of_tendsto_logit
+#print axioms GameTheoryLib.PopulationGame.exists_logit_eq
+#print axioms GameTheoryLib.PopulationGame.IsContractive.eq_of_logit_eq
+#print axioms GameTheoryLib.PopulationGame.IsLipschitz.exists_isRevisionPath_logitRule
+#print axioms GameTheoryLib.PopulationGame.IsRevisionPath.logit_eq_of_isPotential
+#print axioms GameTheoryLib.PopulationGame.exists_forall_tendsto_logitRule_loadGame
+#print axioms GameTheoryLib.PopulationGame.IsContractive.exists_forall_tendsto_logitRule
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_exists
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_ofGames_iff
 #print axioms GameTheoryLib.AsymmetricConflict.isEvolutionarilyStable_iff_forall_resistsMutants

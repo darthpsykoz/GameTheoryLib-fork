@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9H | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9I | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3473,6 +3473,22 @@ imitate, then the shares do not converge to the equilibrium, except from the equ
 it from each start (`RockPaperScissors.tendsto_comparisonRule`).
 
 **Plan & Read.** [Implementation plan](plans/9.md#9h-learning-in-contractive-games). `[LT11]` §6.7.
+
+### 9I The logit rule
+
+- [x] **[Users who make mistakes](GameTheoryLib/Population/Logit.lean).** Agents choose better actions with higher probabilities, but not always the best
+  one. The number $\eta > 0$ is the noise. At a rest point, nobody can gain more than $\eta \log n$ with $n$ actions
+  (`PopulationGame.groupPayoff_le_of_logit_eq`). If the noise goes to zero, then the limits of rest points are equilibria
+  (`PopulationGame.isNashEquilibrium_of_tendsto_logit`). A rest point exists for all continuous payoffs (`PopulationGame.exists_logit_eq`).
+- [x] **[Convergence](GameTheoryLib/Population/LogitLearning.lean).** In potential games, a path comes close again and again only to rest points
+  (`PopulationGame.IsRevisionPath.logit_eq_of_isPotential`). In random matching with a contractive game, there is only one rest point, and all paths
+  converge to it (`PopulationGame.IsContractive.exists_forall_tendsto_logitRule`).
+
+**Examples.** In [rock, paper, scissors](GameTheoryLib/Examples/Population/RockPaperScissors.lean), the paths converge to the equilibrium for each noise, if
+a loss costs at most as much as a win is worth. With [two channels](GameTheoryLib/Examples/Population/ChannelLearning.lean), they converge to loads
+that are almost an equilibrium: nobody can gain more than $\eta \log 2$.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9i-the-logit-rule). `[LT11]` §6.7.
 
 ---
 

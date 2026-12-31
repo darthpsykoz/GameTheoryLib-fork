@@ -1,8 +1,9 @@
 module
 
-public import GameTheoryLib.Population.Potential
+public import GameTheoryLib.Population.LogitLearning
 
 import GameTheoryLib.Population.RevisionExistence
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
@@ -22,6 +23,9 @@ forever (`isReplicatorSolution_crowded`), because nobody shows that the first ch
 they compare the rates of the channels, then the loads converge to the equilibrium, for each start
 (`tendsto_comparisonRule`). It is enough if one of a hundred users compares the rates and all others
 imitate (`tendsto_few_compare`).
+
+With the logit rule, users sometimes choose the worse channel. The loads still converge, but not to
+the equilibrium. In the limit, nobody can gain more than `η * log 2` (`exists_tendsto_logitRule`).
 -/
 
 namespace GameTheoryLib.Examples.ChannelLearning
@@ -138,6 +142,26 @@ theorem tendsto_few_compare {γ : ℝ} (hγ : 0 < γ) {x : ℝ → StdSimplex �
   exact (continuous_const.mul (continuous_drift
     (continuous_comparisonRule continuous_payoff hγ.le) a)).add
       (continuous_const.mul (continuous_drift_imitationRule continuous_payoff a))
+
+/-- **Users who make mistakes.** With the logit rule, all paths converge to the same loads. This is
+not the equilibrium, but no user can gain more than `η * log 2` there. -/
+theorem exists_tendsto_logitRule {η : ℝ} (hη : 0 < η) : ∃ z : StdSimplex ℝ (Fin 2),
+    z ≠ balanced ∧
+      (∀ a, (loadGame rate).payoff z a ≤ (loadGame rate).groupPayoff z z + η * Real.log 2) ∧
+        ∀ x, IsRevisionPath ((loadGame rate).logitRule η) x → Tendsto x atTop (𝓝 z) := by
+  obtain ⟨z, hz, h⟩ := exists_forall_tendsto_logitRule_loadGame continuous_rate strictAnti_rate hη
+  have hrest := (hz z).2 rfl
+  refine ⟨z, ?_, fun a => ?_, h⟩
+  · rintro rfl
+    have h₁ (a : Fin 2) : (loadGame rate).payoff balanced a = 3 := by
+      simp only [loadGame, rate, balanced_weights]
+      fin_cases a <;> norm_num
+    have h₂ := congrArg (fun p => p.weights 0) hrest
+    simp only [logit_weights, h₁, Fin.sum_univ_two, balanced_weights] at h₂
+    have := Real.exp_pos (3 / η)
+    field_simp at h₂
+    norm_num at h₂
+  · simpa using groupPayoff_le_of_logit_eq hη hrest (.single a)
 
 end
 

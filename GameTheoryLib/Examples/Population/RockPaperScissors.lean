@@ -2,9 +2,11 @@ module
 
 public import GameTheoryLib.Population.ContractiveLearning
 public import GameTheoryLib.Population.Convergence
+public import GameTheoryLib.Population.LogitLearning
 public import GameTheoryLib.Population.TimeAverage
 
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -21,7 +23,8 @@ all actions, the relative entropy of the equilibrium is constant if `w = l`, and
 if `w < l`. For `w = l`, the averages of the shares over time still converge to the equilibrium.
 
 Other learning rules do not go in circles. If agents compare the payoffs of the actions instead of
-imitating each other, then the shares converge to the equilibrium, also for `w = l`.
+imitating each other, then the shares converge to the equilibrium, also for `w = l`. The same is
+true for the logit rule with each noise (`tendsto_logitRule`).
 
 Reference: Sandholm, *Population Games and Deterministic Evolutionary Dynamics* (2015), Example
 13.20 for the game, Section 13.7.5.1 for `w > l`, Section 13.5.1.4 for `w = l`, and Example 13.26
@@ -268,6 +271,27 @@ theorem tendsto_excessPayoffRule (hw : 0 < w) (h : l ≤ w) {x : ℝ → StdSimp
     (hx : IsRevisionPath (matching (payoffs w l)).excessPayoffRule x) :
     Tendsto x atTop (𝓝 center) :=
   (isContractive h).tendsto_excessPayoffRule hx fun _ => (isNashEquilibrium_iff hw h).1
+
+/-- At the center, all actions earn the same. So the logit rule rests there, for each noise. -/
+theorem logit_center (η : ℝ) : logit η ((matching (payoffs w l)).payoff center) = center := by
+  have h (a : Fin 3) : (matching (payoffs w l)).payoff center a = (w - l) / 3 := by
+    simp only [matching, iConvexComb_eq_univ_sum, Fin.sum_univ_three, center_weights]
+    fin_cases a <;> simp [payoffs] <;> ring
+  refine StdSimplex.weights_inj.mp (Finsupp.ext fun a => ?_)
+  rw [logit_weights, center_weights]
+  simp only [h, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  have := Real.exp_pos ((w - l) / 3 / η)
+  field_simp
+  norm_num
+
+/-- **Mistakes do not matter here.** If a loss costs at most as much as a win is worth, then all
+paths of the logit rule converge to the center, for each noise. -/
+theorem tendsto_logitRule (h : l ≤ w) {η : ℝ} (hη : 0 < η) {x : ℝ → StdSimplex ℝ (Fin 3)}
+    (hx : IsRevisionPath ((matching (payoffs w l)).logitRule η) x) :
+    Tendsto x atTop (𝓝 center) := by
+  obtain ⟨z, hz, h'⟩ := (isContractive h).exists_forall_tendsto_logitRule hη
+  rw [(hz center).1 (logit_center η)]
+  exact h' x hx
 
 end
 

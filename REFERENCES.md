@@ -235,7 +235,7 @@ statements, and notation in `GameTheoryLib`.
 
 | Key | Role | Source | Scope |
 |---|---|---|---|
-| `[HaSe94]` | Working chapter | Peter Hammerstein & Reinhard Selten, *"Game Theory and Evolutionary Biology"*, ch. 28 of *Handbook of Game Theory with Economic Applications*, vol. 2 (Elsevier, 1994) | Haigh's test, §3.4, and conflicts with roles, §6 (`Population/Carrier`, `Population/Roles`, `Examples/Population/HawksWithRoles`, Phase 9C). |
+| `[HaSe94]` | Working chapter | Peter Hammerstein & Reinhard Selten, *"Game Theory and Evolutionary Biology"*, ch. 28 of *Handbook of Game Theory with Economic Applications*, vol. 2 (Elsevier, 1994) | Haigh's test, §3.4, and conflicts with roles, §6 (`Population/Carrier`, `Population/Roles`, `Examples/Population/HawksWithRoles`, Phase 9E). |
 | `[San15]` | Survey chapter | William H. Sandholm, *"Population Games and Deterministic Evolutionary Dynamics"*, *Handbook of Game Theory with Economic Applications* 4, ch. 13, 703–778 (2015) | Population games, evolutionary stability & contractive games, §§13.2.1 and 13.7.1–13.7.4, and existence of equilibria, Theorem 13.1 (`Population/Defs`, `Population/Equilibrium`, `Population/Stability`, `Population/Contractive`, Phase 9A); replicator dynamics, Theorems 13.3 and 13.10, Lemma 13.1 and §§13.5.1.3, 13.7.5.1 and 13.8.1 (`Population/Replicator`, `Population/Existence`, `Population/Dominance`, `Population/Convergence`, Phase 9B). See the [errata and proof notes](plans/San15-errata.md). |
 
 *(Supplementary reference used for early worked examples and intuition: `[LaV06]` Steven M. LaValle, *Planning Algorithms*, Cambridge University Press, 2006, §9.3.)*

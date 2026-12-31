@@ -546,7 +546,7 @@ GameTheoryLib/
 │   └── WeightedMajority.lean             the nucleolus as weights of the players
 ├── Population.lean                     (umbrella)
 ├── Population/                         games in large populations
-│   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9C)
+│   ├── Carrier.lean                      Haigh's test, finitely many stable states (Phase 9E)
 │   ├── Contractive.lean                  existence & uniqueness of equilibria in contractive games
 │   ├── Convergence.lean                  stable states attract the replicator dynamics
 │   ├── Defs.lean                         PopulationGame, Nash equilibrium & random-matching payoffs
@@ -555,7 +555,7 @@ GameTheoryLib/
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
-│   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9C)
+│   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
 │   └── Stability.lean                    evolutionary stability & contractive games
 │
 ├── Papers.lean                         (opt-in umbrella) results in publication order

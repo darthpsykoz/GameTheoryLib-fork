@@ -569,7 +569,10 @@ GameTheoryLib/
 │   ├── Existence.lean                    global solutions of the replicator dynamics, uniqueness
 │   ├── NormalForm.lean                   random-matching equilibrium bridge to symmetric two-player games
 │   ├── Permanence.lean                   Jansen's test for permanent dynamics (Phase 9F)
+│   ├── Potential.lean                    potential games & learning in the long run (Phase 9G)
 │   ├── Replicator.lean                   replicator dynamics, rest points & limits
+│   ├── Revision.lean                     rules for changing the action & their mixtures (Phase 9G)
+│   ├── RevisionExistence.lean            paths of these rules exist for all times (Phase 9G)
 │   ├── Roles.lean                        conflicts with roles, Selten's theorem (Phase 9E)
 │   ├── Stability.lean                    evolutionary stability & contractive games
 │   └── TimeAverage.lean                  averages over time, permanent dynamics (Phase 9F)
@@ -882,6 +885,9 @@ Active module flow:
   MathlibExtras/RelativeEntropy ──► Population/Replicator ──► Population/Dominance
   Population/{Contractive, Existence, Replicator, Stability} ──► Population/Convergence
   Population/Existence ──► Population/TimeAverage ──► Population/Permanence
+  Population/Replicator ──► Population/Revision
+  MathlibExtras/GlobalSolution + Population/Revision ──► Population/RevisionExistence
+  Population/{Equilibrium, Revision, Stability} ──► Population/Potential
   Population/Stability ──► Population/Carrier
   NormalForm/TwoPlayer + Population/Stability ──► Population/Roles
 ```

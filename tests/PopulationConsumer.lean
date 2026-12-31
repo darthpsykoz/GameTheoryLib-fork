@@ -126,3 +126,25 @@ example (hK : G.IsLipschitz K) {a : A}
   (isEvolutionarilyStable_single hK.continuous_payoff h).eventually_tendsto hK.continuous_payoff
 
 end Replicator
+
+section Revision
+
+-- In a game with common interests, the comparison rule leads to equilibria from each start.
+example [Fintype A] {u : A → A → ℝ} {K : ℝ} (hK : ∀ a b, |u a b| ≤ K) (hu : ∀ a b, u a b = u b a)
+    (y : StdSimplex ℝ A) : ∃ x, IsRevisionPath ((matching u).comparisonRule 1) x ∧ x 0 = y ∧
+      ∀ z, MapClusterPt z atTop x → (matching u).IsNashEquilibrium z := by
+  obtain ⟨x, hx, rfl⟩ := (isLipschitz_matching hK).exists_isRevisionPath_comparisonRule le_rfl y
+  exact ⟨x, hx, rfl, fun z => hx.isNashEquilibrium_of_commonInterest hu
+    (continuous_drift (continuous_comparisonRule (continuous_payoff_matching u) zero_le_one))
+    (hasPositiveCorrelation_comparisonRule one_pos) (hasNashStationarity_comparisonRule one_pos)⟩
+
+-- The excess payoff rule finds the equilibrium of a load game.
+example [Fintype A] [Nonempty A] {c : A → ℝ → ℝ} (hc : ∀ a, Continuous (c a))
+    (hc' : ∀ a, StrictAnti (c a)) : ∃ z, (loadGame c).IsNashEquilibrium z ∧
+      ∀ x, IsRevisionPath (loadGame c).excessPayoffRule x → Tendsto x atTop (𝓝 z) := by
+  obtain ⟨z, hz, h⟩ := exists_forall_tendsto_loadGame hc hc'
+  exact ⟨z, (hz z).2 rfl, h _
+    (continuous_drift (continuous_excessPayoffRule (continuous_payoff_loadGame hc)))
+    hasPositiveCorrelation_excessPayoffRule hasNashStationarity_excessPayoffRule⟩
+
+end Revision

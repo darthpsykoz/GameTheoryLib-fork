@@ -21,7 +21,7 @@ proved results.
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6C, 6E–6J | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
-| [9. Population games](#9-population-games) | 9A–9B, 9E–9F | Which population states are stable, and does the population reach them? | `Population/` |
+| [9. Population games](#9-population-games) | 9A–9B, 9E–9G | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10I | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
@@ -3426,6 +3426,26 @@ If each type [helps only the next type in a circle](GameTheoryLib/Examples/Popul
 (`HelpInACircle.isPermanent`), although no state is evolutionarily stable for four or more types.
 
 **Plan & Read.** [Implementation plan](plans/9.md#9f-averages-over-time). `[HaSe94]` §5.2.
+
+### 9G Rules for changing the action
+
+- [x] **[Three rules](GameTheoryLib/Population/Revision.lean).** Agents can switch to actions that earn more than the average (Brown, von Neumann and
+  Nash), to actions that earn more than their own (Smith), or they can imitate others. The first two rules rest exactly at the Nash equilibria
+  (`PopulationGame.hasNashStationarity_excessPayoffRule`, `PopulationGame.hasNashStationarity_comparisonRule`). Imitation gives the replicator dynamics
+  (`PopulationGame.drift_imitationRule`).
+- [x] **Mixed populations.** Let agents move to better actions on average, for all rules in use. If one part of the population uses a rule that rests
+  exactly at the equilibria, then this is true for the whole population (`PopulationGame.hasNashStationarity_mixture`).
+- [x] **[Potential games](GameTheoryLib/Population/Potential.lean).** With such rules, a path comes close again and again only to equilibria
+  (`PopulationGame.IsRevisionPath.isNashEquilibrium_of_mapClusterPt`). If the payoff of each action falls with its own share, then all paths converge
+  to the only equilibrium (`PopulationGame.exists_forall_tendsto_loadGame`).
+- [x] **[Existence](GameTheoryLib/Population/RevisionExistence.lean).** If the rates are Lipschitz, then a path starts at each state
+  (`PopulationGame.IsLipschitzRule.exists_isRevisionPath`).
+
+**Examples.** Users choose [one of two channels](GameTheoryLib/Examples/Population/ChannelLearning.lean). If all users imitate, then they can stay on the
+worse channel forever. If one percent compares the rates, then the loads converge to the equilibrium.
+[Two rules can cancel each other](GameTheoryLib/Examples/Population/CancellingRules.lean), although each of them rests only at the equilibrium.
+
+**Plan & Read.** [Implementation plan](plans/9.md#9g-rules-for-changing-the-action). `[LT11]` §6.7, and `[San15]`.
 
 ---
 

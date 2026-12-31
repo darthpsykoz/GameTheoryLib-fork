@@ -40,6 +40,7 @@ public import GameTheoryLib.Coalitional.Nakamura
 public import GameTheoryLib.Coalitional.Nucleolus
 public import GameTheoryLib.Coalitional.OwenValue
 public import GameTheoryLib.Coalitional.PotentialGames
+public import GameTheoryLib.Coalitional.PriceGap
 public import GameTheoryLib.Coalitional.ProbabilisticValue
 public import GameTheoryLib.Coalitional.ReducedGame
 public import GameTheoryLib.Coalitional.Sequencing

@@ -1156,6 +1156,17 @@ example {ι : Type*} [Fintype ι] {p x : StdSimplex ℝ ι}
 
 end RelativeEntropy
 
+section ShapleyFolkman
+
+open scoped Pointwise in
+-- On the real line, at most one point of the sum is not in its own set.
+example {n : ℕ} (s : Fin n → Set ℝ) {x : ℝ} (hx : x ∈ convexHull ℝ (∑ i, s i)) :
+    ∃ y : Fin n → ℝ, ∑ i, y i = x ∧ {i | y i ∉ s i}.ncard ≤ 1 := by
+  obtain ⟨y, -, h₁, h₂⟩ := exists_sum_eq_of_mem_convexHull_sum s hx
+  exact ⟨y, h₁, by simpa using h₂⟩
+
+end ShapleyFolkman
+
 section ShearFlow
 
 open MeasureTheory

@@ -1081,7 +1081,7 @@ run_cmd do
 #print axioms GameTheoryLib.MeanFieldGame.isEquilibrium_of_forall_actionValue_le
 #print axioms GameTheoryLib.MeanFieldGame.exists_isEquilibrium
 
--- Phase 8 · Coalitional games (8A–8Z, 8AA–8AI)
+-- Phase 8 · Coalitional games (8A–8Z, 8AA–8AJ)
 #print axioms GameTheoryLib.CoalitionalGame.core_subset_imputations
 #print axioms GameTheoryLib.CoalitionalGame.imputations_nonempty_iff
 #print axioms GameTheoryLib.CoalitionalGame.convex_core
@@ -2195,6 +2195,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.EdgeworthBox.isStable_unequal
 #print axioms GameTheoryLib.Examples.EdgeworthBox.not_isCompetitive
 #print axioms GameTheoryLib.Examples.EdgeworthBox.exists_not_isStable
+
+-- Almost market prices (8AJ)
+#print axioms GameTheoryLib.MathlibExtras.exists_sum_eq_of_mem_convexHull_sum
+#print axioms GameTheoryLib.PreferenceEconomy.IsCompetitive.priceGap_eq_zero
+#print axioms GameTheoryLib.PreferenceEconomy.IsStable.exists_sum_priceGap_le
+#print axioms GameTheoryLib.PreferenceEconomy.IsStable.exists_card_priceGap_le
+#print axioms GameTheoryLib.Examples.ThreeTraders.not_isCompetitive
+#print axioms GameTheoryLib.Examples.ThreeTraders.isStable_swap
+#print axioms GameTheoryLib.Examples.ThreeTraders.sum_priceGap_le
 
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_before
 #print axioms GameTheoryLib.Examples.SecurityCouncil.shapleyValue_after

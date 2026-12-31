@@ -70,6 +70,7 @@ public import GameTheoryLib.MathlibExtras.QuadraticOptimization
 public import GameTheoryLib.MathlibExtras.RelativeEntropy
 public import GameTheoryLib.MathlibExtras.Riccati
 public import GameTheoryLib.MathlibExtras.SchurComplement
+public import GameTheoryLib.MathlibExtras.ShapleyFolkman
 public import GameTheoryLib.MathlibExtras.ShearFlow
 public import GameTheoryLib.MathlibExtras.SignalInterpolation
 public import GameTheoryLib.MathlibExtras.SimplexFlow

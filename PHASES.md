@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BG | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BH | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1504,6 +1504,17 @@ All payoffs in this library are numbers, and random payoffs are compared by thei
 **Examples.** [Two natural choices](GameTheoryLib/Examples/NormalForm/LotteryChoices.lean) violate the conditions. Many people like a certain prize better than a larger risky one, but change their mind if both become less likely. And a planner may want to throw a coin between two equally bad outcomes.
 
 **Plan & Read.** [Implementation plan](plans/2BG.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §4, `[Har92]` §4, `[MSZ20]` §§2.2–2.5.
+
+### 2BH Subjective probabilities and stochastic dominance
+
+Two more questions about lotteries. Where do the probabilities come from if nobody knows them? And when do all reasonable players agree on the better lottery?
+
+- [x] **[The theorem of Anscombe and Aumann](GameTheoryLib/NormalForm/SubjectiveProbability.lean).** An act gives a lottery for each state of the world. A preference over acts satisfies five simple conditions if and only if the player has probabilities for the states and maximizes an expected utility (`isSubjectivePreference_iff`). The probabilities are unique (`IsSubjectiveUtility.prob_eq`), so the choices of a player show the beliefs.
+- [x] **[Risk and stochastic dominance](GameTheoryLib/NormalForm/StochasticDominance.lean).** A player avoids risk if and only if the utility of money is concave (`isRiskAverse_iff_concaveOn`). All players who like money prefer one lottery if and only if it makes small amounts less likely (`forall_monotone_iff`). There is a similar test for all players who also avoid risk (`forall_monotone_concave_iff`).
+
+**Example.** In [Ellsberg's urn](GameTheoryLib/Examples/NormalForm/UnknownUrn.lean), many people prefer bets with known probabilities. No beliefs explain these choices, but a look at the worst case does. The same file compares a safe amount with a coin.
+
+**Plan & Read.** [Implementation plan](plans/2BH.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §§4, 7, 8, `[MSZ20]` §2.7.
 
 ---
 

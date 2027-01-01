@@ -60,8 +60,10 @@ public import GameTheoryLib.NormalForm.Smoothness
 public import GameTheoryLib.NormalForm.SocialUtility
 public import GameTheoryLib.NormalForm.Stackelberg
 public import GameTheoryLib.NormalForm.StandardBestResponse
+public import GameTheoryLib.NormalForm.StochasticDominance
 public import GameTheoryLib.NormalForm.StrictlyPerfect
 public import GameTheoryLib.NormalForm.StrongEquilibrium
+public import GameTheoryLib.NormalForm.SubjectiveProbability
 public import GameTheoryLib.NormalForm.Supermodular
 public import GameTheoryLib.NormalForm.SupermodularRationalizable
 public import GameTheoryLib.NormalForm.ThreeSellers
@@ -82,7 +84,7 @@ its order, improvement dynamics, potential and congestion games, weakly acyclic 
 supermodular games, smoothness, Stackelberg commitment, variational inequalities, Hodge
 decomposition, rules of a game that lead to a goal, votes over options on a line, parties with
 free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
-preferences over lotteries and expected utility,
+preferences over lotteries, expected utility, and beliefs from choices,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,
 and minimax theory.
 -/

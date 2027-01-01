@@ -1204,3 +1204,33 @@ example {O : Type} [Fintype O] [DecidableEq O] {R : (O → ℝ) → (O → ℝ) 
   rw [hsum p hp, hsum q hq]
 
 end ExpectedUtility
+
+section SubjectiveProbability
+
+-- If each state can replace each other state, then all states are equally likely.
+example {E : Type} [AddCommGroup E] [Module ℝ E] {C : Set E} (hC : Convex ℝ C)
+    {R : (Fin 2 → E) → (Fin 2 → E) → Prop} {π : Fin 2 → ℝ} {u : E → ℝ}
+    (h : IsSubjectiveUtility C R π u)
+    (hR : ∀ f g, R (f ∘ Equiv.swap 0 1) (g ∘ Equiv.swap 0 1) ↔ R f g) : π 0 = π 1 := by
+  have h' : IsSubjectiveUtility C R (π ∘ Equiv.swap 0 1) u := by
+    refine ⟨⟨fun s => h.mem_lotteries.1 _, ?_⟩, h.isLinearUtility, h.exists_lt,
+      fun f hf g hg => ?_⟩
+    · exact (Equiv.sum_comp _ π).trans h.mem_lotteries.2
+    · rw [← hR, h.iff_le (f ∘ _) (fun s => hf _) (g ∘ _) fun s => hg _]
+      simp [Fin.sum_univ_two, add_comm]
+  simpa using congrFun (h.prob_eq hC h') 0
+
+end SubjectiveProbability
+
+section StochasticDominance
+
+-- If `p` is better for all players who like money, then its mean is not smaller.
+example {O : Type} [Fintype O] {p q x : O → ℝ} (hp : p ∈ lotteries O) (hq : q ∈ lotteries O)
+    (h : ∀ t, ∑ o with x o ≤ t, p o ≤ ∑ o with x o ≤ t, q o) : ∑ o, q o * x o ≤ ∑ o, p o * x o :=
+  (forall_monotone_iff hp hq x).2 h id monotone_id
+
+-- A player who only counts the amount is risk averse.
+example : IsRiskAverse Set.univ id :=
+  (isRiskAverse_iff_concaveOn convex_univ).2 (concaveOn_id convex_univ)
+
+end StochasticDominance

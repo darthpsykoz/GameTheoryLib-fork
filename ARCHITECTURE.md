@@ -224,6 +224,8 @@ GameTheoryLib/
 │   ├── LawMaking.lean                    laws, vetoes and agencies (Phase 2BP)
 │   ├── FineComparison.lean               events that can be split into small parts (Phase 2BQ)
 │   ├── SavageProbability.lean            Savage's theorem: probabilities from comparisons (Phase 2BQ)
+│   ├── SavagePreference.lean             Savage's conditions for choices between acts (Phase 2BR)
+│   ├── SavageUtility.lean                Savage's theorem: subjective expected utility (Phase 2BR)
 │   ├── AccidentLaw.lean                  standards of care for an injurer and a victim (Phase 2BI)
 │   ├── ContractDamages.lean              expectation and reliance damages for a broken contract (Phase 2BI)
 │   ├── VoluntaryGifts.lean               gifts for a public good are too small (Phase 8AV)
@@ -888,6 +890,7 @@ Active module flow:
   NormalForm/ExpectedUtility ──► NormalForm/PartialPreference
   MathlibExtras/LinearProgramming + NormalForm/ExpectedUtility ──► NormalForm/ComparativeProbability
   NormalForm/FineComparison ──► NormalForm/SavageProbability
+  NormalForm/SavageProbability ──► NormalForm/SavagePreference ──► NormalForm/SavageUtility
   MathlibExtras/SimplexProduct + NormalForm/{ExpectedUtility, MixedStrategy} ──► NormalForm/ComparisonUtility
   NormalForm/ChoiceFunctions ──► NormalForm/ThresholdPreference
   NormalForm/BestResponseEquivalence ──► NormalForm/RiskDominance

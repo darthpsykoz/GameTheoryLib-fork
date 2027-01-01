@@ -2179,6 +2179,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RandomNumber.share_singleton
 #print axioms GameTheoryLib.Examples.RandomNumber.share_even
 
+-- Phase 2BR · Savage's theorem on choices between acts
+#print axioms GameTheoryLib.IsSavagePreference.isFineComparison
+#print axioms GameTheoryLib.IsSavagePreference.exists_probability
+#print axioms GameTheoryLib.IsSavagePreference.exists_share
+#print axioms GameTheoryLib.IsSavagePreference.exists_actUtility
+#print axioms GameTheoryLib.IsSavagePreference.actUtility_unique
+#print axioms GameTheoryLib.isSavagePreference_iff
+#print axioms GameTheoryLib.Examples.NumberPrizes.isSavagePreference
+#print axioms GameTheoryLib.Examples.NumberPrizes.value_of_book
+#print axioms GameTheoryLib.Examples.NumberPrizes.not_urn
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

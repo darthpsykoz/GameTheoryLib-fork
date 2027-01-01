@@ -1660,3 +1660,15 @@ example : share {n | Even n}ᶜ = 1 / 2 := by
   linarith
 
 end RandomNumber
+
+section NumberPrizes
+
+open GameTheoryLib.Examples GameTheoryLib.Examples.NumberPrizes
+
+-- A book for sure is better than a trip that is only for the number seven.
+example : Better (fun _ => .book) (bet .trip {7} .nothing) := by
+  rw [Better, actUtility_const RandomNumber.isAdditiveProbability_share,
+    actUtility_bet RandomNumber.isAdditiveProbability_share, RandomNumber.share_singleton]
+  norm_num [value]
+
+end NumberPrizes

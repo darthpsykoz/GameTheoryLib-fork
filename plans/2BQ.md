@@ -17,4 +17,6 @@ Follow `[Fis94]` §6, Theorem 6.1. The chapter states the theorem and refers to 
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: Villegas' condition for probabilities that are additive for infinitely many events, and Savage's theorem on acts (Theorem 7.1).
+Savage's theorem on acts (Theorem 7.1) is in [phase 2BR](2BR.md).
+
+Not covered: Villegas' condition for probabilities that are additive for infinitely many events.

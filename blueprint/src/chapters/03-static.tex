@@ -120,6 +120,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.LawMaking}.
   \item \textbf{Savage's theorem on probabilities:}
         \leanmod{GameTheoryLib.NormalForm.FineComparison} and \leanmod{GameTheoryLib.NormalForm.SavageProbability}.
+  \item \textbf{Savage's theorem on acts:}
+        \leanmod{GameTheoryLib.NormalForm.SavagePreference} and \leanmod{GameTheoryLib.NormalForm.SavageUtility}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -7049,4 +7051,110 @@ Let $S$ be a set of states. An event is a subset of $S$. Let $A \succ B$ mean th
   \leanok
   \uses{thm:savage-probability}
   Limits along an ultrafilter exist for bounded sequences, and they are additive. For $c \in [0, 1]$, go through the elements of $A$ and choose the next one if the number of chosen elements is otherwise smaller than $\lfloor c k \rfloor$ after $k$ elements. The chosen elements have the probability $c\, \pi(A)$.
+\end{proof}
+
+\section{Savage's theorem on choices between acts}
+
+Let $S$ be a set of states and $X$ a set of outcomes. An \emph{act} is a function $f \colon S \to X$. We write $x$ also for the act that always gives the outcome $x$. For an event $A \subseteq S$, let $f_A g$ be the act that is $f$ on $A$ and $g$ outside of $A$. The act $x_A y$ is a \emph{bet} on $A$.
+
+\begin{definition}[Savage's conditions]
+  \label{def:savage-preference}
+  \lean{GameTheoryLib.splice, GameTheoryLib.bet, GameTheoryLib.IsNullEvent, GameTheoryLib.IsSavagePreference}
+  \leanok
+  Let $f \succ g$ mean that the player prefers $f$ to $g$. An event $A$ is \emph{null} if $f \succ g$ never holds for two acts that are equal outside of $A$. The relation $\succ$ satisfies \emph{Savage's conditions} if the following holds~\cite[\S7, P1--P6]{Fishburn1994}.
+  \begin{enumerate}
+    \item[P1.] Never $f \succ g$ and $g \succ f$. If $f \succ h$, then $f \succ g$ or $g \succ h$ for each act $g$.
+    \item[P2.] Let $f = f'$ and $g = g'$ on $A$, and $f = g$ and $f' = g'$ outside of $A$. If $f \succ g$, then $f' \succ g'$.
+    \item[P3.] If $A$ is not null, then $x_A h \succ y_A h$ if and only if $x \succ y$, for all outcomes $x$, $y$ and acts $h$.
+    \item[P4.] Let $x \succ y$ and $x' \succ y'$. If $x_A y \succ x_B y$, then $x'_A y' \succ x'_B y'$.
+    \item[P5.] There are outcomes $x$ and $y$ with $x \succ y$.
+    \item[P6.] If $f \succ g$ and $x$ is an outcome, then $S$ can be divided into finitely many events, such that $x_C f \succ g$ and $f \succ x_C g$ for each of these events $C$.
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}[Probabilities from bets]
+  \label{lem:savage-bets}
+  \lean{GameTheoryLib.IsSavagePreference.isFineComparison, GameTheoryLib.IsSavagePreference.exists_probability, GameTheoryLib.IsSavagePreference.isNullEvent_iff}
+  \leanok
+  \uses{def:savage-preference, def:fine-comparison, def:additive-probability}
+  Let $\succ$ satisfy Savage's conditions.
+  \begin{enumerate}
+    \item Let $x \succ y$. The relation ``$x_A y \succ x_B y$'' between the events $A$ and $B$ is a fine comparison.
+    \item There is an additive probability $\pi$ such that, for all $x \succ y$ and all $A$ and $B$, $x_A y \succ x_B y$ is equivalent to $\pi(A) > \pi(B)$. For each event $A$ and each $c \in [0, 1]$, there is an event $B \subseteq A$ with $\pi(B) = c\, \pi(A)$.
+    \item Let $\pi$ be as in~(2). An event $A$ is null if and only if $\pi(A) = 0$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{thm:savage-probability}
+  For~(1), each condition of a fine comparison follows from one or two of Savage's conditions. For the last one, use P6 with the outcome $x$. Part~(2) is Savage's theorem on probabilities. By P4, the probability does not depend on the prizes. For~(3), a bet on a null event is as good as a bet on $\emptyset$. Conversely, if $A$ is not null, then $x_A y \succ y$ by P3.
+\end{proof}
+
+\begin{lemma}[An outcome is as good as a bet]
+  \label{lem:savage-share}
+  \lean{GameTheoryLib.IsSavagePreference.exists_bet_eq, GameTheoryLib.IsSavagePreference.exists_share}
+  \leanok
+  \uses{def:savage-preference, def:additive-probability}
+  Let $\succ$ satisfy Savage's conditions, and let $\pi$ be as in Lemma~\ref{lem:savage-bets}(2). Let $x \succ y$, and let $z$ be an outcome with neither $z \succ x$ nor $y \succ z$.
+  \begin{enumerate}
+    \item For each event $A$, there is an event $B \subseteq A$ such that the player is indifferent between $z_A y$ and $x_B y$.
+    \item There is a number $c$ such that, for each event $A$, there is an event $B \subseteq A$ with $\pi(B) = c\, \pi(A)$, and for each act $k$ the player is indifferent between $z_A k$ and $(x_B y)_A k$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:savage-bets, thm:savage-probability}
+  For~(1), look at parts $B \subseteq A$ with the probability $t\, \pi(A)$. Let $t$ be the supremum of the numbers for which the bet $x_B y$ is not better than $z_A y$. If one of the two acts were better for this $t$, then by P6 it would still be better after a small change of $B$, a contradiction.
+
+  For~(2), if $z$ is not better than $y$, take $c = 0$. Otherwise, let $q(A)$ be the probability of the event $B$ from~(1). By P2, $q$ is additive, and $z_A y \succ z_{A'} y$ is equivalent to $q(A) > q(A')$. So $q / q(S)$ and $\pi$ are both probabilities for the bets with the prize $z$. By Savage's theorem on probabilities, they are equal, and $c = q(S)$. By P2, we can use each act $k$ outside of $A$.
+\end{proof}
+
+\begin{definition}[Expected utility of an act]
+  \label{def:act-utility}
+  \lean{GameTheoryLib.actUtility}
+  \leanok
+  Let $\pi$ give a number to each event, and let $u \colon X \to \mathbb{R}$. For an act $f$ with finitely many outcomes, let $E_{\pi, u}(f) = \sum_x \pi(f^{-1}(x))\, u(x)$.
+\end{definition}
+
+\begin{theorem}[Savage's theorem on acts]
+  \label{thm:savage-acts}
+  \lean{GameTheoryLib.IsSavagePreference.exists_actUtility, GameTheoryLib.IsSavagePreference.actUtility_unique, GameTheoryLib.IsAdditiveProbability.isSavagePreference, GameTheoryLib.isSavagePreference_iff}
+  \leanok
+  \uses{def:savage-preference, def:additive-probability, def:act-utility}
+  \begin{enumerate}
+    \item Let $\succ$ satisfy Savage's conditions. Then there are an additive probability $\pi$ and a function $u \colon X \to \mathbb{R}$ such that, for all acts $f$ and $g$ with finitely many outcomes, $f \succ g$ is equivalent to $E_{\pi, u}(f) > E_{\pi, u}(g)$~\cite[Theorem~7.1]{Fishburn1994}. For each event $A$ and each $c \in [0, 1]$, there is an event $B \subseteq A$ with $\pi(B) = c\, \pi(A)$.
+    \item If $\pi'$ and $u'$ also have the first property in~(1), then $\pi' = \pi$, and there are numbers $a > 0$ and $b$ with $u' = a u + b$.
+    \item Let $X$ be finite. Let $\pi$ be an additive probability such that each event $A$ has a part with the probability $\frac12 \pi(A)$, and let $u \colon X \to \mathbb{R}$ not be constant. Then the relation $E_{\pi, u}(f) > E_{\pi, u}(g)$ satisfies Savage's conditions.
+    \item Let $X$ be finite. Then $\succ$ satisfies Savage's conditions if and only if there are $\pi$ and $u$ as in~(1), such that $u$ is not constant.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:savage-bets, lem:savage-share, thm:savage-probability}
+  For~(1), first let $x \succ y$, and only use outcomes $z$ with neither $z \succ x$ nor $y \succ z$. Let $u(z)$ be the number $c$ from Lemma~\ref{lem:savage-share}. In an act $f$, replace one outcome after the other by $x$ and $y$. The result is a bet $x_B y$ with $\pi(B) = E_{\pi, u}(f)$. So the player prefers the act with the larger expected utility. For other outcomes, take a better $x$ or a worse $y$. By~(2), the utilities for two such pairs are the same after we choose the zero and the unit, so they fit together. Each pair of acts has a best and a worst outcome.
+
+  For~(2), bets give $\pi' = \pi$, because the probability in Savage's first theorem is unique. Choose the unit and the zero such that $u(x) = u'(x) = 1$ and $u(y) = u'(y) = 0$. If $u(z) \ne u'(z)$, then there is a bet between them for which the two expected utilities give different choices.
+
+  For~(3), the expected utility is a sum of one part for $A$ and one part for the other states. Each part only depends on the act there. For P6, halve $S$ until the parts have a small probability. Part~(4) follows from~(1) and~(3).
+\end{proof}
+
+\begin{proposition}[Prizes for a random number]
+  \label{prop:number-prizes}
+  \lean{GameTheoryLib.Examples.NumberPrizes.Prize, GameTheoryLib.Examples.NumberPrizes.value, GameTheoryLib.Examples.NumberPrizes.Better, GameTheoryLib.Examples.NumberPrizes.isSavagePreference, GameTheoryLib.Examples.NumberPrizes.trip_better_than_book, GameTheoryLib.Examples.NumberPrizes.value_of_book, GameTheoryLib.Examples.NumberPrizes.not_urn}
+  \leanok
+  \uses{def:savage-preference, def:additive-probability, def:act-utility, prop:random-number}
+  \begin{enumerate}
+    \item The state is a random whole number with the probability $\pi$ from Proposition~\ref{prop:random-number}. The prizes are a trip, a book and nothing, with the utilities $5$, $2$ and $0$. A player who compares acts by their expected utility satisfies Savage's conditions. A trip for the even numbers is better than a book for sure.
+    \item If $\pi'$ is an additive probability, and the expected utility with $\pi'$ and $u'$ gives the same choices, then $\pi' = \pi$ and $u'(\text{book}) - u'(\text{nothing}) = \frac25 \left(u'(\text{trip}) - u'(\text{nothing})\right)$.
+    \item Let $\succ$ satisfy Savage's conditions, for any sets of states and outcomes, and let $x \succ y$. Let $R$, $B$ and $Y$ be events, such that $Y$ does not overlap with $R \cup B$. If $x_R\, y \succ x_B\, y$, then $x_{B \cup Y}\, y \succ x_{R \cup Y}\, y$ does not hold~\cite[\S8]{Fishburn1994}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:savage-acts, lem:savage-bets}
+  Part~(1) is Theorem~\ref{thm:savage-acts}(3), and $\frac12 \cdot 5 > 2$. Part~(2) is Theorem~\ref{thm:savage-acts}(2). In~(3), $\pi(R) > \pi(B)$ gives $\pi(R) + \pi(Y) > \pi(B) + \pi(Y)$.
 \end{proof}

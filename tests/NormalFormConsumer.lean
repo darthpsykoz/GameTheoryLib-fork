@@ -1394,3 +1394,23 @@ example {S : Type*} {P : Set S → Set S → Prop} (h : IsFineComparison P) :
   exact ⟨B, h₁, h₂⟩
 
 end SavageProbability
+
+section SavageUtility
+
+-- A player who satisfies Savage's conditions has a fair coin: a bet on an event is as good as a bet
+-- on the other states.
+example {S X : Type*} {P : (S → X) → (S → X) → Prop} (h : IsSavagePreference P) {x y : X}
+    (hxy : P (fun _ => x) fun _ => y) :
+    ∃ B : Set S, ¬ P (bet x B y) (bet x Bᶜ y) ∧ ¬ P (bet x Bᶜ y) (bet x B y) := by
+  obtain ⟨B, -, h₁, h₂⟩ := (h.isFineComparison hxy).exists_half Set.univ
+  rw [← Set.compl_eq_univ_sdiff] at h₁ h₂
+  exact ⟨B, h₁, h₂⟩
+
+-- With finitely many states, no preference satisfies all conditions.
+example {X : Type*} (P : (Fin 3 → X) → (Fin 3 → X) → Prop) : ¬ IsSavagePreference P := by
+  intro h
+  obtain ⟨x, y, hxy⟩ := h.nontrivial
+  have := (h.isFineComparison hxy).infinite
+  exact not_finite (Fin 3)
+
+end SavageUtility

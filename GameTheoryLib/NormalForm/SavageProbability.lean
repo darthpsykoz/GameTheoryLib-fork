@@ -495,6 +495,12 @@ variable {π : Set S → ℝ} (hπ : IsAdditiveProbability π)
 
 include hπ
 
+/-- The empty event has the probability zero. -/
+theorem IsAdditiveProbability.empty : π ∅ = 0 := by
+  have := hπ.union ∅ ∅ (disjoint_empty _)
+  rw [union_empty] at this
+  linarith
+
 /-- A larger event has at least the same probability. -/
 theorem IsAdditiveProbability.mono {A B : Set S} (hAB : A ⊆ B) : π A ≤ π B := by
   have := hπ.union A (B \ A) disjoint_sdiff_right
@@ -506,11 +512,14 @@ theorem IsAdditiveProbability.union_le (A B : Set S) : π (A ∪ B) ≤ π A + �
   rw [← union_sdiff_self, hπ.union A (B \ A) disjoint_sdiff_right]
   linarith [hπ.mono (sdiff_subset (s := B) (t := A))]
 
-/-- If each event has a half, then it has finitely many small parts. -/
-private theorem exists_cover (hhalf : ∀ A, ∃ B ⊆ A, π B = 1 / 2 * π A) (n : ℕ) :
-    ∀ A, ∃ T : Set (Set S), T.Finite ∧ ⋃₀ T = A ∧ ∀ C ∈ T, π C ≤ π A / 2 ^ n := by
+/-- If each event has a half, then it can be divided into finitely many small parts. -/
+theorem IsAdditiveProbability.exists_partition (hhalf : ∀ A, ∃ B ⊆ A, π B = 1 / 2 * π A)
+    (n : ℕ) :
+    ∀ A, ∃ T : Set (Set S), T.Finite ∧ T.PairwiseDisjoint id ∧ ⋃₀ T = A ∧
+      ∀ C ∈ T, π C ≤ π A / 2 ^ n := by
   induction n with
-  | zero => exact fun A => ⟨{A}, finite_singleton A, sUnion_singleton A, by simp⟩
+  | zero => exact fun A => ⟨{A}, finite_singleton A, pairwiseDisjoint_singleton A id,
+      sUnion_singleton A, by simp⟩
   | succ n ih =>
     intro A
     obtain ⟨B, hBA, hB⟩ := hhalf A
@@ -518,9 +527,12 @@ private theorem exists_cover (hhalf : ∀ A, ∃ B ⊆ A, π B = 1 / 2 * π A) (
       have := hπ.union B (A \ B) disjoint_sdiff_right
       rw [union_sdiff_cancel hBA] at this
       linarith
-    obtain ⟨T, hT, hTB, hT'⟩ := ih B
-    obtain ⟨R, hR, hRB, hR'⟩ := ih (A \ B)
-    refine ⟨T ∪ R, hT.union hR, by rw [sUnion_union, hTB, hRB, union_sdiff_cancel hBA], ?_⟩
+    obtain ⟨T, hT, hTd, hTB, hT'⟩ := ih B
+    obtain ⟨R, hR, hRd, hRB, hR'⟩ := ih (A \ B)
+    have hd : ∀ C ∈ T, ∀ D ∈ R, C ≠ D → Disjoint C D := fun C hC D hD _ =>
+      disjoint_sdiff_right.mono (hTB ▸ subset_sUnion_of_mem hC) (hRB ▸ subset_sUnion_of_mem hD)
+    refine ⟨T ∪ R, hT.union hR, hTd.union hRd hd,
+      by rw [sUnion_union, hTB, hRB, union_sdiff_cancel hBA], ?_⟩
     have he : π A / 2 ^ (n + 1) = 1 / 2 * π A / 2 ^ n := by
       rw [pow_succ]
       field_simp
@@ -549,7 +561,7 @@ theorem IsAdditiveProbability.isFineComparison (hhalf : ∀ A, ∃ B ⊆ A, π B
   small := by
     intro A B hAB
     obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (sub_pos.2 hAB) (show (1 / 2 : ℝ) < 1 by norm_num)
-    obtain ⟨T, hT, hT', hTC⟩ := exists_cover hπ hhalf n Set.univ
+    obtain ⟨T, hT, -, hT', hTC⟩ := hπ.exists_partition hhalf n Set.univ
     refine ⟨T, hT, hT', fun C hC => ?_⟩
     have h₁ := hTC C hC
     rw [hπ.univ, ← one_div_pow] at h₁

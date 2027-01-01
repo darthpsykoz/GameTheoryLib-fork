@@ -16,6 +16,6 @@ Follow `[Fis94]` §7 (Theorem 7.2), §4 (Theorem 4.2) and §8, and `[MSZ20]` §2
 
 EconCSLib and LeanInfoTheory are not used here. Mathlib has Jensen's inequality.
 
-Savage's theorem on probabilities is in [phase 2BQ](2BQ.md).
+Savage's theorem on probabilities is in [phase 2BQ](2BQ.md), and his theorem on acts is in [phase 2BR](2BR.md).
 
-Not covered: Savage's theorem on acts, infinitely many states, preferences without probabilities such as the worst case over a set of beliefs, and measures of risk aversion (Arrow and Pratt).
+Not covered: infinitely many states, preferences without probabilities such as the worst case over a set of beliefs, and measures of risk aversion (Arrow and Pratt).

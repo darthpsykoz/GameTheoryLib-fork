@@ -66,7 +66,9 @@ public import GameTheoryLib.NormalForm.ReplicatorPaths
 public import GameTheoryLib.NormalForm.ReplicatorRationalizable
 public import GameTheoryLib.NormalForm.RiskDominance
 public import GameTheoryLib.NormalForm.Satisfaction
+public import GameTheoryLib.NormalForm.SavagePreference
 public import GameTheoryLib.NormalForm.SavageProbability
+public import GameTheoryLib.NormalForm.SavageUtility
 public import GameTheoryLib.NormalForm.SinglePeaked
 public import GameTheoryLib.NormalForm.Smoothness
 public import GameTheoryLib.NormalForm.SocialUtility

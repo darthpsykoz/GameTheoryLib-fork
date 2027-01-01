@@ -315,6 +315,18 @@ example : (linearQuadratic.toDifferentialGame (Real.sqrt 2)).IsFeedbackSaddle
 
 end TugOfWar
 
+section TwoOilFirms
+
+open CommonResource GameTheoryLib.Examples
+
+-- The competition only makes the patient firm faster.
+example : share (fun _ : Unit => TwoOilFirms.exponent 0) (fun _ => TwoOilFirms.rate 0) () <
+    share TwoOilFirms.exponent TwoOilFirms.rate 0 := by
+  rw [TwoOilFirms.share_alone, TwoOilFirms.share_eq]
+  norm_num
+
+end TwoOilFirms
+
 section TwoStageLQ
 
 open DynamicGame ScalarLQ

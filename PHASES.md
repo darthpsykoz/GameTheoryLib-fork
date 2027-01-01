@@ -15,7 +15,7 @@ proved results.
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
-| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
+| [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3P | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
@@ -1935,6 +1935,21 @@ make it irrational.
 
 **Plan & Read.** [Implementation notes](plans/3O.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
 [Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[Myc92]` §§2–4. Historical: `[GS53]`.
+
+### 3P A common resource that runs out
+
+- [x] **Find out how fast several players use up a resource.** Each player [extracts from the same stock](GameTheoryLib/Dynamic/Differential/CommonResource.lean)
+  in continuous time, and nothing grows back. The utility is a power or the logarithm of the extraction rate. The players can have different utilities and different discount rates.
+  - There is an equilibrium in which each player always extracts a fixed share of the stock (`isEquilibrium_share`). The share has an explicit formula.
+  - The strategies depend only on the stock. They are an equilibrium from each stock, and a deviation can have jumps.
+- [x] **Show that the players are too fast.** Identical players all gain if they extract together like one player and share equally (`value_share_lt`).
+
+**Example.** Two firms [share an oil field](GameTheoryLib/Examples/Dynamic/TwoOilFirms.lean). The competition makes the patient firm two times as fast.
+
+**Boundary.** We do not show that this is the only equilibrium. Resources that grow back are not included.
+
+**Plan & Read.** [Implementation notes](plans/3P.md) · [Consumer tests](tests/DynamicConsumer.lean) ·
+[Blueprint chapter 4](blueprint/src/chapters/04-dynamic.tex) · `[ClWa94]` §3.
 
 ---
 

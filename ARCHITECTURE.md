@@ -322,9 +322,10 @@ GameTheoryLib/
 │   ├── Invariance.lean                   stationary controlledPre, IsControlledInvariant, safetySet, reachSet (`Invariance` ns)
 │   ├── InvariantCover.lean               noiseless memoryless invariance covers (`Invariance` ns)
 │   ├── Differential.lean               (umbrella)
-│   ├── Differential/                     differential games in continuous time (Phase 3F)
+│   ├── Differential/                     differential games in continuous time (Phases 3F & 3P)
 │   │   ├── Defs.lean                       DifferentialGame, plays, cost & cost rate
 │   │   ├── Basic.lean                      bounds on the cost of a play
+│   │   ├── CommonResource.lean             players who share a resource that runs out (Phase 3P)
 │   │   ├── Isaacs.lean                     Hamilton–Jacobi–Isaacs equation & feedback saddles
 │   │   ├── FeedbackNash.lean               coupled Hamilton–Jacobi–Bellman equations
 │   │   ├── Trajectory.lean                 plays under Lipschitz feedback rules
@@ -863,6 +864,7 @@ Active module flow:
   NormalForm/Basic ──► Dynamic/FeedbackNash
   NormalForm/Basic ──► Dynamic/FutureSelves/Defs ──► Dynamic/FutureSelves/Equilibrium
   Dynamic/AlternatingOffers + Coalitional/Bargaining/WeightedNash ──► Examples/Dynamic/SplitTheUnit
+  Dynamic/Differential/CommonResource ──► Examples/Dynamic/TwoOilFirms
   Dynamic/Differential/Defs ──► Dynamic/Differential/Basic
   Dynamic/Differential/Basic + NormalForm/TwoPlayer ──► Dynamic/Differential/Isaacs
   Dynamic/Differential/Isaacs + MathlibExtras/QuadraticOptimization ──► Dynamic/Differential/LQ

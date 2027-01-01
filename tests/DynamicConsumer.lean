@@ -778,3 +778,19 @@ example [TopologicalSpace P] [DiscreteTopology P] (h : ¬ CanForce T X) (h' : ¬
     (canForce_or_of_isClosed hX).elim h h'⟩
 
 end InfiniteGames
+
+section CommonResource
+
+open CommonResource
+
+-- With the logarithm, a player extracts the share `r`, for any number of others.
+example {N : Type*} [Fintype N] (r : N → ℝ) (i : N) : share (fun _ => 0) r i = r i := by
+  simp [share]
+
+-- Identical players get the values of the source.
+example {r x : ℝ} (hr : r ≠ 0) (n : ℕ) :
+    value 0 r r (n * r) x = (Real.log (r * x) - n) / r := by
+  rw [value, ite_eq_left rfl]
+  field_simp
+
+end CommonResource

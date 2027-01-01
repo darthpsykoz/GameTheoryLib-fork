@@ -12,6 +12,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Licenses for a fixed fee](#licenses-for-a-fixed-fee) | Ch. 11 `[Kam92]`, equation (22), p. 343 | Factor missing, correct formula proved |
 | [Payments for each unit](#payments-for-each-unit) | Ch. 11 `[Kam92]`, Proposition 3, p. 347 | False for some whole numbers of licenses, counterexample and repair proved |
 | [The risk of a weighted estimate](#the-risk-of-a-weighted-estimate) | Ch. 21 `[Schw94]`, appendix, p. 778 | Two misprints, conclusion stands and is proved |
+| [Players who share a resource](#players-who-share-a-resource) | Ch. 23 `[ClWa94]`, (3.10), p. 807, and (3.13), p. 808 | Two misprints, strategies stand and are proved |
 | [The best action of a concave function](#the-best-action-of-a-concave-function) | Ch. 26 `[DR94]`, before Proposition 3.2, p. 877 | False step, Proposition 3.2 proved in another way for finitely many actions |
 | [Partners without marginal costs](#partners-without-marginal-costs) | Ch. 26 `[DR94]`, Proposition 5.1, pp. 888–889 | Assumption missing, corrected version proved |
 | [Shares for two partners](#shares-for-two-partners) | Ch. 26 `[DR94]`, Theorem 5.2 (b), p. 890 | Misprint, corrected version proved |
@@ -79,6 +80,16 @@ For the share $Q$ of successes in $n$ experiments, the chapter prints the estima
 printed risk $[(1-w)^2-w^2/n]p(1-p)+\frac14(1-w)^2$ has the wrong sign in the bracket: for $w=1$ it is negative. The risk is
 $[w^2/n-(1-w)^2]p(1-p)+\frac14(1-w)^2$. The value $w=\sqrt n/(\sqrt n+1)$ and the minimax estimate do not change (`sum_linear` and
 `minimaxRisk_binomial` in [ProportionEstimate.lean](../GameTheoryLib/Information/Statistics/ProportionEstimate.lean)). See [5BH](5BH.md).
+
+## Players who share a resource
+
+Together, $N$ identical players extract the share $Nr/[1-N(1+E)]$ of the stock. So the exponent in (3.10) should be $-Nrt/[1-N(1+E)]$. The factor $N$ is missing.
+
+For two players with $r_1+r_2=1$ and $1+E_1+E_2<0$, the strategies (3.11) are positive if and only if $0 < r_2(1+E_1+E_2)-E_2 < 1$. The chapter prints condition (3.13)
+with the opposite sign: $0 < E_2-r_2(1+E_1+E_2) < 1$. For example, $E_1=E_2=-\frac34$ and $r_1=r_2=\frac12$ are fine, but the printed expression is $-\frac12$.
+
+The strategies (3.7) and (3.11) are correct (`sum_share` and `isEquilibrium_share` in
+[CommonResource.lean](../GameTheoryLib/Dynamic/Differential/CommonResource.lean)). The two corrections were checked by hand. See [3P](3P.md).
 
 ## The best action of a concave function
 

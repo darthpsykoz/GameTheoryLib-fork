@@ -413,6 +413,12 @@ run_cmd do
 #print axioms GameTheoryLib.InfiniteGame.canForce_compl_of_countable
 #print axioms GameTheoryLib.InfiniteGame.exists_not_canForce
 
+-- Phase 3P · A common resource that runs out
+#print axioms GameTheoryLib.CommonResource.IsPlay.eventually_payoff_le
+#print axioms GameTheoryLib.CommonResource.isEquilibrium_share
+#print axioms GameTheoryLib.CommonResource.value_share_lt
+#print axioms GameTheoryLib.Examples.TwoOilFirms.isEquilibrium
+
 -- Phase 4 · Quadratic games (4A)
 #print axioms GameTheoryLib.MathlibExtras.posDef_schurComplement_right
 #print axioms GameTheoryLib.MathlibExtras.isUnit_fromBlocks_neg

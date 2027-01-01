@@ -1426,3 +1426,15 @@ example {S : Type*} {P : (S → ℕ) → (S → ℕ) → Prop} (h : IsSavagePref
   exact ⟨u, hb, fun m n => by rw [hu, hπ.meanValue_const, hπ.meanValue_const]⟩
 
 end SavageIntegral
+
+section ProbabilisticVoting
+
+-- With one voter, both candidates choose the favorite position of this voter.
+example {X : Set ℝ} {u : ℝ → ℝ} (hu : StrictConcaveOn ℝ X u) {x y : ℝ} (hx : x ∈ X) (hy : y ∈ X)
+    (h : IsSaddlePointOn X X (election (fun (_ : Unit) s t => s - t) fun _ => u).cost y x) :
+    x = y ∧ IsMaxOn u X x := by
+  have := eq_and_isMaxOn_sum_of_isSaddlePointOn (q := fun t => t) (q' := fun _ => 1)
+    hasDerivAt_id' (fun _ => one_pos) (fun _ : Unit => hu) hx hy h
+  simpa using this
+
+end ProbabilisticVoting

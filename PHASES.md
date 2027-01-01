@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BT | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3Q | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1648,6 +1648,17 @@ In 2BR, each act has finitely many outcomes. Savage's last condition P7 compares
 **Example.** A player has to wait for a [random number of days](GameTheoryLib/Examples/NormalForm/RandomWait.lean). The wait is always finite, but each fixed wait is better.
 
 **Plan & Read.** [Implementation plan](plans/2BS.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §7.
+
+### 2BT An election with uncertain votes
+
+Two candidates choose positions. They only know the probability of each vote, and it depends on the utilities of the voter for the two positions. Each candidate wants as many votes as possible.
+
+- [x] **[An equilibrium exists](GameTheoryLib/NormalForm/ProbabilisticVoting.lean)** if the probabilities are concave in the utility of the own position and convex in the other one (`exists_isSaddlePointOn_election`).
+- [x] **[Both candidates choose the same position](GameTheoryLib/NormalForm/ProbabilisticVoting.lean).** If only the difference of the utilities matters, then the position has the largest sum of the utilities (`eq_and_isMaxOn_sum_of_isSaddlePointOn`). If only the quotient matters, then it has the largest product (`eq_and_isMaxOn_sum_log_of_isSaddlePointOn`). The derivative of the probability must be positive.
+
+**Example.** Five [voters who do not notice small differences](GameTheoryLib/Examples/NormalForm/CubicVoters.lean) show that an increasing probability is not enough, although the source says so.
+
+**Plan & Read.** [Implementation plan](plans/2BT.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Ban02]` §5, Proposition 11.
 
 ---
 

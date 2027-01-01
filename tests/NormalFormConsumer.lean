@@ -1383,3 +1383,14 @@ example {V W : Type} (L : Lawmakers V W) (hP : L.president ≤ L.house) (hH : L.
   rw [h.law_propose_eq hP hH le_rfl, two_mul, add_sub_cancel_right, max_eq_right hH]
 
 end LawMaking
+
+section SavageProbability
+
+-- If the comparisons are fine, then a fair coin can be made from the states.
+example {S : Type*} {P : Set S → Set S → Prop} (h : IsFineComparison P) :
+    ∃ B : Set S, ¬ P B Bᶜ ∧ ¬ P Bᶜ B := by
+  obtain ⟨B, -, h₁, h₂⟩ := h.exists_half Set.univ
+  rw [← Set.compl_eq_univ_sdiff] at h₁ h₂
+  exact ⟨B, h₁, h₂⟩
+
+end SavageProbability

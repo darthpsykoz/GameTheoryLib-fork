@@ -1648,3 +1648,15 @@ example {σ : LawPlan} (hσ : lawmakers.IsLegislation 10 σ) {y : ℝ} {τ : ℝ
   norm_num
 
 end CleanAirAct
+
+section RandomNumber
+
+open GameTheoryLib.Examples.RandomNumber
+
+-- An odd number is as likely as an even number.
+example : share {n | Even n}ᶜ = 1 / 2 := by
+  have h := isAdditiveProbability_share.union {n | Even n} _ disjoint_compl_right
+  rw [Set.union_compl_self, isAdditiveProbability_share.univ, share_even] at h
+  linarith
+
+end RandomNumber

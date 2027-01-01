@@ -18,4 +18,6 @@ Follow `[Fis94]` §4, Theorem 4.4, and §6, Theorem 6.2. The chapter refers to o
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: the theorem of Savage for infinitely many states (Theorem 6.1), and comparable differences (Theorems 3.4 and 3.5). Some utilities that are not linear (§5) are in [phase 2BN](2BN.md).
+The theorem of Savage for infinitely many states (Theorem 6.1) is in [phase 2BQ](2BQ.md).
+
+Not covered: comparable differences (Theorems 3.4 and 3.5). Some utilities that are not linear (§5) are in [phase 2BN](2BN.md).

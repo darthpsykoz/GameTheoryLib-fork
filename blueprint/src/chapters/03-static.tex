@@ -118,6 +118,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.BuyingRights}.
   \item \textbf{Laws, vetoes and agencies:}
         \leanmod{GameTheoryLib.NormalForm.LawMaking}.
+  \item \textbf{Savage's theorem on probabilities:}
+        \leanmod{GameTheoryLib.NormalForm.FineComparison} and \leanmod{GameTheoryLib.NormalForm.SavageProbability}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6968,4 +6970,83 @@ A policy is a real number. A person with the ideal point $p$ prefers $x$ to $y$ 
   \leanok
   \uses{thm:legislation, thm:delegation, thm:legislative-veto}
   Here $H = 6$, $S = 9$, and the pivot is $h = 1$: four of five members of the House have an ideal point $\ge 1$, and two of five have an ideal point $\le 1$.
+\end{proof}
+
+\section{Savage's theorem on probabilities}
+
+Let $S$ be a set of states. An event is a subset of $S$. Let $A \succ B$ mean that $A$ is more likely than $B$. We write $A \precsim B$ if $A \succ B$ does not hold.
+
+\begin{definition}[Fine comparisons]
+  \label{def:fine-comparison}
+  \lean{GameTheoryLib.IsFineComparison}
+  \leanok
+  The relation $\succ$ on all events is a \emph{fine comparison} if the following holds for all events $A$, $B$ and $C$~\cite[\S6, S1--S5]{Fishburn1994}.
+  \begin{itemize}
+    \item Never $A \succ B$ and $B \succ A$. If $A \succ C$, then $A \succ B$ or $B \succ C$.
+    \item $S \succ \emptyset$, and never $\emptyset \succ A$.
+    \item If $C$ does not overlap with $A \cup B$, then $A \cup C \succ B \cup C$ if and only if $A \succ B$.
+    \item If $A \succ B$, then there are finitely many events that cover $S$, such that $A \succ B \cup C$ for each of these events $C$.
+  \end{itemize}
+\end{definition}
+
+\begin{lemma}[Two equal halves]
+  \label{lem:equal-halves}
+  \lean{GameTheoryLib.IsFineComparison.union_le, GameTheoryLib.IsFineComparison.exists_between, GameTheoryLib.IsFineComparison.exists_half}
+  \leanok
+  \uses{def:fine-comparison}
+  Let $\succ$ be a fine comparison.
+  \begin{enumerate}
+    \item If $A \precsim A'$ and $B \precsim B'$, and $A'$ and $B'$ do not overlap, then $A \cup B \precsim A' \cup B'$.
+    \item If $A \succ B$, then there is an event $H \succ \emptyset$ that does not overlap with $B$, such that $A \succ B \cup H$.
+    \item Each event $A$ has a part $B$ with $B \precsim A \setminus B$ and $A \setminus B \precsim B$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Part~(1) uses the third condition three times. For~(2), take one of the small events from the last condition and remove $B$ from it. If this never works, then $S \setminus B \precsim \emptyset$, so $A \precsim S \precsim B$, a contradiction.
+
+  For~(3), first note that there is a sequence of events $T_n \succ \emptyset$ that gets smaller than each event $H \succ \emptyset$: always take the less likely part of two parts of $T_n$. The differences $T_n \setminus T_{n+1}$ do not overlap, and only finitely many events that do not overlap can be as likely as $H$. Now divide $A$ into two sides and a rest, such that no side is more likely than the other side with the rest. We can put more and more parts of the rest on the two sides, until the rest is less likely than $T_n$. Let $B$ be the union of all first sides. If $B$ and $A \setminus B$ were not equally likely, then there would be two events $H, H' \succ \emptyset$ between them by~(2). This is not possible when the rest is smaller than both.
+\end{proof}
+
+\begin{definition}[Additive probabilities]
+  \label{def:additive-probability}
+  \lean{GameTheoryLib.IsAdditiveProbability}
+  \leanok
+  An \emph{additive probability} gives a number $\pi(A) \ge 0$ to each event $A \subseteq S$, such that $\pi(S) = 1$, and $\pi(A \cup B) = \pi(A) + \pi(B)$ if $A$ and $B$ do not overlap.
+\end{definition}
+
+\begin{theorem}[Savage]
+  \label{thm:savage-probability}
+  \lean{GameTheoryLib.IsFineComparison.existsUnique_probability, GameTheoryLib.IsFineComparison.exists_subset_eq_mul, GameTheoryLib.IsFineComparison.infinite, GameTheoryLib.IsAdditiveProbability.isFineComparison, GameTheoryLib.isFineComparison_iff}
+  \leanok
+  \uses{def:fine-comparison, def:additive-probability}
+  \begin{enumerate}
+    \item Let $\succ$ be a fine comparison. Then there is exactly one additive probability $\pi$ such that $A \succ B$ is equivalent to $\pi(A) > \pi(B)$. For each event $A$ and each $c \in [0, 1]$, there is an event $B \subseteq A$ with $\pi(B) = c\, \pi(A)$~\cite[Theorem~6.1]{Fishburn1994}. The set $S$ is infinite.
+    \item Conversely, let $\pi$ be an additive probability such that for each event $A$ and each $c \in [0, 1]$ there is an event $B \subseteq A$ with $\pi(B) = c\, \pi(A)$. Let $A \succ B$ mean $\pi(A) > \pi(B)$. Then $\succ$ is a fine comparison.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:equal-halves}
+  By repeated halving, divide $S$ into $2^n$ parts that are equally likely, such that the next step divides the same parts. Let $U_n(k)$ be the union of the first $k$ parts. For each event $A$ and each $n$, there is a $k < 2^n$ with $U_n(k) \precsim A \precsim U_n(k + 1)$. Let $\pi(A)$ be the supremum of all $k / 2^n$ with $U_n(k) \precsim A$. It is between $k / 2^n$ and $(k + 1) / 2^n$. All unions of the same number of parts are equally likely. So for $A$ and $B$ that do not overlap, the numbers $k$ add up, with an error of at most $2 / 2^n$. Hence $\pi$ is additive. If $A \succ B$, then there is an event $H \succ \emptyset$ with $A \succ B \cup H$, and $\pi(H) > 0$, because $H$ is more likely than some of the parts for large $n$.
+
+  Another such probability gives $k / 2^n$ to $U_n(k)$, so it is equal to $\pi$. For the parts of $A$, halve $A$ again and again, and take the union of the first $\lfloor c 2^n \rfloor$ parts for all $n$. In particular, $\pi$ has infinitely many values.
+
+  For part~(2), halve $S$ until the parts have a probability smaller than $\pi(A) - \pi(B)$. They are the small events in the last condition.
+\end{proof}
+
+\begin{proposition}[A random whole number]
+  \label{prop:random-number}
+  \lean{GameTheoryLib.Examples.RandomNumber.count, GameTheoryLib.Examples.RandomNumber.share, GameTheoryLib.Examples.RandomNumber.share_eq, GameTheoryLib.Examples.RandomNumber.isAdditiveProbability_share, GameTheoryLib.Examples.RandomNumber.exists_subset_share, GameTheoryLib.Examples.RandomNumber.isFineComparison_share, GameTheoryLib.Examples.RandomNumber.share_singleton, GameTheoryLib.Examples.RandomNumber.share_even}
+  \leanok
+  \uses{def:fine-comparison, def:additive-probability}
+  For $A \subseteq \{0, 1, 2, \dots\}$, let $\pi(A)$ be the limit of the share of $A$ among the first $n$ numbers along a fixed ultrafilter that contains no finite set. If the share has a usual limit, then $\pi(A)$ is this limit. Then $\pi$ is an additive probability, and its comparisons are fine. Each single number has the probability $0$, and the even numbers have the probability $\frac12$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:savage-probability}
+  Limits along an ultrafilter exist for bounded sequences, and they are additive. For $c \in [0, 1]$, go through the elements of $A$ and choose the next one if the number of chosen elements is otherwise smaller than $\lfloor c k \rfloor$ after $k$ elements. The chosen elements have the probability $c\, \pi(A)$.
 \end{proof}

@@ -17,7 +17,9 @@ balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}, with their cover
 weights in \leanmod{GameTheoryLib.Coalitional.WeightedMajority}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
-\leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy.
+\leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy,
+\leanmod{GameTheoryLib.Coalitional.FixedPayoffs} studies partners who share equally, and
+\leanmod{GameTheoryLib.Coalitional.SingleMoves} moves of single players.
 \leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
 \leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets,
 \leanmod{GameTheoryLib.Coalitional.ThreePlayers} the bargaining set with three players,
@@ -4247,4 +4249,100 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
   \leanok
   \uses{thm:stable-teams-tu}
   In both games, the towns get at most $1$ together, because there are no two separate pairs. In the first game, the three pairs need $2 (x_0 + x_1 + x_2) \ge 3$. In the second game, $x_0 + x_1 \ge 1$ and $x_1 + x_2 \ge 1$ give $x_2 \le 0$ and $x_0 \le 0$. The stable structure is from Theorem~\ref{thm:stable-teams-tu}.
+\end{proof}
+
+\section{Partners who share equally, and moves of single players}
+
+\begin{definition}[Stable partitions with fixed payoffs]
+  \label{def:stable-partition}
+  \lean{GameTheoryLib.IsStablePartition, GameTheoryLib.IsCommonRanking}
+  \leanok
+  Let $N$ be finite, and let each coalition $S$ give the fixed payoff $u_i(S)$ to its member $i$. A partition $P$ of $N$ is \emph{stable} if each nonempty coalition $S$ has a member $i$ with $u_i(S) \le u_i(P(i))$, where $P(i)$ is the coalition of $i$ in $P$. This is~\cite[Definition~6.1]{Greenberg1994} for coalitions
+  with one possible outcome. A function $w$ is a \emph{common ranking} if $u_i(S) \le u_i(T)$ is equivalent to $w(S) \le w(T)$ for all $i \in S \cap T$.
+\end{definition}
+
+\begin{theorem}[Stable partnerships]
+  \label{thm:stable-partition}
+  \lean{GameTheoryLib.IsCommonRanking.exists_isStablePartition, GameTheoryLib.IsStablePartition.eq, GameTheoryLib.IsStablePartition.ordConnected}
+  \leanok
+  \uses{def:stable-partition}
+  Let $w$ be a common ranking.
+  \begin{enumerate}
+    \item There is a stable partition.
+    \item If $w$ has different values for different nonempty coalitions, then the stable partition is unique.
+    \item Let the players be linearly ordered. If $w(S) < w((S \setminus \{i\}) \cup \{j\})$ for all $S$, $i \in S$ and $j \notin S$ with $i < j$, then the coalitions of each stable partition are consecutive.
+  \end{enumerate}
+  This is from~\cite[\S6]{Greenberg1994}, after~\cite{FarrellScotchmer1988}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For the first part, take a coalition with the largest $w$, then the best coalition of the other players, and so on. A coalition $S$ cannot be better than the first of these coalitions that it meets.
+
+  For the second part, let $P \ne Q$ be stable. Take the coalition $B$ with the largest $w$ among the coalitions that are in only one of them, say in $P$. The members of $B$ are in other coalitions of $Q$. These are not in $P$, so $B$ is better for all of its members, which is not possible.
+
+  For the third part, let $i < j < k$ with $i, k \in B$, and let $j$ be in another coalition $C$. If $w(C) \le w(B)$, then $(B \setminus \{i\}) \cup \{j\}$ is better for all of its members. Otherwise, $(C \setminus \{j\}) \cup \{k\}$ is better for all of its members.
+\end{proof}
+
+\begin{theorem}[Equal shares]
+  \label{thm:equal-shares}
+  \lean{GameTheoryLib.CoalitionalGame.exists_isStablePartition_equalShares}
+  \leanok
+  \uses{def:stable-partition, def:coalitional-game}
+  Let the players be linearly ordered, and let $v(S) < v((S \setminus \{i\}) \cup \{j\})$ for all $S$, $i \in S$ and $j \notin S$ with $i < j$. If each coalition shares its worth equally, then there is a stable partition, and its coalitions are consecutive.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-partition}
+  Use Theorem~\ref{thm:stable-partition} with $w(S) = v(S) / |S|$.
+\end{proof}
+
+\begin{definition}[Moves of single players]
+  \label{def:single-moves}
+  \lean{GameTheoryLib.CoalitionalGame.IsIndividuallyStable, GameTheoryLib.CoalitionalGame.IsContractuallyStable}
+  \leanok
+  \uses{def:coalition-structure}
+  Let $P$ be a coalition structure, and let $x(B) = v(B)$ for all $B \in P$.
+  \begin{enumerate}
+    \item The pair $(P, x)$ is \emph{individually stable} if $x_i \ge v(\{i\})$ for all $i$, and $v(B \cup \{i\}) \le x(B \cup \{i\})$ for all $B \in P$ and $i \notin B$~\cite[Definition~5.1]{Greenberg1994}.
+    \item The pair $(P, x)$ is \emph{stable under contracts} if no player $i$ can move from $S \in P$ to $B \in P$, or to $B = \emptyset$, such that all players in $S \cup B$ gain. Here they can share $v(B \cup \{i\}) + v(S \setminus \{i\})$ in any way.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Stability under contracts]
+  \label{thm:contract-stable}
+  \lean{GameTheoryLib.CoalitionalGame.isIndividuallyStable_of_mem_coreFor, GameTheoryLib.CoalitionalGame.isContractuallyStable_of_sum_eq, GameTheoryLib.CoalitionalGame.exists_isContractuallyStable}
+  \leanok
+  \uses{def:single-moves}
+  \begin{enumerate}
+    \item If $x$ is in the core of $P$, then $(P, x)$ is individually stable.
+    \item If no other structure has a larger sum of the worths than $P$, then $(P, x)$ is stable under contracts for each $x$ with $x(B) = v(B)$ for all $B \in P$.
+    \item So each game has a pair that is stable under contracts~\cite[\S5]{Greenberg1994},~\cite{DrezeGreenberg1980}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:core-structure}
+  The first part is clear. If all players in $S \cup B$ gain, then $v(B \cup \{i\}) + v(S \setminus \{i\}) > v(B) + v(S)$. So the move increases the sum of the worths, which is not possible for the largest sum. In Lean, we use the superadditive cover for this step.
+\end{proof}
+
+\begin{proposition}[Partners who never settle]
+  \label{prop:restless-partners}
+  \lean{GameTheoryLib.Examples.RestlessPartners.lt_iff_lt, GameTheoryLib.Examples.RestlessPartners.not_isStablePartition, GameTheoryLib.Examples.RestlessPartners.not_isIndividuallyStable, GameTheoryLib.Examples.RestlessPartners.isContractuallyStable}
+  \leanok
+  \uses{def:stable-partition, def:single-moves}
+  Let $N = \{0, 1, 2\}$, and calculate modulo $3$.
+  \begin{enumerate}
+    \item Let player $i$ get $2$ in $\{i, i + 2\}$, $1$ in $\{i, i + 1\}$, and $0$ in all other coalitions. Then $u_i(S) > u_i(T)$ is equivalent to $u_j(S) > u_j(T)$ for all $i, j \in S \cap T$. But there is no stable partition.
+    \item Let $v(S) = 1$ for one player, $v(S) = 4$ for two players, and $v(N) = 0$. Then no pair $(P, x)$ is individually stable~\cite[\S5]{Greenberg1994}. The structure $\{\{0, 1\}, \{2\}\}$ is stable under contracts for all $x$ with $x_0 + x_1 = 4$ and $x_2 = 1$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:contract-stable}
+  If $N$ is not a coalition of $P$, then some player $k$ is alone. In the first game, $\{k, k + 1\}$ is then better for both of its members. In the second game, each other player needs at least $3$, since otherwise player $k$ would gain in a pair with this player. But a pair only has $4$, and a single player only $1$. The last claim is
+  Theorem~\ref{thm:contract-stable}, since no structure is worth more than $5$.
 \end{proof}

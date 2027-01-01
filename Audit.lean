@@ -2392,6 +2392,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ThreeTowns.exists_stable
 #print axioms GameTheoryLib.Examples.ThreeTowns.eq_of_mem_coreFor_river
 
+-- Groups with fixed payoffs, and moves of single players (8AU)
+#print axioms GameTheoryLib.IsCommonRanking.exists_isStablePartition
+#print axioms GameTheoryLib.IsStablePartition.eq
+#print axioms GameTheoryLib.IsStablePartition.ordConnected
+#print axioms GameTheoryLib.CoalitionalGame.exists_isStablePartition_equalShares
+#print axioms GameTheoryLib.CoalitionalGame.isIndividuallyStable_of_mem_coreFor
+#print axioms GameTheoryLib.CoalitionalGame.isContractuallyStable_of_sum_eq
+#print axioms GameTheoryLib.CoalitionalGame.exists_isContractuallyStable
+#print axioms GameTheoryLib.Examples.RestlessPartners.not_isStablePartition
+#print axioms GameTheoryLib.Examples.RestlessPartners.not_isIndividuallyStable
+#print axioms GameTheoryLib.Examples.RestlessPartners.isContractuallyStable
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

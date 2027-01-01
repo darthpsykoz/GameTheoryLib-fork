@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BI | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AY | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AW | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -2007,7 +2007,7 @@ Phases 5L, 5Q, 5AV and 5AX in [`Information/Bayesian/`](GameTheoryLib/Informatio
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS in
 [`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in
-[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O and 5P in
+[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O, 5P and 5AY in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
 constructs the law of infinite sequences from finite prefixes. 5B also uses its
@@ -2995,6 +2995,19 @@ Each player only knows the own type. Before the players choose their actions, th
 **Example.** [A carrier pigeon](GameTheoryLib/Examples/Information/CarrierPigeon.lean) that often gets lost is better than a perfect message. With perfect messages, the receiver always chooses the safe action. With the pigeon, both players gain. We also find the best that any way to communicate can give to each player.
 
 **Plan and reading.** [Implementation plan](plans/5AX.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Mye94]` §§2 and 3.
+
+### 5AY What players must know to reach an equilibrium
+
+Why should rational players play a Nash equilibrium? In each state of the world, each player has an action, a payoff function, and a belief about the state. The belief of a player about the actions of the others is a conjecture.
+
+- [x] **[Known actions](GameTheoryLib/Information/Knowledge/EquilibriumConditions.lean).** Rational players who know the actions of the others play a Nash equilibrium (`ActionBeliefs.isNashEquilibrium_act`).
+- [x] **[Known conjectures](GameTheoryLib/Information/Knowledge/EquilibriumConditions.lean).** All players know the game and the conjectures, and know that all are rational. Then the conjectures are an equilibrium in mixed strategies if they fit together (`ActionBeliefs.isNashEquilibrium_conjectureAbout`). This means that any two players have the same conjecture about a third one, and that the actions of the others are independent in every conjecture.
+- [x] **[Two players](GameTheoryLib/Information/Knowledge/EquilibriumConditions.lean).** For two players, it is enough that the conjecture of each player gives the mixed strategy of the other (`ActionBeliefs.isNashEquilibrium_of_card_eq_two`).
+- [x] **[A common prior](GameTheoryLib/Information/Knowledge/EquilibriumConditions.lean).** If the players have a common prior and the conjectures are common belief, then the conjectures fit together (`ActionBeliefs.conjectures_fit_of_isCommonBelief`). So they are an equilibrium (`ActionBeliefs.exists_isNashEquilibrium_of_isCommonBelief`).
+
+**Example.** [Two bettors](GameTheoryLib/Examples/Information/TwoBettors.lean) buy opposite tickets, because each one is sure about a coin. All are rational and all conjectures are common belief, but there is no equilibrium in which both buy. The bettors have no common prior.
+
+**Plan and reading.** [Implementation plan](plans/5AY.md) · [Consumer tests](tests/InformationConsumer.lean) · `[HiKo02]` §15.
 
 ## 6 Extensive-form games
 

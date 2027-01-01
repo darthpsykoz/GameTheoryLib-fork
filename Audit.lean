@@ -990,6 +990,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CarrierPigeon.senderPayoff_le
 #print axioms GameTheoryLib.Examples.CarrierPigeon.receiverPayoff_le
 
+-- Phase 5AY · What players must know to reach an equilibrium
+#print axioms GameTheoryLib.ActionBeliefs.isNashEquilibrium_act
+#print axioms GameTheoryLib.ActionBeliefs.isNashEquilibrium_conjectureAbout
+#print axioms GameTheoryLib.ActionBeliefs.isNashEquilibrium_of_card_eq_two
+#print axioms GameTheoryLib.ActionBeliefs.conjectures_fit_of_isCommonBelief
+#print axioms GameTheoryLib.ActionBeliefs.exists_isNashEquilibrium_of_isCommonBelief
+#print axioms GameTheoryLib.Examples.TwoBettors.isRational
+#print axioms GameTheoryLib.Examples.TwoBettors.isCommonBelief_conjecture
+#print axioms GameTheoryLib.Examples.TwoBettors.hasIndependentConjecture
+#print axioms GameTheoryLib.Examples.TwoBettors.not_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.TwoBettors.not_isConsistent
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

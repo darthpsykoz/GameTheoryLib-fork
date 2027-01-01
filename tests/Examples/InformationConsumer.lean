@@ -503,3 +503,16 @@ example (μ : Convexity.StdSimplex ℝ Bool) (hμ : ∀ t, 0 < μ.weights t) (h 
   fun he => h.not_ge ((exists_isScreeningEquilibrium_iff_le hμ).1 he)
 
 end Warranty
+
+section TwoBettors
+
+open GameTheoryLib GameTheoryLib.Examples.TwoBettors
+
+-- The conjectures of the bettors do not fit together, although they are common belief. So a common
+-- prior would contradict the theorem.
+example (P : Convexity.StdSimplex ℝ Bool) (ω : Bool) (hω : P.weights ω ≠ 0) :
+    ¬ beliefs.IsConsistent P := fun h =>
+  conjectureAbout_ne ω ((ActionBeliefs.conjectures_fit_of_isCommonBelief h hω
+    (isCommonBelief_conjecture ω)).2 0 1 2 (by decide) (by decide))
+
+end TwoBettors

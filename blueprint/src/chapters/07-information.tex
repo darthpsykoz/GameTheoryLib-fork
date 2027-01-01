@@ -49,6 +49,8 @@ statistical channels and information design govern optimality and equilibrium.
   \item \textbf{Common knowledge (Phase~5O).}
         \leanmod{GameTheoryLib.Information.Knowledge} treats what players know about each other,
         and the agreement theorem.
+  \item \textbf{What players must know to reach an equilibrium (Phase~5AY).}
+        \leanmod{GameTheoryLib.Information.Knowledge.EquilibriumConditions} treats rational players who have conjectures about each other.
   \item \textbf{Search (Phases~5AP--5AS).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         and the prices in a market where buyers search.
@@ -2755,4 +2757,76 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
   For the first part, the receiver only chooses $0$ after a message that is at least twice as likely in the state $0$ as in the state $1$, and only chooses $2$ in the opposite case. All messages that the sender uses in the state $0$ are equally good there. If they lead to $0$
   sometimes, then this message is also attractive in the state $1$, so each message is at least twice as likely in the state $0$. This is impossible, because the probabilities add up to one in both states. If they lead to $2$ sometimes, then each message is at least twice as likely in the state $1$,
   which is impossible as well. So they lead to $1$, which is the best for the sender in the state $1$. The other parts are linear inequalities.
+\end{proof}
+
+\section{What players must know to reach an equilibrium}
+
+\begin{definition}[Actions and conjectures]
+  \label{def:action-beliefs}
+  \lean{GameTheoryLib.ActionBeliefs, GameTheoryLib.ActionBeliefs.game, GameTheoryLib.ActionBeliefs.conjecture, GameTheoryLib.ActionBeliefs.conjectureAbout, GameTheoryLib.ActionBeliefs.HasIndependentConjecture, GameTheoryLib.ActionBeliefs.IsRational}
+  \leanok
+  \uses{def:belief-space, def:strategic-game}
+  In a belief space, let every state $\omega$ also describe an action $s_i(\omega)$ and a payoff function $u_i(\omega)$ of each player. Every player knows both: they are the same in all states that the player considers possible. So a game $G(\omega)$ is played in the state $\omega$.
+  The \emph{conjecture} of player $i$ in $\omega$ is the law of the actions of the others under the belief $\pi_i(\omega)$. Player $i$ is \emph{rational} in $\omega$ if no other action has a larger expected payoff under $\pi_i(\omega)$ than $s_i(\omega)$, compare~\cite[\S15]{HillasKohlberg2002}.
+\end{definition}
+
+\begin{theorem}[Known actions]
+  \label{thm:known-actions}
+  \lean{GameTheoryLib.ActionBeliefs.isNashEquilibrium_act}
+  \leanok
+  \uses{def:action-beliefs, def:nash-eq}
+  If all players are rational in $\omega$ and believe that the actions are $s(\omega)$, then $s(\omega)$ is a Nash equilibrium of $G(\omega)$~\cite[Theorem~10]{HillasKohlberg2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The expected payoffs in the definition of rationality are the payoffs against $s(\omega)$.
+\end{proof}
+
+\begin{theorem}[Known conjectures]
+  \label{thm:known-conjectures}
+  \lean{GameTheoryLib.ActionBeliefs.isNashEquilibrium_conjectureAbout, GameTheoryLib.ActionBeliefs.hasIndependentConjecture_of_card_eq_two, GameTheoryLib.ActionBeliefs.isNashEquilibrium_of_card_eq_two}
+  \leanok
+  \uses{def:action-beliefs, def:nash-eq, def:mixed-strategy, def:strategic-mixed-extension}
+  Let $N$ be finite with at least two players. In the state $\omega$, let every player believe that the payoff functions are those of $G(\omega)$, that all players are rational, and that all conjectures are those in $\omega$. Suppose also:
+  \begin{enumerate}
+    \item For each player $j$ there is a mixed strategy $\sigma_j$ such that every other player has the conjecture $\sigma_j$ about the action of $j$.
+    \item In the conjecture of each player, the actions of the others are independent.
+  \end{enumerate}
+  Then $\sigma$ is a Nash equilibrium of $G(\omega)$ in mixed strategies~\cite[Theorem~11]{HillasKohlberg2002}. With two players, both conditions always hold~\cite[Corollary~12]{HillasKohlberg2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $\sigma_j(a) > 0$, and let $i \ne j$. Then player $i$ considers a state possible in which $j$ plays $a$. In this state, $j$ is rational and has the conjecture that the others play $\sigma_{-j}$ independently. So $a$ is a best response to $\sigma$.
+\end{proof}
+
+\begin{theorem}[A common prior and known conjectures]
+  \label{thm:common-prior-conjectures}
+  \lean{GameTheoryLib.ActionBeliefs.conjectures_fit_of_isCommonBelief, GameTheoryLib.ActionBeliefs.exists_isNashEquilibrium_of_isCommonBelief}
+  \leanok
+  \uses{def:action-beliefs, def:consistent-prior, def:nash-eq, def:strategic-mixed-extension}
+  Let $N$ be finite, let $p$ be a consistent distribution, and let $p(\omega) > 0$. If the conjectures of all players are common belief in $\omega$, then any two players have the same conjecture about a third one, and the actions of the others are independent in each conjecture.
+  Suppose also that there are at least two players, and that every player believes in $\omega$ that the payoff functions are those of $G(\omega)$ and that all players are rational. Then the conjectures about each player are a Nash equilibrium of $G(\omega)$~\cite[Corollary~13]{HillasKohlberg2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-belief, thm:consistent-prior, thm:known-conjectures}
+  Let $Z$ be the smallest belief subspace that contains $\omega$. The conjectures are the same in all states of $Z$. Draw a state from $p$, given $Z$. Each player $i$ knows the own action, and the conjecture of $i$ is always the same. So the action of $i$ is independent of the actions of the others, and the law of the actions of the others is the conjecture of $i$.
+  By induction on the number of players, all actions are independent. So every conjecture is the product of the laws of the actions.
+\end{proof}
+
+\begin{proposition}[Two bettors]
+  \label{prop:two-bettors}
+  \lean{GameTheoryLib.Examples.TwoBettors.beliefs, GameTheoryLib.Examples.TwoBettors.isRational, GameTheoryLib.Examples.TwoBettors.isCommonBelief_conjecture, GameTheoryLib.Examples.TwoBettors.hasIndependentConjecture, GameTheoryLib.Examples.TwoBettors.conjectureAbout_ne, GameTheoryLib.Examples.TwoBettors.not_isNashEquilibrium, GameTheoryLib.Examples.TwoBettors.not_isConsistent}
+  \leanok
+  \uses{def:action-beliefs, def:consistent-prior, def:nash-eq, def:mixed-strategy, def:strategic-mixed-extension}
+  A third player chooses a side of a coin. Two bettors can buy a ticket. The first ticket wins $1$ on heads and loses $2$ on tails, and the second one wins $1$ on tails and loses $2$ on heads. The first bettor is sure of heads, the second one is sure of tails, and both buy.
+  All players are rational in every state, all conjectures are common belief, and the actions of the others are independent in each conjecture. But there is no Nash equilibrium in which both bettors buy for sure, and there is no common prior.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  If both buy, then the two tickets lose $1$ together. So one bettor expects a loss and prefers not to buy. A consistent distribution would be the belief of both bettors, but these are different.
 \end{proof}

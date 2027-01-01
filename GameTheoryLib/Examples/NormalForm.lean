@@ -54,6 +54,7 @@ public import GameTheoryLib.Examples.NormalForm.NoMixedEquilibrium
 public import GameTheoryLib.Examples.NormalForm.NothingToLose
 public import GameTheoryLib.Examples.NormalForm.OneAntenna
 public import GameTheoryLib.Examples.NormalForm.ParallelChannels
+public import GameTheoryLib.Examples.NormalForm.PhoneChoice
 public import GameTheoryLib.Examples.NormalForm.PotentialClasses
 public import GameTheoryLib.Examples.NormalForm.PotentialPrisonersDilemma
 public import GameTheoryLib.Examples.NormalForm.PowerAllocation

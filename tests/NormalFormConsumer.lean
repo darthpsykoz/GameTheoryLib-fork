@@ -1311,3 +1311,13 @@ example {G : TwoPlayerGame Bool Bool ℝ} {R : TwoPlayerGame Bool Bool ℝ → S
   exact mul_lt_mul'' h₁ h₂ (hG false).1.le (hG false).2.le
 
 end RiskDominance
+
+section OrdinalUtility
+
+-- A utility function never makes a cycle of three preferences.
+example {X : Type*} {r : X → X → Prop} {u : X → ℝ} (hu : ∀ x y, r x y ↔ u y < u x) {x y z : X}
+    (hxy : r x y) (hyz : r y z) : ¬ r z x := by
+  obtain ⟨h₁, h₂, -⟩ := exists_utility_iff.1 ⟨u, hu⟩
+  exact fun hzx => (h₂ x y z hxy).elim (fun h => h₁ x z h hzx) fun h => h₁ y z hyz h
+
+end OrdinalUtility

@@ -872,6 +872,16 @@ example {h : Fin 3 → Fin 2 → ℝ} {s : Fin 2 → ℝ} {P : Fin 3 → ℝ} :
 
 end ParallelChannels
 
+section PhoneChoice
+
+open GameTheoryLib.Examples.PhoneChoice
+
+-- The payoff of the second buyer is not the sum of a payoff for speed and one for the battery.
+example : ¬ ∃ (v w : Fin 2 → ℝ), ∀ a b, product (a, b) = v a + w b :=
+  fun h => product_forms.1 (exists_eq_add_iff_marginals.1 h)
+
+end PhoneChoice
+
 section PotentialClasses
 
 open Examples.PotentialClasses

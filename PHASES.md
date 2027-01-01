@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BK | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BL | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BC | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1550,6 +1550,18 @@ Two players have two actions each, and both pairs of equal actions are strict eq
 **Example.** Two farmers can dig a [shared well](GameTheoryLib/Examples/NormalForm/SharedWell.lean). Both prefer the new well, but the old wells are risk-dominant. If each farmer sees the value of an old well with a small error, then a value above 1.5 is enough to keep the old wells.
 
 **Plan & Read.** [Implementation plan](plans/2BK.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[vDa02]` §5.2 · [Notes on the chapter](plans/HGT-errata.md#axioms-for-risk-dominance).
+
+### 2BL When a number can describe a preference
+
+In a game, each player has one number for each outcome. When is this possible? And when is the number a sum of two parts?
+
+- [x] **[The theorem of Cantor](GameTheoryLib/NormalForm/OrdinalUtility.lean).** A preference has a utility function if and only if it is a weak order and countably many options separate all others (`exists_utility_iff`). The lexicographic order of pairs of real numbers has no utility function (`not_exists_utility_lex`).
+- [x] **[Options that cannot be compared](GameTheoryLib/NormalForm/OrdinalUtility.lean).** For a partial order, the same condition gives a number that grows with each strict preference (`IsOrderDense.exists_utility`).
+- [x] **[Two parts](GameTheoryLib/NormalForm/UtilityForms.lean).** The payoff is a sum if and only if only the marginal laws of a lottery matter (`exists_eq_add_iff_marginals`). If the comparison of the first parts never depends on the second part, then the second part only changes the zero and the unit (`exists_eq_mul_add_iff_conditional`).
+
+**Example.** Three buyers [compare phones](GameTheoryLib/Examples/NormalForm/PhoneChoice.lean). The first one puts safety first, the second one multiplies speed and battery life, and the third one needs two gloves.
+
+**Plan & Read.** [Implementation plan](plans/2BL.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §§3 and 4.
 
 ---
 

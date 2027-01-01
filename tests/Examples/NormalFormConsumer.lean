@@ -1501,3 +1501,19 @@ example : ¬ (Examples.MeetingPoint.game 0).HasFewBestResponses := by
   exact absurd h₁ (by decide)
 
 end MeetingPoint
+
+section LargeGames
+
+-- With a thousand seekers and a thousand avoiders, nobody gains more than `1 / 200`.
+example : ∃ σ, (distributionGame (fun _ a => a)
+    (SeekersAvoiders.payoff (n := 1000))).IsApproxNashEquilibrium (1 / 200) σ := by
+  obtain ⟨σ, h⟩ := SeekersAvoiders.exists_isApproxNashEquilibrium (n := 1000)
+  exact ⟨σ, fun i a => (h i a).trans (by norm_num)⟩
+
+-- With one sensitive player, this is not possible for any number of players.
+example (n : ℕ) : ¬ ∃ σ : Fin (n + 1) → Bool, ∀ i a,
+    SensitivePlayer.one n i a (empiricalLaw σ) ≤
+      SensitivePlayer.one n i (σ i) (empiricalLaw σ) + 1 / 2 :=
+  SensitivePlayer.not_exists_one n (by norm_num)
+
+end LargeGames

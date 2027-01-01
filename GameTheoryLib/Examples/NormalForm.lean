@@ -72,6 +72,8 @@ public import GameTheoryLib.Examples.NormalForm.RandomAccessStability
 public import GameTheoryLib.Examples.NormalForm.RelaysWithEstimates
 public import GameTheoryLib.Examples.NormalForm.SecondBest
 public import GameTheoryLib.Examples.NormalForm.SecondChoice
+public import GameTheoryLib.Examples.NormalForm.SeekersAvoiders
+public import GameTheoryLib.Examples.NormalForm.SensitivePlayer
 public import GameTheoryLib.Examples.NormalForm.SensorAndIntruder
 public import GameTheoryLib.Examples.NormalForm.ServiceDemands
 public import GameTheoryLib.Examples.NormalForm.SharedChannels

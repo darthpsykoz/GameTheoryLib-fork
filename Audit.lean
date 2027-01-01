@@ -2155,6 +2155,20 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.LaundryAndFactories.mem_bargainingSet_pair
 #print axioms GameTheoryLib.Examples.LaundryAndFactories.bargainingSet_fullDamages
 
+-- Phase 2BP · Laws, vetoes and agencies
+#print axioms GameTheoryLib.majority_of_median
+#print axioms GameTheoryLib.Lawmakers.exists_isLegislation
+#print axioms GameTheoryLib.Lawmakers.IsLegislation.law_propose_eq
+#print axioms GameTheoryLib.Lawmakers.IsDelegation.result_eq
+#print axioms GameTheoryLib.Lawmakers.IsPivot.exists_isDelegation
+#print axioms GameTheoryLib.IsVetoGame.result_eq
+#print axioms GameTheoryLib.IsTwoHouseVeto.result_eq
+#print axioms GameTheoryLib.exists_isVetoGame
+#print axioms GameTheoryLib.exists_isTwoHouseVeto
+#print axioms GameTheoryLib.Examples.CleanAirAct.legislation
+#print axioms GameTheoryLib.Examples.CleanAirAct.delegation
+#print axioms GameTheoryLib.Examples.CleanAirAct.vetoes
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

@@ -10,6 +10,7 @@ public import GameTheoryLib.Examples.NormalForm.ChannelChoice
 public import GameTheoryLib.Examples.NormalForm.ChannelHopping
 public import GameTheoryLib.Examples.NormalForm.ChannelLoads
 public import GameTheoryLib.Examples.NormalForm.ChannelsWithRelays
+public import GameTheoryLib.Examples.NormalForm.CleanAirAct
 public import GameTheoryLib.Examples.NormalForm.CoinsOneByOne
 public import GameTheoryLib.Examples.NormalForm.ConcavePotentialTies
 public import GameTheoryLib.Examples.NormalForm.Coordination

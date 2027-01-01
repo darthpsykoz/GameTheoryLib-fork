@@ -930,6 +930,31 @@ example : ∃ s : ℕ → (rateGame 3 3).toStrategicGame.Profile,
 
 end SharedReceiver
 
+section ShopReviews
+
+open Convexity GameTheoryLib.Examples.ShopReviews NoisyReputationGame
+
+-- If some shops do good work in `3 / 5` of all cases, then a patient shop gets more than `2.3`,
+-- also if the reviews are nearly useless.
+example {Ω : Type*} {p : StdSimplex ℝ Ω} {ω : Ω} (hp : 0 < p.weights ω) {α : StdSimplex ℝ Bool}
+    (hα : α.weights true = 3 / 5) :
+    ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 ∧ ∀ δ : ℝ, δ₀ < δ → δ < 1 → ∀ (ω₀ : Ω)
+      (σ : Ω → Strategy Bool Bool) (τ : Strategy Bool Bool), σ ω = always α →
+        (game p (r := 51 / 100) (s := 1 / 2) (by norm_num) (by norm_num) (by norm_num)
+          (by norm_num)).IsNashEquilibrium δ ω₀ σ τ →
+          2.3 < (game p (r := 51 / 100) (s := 1 / 2) (by norm_num) (by norm_num) (by norm_num)
+            (by norm_num)).longPayoff δ (σ ω₀) τ := by
+  obtain ⟨δ₀, h₀, h₁, h⟩ := exists_forall_le_longPayoff (p := p) (r := 51 / 100) (s := 1 / 2)
+    (hr := by norm_num) (hr' := by norm_num) (hs := by norm_num) (hs' := by norm_num)
+    (by norm_num) hp (α := α) (by rw [hα]; norm_num) (ε := 1 / 20) (by norm_num)
+  refine ⟨δ₀, h₀, h₁, fun δ hδ hδ' ω₀ σ τ hσ hE => ?_⟩
+  have h₂ := h δ hδ hδ' ω₀ σ τ hσ hE
+  rw [hα] at h₂
+  norm_num at h₂ ⊢
+  linarith
+
+end ShopReviews
+
 section SmallStepLinks
 
 open Filter MathlibExtras Reinforcement GameTheoryLib.Examples.SmallStepLinks

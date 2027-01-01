@@ -41,6 +41,7 @@ public import GameTheoryLib.Examples.Repeated.ServerRequests
 public import GameTheoryLib.Examples.Repeated.ServerRequestsLastAction
 public import GameTheoryLib.Examples.Repeated.ShapleyCycle
 public import GameTheoryLib.Examples.Repeated.SharedReceiver
+public import GameTheoryLib.Examples.Repeated.ShopReviews
 public import GameTheoryLib.Examples.Repeated.SmallStepLinks
 public import GameTheoryLib.Examples.Repeated.StochasticPrisonersDilemma
 public import GameTheoryLib.Examples.Repeated.TruncatedTarget

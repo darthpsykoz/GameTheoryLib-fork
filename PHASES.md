@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AS | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10M | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -4920,6 +4920,17 @@ A store meets one possible competitor in each of $N$ periods. After an entry, th
 - [x] **A mistake in the chapter.** An indifferent competitor must enter with the probability $1 - 1/a$, not $1/a$ (`ChainStore.eq_of_isOptimal`).
 
 **Plan & Read.** [Implementation plan](plans/10M.md) · [Consumer tests](tests/Examples/RepeatedConsumer.lean) · `[Wil92]` §4 with the [errata](plans/HGT-errata.md#when-a-competitor-is-indifferent).
+
+### 10N Reputation with noisy signals
+
+As in 10L, a patient player with a secret type meets a new opponent at each date. But now the opponents only see random signals, and some type always plays the same *mixed* action $\alpha$. Its probability is $\mu > 0$.
+
+- [x] **[Information and payoffs](GameTheoryLib/Repeated/IncompleteInformation/NoisyReputation.lean).** Let $\alpha$ give at least $v - C d$, if the opponents make a forecast of the signal with the relative entropy $d$. Then the normal type gets at least $v - C (1 - \delta) \log (1/\mu)$ in equilibrium (`NoisyReputationGame.le_longPayoff_always`).
+- [x] **[Patient players](GameTheoryLib/Repeated/IncompleteInformation/NoisyReputation.lean)** get almost the payoff of $\alpha$ against opponents who predict the signals correctly, in each Nash equilibrium (`NoisyReputationGame.exists_forall_le_longPayoff`).
+
+**Example.** [A shop with reviews](GameTheoryLib/Examples/Repeated/ShopReviews.lean) has the payoffs of the shop in 10L. The customers only see reviews, which can be wrong. If some shops do good work in a share $x > 1/2$ of all cases, then a patient shop gets almost $3 - x$. This can be more than the payoff $2$ of a shop that always does good work.
+
+**Plan & Read.** [Implementation plan](plans/10N.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §15.4.
 
 ---
 

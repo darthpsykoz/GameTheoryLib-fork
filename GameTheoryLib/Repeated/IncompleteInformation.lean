@@ -3,6 +3,7 @@ module
 public import GameTheoryLib.Repeated.IncompleteInformation.Defs
 public import GameTheoryLib.Repeated.IncompleteInformation.Informed
 public import GameTheoryLib.Repeated.IncompleteInformation.Lottery
+public import GameTheoryLib.Repeated.IncompleteInformation.NoisyReputation
 public import GameTheoryLib.Repeated.IncompleteInformation.Reputation
 public import GameTheoryLib.Repeated.IncompleteInformation.Uninformed
 public import GameTheoryLib.Repeated.IncompleteInformation.Value
@@ -12,5 +13,5 @@ public import GameTheoryLib.Repeated.IncompleteInformation.Value
 
 Zero-sum repeated games in which only one player knows the state, and the theorem of Aumann and
 Maschler on their value. In a second model, a patient player with a secret type meets a new opponent
-at each date and builds a reputation.
+at each date and builds a reputation, also if the opponents only see noisy signals.
 -/

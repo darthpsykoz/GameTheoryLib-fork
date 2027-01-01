@@ -27,6 +27,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [A few sensitive players](#a-few-sensitive-players) | Ch. 46 `[KhS02]`, Corollary 10, p. 1789 | False for all players, counterexample and repair for finitely many actions proved |
 | [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
 | [The mean loss of a buyer](#the-mean-loss-of-a-buyer) | Ch. 50 `[ACD02]`, §2, p. 1906 | Wrong formula, conclusion stands |
+| [Damages for a lost investment](#damages-for-a-lost-investment) | Ch. 60 `[BeKo02]`, §2.3, p. 2239 | Conclusion has the wrong direction, corrected version proved |
 | [Objections that depend on the own type](#objections-that-depend-on-the-own-type) | Ch. 61 `[Palf02]`, proof of Theorem 21, p. 2308 | Step not clear, repaired version proved |
 | [Best outcomes for two players](#best-outcomes-for-two-players) | Ch. 61 `[Palf02]`, Theorem 22, p. 2309 | Gap in the proof, version with a stronger assumption proved |
 
@@ -228,6 +229,16 @@ In the formula for $p^\alpha(s,b)$, the seller's side is written as $c(b,\alpha)
 For a uniform quality $v$ and the value $\beta v$ for the buyer, the chapter has $E[\beta v-s\mid v\le s]=(\beta/2-1)s^2$. The
 conditional mean is $(\beta/2-1)s$. With the factor $s^2$, it is the mean over all qualities, where the qualities above $s$ count as zero. The
 condition $\beta<2$ is the same, so the conclusion stands. See [5AB](5AB.md).
+
+## Damages for a lost investment
+
+A seller who does not deliver pays for the investment $y$ of the buyer. The chapter says that the buyer then invests too little if a failure is possible.
+But its own condition for this investment is $v'(y_r)=1$, as for a seller who pays the full value $v(y)$. In that case, the chapter correctly says
+that the buyer invests too much. Indeed, the payoff of the buyer is a constant plus $(1-p(x))(v(y)-y)$, and for an efficient investment, $v'(y^\ast)=1/(1-p(x^\ast))>1$.
+
+**Repair.** The buyer invests too much in both cases (`investment_le_of_isMaxOn_welfare` in
+[ContractDamages.lean](../GameTheoryLib/NormalForm/ContractDamages.lean)). The second claim of the chapter stands: for the given investment, the seller
+takes too little care. See [2BI](2BI.md).
 
 ## Objections that depend on the own type
 

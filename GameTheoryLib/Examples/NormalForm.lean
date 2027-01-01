@@ -81,6 +81,7 @@ public import GameTheoryLib.Examples.NormalForm.ServiceDemands
 public import GameTheoryLib.Examples.NormalForm.SharedChannels
 public import GameTheoryLib.Examples.NormalForm.SharedRelays
 public import GameTheoryLib.Examples.NormalForm.SixStations
+public import GameTheoryLib.Examples.NormalForm.SparePart
 public import GameTheoryLib.Examples.NormalForm.SpatialAccess
 public import GameTheoryLib.Examples.NormalForm.SquareRootLoss
 public import GameTheoryLib.Examples.NormalForm.Stackelberg

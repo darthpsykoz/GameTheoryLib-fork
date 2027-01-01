@@ -1964,6 +1964,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.UnknownUrn.coin_le_safe
 #print axioms GameTheoryLib.Examples.UnknownUrn.exists_monotone_safe_lt_coin
 
+-- Phase 2BI · Accident law and damages for broken contracts
+#print axioms GameTheoryLib.AccidentProblem.IsNegligenceRule.isNashEquilibrium_iff
+#print axioms GameTheoryLib.AccidentProblem.IsContributoryRule.isNashEquilibrium_iff
+#print axioms GameTheoryLib.AccidentProblem.isNashEquilibrium_of_high_standard
+#print axioms GameTheoryLib.DeliveryContract.isNashEquilibrium_expectation_iff
+#print axioms GameTheoryLib.DeliveryContract.isNashEquilibrium_reliance_iff
+#print axioms GameTheoryLib.DeliveryContract.investment_le_of_isMaxOn_welfare
+#print axioms GameTheoryLib.DeliveryContract.reliance_care_le
+#print axioms GameTheoryLib.Examples.SparePart.isNashEquilibrium_road_iff
+#print axioms GameTheoryLib.Examples.SparePart.isNashEquilibrium_expectation_part_iff
+#print axioms GameTheoryLib.Examples.SparePart.isNashEquilibrium_reliance_part_iff
+#print axioms GameTheoryLib.Examples.SparePart.welfare_part
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

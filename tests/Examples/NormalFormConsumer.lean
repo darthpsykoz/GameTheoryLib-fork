@@ -1553,3 +1553,19 @@ example {C : Set ℝ} {R : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Prop} {w l : 
   · simp [UnknownUrn.bet, Fin.sum_univ_three, add_comm]
 
 end UnknownUrn
+
+section SparePart
+
+-- The equilibrium with reliance damages is worse than the one with expectation damages.
+example {x y x' y' : NNReal}
+    (h : ((SparePart.part 0).game (SparePart.part 0).value).toStrategicGame.IsNashEquilibrium
+      (((SparePart.part 0).game _).profile x y))
+    (h' : ((SparePart.part 0).game fun y => y).toStrategicGame.IsNashEquilibrium
+      (((SparePart.part 0).game _).profile x' y')) :
+    (SparePart.part 0).welfare x' y' < (SparePart.part 0).welfare x y := by
+  obtain ⟨rfl, rfl⟩ := SparePart.isNashEquilibrium_expectation_part_iff.1 h
+  obtain ⟨rfl, rfl⟩ := SparePart.isNashEquilibrium_reliance_part_iff.1 h'
+  rw [(SparePart.welfare_part 0).1, (SparePart.welfare_part 0).2.1]
+  norm_num
+
+end SparePart

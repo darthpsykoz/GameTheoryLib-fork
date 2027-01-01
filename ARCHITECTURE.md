@@ -211,6 +211,8 @@ GameTheoryLib/
 │   ├── SocialUtility.lean                a planner who respects all players: Harsanyi's theorem (Phase 2BG)
 │   ├── SubjectiveProbability.lean        beliefs from choices: the theorem of Anscombe & Aumann (Phase 2BH)
 │   ├── StochasticDominance.lean          lotteries that all players prefer, and risk aversion (Phase 2BH)
+│   ├── AccidentLaw.lean                  standards of care for an injurer and a victim (Phase 2BI)
+│   ├── ContractDamages.lean              expectation and reliance damages for a broken contract (Phase 2BI)
 │   ├── RecursiveUpset.lean               an exact condition for pure equilibria (Phase 2BA)
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
@@ -828,6 +830,8 @@ Active module flow:
   NormalForm/ExpectedUtility ──► NormalForm/SocialUtility
   NormalForm/SocialUtility ──► NormalForm/SubjectiveProbability
   NormalForm/ExpectedUtility ──► NormalForm/StochasticDominance
+  NormalForm/TwoPlayer ──► NormalForm/AccidentLaw
+  NormalForm/TwoPlayer ──► NormalForm/ContractDamages
   NormalForm/Implementation ──► NormalForm/VetoPower
   NormalForm/{Implementation, FavoriteLottery, EliminationOrder, CorrelatedRationalizable} ──► NormalForm/VirtualImplementation
   NormalForm/TwoPlayer ──► NormalForm/LocationGame ──► NormalForm/HotellingLine

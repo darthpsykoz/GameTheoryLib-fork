@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.NormalForm.AccidentLaw
 public import GameTheoryLib.NormalForm.ApprovalElection
 public import GameTheoryLib.NormalForm.ApprovalLevels
 public import GameTheoryLib.NormalForm.ApprovalVoting
@@ -13,6 +14,7 @@ public import GameTheoryLib.NormalForm.Constrained
 public import GameTheoryLib.NormalForm.ConstrainedPiLp
 public import GameTheoryLib.NormalForm.ContinuousGames
 public import GameTheoryLib.NormalForm.Contract
+public import GameTheoryLib.NormalForm.ContractDamages
 public import GameTheoryLib.NormalForm.Correlated
 public import GameTheoryLib.NormalForm.CorrelatedConcave
 public import GameTheoryLib.NormalForm.CorrelatedRationalizable
@@ -85,6 +87,7 @@ supermodular games, smoothness, Stackelberg commitment, variational inequalities
 decomposition, rules of a game that lead to a goal, votes over options on a line, parties with
 free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
 preferences over lotteries, expected utility, and beliefs from choices,
+accident law and damages for broken contracts,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,
 and minimax theory.
 -/

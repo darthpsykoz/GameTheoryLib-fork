@@ -1234,3 +1234,31 @@ example : IsRiskAverse Set.univ id :=
   (isRiskAverse_iff_concaveOn convex_univ).2 (concaveOn_id convex_univ)
 
 end StochasticDominance
+
+section AccidentLaw
+
+-- Comparative negligence: the loss is shared equally if both take too little care.
+example (P : AccidentProblem) {x₀ y₀ x y : NNReal} (h : P.IsEfficientCare x₀ y₀) :
+    StrategicGame.IsNashEquilibrium (TwoPlayerGame.toStrategicGame
+      (P.game fun x y => if x₀ ≤ x then 0 else if y₀ ≤ y then 1 else 1 / 2))
+      ((P.game _).profile x y) ↔ x = x₀ ∧ y = y₀ := by
+  refine AccidentProblem.IsNegligenceRule.isNashEquilibrium_iff (Y := y₀) ⟨fun x y hx => ?_,
+    fun x y hx hy => ?_, fun x y => ?_⟩ h le_rfl
+  · simp [hx]
+  · simp [hx.not_ge, hy]
+  · split_ifs <;> norm_num
+
+end AccidentLaw
+
+section ContractDamages
+
+-- Both kinds of damages lead to the same investment if the best investment is unique.
+example (K : DeliveryContract) {x y x' y' : NNReal}
+    (hu : ∀ a b : NNReal, IsMaxOn (fun y : NNReal => K.value y - y) Set.univ a →
+      IsMaxOn (fun y : NNReal => K.value y - y) Set.univ b → a = b)
+    (h : (K.game K.value).toStrategicGame.IsNashEquilibrium ((K.game _).profile x y))
+    (h' : (K.game fun y => y).toStrategicGame.IsNashEquilibrium ((K.game _).profile x' y')) :
+    y = y' :=
+  hu y y' (K.isNashEquilibrium_expectation_iff.1 h).2 (K.isNashEquilibrium_reliance_iff.1 h').2
+
+end ContractDamages

@@ -731,3 +731,16 @@ example {μ : Measure ℝ} [IsProbabilityMeasure μ] [NullSingletonClass μ] (h�
   · rw [(hs.eq_one_and_eq_zero hμ h0 hκ i).2 y h, (ht.eq_one_and_eq_zero hμ h0 hκ i).2 y h]
 
 end GlobalGame
+
+section CommonActions
+
+open Convexity
+
+-- It cannot be common knowledge that one player accepts a bet and another one does not, if both
+-- have the same prior.
+example {N Ω : Type*} [Finite Ω] {F : N → Setoid Ω} {p : StdSimplex ℝ Ω} {x : Ω → ℝ}
+    {a : N → Prop} {ω : Ω} (h : ∀ i, IsCommonKnowledge F
+      {ω' | (0 < p.iConvexComb ({y | F i ω' y}.indicator x)) = a i} ω) (i j : N) : a i = a j :=
+  (isSureThing_expectation_pos p x).eq_of_isCommonKnowledge h i j
+
+end CommonActions

@@ -1027,6 +1027,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.BloodTest.iConvexComb_firstOnly
 #print axioms GameTheoryLib.Examples.BloodTest.noticed_conditions
 
+-- Phase 5BB · Common knowledge of actions, and no speculation
+#print axioms GameTheoryLib.IsSureThing.apply_class_eq
+#print axioms GameTheoryLib.IsSureThing.eq_of_isCommonKnowledge
+#print axioms GameTheoryLib.isSureThing_expectation_pos
+#print axioms GameTheoryLib.IsInformationEquilibrium.exists_same_information
+#print axioms GameTheoryLib.isInformationEquilibrium_iff_eq_safe
+#print axioms GameTheoryLib.Examples.TwoEnvelopes.bet_looks_good
+#print axioms GameTheoryLib.Examples.TwoEnvelopes.isInformationEquilibrium_iff
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

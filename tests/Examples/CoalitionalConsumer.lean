@@ -567,3 +567,12 @@ example : CautiousPartner.before.nashSolution 1 < CautiousPartner.after.nashSolu
   norm_num
 
 end CautiousPartner
+
+section ThreeGardens
+
+-- The garden in the middle loses more at the Nash solution than at the Kalai–Smorodinsky solution.
+example : ThreeGardens.row.nashSolution 1 < ThreeGardens.row.kalaiSmorodinsky 1 := by
+  rw [ThreeGardens.nashSolution_row, ThreeGardens.kalaiSmorodinsky_row]
+  norm_num
+
+end ThreeGardens

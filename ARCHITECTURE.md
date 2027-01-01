@@ -620,13 +620,15 @@ GameTheoryLib/
 │   ├── BalancedCover.lean                the smallest worths for a nonempty core
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
 │   ├── Bargaining.lean                 (umbrella)
-│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K & 8L)
+│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW & 8AX)
 │   │   ├── Consistency.lean                renegotiation among some of the players
 │   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
 │   │   ├── Nash.lean                       the largest product of the gains & Nash's axioms
 │   │   ├── Proportional.lean               fixed ratios of the gains & Kalai's axioms
-│   │   ├── RiskAversion.lean              one player becomes more cautious (Phase 8AW)
+│   │   ├── NewPlayers.lean                 new players arrive, and nobody should gain (Phase 8AX)
+│   │   ├── Guarantees.lean                 how much the first players can lose (Phase 8AX)
+│   │   ├── RiskAversion.lean               one player becomes more cautious (Phase 8AW)
 │   │   ├── WeightedNash.lean               unequal weights & Nash's axioms without symmetry
 │   │   ├── Weights.lean                    equal gains with the largest sum, for some weights
 │   │   └── Welfare.lean                    agreements with the largest welfare
@@ -1136,6 +1138,8 @@ Active module flow:
   Coalitional/Bargaining/KalaiSmorodinsky ──► Coalitional/Bargaining/Proportional
   Coalitional/Bargaining/Nash ──► Coalitional/Bargaining/Weights
   Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/RiskAversion
+  Coalitional/Bargaining/Proportional ──► Coalitional/Bargaining/NewPlayers
+  Coalitional/Bargaining/{Nash, NewPlayers} ──► Coalitional/Bargaining/Guarantees
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/Welfare
   Coalitional/Bargaining/{Nash, Welfare} ──► Coalitional/Bargaining/WeightedNash
   Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/Consistency

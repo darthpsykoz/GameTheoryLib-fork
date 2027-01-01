@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AY | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AW | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AX | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4270,6 +4270,19 @@ Is it good to bargain with somebody who avoids risk? One player becomes more cau
 **Example.** Two [partners](GameTheoryLib/Examples/Coalitional/CautiousPartner.lean) bargain with a seller. If the first partner becomes cautious, then the second partner also loses at the Nash solution.
 
 **Plan & Read.** [Implementation plan](plans/8AW.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §5.3.
+
+### 8AX Bargaining when new players arrive
+
+Some players divide a gain. Then new players arrive who also have a claim. The alternatives of the first players stay the same, so none of them should gain.
+
+- [x] **[Nobody gains](GameTheoryLib/Coalitional/Bargaining/NewPlayers.lean).** This is true at the Kalai–Smorodinsky solution (`kalaiSmorodinsky_le_among`) and at the proportional solutions (`proportional_le_among`).
+- [x] **[Two characterizations](GameTheoryLib/Coalitional/Bargaining/NewPlayers.lean).** For two players, the Kalai–Smorodinsky solution is the only one with this and three simpler properties (`eq_kalaiSmorodinsky_of_le_among`). With independence of irrelevant alternatives, we get the egalitarian solution (`SatisfiesEgalitarianAxioms.proportional_le`).
+- [x] **[Guarantees for one player](GameTheoryLib/Coalitional/Bargaining/Guarantees.lean).** When `n` players arrive, each first player keeps at least the share `1 / (n + 1)` of the gain at the Kalai–Smorodinsky solution (`isLeast_gain_kalaiSmorodinsky`). No other solution is better (`exists_gain_le_one_div`).
+- [x] **[Guarantees for the group](GameTheoryLib/Coalitional/Bargaining/Guarantees.lean).** For the sum of these shares over all `m` first players, the Nash solution is the best, with `m ^ 2 / (m + n)` (`sq_div_le_sum_gain_nashSolution`, `exists_sum_gain_eq`). The source has a [different number](plans/HGT-errata.md#guarantees-for-a-group).
+
+**Example.** Two [gardens](GameTheoryLib/Examples/Coalitional/ThreeGardens.lean) share a water pipe. When a third garden is added at the other side of the second one, the first garden gains at the Nash solution.
+
+**Plan & Read.** [Implementation plan](plans/8AX.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §§6.2, 6.3 and 6.5.
 
 ---
 

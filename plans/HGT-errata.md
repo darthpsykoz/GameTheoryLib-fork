@@ -21,6 +21,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Voting rules with fixed votes](#voting-rules-with-fixed-votes) | Ch. 31 `[Mou94]`, §2.2, p. 1104 | Two assumptions missing, corrected version proved |
 | [Veto power](#veto-power) | Ch. 31 `[Mou94]`, equation (9), p. 1119 | Misprint, corrected version used |
 | [Costs that grow](#costs-that-grow) | Ch. 34 `[You94]`, proof of Theorem 4, p. 1211 | One step of the proof is wrong, theorem stands, repair proved |
+| [Guarantees for a group](#guarantees-for-a-group) | Ch. 35 `[Thoms94]`, Theorem 24, p. 1272 | Wrong number, corrected version proved |
 | [Players who agree about coalitions](#players-who-agree-about-coalitions) | Ch. 37 `[Gre94]`, §6, p. 1319 | Condition too weak, counterexample and repair proved |
 | [Points for a shared secret](#points-for-a-shared-secret) | Ch. 38 `[Lin94]`, §3, p. 1367 | Condition missing, counterexample and repair proved |
 | [The start of the baton game](#the-start-of-the-baton-game) | Ch. 38 `[Lin94]`, Example 4.6, p. 1383 | Misprint, corrected version proved |
@@ -176,6 +177,16 @@ this coalition, so the definition of monotone rules does not exclude that they p
 **Repair.** The numbers work for profits: a coalition earns the most profitable of the sets that it contains. Then the two cores are as in the
 text, and the theorem follows (`core_gameBefore`, `core_gameAfter` and `not_isCoalitionallyMonotone` in
 [Windfall.lean](../GameTheoryLib/Examples/Coalitional/Windfall.lean)).
+
+## Guarantees for a group
+
+There are $m$ players, and then $n$ new players arrive. Theorem 24 says that the smallest sum of the ratios $F_i(T)/F_i(S)$ over the first players is $n/(n+1)$ at
+the Nash solution. Take $m=1$ and $n=2$. Then the sum has only one term, and it is $1/3$ if three players share a fixed sum. But $n/(n+1)=2/3$. For $m=1$, the theorem also
+contradicts Theorem 23.
+
+**Repair.** The correct number is $m^2/(m+n)$ (`sq_div_le_sum_gain_nashSolution` and `exists_sum_gain_eq` in
+[Guarantees.lean](../GameTheoryLib/Coalitional/Bargaining/Guarantees.lean)). The second claim of the theorem stands: no weakly efficient and anonymous solution has a larger number. In the
+same section, Theorem 20 asks for Pareto-optimality, but the egalitarian solution only satisfies the weak form. See [8AX](8AX.md).
 
 ## Players who agree about coalitions
 

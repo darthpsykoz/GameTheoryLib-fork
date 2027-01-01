@@ -40,6 +40,7 @@ public import GameTheoryLib.Coalitional.Influence
 public import GameTheoryLib.Coalitional.InfluenceBound
 public import GameTheoryLib.Coalitional.InfluenceLogBound
 public import GameTheoryLib.Coalitional.IssueByIssue
+public import GameTheoryLib.Coalitional.IssueCommittees
 public import GameTheoryLib.Coalitional.Kernel
 public import GameTheoryLib.Coalitional.Kohlberg
 public import GameTheoryLib.Coalitional.LargeMarket
@@ -49,6 +50,7 @@ public import GameTheoryLib.Coalitional.MarginalVector
 public import GameTheoryLib.Coalitional.Market
 public import GameTheoryLib.Coalitional.MarketCopies
 public import GameTheoryLib.Coalitional.MarketPrices
+public import GameTheoryLib.Coalitional.Ministries
 public import GameTheoryLib.Coalitional.MultilinearExtension
 public import GameTheoryLib.Coalitional.MyersonValue
 public import GameTheoryLib.Coalitional.NTU
@@ -102,6 +104,7 @@ The Shapley value with many small players.
 The influence of players and groups on a vote. Teams along a line or in a hierarchy.
 Groups with fixed payoffs, and moves of single players between coalitions.
 Public goods with personal prices. Exact games, and coalitions that see each other.
+Committees and ministries that each decide one issue.
 
 Games without transferable utility, their core and their egalitarian value, and exchange economies.
 Bargaining games, in which only all players together can reach an agreement, with the solutions of

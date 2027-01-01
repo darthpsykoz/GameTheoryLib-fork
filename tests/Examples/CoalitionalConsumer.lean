@@ -747,3 +747,13 @@ example : SixPartners.game.IsTotallyBalanced ∧ ¬ SixPartners.game.IsConvex :=
     fun h => SixPartners.not_isExact h.isExact⟩
 
 end SixPartners
+
+section ThreeMinistries
+
+open GameTheoryLib.Examples.ThreeMinistries GameTheoryLib.Ministries
+
+-- The largest party does not get its ideal outcome.
+example : ¬ IsStableAllocation ideal seats (ideal 0) := fun h =>
+  middle_ne_ideal 0 ((isStableAllocation_iff _).1 h).symm
+
+end ThreeMinistries

@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BL | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BM | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10T | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4731,6 +4731,17 @@ Put the worth of each coalition above a corner of a cube, and take all averages 
 **Example.** [Six partners](GameTheoryLib/Examples/Coalitional/SixPartners.lean) have a game that is not exact, although each coalition sees the empty coalition and all players.
 
 **Plan & Read.** [Implementation plan](plans/8BL.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Web94]` §§8–9.
+
+### 8BM Committees and ministries that each decide one issue
+
+With several issues, a majority can often improve on each outcome. Here each issue belongs to one committee or to one minister, and this makes outcomes stable.
+
+- [x] **[Committees](GameTheoryLib/Coalitional/IssueCommittees.lean).** Each committee decides its issue by majority and takes the other decisions as given. With continuous and strictly convex preferences, an equilibrium exists (`exists_isCommitteeEquilibrium`). The proof uses Brouwer's theorem for the medians of the best numbers.
+- [x] **[Ministries](GameTheoryLib/Coalitional/Ministries.lean).** Three parties form a government, and a party with a ministry chooses its own ideal for the issue. Some allocation of the ministries is stable, for any number of issues (`exists_isStableAllocation`). A party with more than half of the seats gets its ideal (`isStableAllocation_iff_of_lt`). If each party has less than half of the seats, then the party in the middle gets the ministry, for each issue (`isStableAllocation_iff_median`).
+
+**Example.** [Three parties with two ministries](GameTheoryLib/Examples/Coalitional/ThreeMinistries.lean) form a government of two parties. In the same file, two committees of five voters choose an outcome although a majority of all voters prefers another one.
+
+**Plan & Read.** [Implementation plan](plans/8BM.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ban02]` §4, Propositions 8 and 9.
 
 ---
 

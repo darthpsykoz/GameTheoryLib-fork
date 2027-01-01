@@ -58,6 +58,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, the value for fixed rates of exchange in \leanmod{GameTheoryLib.Coalitional.ConsistentValue} and \leanmod{GameTheoryLib.Coalitional.AverageConsistency}, the value of Shapley in \leanmod{GameTheoryLib.Coalitional.ShapleyNTU} and \leanmod{GameTheoryLib.Coalitional.ShapleyNTUAxioms}, groups that pay the same tax in \leanmod{GameTheoryLib.Coalitional.NTUStructures} and \leanmod{GameTheoryLib.Coalitional.TaxGame}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}, and markets with many copies of the players are in \leanmod{GameTheoryLib.Coalitional.MarketCopies}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 Covers with the same domination are in \leanmod{GameTheoryLib.Coalitional.CoverDomination}, and coalitions that see each other in \leanmod{GameTheoryLib.Coalitional.Seeing}.
+Committees and ministries that each decide one issue are in \leanmod{GameTheoryLib.Coalitional.IssueCommittees} and \leanmod{GameTheoryLib.Coalitional.Ministries}.
 
 \section{Imputations and the core}
 
@@ -5749,4 +5750,71 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
   \leanok
   \uses{thm:seeing-prices}
   The computer checks explicit prices for all $64$ coalitions. For $x$ in the core, add the inequalities for the three coalitions with three players: $6 \le \sum_{i \in N} x_i + \sum_{i \in K} x_i = 4 + \sum_{i \in K} x_i$. So $K$ gets at least $2 > v(K)$.
+\end{proof}
+
+\section{Committees and ministries that each decide one issue}
+
+\begin{definition}[Equilibrium of committees]
+  \label{def:committee-equilibrium}
+  \lean{GameTheoryLib.IsCommitteeEquilibrium, GameTheoryLib.IsStrictlyConvexPreference, StrictConcaveOn.isStrictlyConvexPreference}
+  \leanok
+  Let $K$ be a set of issues, and let $X = \prod_{j \in K} [a_j, b_j]$ be the set of outcomes. Each issue $j$ has a finite committee $C_j$ of voters, and voter $i$ has a utility $u_i$ on $X$. An outcome $x \in X$ is an \emph{equilibrium of the committees} if for each issue $j$ and each $t \in [a_j, b_j]$, at most half of the members of $C_j$ prefer the outcome that we get from $x$ if we replace $x_j$ by $t$.
+
+  The preferences of $i$ are \emph{strictly convex} if $u_i(\alpha x + \beta y) > \min(u_i(x), u_i(y))$ for all $x \ne y$ in $X$ and $\alpha, \beta > 0$ with $\alpha + \beta = 1$. This is true if $u_i$ is strictly concave~\cite[\S4]{Banks2002}.
+\end{definition}
+
+\begin{theorem}[Committees have an equilibrium]
+  \label{thm:committee-equilibrium}
+  \lean{GameTheoryLib.exists_isCommitteeEquilibrium}
+  \leanok
+  \uses{def:committee-equilibrium}
+  Let $K$ be finite, and let $a_j \le b_j$ for all $j$. Let all utilities be continuous on $X$ with strictly convex preferences. Then an equilibrium of the committees exists~\cite[Proposition~8]{Banks2002}. The committees can have any size, and a voter can be in several committees.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:brouwer}
+  Fix the decisions $x$ and an issue $j$. By compactness and strict convexity, each member $i$ has exactly one best number $p_{ij}(x)$, and numbers on the same side are better if they are closer to it. The graph of $p_{ij}$ is closed, so $p_{ij}$ is continuous. Let $m_j(x)$ be the smallest number such that more than half of the members of $C_j$ have $p_{ij}(x) \le m_j(x)$. It is a minimum of maxima of the $p_{ij}(x)$, so it is continuous. Also, at least half of the members have $p_{ij}(x) \ge m_j(x)$. By Theorem~\ref{thm:brouwer}, there is an $x$ with $m_j(x) = x_j$ for all $j$. A change of $x_j$ is worse for all members with a best number on the other side, and these are at least half of the committee.
+\end{proof}
+
+\begin{definition}[Allocations of ministries]
+  \label{def:ministries}
+  \lean{GameTheoryLib.Ministries.outcome, GameTheoryLib.Ministries.loss, GameTheoryLib.Ministries.Defeats, GameTheoryLib.Ministries.IsStableAllocation, GameTheoryLib.Ministries.median}
+  \leanok
+  Three parties have the ideal outcomes $\theta^0, \theta^1, \theta^2 \in \mathbb{R}^K$ and the seats $s_0, s_1, s_2$. Each party wants a small squared distance $\sum_j (x_j - \theta^i_j)^2$. An allocation $\omega$ gives each issue $j$ to one party, and its outcome is $x_j = \theta^{\omega(j)}_j$. Outcome $y$ \emph{defeats} $x$ if the parties that prefer $y$ have more than half of the seats. An outcome of an allocation is \emph{stable} if no outcome of an allocation defeats it~\cite[\S4]{Banks2002}. The \emph{median} has the middle one of the three numbers $\theta^i_j$ for each issue $j$.
+\end{definition}
+
+\begin{theorem}[A government always exists]
+  \label{thm:ministries}
+  \lean{GameTheoryLib.Ministries.median_mem_range, GameTheoryLib.Ministries.isStableAllocation_median, GameTheoryLib.Ministries.isStableAllocation_iff_of_lt, GameTheoryLib.Ministries.exists_isStableAllocation, GameTheoryLib.Ministries.isStableAllocation_iff_median}
+  \leanok
+  \uses{def:ministries}
+  Let $K$ be finite, and let $s_i \ge 0$ for all $i$. Then a stable outcome exists~\cite[Proposition~9]{Banks2002}.
+  \begin{enumerate}
+    \item If party $i$ has more than half of the seats, then $\theta^i$ is the only stable outcome.
+    \item If no party has more than half of the seats, then the median is stable.
+    \item If each party has less than half of the seats, then the median is the only stable outcome.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Part~(1) is clear. Let $m$ be the median. For two parties $a \ne b$ and each issue, the sum of their two losses is not smaller at any of the three ideal numbers than at $m_j$. So no allocation is better than $m$ for two parties, and this gives~(2). For~(3), let $x$ be the outcome of $\omega$ with $x_j \ne m_j$. Give issue $j$ to the party in the middle. Both parties other than $\omega(j)$ are better off, and together they have more than half of the seats.
+\end{proof}
+
+\begin{proposition}[A government of two parties, and two committees]
+  \label{prop:three-ministries}
+  \lean{GameTheoryLib.Examples.ThreeMinistries.ideal, GameTheoryLib.Examples.ThreeMinistries.seats, GameTheoryLib.Examples.ThreeMinistries.median_ideal, GameTheoryLib.Examples.ThreeMinistries.isStableAllocation_iff, GameTheoryLib.Examples.ThreeMinistries.middle_ne_ideal, GameTheoryLib.Examples.ThreeMinistries.defeats_middle, GameTheoryLib.Examples.ThreeMinistries.voter, GameTheoryLib.Examples.ThreeMinistries.utility, GameTheoryLib.Examples.ThreeMinistries.committee, GameTheoryLib.Examples.ThreeMinistries.isCommitteeEquilibrium, GameTheoryLib.Examples.ThreeMinistries.majority_prefers_zero, GameTheoryLib.Examples.ThreeMinistries.not_majority_prefers}
+  \leanok
+  \uses{def:committee-equilibrium, def:ministries}
+  \begin{enumerate}
+    \item Let the parties have $40$, $35$ and $25$ seats and the ideals $(0,0)$, $(1,2)$ and $(2,1)$. Then $(1,1)$ is the only stable outcome. It is not the ideal of a party. The outcome $(\frac45, \frac{11}{10})$ defeats it, but no allocation gives this outcome.
+    \item Let five voters have the ideals $(0,0)$, $(1,1)$, $(1,-1)$, $(-1,1)$ and $(-1,-1)$, and let each of them want a small squared distance. Let $X = [-1,1]^2$. The first three voters decide the first issue, and the other two decide the second issue. Then $(1,0)$ is an equilibrium of the committees. But three voters prefer $(0,0)$, and at most two voters prefer another outcome to $(0,0)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ministries}
+  The first stable outcome is the median by Theorem~\ref{thm:ministries}. The other claims are short calculations. For the last one, two voters with opposite ideals never both prefer $y$ to $(0,0)$.
 \end{proof}

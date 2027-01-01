@@ -45,6 +45,7 @@ public import GameTheoryLib.Examples.Coalitional.Talmud
 public import GameTheoryLib.Examples.Coalitional.ThreeGardens
 public import GameTheoryLib.Examples.Coalitional.ThreeHouses
 public import GameTheoryLib.Examples.Coalitional.ThreeLinks
+public import GameTheoryLib.Examples.Coalitional.ThreeMinistries
 public import GameTheoryLib.Examples.Coalitional.ThreeTowns
 public import GameTheoryLib.Examples.Coalitional.ThreeTraders
 public import GameTheoryLib.Examples.Coalitional.TimeAndRate

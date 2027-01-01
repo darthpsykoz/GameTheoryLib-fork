@@ -1377,3 +1377,24 @@ example (G : CoalitionalGame (Fin 3) ℝ)
   simp only [IsStableSet, (domination_superadditiveCover G).1, h]
 
 end CoverDomination
+
+section IssueCommittees
+
+-- With utilities that are strictly concave, the committees have an equilibrium on the square.
+example {u : Fin 5 → (Fin 2 → ℝ) → ℝ} (hc : ∀ i, Continuous (u i))
+    (hu : ∀ i, StrictConcaveOn ℝ (Set.Icc 0 1) (u i)) (C : Fin 2 → Finset (Fin 5)) :
+    ∃ x, IsCommitteeEquilibrium 0 1 u C x :=
+  exists_isCommitteeEquilibrium zero_le_one (fun i => (hc i).continuousOn)
+    (fun i => (hu i).isStrictlyConvexPreference) C
+
+end IssueCommittees
+
+section Ministries
+
+open Ministries
+
+-- With equal seats, each ministry goes to the party in the middle.
+example (θ : Fin 3 → Fin 4 → ℝ) : IsStableAllocation θ (fun _ => 1) (median θ) :=
+  isStableAllocation_median θ (fun _ => zero_le_one) fun _ => by norm_num
+
+end Ministries

@@ -2624,6 +2624,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ManyTransmitters.shapleyValue_rate
 #print axioms GameTheoryLib.Examples.ManyTransmitters.shapleyValue_output
 
+-- Products of bargaining games (8BD)
+#print axioms GameTheoryLib.BargainingGame.shareOne_eq_image2_dual
+#print axioms GameTheoryLib.BargainingGame.isSeparable_weightedNashSolution
+#print axioms GameTheoryLib.BargainingGame.isSeparable_iff_exists_weights
+#print axioms GameTheoryLib.BargainingGame.isSeparable_iff_eq_nashSolution
+#print axioms GameTheoryLib.Examples.TimeAndRate.nashSolution_dual
+#print axioms GameTheoryLib.Examples.TimeAndRate.not_isSeparable_kalaiSmorodinsky
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

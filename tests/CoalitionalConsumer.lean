@@ -1245,3 +1245,17 @@ example : ∃ δ > 0, ∀ (n : ℕ) (w : Fin n → ℝ), (∀ i, 0 ≤ w i) → 
   exact ⟨δ, hδ, fun n w hw hsum hsmall i => by simpa using h w hw hsum hsmall i⟩
 
 end SmallPlayers
+
+section Multiplication
+
+open BargainingGame
+
+-- The Nash solutions of a game and of its dual game multiply to equal shares for all games.
+example {N : Type*} [Fintype N] [Nonempty N] {G H : BargainingGame N} (hG : G.IsNormalized)
+    (hH : H.IsNormalized) : G.nashSolution * (G.dual hG).nashSolution =
+      H.nashSolution * (H.dual hH).nashSolution := by
+  have h := (isSeparable_iff_eq_nashSolution (N := N).2 fun _ _ => rfl).2
+  rw [← h G _ _ hG (isNormalized_dual hG) isNormalized_shareOne (shareOne_eq_image2_dual hG),
+    ← h H _ _ hH (isNormalized_dual hH) isNormalized_shareOne (shareOne_eq_image2_dual hH)]
+
+end Multiplication

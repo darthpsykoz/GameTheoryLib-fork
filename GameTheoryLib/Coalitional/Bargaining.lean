@@ -5,6 +5,7 @@ public import GameTheoryLib.Coalitional.Bargaining.Defs
 public import GameTheoryLib.Coalitional.Bargaining.DisagreementPoint
 public import GameTheoryLib.Coalitional.Bargaining.Guarantees
 public import GameTheoryLib.Coalitional.Bargaining.KalaiSmorodinsky
+public import GameTheoryLib.Coalitional.Bargaining.Multiplication
 public import GameTheoryLib.Coalitional.Bargaining.Nash
 public import GameTheoryLib.Coalitional.Bargaining.NewPlayers
 public import GameTheoryLib.Coalitional.Bargaining.Proportional
@@ -21,4 +22,5 @@ Bargaining games, the Nash solution, with its consistency and its characterizati
 Kalai–Smorodinsky solution, the proportional solutions, and the solutions that maximize a welfare
 function, such as the Nash solution with unequal weights. Bargaining with a player who becomes more
 cautious, and bargaining when new players arrive or when the disagreement point changes.
+If payoffs are products, then the Nash solution does not depend on the order of the bargaining.
 -/

@@ -86,6 +86,7 @@ GameTheoryLib/
 │   ├── EmpiricalLaw.lean                 expected ℓ¹ error of independent draws
 │   ├── DriftBound.lean                   long-run averages from a function that goes down (Phase 2AR)
 │   ├── Entropy.lean                      Shannon entropy of finitely supported laws
+│   ├── FiniteMixture.lean                averages of finitely many measures
 │   ├── FinsetInversion.lean              inversion of sums over subsets
 │   ├── FirstOrder.lean                   first-order optimality on convex sets and coordinate minima
 │   ├── FrankWolfe.lean                   curvature bounds & Frank–Wolfe rates for value and gap
@@ -702,6 +703,8 @@ GameTheoryLib/
 │   ├── Seeing.lean                       convex, totally balanced & exact games in one picture (Phase 8BL)
 │   ├── IssueCommittees.lean              an equilibrium of committees that each decide one issue (Phase 8BM)
 │   ├── Ministries.lean                   three parties that share the ministries (Phase 8BM)
+│   ├── RandomProposer.lean               bargaining with a random proposer: an equilibrium exists (Phase 8BN)
+│   ├── PatientProposers.lean             random proposers who are patient, and the core (Phase 8BN)
 │   ├── TaxGame.lean                      a public good that is paid by one tax (Phase 8BK)
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
@@ -1242,6 +1245,8 @@ Active module flow:
   Coalitional/{Balanced, Convex, TotallyBalanced} ──► Coalitional/Seeing ──► Examples/Coalitional/SixPartners
   MathlibExtras/Brouwer ──► Coalitional/IssueCommittees
   Coalitional/{IssueCommittees, Ministries} ──► Examples/Coalitional/ThreeMinistries
+  MathlibExtras/{ConcaveEnvelope, FiniteMixture, KakutaniFan} + Coalitional/Nakamura ──► Coalitional/RandomProposer
+  Coalitional/{RandomProposer, VotingGame} ──► Coalitional/PatientProposers ──► Examples/Coalitional/SilentMember
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/{BalancedCover, LeastCore} ──► Coalitional/WeakEpsilonCore
   MathlibExtras/OrthantSeparation + Coalitional/WeakEpsilonCore ──► Coalitional/Technology ──► Coalitional/LargeMarket

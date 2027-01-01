@@ -1585,3 +1585,14 @@ example {U : Set ℝ} (hU : IsOpen U) (μ : MeasureTheory.ProbabilityMeasure ℝ
     by_cases hy : y ∈ U <;> simp [hx, hy]
 
 end WeakLowerBound
+
+section FiniteMixture
+
+open MeasureTheory GameTheoryLib.MathlibExtras
+
+-- A fair coin gives a probability measure.
+example : IsProbabilityMeasure (∑ a : Fin 2, ENNReal.ofReal (1 / 2) •
+    (Measure.dirac (a : ℝ) : Measure ℝ)) :=
+  isProbabilityMeasure_sum_smul (c := fun _ => 1 / 2) (fun _ => by norm_num) (by norm_num)
+
+end FiniteMixture

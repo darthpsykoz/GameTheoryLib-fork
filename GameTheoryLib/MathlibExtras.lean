@@ -26,6 +26,7 @@ public import GameTheoryLib.MathlibExtras.DivisibleMeasure
 public import GameTheoryLib.MathlibExtras.DriftBound
 public import GameTheoryLib.MathlibExtras.EmpiricalLaw
 public import GameTheoryLib.MathlibExtras.Entropy
+public import GameTheoryLib.MathlibExtras.FiniteMixture
 public import GameTheoryLib.MathlibExtras.FinsetInversion
 public import GameTheoryLib.MathlibExtras.FirstOrder
 public import GameTheoryLib.MathlibExtras.FrankWolfe

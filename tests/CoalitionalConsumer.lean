@@ -1398,3 +1398,18 @@ example (θ : Fin 3 → Fin 4 → ℝ) : IsStableAllocation θ (fun _ => 1) (med
   isStableAllocation_median θ (fun _ => zero_le_one) fun _ => by norm_num
 
 end Ministries
+
+section RandomProposer
+
+open RandomProposer
+
+-- A single member who decides alone proposes the best outcome.
+example {u : Fin 1 → ℝ → ℝ} (hc : ∀ i, Continuous (u i))
+    (hu : ∀ i, StrictConcaveOn ℝ (Set.Icc 0 1) (u i)) {G : CoalitionalGame (Fin 1) ℝ}
+    (hG : ∃ S, G.worth S = 1) (hveto : G.HasVeto 0) {π : Fin 1 → MeasureTheory.Measure ℝ}
+    (h : IsNoDelayEquilibrium G (Set.Icc 0 1) u (fun _ => 1) (fun _ => 1) π) :
+    ∃ x, IsCoreOutcome G (Set.Icc 0 1) u x ∧ ∀ i, π i = MeasureTheory.Measure.dirac x :=
+  (isNoDelayEquilibrium_iff_of_hasVeto isCompact_Icc (convex_Icc _ _)
+    (fun i => (hc i).continuousOn) hu hG (fun _ => zero_le_one) (by simp) hveto zero_lt_one).1 h
+
+end RandomProposer

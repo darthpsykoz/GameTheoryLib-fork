@@ -58,11 +58,13 @@ public import GameTheoryLib.Coalitional.NTUStructures
 public import GameTheoryLib.Coalitional.Nakamura
 public import GameTheoryLib.Coalitional.Nucleolus
 public import GameTheoryLib.Coalitional.OwenValue
+public import GameTheoryLib.Coalitional.PatientProposers
 public import GameTheoryLib.Coalitional.PotentialGames
 public import GameTheoryLib.Coalitional.PrekernelConsistency
 public import GameTheoryLib.Coalitional.PriceGap
 public import GameTheoryLib.Coalitional.ProbabilisticValue
 public import GameTheoryLib.Coalitional.PublicGoods
+public import GameTheoryLib.Coalitional.RandomProposer
 public import GameTheoryLib.Coalitional.ReducedGame
 public import GameTheoryLib.Coalitional.Seeing
 public import GameTheoryLib.Coalitional.Sequencing
@@ -105,6 +107,7 @@ The influence of players and groups on a vote. Teams along a line or in a hierar
 Groups with fixed payoffs, and moves of single players between coalitions.
 Public goods with personal prices. Exact games, and coalitions that see each other.
 Committees and ministries that each decide one issue.
+Bargaining in a parliament with a random proposer.
 
 Games without transferable utility, their core and their egalitarian value, and exchange economies.
 Bargaining games, in which only all players together can reach an agreement, with the solutions of

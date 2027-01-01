@@ -59,6 +59,7 @@ are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \lean
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}, and markets with many copies of the players are in \leanmod{GameTheoryLib.Coalitional.MarketCopies}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 Covers with the same domination are in \leanmod{GameTheoryLib.Coalitional.CoverDomination}, and coalitions that see each other in \leanmod{GameTheoryLib.Coalitional.Seeing}.
 Committees and ministries that each decide one issue are in \leanmod{GameTheoryLib.Coalitional.IssueCommittees} and \leanmod{GameTheoryLib.Coalitional.Ministries}.
+Bargaining with a random proposer is in \leanmod{GameTheoryLib.Coalitional.RandomProposer} and \leanmod{GameTheoryLib.Coalitional.PatientProposers}, with averages of measures from \leanmod{GameTheoryLib.MathlibExtras.FiniteMixture}.
 
 \section{Imputations and the core}
 
@@ -5817,4 +5818,94 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
   \leanok
   \uses{thm:ministries}
   The first stable outcome is the median by Theorem~\ref{thm:ministries}. The other claims are short calculations. For the last one, two voters with opposite ideals never both prefer $y$ to $(0,0)$.
+\end{proof}
+
+\section{Bargaining in a parliament with a random proposer}
+
+\begin{definition}[Equilibria without delay]
+  \label{def:random-proposer}
+  \lean{GameTheoryLib.RandomProposer.expectedUtility, GameTheoryLib.RandomProposer.acceptable, GameTheoryLib.RandomProposer.IsNoDelayEquilibrium}
+  \leanok
+  \uses{def:coalitional-game}
+  A finite set $N$ of members chooses an outcome in a set $X$. The winning coalitions are those with worth one. Member $i$ has a utility $u_i$ on $X$ and a discount factor $\delta_i$. In each period, member $j$ is the proposer with probability $\mu_j$, and chooses the proposal with a distribution $\pi_j$. The value of a new period for $i$ is
+  \[
+    v_i = \sum_{j \in N} \mu_j \int u_i \, d\pi_j.
+  \]
+  A proposal $x \in X$ is \emph{acceptable} if $u_i(x) \ge \delta_i v_i$ for all members $i$ of some winning coalition. The distributions $\pi$ are an \emph{equilibrium without delay} if for each $i$, almost all $x$ for $\pi_i$ are acceptable, have $u_i(x) \ge u_i(y)$ for all acceptable $y$, and have $u_i(x) \ge \delta_i v_i$~\cite[\S4]{Banks2002}.
+\end{definition}
+
+\begin{lemma}[Averages of measures]
+  \label{lem:finite-mixture}
+  \lean{GameTheoryLib.MathlibExtras.isProbabilityMeasure_sum_smul, GameTheoryLib.MathlibExtras.integral_sum_smul, GameTheoryLib.MathlibExtras.ae_sum_smul_iff, GameTheoryLib.MathlibExtras.eq_dirac_of_ae_eq}
+  \leanok
+  Let $c_a \ge 0$ for $a$ in a finite set, and let $\nu = \sum_a c_a \nu_a$ for measures $\nu_a$. If $f$ is integrable for each $\nu_a$, then $\int f \, d\nu = \sum_a c_a \int f \, d\nu_a$. A property holds almost surely for $\nu$ if and only if it holds almost surely for each $\nu_a$ with $c_a > 0$. If all $\nu_a$ are probability measures and $\sum_a c_a = 1$, then $\nu$ is a probability measure. A probability measure that almost surely gives one point is a point mass.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  These are direct calculations.
+\end{proof}
+
+\begin{theorem}[The parliament has an equilibrium]
+  \label{thm:random-proposer}
+  \lean{GameTheoryLib.RandomProposer.exists_isNoDelayEquilibrium}
+  \leanok
+  \uses{def:random-proposer}
+  Let $X$ be a nonempty compact convex subset of a normed space. Let all $u_i$ be continuous, strictly concave and not negative on $X$. Let $\delta_i \le 1$, $\mu_i \ge 0$ and $\sum_i \mu_i = 1$, and let some coalition be winning. Then an equilibrium without delay exists~\cite[Proposition~10(a)]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kakutani-fan, lem:concave-envelope, lem:finite-mixture}
+  Let $V$ be the convex hull of all vectors $u(x)$. By concavity, for each $v \in V$ some $x \in X$ has $u_i(x) \ge v_i \ge \delta_i v_i$ for all $i$. So some proposal is acceptable for $v$. Let $M_i(v)$ be the best acceptable proposals for $i$, and let $\Phi(v)$ be the convex hull of the vectors $\sum_i \mu_i u(z_i)$ with $z_i \in M_i(v)$.
+
+  \emph{The graph of $M_i$ is closed.} Let $y$ be acceptable for $v$ with the winning coalition $S$. For $v'$ near $v$, we need an acceptable proposal near $y$. If $S$ also accepts some $z \ne y$, then all members of $S$ strictly prefer the points between $y$ and $z$ to waiting. Points near $y$ on this line are still acceptable for $v'$. If $S$ accepts only $y$, then by compactness all proposals which $S$ accepts for $v'$ are near $y$, and there is at least one.
+
+  So the graph of $\Phi$ is also closed, and by Theorem~\ref{thm:kakutani-fan} there is a $v \in \Phi(v)$. Then $v$ is an average of finitely many vectors $\sum_i \mu_i u(z_i)$. Each member $i$ uses the same weights for the points $z_i$.
+\end{proof}
+
+\begin{definition}[Core outcomes]
+  \label{def:core-outcome}
+  \lean{GameTheoryLib.RandomProposer.IsCoreOutcome}
+  \leanok
+  \uses{def:nakamura-number}
+  An outcome $x \in X$ is in the core if there are no $y \in X$ and no winning coalition $S$ with $u_i(y) > u_i(x)$ for all $i \in S$~\cite[\S2]{Banks2002}.
+\end{definition}
+
+\begin{theorem}[Patient members]
+  \label{thm:patient-proposers}
+  \lean{GameTheoryLib.RandomProposer.isNoDelayEquilibrium_dirac, GameTheoryLib.RandomProposer.isNoDelayEquilibrium_iff_of_hasVeto, GameTheoryLib.RandomProposer.isNoDelayEquilibrium_iff_of_interval}
+  \leanok
+  \uses{def:random-proposer, def:core-outcome, def:voting-game}
+  Let $X$ be convex, let all $u_i$ be strictly concave on $X$, let $\delta_i = 1$ for all $i$ and $\sum_i \mu_i = 1$, and let some coalition be winning. If $x$ is in the core and all members always propose $x$, then this is an equilibrium without delay.
+
+  Let also $X$ be a compact subset of a normed space of finite dimension, let all $u_i$ be continuous on $X$, and let $\mu_i \ge 0$. There are no other equilibria without delay in the following two cases.
+  \begin{enumerate}
+    \item Some member $k$ with $\mu_k > 0$ has a veto.
+    \item $X \subseteq \mathbb{R}$, any two winning coalitions have a common member, and $\mu_i > 0$ for all $i$.
+  \end{enumerate}
+  See~\cite[Proposition~10(b)]{Banks2002}, where $\mu_i > 0$ is not assumed.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:finite-mixture}
+  Let $x$ be in the core. If $S$ accepts $y \ne x$ for the values $u_i(x)$, then all members of $S$ strictly prefer the middle of $x$ and $y$ to $x$. This is a contradiction, so only $x$ is acceptable.
+
+  Conversely, take an equilibrium. We first find a $k$ with $\mu_k > 0$ and $u_k \ge v_k$ for all acceptable proposals. In case~(1), this is the member with the veto. In case~(2), let $a$ be the smallest and $b$ the largest acceptable proposal. Some member $k$ accepts both, and $u_k \ge v_k$ between them by concavity.
+
+  Let $\bar x$ be the mean of the result. By Jensen's inequality, $u_i(\bar x) \ge v_i$ for all $i$, so $\bar x$ is acceptable. If the result is not certain, then $u_k(\bar x) > v_k$. So $k$ expects more than $v_k$ from the own proposals, and at least $v_k$ from the other ones. But the average is $v_k$, a contradiction. So the result is always $\bar x$. If a winning coalition $S$ prefers $y$ to $\bar x$, then $y$ is acceptable, and a member of $S$ with a positive chance does not choose the best proposal. So $\bar x$ is in the core, and it is the only acceptable proposal.
+\end{proof}
+
+\begin{proposition}[A silent member]
+  \label{prop:silent-member}
+  \lean{GameTheoryLib.Examples.SilentMember.ideal, GameTheoryLib.Examples.SilentMember.utility, GameTheoryLib.Examples.SilentMember.chance, GameTheoryLib.Examples.SilentMember.majority, GameTheoryLib.Examples.SilentMember.veto, GameTheoryLib.Examples.SilentMember.IsRule, GameTheoryLib.Examples.SilentMember.isRule_majority, GameTheoryLib.Examples.SilentMember.isRule_veto, GameTheoryLib.Examples.SilentMember.hasVeto, GameTheoryLib.Examples.SilentMember.chance_nonneg_and_sum, GameTheoryLib.Examples.SilentMember.utility_regular, GameTheoryLib.Examples.SilentMember.isCoreOutcome_iff, GameTheoryLib.Examples.SilentMember.proposal, GameTheoryLib.Examples.SilentMember.expectedUtility_eq, GameTheoryLib.Examples.SilentMember.mem_acceptable_iff, GameTheoryLib.Examples.SilentMember.isNoDelayEquilibrium, GameTheoryLib.Examples.SilentMember.not_exists_eq_dirac}
+  \leanok
+  \uses{def:random-proposer, def:core-outcome, def:voting-game}
+  Let $X = [-1, 1]$, let the ideal numbers of three members be $0$, $1$ and $-1$, and let $u_i(x) = 10 - (x - p_i)^2$. All members are patient, and $\mu = (0, \frac12, \frac12)$. Two votes are needed, or two votes with a veto for the first member. Then $0$ is the only outcome in the core. But there is an equilibrium without delay in which the second member proposes $\frac12$ and the third member proposes $-\frac12$. So~\cite[Proposition~10(b)]{Banks2002} is false as printed.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The values of a new period are $\frac{39}{4}$, $\frac{35}{4}$ and $\frac{35}{4}$. The acceptable proposals are exactly the numbers in $[-\frac12, \frac12]$. So each proposer chooses the end that is closer to the own ideal number.
 \end{proof}

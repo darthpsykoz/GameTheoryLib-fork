@@ -45,7 +45,7 @@ include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.
 players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Votes over
 several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes in a space are in
 \leanmod{GameTheoryLib.Coalitional.SpatialVoting} and \leanmod{GameTheoryLib.Coalitional.VotingChaos}. Sequences of votes are in
-\leanmod{GameTheoryLib.Coalitional.Agenda}, \leanmod{GameTheoryLib.Coalitional.AgendaVoting} and \leanmod{GameTheoryLib.Coalitional.Amendments}, and stable sets in
+\leanmod{GameTheoryLib.Coalitional.Agenda}, \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, \leanmod{GameTheoryLib.Coalitional.Amendments} and \leanmod{GameTheoryLib.Coalitional.IssueByIssue}, and stable sets in
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
@@ -4849,4 +4849,97 @@ In this section, every player can give up a part of the gain: all payoff vectors
   \leanok
   \uses{thm:nash-solution-hyperplane}
   The condition on $t$ says that $\frac1t = \frac{1}{2 - t - c} + \frac{1}{2 - t}$. So the hyperplane condition is a sum of the two constraints. For $c = \frac{7}{20}$, take $t = \frac35$.
+\end{proof}
+
+\section{Votes whose order does not matter}
+
+\begin{theorem}[Amendments with the status quo at the end]
+  \label{thm:amendments-status-quo}
+  \lean{GameTheoryLib.Agenda.winner_amendments_concat}
+  \leanok
+  \uses{def:banks-set}
+  Let no two options defeat each other. Let $s$ be the status quo, and let the option $a$ defeat $s$. Let each other option on a list be defeated by $s$ or by $a$. If $a$ is on the list, then $a$ wins for the votes on amendments with this list and $s$ at the end~\cite[\S3, Condition~C]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Consider the last votes, which are votes between an option on the list and $s$. The winner is $a$ or is defeated by $a$. By induction, this is true for each part of the agenda, and $a$ wins each part that contains $a$.
+\end{proof}
+
+\begin{definition}[Votes issue by issue]
+  \label{def:issue-by-issue}
+  \lean{GameTheoryLib.Agenda.issueByIssue}
+  \leanok
+  \uses{def:agenda}
+  An outcome has a value for each issue. Let $x$ and $y$ be two outcomes, and let $k_1, \dots, k_r$ be a list of issues. In the agenda for \emph{votes issue by issue}, the first vote decides if the value $x_{k_1}$ is replaced by $y_{k_1}$, the next vote is about $k_2$, and so on~\cite[\S\S3--4]{Banks2002}.
+\end{definition}
+
+\begin{theorem}[Nothing changes]
+  \label{thm:issue-by-issue}
+  \lean{GameTheoryLib.Agenda.winner_issueByIssue}
+  \leanok
+  \uses{def:issue-by-issue}
+  For an outcome $z$ and an issue $k$ with $z_k = x_k$, let $z'$ be $z$ with $y_k$ in place of $z_k$. Suppose that $z'$ never defeats $z$. Then the winner is $x$ for each list of different issues~\cite[\S3, Condition~S]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction over the list. By the induction hypothesis, the first vote is between $x$ and $x$ with one change. The change does not win.
+\end{proof}
+
+\begin{theorem}[Kramer]
+  \label{thm:kramer-issues}
+  \lean{GameTheoryLib.defeats_majorityGame_iff, GameTheoryLib.winner_issueByIssue_of_isMedian, GameTheoryLib.exists_forall_winner_issueByIssue}
+  \leanok
+  \uses{def:issue-by-issue, def:single-peaked, def:nakamura-number, def:weighted-majority}
+  Let there be $n$ voters. An option defeats another one if at least $q$ voters like it better, where $2 q > n$. Let the values of each issue be linearly ordered. For each voter $i$, each issue $k$, and all fixed values of the other issues, let the preferences over the values of $k$ be single-peaked with the peak $p_{ik}$, which does not depend on the other issues. Let $x_k$ be a median of the peaks $p_{ik}$ for each $k$. Then $x$ is the winner for each outcome $y$ and each list of different issues. If there is at least one voter, then there is such an $x$~\cite[Proposition~7]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:issue-by-issue, thm:black-median}
+  Let $x_k$ be replaced by a larger value. At least half of the voters have a peak $p_{ik} \le x_k$, and they do not like the change. So less than $q$ voters like it. The same is true for a smaller value. Now use Theorem~\ref{thm:issue-by-issue}. Medians exist by Theorem~\ref{thm:black-median}.
+\end{proof}
+
+\begin{definition}[Projects with shared costs]
+  \label{def:shared-projects}
+  \lean{GameTheoryLib.Projects, GameTheoryLib.Projects.share, GameTheoryLib.Projects.utility, GameTheoryLib.Projects.cheapest, GameTheoryLib.Projects.nothing, GameTheoryLib.Projects.Defeats}
+  \leanok
+  \uses{def:nakamura-number, def:weighted-majority}
+  There are $n = 2 m + 1$ voters. Voter $i$ has a project with the benefit $b_i$ for this voter and the cost $c_i$, where $0 < c_1 < \dots < c_n$. An outcome is a set $F$ of projects. The utility of voter $i$ is $b_i - \frac1n \sum_{j \in F} c_j$ if $i \in F$, and $-\frac1n \sum_{j \in F} c_j$ otherwise. An outcome defeats another one if at least $m + 1$ voters like it better~\cite[\S3]{Banks2002}.
+\end{definition}
+
+\begin{theorem}[Two ways to vote on projects]
+  \label{thm:shared-projects}
+  \lean{GameTheoryLib.Projects.defeats_cheapest, GameTheoryLib.Projects.winner_amendments, GameTheoryLib.Projects.winner_issueByIssue}
+  \leanok
+  \uses{def:shared-projects, def:banks-set, def:issue-by-issue}
+  Let $F^*$ be the set of the $m + 1$ cheapest projects.
+  \begin{enumerate}
+    \item Suppose that the voters $1, \dots, m + 1$ have a positive utility at $F^*$. Then $F^*$ defeats the outcome without projects. Take a list of outcomes that contains $F^*$, and not the outcome without projects. With votes on amendments for this list and the outcome without projects at the end, $F^*$ wins~\cite[Proposition~5]{Banks2002}.
+    \item Let $m \ge 1$. With votes project by project, starting without projects, all projects are rejected for each list of different projects~\cite[Proposition~6]{Banks2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:amendments-status-quo, thm:issue-by-issue, thm:kramer-issues}
+  If $F$ has at most $m$ projects and is not empty, then at least $m + 1$ voters only pay, and the outcome without projects defeats $F$. If $F \ne F^*$ has at least $m + 1$ projects, then it costs more than $F^*$. So the voters $1, \dots, m + 1$ like $F^*$ better. Now use Theorem~\ref{thm:amendments-status-quo}. For the second part, only one voter can like an additional project.
+\end{proof}
+
+\begin{proposition}[Roads and parks]
+  \label{prop:roads-parks}
+  \lean{GameTheoryLib.Examples.RoadsAndParks.utility_cheapest, GameTheoryLib.Examples.RoadsAndParks.winner_amendments, GameTheoryLib.Examples.RoadsAndParks.gains_lt_zero, GameTheoryLib.Examples.RoadsAndParks.winner_roadByRoad, GameTheoryLib.Examples.RoadsAndParks.winner_parkByPark, GameTheoryLib.Examples.RoadsAndParks.package_defeats}
+  \leanok
+  \uses{def:shared-projects, def:banks-set, def:issue-by-issue}
+  \begin{enumerate}
+    \item Three roads have the benefits $4$ and the costs $3, 6, 9$. With votes on amendments as in Theorem~\ref{thm:shared-projects}, the first two roads win. The utilities are $1, 1, -3$, and the sum is negative. With votes road by road, no road is built.
+    \item Three voters choose $x \in \mathbb{R}^2$ by majority. The utility is minus the squared distance from $(0, 10)$, $(5, 0)$ and $(10, 5)$. No votes issue by issue change $(5, 5)$. But $(3, 4)$ defeats $(5, 5)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shared-projects, thm:kramer-issues}
+  For the second part, the squared distances are $45$ and $20$ for $(3, 4)$, and $50$ and $25$ for $(5, 5)$, for the first two voters.
 \end{proof}

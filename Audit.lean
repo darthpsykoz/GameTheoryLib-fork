@@ -2548,6 +2548,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ThreeLinks.last_gains
 #print axioms GameTheoryLib.Examples.ThreeLinks.better_to_wait
 
+-- Votes whose order does not matter (8BB)
+#print axioms GameTheoryLib.Agenda.winner_amendments_concat
+#print axioms GameTheoryLib.Agenda.winner_issueByIssue
+#print axioms GameTheoryLib.winner_issueByIssue_of_isMedian
+#print axioms GameTheoryLib.exists_forall_winner_issueByIssue
+#print axioms GameTheoryLib.Projects.winner_amendments
+#print axioms GameTheoryLib.Projects.winner_issueByIssue
+#print axioms GameTheoryLib.Projects.defeats_cheapest
+#print axioms GameTheoryLib.Examples.RoadsAndParks.winner_amendments
+#print axioms GameTheoryLib.Examples.RoadsAndParks.gains_lt_zero
+#print axioms GameTheoryLib.Examples.RoadsAndParks.winner_parkByPark
+#print axioms GameTheoryLib.Examples.RoadsAndParks.package_defeats
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

@@ -20,6 +20,7 @@ public import GameTheoryLib.Examples.Coalitional.MyAunt
 public import GameTheoryLib.Examples.Coalitional.NashAxioms
 public import GameTheoryLib.Examples.Coalitional.NewFamily
 public import GameTheoryLib.Examples.Coalitional.OddPlayer
+public import GameTheoryLib.Examples.Coalitional.OneCake
 public import GameTheoryLib.Examples.Coalitional.OnePrice
 public import GameTheoryLib.Examples.Coalitional.PairGame
 public import GameTheoryLib.Examples.Coalitional.Parliament

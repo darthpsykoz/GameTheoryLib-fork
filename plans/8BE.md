@@ -15,4 +15,4 @@ Follow `[Thoms94]` §4.1 (Theorem 4) and §4.2 (Theorem 5). The chapter gives no
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: the ordinal solution for three players (Theorem 6), and the theorem on the same function for all players (Theorem 7).
+The ordinal solution for three players (Theorem 6) is in [phase 8BG](8BG.md). Not covered: the theorem on the same function for all players (Theorem 7).

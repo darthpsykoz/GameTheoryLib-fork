@@ -671,3 +671,15 @@ example {f : (Fin 2 → ℝ) → Fin 2 → ℝ} (hf : IsNashRule f) :
     (isFeasibleSet_business.isDisagreementConcave_iff_exists_directional.2 h).2
 
 end JobOffer
+
+section OneCake
+
+open GameTheoryLib.Examples.OneCake OrdinalBargaining
+
+-- With the utility `t ^ 3` for everybody, each player gets the utility 1 / 27.
+example : ordinalSolution ((fun x i => x i ^ 3) '' cake) (fun _ => 0 ^ 3) = fun _ => 1 / 27 := by
+  rw [equal_shares (k := fun _ t => t ^ 3) (fun _ => by fun_prop)
+    fun _ => Odd.strictMono_pow (by decide)]
+  norm_num
+
+end OneCake

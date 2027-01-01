@@ -1286,3 +1286,18 @@ example {S : Set (Fin 3 → ℝ)} (hS : IsFeasibleSet S) {f : (Fin 3 → ℝ) �
   exact ⟨δ, fun d hd => ⟨_, h d hd⟩⟩
 
 end Directional
+
+section OrdinalSolution
+
+open OrdinalBargaining
+
+-- The unit of the third player does not matter.
+example {S : Set (Fin 3 → ℝ)} {d : Fin 3 → ℝ} (h : IsProblem S d) :
+    ordinalSolution ((fun x i => (![1, 1, 100] : Fin 3 → ℝ) i * x i) '' S)
+      (fun i => (![1, 1, 100] : Fin 3 → ℝ) i * d i) 2 = 100 * ordinalSolution S d 2 := by
+  refine congrFun (h.ordinalSolution_image (k := fun i t => (![1, 1, 100] : Fin 3 → ℝ) i * t)
+    (fun i => by fun_prop) fun i => ?_) 2
+  refine strictMono_mul_left_of_pos ?_
+  fin_cases i <;> simp
+
+end OrdinalSolution

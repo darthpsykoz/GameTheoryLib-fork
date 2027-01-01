@@ -694,3 +694,25 @@ example {N : Type*} [Fintype N] [DecidableEq N] [Nontrivial N] {c v u m : ℝ} (
     fun μ h => (isNashEquilibrium_salesGame_iff hcv hu hm μ).1 h⟩
 
 end Sales
+
+section InformationErrors
+
+open Convexity
+
+-- A person with a partition never loses from more information.
+example {Ω A : Type*} [Finite Ω] {r r' : Setoid Ω} (h : r ≤ r') {p : StdSimplex ℝ Ω}
+    {u : A → Ω → ℝ} {f g : Ω → A} (hf : IsOptimalRule (fun ω => {ω' | r ω ω'}) p u f)
+    (hg : ∀ ω ω', r' ω ω' → g ω = g ω') :
+    (p.iConvexComb fun ω => u (g ω) ω) ≤ p.iConvexComb fun ω => u (f ω) ω :=
+  hf.iConvexComb_le (isNondeluded_setoid r) (knowsThatKnows_setoid r) (isNested_setoid r)
+    (fun _ _ h' => h h') hg
+
+-- A person who excludes the true state can lose from information.
+example : ∃ (p : StdSimplex ℝ Bool) (u : Bool → Bool → ℝ) (f g : Bool → Bool),
+    IsOptimalRule (fun ω => {!ω}) p u f ∧ IsOptimalRule (fun _ => Set.univ) p u g ∧
+      (p.iConvexComb fun ω => u (f ω) ω) < p.iConvexComb fun ω => u (g ω) ω := by
+  obtain ⟨p, -, u, f, g, hf, hg, h⟩ := exists_isOptimalRule_lt (P := fun ω : Bool => {!ω})
+    (r := ⊤) (fun _ _ _ => trivial) fun h => by simpa using h.1 true
+  exact ⟨p, u, f, g, hf, by simpa using hg, h⟩
+
+end InformationErrors

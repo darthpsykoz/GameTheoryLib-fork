@@ -65,6 +65,18 @@ example : ((sensor ⟨0, by norm_num⟩).postprocess (sensor ⟨1 / 2, by norm_n
 
 end BinarySensor
 
+section BloodTest
+
+open GameTheoryLib.Examples.BloodTest
+
+-- The doctor would be better off without the tests.
+example : (prior.iConvexComb fun ω => value (ω.1 || ω.2) ω) <
+    prior.iConvexComb fun ω => value false ω := by
+  rw [iConvexComb_goodNews]
+  norm_num [value]
+
+end BloodTest
+
 section CarrierPigeon
 
 open GameTheoryLib.Examples.CarrierPigeon

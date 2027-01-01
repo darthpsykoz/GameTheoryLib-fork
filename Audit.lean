@@ -1016,6 +1016,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoBakeries.profit_eq
 #print axioms GameTheoryLib.Examples.TwoBakeries.profit_lt
 
+-- Phase 5BA · Mistakes with information
+#print axioms GameTheoryLib.IsOptimalRule.iConvexComb_le
+#print axioms GameTheoryLib.exists_isOptimalRule_lt
+#print axioms GameTheoryLib.forall_isOptimalRule_le_iff
+#print axioms GameTheoryLib.exists_iConvexComb_indicator_nonpos
+#print axioms GameTheoryLib.eq_of_isSelfEvident
+#print axioms GameTheoryLib.Examples.BloodTest.iConvexComb_goodNews
+#print axioms GameTheoryLib.Examples.BloodTest.public_bet
+#print axioms GameTheoryLib.Examples.BloodTest.iConvexComb_firstOnly
+#print axioms GameTheoryLib.Examples.BloodTest.noticed_conditions
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

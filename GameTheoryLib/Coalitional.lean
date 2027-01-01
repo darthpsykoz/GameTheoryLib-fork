@@ -22,6 +22,7 @@ public import GameTheoryLib.Coalitional.Convex
 public import GameTheoryLib.Coalitional.Core
 public import GameTheoryLib.Coalitional.CoreAxioms
 public import GameTheoryLib.Coalitional.CostSharing
+public import GameTheoryLib.Coalitional.CoverDomination
 public import GameTheoryLib.Coalitional.Defs
 public import GameTheoryLib.Coalitional.DirectMarket
 public import GameTheoryLib.Coalitional.Dividend
@@ -61,6 +62,7 @@ public import GameTheoryLib.Coalitional.PriceGap
 public import GameTheoryLib.Coalitional.ProbabilisticValue
 public import GameTheoryLib.Coalitional.PublicGoods
 public import GameTheoryLib.Coalitional.ReducedGame
+public import GameTheoryLib.Coalitional.Seeing
 public import GameTheoryLib.Coalitional.Sequencing
 public import GameTheoryLib.Coalitional.ShapleyAxioms
 public import GameTheoryLib.Coalitional.ShapleyConsistency
@@ -99,7 +101,7 @@ weighted Shapley values, probabilistic values, the Owen value, and the Myerson v
 The Shapley value with many small players.
 The influence of players and groups on a vote. Teams along a line or in a hierarchy.
 Groups with fixed payoffs, and moves of single players between coalitions.
-Public goods with personal prices.
+Public goods with personal prices. Exact games, and coalitions that see each other.
 
 Games without transferable utility, their core and their egalitarian value, and exchange economies.
 Bargaining games, in which only all players together can reach an agreement, with the solutions of

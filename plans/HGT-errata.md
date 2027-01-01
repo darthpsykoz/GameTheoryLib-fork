@@ -25,6 +25,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Stable and efficient payoffs](#stable-and-efficient-payoffs) | Ch. 33 `[Kur94]`, §2.3, remark (1), p. 1167 | False as printed, counterexample proved |
 | [Costs that grow](#costs-that-grow) | Ch. 34 `[You94]`, proof of Theorem 4, p. 1211 | One step of the proof is wrong, theorem stands, repair proved |
 | [Guarantees for a group](#guarantees-for-a-group) | Ch. 35 `[Thoms94]`, Theorem 24, p. 1272 | Wrong number, corrected version proved |
+| [Games in which all coalitions see each other](#games-in-which-all-coalitions-see-each-other) | Ch. 36 `[Web94]`, §9, p. 1296 | One direction false, counterexample and repair proved |
 | [Players who agree about coalitions](#players-who-agree-about-coalitions) | Ch. 37 `[Gre94]`, §6, p. 1319 | Condition too weak, counterexample and repair proved |
 | [Points for a shared secret](#points-for-a-shared-secret) | Ch. 38 `[Lin94]`, §3, p. 1367 | Condition missing, counterexample and repair proved |
 | [The start of the baton game](#the-start-of-the-baton-game) | Ch. 38 `[Lin94]`, Example 4.6, p. 1383 | Misprint, corrected version proved |
@@ -211,6 +212,16 @@ contradicts Theorem 23.
 **Repair.** The correct number is $m^2/(m+n)$ (`sq_div_le_sum_gain_nashSolution` and `exists_sum_gain_eq` in
 [Guarantees.lean](../GameTheoryLib/Coalitional/Bargaining/Guarantees.lean)). The second claim of the theorem stands: no weakly efficient and anonymous solution has a larger number. In the
 same section, Theorem 20 asks for Pareto-optimality, but the egalitarian solution only satisfies the weak form. See [8AX](8AX.md).
+
+## Games in which all coalitions see each other
+
+Two coalitions see each other if the line between them is on the upper boundary of the balanced extension. The chapter says that a game is clearly exact if and only if each
+coalition sees all players and the empty coalition. Only one direction is true. In a game with six players, all players together are worth $4$, and the coalitions $`\{0,3,4\}`$, $`\{1,3,5\}`$ and
+$`\{2,4,5\}`$ are worth $2$ each. The coalition $`\{3,4,5\}`$ is worth $1$. Each coalition sees all players and the empty coalition (`sees` in
+[SixPartners.lean](../GameTheoryLib/Examples/Coalitional/SixPartners.lean)). But in the core, $`\{3,4,5\}`$ always gets at least $2$, because the three other coalitions contain each of its players two times (`not_isExact`).
+
+**Repair.** The whole triangle of the coalition, the empty coalition and all players must be on the upper boundary (`isExact_iff` in
+[Seeing.lean](../GameTheoryLib/Coalitional/Seeing.lean)). The descriptions of convex and totally balanced games in the same paragraph are right. See [8BL](8BL.md).
 
 ## Players who agree about coalitions
 

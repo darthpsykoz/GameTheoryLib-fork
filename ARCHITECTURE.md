@@ -697,6 +697,8 @@ GameTheoryLib/
 │   ├── PublicGoods.lean                  Lindahl equilibria are stable (Phase 8AV)
 │   ├── LindahlPrices.lean                personal prices for public goods exist (Phase 8AV)
 │   ├── NTUStructures.lean                several coalitions side by side, without transfers (Phase 8BK)
+│   ├── CoverDomination.lean              covers of a game have the same domination (Phase 8BL)
+│   ├── Seeing.lean                       convex, totally balanced & exact games in one picture (Phase 8BL)
 │   ├── TaxGame.lean                      a public good that is paid by one tax (Phase 8BK)
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
@@ -1232,6 +1234,8 @@ Active module flow:
   MathlibExtras/Atomless ──► MathlibExtras/DivisibleMeasure
   MathlibExtras/{DivisibleMeasure, OrthantSeparation} + Coalitional/PriceGap ──► Coalitional/ContinuumEconomy
   Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
+  Coalitional/{BalancedCover, Domination} ──► Coalitional/CoverDomination
+  Coalitional/{Balanced, Convex, TotallyBalanced} ──► Coalitional/Seeing ──► Examples/Coalitional/SixPartners
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/{BalancedCover, LeastCore} ──► Coalitional/WeakEpsilonCore
   MathlibExtras/OrthantSeparation + Coalitional/WeakEpsilonCore ──► Coalitional/Technology ──► Coalitional/LargeMarket

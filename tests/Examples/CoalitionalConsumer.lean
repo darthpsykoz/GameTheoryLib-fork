@@ -736,3 +736,14 @@ example : ¬ freeSmoke.core.Nonempty ∧ fullDamages.core.Nonempty := by
   simp [core_freeSmoke, core_fullDamages]
 
 end LaundryAndFactories
+
+section SixPartners
+
+open GameTheoryLib.Examples CoalitionalGame
+
+-- The game is totally balanced, but it is not exact. So it is also not convex.
+example : SixPartners.game.IsTotallyBalanced ∧ ¬ SixPartners.game.IsConvex :=
+  ⟨isTotallyBalanced_iff_sees.2 fun S => (SixPartners.sees S).1,
+    fun h => SixPartners.not_isExact h.isExact⟩
+
+end SixPartners

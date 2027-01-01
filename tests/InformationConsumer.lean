@@ -792,3 +792,19 @@ example {M : Type*} {m : ℝ → M} {r : M → ℝ} (h : IsOpenRuleEquilibrium (
   (by norm_num : (1 / 12 : ℝ) ≤ (1 / 2 - (1 / 2) ^ 2) / 3).trans h.le_floorLoss
 
 end Parliament
+
+section IteratedExpectations
+
+open BeliefSpace Convexity Filter Topology
+
+-- With a common prior, two orders of the players lead to the same limit.
+example {N Y : Type*} [Finite N] [Finite Y] {M : BeliefSpace N Y} {p : StdSimplex ℝ Y}
+    (hp : M.IsConsistent p) (h : ∀ i ω, ω ∈ M.possible i ω)
+    (hY : ∀ Z : Set Y, Z.Nonempty → M.IsSubspace Z → Z = Set.univ) {s t : ℕ → N}
+    (hs : ∀ i, ∃ᶠ n in atTop, s n = i) (ht : ∀ i, ∃ᶠ n in atTop, t n = i) (y : Y → ℝ) (ω : Y) :
+    Tendsto (fun n => M.iteratedExpectation s y n ω - M.iteratedExpectation t y n ω) atTop
+      (𝓝 0) := by
+  simpa using (hp.tendsto_iteratedExpectation h hY hs y ω).sub
+    (hp.tendsto_iteratedExpectation h hY ht y ω)
+
+end IteratedExpectations

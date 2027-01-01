@@ -611,3 +611,22 @@ example {M : Type*} {m : ℝ → M} {r : M → ℝ} (h : IsOpenRuleEquilibrium (
   linarith [open_rule h]
 
 end FishingRules
+
+section OpenShop
+
+open GameTheoryLib.Examples.OpenShop BeliefSpace
+
+-- Ann gives the probability 2 / 3 to an open shop, and Bob gives 1 / 3 to it. After one hundred
+-- steps, these numbers are still the same, and they depend on who begins.
+example (ω : Fin 4) :
+    (space (2 / 3) (by norm_num)).iteratedExpectation (takeTurns 0) isOpen 100 ω = 2 / 3 ∧
+    (space (2 / 3) (by norm_num)).iteratedExpectation (takeTurns 1) isOpen 100 ω = 1 / 3 := by
+  rw [iteratedExpectation_isOpen _ 99, iteratedExpectation_isOpen _ 99]
+  norm_num [takeTurns]
+
+-- So there is no common prior.
+example : ¬ ∃ p, (space (2 / 3) (by norm_num)).IsConsistent p := by
+  rw [OpenShop.exists_isConsistent_iff]
+  norm_num
+
+end OpenShop

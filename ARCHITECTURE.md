@@ -370,12 +370,13 @@ GameTheoryLib/
 │   │   ├── JuryThreshold.lean              juries where a share of the votes is enough (Phase 5BE)
 │   │   └── JuryUnanimity.lean              juries that must agree (Phase 5BD)
 │   ├── Knowledge.lean                  (umbrella)
-│   ├── Knowledge/                        what players know about each other (Phases 5O–5Q, 5AY, 5BA–5BC)
+│   ├── Knowledge/                        what players know about each other (Phases 5O–5Q, 5AY, 5BA–5BC, 5BG)
 │   │   ├── CommonKnowledge.lean            knowledge from partitions & common knowledge
 │   │   ├── Agreement.lean                  the agreement theorem & announcements
 │   │   ├── BeliefSpace.lean                belief spaces, common belief & belief subspaces
 │   │   ├── Consistency.lean                consistent distributions & common priors
 │   │   ├── Betting.lean                    bets that look good to all players
+│   │   ├── IteratedExpectations.lean       what Ann expects Bob to expect (Phase 5BG)
 │   │   ├── EquilibriumConditions.lean      what players must know to reach an equilibrium (Phase 5AY)
 │   │   ├── InformationErrors.lean          information sets that are not a partition (Phase 5BA)
 │   │   ├── CommonActions.lean              common knowledge of actions & no speculation (Phase 5BB)
@@ -953,6 +954,7 @@ Active module flow:
   MathlibExtras/StdSimplex + Information/Knowledge/CommonKnowledge ──► Information/Knowledge/BeliefSpace
   Information/Knowledge/BeliefSpace ──► Information/Knowledge/Consistency
   MathlibExtras/LinearProgramming + Information/Knowledge/Consistency ──► Information/Knowledge/Betting
+  Information/Knowledge/Consistency ──► Information/Knowledge/IteratedExpectations
   NormalForm/MixedStrategy + Information/Knowledge/Consistency ──► Information/Knowledge/EquilibriumConditions
   MathlibExtras/StdSimplex ──► Information/Knowledge/InformationErrors
   Information/Knowledge/{CommonKnowledge, InformationErrors} ──► Information/Knowledge/CommonActions

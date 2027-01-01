@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BF | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BF | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BG | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4497,6 +4497,17 @@ The players do not know yet what happens without an agreement. They can agree no
 **Example.** One of [two partners waits for a job offer](GameTheoryLib/Examples/Coalitional/JobOffer.lean). With equal gains, nobody wants to wait. With the Nash solution, this partner gets `1` today and `9 / 8` on average tomorrow.
 
 **Plan & Read.** [Implementation plan](plans/8BF.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §5.2.
+
+### 8BG Three players can bargain with rankings only
+
+In phase 8BE, two players must be able to measure utility. With three players, this is not necessary.
+
+- [x] **[The ordinal solution](GameTheoryLib/Coalitional/Bargaining/OrdinalSolution.lean).** A construction with the boundary improves the disagreement point step by step (`IsProblem.strictMono_iterate`). The limit is efficient, and every player gains (`IsProblem.ordinalSolution_mem_boundary`, `IsProblem.lt_ordinalSolution`).
+- [x] **[Only rankings matter](GameTheoryLib/Coalitional/Bargaining/OrdinalSolution.lean).** Increasing continuous functions can change the utilities, and the solution changes in the same way (`IsProblem.ordinalSolution_image`). The solution also treats all players in the same way (`IsProblem.ordinalSolution_comp`).
+
+**Example.** Three players share [one cake](GameTheoryLib/Examples/Coalitional/OneCake.lean). Everybody gets a third, whatever the utility functions are.
+
+**Plan & Read.** [Implementation plan](plans/8BG.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §4.2.
 
 ---
 

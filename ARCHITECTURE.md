@@ -637,7 +637,7 @@ GameTheoryLib/
 │   ├── BalancedCover.lean                the smallest worths for a nonempty core
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
 │   ├── Bargaining.lean                 (umbrella)
-│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW, 8AX, 8BA & 8BD–8BF)
+│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW, 8AX, 8BA & 8BD–8BG)
 │   │   ├── Consistency.lean                renegotiation among some of the players
 │   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
@@ -652,6 +652,7 @@ GameTheoryLib/
 │   │   ├── RiskSensitivity.lean            risk sensitivity implies scale invariance (Phase 8BA)
 │   │   ├── DisagreementPoint.lean          better, uncertain or closer disagreement points (Phase 8BA)
 │   │   ├── Directional.lean                nobody waits for the disagreement point: the theorem of Chun and Thomson (Phase 8BF)
+│   │   ├── OrdinalSolution.lean            three players who only rank the outcomes: the solution of Shapley (Phase 8BG)
 │   │   ├── WeightedNash.lean               unequal weights & Nash's axioms without symmetry
 │   │   ├── Weights.lean                    equal gains with the largest sum, for some weights
 │   │   └── Welfare.lean                    agreements with the largest welfare
@@ -1188,6 +1189,7 @@ Active module flow:
   Coalitional/Bargaining/{Nash, Welfare} ──► Coalitional/Bargaining/WeightedNash
   Coalitional/Bargaining/{KalaiSmorodinsky, WeightedNash} ──► Coalitional/Bargaining/Multiplication
   Coalitional/Bargaining/Multiplication ──► Coalitional/Bargaining/{OrdinalInvariance, RandomDictator}
+  Coalitional/Bargaining/OrdinalSolution   (only uses Mathlib)
   Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/Consistency
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm

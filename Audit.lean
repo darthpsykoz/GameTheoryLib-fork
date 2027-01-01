@@ -2681,6 +2681,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.JobOffer.nash_wait
 #print axioms GameTheoryLib.Examples.JobOffer.not_isDisagreementConcave_nash
 
+-- Three players can bargain with rankings only (8BG)
+#print axioms GameTheoryLib.OrdinalBargaining.IsProblem.lt_ordinalSolution
+#print axioms GameTheoryLib.OrdinalBargaining.IsProblem.ordinalSolution_mem_boundary
+#print axioms GameTheoryLib.OrdinalBargaining.IsProblem.ordinalSolution_image
+#print axioms GameTheoryLib.OrdinalBargaining.IsProblem.ordinalSolution_comp
+#print axioms GameTheoryLib.Examples.OneCake.equal_shares
+#print axioms GameTheoryLib.Examples.OneCake.nash_product_eq_iff
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

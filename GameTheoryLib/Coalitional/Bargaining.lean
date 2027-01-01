@@ -10,6 +10,7 @@ public import GameTheoryLib.Coalitional.Bargaining.Multiplication
 public import GameTheoryLib.Coalitional.Bargaining.Nash
 public import GameTheoryLib.Coalitional.Bargaining.NewPlayers
 public import GameTheoryLib.Coalitional.Bargaining.OrdinalInvariance
+public import GameTheoryLib.Coalitional.Bargaining.OrdinalSolution
 public import GameTheoryLib.Coalitional.Bargaining.Proportional
 public import GameTheoryLib.Coalitional.Bargaining.RandomDictator
 public import GameTheoryLib.Coalitional.Bargaining.RiskAversion
@@ -27,5 +28,6 @@ function, such as the Nash solution with unequal weights. Bargaining with a play
 cautious, and bargaining when new players arrive or when the disagreement point changes.
 If payoffs are products, then the Nash solution does not depend on the order of the bargaining.
 Bargaining can be compared with tossing a coin, and two players must be able to measure utility.
+For three players, a ranking of the outcomes is enough.
 If nobody wants to wait for the disagreement point, then the solution has a fixed direction.
 -/

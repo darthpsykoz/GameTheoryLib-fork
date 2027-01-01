@@ -21,6 +21,7 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.Bargaining.RiskSensitivity} shows that this is related to the units of the utilities, and
 \leanmod{GameTheoryLib.Coalitional.Bargaining.DisagreementPoint} changes the payoffs without an agreement.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.Directional} finds all solutions for which nobody waits.
+\leanmod{GameTheoryLib.Coalitional.Bargaining.OrdinalSolution} is for three players who only rank the outcomes.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.NewPlayers} and \leanmod{GameTheoryLib.Coalitional.Bargaining.Guarantees} study what happens if new players arrive.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.Multiplication} treats payoffs that are products.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.RandomDictator} compares bargaining with a coin toss, and
@@ -5213,4 +5214,71 @@ In this section, every player can give up a part of the gain: all payoff vectors
   \leanok
   \uses{thm:directional-concave}
   For equal gains, take $\delta = (1, 1)$ in Theorem~\ref{thm:directional-concave}. The products are maximal by the inequality of the arithmetic and the geometric mean.
+\end{proof}
+
+\section{Three players can bargain with rankings only}
+
+\begin{definition}[Problems that are not convex]
+  \label{def:ordinal-problem}
+  \lean{GameTheoryLib.OrdinalBargaining.IsProblem, GameTheoryLib.OrdinalBargaining.boundary}
+  \leanok
+  Here, a \emph{problem} is a compact set $S \subseteq \mathbb{R}^N$ and a point $d \in \mathbb{R}^N$ with these properties.
+  \begin{itemize}
+    \item All $x \in S$ have $x \ge d$, and some $x \in S$ has $x_i > d_i$ for all $i$.
+    \item If $x \in S$ and $d \le y \le x$, then $y \in S$. If also $y \ne x$, then some $z \in S$ has $z_i > y_i$ for all $i$.
+  \end{itemize}
+  The \emph{boundary} of $S$ is the set of all $x \in S$ such that no $z \in S$ has $z_i > x_i$ for all $i$~\cite[\S\S2, 4.2]{Thomson1994}.
+\end{definition}
+
+\begin{definition}[The ordinal solution]
+  \label{def:ordinal-solution}
+  \lean{GameTheoryLib.OrdinalBargaining.Balances, GameTheoryLib.OrdinalBargaining.balance, GameTheoryLib.OrdinalBargaining.improve, GameTheoryLib.OrdinalBargaining.ordinalSolution}
+  \leanok
+  \uses{def:ordinal-problem}
+  A point $q$ \emph{balances} $p$ if for each player $i$, the point $q$ with $q_i$ replaced by $p_i$ is on the boundary of $S$. Let $b(p)$ be a point that balances $p$, or $p$ if there is none. The \emph{ordinal solution} is the supremum of the points $d$, $b(b(d))$, $b(b(b(b(d))))$, \dots for each player~\cite[Theorem~6]{Thomson1994}.
+\end{definition}
+
+\begin{theorem}[All three players gain]
+  \label{thm:ordinal-solution}
+  \lean{GameTheoryLib.OrdinalBargaining.balances_iff, GameTheoryLib.OrdinalBargaining.Balances.unique, GameTheoryLib.OrdinalBargaining.Balances.balance_eq, GameTheoryLib.OrdinalBargaining.IsProblem.strictMono_iterate, GameTheoryLib.OrdinalBargaining.IsProblem.tendsto_iterate, GameTheoryLib.OrdinalBargaining.IsProblem.lt_ordinalSolution, GameTheoryLib.OrdinalBargaining.IsProblem.ordinalSolution_mem_boundary, GameTheoryLib.OrdinalBargaining.IsProblem.eq_ordinalSolution}
+  \leanok
+  \uses{def:ordinal-problem, def:ordinal-solution}
+  Let there be three players, and let $(S, d)$ be a problem as in Definition~\ref{def:ordinal-problem}. At most one point balances a given point. The points $d, b(b(d)), \dots$ increase strictly for each player, and they converge to the ordinal solution $e$. It is on the boundary of $S$, with $e_i > d_i$ for all $i$, and no other $y \in S$ has $y \ge e$~\cite[Theorem~6]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Two different points on the boundary cannot be compared. If $q$ and $x$ balance $p$ and $q_1 < x_1$, then $q_2 > x_2$ and $q_3 > x_3$, and then $(p_1, q_2, q_3)$ and $(p_1, x_2, x_3)$ can be compared. So at most one point balances $p$.
+
+  Let some $z \in S$ have $z_i > p_i$ for all $i$. For each $t$, there are unique $f(t)$ and $g(t)$ such that $(t, f(t), p_3)$ and $(t, p_2, g(t))$ are on the boundary. If $t$ increases, then the point $(p_1, f(t), g(t))$ moves from outside to inside, so it is on the boundary for some $t$. Hence some $q \ge p$ balances $p$. It is outside of $S$. In the same way, some $x$ with $p \le x \le q$ balances $q$. It is inside again. If $x_1 = p_1$, then $x_2 = q_2$ and $x_3 = q_3$, and then $q$ is on the boundary, which is false. So $x_i > p_i$ for all $i$.
+
+  The steps converge to some $e \in S$. Take a subsequence for which the outer points converge to some $o \ge e$. Then $o$ balances $e$, and $e$ balances $o$. So $(o_1, e_2, e_3)$ and $(o_1, o_2, e_3)$ are both on the boundary, and $o_2 = e_2$. Hence $e$ is on the boundary.
+\end{proof}
+
+\begin{theorem}[Only rankings matter]
+  \label{thm:ordinal-invariance-three}
+  \lean{GameTheoryLib.OrdinalBargaining.IsProblem.image, GameTheoryLib.OrdinalBargaining.IsProblem.ordinalSolution_image, GameTheoryLib.OrdinalBargaining.IsProblem.ordinalSolution_comp}
+  \leanok
+  \uses{def:ordinal-problem, def:ordinal-solution}
+  For each player $i$, let $k_i \colon \mathbb{R} \to \mathbb{R}$ be continuous and strictly increasing. If $(S, d)$ is a problem, then its image under $k = (k_i)$ is a problem. For three players, let $e$ be the ordinal solution of $(S, d)$. Then $k(e)$ is the ordinal solution of the image. If the players exchange their roles, then they exchange their payoffs in $e$~\cite[Theorem~6]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ordinal-solution}
+  The map $k$ keeps the boundary. So if $q$ balances $p$, then $k(q)$ balances $k(p)$. By uniqueness, $k$ maps the steps to the steps, and it is continuous. The same proof works for a permutation of the players.
+\end{proof}
+
+\begin{proposition}[One cake for three players]
+  \label{prop:one-cake}
+  \lean{GameTheoryLib.Examples.OneCake.cake, GameTheoryLib.Examples.OneCake.isProblem_cake, GameTheoryLib.Examples.OneCake.equal_shares, GameTheoryLib.Examples.OneCake.nash_product_eq_iff}
+  \leanok
+  \uses{def:ordinal-problem, def:ordinal-solution}
+  Three players share a cake, so $S = \{x \ge 0 : x_1 + x_2 + x_3 \le 1\}$ and $d = 0$. If each player $i$ has a continuous and strictly increasing utility function $k_i$, then the ordinal solution gives everybody the utility $k_i(1/3)$. In contrast, the product $x_1^2 x_2 x_3$ of other utilities is largest exactly for the shares $1/2$, $1/4$ and $1/4$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ordinal-solution, thm:ordinal-invariance-three}
+  The problem does not change if the players exchange their roles, so all shares are equal. They are efficient, so they are $1/3$. For the product, use $x_2 x_3 \le ((1 - x_1) / 2)^2$ and $x_1 (1 - x_1) \le 1/4$.
 \end{proof}

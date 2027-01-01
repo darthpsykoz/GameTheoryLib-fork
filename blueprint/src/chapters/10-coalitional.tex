@@ -18,6 +18,8 @@ weights in \leanmod{GameTheoryLib.Coalitional.WeightedMajority}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.RiskAversion} studies what happens if one of them becomes more cautious.
+\leanmod{GameTheoryLib.Coalitional.Bargaining.RiskSensitivity} shows that this is related to the units of the utilities, and
+\leanmod{GameTheoryLib.Coalitional.Bargaining.DisagreementPoint} changes the payoffs without an agreement.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.NewPlayers} and \leanmod{GameTheoryLib.Coalitional.Bargaining.Guarantees} study what happens if new players arrive.
 \leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy,
 \leanmod{GameTheoryLib.Coalitional.FixedPayoffs} studies partners who share equally, and
@@ -4732,4 +4734,119 @@ In this section, every player can give up a part of the gain: all payoff vectors
   \leanok
   \uses{thm:egalitarian-unique, thm:egalitarian-special, thm:weighted-shapley}
   The potential is $\frac25$ for all players, $\frac15$ for $\{0, 1\}$, and $0$ for all other coalitions.
+\end{proof}
+
+\section{The disagreement point in bargaining}
+
+\begin{definition}[A new disagreement point]
+  \label{def:move-disagreement}
+  \lean{GameTheoryLib.BargainingGame.moveDisagreement}
+  \leanok
+  \uses{def:bargaining-game}
+  Let $(S, d)$ be a bargaining game. Let $d' \in S$ be a point such that some $x \in S$ has $x_i > d'_i$ for all $i$. The game with the \emph{new disagreement point} $d'$ has the agreements $x \in S$ with $x \ge d'$~\cite[\S5]{Thomson1994}.
+\end{definition}
+
+\begin{theorem}[A better fallback position]
+  \label{thm:better-fallback}
+  \lean{GameTheoryLib.BargainingGame.nashSolution_le_moveDisagreement, GameTheoryLib.BargainingGame.kalaiSmorodinsky_le_moveDisagreement, GameTheoryLib.BargainingGame.proportional_moveDisagreement}
+  \leanok
+  \uses{def:move-disagreement, def:nash-solution, def:proportional-solution}
+  Let $N$ be finite and $i \in N$. Let $d'_i \ge d_i$, and $d'_j = d_j$ for all $j \ne i$~\cite[\S5.1]{Thomson1994}.
+  \begin{enumerate}
+    \item At the Nash solution, the player $i$ gets at least as much with $d'$ as with $d$.
+    \item Suppose that $x \ge d$ for all $x \in S$, and that $d \le y \le x \in S$ implies $y \in S$. Then the same is true at the Kalai--Smorodinsky solution.
+    \item Under the same condition, let $p_j > 0$ for all $j$. At the proportional solution for $p$, the player $i$ gets at least as much with $d'$ as with $d$, and each other player gets at most as much.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:population-monotone, thm:kalai-proportional}
+  Let $x$ be the old solution and $y$ the new one. Assume $y_i < x_i$. Then $x$ and $y$ are agreements in both games.
+
+  For the Nash solution, let $P$ and $Q$ be the products of the gains of all other players at $x$ and at $y$. They do not depend on $d_i$. We have $(x_i - d'_i) P \le (y_i - d'_i) Q$, so $P < Q$. If $d'_i > d_i$, then $(x_i - d_i) P < (y_i - d_i) Q$, and $x$ is not the old solution. If $d'_i = d_i$, then both solutions are equal.
+
+  At the Kalai--Smorodinsky solution, the largest payoff of $i$ is the same in both games, and the largest payoff of each other player does not increase. Since $y_i < x_i$, all players get a smaller share of the largest gain in the new game. So $y_j < x_j$ for all $j$, but $y$ is weakly efficient in the new game.
+
+  For the proportional solution, $x = d + t p$ and $y = d' + t' p$. Since $d + t' p \le y$, this point is in $S$, and so $t' \le t$. This gives the claim for $j \ne i$. If $y_i < x_i$, then $t' < t$, and $y_j < x_j$ for all $j$. Again, $y$ is weakly efficient.
+\end{proof}
+
+\begin{theorem}[An uncertain disagreement point]
+  \label{thm:uncertain-disagreement}
+  \lean{GameTheoryLib.BargainingGame.le_proportional_mix}
+  \leanok
+  \uses{def:move-disagreement, def:proportional-solution}
+  Let $N$ be not empty, and $p_i > 0$ for all $i$. Let $d^1, d^2$ and $d' = a d^1 + b d^2$ be possible new disagreement points, with $a, b \ge 0$ and $a + b = 1$. Let $x^1, x^2$ and $x'$ be the proportional solutions for $p$. Then $a x^1 + b x^2 \le x'$~\cite[\S5.2]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The point $a x^1 + b x^2$ is in $S$, and it is $d'$ plus a multiple of $p$.
+\end{proof}
+
+\begin{theorem}[A move towards the agreement]
+  \label{thm:star-shaped-inverse}
+  \lean{GameTheoryLib.BargainingGame.nashSolution_moveDisagreement_eq, GameTheoryLib.BargainingGame.proportional_moveDisagreement_eq}
+  \leanok
+  \uses{def:move-disagreement, def:nash-solution, def:proportional-solution}
+  Let $x$ be the Nash solution for a finite $N$, or the proportional solution for a vector $p$ with $p_i > 0$ for all $i$ and a nonempty $N$. Let $d' = t d + (1 - t) x$ be a possible new disagreement point, where $t > 0$ for the Nash solution. Then $x$ is also the solution for $d'$~\cite[\S5.2]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-solution-hyperplane}
+  The gains at $x$ change by the factor $t$. So the hyperplane of Theorem~\ref{thm:nash-solution-hyperplane} stays the same. For the proportional solution, $d'$ is on the line from $d$ in the direction $p$.
+\end{proof}
+
+\begin{definition}[Risk sensitivity]
+  \label{def:risk-sensitive}
+  \lean{GameTheoryLib.BargainingGame.SelectsEfficient, GameTheoryLib.BargainingGame.IsRiskSensitive, GameTheoryLib.BargainingGame.IsStronglyRiskSensitive}
+  \leanok
+  \uses{def:more-cautious}
+  Consider the games $G$ with $x \ge d$ for all $x \in S$, in which $d \le y \le x \in S$ implies $y \in S$. A solution $\varphi$ on these games is \emph{sensitive to risk} if $\varphi_i(H) \le k(\varphi_i(G))$ whenever $G$ is basic and the player $i$ is more cautious in $H$, with the function $k$. It is \emph{strongly sensitive to risk} if, in addition, $\varphi_j(G) \le \varphi_j(H)$ for all $j \ne i$. It \emph{selects efficient agreements} if $\varphi(G)$ is always an efficient agreement~\cite[\S\S3.1, 5.3]{Thomson1994}.
+\end{definition}
+
+\begin{theorem}[Risk sensitivity implies scale invariance]
+  \label{thm:risk-sensitive-scale}
+  \lean{GameTheoryLib.BargainingGame.IsRiskSensitive.rescale, GameTheoryLib.BargainingGame.IsStronglyRiskSensitive.rescale}
+  \leanok
+  \uses{def:risk-sensitive}
+  Let $a_i > 0$ for all $i$. Let $G'$ be the game $G$ with the utilities $a_i x_i + b_i$ in place of $x_i$. Let $G$ satisfy the condition of Definition~\ref{def:risk-sensitive}. Then $\varphi_i(G') = a_i \varphi_i(G) + b_i$ for all $i$ in both of these cases~\cite[Theorem~16]{Thomson1994}:
+  \begin{enumerate}
+    \item there are two players, and $\varphi$ is sensitive to risk and selects efficient agreements;
+    \item $N$ is finite, and $\varphi$ is strongly sensitive to risk.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Change the utility of one player $i$ first. The function $k(t) = a_i t + b_i$ is increasing and concave, and so is its inverse. So both $\varphi_i(G') \le k(\varphi_i(G))$ and the converse are true. In the second case, the payoffs of the other players do not change for the same reason. In the first case, both $\varphi(G')$ and the image of $\varphi(G)$ are efficient in $G'$, and they are equal for the player $i$. So they are also equal for the other player. Now change the utilities of the players one after the other.
+\end{proof}
+
+\begin{theorem}[The two solutions and risk]
+  \label{thm:risk-sensitive-solutions}
+  \lean{GameTheoryLib.BargainingGame.isRiskSensitive_nashSolution, GameTheoryLib.BargainingGame.isStronglyRiskSensitive_kalaiSmorodinsky}
+  \leanok
+  \uses{def:risk-sensitive, def:nash-solution}
+  Let $N$ be finite. The Nash solution is sensitive to risk. If $N$ is not empty, then the Kalai--Smorodinsky solution is strongly sensitive to risk~\cite[Theorem~15]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:cautious-bargainer, lem:basic-bargaining, thm:population-monotone}
+  The first part is Theorem~\ref{thm:cautious-bargainer}. For the second part, it remains to study the cautious player $i$. Let $t$ and $t'$ be the shares of the largest gains in $G$ and in $H$. Then $t \le t'$. If $t = t'$, then $i$ does not gain, because $k$ is concave. If $t < t'$ and $i$ gains, then some sure outcome is better than the old solution for everybody. But the old solution is weakly efficient.
+\end{proof}
+
+\begin{proposition}[Three links in a row]
+  \label{prop:three-links}
+  \lean{GameTheoryLib.Examples.ThreeLinks.nashSolution_eq, GameTheoryLib.Examples.ThreeLinks.nashSolution_zero, GameTheoryLib.Examples.ThreeLinks.last_gains, GameTheoryLib.Examples.ThreeLinks.better_to_wait}
+  \leanok
+  \uses{def:move-disagreement, def:nash-solution}
+  Three links bargain over rates $x \ge 0$ with $x_1 + x_2 \le 2$ and $x_2 + x_3 \le 2$. Let $(c, 0, 0)$ be the disagreement point, with $0 \le c < 2$. Let $0 < t < 1$ and $c < 2 - t$ with $2 (2 - c)(1 - t) = t (4 - 3 t)$. Then the Nash solution is $(2 - t, t, 2 - t)$. For $c = 0$ it is $(\frac43, \frac23, \frac43)$, and for $c = \frac34$ it is $(\frac32, \frac12, \frac32)$. So the third link gains if the first link has a better fallback position. For the mean $c = \frac{7}{15} \cdot \frac34$, the first link gets less than the mean of its two payoffs, with the weights $\frac{8}{15}$ and $\frac{7}{15}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-solution-hyperplane}
+  The condition on $t$ says that $\frac1t = \frac{1}{2 - t - c} + \frac{1}{2 - t}$. So the hyperplane condition is a sum of the two constraints. For $c = \frac{7}{20}$, take $t = \frac35$.
 \end{proof}

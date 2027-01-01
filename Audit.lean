@@ -2533,6 +2533,21 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.Banker.pair_eq
 #print axioms GameTheoryLib.Examples.Banker.egalitarianValue_free_eq
 
+-- The disagreement point and risk sensitivity in bargaining (8BA)
+#print axioms GameTheoryLib.BargainingGame.nashSolution_le_moveDisagreement
+#print axioms GameTheoryLib.BargainingGame.kalaiSmorodinsky_le_moveDisagreement
+#print axioms GameTheoryLib.BargainingGame.proportional_moveDisagreement
+#print axioms GameTheoryLib.BargainingGame.le_proportional_mix
+#print axioms GameTheoryLib.BargainingGame.nashSolution_moveDisagreement_eq
+#print axioms GameTheoryLib.BargainingGame.proportional_moveDisagreement_eq
+#print axioms GameTheoryLib.BargainingGame.IsRiskSensitive.rescale
+#print axioms GameTheoryLib.BargainingGame.IsStronglyRiskSensitive.rescale
+#print axioms GameTheoryLib.BargainingGame.isRiskSensitive_nashSolution
+#print axioms GameTheoryLib.BargainingGame.isStronglyRiskSensitive_kalaiSmorodinsky
+#print axioms GameTheoryLib.Examples.ThreeLinks.nashSolution_eq
+#print axioms GameTheoryLib.Examples.ThreeLinks.last_gains
+#print axioms GameTheoryLib.Examples.ThreeLinks.better_to_wait
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

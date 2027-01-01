@@ -187,6 +187,19 @@ example (p : (vetoRules [2, 0, 1, 3] (Finset.univ : Finset (Fin 5)) (by decide))
 
 end ChannelVeto
 
+section MountainPath
+
+open GameTheoryLib.Examples.MountainPath GameTheoryLib.ExtensiveGame
+
+-- Walking is part of a sequential equilibrium, because it is quasi-perfect.
+example : ∃ μ, IsSequentialEquilibrium walk μ :=
+  isQuasiPerfect_walk.exists_isSequentialEquilibrium fun a => by
+    cases (a : Bool)
+    · trivial
+    · exact fun _ => trivial
+
+end MountainPath
+
 section PowerHierarchy
 
 open GameTheoryLib.Examples.PowerControl

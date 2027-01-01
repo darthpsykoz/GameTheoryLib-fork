@@ -7,6 +7,7 @@ public import GameTheoryLib.Examples.ExtensiveForm.EndlessPlay
 public import GameTheoryLib.Examples.ExtensiveForm.EntryDeterrence
 public import GameTheoryLib.Examples.ExtensiveForm.HiddenEntry
 public import GameTheoryLib.Examples.ExtensiveForm.ImperfectRecall
+public import GameTheoryLib.Examples.ExtensiveForm.MountainPath
 public import GameTheoryLib.Examples.ExtensiveForm.PowerHierarchy
 public import GameTheoryLib.Examples.ExtensiveForm.PowerHierarchyOutage
 public import GameTheoryLib.Examples.ExtensiveForm.SolomonPays

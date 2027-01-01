@@ -537,3 +537,18 @@ example {N : Type} [DecidableEq N] {G : ExtensiveGame N} {b : G.BehavioralProfil
   h.isBehavioralSubgamePerfect hrecall hchance p hp i _
 
 end SubgameBeliefs
+
+section QuasiPerfect
+
+open ExtensiveGame
+
+-- Each finite game with perfect recall has one profile with both properties: it is part of a
+-- sequential equilibrium, and it is a perfect equilibrium of the normal form.
+example {N : Type} [DecidableEq N] [Fintype N] {G : ExtensiveGame N}
+    (hrecall : ∀ i, G.PerfectRecall i) (hchance : G.tree.HasFullChance) :
+    ∃ b : G.BehavioralProfile, (∃ μ, IsSequentialEquilibrium b μ) ∧
+      G.toNormalForm.IsPerfectEquilibrium fun i => G.info.mixedOfBehavioral (b i) := by
+  obtain ⟨b, hb⟩ := exists_isQuasiPerfect hrecall hchance
+  exact ⟨b, hb.exists_isSequentialEquilibrium hchance, hb.isPerfectEquilibrium hrecall hchance⟩
+
+end QuasiPerfect

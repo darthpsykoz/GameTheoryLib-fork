@@ -1185,6 +1185,16 @@ run_cmd do
 #print axioms GameTheoryLib.ExtensiveGame.isBehavioralSubgamePerfect_of_isPerfectEquilibrium
 #print axioms GameTheoryLib.ExtensiveGame.exists_isBehavioralSubgamePerfect
 
+-- Phase 6 · Quasi-perfect equilibria (6L)
+#print axioms GameTheoryLib.GameTree.behavioralPayoff_sub_of_onlyBelow
+#print axioms GameTheoryLib.GameTree.PerfectRecall.exists_depth
+#print axioms GameTheoryLib.ExtensiveGame.exists_isQuasiPerfect_of_isProperEquilibrium
+#print axioms GameTheoryLib.ExtensiveGame.exists_isQuasiPerfect
+#print axioms GameTheoryLib.ExtensiveGame.IsQuasiPerfect.exists_isSequentialEquilibrium
+#print axioms GameTheoryLib.ExtensiveGame.IsQuasiPerfect.isPerfectEquilibrium
+#print axioms GameTheoryLib.Examples.MountainPath.isQuasiPerfect_walk
+#print axioms GameTheoryLib.Examples.MountainPath.weights_walk_eq_zero
+
 -- Phase 7 · Mean field games (7A–7G)
 #print axioms GameTheoryLib.MeanFieldGame.mem_feasibleFlows_iff
 #print axioms GameTheoryLib.MeanFieldGame.IsDecoupled.mem_flowSet_iff

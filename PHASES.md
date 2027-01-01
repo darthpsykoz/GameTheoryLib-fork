@@ -18,7 +18,7 @@ proved results.
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
-| [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
+| [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
@@ -3405,6 +3405,22 @@ In 6F, sequential equilibria are subgame perfect if there is perfect information
 
 **Plan & Read.** [Implementation notes](plans/6K.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
 [Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[MSZ20]` §§7.3 and 7.4.
+
+### 6L Quasi-perfect equilibria
+
+All players can make small mistakes. Should a player also fear the own mistakes later in the game? In a quasi-perfect equilibrium, the answer is no.
+
+- [x] **From the normal form to the tree.** The normal form does not show the order of the moves. But its [proper equilibria](GameTheoryLib/NormalForm/Proper.lean) lead to
+  [quasi-perfect equilibria](GameTheoryLib/ExtensiveForm/QuasiPerfect.lean) in each game with perfect recall that has this normal form (`exists_isQuasiPerfect_of_isProperEquilibrium`). So there is always a quasi-perfect equilibrium (`exists_isQuasiPerfect`).
+- [x] **Other concepts.** A quasi-perfect equilibrium is part of a sequential equilibrium (`IsQuasiPerfect.exists_isSequentialEquilibrium`), and it is a perfect equilibrium of the normal form (`IsQuasiPerfect.isPerfectEquilibrium`).
+- [x] **Changes of a plan.** The proof changes a plan only [after one information set](GameTheoryLib/ExtensiveForm/PlanChanges.lean). The gain is then the gain at this set (`GameTree.behavioralPayoff_sub_of_onlyBelow`).
+
+Every branch of a chance move needs a positive probability.
+
+**Example.** A hiker can take the bus or walk on a [mountain path](GameTheoryLib/Examples/ExtensiveForm/MountainPath.lean) with a junction. To walk is quasi-perfect. But a hiker who fears the own mistakes at the junction always takes the bus.
+
+**Plan & Read.** [Implementation notes](plans/6L.md) · [Consumer tests](tests/ExtensiveFormConsumer.lean) ·
+[Blueprint chapter 8](blueprint/src/chapters/08-extensive.tex) · `[HiKo02]` §10.4.
 
 ---
 

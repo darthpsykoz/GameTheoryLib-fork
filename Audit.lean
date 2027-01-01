@@ -1091,6 +1091,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OpenShop.tendsto_average
 #print axioms GameTheoryLib.Examples.OpenShop.not_tendsto
 
+-- Phase 5BH · Statistics as a game against nature
+#print axioms GameTheoryLib.minimaxRisk_eq_of_isBayesEstimator
+#print axioms GameTheoryLib.bayesRisk_le_of_isBayesEstimator
+#print axioms GameTheoryLib.minimaxRisk_eq_of_equalizer
+#print axioms GameTheoryLib.ProportionEstimate.risk_share
+#print axioms GameTheoryLib.ProportionEstimate.isBayesEstimator_shrinkage
+#print axioms GameTheoryLib.ProportionEstimate.minimaxRisk_binomial
+#print axioms GameTheoryLib.exists_minimax_regression
+#print axioms GameTheoryLib.Examples.FourExperiments.minimaxRisk_four
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

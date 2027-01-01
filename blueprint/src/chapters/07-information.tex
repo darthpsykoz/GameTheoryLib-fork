@@ -59,6 +59,10 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Knowledge.CommonPBelief} replaces knowledge by a large probability.
   \item \textbf{Expectations about expectations (Phase~5BG).}
         \leanmod{GameTheoryLib.Information.Knowledge.IteratedExpectations} treats what one player expects another player to expect.
+  \item \textbf{Statistics as a game (Phase~5BH).}
+        \leanmod{GameTheoryLib.Information.Statistics.MinimaxRules} gives a test for minimax rules,
+        \leanmod{GameTheoryLib.Information.Statistics.ProportionEstimate} estimates a probability, and
+        \leanmod{GameTheoryLib.Information.Statistics.RegressionGame} treats linear regression.
   \item \textbf{Voting in a jury (Phases~5BD and~5BE).}
         \leanmod{GameTheoryLib.Information.Bayesian.Jury} treats the majority rule,
         \leanmod{GameTheoryLib.Information.Bayesian.JuryUnanimity} treats juries that must agree, and
@@ -3633,4 +3637,76 @@ A parliament chooses a policy $p$, and the outcome is $p + t$. Only a committee 
   \leanok
   \uses{thm:iterated-expectations-prior, prop:iterated-expectations}
   Part~(1) is a calculation. For a consistent $p$, the average for $p$ of $E_i y$ does not depend on $i$, so $q = 1 - q$. For part~(3), follow the likely states: they lead through all four states.
+\end{proof}
+
+\section{Statistics as a game against nature}
+
+Nature chooses a parameter $\theta$. A statistician sees data $x$ with the law $P_\theta$ and then chooses an action $y$, possibly at random. So a rule is a Markov kernel $\kappa$. The loss is $\ell(\theta, y) \in [0, \infty]$, and the risk $R_\kappa(\theta)$ is its expectation. A prior $\pi$ is a probability distribution of $\theta$. The Bayes risk $B(\pi)$ is the infimum of $\int R_\kappa \, d\pi$ over all rules $\kappa$, and a rule that attains it is best against $\pi$. The minimax risk is the infimum of $\sup_\theta R_\kappa(\theta)$. These definitions are in Mathlib.
+
+\begin{theorem}[A test for minimax rules]
+  \label{thm:minimax-rules}
+  \lean{GameTheoryLib.minimaxRisk_eq_of_isBayesEstimator, GameTheoryLib.bayesRisk_le_of_isBayesEstimator, GameTheoryLib.minimaxRisk_eq_of_equalizer}
+  \leanok
+  Let the rule $\kappa$ be best against the prior $\pi$, and let $R_\kappa(\theta) \le \int R_\kappa \, d\pi$ for all $\theta$. Then the minimax risk is $\int R_\kappa \, d\pi$, and $B(\pi') \le B(\pi)$ for all priors $\pi'$. In particular, if $R_\kappa(\theta) = C$ for all $\theta$, then the minimax risk is $C$~\cite[Appendix]{Schwarz1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The minimax risk is at most $\sup_\theta R_\kappa(\theta) \le \int R_\kappa \, d\pi = B(\pi)$. And the Bayes risk for each prior is at most the minimax risk.
+\end{proof}
+
+\begin{theorem}[The minimax estimate of a probability]
+  \label{thm:proportion-estimate}
+  \lean{GameTheoryLib.ProportionEstimate.successes, GameTheoryLib.ProportionEstimate.squaredError, GameTheoryLib.ProportionEstimate.shrinkage, GameTheoryLib.ProportionEstimate.prior, GameTheoryLib.ProportionEstimate.risk_deterministic, GameTheoryLib.ProportionEstimate.sum_linear, GameTheoryLib.ProportionEstimate.risk_share, GameTheoryLib.ProportionEstimate.risk_shrinkage, GameTheoryLib.ProportionEstimate.isBayesEstimator_shrinkage, GameTheoryLib.ProportionEstimate.minimaxRisk_binomial}
+  \leanok
+  An experiment succeeds with the unknown probability $p \in [0, 1]$. It is repeated $n \ge 1$ times with $k$ successes. The statistician chooses an estimate $y \in \mathbb{R}$, and the loss is $(y - p)^2$.
+  \begin{enumerate}
+    \item The estimate $k / n$ has the risk $p (1 - p) / n$.
+    \item The estimate $(k + \sqrt{n} / 2) / (n + \sqrt{n})$ has the risk $\frac{1}{4 (\sqrt{n} + 1)^2}$ for all $p$.
+    \item This estimate is best against the beta distribution with both parameters $\sqrt{n} / 2$. So the minimax risk is $\frac{1}{4 (\sqrt{n} + 1)^2}$~\cite[Appendix]{Schwarz1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:minimax-rules}
+  The mean of $k$ is $n p$ and the variance is $n p (1 - p)$. So the risk of $c k + d$ is $c^2 n p (1 - p) + (c n p + d - p)^2$. This gives~(1) and~(2).
+
+  For~(3), fix the number $k$ of successes, and weight $p$ with $p^{k + a - 1} (1 - p)^{n - k + a - 1}$ for $a = \sqrt{n} / 2$. With $u = k + a$ and $v = n - k + a$,
+  \[
+    \int_0^1 p^{u - 1} (1 - p)^{v - 1} (u - (u + v) p) \, dp = \Bigl[ p^u (1 - p)^v \Bigr]_0^1 = 0.
+  \]
+  So the mean of $p$ for these weights is $u / (u + v)$, which is our estimate. The mean has the smallest expected squared error, also if the rule is random. Now use Theorem~\ref{thm:minimax-rules}.
+\end{proof}
+
+\begin{theorem}[Linear regression is a minimax prediction]
+  \label{thm:regression-game}
+  \lean{GameTheoryLib.SameMoments, GameTheoryLib.SameMoments.integral_sq_eq, GameTheoryLib.exists_normal_equations, GameTheoryLib.exists_minimax_regression}
+  \leanok
+  Let $\nu$ be a law of $x \in X$ and $y \in \mathbb{R}$, and let $\varphi_1, \dots, \varphi_m$ be measurable functions of $x$. Let $y$ and all $\varphi_i(x)$ be square integrable. Let $M$ be the set of all laws for which these functions are square integrable, and for which the means of $\varphi_i(x) \varphi_j(x)$, $\varphi_i(x) y$ and $y^2$ are the same as for $\nu$. Then there are numbers $c_1, \dots, c_m$ and $r$ such that
+  \begin{enumerate}
+    \item the mean of $(\sum_i c_i \varphi_i(x) - y)^2$ is $r$ for all laws in $M$, and
+    \item for some probability law $\nu_0 \in M$ and all measurable functions $f \colon X \to \mathbb{R}$, the mean of $(f(x) - y)^2$ is at least $r$.
+  \end{enumerate}
+  This is due to Schwarz~\cite[Appendix]{Schwarz1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The loss of a linear prediction only depends on the moments. Let $L = \sum_i c_i \varphi_i$ be the orthogonal projection of $y$ on the span of the functions $\varphi_i(x)$ in $L^2(\nu)$, and let $r$ be the mean of $(L(x) - y)^2$. This gives~(1).
+
+  For~(2), nature chooses $x$ as before, and $y = L(x) + \sqrt{r}$ or $y = L(x) - \sqrt{r}$ with probability $\frac{1}{2}$ each. Since $L(x) - y$ is orthogonal to all $\varphi_i(x)$ under $\nu$, the moments do not change. For each $x$, the expected loss is $(f(x) - L(x))^2 + r \ge r$.
+\end{proof}
+
+\begin{proposition}[Four experiments]
+  \label{prop:four-experiments}
+  \lean{GameTheoryLib.Examples.FourExperiments.shrinkage_four, GameTheoryLib.Examples.FourExperiments.minimaxRisk_four, GameTheoryLib.Examples.FourExperiments.risk_share_half, GameTheoryLib.Examples.FourExperiments.risk_share_one}
+  \leanok
+  \uses{thm:proportion-estimate}
+  For $n = 4$, the minimax estimate is $(k + 1) / 6$, and the minimax risk is $\frac{1}{36}$. The estimate $k / 4$ has the risk $\frac{1}{16}$ for $p = \frac{1}{2}$, and no risk for $p = 1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Put $n = 4$ in Theorem~\ref{thm:proportion-estimate}.
 \end{proof}

@@ -11,6 +11,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [When a competitor is indifferent](#when-a-competitor-is-indifferent) | Ch. 10 `[Wil92]`, §4, pp. 320–321 | Wrong probability and assumption missing, corrected version proved |
 | [Licenses for a fixed fee](#licenses-for-a-fixed-fee) | Ch. 11 `[Kam92]`, equation (22), p. 343 | Factor missing, correct formula proved |
 | [Payments for each unit](#payments-for-each-unit) | Ch. 11 `[Kam92]`, Proposition 3, p. 347 | False for some whole numbers of licenses, counterexample and repair proved |
+| [The risk of a weighted estimate](#the-risk-of-a-weighted-estimate) | Ch. 21 `[Schw94]`, appendix, p. 778 | Two misprints, conclusion stands and is proved |
 | [The best action of a concave function](#the-best-action-of-a-concave-function) | Ch. 26 `[DR94]`, before Proposition 3.2, p. 877 | False step, Proposition 3.2 proved in another way for finitely many actions |
 | [Partners without marginal costs](#partners-without-marginal-costs) | Ch. 26 `[DR94]`, Proposition 5.1, pp. 888–889 | Assumption missing, corrected version proved |
 | [Shares for two partners](#shares-for-two-partners) | Ch. 26 `[DR94]`, Theorem 5.2 (b), p. 890 | Misprint, corrected version proved |
@@ -71,6 +72,13 @@ false: for $n=100$ firms and $K=19/10$, every auction gives less (`auctionRevenu
 [Licensing.lean](../GameTheoryLib/Examples/NormalForm/Licensing.lean)).
 
 **Repair.** The comparison holds if $K$ is a whole number or if $2K\ge n+1$ (`royaltyRevenue_lt_auctionRevenue`, for $K\ge1$).
+
+## The risk of a weighted estimate
+
+For the share $Q$ of successes in $n$ experiments, the chapter prints the estimate $wQ+(1-w)^{1/2}$. It should be $wQ+(1-w)\frac12$. The
+printed risk $[(1-w)^2-w^2/n]p(1-p)+\frac14(1-w)^2$ has the wrong sign in the bracket: for $w=1$ it is negative. The risk is
+$[w^2/n-(1-w)^2]p(1-p)+\frac14(1-w)^2$. The value $w=\sqrt n/(\sqrt n+1)$ and the minimax estimate do not change (`sum_linear` and
+`minimaxRisk_binomial` in [ProportionEstimate.lean](../GameTheoryLib/Information/Statistics/ProportionEstimate.lean)). See [5BH](5BH.md).
 
 ## The best action of a concave function
 

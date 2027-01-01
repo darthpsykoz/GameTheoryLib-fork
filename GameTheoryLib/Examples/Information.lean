@@ -10,6 +10,7 @@ public import GameTheoryLib.Examples.Information.DoubleOrNothing
 public import GameTheoryLib.Examples.Information.ElectronicMail
 public import GameTheoryLib.Examples.Information.ExtraMessage
 public import GameTheoryLib.Examples.Information.FishingRules
+public import GameTheoryLib.Examples.Information.FourExperiments
 public import GameTheoryLib.Examples.Information.IncompatibleBeliefs
 public import GameTheoryLib.Examples.Information.KnownGain
 public import GameTheoryLib.Examples.Information.Lemons
@@ -55,5 +56,6 @@ who sees a noisy reading, two players who announce their beliefs, two bettors wh
 two bakeries with random prices, two customers who do not know if a shop is open, and
 auctions with two buyers, who may avoid risk, the best reserve price,
 a warranty that shows the quality of a car, sensors and stations in a network that agree
-although one is broken, three providers who can say no in secret, and two providers who cannot.
+although one is broken, three providers who can say no in secret, two providers who cannot, and
+an estimate from four experiments.
 -/

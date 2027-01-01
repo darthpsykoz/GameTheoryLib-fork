@@ -2471,6 +2471,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CautiousPartner.nashSolution_after
 #print axioms GameTheoryLib.Examples.CautiousPartner.kalaiSmorodinsky_before_le
 
+-- Bargaining when new players arrive (8AX)
+#print axioms GameTheoryLib.BargainingGame.kalaiSmorodinsky_le_among
+#print axioms GameTheoryLib.BargainingGame.proportional_le_among
+#print axioms GameTheoryLib.BargainingGame.eq_kalaiSmorodinsky_of_le_among
+#print axioms GameTheoryLib.BargainingGame.satisfiesEgalitarianAxioms_proportional
+#print axioms GameTheoryLib.BargainingGame.SatisfiesEgalitarianAxioms.proportional_le
+#print axioms GameTheoryLib.BargainingGame.exists_gain_le_one_div
+#print axioms GameTheoryLib.BargainingGame.isLeast_gain_kalaiSmorodinsky
+#print axioms GameTheoryLib.BargainingGame.sq_div_le_sum_gain_nashSolution
+#print axioms GameTheoryLib.BargainingGame.exists_sum_gain_eq
+#print axioms GameTheoryLib.Examples.ThreeGardens.nashSolution_pair_lt_row
+#print axioms GameTheoryLib.Examples.ThreeGardens.kalaiSmorodinsky_row
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

@@ -31,6 +31,7 @@ public import GameTheoryLib.Examples.Coalitional.SquareGame
 public import GameTheoryLib.Examples.Coalitional.StandardsOfBehavior
 public import GameTheoryLib.Examples.Coalitional.StreetLamps
 public import GameTheoryLib.Examples.Coalitional.Talmud
+public import GameTheoryLib.Examples.Coalitional.ThreeGardens
 public import GameTheoryLib.Examples.Coalitional.ThreeHouses
 public import GameTheoryLib.Examples.Coalitional.ThreeTowns
 public import GameTheoryLib.Examples.Coalitional.ThreeTraders

@@ -18,6 +18,7 @@ weights in \leanmod{GameTheoryLib.Coalitional.WeightedMajority}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.RiskAversion} studies what happens if one of them becomes more cautious.
+\leanmod{GameTheoryLib.Coalitional.Bargaining.NewPlayers} and \leanmod{GameTheoryLib.Coalitional.Bargaining.Guarantees} study what happens if new players arrive.
 \leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy,
 \leanmod{GameTheoryLib.Coalitional.FixedPayoffs} studies partners who share equally, and
 \leanmod{GameTheoryLib.Coalitional.SingleMoves} moves of single players.
@@ -4494,4 +4495,107 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
   \leanok
   \uses{thm:cautious-bargainer}
   The products of the gains are $a^2 (1 - a)$ and $a^{3/2} (1 - a)$.
+\end{proof}
+
+\section{Bargaining when new players arrive}
+
+In this section, every player can give up a part of the gain: all payoff vectors between the disagreement point and an agreement are agreements, and no agreement is worse than the disagreement point for any player.
+
+\begin{definition}[Some of the players]
+  \label{def:bargaining-among}
+  \lean{GameTheoryLib.BargainingGame.among, GameTheoryLib.BargainingGame.mem_among_iff, GameTheoryLib.BargainingGame.IsComprehensive.among, GameTheoryLib.BargainingGame.among_among, GameTheoryLib.BargainingGame.among_refl, GameTheoryLib.BargainingGame.utopia_among, GameTheoryLib.BargainingGame.SelectsWeaklyEfficient, GameTheoryLib.BargainingGame.IsAnonymousSolution}
+  \leanok
+  \uses{def:bargaining-game, def:proportional-solution}
+  Let $G$ be a bargaining game for the players $N$, and let $M \subseteq N$. In the game $G_M$, the players in $M$ can agree on the payoffs $(x_i)_{i \in M}$ for each agreement $x$ of $G$. This is the same as an agreement of $G$ in which all others get their disagreement payoffs. So the players $N \setminus M$ are \emph{new} if we go from $G_M$ to $G$.
+  A solution concept is \emph{weakly efficient} if it always chooses an agreement such that no other agreement is better for everybody. It is \emph{anonymous} if it does not depend on the names of the players~\cite[\S6]{Thomson1994}.
+\end{definition}
+
+\begin{theorem}[Nobody gains]
+  \label{thm:population-monotone}
+  \lean{GameTheoryLib.BargainingGame.kalaiSmorodinsky_le_among, GameTheoryLib.BargainingGame.proportional_le_among, GameTheoryLib.BargainingGame.kalaiSmorodinsky_eq_proportional, GameTheoryLib.BargainingGame.isWeaklyEfficient_kalaiSmorodinsky, GameTheoryLib.BargainingGame.selectsWeaklyEfficient_kalaiSmorodinsky, GameTheoryLib.BargainingGame.isAnonymousSolution_kalaiSmorodinsky}
+  \leanok
+  \uses{def:bargaining-among, def:proportional-solution}
+  Let $M$ be nonempty. Each player in $M$ gets at least as much at the Kalai--Smorodinsky solution of $G_M$ as at the one of $G$. The same is true for the proportional solution with fixed positive ratios. For finitely many players, the Kalai--Smorodinsky solution is weakly efficient, and it is anonymous~\cite[\S\S6.2 and~6.3]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The largest possible gain of a player is the same in both games. A share that all players in $N$ can get at the same time is also possible for the players in $M$.
+\end{proof}
+
+\begin{theorem}[The Kalai--Smorodinsky solution and a third player]
+  \label{thm:new-player-kalai-smorodinsky}
+  \lean{GameTheoryLib.BargainingGame.eq_kalaiSmorodinsky_of_le_among}
+  \leanok
+  \uses{def:bargaining-among}
+  Let $\varphi$ be a solution concept for two players that always chooses an agreement and does not depend on the units and the origins of the utilities. Let $\psi$ be a weakly efficient and anonymous solution concept for three players. If no player gains when a third player arrives and $\psi$ replaces $\varphi$, then $\varphi$ is the Kalai--Smorodinsky solution~\cite[Theorem~19]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kalai-smorodinsky}
+  Change the units such that the disagreement point is zero and the largest gains are $1$. Put three players on a circle, and let each player and the next one have the alternatives of the given game $G$. If the third player gets zero, then the game $G$ remains. The game for three players does not change if the players move by one place. So all three get the same at $\psi$, and this is at least the payoff $k$ of the Kalai--Smorodinsky solution of $G$, because all three can get $k$. So $\varphi$ gives at least $k$ to both players. The Kalai--Smorodinsky solution is efficient for two players, so $\varphi$ gives exactly $k$.
+\end{proof}
+
+\begin{theorem}[The egalitarian solution and new players]
+  \label{thm:new-player-egalitarian}
+  \lean{GameTheoryLib.BargainingGame.SatisfiesEgalitarianAxioms, GameTheoryLib.BargainingGame.satisfiesEgalitarianAxioms_proportional, GameTheoryLib.BargainingGame.SatisfiesEgalitarianAxioms.proportional_le}
+  \leanok
+  \uses{def:bargaining-among, def:proportional-solution}
+  Consider games with the disagreement point zero. Let $\varphi$ be a family of solution concepts, one for each number of players, with four properties: weak efficiency, equal payoffs in symmetric games, independence of irrelevant alternatives, and no gains when new players arrive. Then $\varphi$ gives each player at least as much as the egalitarian solution, at which all gains are equal. If the egalitarian solution is efficient, then both are equal. The egalitarian solution itself has the four properties~\cite[Theorem~20]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:population-monotone, thm:kalai-proportional}
+  Let the egalitarian solution of $G$ give $c$ to each of the $m$ players. Take $n \ge m$ so large that the payoffs of each agreement of $G$ add up to at most $n c$. Let $H$ be the game in which $n$ players share the sum $n c$. It is symmetric, so all players get $c$. Now ask in addition that the first $m$ players agree as in $G$. By independence, all players still get $c$. Without the new players, the game $G$ remains. So the first players get at least $c$ in $G$.
+\end{proof}
+
+\begin{theorem}[A guarantee for one player]
+  \label{thm:bargaining-guarantee}
+  \lean{GameTheoryLib.BargainingGame.gain_among_div_le, GameTheoryLib.BargainingGame.exists_gain_le_one_div, GameTheoryLib.BargainingGame.isLeast_gain_kalaiSmorodinsky}
+  \leanok
+  \uses{def:bargaining-among}
+  Let $N$ be finite, let $M$ be nonempty, and let $n$ players be new.
+  \begin{enumerate}
+    \item At the Kalai--Smorodinsky solution, the gain of each player in $M$ in the game $G$ is at least $\frac{1}{n + 1}$ times the gain in $G_M$. This number is the best possible one.
+    \item For any weakly efficient and anonymous solution concepts for $M$ and for $N$, there is a game in which all players in $M$ get $1$ without the new players, and one of them gets at most $\frac{1}{n + 1}$ with the new players.
+  \end{enumerate}
+  This is~\cite[Theorem~23]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:population-monotone}
+  For the first part, take the average of $n + 1$ agreements: the solution of $G_M$, where new players get nothing, and the best agreement of each new player. In this average, every player gets at least $\frac{1}{n + 1}$ times the share of the players in $M$ at the solution of $G_M$.
+  For the second part, let everybody get at most $1$, and let one player $i \in M$ and the new players get at most $1$ together. These $n + 1$ players have the same role, so each of them gets at most $\frac{1}{n + 1}$. Without the new players, everybody can get $1$.
+\end{proof}
+
+\begin{theorem}[A guarantee for the group]
+  \label{thm:bargaining-group-guarantee}
+  \lean{GameTheoryLib.BargainingGame.selectsWeaklyEfficient_nashSolution, GameTheoryLib.BargainingGame.isAnonymousSolution_nashSolution, GameTheoryLib.BargainingGame.sq_div_le_sum_gain_nashSolution, GameTheoryLib.BargainingGame.exists_sum_gain_eq}
+  \leanok
+  \uses{def:bargaining-among, def:nash-solution}
+  Let $N$ be finite, let $M$ have $m$ players, and let $n$ players be new. Divide the gain of each player $i \in M$ in the game $G$ by the gain in $G_M$, and add up over $M$. At the Nash solution, the sum is at least $\frac{m^2}{m + n}$. For any weakly efficient and anonymous solution concepts for $M$ and for $N$, there is a game with the disagreement point zero in which the sum is $\frac{m^2}{m + n}$.
+  This is~\cite[Theorem~24]{Thomson1994} with a corrected number.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-solution-hyperplane}
+  Let $r_i$ be the quotients. The hyperplane at the Nash solution of $G$ gives $\sum_{i \in M} 1 / r_i \le m + n$. By the inequality of Cauchy and Schwarz, $m^2 \le \sum r_i \sum 1 / r_i$. For the second part, let all players get at most $1$ together. Then each player gets $\frac1m$ without the new players and $\frac{1}{m + n}$ with them.
+\end{proof}
+
+\begin{proposition}[Three gardens in a row]
+  \label{prop:three-gardens}
+  \lean{GameTheoryLib.Examples.ThreeGardens.row, GameTheoryLib.Examples.ThreeGardens.isComprehensive_row, GameTheoryLib.Examples.ThreeGardens.nashSolution_pair, GameTheoryLib.Examples.ThreeGardens.nashSolution_row, GameTheoryLib.Examples.ThreeGardens.nashSolution_pair_lt_row, GameTheoryLib.Examples.ThreeGardens.kalaiSmorodinsky_row}
+  \leanok
+  \uses{def:bargaining-among, def:nash-solution}
+  Three players get $x_1, x_2, x_3 \ge 0$ with $x_1 + x_2 \le 1$ and $x_2 + x_3 \le 1$. Without an agreement, all get zero. The Nash solution is $(\frac23, \frac13, \frac23)$. Without the third player, it is $(\frac12, \frac12)$. So the first player gains when the third one arrives. At the Kalai--Smorodinsky solution with three players, all get $\frac12$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-solution-hyperplane}
+  Check the hyperplane condition for the Nash solution.
 \end{proof}

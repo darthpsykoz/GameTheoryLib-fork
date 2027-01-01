@@ -1117,3 +1117,28 @@ example {G H : BargainingGame (Fin 2)} {K : Set (Fin 2 → ℝ)} {k : ℝ → �
   h.nashSolution_le_of_two hG (by decide) (by decide)
 
 end RiskAversion
+
+section NewPlayers
+
+open BargainingGame
+
+-- When one new player arrives, everybody keeps at least half of the gain.
+example {G : BargainingGame (Fin 3)} (hG : G.IsComprehensive) (i : Fin 2) :
+    ((G.among Fin.castSuccEmb).kalaiSmorodinsky i - G.disagreement i.castSucc) / 2 ≤
+      G.kalaiSmorodinsky i.castSucc - G.disagreement i.castSucc := by
+  have h := gain_among_div_le hG Fin.castSuccEmb i
+  norm_num at h
+  exact h
+
+-- The printed number `n / (n + 1)` in Theorem 24 of the chapter is too large for one player and two
+-- new players.
+example : ∃ G : BargainingGame (Fin 3), G.IsComprehensive ∧ G.disagreement = 0 ∧
+    ∑ i, G.nashSolution (Fin.castLEEmb (by decide : 1 ≤ 3) i) /
+      (G.among (Fin.castLEEmb (by decide : 1 ≤ 3))).nashSolution i < 2 / (2 + 1) := by
+  obtain ⟨G, hG, hd, h⟩ := exists_sum_gain_eq (φ := nashSolution) (ψ := nashSolution)
+    selectsWeaklyEfficient_nashSolution isAnonymousSolution_nashSolution
+    selectsWeaklyEfficient_nashSolution isAnonymousSolution_nashSolution
+    (Fin.castLEEmb (by decide : 1 ≤ 3))
+  exact ⟨G, hG, hd, h.trans_lt (by norm_num)⟩
+
+end NewPlayers

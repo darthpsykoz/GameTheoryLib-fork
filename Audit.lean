@@ -1081,6 +1081,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.FishingRules.open_rule
 #print axioms GameTheoryLib.Examples.FishingRules.closed_rule
 
+-- Phase 5BG · What Ann expects Bob to expect
+#print axioms GameTheoryLib.BeliefSpace.exists_tendsto_iteratedExpectation
+#print axioms GameTheoryLib.BeliefSpace.IsConsistent.tendsto_iteratedExpectation
+#print axioms GameTheoryLib.BeliefSpace.exists_isConsistent_iff_tendsto
+#print axioms GameTheoryLib.BeliefSpace.exists_isConsistent_iff_tendsto_takeTurns
+#print axioms GameTheoryLib.Examples.OpenShop.iteratedExpectation_isOpen
+#print axioms GameTheoryLib.Examples.OpenShop.exists_isConsistent_iff
+#print axioms GameTheoryLib.Examples.OpenShop.tendsto_average
+#print axioms GameTheoryLib.Examples.OpenShop.not_tendsto
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

@@ -57,6 +57,8 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Knowledge.CommonActions} treats actions that are common knowledge, and safe actions.
   \item \textbf{Approximate common knowledge (Phase~5BC).}
         \leanmod{GameTheoryLib.Information.Knowledge.CommonPBelief} replaces knowledge by a large probability.
+  \item \textbf{Expectations about expectations (Phase~5BG).}
+        \leanmod{GameTheoryLib.Information.Knowledge.IteratedExpectations} treats what one player expects another player to expect.
   \item \textbf{Voting in a jury (Phases~5BD and~5BE).}
         \leanmod{GameTheoryLib.Information.Bayesian.Jury} treats the majority rule,
         \leanmod{GameTheoryLib.Information.Bayesian.JuryUnanimity} treats juries that must agree, and
@@ -3541,4 +3543,94 @@ A parliament chooses a policy $p$, and the outcome is $p + t$. Only a committee 
   \leanok
   \uses{thm:open-rule-loss, thm:open-rule-partition}
   Insert the numbers.
+\end{proof}
+
+\section{What Ann expects Bob to expect}
+
+\begin{definition}[Iterated expectations]
+  \label{def:iterated-expectations}
+  \lean{GameTheoryLib.BeliefSpace.expectation, GameTheoryLib.BeliefSpace.iteratedExpectation, GameTheoryLib.BeliefSpace.takeTurns}
+  \leanok
+  \uses{def:belief-space}
+  Player $i$ has the expectation $(E_i y)(\omega) = \sum_{\omega'} \pi_i(\omega' \mid \omega)\, y(\omega')$ of the random variable $y : Y \to \mathbb{R}$. Let $s_0, s_1, \dots$ be a sequence of players. The \emph{iterated expectations} are $y$, $E_{s_0} y$, $E_{s_1} E_{s_0} y$, and so on~\cite[\S9]{AumannHeifetz2002}. Two players \emph{take turns} if the sequence is $i, j, i, j, \dots$ with $i \ne j$.
+\end{definition}
+
+\begin{proposition}[Rules for iterated expectations]
+  \label{prop:iterated-expectations}
+  \lean{GameTheoryLib.BeliefSpace.iteratedExpectation_succ, GameTheoryLib.BeliefSpace.expectation_expectation, GameTheoryLib.BeliefSpace.IsConsistent.iConvexComb_iteratedExpectation, GameTheoryLib.BeliefSpace.frequently_takeTurns}
+  \leanok
+  \uses{def:iterated-expectations, def:consistent-prior}
+  \begin{enumerate}
+    \item The iterated expectations of $y$ for $s_0, s_1, s_2, \dots$ are $y$, followed by those of $E_{s_0} y$ for $s_1, s_2, \dots$
+    \item Players know their own expectations: $E_i E_i y = E_i y$.
+    \item Let $p$ be consistent. Then all iterated expectations of $y$ have the same average for $p$ as $y$.
+    \item If two players take turns, then both appear infinitely often.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Part~(2) holds because player $i$ has the same belief in all states that they consider possible. The other parts use induction or the definitions.
+\end{proof}
+
+\begin{theorem}[The limit is a constant]
+  \label{thm:iterated-expectations-limit}
+  \lean{GameTheoryLib.BeliefSpace.exists_tendsto_iteratedExpectation}
+  \leanok
+  \uses{def:iterated-expectations, thm:common-belief}
+  Let there be finitely many players and states. In each state, let every player consider the true state possible. Let $Y$ be the only nonempty belief subspace. If every player appears infinitely often in the sequence $s$, then for every $y$ there is a number $c$ such that the iterated expectations of $y$ converge to $c$ in all states~\cite[Proposition~9.5]{AumannHeifetz2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $f_n$ be the iterated expectations, and let $\delta \in (0, 1]$ be at most the smallest positive probability in the beliefs. The minimum $m_n$ of $f_n$ increases, and the maximum $M_n$ decreases. Fix $n$, and let $S$ be a set of states with $f_n \ge m_n + a$ on $S$, where $a \ge 0$. At first, $S = \{\omega\}$ with $f_n(\omega) = M_n$, and $a = M_n - m_n$.
+
+  Wait for the next player who considers a state outside $S$ possible in a state of $S$. This player exists if $S \ne Y$, because then $S$ is not a belief subspace. Before this time, the values on $S$ stay at least $m_n + a$. Now let $S'$ be the set of states in which this player considers a state of $S$ possible. Then $S \subsetneq S'$, and the new values on $S'$ are at least $m_n + \delta a$. Replace $S$ by $S'$ and $a$ by $\delta a$.
+
+  After at most $|Y|$ such steps, $S = Y$. So for each $n$ there is $k \ge n$ with $m_k \ge m_n + \delta^{|Y|} (M_n - m_n)$. Hence $M_n - m_n \to 0$.
+\end{proof}
+
+\begin{theorem}[Limits and common priors]
+  \label{thm:iterated-expectations-prior}
+  \lean{GameTheoryLib.BeliefSpace.IsConsistent.tendsto_iteratedExpectation, GameTheoryLib.BeliefSpace.exists_isConsistent_of_tendsto, GameTheoryLib.BeliefSpace.exists_isConsistent_iff_tendsto, GameTheoryLib.BeliefSpace.exists_isConsistent_iff_tendsto_takeTurns}
+  \leanok
+  \uses{def:iterated-expectations, def:consistent-prior, thm:common-belief}
+  \begin{enumerate}
+    \item Let there be finitely many states, and at least one. Fix a sequence $s$. For every $y$, let the iterated expectations of $y$ converge in all states to a constant $c$, and let those of $E_i y$ converge to the same $c$ for every player $i$. Then there is a consistent distribution.
+  \end{enumerate}
+  Now let the assumptions of Theorem~\ref{thm:iterated-expectations-limit} hold for the players and the states, with at least one player and one state.
+  \begin{enumerate}
+    \setcounter{enumi}{1}
+    \item If $p$ is consistent and every player appears infinitely often in $s$, then the limit is $\sum_\omega p(\omega)\, y(\omega)$.
+    \item There is a consistent distribution if and only if, for every $y$, the limit is the same for all sequences in which every player appears infinitely often.
+    \item For two players who take turns, there is a consistent distribution if and only if, for every $y$, the limit does not depend on who begins~\cite[Proposition~9.5]{AumannHeifetz2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:iterated-expectations-limit, prop:iterated-expectations}
+  For part~(1), let $L(y)$ be the limit. It is linear in $y$, it is nonnegative for $y \ge 0$, and $L(1) = 1$. So $L(y) = \sum_\omega p(\omega)\, y(\omega)$ for a distribution $p$. Since $L(E_i y) = L(y)$ for all $i$ and $y$, the distribution $p$ is consistent.
+
+  For part~(2), the average for $p$ of the iterated expectations does not change, and it converges to the constant. For part~(3), fix a sequence $s$ in which every player appears infinitely often. Then the iterated expectations of $E_i y$ for $s$ are those of $y$ for the sequence $i, s_0, s_1, \dots$, so part~(1) applies. For part~(4), let player $1$ begin. The sequence for $E_2 y$ is the one for $y$ in which player $2$ begins, and $E_1 E_1 y = E_1 y$.
+\end{proof}
+
+\begin{proposition}[Is the shop open?]
+  \label{prop:open-shop}
+  \lean{GameTheoryLib.Examples.OpenShop.space, GameTheoryLib.Examples.OpenShop.expectation_eq, GameTheoryLib.Examples.OpenShop.iteratedExpectation_isOpen, GameTheoryLib.Examples.OpenShop.isConsistent_uniform, GameTheoryLib.Examples.OpenShop.exists_isConsistent_iff, GameTheoryLib.Examples.OpenShop.eq_univ_of_isSubspace, GameTheoryLib.Examples.OpenShop.tendsto_average, GameTheoryLib.Examples.OpenShop.iteratedExpectation_one, GameTheoryLib.Examples.OpenShop.not_tendsto}
+  \leanok
+  \uses{def:iterated-expectations, def:consistent-prior, thm:common-belief}
+  A shop is open in the states $0$ and $2$, and closed in the states $1$ and $3$. Ann learns if the state is in $\{0, 1\}$ or in $\{2, 3\}$. Bob learns if it is in $\{1, 2\}$ or in $\{3, 0\}$. Let $0 \le q \le 1$. Ann always gives the probability $q$ to the open state, and Bob gives $1 - q$ to it.
+  \begin{enumerate}
+    \item From the first step on, the iterated expectations of the number $1$ for an open and $0$ for a closed shop are $q$ if Ann begins, and $1 - q$ if Bob begins. The order of the other players does not matter.
+    \item There is a consistent distribution if and only if $q = 1/2$. Then the uniform distribution is consistent, and all iterated expectations of $y$ converge to the average of $y$ over the four states, if both players appear infinitely often.
+    \item If $q > 0$, then the set of all states is the only nonempty belief subspace.
+    \item Let $q = 1$, let $y = (1, 0, 0, 0)$, and let Ann begin and both take turns. Then the iterated expectations are $(1, 1, 0, 0)$ after $4 n + 1$ steps and $(0, 0, 1, 1)$ after $4 n + 3$ steps. So they do not converge. This shows that the players must consider the true state possible in Theorem~\ref{thm:iterated-expectations-limit}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:iterated-expectations-prior, prop:iterated-expectations}
+  Part~(1) is a calculation. For a consistent $p$, the average for $p$ of $E_i y$ does not depend on $i$, so $q = 1 - q$. For part~(3), follow the likely states: they lead through all four states.
 \end{proof}

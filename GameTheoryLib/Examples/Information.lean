@@ -16,6 +16,7 @@ public import GameTheoryLib.Examples.Information.Lemons
 public import GameTheoryLib.Examples.Information.LyingSensor
 public import GameTheoryLib.Examples.Information.NonconvexTeam
 public import GameTheoryLib.Examples.Information.OneMessage
+public import GameTheoryLib.Examples.Information.OpenShop
 public import GameTheoryLib.Examples.Information.PatientBuyers
 public import GameTheoryLib.Examples.Information.PickySearcher
 public import GameTheoryLib.Examples.Information.PricesWithSearch
@@ -51,7 +52,7 @@ garblings, persuasion of a judge, news that no experiment can use, biased
 advice, a matrix that only one player knows, quantity competition with a
 private cost, a code for two sources, repeated bets on a coin, an inspector
 who sees a noisy reading, two players who announce their beliefs, two bettors who disagree,
-two bakeries with random prices, and
+two bakeries with random prices, two customers who do not know if a shop is open, and
 auctions with two buyers, who may avoid risk, the best reserve price,
 a warranty that shows the quality of a car, sensors and stations in a network that agree
 although one is broken, three providers who can say no in secret, and two providers who cannot.

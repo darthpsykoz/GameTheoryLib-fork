@@ -532,3 +532,18 @@ example (P : Finpartition (Finset.univ : Finset (Fin 3))) :
   norm_num at h₁
 
 end ThreeTowns
+
+section RestlessPartners
+
+-- The game with fixed payoffs has no common ranking, since it has no stable partition.
+example (w : Finset (Fin 3) → ℝ) : ¬ IsCommonRanking w RestlessPartners.payoff := fun h =>
+  let ⟨P, hP⟩ := h.exists_isStablePartition
+  RestlessPartners.not_isStablePartition P hP
+
+-- The core is empty for each coalition structure.
+example (P : Finpartition (Finset.univ : Finset (Fin 3))) :
+    RestlessPartners.game.coreFor P = ∅ :=
+  Set.eq_empty_of_forall_notMem fun x hx => RestlessPartners.not_isIndividuallyStable P x
+    (CoalitionalGame.isIndividuallyStable_of_mem_coreFor hx)
+
+end RestlessPartners

@@ -21,6 +21,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Voting rules with fixed votes](#voting-rules-with-fixed-votes) | Ch. 31 `[Mou94]`, §2.2, p. 1104 | Two assumptions missing, corrected version proved |
 | [Veto power](#veto-power) | Ch. 31 `[Mou94]`, equation (9), p. 1119 | Misprint, corrected version used |
 | [Costs that grow](#costs-that-grow) | Ch. 34 `[You94]`, proof of Theorem 4, p. 1211 | One step of the proof is wrong, theorem stands, repair proved |
+| [Players who agree about coalitions](#players-who-agree-about-coalitions) | Ch. 37 `[Gre94]`, §6, p. 1319 | Condition too weak, counterexample and repair proved |
 | [Points for a shared secret](#points-for-a-shared-secret) | Ch. 38 `[Lin94]`, §3, p. 1367 | Condition missing, counterexample and repair proved |
 | [The start of the baton game](#the-start-of-the-baton-game) | Ch. 38 `[Lin94]`, Example 4.6, p. 1383 | Misprint, corrected version proved |
 | [A few sensitive players](#a-few-sensitive-players) | Ch. 46 `[KhS02]`, Corollary 10, p. 1789 | False for all players, counterexample and repair for finitely many actions proved |
@@ -174,6 +175,19 @@ this coalition, so the definition of monotone rules does not exclude that they p
 **Repair.** The numbers work for profits: a coalition earns the most profitable of the sets that it contains. Then the two cores are as in the
 text, and the theorem follows (`core_gameBefore`, `core_gameAfter` and `not_isCoalitionallyMonotone` in
 [Windfall.lean](../GameTheoryLib/Examples/Coalitional/Windfall.lean)).
+
+## Players who agree about coalitions
+
+The chapter describes a game of Farrell and Scotchmer in which each coalition $S$ has one outcome $u(S)$. Players rank the coalitions in the
+same way: for $i,j\in S\cap T$, $u^i(S)>u^i(T)$ if and only if $u^j(S)>u^j(T)$. It says that such games have a stable partition. This is false
+with this condition alone. Let three players prefer pairs in a circle: player $0$ likes $`\{0,2\}`$ best and then $`\{0,1\}`$, player $1$ likes
+$`\{1,0\}`$ best and then $`\{1,2\}`$, and player $2$ likes $`\{2,1\}`$ best and then $`\{2,0\}`$. All other coalitions give nothing. Two pairs have only
+one common player, so the condition holds (`lt_iff_lt`). But no partition is stable (`not_isStablePartition` in
+[RestlessPartners.lean](../GameTheoryLib/Examples/Coalitional/RestlessPartners.lean)).
+
+**Repair.** Assume that one function ranks all coalitions for all of their members (`IsCommonRanking.exists_isStablePartition` in
+[FixedPayoffs.lean](../GameTheoryLib/Coalitional/FixedPayoffs.lean)). This is true if all partners share their output equally, which the text
+before the condition also says. The paper of Farrell and Scotchmer was not compared. See [8AU](8AU.md).
 
 ## Points for a shared secret
 

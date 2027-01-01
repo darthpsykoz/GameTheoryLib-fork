@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AT | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AU | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4191,6 +4191,16 @@ If all coalitions can form, then each way to split the players can be unstable. 
 **Example.** Two of [three towns](GameTheoryLib/Examples/Coalitional/ThreeTowns.lean) can earn $1$ with trade. If all pairs can trade, then no coalition structure is stable. If the towns lie along a river and the town in the middle can stop the ships, then there is a stable structure, and the town in the middle gets everything.
 
 **Plan & Read.** [Implementation plan](plans/8AT.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Gre94]` §6.
+
+### 8AU Partners who share equally, and moves of single players
+
+- [x] **[One ranking for all](GameTheoryLib/Coalitional/FixedPayoffs.lean).** Let each coalition have fixed payoffs, and let all players use the same ranking of the coalitions. Then there is a partition such that no coalition is better for all of its members (`IsCommonRanking.exists_isStablePartition`). Without ties, it is unique (`IsStablePartition.eq`).
+- [x] **[Equal shares](GameTheoryLib/Coalitional/FixedPayoffs.lean).** If partners share their output equally, and able partners produce more, then there is a stable partition in which partners have similar abilities (`CoalitionalGame.exists_isStablePartition_equalShares`). This is a theorem of Farrell and Scotchmer.
+- [x] **[One player moves](GameTheoryLib/Coalitional/SingleMoves.lean).** If a player can only leave with the consent of the old partners, who may get a compensation, then a stable structure always exists (`CoalitionalGame.exists_isContractuallyStable`). This is a theorem of Drèze and Greenberg.
+
+**Example.** Three players form [pairs that never last](GameTheoryLib/Examples/Coalitional/RestlessPartners.lean). With fixed payoffs, no partition is stable, although two players always agree about the coalitions to which both belong. This contradicts a claim of the source as it is printed, see the [errata](plans/HGT-errata.md#players-who-agree-about-coalitions). With shared payoffs, a single player can always move, but not if the old partner must agree.
+
+**Plan & Read.** [Implementation plan](plans/8AU.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Gre94]` §§5 and 6.
 
 ---
 

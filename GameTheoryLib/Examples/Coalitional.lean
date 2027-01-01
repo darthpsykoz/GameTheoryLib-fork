@@ -21,6 +21,7 @@ public import GameTheoryLib.Examples.Coalitional.PairGame
 public import GameTheoryLib.Examples.Coalitional.Parliament
 public import GameTheoryLib.Examples.Coalitional.Queue
 public import GameTheoryLib.Examples.Coalitional.RandomOrders
+public import GameTheoryLib.Examples.Coalitional.RestlessPartners
 public import GameTheoryLib.Examples.Coalitional.RicherOffer
 public import GameTheoryLib.Examples.Coalitional.Runway
 public import GameTheoryLib.Examples.Coalitional.SecurityCouncil

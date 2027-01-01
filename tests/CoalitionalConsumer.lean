@@ -1060,3 +1060,22 @@ example {N : Type*} [Fintype N] [LinearOrder N] (G : CoalitionalGame N ℝ)
   exact ⟨x, hx.1⟩
 
 end Teams
+
+section Partners
+
+-- Players who share equally split into stable groups, also if ability does not matter.
+example {N : Type*} [Fintype N] [DecidableEq N] (G : CoalitionalGame N ℝ) :
+    ∃ P, IsStablePartition (fun S (_ : N) => G.worth S / S.card) P :=
+  IsCommonRanking.exists_isStablePartition (w := fun S => G.worth S / S.card)
+    fun _ _ _ _ _ => Iff.rfl
+
+-- In a superadditive game, all players together are stable under contracts.
+example {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (G : CoalitionalGame N ℝ)
+    (hG : G.IsSuperadditive) {x : N → ℝ} (hx : ∑ i, x i = G.worth Finset.univ) :
+    G.IsContractuallyStable (Finpartition.indiscrete Finset.univ_nonempty.ne_empty) x := by
+  refine CoalitionalGame.isContractuallyStable_of_sum_eq ?_ fun B hB => ?_
+  · simp [CoalitionalGame.superadditiveCover_eq_iff.2 hG]
+  · rw [Finpartition.indiscrete_parts, Finset.mem_singleton] at hB
+    rw [hB, hx]
+
+end Partners

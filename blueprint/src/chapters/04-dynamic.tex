@@ -27,6 +27,8 @@ This chapter develops Phase~3 of GameTheoryLib:
   \item \textbf{Infinite games of perfect information:}
         \leanmod{GameTheoryLib.Dynamic.InfiniteGame},
         \leanmod{GameTheoryLib.Dynamic.UndeterminedGame}.
+  \item \textbf{A common resource that runs out:}
+        \leanmod{GameTheoryLib.Dynamic.Differential.CommonResource}.
 \end{itemize}
 
 \section{Finite-horizon dynamics and causal observations}
@@ -1146,4 +1148,84 @@ This section follows~\cite[Sections~2--4]{Mycielski1992}.
   \leanok
   \uses{thm:infinite-game-countable, prop:infinite-game-play}
   There are countably many such sequences, because finitely many digits determine all others.
+\end{proof}
+
+\section{A common resource that runs out}
+
+\begin{definition}[Players who extract from the same stock]
+  \label{def:common-resource}
+  \lean{GameTheoryLib.CommonResource.utility, GameTheoryLib.CommonResource.payoff, GameTheoryLib.CommonResource.IsPlay, GameTheoryLib.CommonResource.IsEquilibrium, GameTheoryLib.CommonResource.share, GameTheoryLib.CommonResource.value}
+  \leanok
+  Finitely many players extract from a stock $x(t) \ge 0$, and nothing grows back. Player $i$ extracts at the rate $c_i(t) \ge 0$ and gets until the time $T$ the payoff $\int_0^T e^{-r_i t} u_i(c_i(t)) \, dt$. Here, $u_i(c) = c^{\alpha_i} / \alpha_i$ for $\alpha_i \ne 0$, and $u_i(c) = \ln c$ for $\alpha_i = 0$. If $\alpha_i \le 0$, then the rate has to be positive.
+
+  A strategy $s_i$ gives the rate $s_i(x)$ for the current stock $x$. Let all others follow their strategies. A behavior of player $i$ from the stock $x_0$ is a rate $c$ and a continuous stock $x(t) \ge 0$ with $x(0) = x_0$ and with the right derivative $-\sum_{j \ne i} s_j(x(t)) - c(t)$ for all $t > 0$. The rate can have jumps. The rate and the payoff have to be integrable until each time $T$.
+
+  The strategies are an equilibrium with the values $V_i$ if for all players $i$ and all $x_0 > 0$,
+  \begin{enumerate}
+    \item there is such a path on which player $i$ also follows $s_i$, and the payoff until $T$ tends to $V_i(x_0)$ for $T \to \infty$, and
+    \item for each behavior of player $i$ and each $\varepsilon > 0$, the payoff until $T$ is at most $V_i(x_0) + \varepsilon$ for all large $T$.
+  \end{enumerate}
+  This is the model of Clemhout and Wan~\cite[\S3]{ClemhoutWan1994}.
+\end{definition}
+
+\begin{theorem}[The best reply to fixed shares]
+  \label{thm:common-resource-reply}
+  \lean{GameTheoryLib.CommonResource.utility_le, GameTheoryLib.CommonResource.tendsto_payoff, GameTheoryLib.CommonResource.IsPlay.integral_exp_mul_le, GameTheoryLib.CommonResource.IsPlay.eventually_payoff_le}
+  \leanok
+  \uses{def:common-resource}
+  Let $\alpha < 1$, $r > 0$ and $x_0 > 0$. Let all others together extract the rate $K x$, and let $k > 0$ with $k = r + \alpha (K + k)$. If a player always extracts $k x$, then the payoff tends to
+  \[
+    V = \frac{(k x_0)^\alpha}{\alpha k} \quad (\alpha \ne 0), \qquad V = \frac{\ln (k x_0)}{r} - \frac{K + k}{r^2} \quad (\alpha = 0).
+  \]
+  For each behavior of this player and each $\varepsilon > 0$, the payoff until $T$ is at most $V + \varepsilon$ for all large $T$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $c$ be a behavior with the stock $x$. Since $(e^{K t} x)' = -e^{K t} c$ and $x \ge 0$, we get $\int_0^T e^{K t} c \, dt \le x_0$. Let $d(t) = k x_0 e^{-(K + k) t}$. Then $\int_0^T e^{K t} d \, dt = x_0 (1 - e^{-k T})$. The utility is concave, so $u(c) \le u(d) + d^{\alpha - 1} (c - d)$. The equation for $k$ gives $e^{-r t} d^{\alpha - 1} = (k x_0)^{\alpha - 1} e^{K t}$. So
+  \[
+    \int_0^T e^{-r t} u(c) \, dt \le \int_0^T e^{-r t} u(d) \, dt + (k x_0)^{\alpha - 1} x_0 e^{-k T}.
+  \]
+  The last term tends to zero. The payoff for $d$ has an explicit antiderivative.
+\end{proof}
+
+\begin{theorem}[An equilibrium with fixed shares]
+  \label{thm:common-resource-equilibrium}
+  \lean{GameTheoryLib.CommonResource.sum_share, GameTheoryLib.CommonResource.isEquilibrium_share}
+  \leanok
+  \uses{def:common-resource}
+  Let $\alpha_i < 1$ and $r_i > 0$ for all players, and let $\sum_j \alpha_j < 1$. Let $S = \sum_j r_j / (1 - \sum_j \alpha_j)$, and let $k_i = r_i + \alpha_i S$ be positive for all players. Then the strategies $s_i(x) = k_i x$ are an equilibrium. All players together extract $S x$~\cite[(3.7), (3.8) and (3.11)]{ClemhoutWan1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-resource-reply}
+  The sum of the shares is $\sum_j r_j + S \sum_j \alpha_j = S$. So each share solves the equation in Theorem~\ref{thm:common-resource-reply}.
+\end{proof}
+
+\begin{theorem}[The players are too fast]
+  \label{thm:common-resource-cooperation}
+  \lean{GameTheoryLib.CommonResource.value_share_lt}
+  \leanok
+  \uses{def:common-resource}
+  Let there be $n \ge 2$ identical players with $\alpha < 1$, $n \alpha < 1$ and $r > 0$, and let $x_0 > 0$. In the equilibrium above, each player extracts the share $r / (1 - n \alpha)$. If all players together extract the share $r / (1 - \alpha)$ and divide it equally, then each of them gets more~\cite[\S3, Case~A]{ClemhoutWan1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $\alpha = 0$, the difference is $(n - 1 - \ln n) / r > 0$. Otherwise, let $y = n (1 - \alpha) / (1 - n \alpha) > 1$. The claim is $y^\alpha / \alpha < (1 + \alpha (y - 1)) / \alpha$, and this is Bernoulli's inequality.
+\end{proof}
+
+\begin{proposition}[Two firms and one oil field]
+  \label{prop:two-oil-firms}
+  \lean{GameTheoryLib.Examples.TwoOilFirms.share_eq, GameTheoryLib.Examples.TwoOilFirms.isEquilibrium, GameTheoryLib.Examples.TwoOilFirms.share_alone}
+  \leanok
+  \uses{def:common-resource}
+  Let $r = (1, 2)$ and $\alpha = (\frac{1}{2}, 0)$. Then the shares $(4, 2)$ are an equilibrium. Alone, each firm would extract the share $2$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-resource-equilibrium}
+  Here $S = 3 / (1 - \frac{1}{2}) = 6$.
 \end{proof}

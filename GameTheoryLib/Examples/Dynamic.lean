@@ -13,6 +13,7 @@ public import GameTheoryLib.Examples.Dynamic.SplitTheUnit
 public import GameTheoryLib.Examples.Dynamic.SpotCheck
 public import GameTheoryLib.Examples.Dynamic.TestBan
 public import GameTheoryLib.Examples.Dynamic.TugOfWar
+public import GameTheoryLib.Examples.Dynamic.TwoOilFirms
 
 /-!
 # Dynamic game examples
@@ -20,5 +21,6 @@ public import GameTheoryLib.Examples.Dynamic.TugOfWar
 Finite-horizon control benchmarks and counterexamples covering observations,
 minimax move order, feedback Nash equilibria, invariance covers, LQ games,
 a task with a deadline, a tug of war in continuous time, two ways to split one unit,
-inspections for a test ban, one inspection in two weeks, and two players who write a number.
+inspections for a test ban, one inspection in two weeks, two players who write a number, and
+two firms with one oil field.
 -/

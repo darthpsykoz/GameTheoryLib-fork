@@ -14,6 +14,7 @@ public import GameTheoryLib.Examples.Information.KnownGain
 public import GameTheoryLib.Examples.Information.Lemons
 public import GameTheoryLib.Examples.Information.LyingSensor
 public import GameTheoryLib.Examples.Information.NonconvexTeam
+public import GameTheoryLib.Examples.Information.OneMessage
 public import GameTheoryLib.Examples.Information.PatientBuyers
 public import GameTheoryLib.Examples.Information.PickySearcher
 public import GameTheoryLib.Examples.Information.PricesWithSearch

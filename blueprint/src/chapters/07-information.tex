@@ -55,6 +55,8 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Knowledge.InformationErrors} treats information sets that are not a partition.
   \item \textbf{No speculation (Phase~5BB).}
         \leanmod{GameTheoryLib.Information.Knowledge.CommonActions} treats actions that are common knowledge, and safe actions.
+  \item \textbf{Approximate common knowledge (Phase~5BC).}
+        \leanmod{GameTheoryLib.Information.Knowledge.CommonPBelief} replaces knowledge by a large probability.
   \item \textbf{Search (Phases~5AP--5AS and~5AZ).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         the prices in a market where buyers search, and shops with sales at random times.
@@ -3142,4 +3144,108 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
   \leanok
   \uses{thm:no-speculation}
   For the first part, check all cases. For the second part, the safe action is not to bet. The money of both sons together is always the same, minus one dollar for each bet. So if both sons get on average at least their own money, then there is no bet.
+\end{proof}
+
+\section{Approximate common knowledge}
+
+\begin{definition}[Common $q$-belief]
+  \label{def:common-p-belief}
+  \lean{GameTheoryLib.pBelief, GameTheoryLib.IsCommonPBelief}
+  \leanok
+  Player $i$ has the prior $p_i$ and the partition $F_i$. The player \emph{$q$-believes} an event $A$ in the state $\omega$ if $q \cdot p_i(F_i(\omega)) \le p_i(F_i(\omega) \cap A)$. The event $A$ is a \emph{common $q$-belief} in the state $\omega$ if there is an event $E$ with $\omega \in E$ such that in each state of $E$, all players $q$-believe $E$ and $A$~\cite[\S14]{Geanakoplos1994}.
+\end{definition}
+
+\begin{lemma}[Common knowledge is a special case]
+  \label{lem:common-p-belief}
+  \lean{GameTheoryLib.IsCommonKnowledge.isCommonPBelief}
+  \leanok
+  \uses{def:common-p-belief, def:common-knowledge}
+  If $A$ is common knowledge in $\omega$ and $q \le 1$, then $A$ is a common $q$-belief in $\omega$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-knowledge}
+  Let $E$ be the class of $\omega$ in the finest partition that is coarser than each $F_i$. Each $F_i(x)$ with $x \in E$ is a subset of $E$, and $E$ is a subset of $A$.
+\end{proof}
+
+\begin{theorem}[The players can only disagree a little]
+  \label{thm:approximate-agreement}
+  \lean{GameTheoryLib.IsCommonPBelief.abs_sub_le}
+  \leanok
+  \uses{def:common-p-belief, thm:agreement}
+  All players have the same prior $p$, and $p(\omega) > 0$. Let $0 \le f \le 1$ and $q > 0$. Let it be a common $q$-belief in $\omega$ that the conditional expectation of $f$ is $a_i$ for each player $i$. Then $|a_i - a_j| \le 1 - q$ for all $i$ and $j$. The source has the bound $2 \sqrt{(1 - q) / q}$~\cite[\S14]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:agreement}
+  Let $S_i$ be the union of all $F_i(x)$ with $x \in E$. Player $i$ expects $a_i$ on $S_i$. The event $E$ has at least the share $q$ of the probability of $S_i$. Let $m$ be the mean of $f$ on $E$. Then $q m \le a_i \le q m + 1 - q$, and these bounds are the same for all players.
+\end{proof}
+
+\begin{theorem}[Almost the same information]
+  \label{thm:almost-same-information}
+  \lean{GameTheoryLib.IsInformationEquilibrium.exists_same_information_of_isCommonPBelief}
+  \leanok
+  \uses{def:common-p-belief, def:information-equilibrium}
+  Let all states have a positive probability for all players, and let $q > 0$. Let $s$ be an equilibrium for the partitions $F_i$. If one player changes the own action, then the payoff of this player changes by at most $M$. Let it be a common $q$-belief in $\omega$ that the players take the actions $a$. Then there are partitions $G_i$ such that all $G_i(\omega)$ are equal, and $s_i$ is constant on the classes of $G_i$. For each player $i$, there is an event $S$ with $\omega \in S$ and $p_i(S) \ge q$ such that the following holds for all $x \in S$: with the information $G_i(x)$, no single action gives player $i$ an expected gain of more than $\frac{1 - q}{q} M$~\cite[\S14]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:agreement}
+  Let $E$ be one class of $G_i$, and keep the classes of $F_i$ outside $E$. Player $i$ takes the action $a_i$ in $E$. Let $S_i$ be the union of all $F_i(x)$ with $x \in E$. On $S_i$, the player cannot gain. On $S_i \setminus E$, the player loses at most $M$, and this event has at most the share $1 - q$ of the probability of $S_i$. Let $S$ be the union of $E$ and the complement of $S_i$.
+\end{proof}
+
+\begin{theorem}[Equilibria survive]
+  \label{thm:equilibria-survive}
+  \lean{GameTheoryLib.exists_approx_equilibrium_of_pBelief, GameTheoryLib.IsCommonPBelief.exists_approx_equilibrium}
+  \leanok
+  \uses{def:common-p-belief}
+  There are finitely many players and states. The action sets are compact and convex. The payoffs are continuous, and concave in the own action. No player can gain more than $M$ with another action. Let $q \le 1$, and let $a$ be a profile of actions.
+  \begin{enumerate}
+    \item Let $C$ be an event such that $a$ is an equilibrium of the game in each state of $C$, and each player $q$-believes $C$ in each state of $C$. Then there are strategies $s$ that only depend on the private information, with $s = a$ on $C$, such that no player expects to gain more than $(1 - q) M$ from another action in any state.
+    \item Let it only be a common $q$-belief in $\omega$ that $a$ is an equilibrium of the game. Then there are such strategies with $s(\omega) = a$ and the bound $2 (1 - q) M$~\cite[\S14]{Geanakoplos1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-existence}
+  A player whose information does not exclude $C$ takes the action $a_i$. The actions in the other cases are free, and this game has an equilibrium by Theorem~\ref{thm:nash-existence}. There, nobody can gain if the action is free. If the action is $a_i$, then the others take the actions $a$ in $C$. So the player can only gain outside $C$, and this has a probability of at most $1 - q$.
+
+  For the second part, use the event $E$ of the definition. Two events with a probability of at least $q$ occur together with a probability of at least $2 q - 1$.
+\end{proof}
+
+\begin{proposition}[One message]
+  \label{prop:one-message}
+  \lean{GameTheoryLib.Examples.OneMessage.not_isCommonKnowledge, GameTheoryLib.Examples.OneMessage.isCommonPBelief_iff, GameTheoryLib.Examples.OneMessage.isInformationEquilibrium_iff}
+  \leanok
+  \uses{def:common-p-belief, def:common-knowledge, def:information-equilibrium}
+  Half of the days are sunny, and only the first of two friends knows this. On a sunny day, a message goes to the second friend, and it is lost with probability $1/10$. Two friends who go to the beach on a sunny day get $1$ each. A friend who goes alone or in the rain loses $L$.
+  \begin{enumerate}
+    \item If the message arrives, then it is not common knowledge that the day is sunny.
+    \item If the message arrives, then it is a common $q$-belief that it arrived if and only if $q \le 9/10$.
+    \item The first friend goes if the day is sunny, and the second one goes if the message arrives. This is an equilibrium if and only if $1/10 \le L \le 9$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-knowledge}
+  The second friend cannot distinguish a lost message from rain, and the first friend does not know if the message arrived. The other parts are short sums.
+\end{proof}
+
+\begin{proposition}[Common knowledge in one state is not enough]
+  \label{prop:evident-needed}
+  \lean{GameTheoryLib.Examples.OneMessage.commonKnowledge_not_enough}
+  \leanok
+  \uses{def:common-knowledge}
+  One player chooses a number between $0$ and $1$, and only recognizes the first of three states. All states have the same probability. In the first two states, the number $0$ is best. This event is common knowledge in the first state. But if the player takes $0$ in both states, then in the second state the player expects to gain from the number $1$. So in the first part of Theorem~\ref{thm:equilibria-survive}, it is not enough that $C$ is a common $q$-belief in one state.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-knowledge}
+  In the second state, the player thinks that the third state has the same probability, and there the number $1$ gives $3$.
 \end{proof}

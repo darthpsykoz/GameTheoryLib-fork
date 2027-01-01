@@ -744,3 +744,17 @@ example {N Ω : Type*} [Finite Ω] {F : N → Setoid Ω} {p : StdSimplex ℝ Ω}
   (isSureThing_expectation_pos p x).eq_of_isCommonKnowledge h i j
 
 end CommonActions
+
+section CommonPBelief
+
+open Convexity
+
+-- If it is a common 99 %-belief what two players with the same prior expect, then their
+-- expectations differ by at most one percent.
+example {N Ω : Type*} {p : StdSimplex ℝ Ω} {F : N → Setoid Ω} {f : Ω → ℝ} {a : N → ℝ} {ω : Ω}
+    (hω : 0 < p.weights ω) (hf₀ : ∀ x, 0 ≤ f x) (hf₁ : ∀ x, f x ≤ 1)
+    (h : IsCommonPBelief (99 / 100) (fun _ => p) F {x | ∀ i, posteriorMean p (F i) f x = a i} ω)
+    (i j : N) : |a i - a j| ≤ 1 / 100 :=
+  (h.abs_sub_le hω (by norm_num) hf₀ hf₁ i j).trans (by norm_num)
+
+end CommonPBelief

@@ -365,7 +365,7 @@ GameTheoryLib/
 │   │   ├── Mediation.lean                  communication before the game & the revelation principle (Phase 5AX)
 │   │   └── Implementation.lean             rules that lead to a goal with private information
 │   ├── Knowledge.lean                  (umbrella)
-│   ├── Knowledge/                        what players know about each other (Phases 5O–5Q, 5AY, 5BA, 5BB)
+│   ├── Knowledge/                        what players know about each other (Phases 5O–5Q, 5AY, 5BA–5BC)
 │   │   ├── CommonKnowledge.lean            knowledge from partitions & common knowledge
 │   │   ├── Agreement.lean                  the agreement theorem & announcements
 │   │   ├── BeliefSpace.lean                belief spaces, common belief & belief subspaces
@@ -373,7 +373,8 @@ GameTheoryLib/
 │   │   ├── Betting.lean                    bets that look good to all players
 │   │   ├── EquilibriumConditions.lean      what players must know to reach an equilibrium (Phase 5AY)
 │   │   ├── InformationErrors.lean          information sets that are not a partition (Phase 5BA)
-│   │   └── CommonActions.lean              common knowledge of actions & no speculation (Phase 5BB)
+│   │   ├── CommonActions.lean              common knowledge of actions & no speculation (Phase 5BB)
+│   │   └── CommonPBelief.lean              approximate common knowledge (Phase 5BC)
 │   ├── Statistics.lean                 (umbrella)
 │   ├── Statistics/                       games from information theory & statistics (Phase 5N)
 │   │   ├── Redundancy.lean                 codes against nature, minimax redundancy & capacity
@@ -935,6 +936,7 @@ Active module flow:
   NormalForm/MixedStrategy + Information/Knowledge/Consistency ──► Information/Knowledge/EquilibriumConditions
   MathlibExtras/StdSimplex ──► Information/Knowledge/InformationErrors
   Information/Knowledge/{CommonKnowledge, InformationErrors} ──► Information/Knowledge/CommonActions
+  Information/Knowledge/{Agreement, CommonActions} + NormalForm/Existence ──► Information/Knowledge/CommonPBelief
   Information/Bayesian/Existence + Information/Knowledge/Consistency ──► Information/Bayesian/Subjective
   MathlibExtras/FirstOrder + Information/Teams/Defs ──► Information/Teams/Radner
   MathlibExtras/StdSimplex ──► Information/Experiments/Defs ──► Information/Experiments/{Blackwell, Posterior}

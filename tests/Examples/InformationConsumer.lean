@@ -209,6 +209,18 @@ example (b : ℕ → Fin 4 → Fin 4 → (reportProtocol (Fin 4) false 1).Messag
 
 end LyingSensor
 
+section OneMessage
+
+open GameTheoryLib.Examples.OneMessage
+
+-- If it is ten times as bad to go alone as it is good to meet, then the friends do not meet.
+example : ¬ IsInformationEquilibrium (fun i ω => {ω' | info i ω ω'}) (fun _ => prior) (payoff 10)
+    fun ω i => if i then decide (ω ≠ 0) else decide (ω = 2) := by
+  rw [OneMessage.isInformationEquilibrium_iff]
+  norm_num
+
+end OneMessage
+
 section PatientBuyers
 
 open GameTheoryLib.Examples.PatientBuyers UniformAuction MeasureTheory

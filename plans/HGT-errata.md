@@ -30,6 +30,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [A few sensitive players](#a-few-sensitive-players) | Ch. 46 `[KhS02]`, Corollary 10, p. 1789 | False for all players, counterexample and repair for finitely many actions proved |
 | [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
 | [The mean loss of a buyer](#the-mean-loss-of-a-buyer) | Ch. 50 `[ACD02]`, §2, p. 1906 | Wrong formula, conclusion stands |
+| [The answer to an interval](#the-answer-to-an-interval) | Ch. 59 `[Ban02]`, §5, p. 2226 | Misprint, corrected version proved |
 | [Damages for a lost investment](#damages-for-a-lost-investment) | Ch. 60 `[BeKo02]`, §2.3, p. 2239 | Conclusion has the wrong direction, corrected version proved |
 | [Objections that depend on the own type](#objections-that-depend-on-the-own-type) | Ch. 61 `[Palf02]`, proof of Theorem 21, p. 2308 | Step not clear, repaired version proved |
 | [Best outcomes for two players](#best-outcomes-for-two-players) | Ch. 61 `[Palf02]`, Theorem 22, p. 2309 | Gap in the proof, version with a stronger assumption proved |
@@ -268,6 +269,15 @@ In the formula for $p^\alpha(s,b)$, the seller's side is written as $c(b,\alpha)
 For a uniform quality $v$ and the value $\beta v$ for the buyer, the chapter has $E[\beta v-s\mid v\le s]=(\beta/2-1)s^2$. The
 conditional mean is $(\beta/2-1)s$. With the factor $s^2$, it is the mean over all qualities, where the qualities above $s$ count as zero. The
 condition $\beta<2$ is the same, so the conclusion stands. See [5AB](5AB.md).
+
+## The answer to an interval
+
+Under the open rule, the floor learns that the state is between $t_{j-1}$ and $t_j$. The chapter says that the best answer is $-(t_j-t_{j-1})/2$. The sign
+must be changed: the best answer is $-(t_j+t_{j-1})/2$, which is minus the mean of the state. The chapter also says that the
+equilibria are parametrized by $t_1$. But for a given number $N$ of intervals, the condition $t_N=1$ fixes $t_1$, so only $N$ is free. Proposition 13 is not affected.
+
+**Repair.** Use the sum (`isOpenRuleEquilibrium_partition` in
+[OpenRule.lean](../GameTheoryLib/Information/Communication/OpenRule.lean)). See [5BF](5BF.md).
 
 ## Damages for a lost investment
 

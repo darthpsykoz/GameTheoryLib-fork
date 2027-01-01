@@ -780,3 +780,15 @@ example : ∃! x : Bool → unitInterval,
   existsUnique_isNashEquilibrium_threshold (a := 0) (b := 1) (by norm_num) (by norm_num) (by simp)
 
 end JuryThreshold
+
+section Parliament
+
+open Parliament
+
+-- If the committee has the ideal outcome 1 / 2, then the parliament loses at least 1 / 12 under the
+-- open rule. This is also the loss without any message.
+example {M : Type*} {m : ℝ → M} {r : M → ℝ} (h : IsOpenRuleEquilibrium (1 / 2) m r) :
+    1 / 12 ≤ floorLoss fun t => r (m t) :=
+  (by norm_num : (1 / 12 : ℝ) ≤ (1 / 2 - (1 / 2) ^ 2) / 3).trans h.le_floorLoss
+
+end Parliament

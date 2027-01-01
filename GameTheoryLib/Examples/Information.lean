@@ -9,6 +9,7 @@ public import GameTheoryLib.Examples.Information.DoubleAuction
 public import GameTheoryLib.Examples.Information.DoubleOrNothing
 public import GameTheoryLib.Examples.Information.ElectronicMail
 public import GameTheoryLib.Examples.Information.ExtraMessage
+public import GameTheoryLib.Examples.Information.FishingRules
 public import GameTheoryLib.Examples.Information.IncompatibleBeliefs
 public import GameTheoryLib.Examples.Information.KnownGain
 public import GameTheoryLib.Examples.Information.Lemons

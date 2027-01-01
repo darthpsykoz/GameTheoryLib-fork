@@ -2561,6 +2561,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RoadsAndParks.winner_parkByPark
 #print axioms GameTheoryLib.Examples.RoadsAndParks.package_defeats
 
+-- The Shapley value with many small players (8BC)
+#print axioms GameTheoryLib.CoalitionalGame.exists_forall_abs_shapleyValue_sub_le
+#print axioms GameTheoryLib.CoalitionalGame.exists_forall_abs_sum_shapleyValue_sub_le
+#print axioms GameTheoryLib.CoalitionalGame.exists_forall_abs_shapleyValue_sub_mul_le
+#print axioms GameTheoryLib.CoalitionalGame.diagonalValue_sum
+#print axioms GameTheoryLib.CoalitionalGame.diagonalValue_one
+#print axioms GameTheoryLib.Examples.ManyTransmitters.shapleyValue_rate
+#print axioms GameTheoryLib.Examples.ManyTransmitters.shapleyValue_output
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

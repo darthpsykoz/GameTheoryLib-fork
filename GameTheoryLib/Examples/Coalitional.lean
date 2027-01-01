@@ -13,6 +13,7 @@ public import GameTheoryLib.Examples.Coalitional.LastWord
 public import GameTheoryLib.Examples.Coalitional.LimitedGain
 public import GameTheoryLib.Examples.Coalitional.Majority
 public import GameTheoryLib.Examples.Coalitional.ManyTraders
+public import GameTheoryLib.Examples.Coalitional.ManyTransmitters
 public import GameTheoryLib.Examples.Coalitional.Middleman
 public import GameTheoryLib.Examples.Coalitional.MyAunt
 public import GameTheoryLib.Examples.Coalitional.NashAxioms

@@ -64,6 +64,7 @@ public import GameTheoryLib.Coalitional.ShapleyConsistency
 public import GameTheoryLib.Coalitional.ShapleyMarginal
 public import GameTheoryLib.Coalitional.ShapleyValue
 public import GameTheoryLib.Coalitional.SingleMoves
+public import GameTheoryLib.Coalitional.SmallPlayers
 public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.SpatialVoting
 public import GameTheoryLib.Coalitional.StableSet
@@ -89,6 +90,7 @@ core, the nucleolus, bankruptcy problems, coalition structures, the bargaining s
 market games, assignment games, flow games, spanning tree games, voting games, votes over several
 options, weighted majority games, dual games, cost sharing, sequencing games, the Weber set,
 weighted Shapley values, probabilistic values, the Owen value, and the Myerson value.
+The Shapley value with many small players.
 The influence of players and groups on a vote. Teams along a line or in a hierarchy.
 Groups with fixed payoffs, and moves of single players between coalitions.
 Public goods with personal prices.

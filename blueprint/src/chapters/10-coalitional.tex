@@ -39,7 +39,7 @@ They include the assignment games of \leanmod{GameTheoryLib.Coalitional.Assignme
 the theorem on maximal flows in \leanmod{GameTheoryLib.MathlibExtras.MaxFlow}. Dual games are in
 \leanmod{GameTheoryLib.Coalitional.Dual}. They help to share costs in \leanmod{GameTheoryLib.Coalitional.CostSharing} and the savings in
 a queue in \leanmod{GameTheoryLib.Coalitional.Sequencing}. Random orders of the players are in
-\leanmod{GameTheoryLib.Coalitional.WeberSet}, random coalitions in \leanmod{GameTheoryLib.Coalitional.MultilinearExtension}, and weights in
+\leanmod{GameTheoryLib.Coalitional.WeberSet}, random coalitions in \leanmod{GameTheoryLib.Coalitional.MultilinearExtension}, many small players in \leanmod{GameTheoryLib.Coalitional.SmallPlayers}, and weights in
 \leanmod{GameTheoryLib.Coalitional.WeightedShapley}. The probabilistic values of \leanmod{GameTheoryLib.Coalitional.ProbabilisticValue}
 include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.OwenValue} contains the Owen value. For
 players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Votes over
@@ -4942,4 +4942,77 @@ In this section, every player can give up a part of the gain: all payoff vectors
   \leanok
   \uses{thm:shared-projects, thm:kramer-issues}
   For the second part, the squared distances are $45$ and $20$ for $(3, 4)$, and $50$ and $25$ for $(5, 5)$, for the first two voters.
+\end{proof}
+
+\section{The Shapley value with many small players}
+
+\begin{definition}[Resource games and the diagonal formula]
+  \label{def:resource-game}
+  \lean{GameTheoryLib.CoalitionalGame.resourceGame, GameTheoryLib.CoalitionalGame.diagonalValue}
+  \leanok
+  \uses{def:coalitional-game}
+  Let $f : \mathbb{R}^m \to \mathbb{R}$ with $f(0) = 0$. Player $i$ has the resources $w_i \in \mathbb{R}^m$. In the \emph{resource game}, a coalition $S$ has the worth $f(\sum_{i \in S} w_i)$. The \emph{diagonal formula} for the resources $a$ is $\int_0^1 f'_{(t, \dots, t)}(a) \, dt$, where $f'_x(a)$ is the derivative of $f$ at $x$ in the direction $a$~\cite[\S2]{Neyman2002}.
+\end{definition}
+
+\begin{theorem}[Small players]
+  \label{thm:small-players}
+  \lean{GameTheoryLib.CoalitionalGame.exists_forall_abs_shapleyValue_sub_le, GameTheoryLib.CoalitionalGame.exists_forall_abs_sum_shapleyValue_sub_le}
+  \leanok
+  \uses{def:resource-game, def:shapley-value}
+  Let $f(0) = 0$, and let $f$ be continuously differentiable on $[0, 1]^m$. For each $\varepsilon > 0$ there is $\delta > 0$ with the following property. Let there be finitely many players with $w_i \ge 0$, $\sum_i w_i = (1, \dots, 1)$ and $w_{ik} \le \delta$ for all players $i$ and resources $k$. Then the distance between the Shapley value of each player $i$ and the diagonal formula for $w_i$ is at most $\varepsilon \max_k w_{ik}$. For such a $\delta$, which may be a different one, the distance between the sum of the Shapley values in each coalition $S$ and the diagonal formula for $\sum_{i \in S} w_i$ is at most $\varepsilon$~\cite[Proposition~1]{Neyman2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:owen-formula, lem:multilinear-extension}
+  By Owen's formula, the Shapley value of $i$ is the integral over $t$ of the expected marginal contribution of $i$ to a random coalition, which each other player joins with probability $t$. Fix $t$. For each resource $k$, the amount of the random coalition has a mean squared distance from $t$ of at most $t (1 - t) \sum_j w_{jk}^2 + t^2 w_{ik}^2 \le 2 \delta$. So the coalition is close to the diagonal, except with a small probability.
+
+  By the mean value inequality, the marginal contribution of $i$ differs from $f'_{(t, \dots, t)}(w_i)$ by at most $\max_k w_{ik}$ times the largest distance of the derivatives. This distance is small close to the diagonal, because $f'$ is uniformly continuous, and it is bounded everywhere.
+
+  For the second part, add up over the members of $S$. The sum of all $\max_k w_{ik}$ is at most $m$.
+\end{proof}
+
+\begin{theorem}[Properties of the diagonal formula]
+  \label{thm:diagonal-formula}
+  \lean{GameTheoryLib.CoalitionalGame.diagonalValue_sum, GameTheoryLib.CoalitionalGame.diagonalValue_one}
+  \leanok
+  \uses{def:resource-game}
+  Let $f'$ be continuous on $[0, 1]^m$. The diagonal formula for a sum of resources is the sum of the diagonal formulas. If $f(0) = 0$ and $f'$ is the derivative of $f$ on $[0, 1]^m$, then the diagonal formula for $(1, \dots, 1)$ is $f(1, \dots, 1)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The derivative is linear in the direction. The second part is the fundamental theorem of calculus for $t \mapsto f(t, \dots, t)$.
+\end{proof}
+
+\begin{corollary}[One resource]
+  \label{cor:one-resource}
+  \lean{GameTheoryLib.CoalitionalGame.exists_forall_abs_shapleyValue_sub_mul_le}
+  \leanok
+  \uses{def:resource-game, def:shapley-value}
+  Let $f(0) = 0$, and let $f$ be continuously differentiable on $[0, 1]$. For each $\varepsilon > 0$ there is $\delta > 0$ such that, for finitely many players with $0 \le w_i \le \delta$ and $\sum_i w_i = 1$, the distance between the Shapley value of each player $i$ and $w_i f(1)$ is at most $\varepsilon w_i$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{thm:small-players, thm:diagonal-formula}
+  Here $w_i$ is a multiple of the whole resource.
+\end{proof}
+
+\begin{proposition}[Many transmitters and many owners]
+  \label{prop:many-transmitters}
+  \lean{GameTheoryLib.Examples.ManyTransmitters.shapleyValue_rate, GameTheoryLib.Examples.ManyTransmitters.diagonalValue_output, GameTheoryLib.Examples.ManyTransmitters.shapleyValue_output}
+  \leanok
+  \uses{def:resource-game, def:shapley-value}
+  Let all players be small, as in Theorem~\ref{thm:small-players}.
+  \begin{enumerate}
+    \item Let $P \ge 0$. If transmitters with the share $x$ of the power $P$ reach the rate $\log(1 + P x)$, then the Shapley value of transmitter $i$ is close to $w_i \log(1 + P)$.
+    \item If the output of $x$ units of labor and $y$ units of land is $x^2 y$, then the Shapley value of owner $i$ is close to $\frac23 w_{i1} + \frac13 w_{i2}$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:small-players, cor:one-resource}
+  For the second part, the derivative at $(t, t)$ in the direction $a$ is $(2 a_1 + a_2) t^2$.
 \end{proof}

@@ -707,6 +707,7 @@ GameTheoryLib/
 │   ├── PatientProposers.lean             random proposers who are patient, and the core (Phase 8BN)
 │   ├── IncomeTax.lean                    an income tax from the fear of ruin (Phase 8BO)
 │   ├── SatiatedMarket.lean               dividends in markets in which traders can have enough (Phase 8BP)
+│   ├── MixedMarket.lean                  small and large traders, and Shitovitz's theorem (Phase 8BQ)
 │   ├── TaxGame.lean                      a public good that is paid by one tax (Phase 8BK)
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
@@ -1251,6 +1252,8 @@ Active module flow:
   Coalitional/{RandomProposer, VotingGame} ──► Coalitional/PatientProposers ──► Examples/Coalitional/SilentMember
   Coalitional/IncomeTax + MathlibExtras/FiniteMixture ──► Examples/Coalitional/ThreeHouseholds
   MathlibExtras/KakutaniFan ──► Coalitional/SatiatedMarket ──► Examples/Coalitional/EnoughBread
+  MathlibExtras/{DivisibleMeasure, OrthantSeparation} + Coalitional/ContinuumEconomy ──► Coalitional/MixedMarket
+  Coalitional/MixedMarket ──► Examples/Coalitional/OneCompany
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/{BalancedCover, LeastCore} ──► Coalitional/WeakEpsilonCore
   MathlibExtras/OrthantSeparation + Coalitional/WeakEpsilonCore ──► Coalitional/Technology ──► Coalitional/LargeMarket

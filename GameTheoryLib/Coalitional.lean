@@ -52,6 +52,7 @@ public import GameTheoryLib.Coalitional.Market
 public import GameTheoryLib.Coalitional.MarketCopies
 public import GameTheoryLib.Coalitional.MarketPrices
 public import GameTheoryLib.Coalitional.Ministries
+public import GameTheoryLib.Coalitional.MixedMarket
 public import GameTheoryLib.Coalitional.MultilinearExtension
 public import GameTheoryLib.Coalitional.MyersonValue
 public import GameTheoryLib.Coalitional.NTU
@@ -111,6 +112,7 @@ Public goods with personal prices. Exact games, and coalitions that see each oth
 Committees and ministries that each decide one issue.
 Bargaining in a parliament with a random proposer. An income tax and the fear of ruin.
 Markets in which traders can have enough, with dividends.
+Markets with many small traders and a few large traders.
 
 Games without transferable utility, their core and their egalitarian value, and exchange economies.
 Bargaining games, in which only all players together can reach an agreement, with the solutions of

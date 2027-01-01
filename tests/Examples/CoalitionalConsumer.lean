@@ -791,3 +791,14 @@ example (c : ℝ) (h : ∃ q x, market.IsDividendEquilibrium q (fun _ => c) x) :
   exact not_isDividendEquilibrium_zero q x hx
 
 end EnoughBread
+
+section OneCompany
+
+open GameTheoryLib.Examples.OneCompany MeasureTheory
+
+-- Not every stable allocation is a competitive equilibrium, for any probability space.
+example {T : Type*} [MeasurableSpace T] (μ : Measure T) [IsProbabilityMeasure μ] :
+    ∃ f y, (market T).IsStable μ f y ∧ ∀ p, ¬ (market T).IsCompetitive μ p f y :=
+  ⟨_, _, isStable, not_isCompetitive⟩
+
+end OneCompany

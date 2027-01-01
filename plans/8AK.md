@@ -13,4 +13,4 @@ Follow `[And92]`, Definition 6.1 and Theorem 6.2 (Aumann). The source only sketc
    We also assume that the preferences are transitive, which the source does not ask for in this theorem. So our theorem is weaker than Theorem 6.2 of the source in these points. The measure of all traders can be any finite number, not only one.
 6. The example in [ManyTraders.lean](../GameTheoryLib/Examples/Coalitional/ManyTraders.lean) is our own.
 
-Not covered: existence of a competitive equilibrium in a continuum economy, Lyapunov's theorem, and economies with infinitely many goods.
+Not covered: large traders (see [8BQ](8BQ.md)), existence of a competitive equilibrium in a continuum economy, Lyapunov's theorem, and economies with infinitely many goods.

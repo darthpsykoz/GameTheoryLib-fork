@@ -116,6 +116,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.ComparisonUtility}.
   \item \textbf{Bargains around a bad law:}
         \leanmod{GameTheoryLib.NormalForm.BuyingRights}.
+  \item \textbf{Laws, vetoes and agencies:}
+        \leanmod{GameTheoryLib.NormalForm.LawMaking}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6864,4 +6866,106 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{thm:bargaining-set, thm:bargaining-set-three}
   In part~(1), the worths are a finite calculation. For a point in the core, the payoffs of all pairs would give a sum of at least $\frac{21}2 > 9$. The bargaining set for all firms is given by Theorem~\ref{thm:bargaining-set-three}. At $(1, \frac72, \frac72)$, the firms $1$ and $2$ have the same payoff, and the game treats them equally. So one of them can answer each objection of the other one with the same coalition, after an exchange of both firms. In part~(2), the laundry gets at least $9$ and the others at least $0$, and the sum is $9$. So there is only one imputation, and it is in the core.
+\end{proof}
+
+\section{Laws, vetoes and agencies}
+
+A policy is a real number. A person with the ideal point $p$ prefers $x$ to $y$ if $|x - p| < |y - p|$. There are finitely many members of a House and of a Senate. Let $P$ be the ideal point of a President, and let $H$ and $S$ be the ideal points of the median members of the House and of the Senate.
+
+\begin{lemma}[The median decides]
+  \label{lem:median-decides}
+  \lean{GameTheoryLib.majority_of_median}
+  \leanok
+  Let more than half of finitely many members have an ideal point $\le m$, and let more than half have an ideal point $\ge m$. If a person with the ideal point $m$ prefers $x$ to $y$, then more than half of the members prefer $x$ to $y$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  If $y \le x$, then all members with an ideal point $\ge m$ prefer $x$. The other case is similar.
+\end{proof}
+
+\begin{definition}[Legislation and delegation]
+  \label{def:legislation}
+  \lean{GameTheoryLib.TwoThirds, GameTheoryLib.Lawmakers, GameTheoryLib.LawPlan, GameTheoryLib.LawPlan.law, GameTheoryLib.Lawmakers.IsLegislation, GameTheoryLib.Lawmakers.IsDelegation, GameTheoryLib.Lawmakers.IsPivot}
+  \leanok
+  In the \emph{legislation game} with the status quo $q$, the House proposes $x$. The Senate approves or rejects it. The President signs or vetoes it. After a veto, both houses vote. The policy is $x$ if it is approved and signed, or approved and the veto is overruled. Otherwise, it is $q$. In an \emph{equilibrium}, $H$, $S$ and $P$ stand for the House, the Senate and the President, and each decision is a best one, also after proposals that nobody makes. If two thirds of each house prefer $x$ to $q$, then a veto against $x$ is overruled. If it is overruled, then in each house there are two thirds who do not prefer $q$ to $x$.
+
+  In the \emph{delegation game}, an agency with the ideal point $P$ first chooses a policy $y$. Then the legislation game with the status quo $y$ follows. In an equilibrium, there is an equilibrium of the legislation game after each $y$, and no other choice is better for the agency~\cite[\S4]{BenoitKornhauser2002}.
+
+  A number $h$ is the \emph{pivot} if $P \le h < H \le S$, at least two thirds of the House and of the Senate have an ideal point $\ge h$, and more than a third of the House has an ideal point $\le h$.
+\end{definition}
+
+\begin{theorem}[The result of legislation]
+  \label{thm:legislation}
+  \lean{GameTheoryLib.Lawmakers.exists_isLegislation, GameTheoryLib.Lawmakers.IsLegislation.law_propose_eq}
+  \leanok
+  \uses{def:legislation}
+  For all ideal points and each $q$, the legislation game has an equilibrium. If $P \le H \le S \le q$, then the policy in each equilibrium is $\max(H, 2 S - q)$~\cite[\S4]{BenoitKornhauser2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For the existence, let everybody agree who is indifferent. Then the policies that pass form a compact set that contains $q$. The House proposes the point of this set that is closest to $H$.
+
+  For the second part, the Senate only accepts policies in $[2S - q, q]$. Let $x$ be a policy with $\max(H, 2S - q) < x < q$. The Senate and the President prefer $x$ to $q$, so $x$ passes. So the result is at least as close to $H$ as $x$. Let $x$ go to $\max(H, 2S - q)$.
+\end{proof}
+
+\begin{theorem}[The result of delegation]
+  \label{thm:delegation}
+  \lean{GameTheoryLib.Lawmakers.IsPivot.law_propose_eq_self, GameTheoryLib.Lawmakers.IsPivot.lt_law_propose, GameTheoryLib.Lawmakers.IsDelegation.result_eq, GameTheoryLib.Lawmakers.IsPivot.exists_isDelegation}
+  \leanok
+  \uses{def:legislation}
+  Let $h$ be the pivot. If the agency chooses $h$, then the policy remains $h$. If it chooses another policy, then the result is larger than $h$. So the delegation game has an equilibrium, and in each equilibrium the agency chooses $h$ and the final policy is $h$~\cite[\S4]{BenoitKornhauser2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:legislation}
+  Let first $y = h$. The House only wants policies $x > h$. The President vetoes them, because $P \le h < x$. To overrule the veto, two thirds of the House must agree, so there is a member with an ideal point $\le h$ among them. But this member prefers $h$.
+
+  Let $y < h$. Then a policy $x$ a bit larger than $h$ is better than $y$ for all persons with an ideal point $\ge h$. So $x$ passes, and the House gets a policy that is closer to $H$ than $h$.
+
+  Let $y > h$, and suppose that the result is $z \le h$. Then $y$ is not closer to $H$ than $z$, so $y > H$. The Senate accepts $z$, so it prefers $H$ to $y$. The President also prefers $H$ to $y$. So the House could have its ideal point, a contradiction.
+\end{proof}
+
+\begin{definition}[Vetoes against an agency]
+  \label{def:legislative-veto}
+  \lean{GameTheoryLib.adopted, GameTheoryLib.IsVetoGame, GameTheoryLib.IsTwoHouseVeto}
+  \leanok
+  An agency with the ideal point $P$ proposes $y$. If it is rejected, then the status quo $q$ remains.
+  \begin{itemize}
+    \item \emph{Veto of one house}: a house with the ideal point $c$ accepts or rejects $y$.
+    \item \emph{Veto of both houses}: if the House with the ideal point $H$ does not accept $y$, then the Senate with the ideal point $S$ accepts or rejects it.
+  \end{itemize}
+  In an \emph{equilibrium}, each decision is a best one, also after proposals that nobody makes~\cite[\S4]{BenoitKornhauser2002}.
+\end{definition}
+
+\begin{theorem}[The result of a veto]
+  \label{thm:legislative-veto}
+  \lean{GameTheoryLib.IsVetoGame.result_eq, GameTheoryLib.IsTwoHouseVeto.result_eq, GameTheoryLib.exists_isVetoGame, GameTheoryLib.exists_isTwoHouseVeto}
+  \leanok
+  \uses{def:legislative-veto}
+  \begin{enumerate}
+    \item Let $P \le q$ and $c \le q$. The game with a veto of one house has an equilibrium, and in each equilibrium the policy is $\max(P, 2c - q)$.
+    \item Let $P \le q$ and $H \le S \le q$. The game with a veto of both houses has an equilibrium, and in each equilibrium the policy is $\max(P, 2H - q)$~\cite[\S4]{BenoitKornhauser2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In~(1), the house accepts each $x$ with $2c - q < x < q$ and rejects each $x < 2c - q$. The agency gets policies as close as it likes to $\max(P, 2c - q)$, so the result cannot be worse. In~(2), the Senate only accepts policies $\ge 2S - q \ge 2H - q$. So its vote does not help the agency.
+\end{proof}
+
+\begin{proposition}[A law about clean air]
+  \label{prop:clean-air-act}
+  \lean{GameTheoryLib.Examples.CleanAirAct.lawmakers, GameTheoryLib.Examples.CleanAirAct.isPivot, GameTheoryLib.Examples.CleanAirAct.legislation, GameTheoryLib.Examples.CleanAirAct.delegation, GameTheoryLib.Examples.CleanAirAct.vetoes}
+  \leanok
+  \uses{def:legislation, def:legislative-veto}
+  Let $P = 0$ and $q = 10$. Let the members of the House have the ideal points $0, 1, 6, 7, 8$, and the members of the Senate $2, 3, 9, 9, 9$. Then legislation leads to the policy $8$, and delegation to $1$. With a veto of both houses or of the House alone, the policy is $2$. With a veto of the Senate alone, it is $8$. These are the results of all equilibria.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:legislation, thm:delegation, thm:legislative-veto}
+  Here $H = 6$, $S = 9$, and the pivot is $h = 1$: four of five members of the House have an ideal point $\ge 1$, and two of five have an ideal point $\le 1$.
 \end{proof}

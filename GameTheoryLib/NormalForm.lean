@@ -38,6 +38,7 @@ public import GameTheoryLib.NormalForm.Implementation
 public import GameTheoryLib.NormalForm.Improvement
 public import GameTheoryLib.NormalForm.IncentivePay
 public import GameTheoryLib.NormalForm.LargeGames
+public import GameTheoryLib.NormalForm.LawMaking
 public import GameTheoryLib.NormalForm.LocationGame
 public import GameTheoryLib.NormalForm.LogitEquilibrium
 public import GameTheoryLib.NormalForm.MixedStrategy
@@ -101,7 +102,7 @@ choice functions and preferences with a threshold, risk dominance,
 when a number can describe a preference, utility for two things at once,
 players who cannot compare all lotteries, when probabilities describe what is more likely,
 preferences that can go in a circle,
-accident law and damages for broken contracts, bargains around a bad law,
+accident law and damages for broken contracts, bargains around a bad law, how laws are made,
 voluntary gifts for a public good,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,
 and minimax theory.

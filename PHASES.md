@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BO | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BP | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1596,6 +1596,18 @@ A law can give the wrong incentives. Coase observed that the people can then mak
 **Examples.** For a [noisy factory](GameTheoryLib/Examples/NormalForm/NoisyFactory.lean), it depends on the damage which law is better. For [a laundry and two factories](GameTheoryLib/Examples/Coalitional/LaundryAndFactories.lean), the core is empty under one law, and has one point under the other law.
 
 **Plan & Read.** [Implementation plan](plans/2BO.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[BeKo02]` §3.
+
+### 2BP Laws, vetoes and agencies
+
+A House and a Senate can [make a law](GameTheoryLib/NormalForm/LawMaking.lean), or leave the decision to an agency of the President. Policies are points on a line. How much power does the agency get?
+
+- [x] **Legislation.** The House proposes, the Senate approves, the President can veto, and two thirds of both houses can overrule the veto. This game always has an equilibrium (`Lawmakers.exists_isLegislation`). If all people want to move away from the status quo in the same direction, then the Senate is either indifferent, or the House gets its ideal point (`Lawmakers.IsLegislation.law_propose_eq`).
+- [x] **Delegation.** The agency moves first. Then the policy is the ideal point of the one member of the House who decides if two thirds agree (`Lawmakers.IsDelegation.result_eq`). The old status quo does not matter.
+- [x] **Vetoes against the agency.** They move the policy back (`IsVetoGame.result_eq`). A veto that needs both houses is as strong as a veto of the House alone (`IsTwoHouseVeto.result_eq`).
+
+**Example.** For a [law about clean air](GameTheoryLib/Examples/NormalForm/CleanAirAct.lean), the houses choose the policy 8, and the agency chooses 1. With a veto of both houses, it is 2.
+
+**Plan & Read.** [Implementation plan](plans/2BP.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[BeKo02]` §4.
 
 ---
 

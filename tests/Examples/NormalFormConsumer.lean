@@ -1636,3 +1636,15 @@ example : NoisyFactory.lost (1 / 4) (1 / 8) < NoisyFactory.lost (1 / 4) (5 / 8) 
   exact h
 
 end NoisyFactory
+
+section CleanAirAct
+
+open GameTheoryLib.Examples.CleanAirAct
+
+-- The agency gets a smaller policy than the two houses would choose.
+example {σ : LawPlan} (hσ : lawmakers.IsLegislation 10 σ) {y : ℝ} {τ : ℝ → LawPlan}
+    (hτ : lawmakers.IsDelegation y τ) : (τ y).law y (τ y).propose < σ.law 10 σ.propose := by
+  rw [legislation.2 σ hσ, delegation.2 y τ hτ]
+  norm_num
+
+end CleanAirAct

@@ -1374,3 +1374,12 @@ example {c d : ℝ} (hc : 0 < c) (hcd : c < d) {o : BargainOverCare.Contract}
   simp [hcd.le, hc.le]
 
 end BuyingRights
+
+section LawMaking
+
+-- If the status quo is the ideal point of the Senate, then no law changes it.
+example {V W : Type} (L : Lawmakers V W) (hP : L.president ≤ L.house) (hH : L.house ≤ L.senate)
+    {σ : LawPlan} (h : L.IsLegislation L.senate σ) : σ.law L.senate σ.propose = L.senate := by
+  rw [h.law_propose_eq hP hH le_rfl, two_mul, add_sub_cancel_right, max_eq_right hH]
+
+end LawMaking

@@ -1530,3 +1530,13 @@ example {S : Set (Fin 8)} (hS : 3 ≤ S.ncard) (a : Fin 4) :
 example : ¬ IsSeatEquilibrium 2 EightVoters.payoff {0, 3} := EightVoters.not_isSeatEquilibrium _
 
 end EightVoters
+
+section LotteryChoices
+
+-- A planner who is indifferent between the two children does not like the coin better.
+example {S : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop} (hS : IsLotteryPreference (lotteries (Fin 2)) S) :
+    ∃ i, S (LotteryChoices.toy i) LotteryChoices.coin := by
+  by_contra! h
+  exact LotteryChoices.not_isLotteryPreference_of_coin h hS
+
+end LotteryChoices

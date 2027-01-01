@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BF | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BG | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1493,6 +1493,17 @@ Parties choose positions on a line, and each voter votes for the favorite one. A
 **Example.** [Eight voters](GameTheoryLib/Examples/NormalForm/EightVoters.lean) live on a line with four positions. If a party needs three votes, then two parties are an entry equilibrium. But if the parliament has two seats, then each pair of parties leaves a place for a third one with more votes than one of them. With preferences that go around in a circle, free entry fails, too.
 
 **Plan & Read.** [Implementation plan](plans/2BF.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Gre94]` §7.
+
+### 2BG Expected utility and social utility
+
+All payoffs in this library are numbers, and random payoffs are compared by their mean. Here we see when this is justified for a player who only has preferences over lotteries.
+
+- [x] **[The theorem of von Neumann and Morgenstern](GameTheoryLib/NormalForm/ExpectedUtility.lean).** A preference comes from the mean of a utility function if and only if it is complete and transitive, a mixture with a third lottery does not change it, and no lottery is infinitely better than others (`isLotteryPreference_iff`). The utility function is unique up to its zero and its unit (`IsLinearUtility.exists_eq_mul_add`). For finitely many outcomes, it is a list of payoffs (`isLotteryPreference_lotteries_iff`).
+- [x] **[Harsanyi's theorem](GameTheoryLib/NormalForm/SocialUtility.lean).** Let a planner also satisfy these conditions. The planner respects the preferences of all players if and only if the planner maximizes the sum of their utilities, in some units (`respectsPreferences_iff_exists_sum`).
+
+**Examples.** [Two natural choices](GameTheoryLib/Examples/NormalForm/LotteryChoices.lean) violate the conditions. Many people like a certain prize better than a larger risky one, but change their mind if both become less likely. And a planner may want to throw a coin between two equally bad outcomes.
+
+**Plan & Read.** [Implementation plan](plans/2BG.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §4, `[Har92]` §4, `[MSZ20]` §§2.2–2.5.
 
 ---
 

@@ -207,6 +207,8 @@ GameTheoryLib/
 │   ├── ReplicatorRationalizable.lean     these paths only keep rationalizable actions (Phase 5AO)
 │   ├── SinglePeaked.lean                 votes over options on a line & the median voter
 │   ├── FreeEntry.lean                    parties that survive with enough votes (Phase 2BF)
+│   ├── ExpectedUtility.lean              preferences over lotteries: von Neumann & Morgenstern (Phase 2BG)
+│   ├── SocialUtility.lean                a planner who respects all players: Harsanyi's theorem (Phase 2BG)
 │   ├── RecursiveUpset.lean               an exact condition for pure equilibria (Phase 2BA)
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
@@ -821,6 +823,7 @@ Active module flow:
   NormalForm/Basic ──► NormalForm/Implementation
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked ──► NormalForm/PhantomVoters
   NormalForm/SinglePeaked ──► NormalForm/FreeEntry
+  NormalForm/ExpectedUtility ──► NormalForm/SocialUtility
   NormalForm/Implementation ──► NormalForm/VetoPower
   NormalForm/{Implementation, FavoriteLottery, EliminationOrder, CorrelatedRationalizable} ──► NormalForm/VirtualImplementation
   NormalForm/TwoPlayer ──► NormalForm/LocationGame ──► NormalForm/HotellingLine

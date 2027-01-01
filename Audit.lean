@@ -1943,6 +1943,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.EightVoters.not_isSeatEquilibrium
 #print axioms GameTheoryLib.Examples.EightVoters.not_isEntryEquilibrium
 
+-- Phase 2BG · Expected utility and social utility
+#print axioms GameTheoryLib.isLotteryPreference_iff
+#print axioms GameTheoryLib.IsLinearUtility.exists_eq_mul_add
+#print axioms GameTheoryLib.isLotteryPreference_lotteries_iff
+#print axioms GameTheoryLib.exists_eq_sum_of_indifferent
+#print axioms GameTheoryLib.exists_eq_sum_of_respects
+#print axioms GameTheoryLib.respectsPreferences_iff_exists_sum
+#print axioms GameTheoryLib.Examples.LotteryChoices.not_isLotteryPreference_of_certainty
+#print axioms GameTheoryLib.Examples.LotteryChoices.not_isLotteryPreference_of_coin
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

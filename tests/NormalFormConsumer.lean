@@ -1174,3 +1174,33 @@ example {N A : Type} [Fintype N] [Finite A] [LinearOrder A] {u : N → A → ℝ
   omega
 
 end FreeEntry
+
+section ExpectedUtility
+
+-- A planner who respects a single player has the same preference as this player.
+example {E : Type} [AddCommGroup E] [Module ℝ E] {C : Set E} (hC : Convex ℝ C)
+    {R S : E → E → Prop} (hR : IsLotteryPreference C R) (hS : IsLotteryPreference C S)
+    (h : RespectsPreferences C (fun _ : Unit => R) S) {p q : E} (hp : p ∈ C) (hq : q ∈ C) :
+    S p q ↔ R p q := by
+  obtain ⟨U, -, hU, hsum⟩ := (respectsPreferences_iff_exists_sum hC (fun _ => hR) hS).1 h
+  rw [hsum p hp q hq, hU () p hp q hq]
+  simp
+
+-- If all outcomes are equally good, then all lotteries are equally good.
+example {O : Type} [Fintype O] [DecidableEq O] {R : (O → ℝ) → (O → ℝ) → Prop}
+    (h : IsLotteryPreference (lotteries O) R)
+    (h' : ∀ o o', R (Pi.single o 1) (Pi.single o' 1)) {p q : O → ℝ} (hp : p ∈ lotteries O)
+    (hq : q ∈ lotteries O) : R p q := by
+  obtain ⟨U, hU⟩ := isLotteryPreference_lotteries_iff.1 h
+  have hle (o o' : O) : U o' ≤ U o := by
+    simpa [Pi.single_apply] using
+      (hU _ (single_mem_lotteries o) _ (single_mem_lotteries o')).1 (h' o o')
+  rw [hU p hp q hq]
+  rcases isEmpty_or_nonempty O with hO | ⟨⟨a⟩⟩
+  · simp
+  have hsum (r : O → ℝ) (hr : r ∈ lotteries O) : ∑ o, r o * U o = U a := by
+    rw [Finset.sum_congr rfl fun o _ => by rw [(hle a o).antisymm (hle o a)], ← Finset.sum_mul,
+      hr.2, one_mul]
+  rw [hsum p hp, hsum q hq]
+
+end ExpectedUtility

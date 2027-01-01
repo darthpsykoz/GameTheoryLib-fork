@@ -315,6 +315,16 @@ example : (linearQuadratic.toDifferentialGame (Real.sqrt 2)).IsFeedbackSaddle
 
 end TugOfWar
 
+section TwoFishers
+
+open GameTheoryLib.Examples
+
+-- More than three times as much fish for both.
+example : 3 * 2 < Real.exp 2 := by
+  linarith [(TwoFishers.tendsto_catch_together 1).2]
+
+end TwoFishers
+
 section TwoOilFirms
 
 open CommonResource GameTheoryLib.Examples

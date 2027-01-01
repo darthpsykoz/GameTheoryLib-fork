@@ -17,7 +17,7 @@ import Mathlib.Tactic.Positivity
 # Existence for linear-quadratic differential games
 
 The results for linear-quadratic differential games assume a solution of the Riccati equation, and
-compare plays that exist. If the coefficients are continuous, both can be proved. The Riccati
+that plays exist. If the coefficients are continuous, both can be proved. The Riccati
 equation has a solution on the whole horizon if the control is at least as strong as the
 disturbance, and also if the weight of the disturbance is large enough. Linear feedback rules always
 have a play.
@@ -254,23 +254,21 @@ theorem eventually_exists_isRiccatiSolution (hT : 0 ≤ G.horizon)
     simpa [quadraticValue] using h.quadraticValue_nonneg hγ.ne' hG hW ht x⟩
 
 omit [DecidableEq m] in
-/-- **Feedback saddles exist for a large weight of the disturbance.** The rules have a play from
-every time and state, so the saddle is not empty.
+/-- **Feedback saddles exist for a large weight of the disturbance.** In particular, the rules have
+a play from every time and state.
 
 Reference: Başar & Olsder, *Dynamic Noncooperative Game Theory* (2nd ed.), §6.5.2,
 Theorem 6.19. -/
 theorem eventually_exists_isFeedbackSaddle (hT : 0 ≤ G.horizon)
     (hG : G.HasContinuousCoefficients) (hW : G.HasPosWeights) :
     ∀ᶠ γ in atTop, ∃ (p : ℝ → (n → ℝ) → m → ℝ) (q : ℝ → (n → ℝ) → k → ℝ),
-      (G.toDifferentialGame γ).IsFeedbackSaddle p q ∧
-        ∀ s ∈ Icc 0 G.horizon, ∀ x₀, ∃ x : ℝ → n → ℝ, x s = x₀ ∧
-          (G.toDifferentialGame γ).IsPlay s x fun t => (p t (x t), q t (x t)) := by
+      (G.toDifferentialGame γ).IsFeedbackSaddle p q := by
   classical
   filter_upwards [eventually_exists_isRiccatiSolution hT hG hW, eventually_gt_atTop 0]
     with γ ⟨P, hP, _⟩ hγ
   exact ⟨G.controller P, G.disturbance γ P,
-    (hP.solvesIsaacs hγ.ne' fun t ht => hW.R t (Ioo_subset_Icc_self ht)).isFeedbackSaddle,
-    fun s hs => hP.exists_isPlay hG hW.R hs⟩
+    (hP.solvesIsaacs hγ.ne' fun t ht => hW.R t (Ioo_subset_Icc_self ht)).isFeedbackSaddle
+      fun _ hs => hP.exists_isPlay hG hW.R hs⟩
 
 omit [DecidableEq m] in
 /-- **Disturbance attenuation is possible.** For all large `γ` there is a feedback rule that, from

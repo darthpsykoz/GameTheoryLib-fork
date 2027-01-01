@@ -1859,7 +1859,7 @@ tomorrow. Tomorrow's self would not follow this plan, so the task is done today 
     disturbance (`eventually_exists_isFeedbackSaddle`, `eventually_exists_attenuation`).
 
 Outside linear-quadratic games, the theorems start from a smooth solution and do not say that one exists.
-The definitions of equilibrium only compare plays that exist. Values that are not smooth need viscosity
+In an equilibrium, the rules have a play from each time and state. Values that are not smooth need viscosity
 solutions, which are not covered. The critical value of $\gamma$ is not identified.
 
 **Example.** In a [tug of war](GameTheoryLib/Examples/Dynamic/TugOfWar.lean), two players push a point in

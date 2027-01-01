@@ -147,6 +147,10 @@ readings, fill gaps when a source is unavailable, or cross-check details.
   (keeping [tests/ExamplesConsumer.lean](tests/ExamplesConsumer.lean) as a small
   umbrella smoke test). List headline/landmark theorems in [Audit.lean](Audit.lean)
   under the matching phase or worked-example pillar subsection.
+- Give every new structure a named example without hypotheses, in `GameTheoryLib/Examples/` or in
+  [tests/StructureExamples.lean](tests/StructureExamples.lean). `node check.mjs` fails for a headline
+  theorem or a structure without an example. Never add a name to the lists in `scripts/soundness/` to
+  silence it. `node check.mjs --update-examples` removes the names that have an example now.
 - Keep sections in `tests/Examples/<Pillar>Consumer.lean` and
   [tests/MathlibExtrasConsumer.lean](tests/MathlibExtrasConsumer.lean),
   tables in [REFERENCES.md](REFERENCES.md), and entries in

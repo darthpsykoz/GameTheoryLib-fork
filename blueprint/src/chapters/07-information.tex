@@ -1048,7 +1048,9 @@ This section follows \leanmod{GameTheoryLib.Information.Knowledge.BeliefSpace} a
   \uses{def:consistent-prior, thm:common-belief}
   \begin{enumerate}
     \item The distribution $p$ is consistent if and only if, for each player $i$ and each state with $p(\omega) > 0$, the belief $\pi_i(\omega)$ is the
-          conditional distribution of $p$ given the event that player $i$ has this belief~\cite[Definition~10.46]{MaschlerSolanZamir2020}.
+          conditional distribution of $p$ given the event that player $i$ has this belief. The printed
+          definition~\cite[Definition~10.46]{MaschlerSolanZamir2020} conditions on
+          the states that the player considers possible, which is a weaker condition.
     \item The support of a consistent distribution is a belief subspace~\cite[Theorem~10.50]{MaschlerSolanZamir2020}.
     \item If a belief subspace has no smaller nonempty belief subspaces, then it carries at most one consistent
           distribution~\cite[Theorem~10.52]{MaschlerSolanZamir2020}.
@@ -1244,7 +1246,7 @@ buyers, and they are risk neutral. Let $Y_i$ be the highest value of the buyers 
   \leanok
   An auction gives, for all bids, the probability that each buyer wins and the expected payment of each buyer~\cite[Definition~12.1]{MaschlerSolanZamir2020}. A strategy $\beta_i$ maps the value of $i$ to a bid. In an equilibrium, no buyer with a value in $V$ gains from another
   bid $x \ge 0$, on average over the values of the others. In a first-price auction, the highest bid wins and the winner pays it. In a second-price auction, the winner pays the highest bid of the others. In an all-pay auction, the highest bid wins and all buyers pay their bids.
-  The rule for ties is free.
+  The rule for ties is free, but the winning probabilities add up to at most one.
 \end{definition}
 
 \begin{lemma}[Small increments]

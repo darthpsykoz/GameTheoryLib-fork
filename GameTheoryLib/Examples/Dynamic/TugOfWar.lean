@@ -1,7 +1,8 @@
 module
 
-public import GameTheoryLib.Dynamic.Differential.LQ
+public import GameTheoryLib.Dynamic.Differential.LQExistence
 
+import GameTheoryLib.Dynamic.Differential.Trajectory
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -88,6 +89,33 @@ theorem solvesIsaacs : game.SolvesIsaacs value (fun t x => -(2 * x / (3 - t)))
     rw [hrate ht]
     simp
 
+/-- Both rules together have a play from each time and position. -/
+theorem exists_isPlay {s : ℝ} (hs : s ∈ Icc 0 game.horizon) (x₀ : ℝ) :
+    ∃ x : ℝ → ℝ, x s = x₀ ∧ game.IsPlay s x fun t => (-(2 * x t / (3 - t)), x t / (3 - t)) := by
+  have hne {t : ℝ} (ht : t ≤ 1) : 3 - t ≠ 0 := by linarith
+  refine DifferentialGame.exists_isPlay (K := 1)
+    (p := fun t x => (-(2 * x / (3 - t)), x / (3 - t))) hs.2 (fun t ht => ?_) (fun x => ?_) ?_ x₀
+  · have h : 2 ≤ 3 - t := by linarith [show t ≤ 1 from ht.2]
+    refine LipschitzWith.of_dist_le_mul fun x y => ?_
+    have e : game.dynamics t x (-(2 * x / (3 - t)), x / (3 - t)) -
+        game.dynamics t y (-(2 * y / (3 - t)), y / (3 - t)) = -((x - y) / (3 - t)) := by
+      simp only [game]
+      ring
+    rw [Real.dist_eq, e, abs_neg, abs_div, abs_of_pos (by linarith : 0 < 3 - t), NNReal.coe_one,
+      one_mul, Real.dist_eq]
+    exact div_le_self (abs_nonneg _) (by linarith)
+  · have h (t : ℝ) (ht : t ∈ Icc s game.horizon) := hne ht.2
+    simp only [game]
+    fun_prop (disch := assumption)
+  · have h (z : ℝ × ℝ) (hz : z ∈ Icc s game.horizon ×ˢ univ) := hne hz.1.2
+    simp only [game]
+    fun_prop (disch := assumption)
+
+/-- The two rules are a feedback saddle. -/
+theorem isFeedbackSaddle : game.IsFeedbackSaddle (fun t x => -(2 * x / (3 - t)))
+    fun t x => x / (3 - t) :=
+  solvesIsaacs.isFeedbackSaddle fun _ => exists_isPlay
+
 /-- From `x₀`, the point moves in a straight line, and two thirds of the distance remain. -/
 theorem isPlay (x₀ : ℝ) : game.IsPlay 0 (fun t => x₀ * (3 - t) / 3)
     fun t => (-(2 * (x₀ * (3 - t) / 3) / (3 - t)), x₀ * (3 - t) / 3 / (3 - t)) := by
@@ -128,6 +156,10 @@ theorem cost_le {x w : ℝ → ℝ} (h : game.IsPlay 0 x fun t => (-(2 * x t / (
   Q _ := 0
   R _ := 1
   finalQ := 1
+
+/-- All coefficients are constant. -/
+theorem hasContinuousCoefficients : linearQuadratic.HasContinuousCoefficients := by
+  constructor <;> exact continuousOn_const
 
 /-- The Riccati equation is `p' = p² / 2` with `p 1 = 1`, and its solution is `2 / (3 - t)`. -/
 theorem isRiccatiSolution : linearQuadratic.IsRiccatiSolution (Real.sqrt 2)

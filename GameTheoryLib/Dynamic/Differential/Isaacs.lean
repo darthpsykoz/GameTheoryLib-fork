@@ -11,8 +11,9 @@ A controller minimizes the cost of a differential game and a disturbance maximiz
 the cost rate of `V` has a saddle point of value zero. Then the saddle actions, used as feedback,
 are optimal for both players, and `V` is the value of the game.
 
-A deviating player may use any actions, as long as there is a play. The theorems do not claim that
-plays exist. For given feedback rules, this is a question about a differential equation.
+A deviating player may use any actions, as long as there is a play. A feedback saddle must have a
+play from each time and state. For given feedback rules, this is a question about a differential
+equation, and `exists_isPlay` in `Trajectory` gives conditions.
 -/
 
 namespace GameTheoryLib.DifferentialGame
@@ -34,13 +35,17 @@ noncomputable def isaacsGame (V : ℝ × X → ℝ) (t : ℝ) (x : X) : ZeroSumG
 /-- A pair of feedback rules is a feedback saddle if, from each time and state, no actions of the
 disturbance against `p` give a higher cost than any actions of the controller against `q`.
 
-Only plays that exist are compared. The definition does not ask that `p` and `q` have a play, so
-rules without any play satisfy it trivially. Existence has to be shown for the rules at hand.
+The rules must have a play from each time and state. Otherwise, rules without any play would be a
+saddle. A deviation counts only if it has a play.
 
 Reference: Başar & Olsder, *Dynamic Noncooperative Game Theory* (2nd ed.), §6.5.2,
 Corollary 6.6 and Remark 6.19. -/
-def IsFeedbackSaddle (p : ℝ → X → U) (q : ℝ → X → W) : Prop :=
-  ∀ s ∈ Icc 0 G.horizon, ∀ (x y : ℝ → X) (u : ℝ → U) (w : ℝ → W), x s = y s →
+structure IsFeedbackSaddle (p : ℝ → X → U) (q : ℝ → X → W) : Prop where
+  /-- The rules have a play from each time and state. -/
+  exists_isPlay : ∀ s ∈ Icc 0 G.horizon, ∀ x₀, ∃ x : ℝ → X, x s = x₀ ∧
+    G.IsPlay s x fun t => (p t (x t), q t (x t))
+  /-- No actions against `p` give a higher cost than any actions against `q`. -/
+  cost_le : ∀ s ∈ Icc 0 G.horizon, ∀ (x y : ℝ → X) (u : ℝ → U) (w : ℝ → W), x s = y s →
     G.IsPlay s x (fun t => (p t (x t), w t)) → G.IsPlay s y (fun t => (u t, q t (y t))) →
       G.cost s x (fun t => (p t (x t), w t)) ≤ G.cost s y fun t => (u t, q t (y t))
 
@@ -105,13 +110,15 @@ theorem cost_eq (h : G.SolvesIsaacs V p q) (hs : s ∈ Icc 0 G.horizon)
   le_antisymm (h.cost_le hs hx) (h.le_cost hs hx)
 
 /-- **Verification theorem of Isaacs.** Feedback rules that solve the Hamilton–Jacobi–Isaacs
-equation are a feedback saddle of the differential game. The theorem compares the plays that exist,
-and does not prove that the rules have one.
+equation and have plays are a feedback saddle of the differential game.
 
 Reference: Başar & Olsder, *Dynamic Noncooperative Game Theory* (2nd ed.), §6.5.2,
 Corollary 6.6 and Remark 6.19. -/
-theorem isFeedbackSaddle (h : G.SolvesIsaacs V p q) : G.IsFeedbackSaddle p q :=
-  fun _ hs _ _ _ _ hxy hx hy => (h.cost_le hs hx).trans (hxy ▸ h.le_cost hs hy)
+theorem isFeedbackSaddle (h : G.SolvesIsaacs V p q)
+    (hplay : ∀ s ∈ Icc 0 G.horizon, ∀ x₀, ∃ x : ℝ → X, x s = x₀ ∧
+      G.IsPlay s x fun t => (p t (x t), q t (x t))) :
+    G.IsFeedbackSaddle p q :=
+  ⟨hplay, fun _ hs _ _ _ _ hxy hx hy => (h.cost_le hs hx).trans (hxy ▸ h.le_cost hs hy)⟩
 
 end SolvesIsaacs
 

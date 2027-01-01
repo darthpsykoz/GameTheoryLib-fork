@@ -1059,6 +1059,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ThreeJurors.errors_unanimity
 #print axioms GameTheoryLib.Examples.ThreeJurors.eventually_lt_conviction
 
+-- Phase 5BE · Juries where a share of the votes is enough
+#print axioms GameTheoryLib.Jury.isNashEquilibrium_threshold_iff
+#print axioms GameTheoryLib.Jury.existsUnique_isNashEquilibrium_threshold
+#print axioms GameTheoryLib.Jury.tendsto_errors_threshold
+#print axioms GameTheoryLib.Jury.exists_tendsto_errors_ceil
+#print axioms GameTheoryLib.Examples.SixJurors.five_votes
+#print axioms GameTheoryLib.Examples.SixJurors.two_votes
+#print axioms GameTheoryLib.Examples.SixJurors.two_thirds
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

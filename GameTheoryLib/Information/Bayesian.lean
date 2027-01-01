@@ -6,6 +6,7 @@ public import GameTheoryLib.Information.Bayesian.Existence
 public import GameTheoryLib.Information.Bayesian.GlobalGame
 public import GameTheoryLib.Information.Bayesian.Implementation
 public import GameTheoryLib.Information.Bayesian.Jury
+public import GameTheoryLib.Information.Bayesian.JuryThreshold
 public import GameTheoryLib.Information.Bayesian.JuryUnanimity
 public import GameTheoryLib.Information.Bayesian.Mediation
 public import GameTheoryLib.Information.Bayesian.OneSided

@@ -140,9 +140,9 @@ theorem convictionProb_card (q : ℝ) (σ : N → Bool → unitInterval) (s : Bo
     exact not_le.2 ((Finset.card_lt_iff_ne_univ D).2 hD)
   · simp
 
-/-- The probability of a conviction is linear in the vote of juror `i`. The slope is the probability
-that this vote decides. -/
-private theorem convictionProb_update (q : ℝ) (k : ℕ) (x : Bool → unitInterval) (i : N) (s : Bool) :
+/-- All jurors except `i` have the strategy `x`. Then the probability of a conviction is linear in
+the vote of juror `i`. The slope is the probability that this vote decides. -/
+theorem convictionProb_update (q : ℝ) (k : ℕ) (x : Bool → unitInterval) (i : N) (s : Bool) :
     ∃ b, ∀ z : Bool → unitInterval, convictionProb q (k + 1) (update (fun _ : N => x) i z) s =
       voteProb q z s * ((Fintype.card N - 1).choose k * voteProb q x s ^ k *
         (1 - voteProb q x s) ^ (Fintype.card N - 1 - k)) + b := by
@@ -259,6 +259,41 @@ private theorem sum_le_variance {n : ℕ} (hN : Fintype.card N = n) (hn : 0 < n)
       exact mul_nonneg (sq_nonneg _) hw
   refine le_of_mul_le_mul_left ?_ hn'
   linarith
+
+/-- All jurors have the same strategy. If the expected share of the votes for conviction is smaller
+than the share `k / n` that is needed, then a conviction is not likely. -/
+theorem convictionProb_le (hq : 0 ≤ q) (hq₁ : q ≤ 1) {n : ℕ} (hN : Fintype.card N = n)
+    (hn : 0 < n) {e : ℝ} (he : 0 < e) (x : Bool → unitInterval) (s : Bool)
+    (hk : n * (voteProb q x s + e) ≤ k) :
+    convictionProb q k (fun _ : N => x) s ≤ 1 / (n * e ^ 2) := by
+  obtain ⟨h₀, h₁⟩ := voteProb_mem hq hq₁ x s
+  have hn' : (0 : ℝ) < n := Nat.cast_pos.2 hn
+  rw [convictionProb_eq]
+  refine (sum_le_variance hN hn h₀ h₁ he (fun j => k ≤ j) fun j hj => ?_).trans
+    (div_le_div_of_nonneg_right (by nlinarith) (by positivity))
+  have hj : (k : ℝ) ≤ j := Nat.cast_le.2 hj
+  have h : n * e ≤ j - n * voteProb q x s := by linarith
+  calc (n * e) ^ 2 ≤ (j - n * voteProb q x s) ^ 2 := pow_le_pow_left₀ (by positivity) h 2
+    _ = _ := by ring
+
+/-- All jurors have the same strategy. If the expected share of the votes for conviction is larger
+than the share `k / n` that is needed, then an acquittal is not likely. -/
+theorem one_sub_convictionProb_le (hq : 0 ≤ q) (hq₁ : q ≤ 1) {n : ℕ} (hN : Fintype.card N = n)
+    (hn : 0 < n) {e : ℝ} (he : 0 < e) (x : Bool → unitInterval) (s : Bool)
+    (hk : k ≤ n * (voteProb q x s - e)) :
+    1 - convictionProb q k (fun _ : N => x) s ≤ 1 / (n * e ^ 2) := by
+  obtain ⟨h₀, h₁⟩ := voteProb_mem hq hq₁ x s
+  have hn' : (0 : ℝ) < n := Nat.cast_pos.2 hn
+  have h := sum_le_variance hN hn h₀ h₁ he (fun j => ¬ k ≤ j) fun j hj => by
+    have hj : (j : ℝ) ≤ k := Nat.cast_le.2 (not_le.1 hj).le
+    exact pow_le_pow_left₀ (by positivity) (by linarith) 2
+  refine (le_of_eq ?_).trans (h.trans
+    (div_le_div_of_nonneg_right (by nlinarith) (by positivity)))
+  rw [convictionProb_eq]
+  refine (congrArg (· - _) (sum_prod_eq_one fun _ : N => voteProb q x s).symm).trans ?_
+  rw [← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun D _ => ?_
+  by_cases hD : k ≤ D.card <;> simp [hD]
 
 /-- **Condorcet's jury theorem** with a bound. There are `2 m + 1` sincere jurors, and the majority
 decides. Then an innocent defendant is rarely convicted, and a guilty one is rarely acquitted.

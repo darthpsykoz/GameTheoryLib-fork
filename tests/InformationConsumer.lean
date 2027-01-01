@@ -654,3 +654,23 @@ example {N : Type*} [Fintype N] [DecidableEq N] {T A : N → Type*} [∀ i, Deci
   isIncentiveCompatiblePlan_simulate h
 
 end Mediation
+
+section EquilibriumConditions
+
+open ActionBeliefs Convexity
+
+-- If there is only one state, then two rational players play an equilibrium.
+example {S : Fin 2 → Type*} (M : ActionBeliefs (Fin 2) S Unit) (h : ∀ i, M.IsRational i ()) :
+    (M.game ()).IsNashEquilibrium (M.act ()) :=
+  isNashEquilibrium_act h fun _ _ _ => rfl
+
+-- Two players who know the game and the conjectures have an equilibrium in mind.
+example {Y : Type*} {S : Fin 2 → Type*} (M : ActionBeliefs (Fin 2) S Y) (ω : Y)
+    (hg : ∀ ω', M.payoff ω' = M.payoff ω) (hr : ∀ i ω', M.IsRational i ω')
+    (hc : ∀ i ω', M.conjecture i ω' = M.conjecture i ω) :
+    (M.game ω).mixedExtension.IsNashEquilibrium fun j => M.conjectureAbout (1 - j) ω j := by
+  refine isNashEquilibrium_of_card_eq_two (by simp) (fun _ ω' _ => hg ω')
+    (fun _ j ω' _ => hr j ω') (fun _ j ω' _ => hc j ω') fun i j hij => ?_
+  rw [show i = 1 - j by omega]
+
+end EquilibriumConditions

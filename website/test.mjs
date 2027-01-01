@@ -33,6 +33,7 @@ import mondererShapley1996b from './lib/papers/mondererShapley1996b.mjs'
 import { buildGraph, catalogInspection, generateReport } from '../scripts/paper-report/generate.mjs'
 import { getReferences } from '../scripts/paper-report/references.mjs'
 import { checkBibliography } from '../scripts/check-references.mjs'
+import { compare, theoremsWithoutExample } from '../scripts/check-examples.mjs'
 
 const data = catalog()
 const dist = root + 'website/dist/'
@@ -1853,4 +1854,18 @@ test('every page has the theme toggle, and both palettes are complete and readab
   const mapped = new Set([...styles.matchAll(/\[(?:fill|stroke)="(#[0-9a-f]+)"/gi)].map(m => m[1].toLowerCase()))
   // White backdrops are removed, and orange works on both backgrounds.
   assert.deepEqual([...drawn].filter(color => !mapped.has(color) && !['#ffffff', '#ffaa33'].includes(color)), [])
+})
+
+test('main theorems without an example are found, and the list of them cannot grow', () => {
+  const theorem = (id, ...resolvedUses) => ({ id, kind: 'Theorem', resolvedUses })
+  const files = [
+    { name: 'GameTheoryLib.NormalForm.A', items: [theorem('a'), theorem('b', 'a'), theorem('c', 'b'), theorem('d')] },
+    { name: 'GameTheoryLib.Examples.B', items: [theorem('example', 'b')] },
+  ]
+  const audit = ['a', 'b', 'c', 'd', 'example'].map(id => '#print axioms ' + id).join('\n')
+  assert.deepEqual(theoremsWithoutExample(files, audit, []), { total: 4, missing: ['c', 'd'] })
+  assert.deepEqual(theoremsWithoutExample(files, audit, ['d']).missing, ['c'])
+  assert.deepEqual(compare('theorems', ['c'], ['c']), [])
+  assert.match(compare('theorems', ['c', 'd'], ['c'])[0], /^d: no example/)
+  assert.match(compare('theorems', [], ['c'])[0], /^c: has an example now/)
 })

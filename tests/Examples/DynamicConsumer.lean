@@ -299,7 +299,7 @@ example {x : ℝ → ℝ} (h : game.IsPlay 0 x fun t => (-(2 * x t / (3 - t)), 0
     game.cost 0 x (fun t => (-(2 * x t / (3 - t)), 0)) ≤ 2 / 3 * x 0 ^ 2 := cost_le h
 
 example : game.IsFeedbackSaddle (fun t x => -(2 * x / (3 - t))) (fun t x => x / (3 - t)) :=
-  solvesIsaacs.isFeedbackSaddle
+  isFeedbackSaddle
 
 -- The matrix form of the game gives the same value.
 example (t : ℝ) (x : ℝ) : ZeroSumDifferentialLQGame.quadraticValue
@@ -312,6 +312,7 @@ example : (linearQuadratic.toDifferentialGame (Real.sqrt 2)).IsFeedbackSaddle
     (linearQuadratic.controller fun t => (2 / (3 - t)) • 1)
     (linearQuadratic.disturbance (Real.sqrt 2) fun t => (2 / (3 - t)) • 1) :=
   (isRiccatiSolution.solvesIsaacs (by simp) fun _ _ => Matrix.PosDef.one).isFeedbackSaddle
+    fun _ => isRiccatiSolution.exists_isPlay hasContinuousCoefficients fun _ _ => Matrix.PosDef.one
 
 end TugOfWar
 

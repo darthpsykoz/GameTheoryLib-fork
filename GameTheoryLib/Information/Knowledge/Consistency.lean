@@ -127,8 +127,12 @@ private theorem IsConsistent.eventWeight_cell_mul (h : M.IsConsistent p) (i : N)
 /-- A distribution is consistent if and only if, in every state of positive probability, all beliefs
 are conditional distributions given the own belief.
 
-Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed., 2020), Definition 10.46 and Exercises
-10.65 and 10.67. -/
+The printed Definition 10.46 conditions on the states that the player considers possible, not on the
+states with the same belief. That condition is weaker: in the book's Example 10.48, it holds for a
+distribution that is not consistent. The theorem uses the corrected condition.
+
+Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed., 2020), Definition 10.46 (corrected) and
+Exercises 10.65 and 10.67. -/
 theorem isConsistent_iff : M.IsConsistent p ↔
     ∀ i ω, p.weights ω ≠ 0 → M.belief i ω = condOn p (M.cell i ω) := by
   constructor

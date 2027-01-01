@@ -90,6 +90,8 @@ instance (s : S) (σ : ∀ i, Strategy S A i) : IsProbabilityMeasure (G.pathMeas
   infer_instance
 
 /-- Expectation of player `i`'s discounted sum of payoffs over the infinite path from `s`.
+The sum and the integral exist, because there are finitely many states and actions and the discount
+factor is below one.
 
 Reference: Leonardos, Overman, Panageas & Piliouras, *Global Convergence of
 Multi-Agent Policy Gradient in Markov Potential Games* (arXiv:2106.01969v4), §2, equation (1). -/

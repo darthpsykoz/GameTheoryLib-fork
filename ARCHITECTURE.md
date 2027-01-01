@@ -1515,6 +1515,21 @@ library grows.
   perfect information, backward induction gives one unambiguous prescription
   per label. Simultaneous rounds instead pool nodes at each public history.
 
+### Integrals, Sums and Suprema That Do Not Exist
+* **Mathlib's convention:** every function in Lean has a value everywhere. An
+  integral `∫`, an infinite sum `∑'`, a real supremum `⨆` or infimum `⨅`, and a
+  derivative `deriv` are `0` if they do not exist. Division by zero also gives `0`.
+* **What this means for a definition:** expected payoffs, discounted sums and
+  values that are defined this way have their usual meaning only if the integral,
+  sum or extreme exists. The definition itself does not say so.
+* **What a theorem has to do:** prove existence, or have a hypothesis that gives it
+  (a finite type, `Integrable`, `Summable`, `BddAbove`, or a discount factor below
+  one). Do not state an equality that is true only because both sides are `0`.
+* **Existence of plays is part of an equilibrium.** If a definition compares
+  only the plays that exist, then rules without any play satisfy it trivially.
+  `DifferentialGame.IsFeedbackNash` and `DifferentialGame.IsFeedbackSaddle`
+  therefore ask for a play from each time and state.
+
 ### Payoff vs. Cost Sign Convention
 * **Field names carry the convention:** Every game structure's objective field
   must be named `payoff` (higher is better) or `cost` / `loss` / `risk` (lower
@@ -1606,6 +1621,10 @@ library grows.
   facts; ban `@`-plumbing in public signatures; reject `sorry`/`admit` via
   `-EhasSorry`; restrict all declarations to `{propext, Classical.choice,
   Quot.sound}` via [Audit.lean](Audit.lean).
+* **No empty statements:** hypotheses that can never hold, and structures that
+  do not exist, pass the axiom audit. [check-examples.mjs](scripts/check-examples.mjs)
+  and [soundness.mjs](scripts/soundness.mjs) look for them, see
+  [CONTRIBUTING.md](CONTRIBUTING.md#verify-and-submit).
 
 ### Paper formalizations
 

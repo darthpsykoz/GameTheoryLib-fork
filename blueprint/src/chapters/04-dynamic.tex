@@ -719,17 +719,17 @@ This chapter develops Phase~3 of GameTheoryLib:
   $V(T, \cdot) = g$ and, for all $t$ and $x$, the static game $H_V(t, x, (u, w))$ has a saddle point of
   value zero~\cite[\S6.5.2, Corollary~6.6]{BasarOlsder1999}.
 
-  A feedback saddle or a feedback Nash equilibrium compares the plays that exist. The definitions do
-  not ask that the rules have a play.
+  In a feedback saddle or a feedback Nash equilibrium, the rules have a play from each time and state.
+  A deviation counts only if it has a play.
 \end{definition}
 
 \begin{theorem}[Verification of feedback equilibria]
   \label{thm:isaacs-verification}
-  \lean{GameTheoryLib.DifferentialGame.IsPlay.le_cost, GameTheoryLib.DifferentialGame.IsPlay.cost_le, GameTheoryLib.DifferentialGame.SolvesIsaacs.isFeedbackSaddle, GameTheoryLib.DifferentialGame.SolvesIsaacs.cost_eq, GameTheoryLib.DifferentialGame.isFeedbackNash_of_stageNash, GameTheoryLib.Examples.TugOfWar.solvesIsaacs, GameTheoryLib.Examples.TugOfWar.cost_eq}
+  \lean{GameTheoryLib.DifferentialGame.IsPlay.le_cost, GameTheoryLib.DifferentialGame.IsPlay.cost_le, GameTheoryLib.DifferentialGame.SolvesIsaacs.isFeedbackSaddle, GameTheoryLib.DifferentialGame.SolvesIsaacs.cost_eq, GameTheoryLib.DifferentialGame.isFeedbackNash_of_stageNash, GameTheoryLib.Examples.TugOfWar.solvesIsaacs, GameTheoryLib.Examples.TugOfWar.isFeedbackSaddle, GameTheoryLib.Examples.TugOfWar.cost_eq}
   \leanok
   \uses{def:differential-game, def:nash-eq, def:saddle-point}
-  Let $V$ be continuous, and differentiable for $0 < t < T$. The statements are about the plays that
-  exist. Theorem~\ref{thm:differential-lq-existence} gives conditions for existence.
+  Let $V$ be continuous, and differentiable for $0 < t < T$. Assume that the feedback rules have a play
+  from each time and state. Theorem~\ref{thm:differential-lq-existence} gives conditions for this.
   \begin{enumerate}
     \item If $V$ solves the equation of Isaacs, then the saddle actions as feedback rules are a saddle
           point of the differential game, and the cost is $V$.
@@ -791,7 +791,7 @@ This chapter develops Phase~3 of GameTheoryLib:
           Riccati equation has a positive semidefinite solution on
           $[0, T]$~\cite[Remark~6.21]{BasarOlsder1999}.
     \item The same is true for all large $\gamma$~\cite[Theorem~6.19]{BasarOlsder1999}. So the game has a
-          feedback saddle whose rules have plays, and the controller attenuates every continuous
+          feedback saddle, and the controller attenuates every continuous
           disturbance.
   \end{enumerate}
 \end{theorem}

@@ -2,6 +2,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { parseArgs } from 'node:util'
+import { checkExamples } from './scripts/check-examples.mjs'
 import { checkBibliography, collectReferences } from './scripts/check-references.mjs'
 import { stripTexComments } from './website/lib/blueprint-uses.mjs'
 import { hasFreshCatalog, refreshCatalogAsync, resolveLeanEnv, root } from './website/lib/catalog.mjs'
@@ -12,11 +13,12 @@ const { values } = parseArgs({
     jobs: { type: 'string' },
     refresh: { type: 'boolean' },
     site: { type: 'boolean' },
+    'update-examples': { type: 'boolean' },
   },
 })
 
-if (values.site && (values.cache || values.refresh)) {
-  throw new Error('Cannot combine --site with --cache or --refresh.')
+if (values.site && (values.cache || values.refresh || values['update-examples'])) {
+  throw new Error('Cannot combine --site with --cache, --refresh or --update-examples.')
 }
 
 const defaultJobs = Math.min(4, Math.max(1, availableParallelism()))
@@ -110,6 +112,7 @@ function collectMathlibImports() {
     'Audit.lean',
     ...walkLean('tests'),
     'website/Inspect.lean',
+    ...walkLean('scripts'),
   ]
   const mods = new Set()
   for (const file of files) {
@@ -399,8 +402,21 @@ async function runPool(tasks, concurrency) {
   return results
 }
 
+let structures = ''
 const leanChecks = [
   { label: 'lean -EhasSorry Audit.lean', run: () => runLeanAsync('-EhasSorry', 'Audit.lean') },
+  {
+    label: 'Searching for two different structures on one type',
+    run: () => runLeanAsync('scripts/soundness/Instances.lean'),
+  },
+  {
+    label: 'Searching for structures without an example',
+    run: async () => {
+      const result = await runLeanAsync('scripts/soundness/Structures.lean')
+      structures = result.stdout
+      return { ...result, stdout: result.status === 0 ? '' : result.stdout }
+    },
+  },
 ]
 if (values.refresh || !hasFreshCatalog()) {
   leanChecks.push({
@@ -431,5 +447,12 @@ for (let i = 0; i < leanChecks.length; i++) {
   if (checkResults[i].status !== 0) failed = true
 }
 if (failed) process.exit(1)
+
+console.log('\nChecking that new theorems and structures have an example')
+const missingExamples = checkExamples(structures, values['update-examples'])
+if (missingExamples.length) {
+  for (const err of missingExamples) console.error('  ' + err)
+  process.exit(1)
+}
 
 run(process.execPath, '--test', 'website/test.mjs')

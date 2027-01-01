@@ -31,8 +31,11 @@ variable {N U : Type*} (G : StrategicGame N U)
 /-- **Strong equilibrium**: if the players in a group change their actions, then some member does
 not gain.
 
+The printed equation (1.16) asks that no member of the group gains. This is stronger than Aumann's
+definition, and the book's own example does not satisfy it. Here, one member is enough.
+
 Reference: Lasaulce & Tembine, *Game Theory and Learning for Wireless Networks* (2011), §1.5.4.2,
-equation (1.16) (Aumann). -/
+equation (1.16), corrected (Aumann). -/
 def IsStrongEquilibrium [LE U] (p : G.Profile) : Prop :=
   ∀ S : Set N, S.Nonempty → ∀ q : G.Profile, (∀ i ∉ S, q i = p i) →
     ∃ i ∈ S, G.payoff q i ≤ G.payoff p i

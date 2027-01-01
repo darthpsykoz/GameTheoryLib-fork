@@ -32,6 +32,7 @@ files, and runs the full verification suite. Keep `lean-toolchain` and
 | One Lean module + pillar tests | `lake build --wfail GameTheoryLib.NormalForm.TwoPlayer tests.NormalFormConsumer` (substitute your module/suite) |
 | Cached consumer test suite | `lake test --wfail` |
 | Full Lean + tests + audit | `lake build --wfail GameTheoryLib tests` then `lake env lean -EhasSorry Audit.lean` |
+| Independent checker and search for contradictions | `node scripts/soundness.mjs` (slow, after `node check.mjs`) |
 | Website / blueprint / docs only | `node check.mjs --site` or `node website/build.mjs --serve` |
 
 ### Library conventions
@@ -135,6 +136,20 @@ papers, and cached consumer test suites under `tests/` (also runnable via
 refreshes `website/catalog.json` when Lean sources changed, and runs all
 website tests.
 
+Some of the checks look for statements that are proved but say nothing:
+
+- Every theorem in [Audit.lean](Audit.lean) needs an example or a consumer test, and every
+  structure needs a named example without hypotheses, for instance in
+  [tests/StructureExamples.lean](tests/StructureExamples.lean). The exceptions are listed in
+  [theorems-without-example.txt](scripts/soundness/theorems-without-example.txt) and
+  [structures-without-example.txt](scripts/soundness/structures-without-example.txt). These lists
+  may only get shorter. After adding an example, run `node check.mjs --update-examples`.
+- [Instances.lean](scripts/soundness/Instances.lean) rejects a statement with two different
+  structures on one type, such as two topologies.
+- `node scripts/soundness.mjs` runs in a separate job. It checks all proofs again with `nanoda`, a
+  checker that is independent of Lean's kernel, and
+  [tries to prove `False`](scripts/soundness/Contradictions.lean) from the hypotheses of each theorem.
+
 ```sh
 git status --short
 git diff --cached --check
@@ -142,6 +157,7 @@ git diff --cached --check
 
 Open a pull request into `main` citing the textbook or paper reference for any
 new mathematical statement. The [Check workflow](.github/workflows/check.yml)
-runs `node check.mjs --cache` and verifies that tracked files stay clean.
+runs `node check.mjs --cache`, verifies that tracked files stay clean, and runs
+`node scripts/soundness.mjs`.
 Merging to `main` automatically deploys the verified site via
 [pages.yml](.github/workflows/pages.yml).

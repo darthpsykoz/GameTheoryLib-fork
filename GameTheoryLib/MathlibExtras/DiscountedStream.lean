@@ -22,7 +22,8 @@ public section
 open Filter Finset
 open scoped Topology
 
-/-- Discounted average with weight `1 - δ` on the first observation. -/
+/-- Discounted average with weight `1 - δ` on the first observation. It is meaningful if the series
+converges, for example for `|δ| < 1` and bounded `r`. Otherwise it is `0` by convention. -/
 @[expose] noncomputable def discountedAverage (δ : ℝ) (r : ℕ → ℝ) : ℝ :=
   (1 - δ) * ∑' t : ℕ, δ ^ t * r t
 

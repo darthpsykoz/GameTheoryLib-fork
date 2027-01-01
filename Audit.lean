@@ -2329,6 +2329,7 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.Deadline.isEquilibrium_iff
 #print axioms GameTheoryLib.Examples.Deadline.not_isTimeConsistent
 #print axioms GameTheoryLib.Examples.TugOfWar.solvesIsaacs
+#print axioms GameTheoryLib.Examples.TugOfWar.isFeedbackSaddle
 #print axioms GameTheoryLib.Examples.TugOfWar.cost_eq
 #print axioms GameTheoryLib.Examples.SplitTheUnit.nashSolution_eq
 #print axioms GameTheoryLib.Examples.SplitTheUnit.tendsto_proposerShare_nashSolution

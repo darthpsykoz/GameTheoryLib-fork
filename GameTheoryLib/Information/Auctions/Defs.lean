@@ -18,6 +18,10 @@ highest bid wins, and ties can be broken by any rule.
 
 The strategy of buyer `i` is a function from values to bids. The expected payoff averages over the
 values of all buyers and then replaces the bid of `i`, so her own coordinate does not matter.
+
+The averages are Bochner integrals, which are `0` by convention if the function is not integrable.
+So `interimPayoff`, `expectedPayment` and `revenue` are averages only for strategies with
+integrable payoffs, such as bounded measurable bids.
 -/
 
 namespace GameTheoryLib
@@ -38,16 +42,22 @@ structure SealedBidAuction (N : Type*) where
   /-- The expected payment of a buyer. -/
   pay : (N → ℝ) → N → ℝ
 
-/-- The highest bid wins. The rule for ties is free. -/
+/-- The highest bid wins. The rule for ties is free, but there is only one object: the winning
+probabilities of any group of buyers add up to at most one. -/
 structure IsHighestBidRule (win : (N → ℝ) → N → ℝ) : Prop where
   /-- Probabilities are nonnegative. -/
   nonneg : ∀ b i, 0 ≤ win b i
-  /-- Probabilities are at most one. -/
-  le_one : ∀ b i, win b i ≤ 1
+  /-- At most one buyer gets the object. -/
+  sum_le_one : ∀ b (s : Finset N), ∑ i ∈ s, win b i ≤ 1
   /-- A bid above all others wins. -/
   eq_one : ∀ b i, (∀ j, j ≠ i → b j < b i) → win b i = 1
   /-- A bid below another one loses. -/
   eq_zero : ∀ b i j, b i < b j → win b i = 0
+
+/-- Probabilities are at most one. -/
+theorem IsHighestBidRule.le_one {win : (N → ℝ) → N → ℝ} (h : IsHighestBidRule win) (b : N → ℝ)
+    (i : N) : win b i ≤ 1 := by
+  simpa using h.sum_le_one b {i}
 
 open Classical in
 /-- The object goes to one of the highest bidders, with equal probabilities. -/
@@ -58,11 +68,14 @@ noncomputable def equalTieRule [Fintype N] (b : N → ℝ) (i : N) : ℝ :=
 /-- Under equal tie-breaking, the highest bid wins. -/
 theorem isHighestBidRule_equalTieRule [Fintype N] : IsHighestBidRule (equalTieRule (N := N)) where
   nonneg b i := by unfold equalTieRule; split_ifs <;> positivity
-  le_one b i := by
-    unfold equalTieRule
-    split_ifs with h
-    · exact Nat.cast_inv_le_one _
-    · exact zero_le_one
+  sum_le_one b s := by
+    classical
+    calc ∑ i ∈ s, equalTieRule b i ≤ ∑ i, equalTieRule b i :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ s) fun i _ _ => by
+            unfold equalTieRule; split_ifs <;> positivity
+      _ ≤ 1 := by
+          simp only [equalTieRule, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+          exact mul_inv_le_one
   eq_one b i h := by
     classical
     have hi : ∀ j, b j ≤ b i := fun j => by

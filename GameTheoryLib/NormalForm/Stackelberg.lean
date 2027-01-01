@@ -55,6 +55,11 @@ def IsStackelbergResponse (rule : TieBreaking) (a : A) (b : B) : Prop :=
 under that same rule giving the leader at most the equilibrium payoff.
 For the pessimistic rule this realizes the leader's guaranteed payoff.
 
+Each row needs a response that attains the extreme. If the follower has finitely many actions, at
+least one, and the payoffs are linearly ordered, then there is one. Otherwise, this is stricter than
+a definition with the infimum or supremum over the responses of
+the follower, which also allows extremes that are not attained.
+
 Reference: Başar & Olsder, *Dynamic Noncooperative Game Theory* (2nd ed.), Definitions 3.27–3.28. -/
 def IsStackelbergEquilibrium (rule : TieBreaking) (a : A) (b : B) : Prop :=
   G.IsStackelbergResponse rule a b ∧

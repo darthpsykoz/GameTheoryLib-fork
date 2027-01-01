@@ -68,7 +68,8 @@ noncomputable def sharedPush : DifferentialGame ℝ (Fin 2 → ℝ) (Fin 2 → �
   runningCost _ _ a i := a i ^ 2
   terminalCost x _ := x ^ 2
 
-example : sharedPush.IsFeedbackNash (A := fun _ => ℝ) fun t x _ => -(x / (4 - 3 * t)) := by
+theorem sharedPush_isFeedbackNash :
+    sharedPush.IsFeedbackNash (A := fun _ => ℝ) fun t x _ => -(x / (4 - 3 * t)) := by
   have hne {t : ℝ} (ht : t ≤ 1) : 4 - 3 * t ≠ 0 := by linarith
   have hV {t : ℝ} (ht : t < 1) (x v : ℝ) :
       DifferentiableAt ℝ (fun z : ℝ × ℝ => z.2 ^ 2 / (4 - 3 * z.1)) (t, x) ∧
@@ -98,7 +99,7 @@ example : sharedPush.IsFeedbackNash (A := fun _ => ℝ) fun t x _ => -(x / (4 - 
     rfl
   refine isFeedbackNash_of_stageNash (V := fun _ z => z.2 ^ 2 / (4 - 3 * z.1))
     (fun i => ⟨?_, fun t ht x => (hV ht.2 x 0).1⟩) (fun i y => ?_) (fun i t ht y => ?_)
-    fun t ht y i (d : ℝ) => ?_
+    (fun t ht y i (d : ℝ) => ?_) fun s hs x₀ => ?_
   · exact ContinuousOn.div (f := fun z : ℝ × ℝ => z.2 ^ 2) (g := fun z => 4 - 3 * z.1)
       (by fun_prop) (by fun_prop) fun z hz => hne hz.1.2
   · norm_num [sharedPush]
@@ -115,6 +116,33 @@ example : sharedPush.IsFeedbackNash (A := fun _ => ℝ) fun t x _ => -(x / (4 - 
     rw [← sub_nonneg]
     convert key using 1
     fin_cases i <;> simp <;> field_simp <;> ring
+  -- The velocity `-2 * x / (4 - 3 * t)` is Lipschitz in the state, so the rules have plays.
+  · suffices h : ∃ x : ℝ → ℝ, x s = x₀ ∧
+        (sharedPush.playerGame 0).IsPlay s x fun t _ => -(x t / (4 - 3 * t)) by
+      obtain ⟨x, hx₀, hx⟩ := h
+      exact ⟨x, hx₀, fun _ => ⟨hx.continuousOn, hx.hasDerivWithinAt, hx.integrable⟩⟩
+    refine DifferentialGame.exists_isPlay (G := sharedPush.playerGame 0) (K := 2)
+      (p := fun t x _ => -(x / (4 - 3 * t))) hs.2 (fun t ht => ?_) (fun x => ?_) ?_ x₀
+    · have h : 1 ≤ 4 - 3 * t := by linarith [show t ≤ 1 from ht.2]
+      refine LipschitzWith.of_dist_le_mul fun x y => ?_
+      have e : -(x / (4 - 3 * t)) + -(x / (4 - 3 * t)) - (-(y / (4 - 3 * t)) + -(y / (4 - 3 * t))) =
+          -(2 * ((x - y) / (4 - 3 * t))) := by ring
+      change dist (-(x / (4 - 3 * t)) + -(x / (4 - 3 * t)))
+        (-(y / (4 - 3 * t)) + -(y / (4 - 3 * t))) ≤ 2 * dist x y
+      rw [Real.dist_eq, e, abs_neg, abs_mul, abs_two, abs_div,
+        abs_of_pos (by linarith : 0 < 4 - 3 * t), Real.dist_eq]
+      exact mul_le_mul_of_nonneg_left (div_le_self (abs_nonneg _) h) zero_le_two
+    · have h (t : ℝ) (ht : t ∈ Icc s sharedPush.horizon) := hne ht.2
+      simp only [playerGame, sharedPush]
+      fun_prop (disch := assumption)
+    · have h (z : ℝ × ℝ) (hz : z ∈ Icc s sharedPush.horizon ×ˢ univ) := hne hz.1.2
+      simp only [playerGame, sharedPush]
+      fun_prop (disch := assumption)
+
+-- Without the first field, rules that no play can follow would be a saddle.
+example (G : DifferentialGame ℝ (ℝ × ℝ) ℝ) {p q : ℝ → ℝ → ℝ} (hT : 0 ≤ G.horizon)
+    (h : ∀ x, ¬G.IsPlay 0 x fun t => (p t (x t), q t (x t))) : ¬G.IsFeedbackSaddle p q :=
+  fun hpq => let ⟨x, _, hx⟩ := hpq.exists_isPlay 0 ⟨le_rfl, hT⟩ 0; h x hx
 
 end Differential
 

@@ -8,6 +8,7 @@ Follow `[GS92]` §§2–3. The chapter states Shitovitz's theorem and omits the 
    So there are three kinds of changes: some small traders improve, some small traders leave, and a large trader improves.
 3. **Convexity.** Only the large traders need convex preferences. They mix the bundles in the allocation with a better bundle.
 4. **Assumptions.** We only need monotone preferences and measurable preferences of the small traders. We also assume that there are some small traders (`μ ≠ 0`).
+   Our efficiency prices are weaker than in the chapter: a better bundle does not cost less, but it can cost the same. In the chapter, it costs more. This would need the continuous and strongly monotone preferences of the chapter.
 5. **The example.** In [OneCompany.lean](../GameTheoryLib/Examples/Coalitional/OneCompany.lean), we check one stable allocation of the chapter, not the whole core.
 
 EconCSLib and LeanInfoTheory are not used here.

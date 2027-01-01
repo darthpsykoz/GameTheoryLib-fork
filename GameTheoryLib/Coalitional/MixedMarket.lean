@@ -84,7 +84,8 @@ def IsStable [Fintype J] [Fintype L] (f : T → L → ℝ) (y : J → L → ℝ)
       ¬((∀ᵐ t ∂μ.restrict S, M.small.Prefers t (g t) (f t)) ∧
         ∀ j ∈ K, M.large.Prefers j (z j) (y j))
 
-/-- **Efficiency prices.** No better bundle costs less than the bundle in the allocation.
+/-- **Efficiency prices.** No better bundle costs less than the bundle in the allocation. The source
+asks for more: each better bundle costs more than the bundle in the allocation.
 
 Reference: Gabszewicz and Shitovitz, *The Core in Imperfectly Competitive Economies* (1992), §2. -/
 @[expose]
@@ -374,7 +375,8 @@ such that almost every small trader gets a bundle that costs at most as much as 
 prices are not negative, and their sum is one.
 
 Reference: Gabszewicz and Shitovitz, *The Core in Imperfectly Competitive Economies* (1992),
-Theorem 3.1. There, the number of large traders can be infinite. -/
+Theorem 3.1. There, the number of large traders can be infinite, and each better bundle costs more
+than the bundle in the allocation. This needs stronger assumptions on the preferences. -/
 theorem IsStable.exists_prices [Fintype J] [IsFiniteMeasure μ] [NoAtoms μ] [NeZero μ] [Nonempty L]
     (hs : M.small.IsMonotone) (hl : M.large.IsMonotone) (hconv : M.HasConvexLargePreferences)
     (he : Integrable M.small.endowment μ) (hmeas : M.small.HasMeasurablePreferences μ)

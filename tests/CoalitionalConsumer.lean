@@ -1079,3 +1079,23 @@ example {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (G : CoalitionalGam
     rw [hB, hx]
 
 end Partners
+
+section PublicGoods
+
+-- If a single player lives alone, then a Lindahl equilibrium is the best program.
+example {A B : Type} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+    {E : PublicEconomy Unit A B} {p : A →ₗ[ℝ] ℝ} {q : Unit → B →ₗ[ℝ] ℝ} {x x' : Unit → A} {y y' : B}
+    (h : E.IsLindahl p q x y) (h' : E.IsProgram Finset.univ x' y') :
+    E.utility () (x' ()) y' ≤ E.utility () (x ()) y := by
+  obtain ⟨i, hi⟩ := h.exists_utility_le h'
+  exact hi
+
+-- The sum rule for one function: the price is the cost.
+example {b : ℝ → ℝ} {c : ℝ →L[ℝ] ℝ} {y : ℝ} (hb : ConcaveOn ℝ Set.univ b)
+    (hb' : Continuous b) (h : IsMaxOn (fun y => ∑ _i : Unit, b y - c y) Set.univ y) :
+    ∃ q : Unit → ℝ →L[ℝ] ℝ, q () = c := by
+  obtain ⟨q, hq, -⟩ := MathlibExtras.exists_sum_eq_and_isMaxOn convex_univ (by simp)
+    (fun _ : Unit => hb) (fun _ => hb'.continuousOn) (Set.mem_univ y) h
+  exact ⟨q, by simpa using hq⟩
+
+end PublicGoods

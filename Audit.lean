@@ -2438,6 +2438,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RestlessPartners.not_isIndividuallyStable
 #print axioms GameTheoryLib.Examples.RestlessPartners.isContractuallyStable
 
+-- Public goods, personal prices and voluntary gifts (8AV)
+#print axioms GameTheoryLib.MathlibExtras.exists_sum_eq_and_isMaxOn
+#print axioms GameTheoryLib.PublicEconomy.IsLindahl.isStable
+#print axioms GameTheoryLib.PublicEconomy.IsLindahl.exists_utility_le
+#print axioms GameTheoryLib.PublicEconomy.exists_isLindahl_iff
+#print axioms GameTheoryLib.PublicEconomy.exists_isLindahl_isStable
+#print axioms GameTheoryLib.total_gift_le_of_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.StreetLamps.isLindahl_lamps
+#print axioms GameTheoryLib.Examples.StreetLamps.isStable_lamps
+#print axioms GameTheoryLib.Examples.StreetLamps.isNashEquilibrium_gifts_iff
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

@@ -1262,3 +1262,15 @@ example (K : DeliveryContract) {x y x' y' : NNReal}
   hu y y' (K.isNashEquilibrium_expectation_iff.1 h).2 (K.isNashEquilibrium_reliance_iff.1 h').2
 
 end ContractDamages
+
+section VoluntaryGifts
+
+-- If it is best to spend nothing, then nobody gives anything.
+example {b : Fin 2 → ℝ → ℝ} (hb : ∀ i, ConcaveOn ℝ (Set.Ici 0) (b i))
+    (hmono : ∀ i, StrictMonoOn (b i) (Set.Ici 0)) {z : Fin 2 → NNReal}
+    (hz : (giftGame b).IsNashEquilibrium z)
+    (h : IsMaxOn (fun Y => ∑ i, b i Y - Y) (Set.Ici 0) 0) : ∑ i, (z i : ℝ) = 0 :=
+  (total_gift_le_of_isNashEquilibrium hb hmono hz le_rfl h).antisymm
+    (Finset.sum_nonneg fun i _ => (z i).2)
+
+end VoluntaryGifts

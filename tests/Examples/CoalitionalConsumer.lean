@@ -547,3 +547,14 @@ example (P : Finpartition (Finset.univ : Finset (Fin 3))) :
     (CoalitionalGame.isIndividuallyStable_of_mem_coreFor hx)
 
 end RestlessPartners
+
+section StreetLamps
+
+-- One house alone gives the best amount.
+example {z : Fin 1 → NNReal}
+    (h : (giftGame fun (_ : Fin 1) y => 2 * √y).IsNashEquilibrium z) :
+    IsMaxOn (fun y => ∑ _i : Fin 1, 2 * √y - y) (Set.Ici 0) (∑ i, (z i : ℝ)) := by
+  rw [(StreetLamps.isNashEquilibrium_gifts_iff one_pos).1 h]
+  simpa using StreetLamps.isMaxOn_square 1
+
+end StreetLamps

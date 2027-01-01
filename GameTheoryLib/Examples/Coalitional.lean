@@ -28,6 +28,7 @@ public import GameTheoryLib.Examples.Coalitional.SecurityCouncil
 public import GameTheoryLib.Examples.Coalitional.SellerAndTwoBuyers
 public import GameTheoryLib.Examples.Coalitional.SquareGame
 public import GameTheoryLib.Examples.Coalitional.StandardsOfBehavior
+public import GameTheoryLib.Examples.Coalitional.StreetLamps
 public import GameTheoryLib.Examples.Coalitional.Talmud
 public import GameTheoryLib.Examples.Coalitional.ThreeHouses
 public import GameTheoryLib.Examples.Coalitional.ThreeTowns

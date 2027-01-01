@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AU | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AV | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4234,6 +4234,18 @@ If all coalitions can form, then each way to split the players can be unstable. 
 **Example.** Three players form [pairs that never last](GameTheoryLib/Examples/Coalitional/RestlessPartners.lean). With fixed payoffs, no partition is stable, although two players always agree about the coalitions to which both belong. This contradicts a claim of the source as it is printed, see the [errata](plans/HGT-errata.md#players-who-agree-about-coalitions). With shared payoffs, a single player can always move, but not if the old partner must agree.
 
 **Plan & Read.** [Implementation plan](plans/8AU.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Gre94]` §§5 and 6.
+
+### 8AV Public goods, personal prices and voluntary gifts
+
+All players use the same amount of a public good. Who should pay for it?
+
+- [x] **[Personal prices are stable](GameTheoryLib/Coalitional/PublicGoods.lean).** In a Lindahl equilibrium, each player has an own price for the public good, and all players want the same amount. Then no coalition can do better with its own goods (`PublicEconomy.IsLindahl.isStable`). This is a theorem of Foley.
+- [x] **[Personal prices exist](GameTheoryLib/Coalitional/LindahlPrices.lean).** Let utility be money plus a concave benefit. Then an amount has personal prices if and only if it is best for all players together (`PublicEconomy.exists_isLindahl_iff`).
+- [x] **[Gifts are too small](GameTheoryLib/NormalForm/VoluntaryGifts.lean).** If each player gives what it likes, then the total is not larger than any efficient amount (`total_gift_le_of_isNashEquilibrium`).
+
+**Example.** The `n` houses in a [dark street](GameTheoryLib/Examples/Coalitional/StreetLamps.lean) should spend `n ^ 2` on lamps. Personal prices reach this amount. With gifts, the total is always `1`.
+
+**Plan & Read.** [Implementation plan](plans/8AV.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Kur94]` §2.
 
 ---
 

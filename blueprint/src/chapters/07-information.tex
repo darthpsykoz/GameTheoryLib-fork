@@ -35,6 +35,8 @@ statistical channels and information design govern optimality and equilibrium.
         information and a common prior.
   \item \textbf{Goals with private information (Phase~5AV).}
         \leanmod{GameTheoryLib.Information.Bayesian.Implementation} treats rules of a game whose equilibria all lead to a goal.
+  \item \textbf{The electronic mail game (Phase~5AW).}
+        \leanmod{GameTheoryLib.Examples.Information.ElectronicMail} is about messages that confirm other messages.
   \item \textbf{Auctions (Phases~5R--5T).}
         \leanmod{GameTheoryLib.Information.Auctions} treats sealed bids for one object,
         the revenue equivalence theorem, buyers who avoid risk, reserve prices and entry fees.
@@ -2568,4 +2570,77 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
 \begin{proof}
   \leanok
   There are finitely many strategies, so this is a calculation. In the bad equilibrium, both players always report the second type.
+\end{proof}
+
+\section{The electronic mail game}
+
+\begin{definition}[Confirmed messages]
+  \label{def:mail-game}
+  \lean{GameTheoryLib.Examples.ElectronicMail.pay, GameTheoryLib.Examples.ElectronicMail.type, GameTheoryLib.Examples.ElectronicMail.low, GameTheoryLib.Examples.ElectronicMail.weight_add, GameTheoryLib.Examples.ElectronicMail.game, GameTheoryLib.Examples.ElectronicMail.weights_belief, GameTheoryLib.Examples.ElectronicMail.unsure}
+  \leanok
+  \uses{def:subjective-game}
+  Two players choose $A$ or $B$. In the normal state, both get $M > 0$ if both choose $A$, and $0$ if both choose $B$. In the unusual state, both get $M$ for $B$ and $0$ for $A$. A player who chooses $B$ alone gets $-L$. A player who chooses $A$ alone
+  gets a number that is not negative. It can depend on the player and the state.
+
+  The first player knows the state. If it is unusual, then the first player sends a message, and each message that arrives is confirmed by a message to the other player. This stops when a message is lost. Let $P(n) > 0$ be the probability that
+  $n$ messages are sent, where $n = 0$ means that the state is normal. Each player only knows the number of the own messages and of the messages that arrived. So for each $n$, exactly one player cannot distinguish $n$ and $n + 1$ messages. The beliefs are the conditional
+  probabilities~\cite[Exercise~9.46]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Almost common knowledge]
+  \label{thm:mail-beliefs}
+  \lean{GameTheoryLib.Examples.ElectronicMail.iterate_believes, GameTheoryLib.Examples.ElectronicMail.not_isCommonBelief}
+  \leanok
+  \uses{def:mail-game, def:belief-space}
+  For an event $E$, let $K(E)$ be the event that both players believe in $E$. Let $U$ be the event that the state is unusual. Then $K^k(U)$ is the event that more than $k$ messages are sent. So $U$ is never a common belief.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-belief}
+  After $n \ge 1$ messages, one player considers $n - 1$ and $n$ messages possible, and the other player considers $n$ and $n + 1$ messages possible. So both believe that there are more than $k$ messages if and only if $n - 1 > k$. The second claim follows,
+  because in finitely many steps one can go from $n$ to $0$.
+\end{proof}
+
+\begin{theorem}[The electronic mail game]
+  \label{thm:mail-game}
+  \lean{GameTheoryLib.Examples.ElectronicMail.isBayesianEquilibrium_iff, GameTheoryLib.Examples.ElectronicMail.isBayesianEquilibrium_iff_of_pos}
+  \leanok
+  \uses{def:mail-game}
+  Let $L \ge 0$, $M > 0$, and $M P(n + 1) < L P(n)$ for all $n$. Then there is exactly one Bayesian equilibrium in which the first player chooses $A$ in the normal state: both players always choose $A$. If the first player has a positive payoff for $A$ alone
+  in the normal state, then there is no other equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let a player consider $n$ and $n + 1$ messages possible, and let the other player choose $A$ after $n$ messages. Then $B$ gives at most $(-L P(n) + M P(n + 1)) / (P(n) + P(n + 1)) < 0$, and $A$ gives at least $0$. So the player chooses $A$. By induction on $n$, both
+  players choose $A$ after $n$ messages. Conversely, if the other player always chooses $A$, then $B$ gives $-L \le 0$, so $A$ is a best reply. For the last claim, in the normal state $A$ gives the first player a positive payoff, and $B$ does not.
+\end{proof}
+
+\begin{theorem}[The story with lost messages]
+  \label{thm:mail-story}
+  \lean{GameTheoryLib.Examples.ElectronicMail.mail, GameTheoryLib.Examples.ElectronicMail.mail_pos, GameTheoryLib.Examples.ElectronicMail.hasSum_mail, GameTheoryLib.Examples.ElectronicMail.mail_succ_lt, GameTheoryLib.Examples.ElectronicMail.isBayesianEquilibrium_mail_iff}
+  \leanok
+  \uses{def:mail-game}
+  Let the state be unusual with probability $p \in (0, \frac12]$, and let each message be lost with probability $\varepsilon \in (0, 1)$. Let $0 < M \le L$. Then the first claim of Theorem~\ref{thm:mail-game} is true. So for a very small $\varepsilon$, the players know a lot about each other with a high probability, but the
+  messages do not change what they do~\cite{Rubinstein1989}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:mail-game}
+  Here $P(0) = 1 - p$ and $P(n + 1) = p (1 - \varepsilon)^n \varepsilon$. These numbers add up to one. They decrease, because $p \varepsilon < p \le 1 - p$.
+\end{proof}
+
+\begin{proposition}[Both players know the state]
+  \label{prop:mail-known-state}
+  \lean{GameTheoryLib.Examples.ElectronicMail.isNashEquilibrium_stateGame}
+  \leanok
+  \uses{def:mail-game, def:nash-eq}
+  In the unusual state, let the payoff for $A$ alone be at most $M$. If both players know the state, then it is a Nash equilibrium that both choose $B$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Both get $M$, and a player who moves to $A$ gets at most $M$.
 \end{proof}

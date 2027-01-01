@@ -758,3 +758,14 @@ example {N Ω : Type*} {p : StdSimplex ℝ Ω} {F : N → Setoid Ω} {f : Ω →
   (h.abs_sub_le hω (by norm_num) hf₀ hf₁ i j).trans (by norm_num)
 
 end CommonPBelief
+
+section Jury
+
+open Jury
+
+-- With 101 sincere jurors whose signals are right in 80 % of the cases, the majority convicts less
+-- than 2 % of the innocent defendants.
+example : convictionProb (4 / 5) 51 (fun _ : Fin 101 => sincere) false ≤ 1 / 50 :=
+  (errors_sincere_le (m := 50) (by norm_num) (by norm_num) (by simp)).1.trans (by norm_num)
+
+end Jury

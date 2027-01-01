@@ -1047,6 +1047,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OneMessage.isInformationEquilibrium_iff
 #print axioms GameTheoryLib.Examples.OneMessage.commonKnowledge_not_enough
 
+-- Phase 5BD · Voting in a jury
+#print axioms GameTheoryLib.Jury.isNashEquilibrium_sincere
+#print axioms GameTheoryLib.Jury.errors_sincere_le
+#print axioms GameTheoryLib.Jury.tendsto_errors_sincere
+#print axioms GameTheoryLib.Jury.isNashEquilibrium_unanimity_iff
+#print axioms GameTheoryLib.Jury.existsUnique_isNashEquilibrium_unanimity
+#print axioms GameTheoryLib.Jury.tendsto_errors_unanimity
+#print axioms GameTheoryLib.Jury.exists_le_errors_unanimity
+#print axioms GameTheoryLib.Examples.ThreeJurors.errors_majority
+#print axioms GameTheoryLib.Examples.ThreeJurors.errors_unanimity
+#print axioms GameTheoryLib.Examples.ThreeJurors.eventually_lt_conviction
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

@@ -567,3 +567,19 @@ example : Search.privatePrice 1 id 4 1 2 0 = 5 / 3 := by
   norm_num
 
 end TwoBakeries
+
+section ThreeJurors
+
+open GameTheoryLib.Examples.ThreeJurors Jury
+
+-- Three jurors make the wrong decision more often if they must agree.
+example {x : Bool → unitInterval}
+    (h : (game (Fin 3) (4 / 5) 3).IsNashEquilibrium (fun _ => x)) (hx : x true ≠ x false) :
+    (game (Fin 3) (4 / 5) 3).payoff (fun _ => x) 0 <
+      (game (Fin 3) (4 / 5) 2).payoff (fun _ => sincere) 0 := by
+  obtain ⟨h₁, h₂⟩ := errors_unanimity h hx
+  obtain ⟨-, h₃, h₄⟩ := errors_majority
+  simp only [game]
+  linarith
+
+end ThreeJurors

@@ -3130,6 +3130,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.StubbornPrisoners.isBayesianEquilibrium_iff
 #print axioms GameTheoryLib.Examples.StubbornPrisoners.cooperation
 
+-- Phase 10P · The theorem of Benoît and Krishna
+#print axioms GameTheoryLib.FinitelyRepeated.exists_isSubgamePerfectFor_of_deters
+#print axioms GameTheoryLib.FinitelyRepeated.folk_subgamePerfect_of_playerSpecific
+#print axioms GameTheoryLib.FinitelyRepeated.folk_subgamePerfect_minmax
+#print axioms GameTheoryLib.FinitelyRepeated.folk_subgamePerfect_of_interior
+#print axioms GameTheoryLib.Examples.SevereThreats.four_le_payoff
+#print axioms GameTheoryLib.Examples.SevereThreats.folk
+#print axioms GameTheoryLib.Examples.SevereThreats.low_payoffs
+#print axioms GameTheoryLib.Examples.SevereThreats.high_payoffs
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

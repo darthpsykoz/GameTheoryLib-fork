@@ -1568,3 +1568,18 @@ example {N : Type*} {S : StrategicGame N ℝ} (x e : S.Profile) :
   ⟨play_plans (fun _ => false) (by norm_num), play_plans_last (fun _ => false) rfl⟩
 
 end TriggerTypes
+
+section MinmaxFolk
+
+open StrategicGame in
+-- A vector above the minmax values can be reached even if it is bad for everybody.
+example {N : Type*} [DecidableEq N] [Finite N] {S : StrategicGame N ℝ}
+    [∀ i, Finite (S.strategy i)] (hS : ∀ i, ∃ a b, S.IsNashEquilibrium a ∧ S.IsNashEquilibrium b ∧
+      S.payoff a i < S.payoff b i) (hint : (interior S.feasiblePayoffs).Nonempty) {v : N → ℝ}
+    (hv : v ∈ S.pureIR) : ∃ T σ, S.IsSubgamePerfectFor T σ ∧
+      ∀ i, (S.finitelyRepeated T).payoff σ i < v i + 1 := by
+  obtain ⟨T, hT⟩ := FinitelyRepeated.folk_subgamePerfect_of_interior hS hint hv one_pos
+  obtain ⟨σ, hσ, h⟩ := hT T le_rfl
+  exact ⟨T, σ, hσ, fun i => by linarith [(abs_lt.1 (h i)).2]⟩
+
+end MinmaxFolk

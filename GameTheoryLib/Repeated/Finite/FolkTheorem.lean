@@ -67,10 +67,11 @@ theorem exists_path [Fintype N] {v : N → ℝ} (hv : v ∈ S.feasiblePayoffs) :
   ⟨y, hy⟩
 
 /-- All players in turn, again and again. -/
-private noncomputable def turn [Fintype N] [Nonempty N] (s : ℕ) : N :=
+@[expose] noncomputable def turn [Fintype N] [Nonempty N] (s : ℕ) : N :=
   (Fintype.equivFin N).symm ⟨s % Fintype.card N, Nat.mod_lt _ Fintype.card_pos⟩
 
-private theorem sum_turn [Fintype N] [Nonempty N] (f : N → ℝ) (c : ℕ) :
+/-- After `c` turns of all players, each player had `c` turns. -/
+theorem sum_turn [Fintype N] [Nonempty N] (f : N → ℝ) (c : ℕ) :
     ∑ s ∈ Finset.range (c * Fintype.card N), f (turn s) = c * ∑ j, f j := by
   have hone : ∑ s ∈ Finset.range (Fintype.card N), f (turn s) = ∑ j, f j := by
     rw [Finset.sum_range, ← Equiv.sum_comp (Fintype.equivFin N).symm]

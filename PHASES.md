@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10O | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10P | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -5438,6 +5438,17 @@ In the prisoners' dilemma with a fixed number of rounds, rational players never 
 **Example.** In the [prisoners' dilemma](GameTheoryLib/Examples/Repeated/StubbornPrisoners.lean) with the payoffs $6, 5, 1, 0$, the plan is an equilibrium if and only if each player is stubborn with a probability of at least $1/5$.
 
 **Plan & Read.** [Implementation plan](plans/10O.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[Gea94]` §12.
+
+### 10P Strong threats in a fixed number of rounds
+
+In 10K, a player who deviates gets a bad equilibrium of the stage game. So nobody gets less than in this equilibrium. Benoît and Krishna showed that stronger threats are also credible, if there are enough rounds.
+
+- [x] **[Simple plans](GameTheoryLib/Repeated/Finite/PenalCodes.lean).** There is a main path and a punishment path for each player, and they depend on the number of rounds that are left. It is enough to check one deviation from each path (`FinitelyRepeated.exists_isSubgamePerfectFor_of_deters`).
+- [x] **[The theorem of Benoît and Krishna](GameTheoryLib/Repeated/Finite/MinmaxFolk.lean).** Each player has two equilibria of the stage game with different payoffs, and no two players have equivalent utilities. Then, for many rounds, each feasible payoff vector above the minmax values is almost the payoff of a subgame-perfect plan (`FinitelyRepeated.folk_subgamePerfect_minmax`).
+
+**Example.** In a [game with two equilibria](GameTheoryLib/Examples/Repeated/SevereThreats.lean), each equilibrium gives both players at least $4$, but the minmax value is $1$. If there are enough rounds, then both players can get almost $2$, or almost $13$.
+
+**Plan & Read.** [Implementation plan](plans/10P.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.4.
 
 ---
 

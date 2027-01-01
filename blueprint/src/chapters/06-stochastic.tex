@@ -90,6 +90,10 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{A little irrationality (Phase~10O).}
         \leanmod{GameTheoryLib.Repeated.Finite.TriggerTypes} shows that rational players can cooperate
         for a fixed number of rounds if some players could be irrational.
+  \item \textbf{The theorem of Beno\^it and Krishna (Phase~10P).}
+        \leanmod{GameTheoryLib.Repeated.Finite.PenalCodes} and
+        \leanmod{GameTheoryLib.Repeated.Finite.MinmaxFolk} prove a folk theorem for a fixed number of
+        rounds with credible threats and the minmax values.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4429,4 +4433,78 @@ Throughout this section, each player's stage payoffs are bounded.
   \leanok
   \uses{thm:stubborn-equilibrium, thm:stubborn-play}
   Here $\ell_i = 1 + 5 \varepsilon$, and the condition is $6 + 1 \le 5 + 1 + 5 \varepsilon$.
+\end{proof}
+
+\section{Strong threats in a fixed number of rounds}
+
+The stage game $S$ is played $T$ times. Let $u_i$ be the payoffs of $S$, and let $m_i$ be the minmax values. For actions $x$, let $(b, x_{-i})$ be the same actions, but with $b$ for player $i$.
+
+\begin{theorem}[Simple plans for $T$ rounds]
+  \label{thm:finite-simple-plan}
+  \lean{GameTheoryLib.FinitelyRepeated.Deters, GameTheoryLib.FinitelyRepeated.exists_isSubgamePerfectFor_of_deters}
+  \leanok
+  \uses{def:finite-subgame-perfect}
+  For each number of rounds $n$, let there be a main path $P^0(n)$ and a path $P^j(n)$ for each player $j$. A path consists of actions $P^k_0(n), P^k_1(n), \dots$ for all players. Suppose that for each of these paths, all $n$, all $t < n$, all players $i$ and all actions $b$ of player $i$,
+  \[
+    u_i\bigl(b, P^k_t(n)_{-i}\bigr) + \sum_{s < n - t - 1} u_i\bigl(P^i_s(n - t - 1)\bigr) \le \sum_{s = t}^{n - 1} u_i\bigl(P^k_s(n)\bigr).
+  \]
+  Then for each $T$, some subgame-perfect profile for $T$ rounds leads to the main path $P^0(T)$. Compare~\cite[\S2.6]{MailathSamuelson2006} for the infinite game.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-value}
+  The history determines a current path and the round in which it started. If player $j$ alone leaves the current path, then $P^j$ starts in the next round, with the number of rounds that are left. The numbers $W_i$ in Theorem~\ref{thm:finite-value} are the sums over the rest of the current path.
+\end{proof}
+
+\begin{theorem}[Beno\^it and Krishna]
+  \label{thm:benoit-krishna}
+  \lean{GameTheoryLib.FinitelyRepeated.folk_subgamePerfect_of_playerSpecific, GameTheoryLib.FinitelyRepeated.folk_subgamePerfect_minmax, GameTheoryLib.FinitelyRepeated.folk_subgamePerfect_of_interior}
+  \leanok
+  \uses{def:finite-subgame-perfect, def:pure-minmax, thm:pure-folk-neu, def:nash-eq}
+  Let there be finitely many players. For each player $i$, let there be two Nash equilibria of $S$ with different payoffs for $i$.
+  \begin{enumerate}
+    \item Let the payoffs be bounded. For each $i$, let some actions reach the minmax value: they give $m_i$ to player $i$, and $i$ has no better reply. Let $v$ be a feasible payoff vector that admits player-specific punishments. Then for each $\varepsilon > 0$ there is a $T_0$ such that for all $T \ge T_0$ some subgame-perfect profile for $T$ rounds has payoffs that differ from $v$ by less than $\varepsilon$.
+    \item The same holds for each feasible $v$ with $v_i > m_i$ for all $i$, if the payoffs are bounded, the minmax values are reached, and no two players have equivalent utilities.
+    \item The same holds for each feasible $v$ with $v_i > m_i$ for all $i$, if all players have finitely many actions and the set of feasible payoff vectors has an interior point~\cite[Proposition~4.4.2]{MailathSamuelson2006}.
+  \end{enumerate}
+  This is due to~\cite{BenoitKrishna1985}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-simple-plan, lem:average-tracking, thm:pure-folk, thm:pure-folk-neu}
+  For~(1), subtract the minmax values, so that $m_i = 0$. Let $w^j$ be the punishments. So $w^j_j > 0$, and $w^j_j$ is smaller than $v_j$ and than $w^i_j$ for all $i \ne j$. By Lemma~\ref{lem:average-tracking}, there are paths whose total payoffs follow $v$ and $w^j$ up to a constant $D$. For each player $j$, let $e^j$ be the worst one of the given equilibria. At the end, the players take turns with their good equilibria, for $R$ rounds in total. On average, this gives each $j$ more than $e^j$.
+
+  The path $P^j(n)$ has three phases, if $n$ is larger than a number $K + R$. In the first phase, the others hold $j$ down to $m_j = 0$, for at least $Q$ rounds. In the second phase, the players follow the path for $w^j$. The last phase consists of the $R$ rounds with good equilibria. The length of the second phase is a multiple of a number $B$, and the first phase is a little longer for this reason. If $n \le K + R$, then $e^j$ is played all the time. The main path is the same with $v$ instead of $w^j$.
+
+  We check the deviations of a player $i$ from the path $P^k(n)$ for Theorem~\ref{thm:finite-simple-plan}.
+  \begin{itemize}
+    \item In an equilibrium of $S$, nobody gains now, and later nobody gets less than in the own worst equilibrium.
+    \item In the first two phases, if at most $K + R$ rounds are left: the deviation loses the rewards of the last phase. For a large $R$, this is more than all possible gains in $K + 1$ rounds.
+    \item In the second phase, if more rounds are left: the deviation gains at most a constant. But the new punishment has $Q$ rounds with the payoff $0$, and the payoffs in the path are at least $w^i_i > 0$ on average. So a large $Q$ is enough.
+    \item In the first phase, for $i = k$: player $i$ has no better reply than the own action and gets $0$. The new second phase is not longer. If it has the same length, then the payoffs are the same. Otherwise it is shorter by at least $B$ rounds, and $B\, w^i_i \ge 2 D$.
+    \item In the first phase, for $i \ne k$: the second phase gives $i$ more than the own punishment in each round on average. If it is long enough, then this is more than the cost of the first phase.
+  \end{itemize}
+  Choose $Q$, then $B$, then the smallest length of the second phase, and then $R$. For $T \to \infty$, the first and the last phase of the main path have no weight, so the average tends to $v$.
+
+  For~(2), Theorem~\ref{thm:pure-folk-neu} gives player-specific punishments. For~(3), the minmax values are reached because there are finitely many actions, and an interior point excludes equivalent utilities.
+\end{proof}
+
+\begin{proposition}[Less than in each equilibrium]
+  \label{prop:severe-threats}
+  \lean{GameTheoryLib.Examples.SevereThreats.reward, GameTheoryLib.Examples.SevereThreats.game, GameTheoryLib.Examples.SevereThreats.isNashEquilibrium_first, GameTheoryLib.Examples.SevereThreats.isNashEquilibrium_second, GameTheoryLib.Examples.SevereThreats.four_le_payoff, GameTheoryLib.Examples.SevereThreats.pureMinmax_eq, GameTheoryLib.Examples.SevereThreats.nonEquivalentUtilities, GameTheoryLib.Examples.SevereThreats.folk, GameTheoryLib.Examples.SevereThreats.low_payoffs, GameTheoryLib.Examples.SevereThreats.high_payoffs}
+  \leanok
+  \uses{def:finite-subgame-perfect, def:pure-minmax, thm:pure-folk-neu, def:nash-eq}
+  Two players have four actions each. Both players have the payoffs in this table, for the own action in the row and the other action in the column~\cite[Figure~4.4.2]{MailathSamuelson2006}.
+  \[
+    \begin{pmatrix} 4 & 0 & 18 & 1 \\ 0 & 6 & 0 & 1 \\ 0 & 0 & 13 & 1 \\ 1 & 1 & 1 & 0 \end{pmatrix}
+  \]
+  It is an equilibrium that both players take the first action, or that both take the second action. Each equilibrium gives both players at least $4$. The minmax values are $1$, and the utilities are not equivalent. For many rounds, each feasible payoff vector above $1$ is almost the payoff of a subgame-perfect profile. In particular, both players can get almost $2$, or almost $13$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:benoit-krishna}
+  Check all pairs of actions. The last action of the other player holds a player down to $1$. The vector $(2, 2)$ is the average of $(4, 4)$ and $(0, 0)$. Now use Theorem~\ref{thm:benoit-krishna}.
 \end{proof}

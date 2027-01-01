@@ -1,7 +1,7 @@
 # MS06 · Errata and proof notes
 
 These are GameTheoryLib's working notes from the Lean formalizations ([10B1](10B1.md), [10B2](10B2.md), [10C](10C.md), [10D](10D.md),
-[10E1](10E1.md), [10E2](10E2.md)) of Mailath and Samuelson, *Repeated Games and Reputations: Long-Run Relationships* (Oxford
+[10E1](10E1.md), [10E2](10E2.md), [10P](10P.md)) of Mailath and Samuelson, *Repeated Games and Reputations: Long-Run Relationships* (Oxford
 University Press, 2006). “Proved” refers to the Lean statement or counterexample. Numbers and pages follow the printed book. Only the
 sections that the plans cite were read.
 
@@ -10,6 +10,7 @@ The folk theorems that the library uses stand.
 | Finding | Book | Status |
 |---|---|---|
 | [Payoffs with a product structure](#payoffs-with-a-product-structure) | Remark 14.1.1, p. 446 | True for two players, false for three, counterexample proved; already corrected by the authors |
+| [Example 4.4.3](#example-443) | Example 4.4.3, pp. 117–118 | The strategies are not subgame perfect; the conclusion is right. Checked by hand |
 
 ## Payoffs with a product structure
 
@@ -28,6 +29,24 @@ product. This is proved in [PrivatePayoffRange.lean](../GameTheoryLib/Examples/R
 **Known.** The authors already correct this. Their [list of corrections](https://web.sas.upenn.edu/gmailath/book) restricts the remark to two players.
 
 **Repair.** State the remark for two players. The characterization in §14.2 is for two players.
+
+## Example 4.4.3
+
+The example constructs punishments for the game in Figure 4.4.2. The path for $T$ rounds has $Q$ rounds of $DD$, then rounds of $AD$, and
+$S$ rounds of $BB$ at the end. For $T > 2Q + S$, each deviation restarts the punishment for the rounds that are left. The book says that
+the most profitable deviation from $AD$ is in the first of these rounds.
+
+This is not right. In the last round of $AD$, exactly $S$ rounds are left, and the new punishment is $BB$ in all of them. So Player 2 can
+take $A$ instead of $D$, gets $4$ instead of $1$, and loses nothing. An example is $Q = 3$, $S = 9$ and $T = 16$, which satisfies all
+conditions of the book.
+
+**Repair.** Also for $T > 2Q + S$: if at most $Q + S$ rounds are left after a deviation, then play $AA$ until the end. Let $m + S$ rounds
+be left after a deviation from $AD$. If $m \le Q$, then $AA$ is a sufficient threat, because $3m + 3 \le 2S$. If $m > Q$, then the restart
+costs $Q \ge 3$, and the deviation gains $3$.
+
+The conclusion of the example is right. For this game, it is proved with other strategies in
+[SevereThreats.lean](../GameTheoryLib/Examples/Repeated/SevereThreats.lean) (`folk`). The mistake and the repair were checked by hand and
+with a small computation, not in Lean.
 
 ## Author follow-up
 

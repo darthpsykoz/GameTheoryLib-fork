@@ -20,6 +20,8 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy,
 \leanmod{GameTheoryLib.Coalitional.FixedPayoffs} studies partners who share equally, and
 \leanmod{GameTheoryLib.Coalitional.SingleMoves} moves of single players.
+\leanmod{GameTheoryLib.Coalitional.PublicGoods} and \leanmod{GameTheoryLib.Coalitional.LindahlPrices} study public goods with personal prices, and
+\leanmod{GameTheoryLib.NormalForm.VoluntaryGifts} voluntary gifts.
 \leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
 \leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets,
 \leanmod{GameTheoryLib.Coalitional.ThreePlayers} the bargaining set with three players,
@@ -4345,4 +4347,92 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
   \uses{thm:contract-stable}
   If $N$ is not a coalition of $P$, then some player $k$ is alone. In the first game, $\{k, k + 1\}$ is then better for both of its members. In the second game, each other player needs at least $3$, since otherwise player $k$ would gain in a pair with this player. But a pair only has $4$, and a single player only $1$. The last claim is
   Theorem~\ref{thm:contract-stable}, since no structure is worth more than $5$.
+\end{proof}
+
+\section{Public goods with personal prices}
+
+\begin{definition}[Public goods]
+  \label{def:public-economy}
+  \lean{GameTheoryLib.PublicEconomy, GameTheoryLib.PublicEconomy.IsProgram, GameTheoryLib.PublicEconomy.IsStable}
+  \leanok
+  Each player $i$ has private goods $\omega_i$, a set $X_i$ of possible bundles $(x, y)$ of private and public goods, and a utility $u_i(x, y)$. The technology is a set $T$ of pairs $(z, y)$: the change $z$ of the private goods, and the public goods $y$. A \emph{program} for a coalition $S$ consists of $x_i$ for $i \in S$ and one $y$ for all, such that $(x_i, y) \in X_i$ and $(\sum_{i \in S} (x_i - \omega_i), y) \in T$. A program for all players is \emph{stable}, or in the core, if no coalition has a program that is better for all of its members~\cite[\S2.1]{Kurz1994}.
+\end{definition}
+
+\begin{definition}[Lindahl equilibrium]
+  \label{def:lindahl}
+  \lean{GameTheoryLib.PublicEconomy.IsLindahl}
+  \leanok
+  \uses{def:public-economy}
+  Let $p$ be a linear price for private goods, and $q_i$ a linear price for public goods that only the player $i$ pays. A program $(x, y)$ for all players is a \emph{Lindahl equilibrium} if it satisfies three conditions~\cite[\S2.1]{Kurz1994}.
+  \begin{enumerate}
+    \item $p(z) + \sum_i q_i(y') \le 0$ for all $(z, y') \in T$.
+    \item $p(x_i) + q_i(y) = p(\omega_i)$ for all $i$.
+    \item If $(x', y') \in X_i$ is better for $i$ than $(x_i, y)$, then $p(x') + q_i(y') > p(\omega_i)$.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Foley]
+  \label{thm:lindahl-stable}
+  \lean{GameTheoryLib.PublicEconomy.IsLindahl.isStable, GameTheoryLib.PublicEconomy.IsLindahl.exists_utility_le, GameTheoryLib.PublicEconomy.IsLindahl.price_nonneg}
+  \leanok
+  \uses{def:public-economy, def:lindahl}
+  Let $(x, y)$ be a Lindahl equilibrium. Then no program for all players is better for everybody. If $q_i(y') \ge 0$ for all $i$ and all $(z, y') \in T$, then $(x, y)$ is stable~\cite[Theorem~2.1D]{Kurz1994}. The condition on $q_i$ holds if a player always wants more of the public goods.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $(x', y')$ be a program for $S$ that is better for all members. The third condition gives $\sum_{i \in S} (p(x'_i - \omega_i) + q_i(y')) > 0$. The other players do not have negative prices, so $p(\sum_{i \in S} (x'_i - \omega_i)) + \sum_i q_i(y') > 0$. This contradicts the first condition. If $S$ contains all players, then there are no other players.
+\end{proof}
+
+\begin{lemma}[A sum rule]
+  \label{lem:concave-sum-rule}
+  \lean{GameTheoryLib.MathlibExtras.exists_sum_eq_and_isMaxOn}
+  \leanok
+  Let $C$ be a convex set with an interior point in a normed space. Let the functions $b_i$ be concave on $C$ and continuous in the interior, for $i$ in a finite set that is not empty. Let $c$ be linear and continuous. If $y_0$ maximizes $\sum_i b_i - c$ on $C$, then there are $q_i$ with $\sum_i q_i = c$ such that $y_0$ maximizes each $b_i - q_i$ on $C$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Let $m$ be the maximum. Consider all $(z, t)$ such that $t < \sum_i b_i(y + z_i) - c(y)$ for some $y$ with all $y + z_i$ in the interior of $C$. This is an open convex set without $(0, m)$. A hyperplane gives $q_i$ with $\sum_i (b_i(y_i) - q_i(y_i - y)) - c(y) \le m$ for all $y_i$ in the interior and all $y$. By concavity, this is also true for all $y_i \in C$. With $y_i = y_0$ for all $i$, we get $\sum_i q_i = c$. With $y = y_0$ and $y_j = y_0$ for $j \ne i$, we get the last claim.
+\end{proof}
+
+\begin{theorem}[Personal prices exist]
+  \label{thm:lindahl-exists}
+  \lean{GameTheoryLib.PublicEconomy.exists_isLindahl_iff, GameTheoryLib.PublicEconomy.isLindahl_withMoney, GameTheoryLib.PublicEconomy.exists_isLindahl_isStable, GameTheoryLib.PublicEconomy.withMoney}
+  \leanok
+  \uses{def:public-economy, def:lindahl}
+  Let money be the only private good, and let $u_i(x, y) = x + b_i(y)$ for $y \in C$, where $C$ and $b_i$ are as in the lemma. Let $y$ cost $c(y)$. There are $q_i$ with $\sum_i q_i = c$ that give a Lindahl equilibrium at $y$ if and only if $y$ maximizes $\sum_i b_i - c$ on $C$. If more public goods are never bad, then this program is also stable. Compare~\cite[Theorem~2.1C]{Kurz1994} for general preferences.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:concave-sum-rule, thm:lindahl-stable}
+  In a Lindahl equilibrium, $y$ maximizes $b_i - q_i$ for each $i$. So it maximizes the sum. The other direction is the lemma. Here the player $i$ pays $q_i(y)$.
+\end{proof}
+
+\begin{theorem}[Gifts are too small]
+  \label{thm:voluntary-gifts}
+  \lean{GameTheoryLib.total_gift_le_of_isNashEquilibrium, GameTheoryLib.giftGame}
+  \leanok
+  \uses{def:nash-eq}
+  There are at least two players. Each player $i$ gives $z_i \ge 0$ and gets $b_i(\sum_j z_j) - z_i$, where $b_i$ is concave and strictly increasing. Let $z$ be an equilibrium, and let $Y \ge 0$ maximize $\sum_i b_i(Y) - Y$. Then $\sum_i z_i \le Y$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $T = \sum_i z_i > Y$. Some player $i$ gives something, and could give a little less. So $b_i(T) - b_i(T - \delta) \ge \delta$ for a small $\delta > 0$. Since $b_i$ is concave, $b_i(T) - b_i(Y) \ge T - Y$. The other players also prefer $T$ to $Y$. So $T$ would be better than $Y$ for all players together.
+\end{proof}
+
+\begin{proposition}[Lamps for a dark street]
+  \label{prop:street-lamps}
+  \lean{GameTheoryLib.Examples.StreetLamps.isMaxOn_square, GameTheoryLib.Examples.StreetLamps.isLindahl_lamps, GameTheoryLib.Examples.StreetLamps.isStable_lamps, GameTheoryLib.Examples.StreetLamps.isNashEquilibrium_gifts_iff}
+  \leanok
+  \uses{def:public-economy, def:lindahl, def:nash-eq}
+  Let $n \ge 1$ houses have the benefit $2 \sqrt{y}$ from lamps for the amount $y$. The best amount is $n^2$. With the personal price $1/n$, it is a Lindahl equilibrium in which each house pays $n$, and it is stable. Gifts are an equilibrium if and only if their total is $1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:lindahl-stable, thm:lindahl-exists}
+  The maximum of $2 \sqrt{y} - y / a$ is $a$, at $y = a^2$. Use this for $a = n$ and $a = 1$.
 \end{proof}

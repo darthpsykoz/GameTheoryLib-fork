@@ -153,6 +153,7 @@ GameTheoryLib/
 │   ├── StdSimplexPMF.lean                PMF conversion & Bochner integral for real simplices
 │   ├── StepSizes.lean                    limits along steps with infinite sum
 │   ├── StrongConvexity.lean              quadratic growth at minimizers
+│   ├── SumRule.lean                      prices for a sum of concave functions
 │   ├── Supergradient.lean                slopes of concave functions & prices from convex sets
 │   ├── TakingTurns.lean                  errors that shrink when their owners take turns
 │   ├── Tilt.lean                         exponential weights & their derivative
@@ -213,6 +214,7 @@ GameTheoryLib/
 │   ├── StochasticDominance.lean          lotteries that all players prefer, and risk aversion (Phase 2BH)
 │   ├── AccidentLaw.lean                  standards of care for an injurer and a victim (Phase 2BI)
 │   ├── ContractDamages.lean              expectation and reliance damages for a broken contract (Phase 2BI)
+│   ├── VoluntaryGifts.lean               gifts for a public good are too small (Phase 8AV)
 │   ├── RecursiveUpset.lean               an exact condition for pure equilibria (Phase 2BA)
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
@@ -634,6 +636,8 @@ GameTheoryLib/
 │   ├── Teams.lean                        stable teams along a line or in a hierarchy (Phase 8AT)
 │   ├── FixedPayoffs.lean                 partners with one ranking of all coalitions (Phase 8AU)
 │   ├── SingleMoves.lean                  one player at a time changes the coalition (Phase 8AU)
+│   ├── PublicGoods.lean                  Lindahl equilibria are stable (Phase 8AV)
+│   ├── LindahlPrices.lean                personal prices for public goods exist (Phase 8AV)
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
 │   ├── CoreAxioms.lean                   the only solution with the properties of the core
@@ -832,6 +836,7 @@ Active module flow:
   NormalForm/ExpectedUtility ──► NormalForm/StochasticDominance
   NormalForm/TwoPlayer ──► NormalForm/AccidentLaw
   NormalForm/TwoPlayer ──► NormalForm/ContractDamages
+  NormalForm/Basic ──► NormalForm/VoluntaryGifts
   NormalForm/Implementation ──► NormalForm/VetoPower
   NormalForm/{Implementation, FavoriteLottery, EliminationOrder, CorrelatedRationalizable} ──► NormalForm/VirtualImplementation
   NormalForm/TwoPlayer ──► NormalForm/LocationGame ──► NormalForm/HotellingLine
@@ -1103,6 +1108,7 @@ Active module flow:
   Coalitional/Convex ──► Coalitional/CoalitionStructure
   Coalitional/{CoalitionStructure, NTU} ──► Coalitional/Teams
   Coalitional/CoalitionStructure ──► Coalitional/{FixedPayoffs, SingleMoves}
+  MathlibExtras/SumRule + Coalitional/PublicGoods ──► Coalitional/LindahlPrices
   Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet ──► Coalitional/ThreePlayers ──► Coalitional/Kernel
   Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms
   Coalitional/{CoreAxioms, Kernel, ShapleyConsistency} ──► Coalitional/PrekernelConsistency

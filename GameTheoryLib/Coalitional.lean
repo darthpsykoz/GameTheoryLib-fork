@@ -38,6 +38,7 @@ public import GameTheoryLib.Coalitional.Kernel
 public import GameTheoryLib.Coalitional.Kohlberg
 public import GameTheoryLib.Coalitional.LargeMarket
 public import GameTheoryLib.Coalitional.LeastCore
+public import GameTheoryLib.Coalitional.LindahlPrices
 public import GameTheoryLib.Coalitional.MarginalVector
 public import GameTheoryLib.Coalitional.Market
 public import GameTheoryLib.Coalitional.MarketCopies
@@ -52,6 +53,7 @@ public import GameTheoryLib.Coalitional.PotentialGames
 public import GameTheoryLib.Coalitional.PrekernelConsistency
 public import GameTheoryLib.Coalitional.PriceGap
 public import GameTheoryLib.Coalitional.ProbabilisticValue
+public import GameTheoryLib.Coalitional.PublicGoods
 public import GameTheoryLib.Coalitional.ReducedGame
 public import GameTheoryLib.Coalitional.Sequencing
 public import GameTheoryLib.Coalitional.ShapleyAxioms
@@ -86,6 +88,7 @@ options, weighted majority games, dual games, cost sharing, sequencing games, th
 weighted Shapley values, probabilistic values, the Owen value, and the Myerson value.
 The influence of players and groups on a vote. Teams along a line or in a hierarchy.
 Groups with fixed payoffs, and moves of single players between coalitions.
+Public goods with personal prices.
 
 Games without transferable utility, their core, and exchange economies. Bargaining games, in which
 only all players together can reach an agreement, with the solutions of Nash and of Kalai and

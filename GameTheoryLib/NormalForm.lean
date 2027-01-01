@@ -74,6 +74,7 @@ public import GameTheoryLib.NormalForm.Undominated
 public import GameTheoryLib.NormalForm.VariationalStability
 public import GameTheoryLib.NormalForm.VetoPower
 public import GameTheoryLib.NormalForm.VirtualImplementation
+public import GameTheoryLib.NormalForm.VoluntaryGifts
 public import GameTheoryLib.NormalForm.WeaklyAcyclic
 public import GameTheoryLib.NormalForm.ZeroSum
 
@@ -88,6 +89,7 @@ decomposition, rules of a game that lead to a goal, votes over options on a line
 free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
 preferences over lotteries, expected utility, and beliefs from choices,
 accident law and damages for broken contracts,
+voluntary gifts for a public good,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,
 and minimax theory.
 -/

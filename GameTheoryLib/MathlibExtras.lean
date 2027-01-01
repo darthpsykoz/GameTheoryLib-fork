@@ -93,6 +93,7 @@ public import GameTheoryLib.MathlibExtras.StdSimplex
 public import GameTheoryLib.MathlibExtras.StdSimplexPMF
 public import GameTheoryLib.MathlibExtras.StepSizes
 public import GameTheoryLib.MathlibExtras.StrongConvexity
+public import GameTheoryLib.MathlibExtras.SumRule
 public import GameTheoryLib.MathlibExtras.Supergradient
 public import GameTheoryLib.MathlibExtras.TakingTurns
 public import GameTheoryLib.MathlibExtras.Tilt

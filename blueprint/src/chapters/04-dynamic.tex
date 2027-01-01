@@ -29,6 +29,8 @@ This chapter develops Phase~3 of GameTheoryLib:
         \leanmod{GameTheoryLib.Dynamic.UndeterminedGame}.
   \item \textbf{A common resource that runs out:}
         \leanmod{GameTheoryLib.Dynamic.Differential.CommonResource}.
+  \item \textbf{A common resource that grows back:}
+        \leanmod{GameTheoryLib.Dynamic.Differential.RenewableResource}.
 \end{itemize}
 
 \section{Finite-horizon dynamics and causal observations}
@@ -1228,4 +1230,104 @@ This section follows~\cite[Sections~2--4]{Mycielski1992}.
   \leanok
   \uses{thm:common-resource-equilibrium}
   Here $S = 3 / (1 - \frac{1}{2}) = 6$.
+\end{proof}
+
+\section{A common resource that grows back}
+
+\begin{definition}[Players who fish in the same lake]
+  \label{def:renewable-resource}
+  \lean{GameTheoryLib.RenewableResource.growth, GameTheoryLib.RenewableResource.payoff, GameTheoryLib.RenewableResource.IsPlay, GameTheoryLib.RenewableResource.IsEquilibrium, GameTheoryLib.RenewableResource.value, GameTheoryLib.RenewableResource.memory, GameTheoryLib.RenewableResource.stock}
+  \leanok
+  Without players, a stock $x$ grows at the rate $g(x) = x (a - b \ln x)$. Player $i$ catches $c_i(t) > 0$ and gets until the time $T$ the payoff $\int_0^T e^{-r_i t} \ln c_i(t) \, dt$. A strategy $s_i$ gives the catch $s_i(x)$ for the current stock.
+
+  Let all others follow their strategies. A behavior of player $i$ from the stock $x_0$ is a catch $c$ and a continuous stock $x(t) > 0$ with $x(0) = x_0$ and with the right derivative $g(x(t)) - \sum_{j \ne i} s_j(x(t)) - c(t)$ for all $t > 0$. The catch can have jumps. The catch and the payoff have to be integrable until each time $T$.
+
+  The strategies are an equilibrium with the values $V_i$ if for all players $i$ and all $x_0 > 0$,
+  \begin{enumerate}
+    \item there is such a path on which player $i$ also follows $s_i$, and the payoff until $T$ tends to $V_i(x_0)$ for $T \to \infty$, and
+    \item for each behavior of player $i$ and each $\varepsilon > 0$, the payoff until $T$ is at most $V_i(x_0) + \varepsilon$ for all large $T$.
+  \end{enumerate}
+  This is a model of Clemhout and Wan without noise~\cite[\S4]{ClemhoutWan1994}.
+\end{definition}
+
+\begin{theorem}[Fixed shares of the stock]
+  \label{thm:renewable-resource-stock}
+  \lean{GameTheoryLib.RenewableResource.hasDerivAt_stock, GameTheoryLib.RenewableResource.tendsto_stock, GameTheoryLib.RenewableResource.tendsto_payoff}
+  \leanok
+  \uses{def:renewable-resource}
+  Let all players together catch $S x$, and let $m(t) = \int_0^t e^{-b u} \, du$. Then $\ln x(t) = e^{-b t} \ln x_0 + (a - S) m(t)$ is a solution.
+  \begin{enumerate}
+    \item For $b > 0$, this stock tends to $e^{(a - S) / b}$.
+    \item For $b \ge 0$ and $r > 0$, the payoff of a player who catches $l x$ with $l > 0$ tends to
+      \[
+        \frac{\ln x_0}{r + b} + \frac{1}{r} \Bigl( \ln l + \frac{a - S}{r + b} \Bigr).
+      \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $y = \ln x$. Then $y' = a - S - b y$. The payoff has the antiderivative $-e^{-r t} (y / (r + b) + A)$ with $A = \frac{1}{r} (\ln l + \frac{a - S}{r + b})$. It tends to zero, because $0 \le m(t) \le t$ for $t \ge 0$.
+\end{proof}
+
+\begin{theorem}[The best reply does not depend on the others]
+  \label{thm:renewable-resource-reply}
+  \lean{GameTheoryLib.RenewableResource.IsPlay.eventually_payoff_le}
+  \leanok
+  \uses{def:renewable-resource}
+  Let $b \ge 0$ and $r > 0$, and let all others together catch $K x$. Let $V$ be the limit of the payoff in Theorem~\ref{thm:renewable-resource-stock} for $l = r + b$ and $S = K + r + b$. Then for each behavior of the player and each $\varepsilon > 0$, the payoff until $T$ is at most $V + \varepsilon$ for all large $T$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $d = r + b$, let $z = c / x$ be the share that the player catches, and let $y = \ln x$. So $y' = a - K - b y - z$. For a fixed $T$, let $p(t) = (1 - e^{-d (T - t)}) / d$. Then $p' = d p - 1$ and $p(T) = 0$, and
+  \[
+    \int_0^T e^{-r t} \ln c \, dt = p(0) \ln x_0 + \int_0^T e^{-r t} \bigl( \ln z - p z + p (a - K) \bigr) \, dt.
+  \]
+  For $t < T$, we have $\ln z - p z \le -\ln p - 1$. The function $-\ln p$ is not bounded near $T$. But with $u = e^{-d (T - t) / 2}$, it is at most $\ln d + 2 u^2 / \sqrt{1 - u}$. Since $b \ge 0$, also $e^{-r t} u \le e^{-r T / 2}$. The integral of $u / \sqrt{1 - u}$ is at most $4 / d$. So the payoff until $T$ is at most
+  \[
+    p(0) \ln x_0 + \frac{1 - e^{-r T}}{r} \Bigl( \ln d + \frac{a - K - d}{d} \Bigr) + C e^{-r T / 2}
+  \]
+  for a constant $C$, and this tends to $V$.
+\end{proof}
+
+\begin{theorem}[An equilibrium with fixed shares]
+  \label{thm:renewable-resource-equilibrium}
+  \lean{GameTheoryLib.RenewableResource.isEquilibrium_share}
+  \leanok
+  \uses{def:renewable-resource}
+  Let $b \ge 0$ and $r_i > 0$ for all players. Then the strategies $s_i(x) = (r_i + b) x$ are an equilibrium. The values are the limits in Theorem~\ref{thm:renewable-resource-stock} for $l = r_i + b$ and $S = \sum_j (r_j + b)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:renewable-resource-stock, thm:renewable-resource-reply}
+  Theorem~\ref{thm:renewable-resource-stock} gives the path, and Theorem~\ref{thm:renewable-resource-reply} the best reply.
+\end{proof}
+
+\begin{theorem}[The players catch too much]
+  \label{thm:renewable-resource-cooperation}
+  \lean{GameTheoryLib.RenewableResource.value_share_lt}
+  \leanok
+  \uses{def:renewable-resource}
+  Let there be $n \ge 2$ identical players, and let $b \ge 0$ and $r > 0$. In the equilibrium above, they together catch the share $n (r + b)$. If they together only catch the share $r + b$ and divide it equally, then the limit of the payoff is larger for each of them.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The difference is $(n - 1 - \ln n) / r > 0$.
+\end{proof}
+
+\begin{proposition}[Two fishers and one lake]
+  \label{prop:two-fishers}
+  \lean{GameTheoryLib.Examples.TwoFishers.isEquilibrium, GameTheoryLib.Examples.TwoFishers.tendsto_catch, GameTheoryLib.Examples.TwoFishers.tendsto_catch_together}
+  \leanok
+  \uses{def:renewable-resource}
+  Let $a = 4$ and $b = 1$, and let two fishers have the discount rate $1$. In the equilibrium, each of them catches the share $2$ of the stock, and the catch of each tends to $2$. If each of them only catches the share $1$, then the catch of each tends to $e^2 > 7$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:renewable-resource-equilibrium, thm:renewable-resource-stock}
+  The stock tends to $e^{4 - S}$, with $S = 4$ or $S = 2$.
 \end{proof}

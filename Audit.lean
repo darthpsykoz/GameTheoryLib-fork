@@ -419,6 +419,13 @@ run_cmd do
 #print axioms GameTheoryLib.CommonResource.value_share_lt
 #print axioms GameTheoryLib.Examples.TwoOilFirms.isEquilibrium
 
+-- Phase 3Q · A common resource that grows back
+#print axioms GameTheoryLib.RenewableResource.IsPlay.eventually_payoff_le
+#print axioms GameTheoryLib.RenewableResource.isEquilibrium_share
+#print axioms GameTheoryLib.RenewableResource.tendsto_stock
+#print axioms GameTheoryLib.RenewableResource.value_share_lt
+#print axioms GameTheoryLib.Examples.TwoFishers.isEquilibrium
+
 -- Phase 4 · Quadratic games (4A)
 #print axioms GameTheoryLib.MathlibExtras.posDef_schurComplement_right
 #print axioms GameTheoryLib.MathlibExtras.isUnit_fromBlocks_neg

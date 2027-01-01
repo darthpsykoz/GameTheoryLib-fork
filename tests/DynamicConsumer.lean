@@ -794,3 +794,17 @@ example {r x : ℝ} (hr : r ≠ 0) (n : ℕ) :
   field_simp
 
 end CommonResource
+
+section RenewableResource
+
+open RenewableResource
+
+-- Without growth, this is the resource that runs out, for players with a logarithmic utility.
+example {r l S x : ℝ} (hr : r ≠ 0) (hl : 0 < l) (hx : 0 < x) :
+    value 0 0 r l S x = CommonResource.value 0 r l S x := by
+  rw [value, CommonResource.value, ite_eq_left rfl, Real.log_mul hl.ne' hx.ne',
+    add_zero, zero_sub]
+  field_simp
+  ring
+
+end RenewableResource

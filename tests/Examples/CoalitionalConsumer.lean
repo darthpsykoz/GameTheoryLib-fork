@@ -659,3 +659,15 @@ example : ¬ IsOrdinallyInvariant (nashSolution (N := Fin 2)) := fun h =>
     ⟨G.isNashSolution_nashSolution.1, G.isNashSolution_nashSolution.lt⟩⟩
 
 end TwoHeirs
+
+section JobOffer
+
+open GameTheoryLib.Examples.JobOffer Bargaining
+
+-- The Nash solution of the business is not a directional solution.
+example {f : (Fin 2 → ℝ) → Fin 2 → ℝ} (hf : IsNashRule f) :
+    ¬ ∃ δ : Fin 2 → ℝ, 0 ≤ δ ∧ δ ≠ 0 ∧ ∀ d ∈ interior business, f d = directional business δ d :=
+  fun h => not_isDisagreementConcave_nash hf
+    (isFeasibleSet_business.isDisagreementConcave_iff_exists_directional.2 h).2
+
+end JobOffer

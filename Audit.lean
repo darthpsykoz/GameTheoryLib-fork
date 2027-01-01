@@ -2640,6 +2640,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoHeirs.not_beatsRandomDictator_proportional
 #print axioms GameTheoryLib.Examples.TwoHeirs.no_ordinal_solution
 
+-- Bargaining with an uncertain disagreement point (8BF)
+#print axioms GameTheoryLib.Bargaining.IsFeasibleSet.isAgreementRule_directional
+#print axioms GameTheoryLib.Bargaining.IsFeasibleSet.isDisagreementConcave_directional
+#print axioms GameTheoryLib.Bargaining.IsFeasibleSet.isDisagreementConcave_iff_exists_directional
+#print axioms GameTheoryLib.Examples.JobOffer.nash_wait
+#print axioms GameTheoryLib.Examples.JobOffer.not_isDisagreementConcave_nash
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

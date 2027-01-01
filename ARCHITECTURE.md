@@ -632,7 +632,7 @@ GameTheoryLib/
 │   ├── BalancedCover.lean                the smallest worths for a nonempty core
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
 │   ├── Bargaining.lean                 (umbrella)
-│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW, 8AX, 8BA, 8BD & 8BE)
+│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW, 8AX, 8BA & 8BD–8BF)
 │   │   ├── Consistency.lean                renegotiation among some of the players
 │   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
@@ -646,6 +646,7 @@ GameTheoryLib/
 │   │   ├── RiskAversion.lean               one player becomes more cautious (Phase 8AW)
 │   │   ├── RiskSensitivity.lean            risk sensitivity implies scale invariance (Phase 8BA)
 │   │   ├── DisagreementPoint.lean          better, uncertain or closer disagreement points (Phase 8BA)
+│   │   ├── Directional.lean                nobody waits for the disagreement point: the theorem of Chun and Thomson (Phase 8BF)
 │   │   ├── WeightedNash.lean               unequal weights & Nash's axioms without symmetry
 │   │   ├── Weights.lean                    equal gains with the largest sum, for some weights
 │   │   └── Welfare.lean                    agreements with the largest welfare

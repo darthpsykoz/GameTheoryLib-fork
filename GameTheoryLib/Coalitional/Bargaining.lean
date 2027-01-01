@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Coalitional.Bargaining.Consistency
 public import GameTheoryLib.Coalitional.Bargaining.Defs
+public import GameTheoryLib.Coalitional.Bargaining.Directional
 public import GameTheoryLib.Coalitional.Bargaining.DisagreementPoint
 public import GameTheoryLib.Coalitional.Bargaining.Guarantees
 public import GameTheoryLib.Coalitional.Bargaining.KalaiSmorodinsky
@@ -26,4 +27,5 @@ function, such as the Nash solution with unequal weights. Bargaining with a play
 cautious, and bargaining when new players arrive or when the disagreement point changes.
 If payoffs are products, then the Nash solution does not depend on the order of the bargaining.
 Bargaining can be compared with tossing a coin, and two players must be able to measure utility.
+If nobody wants to wait for the disagreement point, then the solution has a fixed direction.
 -/

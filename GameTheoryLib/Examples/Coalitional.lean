@@ -9,6 +9,7 @@ public import GameTheoryLib.Examples.Coalitional.FixedShares
 public import GameTheoryLib.Examples.Coalitional.Glove
 public import GameTheoryLib.Examples.Coalitional.GloveMarket
 public import GameTheoryLib.Examples.Coalitional.Investment
+public import GameTheoryLib.Examples.Coalitional.JobOffer
 public import GameTheoryLib.Examples.Coalitional.LastWord
 public import GameTheoryLib.Examples.Coalitional.LimitedGain
 public import GameTheoryLib.Examples.Coalitional.Majority

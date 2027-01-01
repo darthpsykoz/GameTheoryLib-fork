@@ -1074,3 +1074,16 @@ example (b : Set.Ico (0 : ℝ) 1) (hb : 1 / 2 < b.val)
   TwoState.optimal_first_move b hb σ h
 
 end TwoState
+
+section SevereThreats
+
+open GameTheoryLib.Examples
+
+-- With credible threats, both players can get less than `3`. No equilibrium of one round does this.
+example : ∃ T σ, SevereThreats.game.IsSubgamePerfectFor T σ ∧
+    ∀ i, (SevereThreats.game.finitelyRepeated T).payoff σ i < 3 := by
+  obtain ⟨T, hT⟩ := SevereThreats.low_payoffs one_pos
+  obtain ⟨σ, hσ, h⟩ := hT T le_rfl
+  exact ⟨T, σ, hσ, fun i => by linarith [(abs_lt.1 (h i)).2]⟩
+
+end SevereThreats

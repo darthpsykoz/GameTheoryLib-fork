@@ -483,10 +483,12 @@ GameTheoryLib/
 │   │   ├── MixedBlock.lean                 compensation for realized payoffs during punishments
 │   │   └── MixedFolk.lean                  mixed-minmax folk theorem with a fixed punishment length
 │   ├── Finite.lean                     (umbrella)
-│   ├── Finite/                           a fixed number of rounds (Phases 10F, 10K & 10O)
+│   ├── Finite/                           a fixed number of rounds (Phases 10F, 10K, 10O & 10P)
 │   │   ├── CredibleFolk.lean               folk theorem with credible threats
 │   │   ├── Defs.lean                       average payoffs, plans with punishments & the minmax bound
 │   │   ├── FolkTheorem.lean                folk theorem with rewards in the last rounds
+│   │   ├── MinmaxFolk.lean                 the theorem of Benoît and Krishna with minmax values
+│   │   ├── PenalCodes.lean                 main path and punishment paths for each number of rounds
 │   │   ├── SubgamePerfect.lean             plans that are equilibria after each history
 │   │   └── TriggerTypes.lean               cooperation if some players can be irrational
 │   ├── IncompleteInformation.lean      (umbrella)
@@ -1025,6 +1027,8 @@ Active module flow:
   MathlibExtras/AverageTracking + Repeated/Finite/Defs ──► Repeated/Finite/FolkTheorem
   Repeated/Finite/Defs ──► Repeated/Finite/SubgamePerfect
   Repeated/Finite/{FolkTheorem, SubgamePerfect} ──► Repeated/Finite/CredibleFolk
+  Repeated/Finite/SubgamePerfect ──► Repeated/Finite/PenalCodes
+  Repeated/Finite/{CredibleFolk, FolkTheorem, PenalCodes} + Repeated/Discounted/NonEquivalentUtilities ──► Repeated/Finite/MinmaxFolk
   Information/Bayesian/Defs + Repeated/Finite/Defs ──► Repeated/Finite/TriggerTypes
   MathlibExtras/DiscountedStream ──► MathlibExtras/AbelAverage
   MathlibExtras/AbelAverage + Repeated/Finite/Defs ──► Repeated/LongRun/Defs

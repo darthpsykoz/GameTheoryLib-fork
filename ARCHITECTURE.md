@@ -357,7 +357,7 @@ GameTheoryLib/
 │   │   ├── Reserve.lean                    first-price & second-price auctions with a reserve price
 │   │   └── EntryFee.lean                   an entry fee does the same as a reserve price
 │   ├── Bayesian.lean                   (umbrella)
-│   ├── Bayesian/                         games with incomplete information (Phases 5L, 5Q, 5AV, 5AX, 5BD)
+│   ├── Bayesian/                         games with incomplete information (Phases 5L, 5Q, 5AV, 5AX, 5BD, 5BE)
 │   │   ├── Defs.lean                       BayesianGame, Bayesian equilibria & Harsanyi's equivalence
 │   │   ├── Existence.lean                  agent form & existence for finite games
 │   │   ├── Correlated.lean                 signals and recommendations as correlated equilibria
@@ -367,6 +367,7 @@ GameTheoryLib/
 │   │   ├── Mediation.lean                  communication before the game & the revelation principle (Phase 5AX)
 │   │   ├── Implementation.lean             rules that lead to a goal with private information
 │   │   ├── Jury.lean                       votes of a jury & Condorcet's jury theorem (Phase 5BD)
+│   │   ├── JuryThreshold.lean              juries where a share of the votes is enough (Phase 5BE)
 │   │   └── JuryUnanimity.lean              juries that must agree (Phase 5BD)
 │   ├── Knowledge.lean                  (umbrella)
 │   ├── Knowledge/                        what players know about each other (Phases 5O–5Q, 5AY, 5BA–5BC)
@@ -931,7 +932,7 @@ Active module flow:
   MathlibExtras/ProductLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Mediation
   NormalForm/TwoPlayer + Information/Bayesian/Defs ──► Information/Bayesian/OneSided
   NormalForm/Implementation ──► Information/Bayesian/Implementation
-  NormalForm/Basic ──► Information/Bayesian/Jury ──► Information/Bayesian/JuryUnanimity
+  NormalForm/Basic ──► Information/Bayesian/Jury ──► Information/Bayesian/{JuryThreshold, JuryUnanimity}
   NormalForm/Constrained ──► Information/Teams/Defs
   MathlibExtras/{Mixture, RelativeEntropy} + NormalForm/TwoPlayer + Information/Experiments/Defs ──► Information/Statistics/Redundancy
   MathlibExtras/Mixture ──► Information/Statistics/Investment

@@ -24,6 +24,7 @@ public import GameTheoryLib.Examples.Information.Prosecutor
 public import GameTheoryLib.Examples.Information.ReservePrice
 public import GameTheoryLib.Examples.Information.SecretVeto
 public import GameTheoryLib.Examples.Information.SharedMistake
+public import GameTheoryLib.Examples.Information.SixJurors
 public import GameTheoryLib.Examples.Information.StationRing
 public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation

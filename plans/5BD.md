@@ -15,4 +15,4 @@ Follow `[Ban02]` §5, Proposition 12(a). The chapter refers to Feddersen and Pes
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: Proposition 12(b), for voting rules where a fixed share of the votes is enough. We only have the majority rule.
+Proposition 12(b), for voting rules where a fixed share of the votes is enough, is in [phase 5BE](5BE.md).

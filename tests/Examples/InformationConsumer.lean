@@ -583,3 +583,18 @@ example {x : Bool → unitInterval}
   linarith
 
 end ThreeJurors
+
+section SixJurors
+
+open GameTheoryLib.Examples.SixJurors Jury
+
+-- If five of six votes are needed, then an innocent defendant gets a vote for conviction from each
+-- juror with the probability 3 / 7 instead of 1 / 5.
+example {x : Bool → unitInterval}
+    (h : (game (Fin 6) (4 / 5) 5).IsNashEquilibrium (fun _ => x)) (hx : x true ≠ x false) :
+    voteProb (4 / 5) x false = 3 / 7 := by
+  obtain ⟨h₀, h₁⟩ := five_votes.1 ⟨h, hx⟩
+  rw [voteProb_eq, Bool.not_false, h₀, h₁]
+  norm_num
+
+end SixJurors

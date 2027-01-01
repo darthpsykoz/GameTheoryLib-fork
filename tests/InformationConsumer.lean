@@ -769,3 +769,14 @@ example : convictionProb (4 / 5) 51 (fun _ : Fin 101 => sincere) false ≤ 1 / 5
   (errors_sincere_le (m := 50) (by norm_num) (by norm_num) (by simp)).1.trans (by norm_num)
 
 end Jury
+
+section JuryThreshold
+
+open Jury
+
+-- Two jurors, and one vote is enough. There is exactly one equilibrium that uses the signals.
+example : ∃! x : Bool → unitInterval,
+    (game (Fin 2) (3 / 4) 1).IsNashEquilibrium (fun _ => x) ∧ x true ≠ x false :=
+  existsUnique_isNashEquilibrium_threshold (a := 0) (b := 1) (by norm_num) (by norm_num) (by simp)
+
+end JuryThreshold

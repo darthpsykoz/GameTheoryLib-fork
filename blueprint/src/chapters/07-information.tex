@@ -57,9 +57,10 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Knowledge.CommonActions} treats actions that are common knowledge, and safe actions.
   \item \textbf{Approximate common knowledge (Phase~5BC).}
         \leanmod{GameTheoryLib.Information.Knowledge.CommonPBelief} replaces knowledge by a large probability.
-  \item \textbf{Voting in a jury (Phase~5BD).}
-        \leanmod{GameTheoryLib.Information.Bayesian.Jury} treats the majority rule, and
-        \leanmod{GameTheoryLib.Information.Bayesian.JuryUnanimity} treats juries that must agree.
+  \item \textbf{Voting in a jury (Phases~5BD and~5BE).}
+        \leanmod{GameTheoryLib.Information.Bayesian.Jury} treats the majority rule,
+        \leanmod{GameTheoryLib.Information.Bayesian.JuryUnanimity} treats juries that must agree, and
+        \leanmod{GameTheoryLib.Information.Bayesian.JuryThreshold} treats all other voting rules.
   \item \textbf{Search (Phases~5AP--5AS and~5AZ).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         the prices in a market where buyers search, and shops with sales at random times.
@@ -3342,4 +3343,82 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
   \leanok
   \uses{thm:condorcet-jury, thm:feddersen-pesendorfer, lem:jury-votes}
   For three jurors, $r = 2$. The limit of the probability in the last claim is $(1/4)^{4/3}$, and $4^4 < 7^3$.
+\end{proof}
+
+\section{Juries where a share of the votes is enough}
+
+\begin{lemma}[Votes with equal strategies]
+  \label{lem:jury-threshold-votes}
+  \lean{GameTheoryLib.Jury.convictionProb_update, GameTheoryLib.Jury.convictionProb_le, GameTheoryLib.Jury.one_sub_convictionProb_le}
+  \leanok
+  \uses{def:jury-game}
+  Let there be $n \ge 1$ jurors with the same strategy, and fix the truth. Let $v$ be the probability of a vote for conviction.
+  \begin{itemize}
+    \item If $k + 1$ votes are needed and one juror changes the strategy, then the probability of a conviction is linear in the new probability of a vote for conviction of this juror. The slope is $\binom{n - 1}{k} v^k (1 - v)^{n - 1 - k}$.
+    \item Let $0 \le q \le 1$ and $e > 0$, and let $k$ votes be needed. If $n (v + e) \le k$, then the probability of a conviction is at most $1 / (n e^2)$. If $k \le n (v - e)$, then the probability of an acquittal is at most $1 / (n e^2)$.
+  \end{itemize}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:jury-votes}
+  The slope is the probability that exactly $k$ other jurors vote for conviction. The bounds are the inequality of Chebyshev.
+\end{proof}
+
+\begin{theorem}[The equilibrium for each voting rule]
+  \label{thm:jury-threshold}
+  \lean{GameTheoryLib.Jury.voteAgainst, GameTheoryLib.Jury.innocentVote, GameTheoryLib.Jury.guiltyVote, GameTheoryLib.Jury.isNashEquilibrium_threshold_iff, GameTheoryLib.Jury.existsUnique_isNashEquilibrium_threshold, GameTheoryLib.Jury.innocentVote_mem, GameTheoryLib.Jury.guiltyVote_eq}
+  \leanok
+  \uses{def:jury-game, def:nash-eq}
+  Let $1/2 < q < 1$. There are $a + b + 1$ jurors, and $a + 1$ votes are needed for a conviction. For $t > 0$, let
+  \[
+    u(t) = \frac{q - r (1 - q)}{r q - (1 - q)}, \qquad r = \Bigl( \frac{q}{1 - q} \Bigr)^{t}.
+  \]
+  There is exactly one Nash equilibrium in which all jurors have the same strategy and the votes depend on the signals.
+  \begin{itemize}
+    \item If $a = b$, then all jurors are sincere.
+    \item If $b < a$, then the only change is that a juror votes for conviction after a signal for innocence with the probability $u((b + 1) / a)$.
+    \item If $a < b$, then the only change is that a juror votes for an acquittal after a signal for guilt with the probability $u((a + 1) / b)$.
+  \end{itemize}
+  Both probabilities are at least $0$ and less than $1$~\cite[Proposition~12]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:jury-threshold-votes}
+  Let $V$ and $W$ be the probabilities of a vote for the conviction of a guilty and of an innocent defendant. Let $A = V^a (1 - V)^b$ and $B = W^a (1 - W)^b$. After a signal for guilt, conviction is better if and only if $q A > (1 - q) B$, and after a signal for innocence, if and only if $(1 - q) A > q B$. So the strategy gives more votes for conviction after a signal for guilt, and $A, B > 0$. The two votes cannot be equally good after both signals, so the vote after one signal is certain.
+
+  Let it be certain after a signal for guilt, and let $u$ be the probability of a vote for conviction after a signal for innocence. Then $(1 - V) / (1 - W) = (1 - q) / q$. If $u > 0$, then $(1 - q) A = q B$, and so $(V / W)^a = (q / (1 - q))^{b + 1}$. Since $V / W < q / (1 - q)$, this needs $b + 1 < a$, and it is a linear equation for $u$ after we take the root. If $u = 0$, then $(1 - q) A \le q B$ gives $a \le b + 1$. The other case is the same if we exchange conviction and acquittal.
+\end{proof}
+
+\begin{theorem}[Unanimity is special]
+  \label{thm:jury-threshold-limit}
+  \lean{GameTheoryLib.Jury.tendsto_errors_threshold, GameTheoryLib.Jury.exists_tendsto_errors_ceil}
+  \leanok
+  \uses{def:jury-game, def:nash-eq}
+  Let $1/2 < q < 1$ and $0 < c < 1$. In a jury with $n$ members, let $k_n$ votes be needed, with $k_n / n \to c$. For all large $n$, take a Nash equilibrium in which all jurors have the same strategy and the votes depend on the signals. Then the probability that an innocent defendant is convicted and the probability that a guilty one is acquitted go to $0$. This holds for $k_n = \lceil c n \rceil$, and then there is exactly one such equilibrium for each $n \ge 1$~\cite[Proposition~12(b)]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:jury-threshold, lem:jury-threshold-votes, lem:jury-votes}
+  Let more than half of the votes be needed. In Theorem~\ref{thm:jury-threshold}, the exponents converge to $(1 - c) / c$. So $V$ and $W$ converge to some $v$ and $w$ with $0 < w < v < 1$ and
+  \[
+    c \log \frac{v}{w} = (1 - c) \log \frac{1 - w}{1 - v}.
+  \]
+  Since $\log y < y - 1$ for $y \ne 1$, this gives $w < c < v$. So the expected share of the votes for conviction is smaller than the share that is needed if the defendant is innocent, and larger if the defendant is guilty. Now use Lemma~\ref{lem:jury-threshold-votes}. If fewer votes are needed, exchange conviction and acquittal. If the number of other votes is split equally, then $V = q$ and $W = 1 - q$.
+\end{proof}
+
+\begin{proposition}[Six jurors]
+  \label{prop:six-jurors}
+  \lean{GameTheoryLib.Examples.SixJurors.five_votes, GameTheoryLib.Examples.SixJurors.two_votes, GameTheoryLib.Examples.SixJurors.two_thirds}
+  \leanok
+  \uses{def:jury-game, def:nash-eq}
+  Let $q = 4/5$, and look at Nash equilibria in which all jurors have the same strategy and the votes depend on the signals. If five of six votes are needed, then a juror votes for conviction after a signal for innocence with the probability $2/7$, and always after a signal for guilt. If two of six votes are enough, then a juror votes for an acquittal after a signal for guilt with the probability $2/7$, and always after a signal for innocence. If $\lceil 2n/3 \rceil$ of $n$ votes are needed, then both errors vanish for $n \to \infty$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:jury-threshold, thm:jury-threshold-limit}
+  In the first two cases, the exponent is $1/2$, and so $r = 2$.
 \end{proof}

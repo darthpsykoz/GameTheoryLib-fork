@@ -35,6 +35,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
 | [The mean loss of a buyer](#the-mean-loss-of-a-buyer) | Ch. 50 `[ACD02]`, §2, p. 1906 | Wrong formula, conclusion stands |
 | [Players who can replace each other](#players-who-can-replace-each-other) | Ch. 55 `[McL02]`, §8.3, Theorem 8.3.3, p. 2112 | Theorem false as printed, corrected version proved |
+| [Members who never propose](#members-who-never-propose) | Ch. 59 `[Ban02]`, Proposition 10 (b), p. 2219 | Assumption missing, counterexample and repair proved |
 | [Voters who do not notice small differences](#voters-who-do-not-notice-small-differences) | Ch. 59 `[Ban02]`, Proposition 11 (b) and (c), p. 2221 | Assumption too weak, counterexample for (b) and repair proved |
 | [The answer to an interval](#the-answer-to-an-interval) | Ch. 59 `[Ban02]`, §5, p. 2226 | Misprint, corrected version proved |
 | [Damages for a lost investment](#damages-for-a-lost-investment) | Ch. 60 `[BeKo02]`, §2.3, p. 2239 | Conclusion has the wrong direction, corrected version proved |
@@ -317,6 +318,17 @@ if player 2 uses another unit, then the sum of both payoffs is at most $2$, and 
 **Repair.** Also ask that coalitions with both players do not change if $i$ and $j$ exchange their payoffs (`AreSubstitutes`). With this definition, the theorem is true
 (`satisfiesAverageAxioms_iff` in [AverageConsistency.lean](../GameTheoryLib/Coalitional/AverageConsistency.lean)). Theorem 8.3.4 uses the same definition of symmetry, and there the consistent value is
 not symmetric in this sense either. We did not read the papers of Maschler and Owen, Orshan, and Hart, so the mistake may only be in the survey.
+
+## Members who never propose
+
+A parliament bargains with a random proposer, and all members are patient. The chapter says that in each stationary equilibrium without delay, all members propose the same outcome of the core, if some
+member has a veto or if the outcomes have one dimension. The chapter allows that a member proposes with probability zero. Then this is false. Three members have the ideal numbers $0$, $1$ and $-1$ and the utilities
+$10-(x-p)^2$ on $[-1,1]$. The first member never proposes, and the other two propose with probability $\frac12$ each. Then the proposals $\frac12$ and $-\frac12$ are an equilibrium, but the core
+is only $0$ (`isNoDelayEquilibrium` and `isCoreOutcome_iff` in [SilentMember.lean](../GameTheoryLib/Examples/Coalitional/SilentMember.lean)). This works for the majority rule and if the first member also has a veto.
+
+**Repair.** Assume that a member with a veto has a positive chance to propose, or in one dimension that all members have a positive chance (`isNoDelayEquilibrium_iff_of_hasVeto` and
+`isNoDelayEquilibrium_iff_of_interval` in [PatientProposers.lean](../GameTheoryLib/Coalitional/PatientProposers.lean)). We did not read the paper of Banks and Duggan, so the mistake may only be in the
+survey. See [8BN](8BN.md).
 
 ## Voters who do not notice small differences
 

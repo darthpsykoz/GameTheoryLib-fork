@@ -757,3 +757,14 @@ example : ¬ IsStableAllocation ideal seats (ideal 0) := fun h =>
   middle_ne_ideal 0 ((isStableAllocation_iff _).1 h).symm
 
 end ThreeMinistries
+
+section SilentMember
+
+open GameTheoryLib.Examples.SilentMember GameTheoryLib.RandomProposer
+
+-- With a veto, there is an equilibrium in which the members do not all propose the same outcome.
+example : veto.HasVeto 0 ∧ IsNoDelayEquilibrium veto (Set.Icc (-1) 1) utility (fun _ => 1) chance
+    fun j => MeasureTheory.Measure.dirac (proposal j) :=
+  ⟨hasVeto, isNoDelayEquilibrium isRule_veto⟩
+
+end SilentMember

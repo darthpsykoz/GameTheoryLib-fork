@@ -2873,6 +2873,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ThreeMinistries.isCommitteeEquilibrium
 #print axioms GameTheoryLib.Examples.ThreeMinistries.not_majority_prefers
 
+-- Bargaining in a parliament with a random proposer (8BN)
+#print axioms GameTheoryLib.MathlibExtras.ae_sum_smul_iff
+#print axioms GameTheoryLib.RandomProposer.exists_isNoDelayEquilibrium
+#print axioms GameTheoryLib.RandomProposer.isNoDelayEquilibrium_dirac
+#print axioms GameTheoryLib.RandomProposer.isNoDelayEquilibrium_iff_of_hasVeto
+#print axioms GameTheoryLib.RandomProposer.isNoDelayEquilibrium_iff_of_interval
+#print axioms GameTheoryLib.Examples.SilentMember.isCoreOutcome_iff
+#print axioms GameTheoryLib.Examples.SilentMember.isNoDelayEquilibrium
+#print axioms GameTheoryLib.Examples.SilentMember.not_exists_eq_dirac
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

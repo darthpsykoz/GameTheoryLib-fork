@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BM | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BN | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10T | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4742,6 +4742,17 @@ With several issues, a majority can often improve on each outcome. Here each iss
 **Example.** [Three parties with two ministries](GameTheoryLib/Examples/Coalitional/ThreeMinistries.lean) form a government of two parties. In the same file, two committees of five voters choose an outcome although a majority of all voters prefers another one.
 
 **Plan & Read.** [Implementation plan](plans/8BM.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ban02]` §4, Propositions 8 and 9.
+
+### 8BN Bargaining in a parliament with a random proposer
+
+In each period, chance selects a member who makes a proposal. If a winning coalition accepts, then the proposal is the result. Otherwise, the next period starts.
+
+- [x] **[Equilibria exist](GameTheoryLib/Coalitional/RandomProposer.lean).** With strictly concave utilities on a compact convex set, there is a stationary equilibrium in which the first proposal is accepted (`exists_isNoDelayEquilibrium`). This is true for each voting rule and in each dimension.
+- [x] **[Patient members](GameTheoryLib/Coalitional/PatientProposers.lean).** If all members are patient, each outcome of the core gives an equilibrium (`isNoDelayEquilibrium_dirac`). There are no others if a member who can propose has a veto (`isNoDelayEquilibrium_iff_of_hasVeto`). This is also true if the outcomes are an interval, all members can propose, and any two winning coalitions have a common member (`isNoDelayEquilibrium_iff_of_interval`).
+
+**Example.** In the source, some members may never propose. Then the second part is false. [Three members](GameTheoryLib/Examples/Coalitional/SilentMember.lean), one of whom never proposes, have an equilibrium outside the core.
+
+**Plan & Read.** [Implementation plan](plans/8BN.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ban02]` §4, Proposition 10.
 
 ---
 

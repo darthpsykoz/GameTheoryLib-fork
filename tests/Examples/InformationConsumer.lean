@@ -598,3 +598,16 @@ example {x : Bool → unitInterval}
   norm_num
 
 end SixJurors
+
+section FishingRules
+
+open GameTheoryLib.Examples.FishingRules Parliament
+
+-- For every equilibrium under the open rule, the closed rule saves at least 11 / 750.
+example {M : Type*} {m : ℝ → M} {r : M → ℝ} (h : IsOpenRuleEquilibrium (1 / 10) m r) :
+    floorLoss (fun t => closedPolicy (-1 / 2) (accepted (1 / 10) (-1 / 2))
+      (proposal (1 / 10) (-1 / 2) t)) + 11 / 750 ≤ floorLoss fun t => r (m t) := by
+  rw [closed_rule.2]
+  linarith [open_rule h]
+
+end FishingRules

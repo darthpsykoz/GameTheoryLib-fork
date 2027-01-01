@@ -61,6 +61,9 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Bayesian.Jury} treats the majority rule,
         \leanmod{GameTheoryLib.Information.Bayesian.JuryUnanimity} treats juries that must agree, and
         \leanmod{GameTheoryLib.Information.Bayesian.JuryThreshold} treats all other voting rules.
+  \item \textbf{A parliament and its committee (Phase~5BF).}
+        \leanmod{GameTheoryLib.Information.Communication.OpenRule} treats a parliament that can change the proposals, and
+        \leanmod{GameTheoryLib.Information.Communication.ClosedRule} treats one that can only accept or reject them.
   \item \textbf{Search (Phases~5AP--5AS and~5AZ).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         the prices in a market where buyers search, and shops with sales at random times.
@@ -3421,4 +3424,121 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
   \leanok
   \uses{thm:jury-threshold, thm:jury-threshold-limit}
   In the first two cases, the exponent is $1/2$, and so $r = 2$.
+\end{proof}
+
+\section{Why a parliament gives power to a committee}
+
+A parliament chooses a policy $p$, and the outcome is $p + t$. Only a committee knows the state $t$, which is uniform on $[0, 1]$. The parliament wants the outcome $0$, and the committee wants the outcome $c$. The losses are the squares of the distances. If the policy in the state $t$ is $y(t)$, then the expected loss of the parliament is $L(y) = \int_0^1 (y(t) + t)^2 \, dt$.
+
+\begin{definition}[Open rule]
+  \label{def:open-rule}
+  \lean{GameTheoryLib.Parliament.floorLoss, GameTheoryLib.Parliament.IsOpenRuleEquilibrium}
+  \leanok
+  Under the \emph{open rule}, the committee sends a message $m(t)$, and the parliament chooses the policy $r(a)$ after the message $a$. This is an \emph{equilibrium} if
+  \begin{itemize}
+    \item $(r(m(t)) + t - c)^2 \le (r(a) + t - c)^2$ for all $t \in [0, 1]$ and all messages $a$, and
+    \item $L(r \circ m) \le L(r' \circ m)$ for all $r'$ for which the loss $(r'(m(t)) + t)^2$ is integrable~\cite[\S5]{Banks2002}.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[The loss under the open rule]
+  \label{thm:open-rule-loss}
+  \lean{GameTheoryLib.Parliament.IsOpenRuleEquilibrium.floorLoss_eq, GameTheoryLib.Parliament.IsOpenRuleEquilibrium.le_floorLoss}
+  \leanok
+  \uses{def:open-rule}
+  In every equilibrium under the open rule, with any set of messages,
+  \[
+    L(r \circ m) = \frac{c - c^2 + (r(m(1)) + 1 - c)^2}{3} \ge \frac{c - c^2}{3}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $y(t) = r(m(t))$. The conditions of the committee for two states show that $y$ is decreasing. So $y$ is continuous except at countably many points. Let $U(t) = -(y(t) + t - c)^2$. At the points where $y$ is continuous, $U'(t) = -2 (y(t) + t - c)$, because the best message does not matter for the derivative. Integrate the derivative of $t \, U(t)$:
+  \[
+    -(y(1) + 1 - c)^2 = \int_0^1 \bigl( U(t) - 2 t (y(t) + t - c) \bigr) \, dt.
+  \]
+  The parliament could replace $r$ by $r + b$ or by $(1 + b) r$ for small numbers $b$. So $\int y = -1/2$ and $\int y^2 = -\int t \, y$. Now all integrals can be written with $L(y) = \int y^2 + 2 \int t \, y + 1/3$.
+\end{proof}
+
+\begin{theorem}[Messages about intervals]
+  \label{thm:open-rule-partition}
+  \lean{GameTheoryLib.Parliament.border, GameTheoryLib.Parliament.intervalPolicy, GameTheoryLib.Parliament.NamesInterval, GameTheoryLib.Parliament.integral_outcome_sq, GameTheoryLib.Parliament.exists_namesInterval, GameTheoryLib.Parliament.border_zero, GameTheoryLib.Parliament.border_self, GameTheoryLib.Parliament.isOpenRuleEquilibrium_partition, GameTheoryLib.Parliament.floorLoss_partition}
+  \leanok
+  \uses{def:open-rule}
+  Let $N \ge 1$ and $t_i = i / N + 2 i (N - i) c$, so $t_0 = 0$ and $t_N = 1$. Let $c > 0$ and $2 N (N - 1) c < 1$. Let the committee always name an interval $[t_j, t_{j + 1}]$ that contains the state, where $0 \le j < N$, and let the parliament answer with $-(t_j + t_{j + 1}) / 2$. Such a rule for the messages exists. This is an equilibrium under the open rule, and the loss of the parliament is~\cite[\S5]{Banks2002}
+  \[
+    \frac{1}{12 N^2} + \frac{(N^2 - 1) c^2}{3}.
+  \]
+  On each interval $[a, b]$, a constant policy $p$ gives the loss $\int_a^b (p + t)^2 \, dt = (b - a) \bigl( p + \tfrac{a + b}{2} \bigr)^2 + \tfrac{(b - a)^3}{12}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:open-rule-loss}
+  The length of an interval is $1/N + 2 (N - 2 j - 1) c > 0$, so the $t_i$ increase. At the border of two intervals, the committee likes both answers equally. The answers decrease, so each state prefers the answer for its own interval. By the formula for one interval, minus the middle of the interval is the best policy. For the loss, use Theorem~\ref{thm:open-rule-loss}.
+\end{proof}
+
+\begin{definition}[Closed rule]
+  \label{def:closed-rule}
+  \lean{GameTheoryLib.Parliament.closedPolicy, GameTheoryLib.Parliament.IsClosedRuleEquilibrium}
+  \leanok
+  \uses{def:open-rule}
+  Under the \emph{closed rule}, the committee proposes the policy $p(t)$ in the state $t$, and the parliament accepts the proposals in a set $A$. If it rejects the proposal, then the old policy $s$ stays. Let $P_A(a) = a$ for $a \in A$, and $P_A(a) = s$ otherwise. This is an \emph{equilibrium} if
+  \begin{itemize}
+    \item $(P_A(p(t)) + t - c)^2 \le (P_A(a) + t - c)^2$ for all $t \in [0, 1]$ and all $a$,
+    \item $L(P_A \circ p) \le L(P_{A'} \circ p)$ for all sets $A'$ for which the loss is integrable, and
+    \item for each $a$ there is a mean $T \in [0, 1]$ of the state for which the decision about $a$ is best: $(a + T)^2 \le (s + T)^2$ if $a \in A$, and $(s + T)^2 \le (a + T)^2$ otherwise~\cite[\S5]{Banks2002}.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[An equilibrium under the closed rule]
+  \label{thm:closed-rule}
+  \lean{GameTheoryLib.Parliament.proposal, GameTheoryLib.Parliament.accepted, GameTheoryLib.Parliament.isClosedRuleEquilibrium, GameTheoryLib.Parliament.floorLoss_closedRule}
+  \leanok
+  \uses{def:closed-rule}
+  Let $c > 0$, $3 c \le -s$ and $c - s \le 1$. The committee proposes
+  \[
+    p(t) =
+    \begin{cases}
+      c - t & \text{if } t \le -s - 3c \text{ or } t \ge c - s, \\
+      s + 4c & \text{if } -s - 3c < t \le -s - c, \\
+      s + 2c & \text{if } -s - c < t < c - s,
+    \end{cases}
+  \]
+  and the parliament accepts the proposals in $[c - 1, s] \cup [s + 4c, c]$. This is an equilibrium under the closed rule, and the loss of the parliament is $c^2 + 16 c^3 / 3$~\cite[\S5]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:open-rule-partition}
+  Look at the four intervals. In the first and the last one, the outcome is $c$, which is best for the committee. In the other two, no policy in $[c - 1, s] \cup [s + 4c, c]$ is closer to $c - t$. For the parliament, the first and the last interval give the loss $c^2$ in each state, and the old policy would not be better. In the second interval, $s + 4c$ and $s$ give the same expected loss. In the third one, $s$ leads to the outcome $0$ on average, so it is best.
+\end{proof}
+
+\begin{theorem}[The closed rule is better]
+  \label{thm:closed-rule-better}
+  \lean{GameTheoryLib.Parliament.IsOpenRuleEquilibrium.closedRule_lt, GameTheoryLib.Parliament.exists_closedRule_lt}
+  \leanok
+  \uses{def:open-rule, def:closed-rule, thm:closed-rule}
+  Let $c > 0$, $3 c \le -s$, $c - s \le 1$ and $16 c^2 + 4 c < 1$. Then the loss of the parliament in the equilibrium of Theorem~\ref{thm:closed-rule} is smaller than in every equilibrium under the open rule. So for every $s$ with $-1 < s < 0$ there is $\delta > 0$ such that this holds for all $c$ with $0 < c < \delta$~\cite[Proposition~13]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:open-rule-loss}
+  By Theorem~\ref{thm:open-rule-loss}, we need $c^2 + 16 c^3 / 3 < (c - c^2) / 3$. This is the condition $16 c^2 + 4 c < 1$.
+\end{proof}
+
+\begin{proposition}[Rules for fishing]
+  \label{prop:fishing-rules}
+  \lean{GameTheoryLib.Examples.FishingRules.two_messages, GameTheoryLib.Examples.FishingRules.open_rule, GameTheoryLib.Examples.FishingRules.closed_rule}
+  \leanok
+  \uses{def:open-rule, def:closed-rule, thm:closed-rule}
+  Let $c = 1/10$ and $s = -1/2$. Under the open rule, there is an equilibrium in which the committee says if the state is below or above $7/10$, and the parliament chooses $-7/20$ or $-17/20$. The loss is $37/1200$, and no equilibrium under the open rule has a loss below $3/100$. The equilibrium of Theorem~\ref{thm:closed-rule} has the loss $23/1500$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:open-rule-loss, thm:open-rule-partition}
+  Insert the numbers.
 \end{proof}

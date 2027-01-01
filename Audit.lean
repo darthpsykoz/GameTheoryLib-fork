@@ -1068,6 +1068,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SixJurors.two_votes
 #print axioms GameTheoryLib.Examples.SixJurors.two_thirds
 
+-- Phase 5BF · Why a parliament gives power to a committee
+#print axioms GameTheoryLib.Parliament.IsOpenRuleEquilibrium.floorLoss_eq
+#print axioms GameTheoryLib.Parliament.IsOpenRuleEquilibrium.le_floorLoss
+#print axioms GameTheoryLib.Parliament.isOpenRuleEquilibrium_partition
+#print axioms GameTheoryLib.Parliament.floorLoss_partition
+#print axioms GameTheoryLib.Parliament.isClosedRuleEquilibrium
+#print axioms GameTheoryLib.Parliament.floorLoss_closedRule
+#print axioms GameTheoryLib.Parliament.IsOpenRuleEquilibrium.closedRule_lt
+#print axioms GameTheoryLib.Parliament.exists_closedRule_lt
+#print axioms GameTheoryLib.Examples.FishingRules.two_messages
+#print axioms GameTheoryLib.Examples.FishingRules.open_rule
+#print axioms GameTheoryLib.Examples.FishingRules.closed_rule
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

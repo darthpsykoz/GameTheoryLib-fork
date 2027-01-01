@@ -425,10 +425,12 @@ GameTheoryLib/
 │   │   ├── Blackwell.lean                  simulation, risk-set inclusion and optimal risks
 │   │   └── BlackwellConverse.lean          garbling from Bayes risks, finite states and signals
 │   ├── Communication.lean              (umbrella)
-│   └── Communication/                    strategic communication (Phases 5E, 5U–5Y, 5AT, 5AU)
+│   └── Communication/                    strategic communication (Phases 5E, 5U–5Y, 5AT, 5AU, 5BF)
 │       ├── Persuasion.lean                 PersuasionGame, optimal experiments & their value
 │       ├── CheapTalk.lean                  equilibria without commitment & babbling
 │       ├── Mediator.lean                   a mediator or a noisy channel between two players (Phase 5AX)
+│       ├── OpenRule.lean                   a committee that knows more, messages about intervals (Phase 5BF)
+│       ├── ClosedRule.lean                 a parliament that only accepts or rejects (Phase 5BF)
 │       ├── Signalling.lean                 signals with a cost & the intuitive criterion
 │       ├── MarketSignalling.lean           two qualities & the unique outcome
 │       ├── Screening.lean                  buyers who offer contracts to the informed seller
@@ -961,6 +963,7 @@ Active module flow:
   Information/Communication/ByzantineAgreement ──► Information/Communication/{MessageRelay, RoundBound}
   Information/Communication/SecretSharing ──► Information/Communication/PrivateComputation
   Information/Communication/PrivacyLimit   (only uses Mathlib)
+  Information/Communication/OpenRule ──► Information/Communication/ClosedRule
   NormalForm/MixedStrategy + ExtensiveForm/Basic ──► ExtensiveForm/NormalForm
   ExtensiveForm/NormalForm ──► ExtensiveForm/Behavioral ──► ExtensiveForm/Kuhn
   NormalForm/MixedStrategy ──► NormalForm/MoreStrategies

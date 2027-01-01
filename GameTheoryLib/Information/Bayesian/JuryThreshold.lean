@@ -21,12 +21,14 @@ We show that unanimity is special. If a fixed share of the votes is enough, for 
 then both errors vanish in a large jury. This is a theorem of Feddersen and Pesendorfer.
 
 For each number of votes, there is exactly one equilibrium in which all jurors have the same
-strategy and the votes depend on the signals. If more than half of the votes are needed, then the
-jurors sometimes vote for conviction against their own signal. If fewer votes are enough, then they
-sometimes vote for an acquittal against their own signal. This corrects the rule.
+strategy and the votes depend on the signals. There are `a + b + 1` jurors, and `a + 1` votes are
+needed. So the vote of a juror decides if exactly `a` of the other jurors vote for conviction and
+`b` of them do not.
 
-There are `a + b + 1` jurors, and `a + 1` votes are needed. So the vote of a juror decides if
-exactly `a` of the other jurors vote for conviction and `b` of them do not.
+If `a` and `b` differ by at most one, then all jurors follow their signals. This is the case for the
+simple majority. If `b + 1 < a`, then the rule is strict, and the jurors sometimes vote for
+conviction against their own signal. If `a + 1 < b`, then the rule is weak, and they sometimes vote
+for an acquittal against their own signal. This corrects the rule.
 -/
 
 open Finset Function Filter Topology

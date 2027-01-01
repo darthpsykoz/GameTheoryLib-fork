@@ -11,6 +11,7 @@ public import GameTheoryLib.NormalForm.BestResponseEquivalence
 public import GameTheoryLib.NormalForm.BetterReplySecure
 public import GameTheoryLib.NormalForm.ChoiceFunctions
 public import GameTheoryLib.NormalForm.ComparativeProbability
+public import GameTheoryLib.NormalForm.ComparisonUtility
 public import GameTheoryLib.NormalForm.ConcaveVI
 public import GameTheoryLib.NormalForm.Constrained
 public import GameTheoryLib.NormalForm.ConstrainedPiLp
@@ -98,6 +99,7 @@ preferences over lotteries, expected utility, and beliefs from choices,
 choice functions and preferences with a threshold, risk dominance,
 when a number can describe a preference, utility for two things at once,
 players who cannot compare all lotteries, when probabilities describe what is more likely,
+preferences that can go in a circle,
 accident law and damages for broken contracts,
 voluntary gifts for a public good,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,

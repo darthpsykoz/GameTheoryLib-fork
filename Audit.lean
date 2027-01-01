@@ -2121,6 +2121,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.FiveTeams.not_exists_lotteries
 #print axioms GameTheoryLib.Examples.FiveTeams.not_isComparativeProbability
 
+-- Phase 2BN · Preferences that can go in a circle
+#print axioms GameTheoryLib.IsComparisonUtility.pos_iff_pos_iff
+#print axioms GameTheoryLib.IsComparisonUtility.exists_forall_nonneg
+#print axioms GameTheoryLib.IsComparisonUtility.exists_equilibrium
+#print axioms GameTheoryLib.isComparisonUtility_weighted
+#print axioms GameTheoryLib.isComparisonUtility_lotteries_iff
+#print axioms GameTheoryLib.Examples.LotteryChoices.certainty_of_weight
+#print axioms GameTheoryLib.Examples.LaptopChoice.not_isLotteryPreference
+#print axioms GameTheoryLib.Examples.LaptopChoice.forall_nonneg_iff
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

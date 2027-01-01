@@ -19,7 +19,8 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
 \leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
 \leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets,
-\leanmod{GameTheoryLib.Coalitional.ThreePlayers} the bargaining set with three players, and
+\leanmod{GameTheoryLib.Coalitional.ThreePlayers} the bargaining set with three players,
+\leanmod{GameTheoryLib.Coalitional.Kernel} and \leanmod{GameTheoryLib.Coalitional.PrekernelConsistency} their kernels, and
 \leanmod{GameTheoryLib.Coalitional.ReducedGame} the reduced games of Davis and Maschler, which help to single out the core in
 \leanmod{GameTheoryLib.Coalitional.CoreAxioms}. The totally balanced games of
 \leanmod{GameTheoryLib.Coalitional.TotallyBalanced} are the games of the markets in \leanmod{GameTheoryLib.Coalitional.Market}.
@@ -4008,4 +4009,177 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
   \leanok
   \uses{thm:bargaining-set-three}
   Part~1 follows from Theorem~\ref{thm:bargaining-set-three}. In part~2, only $\{0, 1\}$ has a positive excess, so all objections are against player~2, who can answer alone.
+\end{proof}
+
+\begin{definition}[Kernel and prekernel]
+  \label{def:kernel}
+  \lean{GameTheoryLib.CoalitionalGame.surplus, GameTheoryLib.CoalitionalGame.prekernel, GameTheoryLib.CoalitionalGame.kernel}
+  \leanok
+  \uses{def:coalition-structure, def:nucleolus}
+  Write $e(S, x) = v(S) - x(S)$ for the excess of $S$ at $x$. The \emph{surplus} of player $k$ against player $l \ne k$ at $x$ is
+  \[
+    s_{kl}(x) = \max \{ e(S, x) : k \in S, \ l \notin S \}.
+  \]
+  Let $P$ be a coalition structure. The \emph{prekernel} for $P$ consists of the vectors $x$ with $x(B) = v(B)$ for all $B \in P$ and with
+  $s_{kl}(x) = s_{lk}(x)$ for all $k \ne l$ in the same coalition of $P$. The \emph{kernel} for $P$ consists of the imputations $x$ for
+  $P$ with $x_l = v(\{l\})$ whenever $k \ne l$ are in the same coalition of $P$ and
+  $s_{kl}(x) > s_{lk}(x)$~\cite[Definitions~4.2 and 4.3]{MaschlerBargaining1992}.
+\end{definition}
+
+\begin{theorem}[Where the kernel is]
+  \label{thm:kernel}
+  \lean{GameTheoryLib.CoalitionalGame.kernel_subset_bargainingSet, GameTheoryLib.CoalitionalGame.nucleolusOn_subset_kernel, GameTheoryLib.CoalitionalGame.nucleolus_subset_kernel, GameTheoryLib.CoalitionalGame.kernel_nonempty, GameTheoryLib.CoalitionalGame.prekernel_inter_imputationsFor_subset, GameTheoryLib.CoalitionalGame.mem_kernel_iff_of_mem_coreFor, GameTheoryLib.CoalitionalGame.prenucleolus_subset_prekernel}
+  \leanok
+  \uses{def:kernel, def:bargaining-set}
+  Let $P$ be a coalition structure.
+  \begin{enumerate}
+    \item The kernel for $P$ is contained in the bargaining set for $P$, and it contains the nucleolus relative to the imputations
+          for $P$. So it is not empty if there are imputations for $P$~\cite[Theorem~4.4]{MaschlerBargaining1992}.
+    \item Imputations for $P$ in the prekernel are in the kernel. In the core for $P$, the kernel and the prekernel are
+          equal~\cite[equation~(4.4) and Theorem~4.13]{MaschlerBargaining1992}.
+    \item For $P = \{N\}$, the prekernel contains the prenucleolus.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bargaining-set}
+  Let $x$ be in the kernel, and let $k$ have a justified objection against $l$. By Theorem~\ref{thm:bargaining-set}, $s_{kl}(x) > s_{lk}(x)$, so
+  $x_l = v(\{l\})$. Then $l$ has the counterobjection $\{l\}$, a contradiction. At the nucleolus, let $x_l > v(\{l\})$ and
+  $s_{kl}(x) > s_{lk}(x)$. If $l$ pays a small amount to $k$, then the result is an imputation with smaller excesses in the order of the nucleolus, which
+  is impossible. At the prenucleolus, the same payment is possible for all $x_l$, so all surpluses are equal. In the core, all surpluses are at most zero. If $s_{kl}(x) > s_{lk}(x)$ and
+  $x_l = v(\{l\})$, then $s_{lk}(x) \ge e(\{l\}, x) = 0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[The middle of the core]
+  \label{thm:kernel-middle}
+  \lean{GameTheoryLib.CoalitionalGame.transfer_mem_core_iff, GameTheoryLib.CoalitionalGame.mem_prekernel_top_iff_forall_segment}
+  \leanok
+  \uses{def:kernel, def:core}
+  Let $x$ be in the core, and write $x^{kl}_a$ for the vector after a payment of $a \in \mathbb{R}$ from $l$ to $k$.
+  \begin{enumerate}
+    \item For $k \ne l$, the vector $x^{kl}_a$ is in the core if and only if $s_{kl}(x) \le a \le - s_{lk}(x)$.
+    \item The vector $x$ is in the prekernel for $\{N\}$ if and only if, for all $k \ne l$ and all $a$, the vector $x^{kl}_{-a}$ is in the core if
+          $x^{kl}_a$ is~\cite[Theorem~4.14]{MaschlerBargaining1992}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The payment changes only the excesses of the coalitions with exactly one of $k$ and $l$, and it changes them by $a$. This gives the first
+  part. So the segment in the core is symmetric around $x$ if and only if $s_{kl}(x) = s_{lk}(x)$.
+\end{proof}
+
+\begin{theorem}[The kernel of 0-monotonic games]
+  \label{thm:kernel-monotonic}
+  \lean{GameTheoryLib.CoalitionalGame.IsZeroMonotonic.kernel_top_eq, GameTheoryLib.CoalitionalGame.kernel_top_eq_singleton}
+  \leanok
+  \uses{def:kernel, def:zero-monotonic}
+  Let a game be 0-monotonic. Then the kernel for $\{N\}$ is the prekernel for $\{N\}$~\cite[Theorem~4.12]{MaschlerBargaining1992}. If there are also three players and the
+  core is empty, then the kernel consists of the vector in Theorem~\ref{thm:bargaining-set-three}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kernel, thm:bargaining-set-three}
+  Let $x$ be in the kernel, and suppose $s_{kl}(x) > s_{lk}(x)$. Then $x_l = v(\{l\})$, and $s_{kl}(x) > s_{lk}(x) \ge e(\{l\}, x) = 0$. A player with $x_i = v(\{i\})$ can join
+  each coalition without a loss for its excess. Take a largest coalition $T$ among those with the largest excess. This excess is positive, so some $j$ is not in
+  $T$, and $x_j > v(\{j\})$. So $s_{ij}(x) \le s_{ji}(x)$ for all $i \in T$. Hence some coalition without $k$ has the largest excess. Add
+  $l$ to it. This shows that $s_{lk}(x)$ is the largest excess, a contradiction.
+
+  Let $x$ be in the prekernel, and suppose $x_i < v(\{i\})$. Then each coalition without $i$ has a larger excess if $i$ joins. So all coalitions with the largest excess contain $i$.
+  This excess is positive, so such a coalition $T$ has some $j \notin T$. Now $s_{ij}(x)$ is the largest excess and $s_{ji}(x)$ is not, a contradiction. The last part
+  follows from Theorem~\ref{thm:kernel}.
+\end{proof}
+
+\begin{theorem}[Useful players in the kernel]
+  \label{thm:kernel-useful}
+  \lean{GameTheoryLib.CoalitionalGame.exists_sub_le_of_mem_kernel, GameTheoryLib.CoalitionalGame.le_of_mem_kernel, GameTheoryLib.CoalitionalGame.exists_le_worth_insert_sub}
+  \leanok
+  \uses{def:kernel}
+  \begin{enumerate}
+    \item Let $x$ be in the kernel for $P$, and let $k$ and $l$ be in the same coalition of $P$. Then there is some $S \subseteq N \setminus \{k, l\}$ with
+          $x_l - x_k \le v(S \cup \{l\}) - v(S \cup \{k\})$~\cite[Theorem~4.10]{MaschlerBargaining1992}.
+    \item If also $v(S \cup \{l\}) \le v(S \cup \{k\})$ for all $S \subseteq N \setminus \{k, l\}$, then $x_l \le x_k$~\cite[Theorem~4.8]{MaschlerBargaining1992}.
+    \item Let $x$ be in the kernel or in the prekernel for $\{N\}$. For each player $i$ there is some $S \subseteq N \setminus \{i\}$ with
+          $x_i \le v(S \cup \{i\}) - v(S)$~\cite[Theorem~4.9]{MaschlerBargaining1992}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Suppose that the first part is false. Then each coalition with $l$ and without $k$ gets a larger excess with $k$ in the place of $l$, so
+  $s_{kl}(x) > s_{lk}(x)$. The case $S = \emptyset$ and $x_k \ge v(\{k\})$ give $x_l > v(\{l\})$, a contradiction. The second part follows.
+
+  Suppose that the third part is false. Then each coalition with $i$ gets a larger excess without $i$. So a coalition $T$ with the largest excess does not
+  contain $i$. It is not empty, because $\emptyset$ and $N$ have the same excess. Take $k \in T$. Then $s_{ki}(x)$ is the largest excess, and
+  $s_{ik}(x)$ is smaller. But $x_i > v(\{i\})$ by the case $S = \emptyset$, a contradiction.
+\end{proof}
+
+\begin{definition}[The properties of the prekernel]
+  \label{def:prekernel-axioms}
+  \lean{GameTheoryLib.CoalitionalSolution.SatisfiesPrekernelAxioms}
+  \leanok
+  \uses{def:core-axioms, def:hmc-reduced}
+  Let $U$ be a set. A solution $\sigma$ assigns a set of payoff vectors to each game with a finite set of players $N \subseteq U$. Consider these properties:
+  \begin{enumerate}
+    \item $\sigma(N, v)$ is not empty.
+    \item All $x \in \sigma(N, v)$ have $x(N) = v(N)$.
+    \item If $v(S \cup \{i\}) = v(S \cup \{j\})$ for all $S \subseteq N \setminus \{i, j\}$, then $x_i = x_j$ for all $x \in \sigma(N, v)$.
+    \item If $x \in \sigma(N, v)$ and $a \in \mathbb{R}^N$, then $x + a \in \sigma(N, v + a)$, where $(v + a)(S) = v(S) + a(S)$.
+    \item If $x \in \sigma(N, v)$ and $S \subseteq N$ has two elements, then the part of $x$ for $S$ is a solution of the reduced game on $S$ at $x$.
+    \item If $x(N) = v(N)$, and the part of $x$ for $S$ is a solution of the reduced game on $S$ at $x$ for all $S \subseteq N$ with two elements, then
+          $x \in \sigma(N, v)$.
+  \end{enumerate}
+  In the source, the fourth property also has a change of the unit, and the fifth is for all $S$~\cite[Theorem~6.5]{MaschlerBargaining1992}.
+\end{definition}
+
+\begin{theorem}[Peleg's theorem for the prekernel]
+  \label{thm:prekernel-axioms}
+  \lean{GameTheoryLib.CoalitionalGame.surplus_reducedAlong, GameTheoryLib.CoalitionalGame.comp_mem_prekernel_reducedAlong, GameTheoryLib.CoalitionalGame.mem_prekernel_top_iff_forall_pair, GameTheoryLib.CoalitionalGame.AreInterchangeable.eq_of_mem_prekernel, GameTheoryLib.CoalitionalGame.add_mem_prekernel, GameTheoryLib.CoalitionalSolution.satisfiesPrekernelAxioms_prekernel, GameTheoryLib.CoalitionalSolution.satisfiesPrekernelAxioms_iff}
+  \leanok
+  \uses{def:prekernel-axioms, def:kernel, def:reduced-game, def:hmc-reduced}
+  \begin{enumerate}
+    \item Two players have the same surplus against each other in a reduced game at $x$ as in the whole game at $x$. So if $x$ is in the
+          prekernel for $\{N\}$, then its part is in the prekernel of each reduced game at $x$.
+    \item Let $x(N) = v(N)$. Then $x$ is in the prekernel for $\{N\}$ if and only if, for all $i \ne j$, its part is in the prekernel of the reduced game on
+          $\{i, j\}$ at $x$.
+    \item A solution has the six properties of Definition~\ref{def:prekernel-axioms} if and only if it is the prekernel for $\{N\}$ for each
+          game~\cite[Theorem~6.5]{MaschlerBargaining1992},~\cite{Peleg1986}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kernel, thm:nucleolus-unique}
+  The excess of a coalition in a reduced game is the largest excess that it reaches with players outside. This gives the first two parts. The prekernel contains
+  the prenucleolus, so it is not empty. The third property of the prekernel follows as in Theorem~\ref{thm:kernel-useful}, and the fourth is clear.
+
+  Let $\sigma$ and $\tau$ have the six properties. For two players $i$ and $j$, add $-v(\{i\})$ and $-v(\{j\})$. Then both players are interchangeable, so
+  $x_i - v(\{i\}) = x_j - v(\{j\})$ for all solutions $x$. With $x_i + x_j = v(\{i, j\})$, this determines $x$. So $\sigma$ and $\tau$ agree for two
+  players. Now let $x \in \sigma(N, v)$. By the fifth property of $\sigma$ and the sixth property of $\tau$, $x \in \tau(N, v)$.
+\end{proof}
+
+\begin{proposition}[Me and my aunt]
+  \label{prop:my-aunt}
+  \lean{GameTheoryLib.Examples.MyAunt.isZeroMonotonic, GameTheoryLib.Examples.MyAunt.kernel_all, GameTheoryLib.Examples.MyAunt.nucleolus_eq, GameTheoryLib.Examples.MyAunt.kernel_pair, GameTheoryLib.Examples.MyAunt.useless_worth_insert_le, GameTheoryLib.Examples.MyAunt.useless_mem_kernel}
+  \leanok
+  \uses{def:kernel, def:zero-monotonic}
+  Let $N = \{0, 1, 2, 3, 4\}$.
+  \begin{enumerate}
+    \item Let $v(S) = 7$ if $S = \{1, 2, 3, 4\}$, or if $S$ contains $0$ and another player. Let all other coalitions be worth nothing. This game is 0-monotonic. For $\{N\}$, the
+          kernel is $\{(3, 1, 1, 1, 1)\}$, and this is also the nucleolus. For the structure
+          $\{\{0, 1\}, \{2\}, \{3\}, \{4\}\}$, the kernel is $\{(\frac72, \frac72, 0, 0, 0)\}$~\cite[Example~4.15]{MaschlerBargaining1992}.
+    \item Let $v(\{0, 1, 2\}) = 1$, $v(\{1, 2\}) = 2$ and $v(\{3, 4\}) = v(\{0, 3, 4\}) = 3$, and let all other coalitions be worth nothing. Then
+          $v(S \cup \{0\}) \le v(S)$ for all $S$, but $(1, 0, 0, 0, 0)$ is in the kernel for $\{\{0, 1, 2\}, \{3\}, \{4\}\}$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kernel, thm:kernel-monotonic, thm:kernel-useful}
+  In the first game, the kernel is not empty by Theorem~\ref{thm:kernel}. For $\{N\}$, players $1$ to $4$ get the same amount $b$ by Theorem~\ref{thm:kernel-useful}, and player $0$
+  gets $a = 7 - 4b$. Then $s_{01} = 7 - a - b$ and $s_{10} = a$. They are equal by Theorem~\ref{thm:kernel-monotonic}, so $a = 3$ and $b = 1$. For the structure, $s_{01} = 7 - x_0$ and
+  $s_{10} = x_0$. In the second game, only player $0$ gets more than the own worth. Against players $1$ and $2$, the surplus of player $0$ is at least $v(\{0, 3, 4\}) - 1 = 2$, and their
+  surplus is at most $2$.
 \end{proof}

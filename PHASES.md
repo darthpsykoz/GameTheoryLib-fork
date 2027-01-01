@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AR | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AS | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10K | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4107,6 +4107,20 @@ A game is 0-monotonic if no coalition loses when a player joins it and gets the 
 **Example.** In a [game with unequal pairs](GameTheoryLib/Examples/Coalitional/UnequalPairs.lean), the core is empty and the players get $2/3$, $5/3$ and $8/3$. A second game there is not 0-monotonic. It has an empty core and infinitely many elements in the bargaining set.
 
 **Plan & Read.** [Implementation plan](plans/8AR.md). `[MSZ20]` §20.3.
+
+### 8AS The kernel and the prekernel
+
+The *surplus* of a player against another one is the most that the player can hope to gain in a coalition without the other one. In the prekernel, two players always have the same surplus against each other. In the kernel, the surplus of a player may also be smaller than the surplus of the other one, if the other one already gets only the own worth.
+
+- [x] **[Between two other solutions](GameTheoryLib/Coalitional/Kernel.lean).** For every coalition structure, the kernel contains the nucleolus (`nucleolusOn_subset_kernel`) and is contained in the bargaining set (`kernel_subset_bargainingSet`). So it is not empty if there are imputations (`kernel_nonempty`).
+- [x] **[Equations are enough](GameTheoryLib/Coalitional/Kernel.lean).** In the core, the kernel is the prekernel (`mem_kernel_iff_of_mem_coreFor`). For the coalition of all players, this is also true everywhere if the game is 0-monotonic (`IsZeroMonotonic.kernel_top_eq`).
+- [x] **[The middle of the core](GameTheoryLib/Coalitional/Kernel.lean).** A point of the core is in the prekernel if and only if it is in the middle of each segment in the core along which one player pays another one (`mem_prekernel_top_iff_forall_segment`).
+- [x] **[Useful players](GameTheoryLib/Coalitional/Kernel.lean).** A player who is more useful than another one does not get less (`le_of_mem_kernel`). For the coalition of all players, nobody gets more than the most that they add to a coalition (`exists_le_worth_insert_sub`).
+- [x] **[Peleg's theorem](GameTheoryLib/Coalitional/PrekernelConsistency.lean).** The prekernel is the only solution with six properties (`satisfiesPrekernelAxioms_iff`). The main ones are about the reduced games of two players, which keep the surpluses (`surplus_reducedAlong`).
+
+**Example.** In the game [Me and my aunt](GameTheoryLib/Examples/Coalitional/MyAunt.lean), one strong player needs only one partner, and the four others need each other. The kernel and the nucleolus give the strong player three times as much as each other player. If the strong player forms a coalition with one partner, then the kernel tells them to share equally. A second game there has a player who adds nothing, but gets everything in the kernel for some coalition structure.
+
+**Plan & Read.** [Implementation plan](plans/8AS.md). `[Masc92]` §§4 and 6.
 
 ---
 

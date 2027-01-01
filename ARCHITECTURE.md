@@ -614,6 +614,8 @@ GameTheoryLib/
 │   │   └── Welfare.lean                    agreements with the largest welfare
 │   ├── BargainingSet.lean                objections, the nucleolus & convex games
 │   ├── ThreePlayers.lean                 the bargaining set with three players (Phase 8AR)
+│   ├── Kernel.lean                       equal surpluses of two players & the prekernel (Phase 8AS)
+│   ├── PrekernelConsistency.lean         the only solution with the properties of the prekernel
 │   ├── CoalitionStructure.lean           cores of partitions & the superadditive cover
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
@@ -1070,8 +1072,9 @@ Active module flow:
   Coalitional/WeberSet ──► Coalitional/OwenValue
   Coalitional/{CoalitionStructure, ShapleyConsistency} ──► Coalitional/MyersonValue
   Coalitional/Convex ──► Coalitional/CoalitionStructure
-  Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet ──► Coalitional/ThreePlayers
+  Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet ──► Coalitional/ThreePlayers ──► Coalitional/Kernel
   Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms
+  Coalitional/{CoreAxioms, Kernel, ShapleyConsistency} ──► Coalitional/PrekernelConsistency
   Coalitional/Convex ──► Coalitional/TotallyBalanced
   Coalitional/{Balanced, TotallyBalanced} ──► Coalitional/Market ──► Coalitional/DirectMarket
   MathlibExtras/LinearProgramming + Coalitional/TotallyBalanced ──► Coalitional/Assignment ──► Coalitional/AssignmentPrices ──► Coalitional/AssignmentEntrants

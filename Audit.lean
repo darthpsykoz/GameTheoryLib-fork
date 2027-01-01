@@ -2318,6 +2318,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OnePrice.mem_core_iff
 #print axioms GameTheoryLib.Examples.OnePrice.competitivePayoffs_eq
 
+-- The kernel and the prekernel (8AS)
+#print axioms GameTheoryLib.CoalitionalGame.kernel_subset_bargainingSet
+#print axioms GameTheoryLib.CoalitionalGame.nucleolusOn_subset_kernel
+#print axioms GameTheoryLib.CoalitionalGame.kernel_nonempty
+#print axioms GameTheoryLib.CoalitionalGame.mem_prekernel_top_iff_forall_segment
+#print axioms GameTheoryLib.CoalitionalGame.IsZeroMonotonic.kernel_top_eq
+#print axioms GameTheoryLib.CoalitionalGame.exists_sub_le_of_mem_kernel
+#print axioms GameTheoryLib.CoalitionalGame.exists_le_worth_insert_sub
+#print axioms GameTheoryLib.CoalitionalSolution.satisfiesPrekernelAxioms_iff
+#print axioms GameTheoryLib.Examples.MyAunt.kernel_all
+#print axioms GameTheoryLib.Examples.MyAunt.kernel_pair
+#print axioms GameTheoryLib.Examples.MyAunt.useless_mem_kernel
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

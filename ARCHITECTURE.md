@@ -209,6 +209,8 @@ GameTheoryLib/
 │   ├── FreeEntry.lean                    parties that survive with enough votes (Phase 2BF)
 │   ├── ExpectedUtility.lean              preferences over lotteries: von Neumann & Morgenstern (Phase 2BG)
 │   ├── SocialUtility.lean                a planner who respects all players: Harsanyi's theorem (Phase 2BG)
+│   ├── SubjectiveProbability.lean        beliefs from choices: the theorem of Anscombe & Aumann (Phase 2BH)
+│   ├── StochasticDominance.lean          lotteries that all players prefer, and risk aversion (Phase 2BH)
 │   ├── RecursiveUpset.lean               an exact condition for pure equilibria (Phase 2BA)
 │   ├── Satisfaction.lean                 players who only need a minimum payoff
 │   ├── Smoothness.lean                   smooth games & price of anarchy bounds
@@ -824,6 +826,8 @@ Active module flow:
   NormalForm/{Implementation, TwoPlayer} ──► NormalForm/SinglePeaked ──► NormalForm/PhantomVoters
   NormalForm/SinglePeaked ──► NormalForm/FreeEntry
   NormalForm/ExpectedUtility ──► NormalForm/SocialUtility
+  NormalForm/SocialUtility ──► NormalForm/SubjectiveProbability
+  NormalForm/ExpectedUtility ──► NormalForm/StochasticDominance
   NormalForm/Implementation ──► NormalForm/VetoPower
   NormalForm/{Implementation, FavoriteLottery, EliminationOrder, CorrelatedRationalizable} ──► NormalForm/VirtualImplementation
   NormalForm/TwoPlayer ──► NormalForm/LocationGame ──► NormalForm/HotellingLine

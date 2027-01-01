@@ -1953,6 +1953,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.LotteryChoices.not_isLotteryPreference_of_certainty
 #print axioms GameTheoryLib.Examples.LotteryChoices.not_isLotteryPreference_of_coin
 
+-- Phase 2BH · Subjective probabilities and stochastic dominance
+#print axioms GameTheoryLib.isSubjectivePreference_iff
+#print axioms GameTheoryLib.IsSubjectiveUtility.prob_eq
+#print axioms GameTheoryLib.IsSubjectiveUtility.prob_eq_zero_iff
+#print axioms GameTheoryLib.isRiskAverse_iff_concaveOn
+#print axioms GameTheoryLib.forall_monotone_iff
+#print axioms GameTheoryLib.forall_monotone_concave_iff
+#print axioms GameTheoryLib.Examples.UnknownUrn.not_isSubjectivePreference_of_urn
+#print axioms GameTheoryLib.Examples.UnknownUrn.coin_le_safe
+#print axioms GameTheoryLib.Examples.UnknownUrn.exists_monotone_safe_lt_coin
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

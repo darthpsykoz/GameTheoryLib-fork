@@ -100,6 +100,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.FreeEntry}.
   \item \textbf{Expected utility and social utility:}
         \leanmod{GameTheoryLib.NormalForm.ExpectedUtility} and \leanmod{GameTheoryLib.NormalForm.SocialUtility}.
+  \item \textbf{Subjective probabilities and stochastic dominance:}
+        \leanmod{GameTheoryLib.NormalForm.SubjectiveProbability} and \leanmod{GameTheoryLib.NormalForm.StochasticDominance}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6031,4 +6033,117 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{thm:expected-utility-finite}
   In the first part, the second pair of lotteries is the first pair, mixed with a chance of $\frac34$ to get nothing. In the second part, the value of the coin is the mean of the two other values.
+\end{proof}
+
+\section{Subjective probabilities and stochastic dominance}
+
+\begin{definition}[Preferences over acts]
+  \label{def:subjective-preference}
+  \lean{GameTheoryLib.acts, GameTheoryLib.IsSubjectivePreference, GameTheoryLib.IsSubjectiveUtility}
+  \leanok
+  \uses{def:lottery-preference}
+  Let $S$ be a finite set of states and $C$ a convex set of lotteries. An \emph{act} is a function $f : S \to C$. A relation $\succsim$ on the acts is a \emph{subjective preference} if it satisfies three conditions, compare~\cite[\S7]{Fishburn1994}.
+  \begin{enumerate}
+    \item It is a lottery preference on the convex set of all acts.
+    \item There are $p, q \in C$ such that always getting $p$ is better than always getting $q$.
+    \item If always getting $p$ is at least as good as always getting $q$, then an act does not become worse if $q$ is replaced by $p$ in one state.
+  \end{enumerate}
+  Probabilities $\pi_s$ and a linear function $u$ on $C$ that is not constant \emph{describe} $\succsim$ if $f \succsim g$ is equivalent to $\sum_s \pi_s u(f(s)) \ge \sum_s \pi_s u(g(s))$.
+\end{definition}
+
+\begin{theorem}[Anscombe and Aumann]
+  \label{thm:anscombe-aumann}
+  \lean{GameTheoryLib.isSubjectivePreference_iff}
+  \leanok
+  \uses{def:subjective-preference}
+  A relation on the acts is a subjective preference if and only if some probabilities and a linear utility function describe it~\cite[Theorem~7.2]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:expected-utility, thm:harsanyi-social}
+  It is easy to check the conditions if $\pi$ and $u$ are given. For the other direction, there is a linear utility function $W$ on the acts. Let $u(p)$ be the value of the act that always gives $p$.
+
+  Fix a lottery $c$. Let $W_s(p)$ be the value of the act that gives $p$ in the state $s$, and $c$ in all other states. The mean over all $s$ of these acts for $p = f(s)$ is a mixture of $f$ and the constant act $c$, with the weight $1 / |S|$ for $f$. So $W(f) = \sum_s W_s(f(s)) - (|S| - 1) u(c)$.
+
+  By the third condition, $W_s$ is a weakly increasing function of $u$. Both are linear. So $W_s = a_s u + b_s$ with $a_s \ge 0$, by the last part of Harsanyi's theorem for a single player. Hence $W(f) = \sum_s a_s u(f(s)) + b$. For constant acts, this gives $\sum_s a_s = 1$, because $u$ is not constant.
+\end{proof}
+
+\begin{theorem}[The probabilities are unique]
+  \label{thm:subjective-unique}
+  \lean{GameTheoryLib.IsSubjectiveUtility.prob_eq, GameTheoryLib.IsSubjectiveUtility.prob_eq_zero_iff}
+  \leanok
+  \uses{def:subjective-preference}
+  If $\pi, u$ and $\pi', u'$ describe the same relation, then $\pi = \pi'$. Moreover, $\pi_s = 0$ if and only if two acts are equally good whenever they only differ in the state $s$~\cite[Theorem~7.2]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:expected-utility}
+  Both expected utilities are linear on the acts, and describe the same relation. So one of them is $a$ times the other one plus $b$, with $a > 0$. Compare the constant acts $p$ and $q$ with $u(p) > u(q)$, and the act that gives $p$ in the state $s$ and $q$ in all other states.
+\end{proof}
+
+\begin{definition}[Risk aversion]
+  \label{def:risk-averse}
+  \lean{GameTheoryLib.IsRiskAverse}
+  \leanok
+  \uses{def:lottery-preference}
+  Let $U$ be the utility of money on a set $I$ of amounts. The player is \emph{risk averse} if $\sum_k p_k U(x_k) \le U(\sum_k p_k x_k)$ for all finite lotteries with amounts $x_k \in I$~\cite[\S2.7]{MaschlerSolanZamir2020}.
+\end{definition}
+
+\begin{theorem}[Risk aversion and concave functions]
+  \label{thm:risk-averse}
+  \lean{GameTheoryLib.isRiskAverse_iff_concaveOn}
+  \leanok
+  \uses{def:risk-averse}
+  For a convex set $I$, a player is risk averse if and only if $U$ is concave on $I$~\cite[Theorem~2.27]{MaschlerSolanZamir2020}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Concavity is the condition for lotteries with two amounts. The general case is Jensen's inequality.
+\end{proof}
+
+\begin{theorem}[Stochastic dominance]
+  \label{thm:stochastic-dominance}
+  \lean{GameTheoryLib.forall_monotone_iff, GameTheoryLib.forall_monotone_concave_iff}
+  \leanok
+  \uses{def:lottery-preference}
+  Let $p$ and $q$ be lotteries on a finite set of outcomes $o$ with the amounts $x_o$~\cite[Theorem~4.2]{Fishburn1994}.
+  \begin{enumerate}
+    \item $\sum_o p_o U(x_o) \ge \sum_o q_o U(x_o)$ for all weakly increasing $U$ if and only if, for all $t$, the probability of an amount of at most $t$ is not larger for $p$ than for $q$.
+    \item The same inequality is true for all weakly increasing and concave $U$ if and only if $\sum_o p_o \max(t - x_o, 0) \le \sum_o q_o \max(t - x_o, 0)$ for all $t$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The conditions are the inequalities for the functions with one step at $t$, and for the functions $x \mapsto \min(x - t, 0)$. For the other direction, only the values of $U$ at the finitely many amounts matter. There, an increasing function is a constant plus a sum of steps with weights that are not negative. An increasing and concave function is a constant plus a sum of positive multiples of functions $\min(x - t, 0)$. To see this, add the amounts one after the other, beginning with the largest one.
+\end{proof}
+
+\begin{proposition}[Ellsberg's urn]
+  \label{prop:unknown-urn}
+  \lean{GameTheoryLib.Examples.UnknownUrn.not_isSubjectivePreference_of_urn, GameTheoryLib.Examples.UnknownUrn.not_isSubjectiveUtility_of_urn, GameTheoryLib.Examples.UnknownUrn.worstCase_lt_worstCase}
+  \leanok
+  \uses{def:subjective-preference}
+  An urn contains $30$ red balls, and $60$ balls that are black or yellow. Let the bet on red be better than the bet on black, and the bet on black and yellow better than the bet on red and yellow. Then the relation is not a subjective preference~\cite[\S8]{Fishburn1994}. But the smallest possible number of winning balls is larger for the better bet in both cases.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:anscombe-aumann}
+  For probabilities $\pi$, the first choice says that red is more likely than black, and the second choice says that black is more likely than red. In the worst case, the numbers of winning balls are $30$ and $0$ for the first choice, and $60$ and $30$ for the second choice.
+\end{proof}
+
+\begin{proposition}[A safe amount]
+  \label{prop:safe-amount}
+  \lean{GameTheoryLib.Examples.UnknownUrn.coin_le_safe, GameTheoryLib.Examples.UnknownUrn.exists_monotone_safe_lt_coin}
+  \leanok
+  For all weakly increasing and concave $U$, the amount $5$ for sure is at least as good as a fair coin between $0$ and $10$. For some weakly increasing $U$, the coin is better.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stochastic-dominance}
+  Check the two conditions. The first one fails for the amount $t = 5$.
 \end{proof}

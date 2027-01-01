@@ -1540,3 +1540,16 @@ example {S : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop} (hS : IsLotteryPrefer
   exact LotteryChoices.not_isLotteryPreference_of_coin h hS
 
 end LotteryChoices
+
+section UnknownUrn
+
+-- With equal probabilities, the two bets on one color are equally good.
+example {C : Set ℝ} {R : (Fin 3 → ℝ) → (Fin 3 → ℝ) → Prop} {w l : ℝ} (hw : w ∈ C) (hl : l ∈ C)
+    (h : IsSubjectiveUtility C R (fun _ => 1 / 3) id) :
+    R (UnknownUrn.bet w l {1}) (UnknownUrn.bet w l {0}) := by
+  refine (h.iff_le _ (fun s => ?_) _ fun s => ?_).2 ?_
+  · unfold UnknownUrn.bet; split_ifs; exacts [hw, hl]
+  · unfold UnknownUrn.bet; split_ifs; exacts [hw, hl]
+  · simp [UnknownUrn.bet, Fin.sum_univ_three, add_comm]
+
+end UnknownUrn

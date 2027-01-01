@@ -2662,6 +2662,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.HonestShop.isNashEquilibrium_bad
 #print axioms GameTheoryLib.Examples.HonestShop.isNashEquilibrium_good
 
+-- Phase 10M · The chain store
+#print axioms GameTheoryLib.Examples.ChainStore.eq_of_no_doubt
+#print axioms GameTheoryLib.Examples.ChainStore.isPerfectBayesian
+#print axioms GameTheoryLib.Examples.ChainStore.enter_eq_zero
+#print axioms GameTheoryLib.Examples.ChainStore.le_payoff_weak
+#print axioms GameTheoryLib.Examples.ChainStore.eq_of_isOptimal
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

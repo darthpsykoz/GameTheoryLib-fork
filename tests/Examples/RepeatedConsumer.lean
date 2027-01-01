@@ -19,6 +19,21 @@ example (q : SignType → GameTheoryLib.MixedStrategy Bool) :
 
 end BigMatch
 
+section ChainStore
+
+open GameTheoryLib.Examples.ChainStore
+
+-- A store is strong with the probability `1 / 10`, and a fight hurts half as much as an easy entry
+-- helps. Nobody enters in the first 97 of 100 periods.
+example {x : ℝ} {k : ℕ} (hk : k < 97) :
+    enter (1 / 2) (1 / 10) x 100 (List.replicate k .out) = 0 := by
+  refine enter_eq_zero (n := 99 - k) (by omega) ?_
+  calc (1 / 2 : ℝ) ^ (99 - k + 1) ≤ (1 / 2) ^ 4 :=
+        pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+    _ < 1 / 10 := by norm_num
+
+end ChainStore
+
 section CirclingPennies
 
 open Filter GameTheoryLib.Examples.CirclingPennies

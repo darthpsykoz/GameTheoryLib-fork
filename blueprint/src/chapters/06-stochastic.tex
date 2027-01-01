@@ -81,6 +81,9 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{Reputation (Phase~10L).}
         \leanmod{GameTheoryLib.Repeated.IncompleteInformation.Reputation} shows that a patient player
         who may be committed to an action gets almost the payoff of a real commitment.
+  \item \textbf{The chain store (Phase~10M).}
+        \leanmod{GameTheoryLib.Examples.Repeated.ChainStore} shows how a small doubt keeps competitors
+        out until the last few periods.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4242,4 +4245,59 @@ Throughout this section, each player's stage payoffs are bounded.
   \leanok
   \uses{thm:reputation-bound}
   A customer only chooses a small order if bad work has at least the probability $\frac12$. So we can use Theorem~\ref{thm:reputation-bound} with $\zeta = \frac12$, $v = 2$ and $m = 0$. In the last part, both sides stop after the first bad work or small order. Then the shop gains $1$ once and loses $1$ at each later date.
+\end{proof}
+
+\section{The chain store}
+
+\begin{definition}[A store with possible competitors]
+  \label{def:chain-store}
+  \lean{GameTheoryLib.Examples.ChainStore.Move, GameTheoryLib.Examples.ChainStore.Plan, GameTheoryLib.Examples.ChainStore.IsPlan, GameTheoryLib.Examples.ChainStore.weakPay, GameTheoryLib.Examples.ChainStore.strongPay, GameTheoryLib.Examples.ChainStore.payoff, GameTheoryLib.Examples.ChainStore.entered, GameTheoryLib.Examples.ChainStore.IsOptimal, GameTheoryLib.Examples.ChainStore.IsPerfectBayesian, GameTheoryLib.Examples.ChainStore.IsOptimal.payoff_le}
+  \leanok
+  A store meets one possible competitor in each of $N$ periods. The competitor enters or stays out. After an entry, the store concedes or fights. The store gets $a$ without an entry. A weak store gets $0$ if it concedes and $-1$ if it fights, and a strong store gets $-1$ and $0$. A competitor gets $0$ outside,
+  $b$ if the store concedes, and $b - 1$ in a fight. At the start, the store is strong with the probability $p$, and only the store knows this. In a \emph{perfect Bayesian equilibrium}, the beliefs follow Bayes' rule whenever this is possible, and all plans are optimal after each history~\cite[§4]{Wilson1992}.
+\end{definition}
+
+\begin{theorem}[The chain-store paradox]
+  \label{thm:chain-store-paradox}
+  \lean{GameTheoryLib.Examples.ChainStore.eq_of_no_doubt}
+  \leanok
+  \uses{def:chain-store}
+  Let $b > 0$, and let everybody know that the store is weak. If all plans are optimal after each history, then each competitor enters and the store always concedes, for any number of periods.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Induction on the number of periods that remain. By induction, all later payoffs of the store are zero, so a fight now does not pay. So the competitor enters, and the payoff of the store is zero again.
+\end{proof}
+
+\begin{theorem}[A store with a reputation]
+  \label{thm:chain-store-reputation}
+  \lean{GameTheoryLib.Examples.ChainStore.belief, GameTheoryLib.Examples.ChainStore.enter, GameTheoryLib.Examples.ChainStore.weakPlan, GameTheoryLib.Examples.ChainStore.strongPlan, GameTheoryLib.Examples.ChainStore.value, GameTheoryLib.Examples.ChainStore.isPerfectBayesian, GameTheoryLib.Examples.ChainStore.enter_eq_zero, GameTheoryLib.Examples.ChainStore.le_payoff_weak}
+  \leanok
+  \uses{def:chain-store}
+  Let $a > 1$, $0 < b < 1$ and $0 \le p < 1$. The following plans are a perfect Bayesian equilibrium. Let $n$ periods remain, and let $q$ be the probability that the competitors give to a strong store.
+  \begin{enumerate}
+    \item The competitor enters if $q < b^n$, stays out if $q > b^n$, and enters with the probability $1 - 1/a$ if $q = b^n$.
+    \item A strong store always fights. A weak store fights if $q \ge b^{n - 1}$. Otherwise, it fights with the probability that makes the belief after a fight equal to $b^{n - 1}$.
+  \end{enumerate}
+  If nobody has entered yet and $b^n < p$, then nobody enters now. So if $b^{k + 1} < p$, then a weak store gets at least $a (N - k)$ in $N \ge k$ periods~\cite[§4]{Wilson1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The value of the next $n \ge 1$ periods for a weak store is $0$ for $q < b^n$ and $1$ for $q = b^n$. For $q > b^n$, it is $a$ plus the value of the next $n - 1$ periods. By induction, no plan gives more. If $q < b^{n - 1}$, then a fight costs $1$ now and leads to the belief $b^{n - 1}$ with the value $1$, so the store is
+  indifferent. If $q \ge b^{n - 1}$, then the value after a fight is at least $1$. A store that concedes gets $0$ from then on. For $q < b^{n - 1}$, a competitor expects a fight with the probability $q / b^{n - 1}$, and this is less than $b$ if and only if $q < b^n$.
+\end{proof}
+
+\begin{proposition}[The probability of an entry]
+  \label{prop:chain-store-indifferent}
+  \lean{GameTheoryLib.Examples.ChainStore.eq_of_isOptimal}
+  \leanok
+  \uses{def:chain-store, thm:chain-store-reputation}
+  Let two periods remain and $0 < p < b$. Let an indifferent competitor enter with the probability $x$. If the plan of the weak store in Theorem~\ref{thm:chain-store-reputation} is optimal, then $x = 1 - 1/a$. The chapter has the probability $1/a$, which is only right for $a = 2$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The weak store fights with a probability strictly between $0$ and $1$, so it is indifferent. A fight costs $1$ and gives $(1 - x) a$ in the last period. So $(1 - x) a = 1$.
 \end{proof}

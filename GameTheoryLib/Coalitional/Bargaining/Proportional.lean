@@ -47,19 +47,19 @@ theorem IsEfficient.isWeaklyEfficient [Nonempty N] {G : BargainingGame N} {x : N
   have i := Classical.arbitrary N
   exact (hlt i).ne' (congrFun (h y hy fun i => (hlt i).le) i)
 
-/-- **Weights at a weakly efficient agreement.** It maximizes a weighted sum of the payoffs, with
-weights that are nonnegative and not all zero. -/
-theorem IsWeaklyEfficient.exists_weights [Fintype N] {G : BargainingGame N} {x : N → ℝ}
-    (hx : x ∈ G.alternatives) (h : G.IsWeaklyEfficient x) :
-    ∃ q : N → ℝ, 0 ≤ q ∧ q ≠ 0 ∧ ∀ y ∈ G.alternatives, ∑ i, q i * y i ≤ ∑ i, q i * x i := by
+/-- **Weights at a weakly efficient point** of a convex set. The point maximizes a weighted sum of
+the coordinates, with weights that are nonnegative and not all zero. -/
+theorem exists_weights_of_convex [Fintype N] {A : Set (N → ℝ)} (hA : Convex ℝ A) {x : N → ℝ}
+    (hx : x ∈ A) (h : ∀ y ∈ A, ¬ ∀ i, x i < y i) :
+    ∃ q : N → ℝ, 0 ≤ q ∧ q ≠ 0 ∧ ∀ y ∈ A, ∑ i, q i * y i ≤ ∑ i, q i * x i := by
   classical
   have hO : {y : N → ℝ | ∀ i, x i < y i} = Set.univ.pi fun i => Ioi (x i) := by
     ext y
     simp
   obtain ⟨f, u, hf, hu⟩ := geometric_hahn_banach_open
-    (s := {y : N → ℝ | ∀ i, x i < y i}) (t := G.alternatives)
+    (s := {y : N → ℝ | ∀ i, x i < y i}) (t := A)
     (hO ▸ convex_pi fun i _ => convex_Ioi (x i))
-    (hO ▸ isOpen_set_pi Set.finite_univ fun i _ => isOpen_Ioi) G.convex
+    (hO ▸ isOpen_set_pi Set.finite_univ fun i _ => isOpen_Ioi) hA
     (Set.disjoint_left.2 fun y hy hy' => h y hy' hy)
   have hsum (y : N → ℝ) : ∑ i, -f (Pi.single i 1) * y i = -f y := by
     conv_rhs => rw [← Finset.univ_sum_single y, map_sum, ← Finset.sum_neg_distrib]
@@ -102,6 +102,13 @@ theorem IsWeaklyEfficient.exists_weights [Fintype N] {G : BargainingGame N} {x :
     linarith
   · rw [hsum, hsum]
     linarith [hu y hy]
+
+/-- **Weights at a weakly efficient agreement.** It maximizes a weighted sum of the payoffs, with
+weights that are nonnegative and not all zero. -/
+theorem IsWeaklyEfficient.exists_weights [Fintype N] {G : BargainingGame N} {x : N → ℝ}
+    (hx : x ∈ G.alternatives) (h : G.IsWeaklyEfficient x) :
+    ∃ q : N → ℝ, 0 ≤ q ∧ q ≠ 0 ∧ ∀ y ∈ G.alternatives, ∑ i, q i * y i ≤ ∑ i, q i * x i :=
+  exists_weights_of_convex G.convex hx h
 
 /-- The largest `t` such that the players can gain `t` times the vector `p`. -/
 noncomputable def maxGain (G : BargainingGame N) (p : N → ℝ) : ℝ :=

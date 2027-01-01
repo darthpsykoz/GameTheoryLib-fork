@@ -55,7 +55,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
-are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, the value for fixed rates of exchange in \leanmod{GameTheoryLib.Coalitional.ConsistentValue} and \leanmod{GameTheoryLib.Coalitional.AverageConsistency}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
+are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, the value for fixed rates of exchange in \leanmod{GameTheoryLib.Coalitional.ConsistentValue} and \leanmod{GameTheoryLib.Coalitional.AverageConsistency}, the value of Shapley in \leanmod{GameTheoryLib.Coalitional.ShapleyNTU} and \leanmod{GameTheoryLib.Coalitional.ShapleyNTUAxioms}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}, and markets with many copies of the players are in \leanmod{GameTheoryLib.Coalitional.MarketCopies}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 
 \section{Imputations and the core}
@@ -1248,7 +1248,7 @@ Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanm
 
 \begin{lemma}[Weights at a weakly efficient agreement]
   \label{lem:weakly-efficient-weights}
-  \lean{GameTheoryLib.BargainingGame.IsWeaklyEfficient.exists_weights}
+  \lean{GameTheoryLib.BargainingGame.exists_weights_of_convex, GameTheoryLib.BargainingGame.IsWeaklyEfficient.exists_weights}
   \leanok
   \uses{def:proportional-solution}
   Let $N$ be finite, and let $x \in S$ be weakly efficient. Then there is a vector $q \ge 0$, $q \ne 0$, such that
@@ -5465,4 +5465,92 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
   \leanok
   \uses{thm:consistent-value-balanced}
   Both players are weak substitutes, so each of them gets $\frac23$. After a change of the unit of player $1$, the condition is $x_0 + y_1 \le 2$, and they are still weak substitutes. So both get $1$. In the old unit, this is $\frac12$ for player $1$, which is not $\frac23$.
+\end{proof}
+
+\section{The Shapley value without transferable utility}
+
+\begin{definition}[Shapley payoffs]
+  \label{def:shapley-ntu}
+  \lean{GameTheoryLib.NTUGame.scale, GameTheoryLib.NTUGame.weightedGame, GameTheoryLib.NTUGame.IsBoundedFor, GameTheoryLib.NTUGame.IsShapleyPayoffFor, GameTheoryLib.NTUGame.IsShapleyPayoff, GameTheoryLib.NTUGame.IsBoundedFor.le_worth, GameTheoryLib.NTUGame.worth_weightedGame_eq}
+  \leanok
+  \uses{def:ntu-game, def:shapley-value}
+  Let $V$ be a game without transferable utility, and let $w_i > 0$ be weights for the players. Suppose that for each nonempty coalition $S$, the sums $\sum_{i \in S} w_i x_i$ with $x \in V(S)$ are bounded from above, and let $v_w(S)$ be their supremum. The payoffs $x \in V(N)$ are a \emph{Shapley payoff} for $w$ if $(w_i x_i)_i$ is the Shapley value of $v_w$. They are a Shapley payoff if this holds for some weights. The players \emph{change the units} of their payoffs by $c_i > 0$ if each $x \in V(S)$ is replaced by $(c_i x_i)_i$~\cite[Definition~3.1.1]{McLean2002}.
+\end{definition}
+
+\begin{theorem}[Two special cases]
+  \label{thm:shapley-ntu-special}
+  \lean{GameTheoryLib.NTUGame.IsShapleyPayoffFor.sum_le, GameTheoryLib.NTUGame.IsShapleyPayoff.isBoundaryPayoff, GameTheoryLib.NTUGame.IsShapleyPayoffFor.smul, GameTheoryLib.NTUGame.isShapleyPayoff_scale, GameTheoryLib.NTUGame.isShapleyPayoff_toNTUGame_iff, GameTheoryLib.BargainingGame.toNTUGame, GameTheoryLib.BargainingGame.isShapleyPayoff_toNTUGame_iff, GameTheoryLib.CoalitionalGame.shapleyValue_eq_of_forall_ne_univ}
+  \leanok
+  \uses{def:shapley-ntu, def:egalitarian, def:bargaining-game, def:nash-solution}
+  Let there be at least one player. Shapley payoffs are efficient: no $y \in V(N)$ gives more to everybody. They maximize $\sum_i w_i x_i$ in $V(N)$. If the players change the units of their payoffs, then the Shapley payoffs change in the same way.
+  \begin{enumerate}
+    \item In a game with transferable utility, the Shapley value is the only Shapley payoff.
+    \item Take a bargaining problem. All players together can reach each agreement and all payoffs below it, and each other coalition $S$ can only reach $x$ with $x_i \le d_i$ for $i \in S$. Then the Nash solution is the only Shapley payoff~\cite[Proposition~3.1.3]{McLean2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:nash-solution-hyperplane, thm:balanced-contributions}
+  The Shapley value shares $v_w(N)$, and this gives the maximum. For transferable utility, a linear function with weights $w$ is only bounded on the half-space $\sum_i x_i \le v(N)$ if all weights are equal.
+  In a bargaining problem, $v_w(S) = \sum_{i \in S} w_i d_i$ for $S \ne N$. So all players share the rest equally, and $w_i (x_i - d_i)$ is the same number for all $i$. Together with the maximum, this is the hyperplane condition for the Nash solution.
+\end{proof}
+
+\begin{definition}[Standard games and the axioms of Aumann]
+  \label{def:aumann-axioms}
+  \lean{GameTheoryLib.NTUGame.IsStandard, GameTheoryLib.NTUGame.IsAdmissible, GameTheoryLib.NTUGame.IsSum, GameTheoryLib.NTUGame.SatisfiesBasicAxioms, GameTheoryLib.NTUGame.SatisfiesAumannAxioms}
+  \leanok
+  \uses{def:shapley-ntu, def:egalitarian, def:dividend}
+  A game $V$ is \emph{standard} if all $V(S)$ with $S \ne \emptyset$ are convex and not empty, and if $V(N)$ has three properties.
+  \begin{itemize}
+    \item For each nonempty $S$ there is an $a$ such that for all $x \in V(S)$, the vector with the entries $x_i$ for $i \in S$ and $0$ otherwise is in $V(N) + a$.
+    \item If $x \ge y$ are both efficient in $V(N)$, then $x = y$.
+    \item At each efficient $x$, there is only one normal direction of $V(N)$.
+  \end{itemize}
+  A \emph{solution} $\psi$ assigns a set $\psi(V)$ of payoffs to each game. Consider only standard games that have a Shapley payoff. The \emph{basic axioms} are as follows.
+  \begin{itemize}
+    \item $\psi(V)$ is not empty, and all its elements are efficient.
+    \item Let $U(S)$ be the closure of $V(S) + W(S)$ for all nonempty $S$. If $x \in \psi(V)$, $y \in \psi(W)$ and $x + y$ is efficient in $U$, then $x + y \in \psi(U)$.
+    \item If exactly the members of $T \ne \emptyset$ are needed for one unit of transferable utility, then the only solution gives $1 / |T|$ to each member of $T$ and $0$ to all others.
+    \item If the players change the units of their payoffs, then $\psi$ changes in the same way.
+  \end{itemize}
+  The \emph{axioms of Aumann} also contain the independence of irrelevant alternatives: if $V(N) \subseteq W(N)$ and $V(S) = W(S)$ for all other nonempty $S$, then $\psi(W) \cap V(N) \subseteq \psi(V)$~\cite[\S\S1.3, 3.2]{McLean2002}.
+\end{definition}
+
+\begin{theorem}[Aumann]
+  \label{thm:aumann-shapley-ntu}
+  \lean{GameTheoryLib.NTUGame.SatisfiesBasicAxioms.isShapleyPayoff, GameTheoryLib.NTUGame.satisfiesAumannAxioms_isShapleyPayoff, GameTheoryLib.NTUGame.SatisfiesAumannAxioms.mem_iff}
+  \leanok
+  \uses{def:aumann-axioms}
+  Let there be at least one player. Consider only standard games that have a Shapley payoff.
+  \begin{enumerate}
+    \item If $\psi$ satisfies the basic axioms, then all elements of $\psi(V)$ are Shapley payoffs of $V$.
+    \item The set of all Shapley payoffs satisfies the axioms of Aumann, and it is the only solution that does.
+  \end{enumerate}
+  This is~\cite[Theorems~3.2.4 and~3.2.5]{McLean2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shapley-ntu-special, lem:dividend, lem:weakly-efficient-weights}
+  First, let $V$ have transferable utility. If all worths are zero, then $0$ is the only solution, because it can be added to the solution of a unanimity game. Add the solutions of $v$ and $-v$ to see that each game has only one solution. It is additive and homogeneous, and it is right for unanimity games. So it is the Shapley value.
+
+  Let $x \in \psi(V)$. By the second property, a normal vector $w$ at $x$ is positive. Change the units such that $w = (1, \dots, 1)$. Add the game with transferable utility in which all worths are zero. The sum is $v_w$ with transferable utility. So $x$ is a solution of this game, and it is its Shapley value.
+
+  Conversely, let $x$ be a Shapley payoff for $w$, and change the units in the same way. Replace $V(N)$ by the half-space $\sum_i y_i \le v_w(N)$. As before, each solution of this game $W$ is the Shapley value of $v_w$, which is $x$. So $x$ is a solution of $W$, and by independence it is one of $V$.
+
+  The Shapley payoffs satisfy the axioms. For the sum, take a normal vector $w$ at $x + y$. It is also normal at $x$ and at $y$. There is only one normal direction, so $x$ and $y$ are Shapley payoffs for $w$, and $u_w = v_w + w_w$.
+\end{proof}
+
+\begin{proposition}[The banker gets nothing]
+  \label{prop:banker-shapley}
+  \lean{GameTheoryLib.Examples.Banker.isShapleyPayoff_iff}
+  \leanok
+  \uses{def:shapley-ntu, prop:banker}
+  In the game of Proposition~\ref{prop:banker}, the only Shapley payoff is $(\frac12, \frac12, 0)$~\cite[Example~5.3.1]{McLean2002}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let $m$ be the largest weight. Then $v_w(N) \ge m \ge v_w(\{0, 1\})$. The first two players get positive payoffs, and the banker does not get less than $0$. All payoffs together are at most $1$. So their weighted sum can only be $v_w(N)$ if $v_w(N) = m$ and if the first two players have the weight $m$. Then $v_w(\{0, 1\}) = m$, and the banker adds nothing.
 \end{proof}

@@ -27,6 +27,7 @@ public import GameTheoryLib.Examples.Information.SharedMistake
 public import GameTheoryLib.Examples.Information.StationRing
 public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation
+public import GameTheoryLib.Examples.Information.ThreeJurors
 public import GameTheoryLib.Examples.Information.TwoAnnouncements
 public import GameTheoryLib.Examples.Information.TwoBakeries
 public import GameTheoryLib.Examples.Information.TwoBettors

@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BL | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BC | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BD | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BF | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -2039,7 +2039,7 @@ but $(1,1)$ achieves $0$.
 Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, 5AO to `NormalForm/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phases 5E, 5U–5Y, 5AT, 5AU and a part of 5AX live in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-Phases 5L, 5Q, 5AV, 5AX and a part of 2BK in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
+Phases 5L, 5Q, 5AV, 5AX, 5BD and a part of 2BK in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS and 5AZ in
 [`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in
@@ -3093,6 +3093,18 @@ Messages can get lost, so almost nothing is common knowledge. What can we use in
 **Example.** [One message](GameTheoryLib/Examples/Information/OneMessage.lean) is enough for two friends who want to meet, if only one of ten messages is lost. A second example shows that the last theorem in the source needs a stronger assumption.
 
 **Plan and reading.** [Implementation plan](plans/5BC.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Gea94]` §14.
+
+### 5BD Voting in a jury
+
+Each juror has a private signal about the guilt of a defendant. All jurors want the right verdict. Which voting rule is best?
+
+- [x] **[Condorcet's jury theorem](GameTheoryLib/Information/Bayesian/Jury.lean).** If the majority decides, then it is an equilibrium that all jurors vote as their signals say (`isNashEquilibrium_sincere`). In a large jury, both errors vanish (`errors_sincere_le`, `tendsto_errors_sincere`).
+- [x] **[Juries that must agree](GameTheoryLib/Information/Bayesian/JuryUnanimity.lean).** Under unanimity, there is exactly one equilibrium with equal strategies in which the votes depend on the signals. The jurors sometimes vote for conviction against their own signal (`isNashEquilibrium_unanimity_iff`, `existsUnique_isNashEquilibrium_unanimity`).
+- [x] **[The theorem of Feddersen and Pesendorfer](GameTheoryLib/Information/Bayesian/JuryUnanimity.lean).** Under unanimity, both errors stay away from zero, even in a large jury (`exists_le_errors_unanimity`). We also compute the limits (`tendsto_errors_unanimity`).
+
+**Example.** [Three jurors](GameTheoryLib/Examples/Information/ThreeJurors.lean) have signals that are right with the probability `4 / 5`. Under unanimity, they make the wrong decision more often than with the majority rule.
+
+**Plan and reading.** [Implementation plan](plans/5BD.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Ban02]` §5.
 
 ## 6 Extensive-form games
 

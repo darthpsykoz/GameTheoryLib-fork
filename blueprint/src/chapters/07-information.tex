@@ -57,6 +57,9 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Knowledge.CommonActions} treats actions that are common knowledge, and safe actions.
   \item \textbf{Approximate common knowledge (Phase~5BC).}
         \leanmod{GameTheoryLib.Information.Knowledge.CommonPBelief} replaces knowledge by a large probability.
+  \item \textbf{Voting in a jury (Phase~5BD).}
+        \leanmod{GameTheoryLib.Information.Bayesian.Jury} treats the majority rule, and
+        \leanmod{GameTheoryLib.Information.Bayesian.JuryUnanimity} treats juries that must agree.
   \item \textbf{Search (Phases~5AP--5AS and~5AZ).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         the prices in a market where buyers search, and shops with sales at random times.
@@ -3248,4 +3251,95 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
   \leanok
   \uses{thm:common-knowledge}
   In the second state, the player thinks that the third state has the same probability, and there the number $1$ gives $3$.
+\end{proof}
+
+\section{Voting in a jury}
+
+\begin{definition}[The voting game of a jury]
+  \label{def:jury-game}
+  \lean{GameTheoryLib.Jury.signalProb, GameTheoryLib.Jury.voteProb, GameTheoryLib.Jury.convictionProb, GameTheoryLib.Jury.game, GameTheoryLib.Jury.sincere}
+  \leanok
+  \uses{def:strategic-game}
+  A defendant is guilty or innocent, each with probability $1/2$. Given the truth, each juror gets an independent signal, which is right with the probability $q$. Then the jurors vote at the same time. The defendant is convicted if at least $k$ jurors vote for it. A strategy of a juror consists of two probabilities of a vote for conviction, one for each signal. All jurors have the same payoff. It is the probability of the right verdict, before the signals arrive. A juror is \emph{sincere} if this juror votes as the signal says~\cite[\S5]{Banks2002}.
+\end{definition}
+
+\begin{lemma}[Independent votes]
+  \label{lem:jury-votes}
+  \lean{GameTheoryLib.Jury.convictionProb_eq, GameTheoryLib.Jury.convictionProb_card, GameTheoryLib.Jury.convictionProb_mem}
+  \leanok
+  \uses{def:jury-game}
+  Let there be finitely many jurors. Given the truth, the votes are independent. If all jurors must agree, then the probability of a conviction is the product of the probabilities of the votes for conviction. For $0 \le q \le 1$, the probability of a conviction is between $0$ and $1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Exchange the sums over the signals and the votes, and multiply out the product.
+\end{proof}
+
+\begin{theorem}[Condorcet's jury theorem]
+  \label{thm:condorcet-jury}
+  \lean{GameTheoryLib.Jury.isNashEquilibrium_sincere, GameTheoryLib.Jury.errors_sincere_le, GameTheoryLib.Jury.tendsto_errors_sincere}
+  \leanok
+  \uses{def:jury-game, def:nash-eq}
+  Let there be $2m + 1$ jurors, and let $m + 1$ votes be enough for a conviction. If $1/2 \le q \le 1$, then it is a Nash equilibrium that all jurors are sincere. If $1/2 < q \le 1$ and all jurors are sincere, then the probability that an innocent defendant is convicted and the probability that a guilty one is acquitted are at most
+  \[
+    \frac{q (1 - q)}{(2m + 1) (q - 1/2)^2}.
+  \]
+  So both vanish for $m \to \infty$~\cite[\S5]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:jury-votes}
+  A vote only matters if the other $2m$ votes are split equally. This has the same probability for both kinds of defendants. So only the own signal counts, and it is right with a probability of at least $1/2$. For the bounds, use the inequality of Chebyshev for the number of votes.
+\end{proof}
+
+\begin{theorem}[The equilibrium under unanimity]
+  \label{thm:jury-unanimity}
+  \lean{GameTheoryLib.Jury.evidenceRatio, GameTheoryLib.Jury.unanimityVote, GameTheoryLib.Jury.isNashEquilibrium_unanimity_iff, GameTheoryLib.Jury.existsUnique_isNashEquilibrium_unanimity, GameTheoryLib.Jury.unanimityVote_pos, GameTheoryLib.Jury.unanimityVote_lt_one}
+  \leanok
+  \uses{def:jury-game, def:nash-eq}
+  Let $1/2 < q < 1$ and $m \ge 1$. There are $m + 1$ jurors, and all of them must agree for a conviction. Then there is exactly one Nash equilibrium in which all jurors have the same strategy and the votes depend on the signals. After a signal for guilt, a juror votes for conviction. After a signal for innocence, a juror does this with the probability
+  \[
+    \frac{q - r (1 - q)}{r q - (1 - q)}, \qquad r = \Bigl( \frac{q}{1 - q} \Bigr)^{1/m}.
+  \]
+  This is less than $1$, and for $m \ge 2$ it is positive~\cite[Proposition~12(a)]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:jury-votes}
+  Let $V$ and $W$ be the probabilities that a juror votes for the conviction of a guilty and of an innocent defendant. A vote only matters if all others vote for conviction. So after a signal for guilt, conviction is better if and only if $q V^m > (1 - q) W^m$. After a signal for innocence, it is better if and only if $(1 - q) V^m > q W^m$. If the strategy gives more votes for conviction after the signal for innocence, then $V < W$, and such a vote is a mistake. Otherwise $V > W$, and the vote after the signal for guilt is certain. After the signal for innocence, both votes must then be equally good, so $V = r W$. This is a linear equation.
+\end{proof}
+
+\begin{theorem}[The theorem of Feddersen and Pesendorfer]
+  \label{thm:feddersen-pesendorfer}
+  \lean{GameTheoryLib.Jury.tendsto_errors_unanimity, GameTheoryLib.Jury.exists_le_errors_unanimity}
+  \leanok
+  \uses{def:jury-game, def:nash-eq}
+  Let $1/2 < q < 1$. For each $m \ge 1$, take a Nash equilibrium of the jury with $m + 1$ members under unanimity in which all jurors have the same strategy and the votes depend on the signals. For $m \to \infty$, the probability of a vote for conviction after a signal for innocence goes to $1$. The probability that an innocent defendant is convicted and the probability that a guilty one is acquitted go to
+  \[
+    \Bigl( \frac{1 - q}{q} \Bigr)^{q / (2q - 1)} \qquad \text{and} \qquad 1 - \Bigl( \frac{1 - q}{q} \Bigr)^{(1 - q) / (2q - 1)}.
+  \]
+  Some $c > 0$ is a lower bound for both probabilities for all $m \ge 1$~\cite[Proposition~12(a)]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:jury-unanimity, lem:jury-votes}
+  With the notation of Theorem~\ref{thm:jury-unanimity}, $W = (2q - 1) / (r q - (1 - q))$ and $V = r W$. Since $m (r - 1) \to \log (q / (1 - q))$, we get the limit of $W^{m + 1}$ from the limit of $(1 + t / m)^m$. And $V^{m + 1} = r \, q / (1 - q) \, W^{m + 1}$. Both limits are positive, and so are both probabilities for each $m$. This gives $c$.
+\end{proof}
+
+\begin{proposition}[Three jurors]
+  \label{prop:three-jurors}
+  \lean{GameTheoryLib.Examples.ThreeJurors.errors_majority, GameTheoryLib.Examples.ThreeJurors.vote_eq, GameTheoryLib.Examples.ThreeJurors.not_isNashEquilibrium_sincere, GameTheoryLib.Examples.ThreeJurors.errors_unanimity, GameTheoryLib.Examples.ThreeJurors.eventually_lt_conviction}
+  \leanok
+  \uses{def:jury-game, thm:jury-unanimity}
+  Let $q = 4/5$. If two of three votes are enough, then sincere votes are a Nash equilibrium, and both errors have the probability $13/125$. If three jurors must agree, then sincere votes are not a Nash equilibrium. In the equilibrium of Theorem~\ref{thm:jury-unanimity}, a juror votes for conviction after a signal for innocence with the probability $2/7$. An innocent defendant is convicted with the probability $27/343$, and a guilty one is acquitted with the probability $127/343$. For all large juries that must agree, an innocent defendant is convicted in such an equilibrium with a probability of more than $1/7$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:condorcet-jury, thm:feddersen-pesendorfer, lem:jury-votes}
+  For three jurors, $r = 2$. The limit of the probability in the last claim is $(1/4)^{4/3}$, and $4^4 < 7^3$.
 \end{proof}

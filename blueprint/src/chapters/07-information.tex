@@ -51,9 +51,9 @@ statistical channels and information design govern optimality and equilibrium.
         and the agreement theorem.
   \item \textbf{What players must know to reach an equilibrium (Phase~5AY).}
         \leanmod{GameTheoryLib.Information.Knowledge.EquilibriumConditions} treats rational players who have conjectures about each other.
-  \item \textbf{Search (Phases~5AP--5AS).}
+  \item \textbf{Search (Phases~5AP--5AS and~5AZ).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
-        and the prices in a market where buyers search.
+        the prices in a market where buyers search, and shops with sales at random times.
 \end{itemize}
 Consistent with \texttt{ARCHITECTURE.md}, teams and experiments are formulated
 in cost/loss-minimizing form, and so are the zero-sum games of Section~\ref{sec:statistical-games}, whereas strategic communication (persuasion and
@@ -2829,4 +2829,116 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
 \begin{proof}
   \leanok
   If both buy, then the two tickets lose $1$ together. So one bettor expects a loss and prefers not to buy. A consistent distribution would be the belief of both bettors, but these are different.
+\end{proof}
+
+\section{Why shops have sales}
+
+\begin{definition}[Shops with some informed buyers]
+  \label{def:sales-game}
+  \lean{GameTheoryLib.Search.salesProfit, GameTheoryLib.Search.salesGame, GameTheoryLib.Search.salesPrice, GameTheoryLib.Search.salesLaw, GameTheoryLib.Search.measurable_salesProfit, GameTheoryLib.Search.abs_salesProfit_le}
+  \leanok
+  \uses{def:strategic-game}
+  Finitely many equal shops have the cost $c$ and choose prices in $[c, v]$. Each shop has the mass $u$ of buyers who do not compare prices. The mass $m$ of buyers knows all prices and buys at the lowest one. If several shops have the lowest price, then they share these buyers equally. The payoff of a shop is its profit~\cite[\S5.1]{BagwellWolinsky2002}.
+  Let each shop have $n$ rivals. The law of the prices that we need is the law of $c + u (v - c) / (u + m r^n)$ for a uniform rank $r \in [0, 1]$.
+\end{definition}
+
+\begin{theorem}[No fixed prices]
+  \label{thm:no-fixed-prices}
+  \lean{GameTheoryLib.Search.not_isNashEquilibrium_salesGame}
+  \leanok
+  \uses{def:sales-game, def:nash-eq}
+  Let there be at least two shops, and let $c < v$, $u > 0$ and $m > 0$. Then the game has no Nash equilibrium in pure strategies~\cite[Proposition~5.1(A)]{BagwellWolinsky2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A cheapest shop earns something, because the price $v$ gives at least $(v - c) u > 0$. So its price is above $c$. If another shop has the same price, then a slightly lower price wins all informed buyers. If not, then the shop can ask a little more and keep them.
+\end{proof}
+
+\begin{lemma}[The expected profit]
+  \label{lem:sales-profit}
+  \lean{GameTheoryLib.Search.integral_salesProfit, GameTheoryLib.Search.le_integral_salesProfit, GameTheoryLib.Search.integral_salesProfit_le}
+  \leanok
+  \uses{def:sales-game}
+  Let there be at least two shops, let $m \ge 0$, and let all rivals draw their prices independently from the law $\mu$. If $p \ge c$ and $\mu\{p\} = 0$, then the expected profit with the price $p$ is $(p - c) (u + m \mu(p, \infty)^n)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The shop wins the informed buyers if all rivals are more expensive. There are equal prices with probability zero.
+\end{proof}
+
+\begin{theorem}[Random sales]
+  \label{thm:random-sales}
+  \lean{GameTheoryLib.Search.isNashEquilibrium_salesGame_iff, GameTheoryLib.Search.map_salesLaw, GameTheoryLib.Search.salesLaw_singleton, GameTheoryLib.Search.salesLaw_lt_eq_zero, GameTheoryLib.Search.mul_add_mul_salesLaw_pow}
+  \leanok
+  \uses{def:sales-game, def:measure-extension, def:nash-eq}
+  Let there be at least two shops, and let $c < v$, $u > 0$ and $m > 0$. Let all shops draw their prices from the law $\mu$ on $[c, v]$. This is a Nash equilibrium of the mixed game if and only if $\mu$ is the law in Definition~\ref{def:sales-game}. This law satisfies~\cite[Proposition~5.1(B)]{BagwellWolinsky2002}:
+  \begin{enumerate}
+    \item Each price has the probability zero.
+    \item No shop asks less than $\ell = c + u (v - c) / (u + m)$.
+    \item For $\ell \le p \le v$, we have $(p - c) (u + m \mu(p, \infty)^n) = u (v - c)$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:glicksberg, lem:sales-profit, thm:price-equilibrium}
+  In an equilibrium, almost all prices are optimal. If a price had a positive probability, then a slightly lower price would be better. Let $\nu$ be the law of the lowest of $n$ prices. Then $\nu(p, \infty) = \mu(p, \infty)^n$. So $\nu$ is an equilibrium of the model in which the share $q = 2 u / (2 u + m)$ of the buyers sees one price, and the others see two. Theorem~\ref{thm:price-equilibrium} says that there is only one such $\nu$, and it gives $\mu$.
+  For the law in Definition~\ref{def:sales-game}, the rank $r$ is the chance that one rival is more expensive. This gives~(3), and so the law is an equilibrium.
+\end{proof}
+
+\begin{definition}[The price for a private cost]
+  \label{def:private-price}
+  \lean{GameTheoryLib.Search.privatePrice}
+  \leanok
+  Let the shop of the type $t \in [0, 1]$ have the cost $k(t)$. Its price is
+  \[
+    P(t) = \frac{v u + \int_t^1 k(x) \, m n (1 - x)^{n - 1} \, dx}{u + m (1 - t)^n} .
+  \]
+  This is the solution of the differential equation in~\cite[Proof of Proposition~5.2]{BagwellWolinsky2002} with $P(1) = v$.
+\end{definition}
+
+\begin{theorem}[No random choices]
+  \label{thm:private-costs}
+  \lean{GameTheoryLib.Search.privatePrice_one, GameTheoryLib.Search.lt_privatePrice, GameTheoryLib.Search.strictMonoOn_privatePrice, GameTheoryLib.Search.integral_salesProfit_lt_privatePrice}
+  \leanok
+  \uses{def:private-price, def:sales-game}
+  Let $n \ge 1$, $u > 0$ and $m > 0$. Let $k$ be nondecreasing on $[0, 1]$ with values below $v$. Then $P$ increases strictly, $P(1) = v$, and $P(t) > k(t)$.
+  Let $k$ also increase strictly, and let there be at least two shops with independent uniform types. Each shop only knows its own type. If all rivals use $P$, then a shop of any type $t$ earns strictly less with each price $p \le v$ that is different from $P(t)$~\cite[Proposition~5.2]{BagwellWolinsky2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:sales-profit}
+  The price is an average of $v$ and of the costs of the types above $t$, so it is above $k(t)$. This gives the monotonicity. A shop of the type $t$ with the price $P(s)$ earns $(P(s) - k(t)) (u + m (1 - s)^n)$. The profit at $s = t$ minus the profit at $s$ is $\int_t^s (k(x) - k(t)) \, m n (1 - x)^{n - 1} \, dx$, and this is positive for $s \ne t$. A price below $P(0)$ does not win more buyers than $P(0)$.
+\end{proof}
+
+\begin{theorem}[Small private costs give the random sales]
+  \label{thm:sales-purification}
+  \lean{GameTheoryLib.Search.privatePrice_const, GameTheoryLib.Search.abs_privatePrice_sub_le, GameTheoryLib.Search.exists_abs_law_sub_lt}
+  \leanok
+  \uses{def:private-price, def:sales-game}
+  Let there be at least two shops, and let $c < v$, $u > 0$ and $m > 0$. For each $\varepsilon > 0$, there is a $\delta > 0$ with this property: if $k$ is nondecreasing on $[0, 1]$ and $|k(t) - c| \le \delta$ for all $t \in [0, 1]$, then the distribution function of $P(t)$ for a uniform type $t$ differs by less than $\varepsilon$ from the distribution function of the law in Theorem~\ref{thm:random-sales}, at each point~\cite[Proposition~5.2]{BagwellWolinsky2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:random-sales, lem:atomless}
+  For the constant cost $c$, the price $P(t)$ is the price at the rank $1 - t$ in Definition~\ref{def:sales-game}. If the costs change by at most $\delta$, then so does the average $P(t)$. The distribution function of the random sales is uniformly continuous, because no price has a positive probability.
+\end{proof}
+
+\begin{proposition}[Two bakeries]
+  \label{prop:two-bakeries}
+  \lean{GameTheoryLib.Examples.TwoBakeries.law, GameTheoryLib.Examples.TwoBakeries.not_isNashEquilibrium, GameTheoryLib.Examples.TwoBakeries.isNashEquilibrium_iff, GameTheoryLib.Examples.TwoBakeries.law_lt_two, GameTheoryLib.Examples.TwoBakeries.law_gt, GameTheoryLib.Examples.TwoBakeries.law_median, GameTheoryLib.Examples.TwoBakeries.profit_eq, GameTheoryLib.Examples.TwoBakeries.privatePrice_eq, GameTheoryLib.Examples.TwoBakeries.profit_lt}
+  \leanok
+  \uses{def:sales-game, def:private-price, def:measure-extension, def:nash-eq}
+  Two bakeries have the cost $c = 1$, and $v = 4$, $u = 1$ and $m = 2$. No fixed prices are an equilibrium. In the only equilibrium with one law for both, the prices are between $2$ and $4$, and a price is above $p$ with the probability $(4 - p) / (2 (p - 1))$. So half of the prices are above $5/2$. Each bakery earns $3$.
+  If the cost is instead a private number $t$, uniform on $[0, 1]$, then the price $(5 - t^2) / (3 - 2 t)$ is better than each other price $p \le 4$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:no-fixed-prices, thm:random-sales, thm:private-costs}
+  Put the numbers into the theorems.
 \end{proof}

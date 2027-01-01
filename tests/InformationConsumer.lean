@@ -674,3 +674,23 @@ example {Y : Type*} {S : Fin 2 → Type*} (M : ActionBeliefs (Fin 2) S Y) (ω : 
   rw [show i = 1 - j by omega]
 
 end EquilibriumConditions
+
+section Sales
+
+open MeasureTheory Search Set
+
+-- With random sales, no shop earns more than from its own buyers alone.
+example {N : Type*} [Fintype N] [Nontrivial N] {c v u m p : ℝ} (hcv : c < v) (hu : 0 < u)
+    (hm : 0 < m) (h₁ : c + u * (v - c) / (u + m) ≤ p) (h₂ : p ≤ v) :
+    (p - c) * (u + m * (salesLaw N hcv.le u m : Measure (Icc c v)).real {x | p < (x : ℝ)} ^
+      (Fintype.card N - 1)) ≤ (v - c) * u :=
+  (mul_add_mul_salesLaw_pow hcv hu hm h₁ h₂).le.trans_eq (mul_comm _ _)
+
+-- There is exactly one equilibrium with one law for all shops.
+example {N : Type*} [Fintype N] [DecidableEq N] [Nontrivial N] {c v u m : ℝ} (hcv : c < v)
+    (hu : 0 < u) (hm : 0 < m) : ∃! μ : ProbabilityMeasure (Icc c v),
+      (salesGame N c v u m).measureExtension.IsNashEquilibrium fun _ => μ :=
+  ⟨_, (isNashEquilibrium_salesGame_iff hcv hu hm _).2 rfl,
+    fun μ h => (isNashEquilibrium_salesGame_iff hcv hu hm μ).1 h⟩
+
+end Sales

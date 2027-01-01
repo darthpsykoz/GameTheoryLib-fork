@@ -3,7 +3,10 @@ module
 public import GameTheoryLib.Information.Search.Advertising
 public import GameTheoryLib.Information.Search.Bargaining
 public import GameTheoryLib.Information.Search.Market
+public import GameTheoryLib.Information.Search.PrivateCosts
 public import GameTheoryLib.Information.Search.ReservationValue
+public import GameTheoryLib.Information.Search.Sales
+public import GameTheoryLib.Information.Search.SalesProfit
 public import GameTheoryLib.Information.Search.SampleSize
 public import GameTheoryLib.Information.Search.SeveralPrices
 public import GameTheoryLib.Information.Search.StoppingRule
@@ -20,6 +23,10 @@ production, then their prices can be different.
 
 `SeveralPrices` and `SampleSize` treat buyers who decide at the start how many prices they see. If
 some of them see one price and some see two, then equal sellers also ask different prices.
+
+`SalesProfit` and `Sales` treat buyers who know all prices, next to buyers who do not compare them.
+Then the shops have sales at random times. In `PrivateCosts`, each shop has a private cost, and the
+prices only look random.
 
 In `Advertising`, the buyers do not search. Sellers send them messages with their prices.
 

@@ -377,14 +377,17 @@ GameTheoryLib/
 │   │   ├── HypothesisTest.lean             the lemma of Neyman and Pearson & a strategic violator
 │   │   └── Inspection.lean                 equilibria between an inspector and an inspectee
 │   ├── Search.lean                     (umbrella)
-│   ├── Search/                           when to stop the search for a good offer (Phases 5AP–5AS)
+│   ├── Search/                           when to stop the search for a good offer (Phases 5AP–5AS, 5AZ)
 │   │   ├── Advertising.lean                prices in messages to random buyers (Butters)
 │   │   ├── Bargaining.lean                 bargaining if both sides can find others
 │   │   ├── ReservationValue.lean           the value that makes a searcher indifferent
 │   │   ├── StoppingRule.lean               accept the first good offer; recall is worth nothing
 │   │   ├── Market.lean                     Diamond's paradox & sellers with different costs
 │   │   ├── SeveralPrices.lean              prices if some buyers see one price and some see two
-│   │   └── SampleSize.lean                 how many prices buyers want to see (Burdett–Judd)
+│   │   ├── SampleSize.lean                 how many prices buyers want to see (Burdett–Judd)
+│   │   ├── SalesProfit.lean                shops with some informed buyers: no stable fixed prices (Phase 5AZ)
+│   │   ├── Sales.lean                      the only law of random prices (Varian, Phase 5AZ)
+│   │   └── PrivateCosts.lean               private costs instead of random choices (Phase 5AZ)
 │   ├── Teams.lean                      (umbrella)
 │   ├── Teams/                            decentralized teams (Phase 4D)
 │   │   ├── Defs.lean                       StaticTeam, expected cost, policy game and optimality
@@ -894,6 +897,9 @@ Active module flow:
   Information/Search/ReservationValue      (only uses Mathlib) ──► Information/Search/{Market, StoppingRule}
   Information/Search/{ReservationValue, SeveralPrices} ──► Information/Search/SampleSize
   MathlibExtras/Atomless ──► Information/Search/{Advertising, SeveralPrices}
+  NormalForm/ContinuousGames ──► Information/Search/SalesProfit
+  Information/Search/{SalesProfit, SeveralPrices} ──► Information/Search/Sales ──► Information/Search/PrivateCosts
+  MathlibExtras/Atomless ──► Information/Search/PrivateCosts
   Information/Search/Bargaining            (only uses Mathlib)
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence

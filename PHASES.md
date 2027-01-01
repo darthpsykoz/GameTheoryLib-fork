@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AS | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10L | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10M | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -4909,6 +4909,17 @@ A patient player meets a new opponent at each date. The opponents see all earlie
 **Example.** [A shop](GameTheoryLib/Examples/Repeated/HonestShop.lean) chooses between good and bad work. If the customers know that the shop is not honest, then bad work forever is an equilibrium with the payoff $1$. If the shop may be honest, then a patient shop gets almost $2$ in each equilibrium. There is also an equilibrium with exactly $2$.
 
 **Plan & Read.** [Implementation plan](plans/10L.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §§15.1–15.3.
+
+### 10M The chain store
+
+A store meets one possible competitor in each of $N$ periods. After an entry, the store concedes or fights. A fight costs $1$, and no entry brings $a > 1$. A competitor gets $b$ if the store concedes, and $b - 1 < 0$ in a fight. All results are in [one file](GameTheoryLib/Examples/Repeated/ChainStore.lean).
+
+- [x] **The paradox.** If everybody knows this, then each competitor enters and the store always concedes, for each $N$ (`ChainStore.eq_of_no_doubt`).
+- [x] **The equilibrium of Kreps and Wilson.** With the probability $p$, the store is strong and likes to fight. We give a perfect Bayesian equilibrium for each $N$ (`ChainStore.isPerfectBayesian`).
+- [x] **Entry starts late.** As long as $n$ periods remain with $b^n < p$, nobody enters (`ChainStore.enter_eq_zero`). So a weak store gets $a$ in all periods but the last ones (`ChainStore.le_payoff_weak`).
+- [x] **A mistake in the chapter.** An indifferent competitor must enter with the probability $1 - 1/a$, not $1/a$ (`ChainStore.eq_of_isOptimal`).
+
+**Plan & Read.** [Implementation plan](plans/10M.md) · [Consumer tests](tests/Examples/RepeatedConsumer.lean) · `[Wil92]` §4 with the [errata](plans/HGT-errata.md#when-a-competitor-is-indifferent).
 
 ---
 

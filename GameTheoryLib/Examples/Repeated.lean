@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Examples.Repeated.BigMatch
 public import GameTheoryLib.Examples.Repeated.BilinearDualAveraging
+public import GameTheoryLib.Examples.Repeated.ChainStore
 public import GameTheoryLib.Examples.Repeated.CirclingPennies
 public import GameTheoryLib.Examples.Repeated.CoordinationPlay
 public import GameTheoryLib.Examples.Repeated.CoupledQuadraticLearning

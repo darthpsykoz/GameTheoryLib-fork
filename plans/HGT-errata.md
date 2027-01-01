@@ -8,6 +8,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | Finding | Chapter | Status |
 |---|---|---|
 | [Six and more sellers](#six-and-more-sellers) | Ch. 9 `[GT92]`, §4.1, p. 300 | Conditions necessary but not enough, counterexample proved |
+| [When a competitor is indifferent](#when-a-competitor-is-indifferent) | Ch. 10 `[Wil92]`, §4, pp. 320–321 | Wrong probability and assumption missing, corrected version proved |
 | [Licenses for a fixed fee](#licenses-for-a-fixed-fee) | Ch. 11 `[Kam92]`, equation (22), p. 343 | Factor missing, correct formula proved |
 | [Payments for each unit](#payments-for-each-unit) | Ch. 11 `[Kam92]`, Proposition 3, p. 347 | False for some whole numbers of licenses, counterexample and repair proved |
 | [The best action of a concave function](#the-best-action-of-a-concave-function) | Ch. 26 `[DR94]`, before Proposition 3.2, p. 877 | False step, Proposition 3.2 proved in another way for finitely many actions |
@@ -37,6 +38,16 @@ satisfy all of them with the sales $\frac7{48}$ and $\frac5{24}$, and a seller w
 $\frac14$ (`conditions_not_enough` in [SixStations.lean](../GameTheoryLib/Examples/NormalForm/SixStations.lean)).
 
 **Repair.** Also ask that no left or right market is larger than the sales of a seller in a pair. See [2AA](2AA.md).
+
+## When a competitor is indifferent
+
+The chapter describes the equilibrium of Kreps and Wilson for a store that may be strong. With $n$ periods left and the belief $b^n$, the
+competitor *enters* with the probability $1/a$. This is not an equilibrium for $a\ne2$. Before, a weak store must be indifferent between a
+fight, which costs $1$, and no fight. So the competitor must *stay out* with the probability $1/a$, because then the store gets $a\cdot1/a=1$
+in the next period (`eq_of_isOptimal` in [ChainStore.lean](../GameTheoryLib/Examples/Repeated/ChainStore.lean)). The chapter also assumes
+only $a>0$, but $1/a$ is a probability only for $a\ge1$.
+
+**Repair.** Assume $a>1$, and let the competitor enter with the probability $1-1/a$ (`isPerfectBayesian`). See [10M](10M.md).
 
 ## Licenses for a fixed fee
 

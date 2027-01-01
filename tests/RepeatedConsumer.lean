@@ -1599,7 +1599,8 @@ end AlmostPerfect
 
 section Renegotiation
 
--- If nobody can be punished without a loss for the other player, then `σ` is not renegotiation proof.
+-- If a player cannot be punished without a loss for the other player, then `σ` is not
+-- renegotiation proof.
 example {G : RepeatedGame Bool} [Finite G.stage.Profile] {σ : G.Profile}
     (h : ∀ a : G.stage.Profile, G.payoffAt G.discount σ true ≤ G.stage.payoff a true →
       ∃ x, G.payoffAt G.discount σ false <

@@ -934,8 +934,8 @@ section ShopReviews
 
 open Convexity GameTheoryLib.Examples.ShopReviews NoisyReputationGame
 
--- If some shops do good work in `3 / 5` of all cases, then a patient shop gets more than `2.3`, also if
--- the reviews are nearly useless.
+-- If some shops do good work in `3 / 5` of all cases, then a patient shop gets more than `2.3`,
+-- also if the reviews are nearly useless.
 example {Ω : Type*} {p : StdSimplex ℝ Ω} {ω : Ω} (hp : 0 < p.weights ω) {α : StdSimplex ℝ Bool}
     (hα : α.weights true = 3 / 5) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 ∧ ∀ δ : ℝ, δ₀ < δ → δ < 1 → ∀ (ω₀ : Ω)

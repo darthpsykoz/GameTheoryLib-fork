@@ -587,3 +587,19 @@ example : (∃ T : Agenda (Fin 4), T.winner (LastWord.game.Defeats LastWord.valu
     fun h => (RejectedAmendment.exists_winner_eq_iff 1).1 h rfl⟩
 
 end RejectedAmendment
+
+section Banker
+
+-- Both players gain if they work with the banker, and the banker gains too.
+example {x : Finset (Fin 3) → Fin 3 → ℝ}
+    (h : Banker.game.IsEgalitarianSolution (fun _ => 1) x) :
+    x {0, 1} 0 < Banker.game.egalitarianValue (fun _ => 1) 0 ∧
+      0 < Banker.game.egalitarianValue (fun _ => 1) 2 := by
+  rw [Banker.pair_eq h (by simp), Banker.egalitarianValue_eq]
+  constructor
+  · change (1 : ℝ) / 5 < 2 / 5
+    norm_num
+  · change (0 : ℝ) < 1 / 5
+    norm_num
+
+end Banker

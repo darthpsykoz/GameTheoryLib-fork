@@ -47,7 +47,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
-are in \leanmod{GameTheoryLib.Coalitional.NTU}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
+are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}, and markets with many copies of the players are in \leanmod{GameTheoryLib.Coalitional.MarketCopies}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 
 \section{Imputations and the core}
@@ -4653,4 +4653,83 @@ In this section, every player can give up a part of the gain: all payoff vectors
   \leanok
   \uses{thm:banks-set, thm:banks-set-properties}
   Option $0$ is better than option $1$ for all voters. For the other options, take the sets $\{0, 1, 2\}$, $\{2, 3\}$ and $\{3, 0, 1\}$.
+\end{proof}
+
+\section{The egalitarian value}
+
+\begin{definition}[Egalitarian solution]
+  \label{def:egalitarian}
+  \lean{GameTheoryLib.NTUGame.IsBoundaryPayoff, GameTheoryLib.NTUGame.HasLimits, GameTheoryLib.NTUGame.IsPotential, GameTheoryLib.NTUGame.potential, GameTheoryLib.NTUGame.IsEgalitarianSolution, GameTheoryLib.NTUGame.egalitarianValue, GameTheoryLib.NTUGame.isBoundaryPayoff_congr}
+  \leanok
+  \uses{def:ntu-game}
+  Let $V$ be a game without transferable utility. The payoffs $x$ are on the \emph{boundary} for $S$ if $x \in V(S)$ and if each $y \in V(S)$ has $y_i \le x_i$ for some $i \in S$. The game \emph{has limits} if for each nonempty $S$, the set $V(S)$ is not empty, and for each $x$ there is a $t$ with $x + (t, \dots, t) \notin V(S)$. Let $w_i > 0$ be the weight of player $i$.
+  \begin{itemize}
+    \item An \emph{egalitarian solution} gives payoffs $x^S$ for each coalition $S$. For nonempty $S$, they are on the boundary for $S$. There are dividends $\alpha_T$ such that $x^S_i = w_i \sum_{i \in T \subseteq S} \alpha_T$ for all $i \in S$~\cite[Definition~6.1.1]{McLean2002}.
+    \item A \emph{potential} is a number $P(S)$ for each coalition such that $P(\emptyset) = 0$ and, for each nonempty $S$, the payoffs $w_i (P(S) - P(S \setminus \{i\}))$ are on the boundary for $S$~\cite[\S7.1]{McLean2002}.
+    \item The \emph{egalitarian value} of player $i$ is $w_i (P(N) - P(N \setminus \{i\}))$, where $P(S)$ is the largest number that $S$ can reach, given the potentials of the smaller coalitions.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[One solution]
+  \label{thm:egalitarian-unique}
+  \lean{GameTheoryLib.NTUGame.isPotential_potential, GameTheoryLib.NTUGame.IsPotential.mono, GameTheoryLib.NTUGame.IsPotential.eq_potential, GameTheoryLib.NTUGame.isEgalitarianSolution_iff, GameTheoryLib.NTUGame.isBoundaryPayoff_egalitarianValue}
+  \leanok
+  \uses{def:egalitarian}
+  Let the game have limits, and let all weights be positive. Then there is exactly one potential $P$. The payoffs $x^S$ are an egalitarian solution if and only if $x^S_i = w_i (P(S) - P(S \setminus \{i\}))$ for all $S$ and all $i \in S$~\cite[Remark~6.1.4, Theorem~7.1.2]{McLean2002}. If $N$ is finite and not empty, then the egalitarian value is on the boundary for $N$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:dividend}
+  Let the potentials of the smaller coalitions be known. The numbers $t$ for which the payoffs $w_i (t - P(S \setminus \{i\}))$ are in $V(S)$ form a closed set with an upper bound, and the largest one is on the boundary. Now let $P$ and $Q$ be potentials. By induction, $P(S \setminus \{i\}) \le Q(S \setminus \{i\})$ for all $i \in S$. The payoffs from $P$ are in $V(S)$, so they are not larger than those from $Q$ for some $i \in S$. This gives $P(S) \le Q(S)$. The dividends of a solution are the dividends of its potential.
+\end{proof}
+
+\begin{theorem}[Properties of the egalitarian value]
+  \label{thm:egalitarian-properties}
+  \lean{GameTheoryLib.NTUGame.egalitarianValue_mono, GameTheoryLib.NTUGame.le_egalitarianValue}
+  \leanok
+  \uses{def:egalitarian}
+  Let $N$ be finite, let the games have limits, and let all weights be positive.
+  \begin{enumerate}
+    \item \emph{Monotonicity.} Let $V(T) \subseteq W(T)$, and let $V(S) = W(S)$ for all $S \ne T$. Then no member of $T$ has a smaller value in $W$ than in $V$.
+    \item \emph{Individual rationality.} Let $d \in V(\{i\})$ for each player $i$. For each nonempty $S$, each $i \notin S$ and each $x \in V(S)$ with $x_j \ge d_j$ for all $j \in S$ and $x_i = d_i$, let $x \in V(S \cup \{i\})$. Then the value of each player $i$ is at least $d_i$~\cite[\S6.2]{McLean2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:egalitarian-unique}
+  For the first part, the potential of $N$ does not fall, and coalitions without $i \in T$ have the same potential in both games. For the second part, use induction on the coalition $S$. The coalition $S \setminus \{i\}$ can keep its payoffs if player $i$ joins with $d_i$. So some $j \in S$ does not get less in $S$ than before. If $j = i$, then we are done. If not, then $P(S) - P(S \setminus \{j\}) \ge P(S \setminus \{i\}) - P(S \setminus \{i, j\})$. So player $i$ gets at least as much in $S$ as in $S \setminus \{j\}$.
+\end{proof}
+
+\begin{theorem}[Two special cases]
+  \label{thm:egalitarian-special}
+  \lean{GameTheoryLib.NTUGame.hasLimits_toNTUGame, GameTheoryLib.NTUGame.egalitarianValue_toNTUGame, GameTheoryLib.NTUGame.egalitarianValue_of_bargaining}
+  \leanok
+  \uses{def:egalitarian, def:weighted-shapley, thm:tu-as-ntu}
+  Let $N$ be finite, and let all weights be positive.
+  \begin{enumerate}
+    \item For a game with transferable utility, the egalitarian value is the weighted Shapley value.
+    \item Let the game have limits, and let $V(S) = \{x \mid x_i \le d_i \text{ for all } i \in S\}$ for all $S \ne N$. Then there is a number $t$ such that the egalitarian value is $d + t w$. If $N$ is not empty, then this point is on the boundary for $N$, as in the proportional solution~\cite[\S6.1]{McLean2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:egalitarian-unique, thm:weighted-shapley}
+  The potential of Theorem~\ref{thm:weighted-shapley} shares the worth of each coalition, and with transferable utility this means that the payoffs are on the boundary. For the second part, $P(S) = \sum_{i \in S} d_i / w_i$ for all $S \ne N$.
+\end{proof}
+
+\begin{proposition}[The banker]
+  \label{prop:banker}
+  \lean{GameTheoryLib.Examples.Banker.game, GameTheoryLib.Examples.Banker.hasLimits, GameTheoryLib.Examples.Banker.egalitarianValue_eq, GameTheoryLib.Examples.Banker.pair_eq, GameTheoryLib.Examples.Banker.egalitarianValue_free_eq}
+  \leanok
+  \uses{def:egalitarian, thm:tu-as-ntu, def:dividend}
+  Players $0$ and $1$ can reach all payoffs with $x_0 + 4 x_1 \le 1$, $x_0 \le 1$ and $x_1 \le \frac14$. With player $2$, they can reach all payoffs with $x_0 + x_1 + x_2 \le 1$ in which each player and each pair gets at most $1$. All other coalitions can only reach $x \le 0$. Let all weights be $1$. Then the egalitarian value is $(\frac25, \frac25, \frac15)$, and in each egalitarian solution the coalition $\{0, 1\}$ gives $\frac15$ to each member~\cite[Example~5.3.1]{McLean2002}. If instead the players $0$ and $1$ can share one unit in any way, with or without player $2$, and all other worths are zero, then the value is $(\frac12, \frac12, 0)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:egalitarian-unique, thm:egalitarian-special, thm:weighted-shapley}
+  The potential is $\frac25$ for all players, $\frac15$ for $\{0, 1\}$, and $0$ for all other coalitions.
 \end{proof}

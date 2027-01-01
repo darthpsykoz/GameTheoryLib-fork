@@ -669,6 +669,7 @@ GameTheoryLib/
 │   ├── DirectMarket.lean                 the core as competitive payoffs of the direct market (Phase 8AP)
 │   ├── MarketCopies.lean                 only prices stay in the core of many copies (Phase 8AQ)
 │   ├── NTU.lean                          games without transferable utility & Scarf's theorem
+│   ├── Egalitarian.lean                  the egalitarian value without transferable utility (Phase 8AZ)
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
 │   ├── PotentialGames.lean               Shapley values & exact potential games
 │   ├── ReducedGame.lean                  consistency of the core & the prenucleolus
@@ -1130,6 +1131,7 @@ Active module flow:
   MathlibExtras/MaxFlow + Coalitional/TotallyBalanced ──► Coalitional/Flow
   MathlibExtras/KakutaniFan ──► MathlibExtras/KKMS
   MathlibExtras/KKMS + Coalitional/Balanced ──► Coalitional/NTU
+  Coalitional/{NTU, WeightedShapley} ──► Coalitional/Egalitarian
   Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy ──► Coalitional/MarketPrices ──► Coalitional/EqualTreatment
   MathlibExtras/{OrthantSeparation, ShapleyFolkman} + Coalitional/MarketPrices ──► Coalitional/PriceGap
   MathlibExtras/Atomless ──► MathlibExtras/DivisibleMeasure

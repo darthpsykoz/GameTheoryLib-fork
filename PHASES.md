@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AY | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4306,6 +4306,18 @@ Two options meet in a vote, the winner meets the next option, and so on. This is
 **Example.** In the example of 8AB, a bad option can win for some agenda. With votes on [amendments](GameTheoryLib/Examples/Coalitional/RejectedAmendment.lean), it never wins, and each other option can win.
 
 **Plan & Read.** [Implementation plan](plans/8AY.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ban02]` §3.
+
+### 8AZ The egalitarian value
+
+In many games, the members of a coalition cannot pay each other. Then a coalition has a set of payoffs, and not one worth. What is a fair share in such a game? In the egalitarian solution, each coalition gives the same gain to all of its members, on top of what they get from smaller coalitions. With weights, the gains are proportional to the weights.
+
+- [x] **[One solution](GameTheoryLib/Coalitional/Egalitarian.lean).** There is exactly one egalitarian solution (`NTUGame.isEgalitarianSolution_iff`). It comes from a potential, which is also unique (`NTUGame.IsPotential.eq_potential`).
+- [x] **[Two old solutions](GameTheoryLib/Coalitional/Egalitarian.lean).** With transferable utility, the value is the weighted Shapley value (`NTUGame.egalitarianValue_toNTUGame`). If only all players together can gain something, then it is the proportional solution of the bargaining problem (`NTUGame.egalitarianValue_of_bargaining`).
+- [x] **[Good properties](GameTheoryLib/Coalitional/Egalitarian.lean).** If a coalition can reach more, then its members do not lose (`NTUGame.egalitarianValue_mono`). If new members do no harm to a coalition, then nobody gets less than alone (`NTUGame.le_egalitarianValue`).
+
+**Example.** Two players can only pay each other with a large loss. A [banker](GameTheoryLib/Examples/Coalitional/Banker.lean) moves their money without a loss and gets one fifth of it.
+
+**Plan & Read.** [Implementation plan](plans/8AZ.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[McL02]` §§6 and 7.1.
 
 ---
 

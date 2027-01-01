@@ -2508,6 +2508,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RejectedAmendment.banksSet_eq
 #print axioms GameTheoryLib.Examples.RejectedAmendment.exists_winner_eq_iff
 
+-- The egalitarian value (8AZ)
+#print axioms GameTheoryLib.NTUGame.isPotential_potential
+#print axioms GameTheoryLib.NTUGame.IsPotential.eq_potential
+#print axioms GameTheoryLib.NTUGame.isEgalitarianSolution_iff
+#print axioms GameTheoryLib.NTUGame.isBoundaryPayoff_egalitarianValue
+#print axioms GameTheoryLib.NTUGame.egalitarianValue_mono
+#print axioms GameTheoryLib.NTUGame.le_egalitarianValue
+#print axioms GameTheoryLib.NTUGame.egalitarianValue_toNTUGame
+#print axioms GameTheoryLib.NTUGame.egalitarianValue_of_bargaining
+#print axioms GameTheoryLib.Examples.Banker.egalitarianValue_eq
+#print axioms GameTheoryLib.Examples.Banker.pair_eq
+#print axioms GameTheoryLib.Examples.Banker.egalitarianValue_free_eq
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

@@ -25,6 +25,7 @@ public import GameTheoryLib.Coalitional.DirectMarket
 public import GameTheoryLib.Coalitional.Dividend
 public import GameTheoryLib.Coalitional.Domination
 public import GameTheoryLib.Coalitional.Dual
+public import GameTheoryLib.Coalitional.Egalitarian
 public import GameTheoryLib.Coalitional.EqualTreatment
 public import GameTheoryLib.Coalitional.EqualityGame
 public import GameTheoryLib.Coalitional.ExchangeEconomy
@@ -91,7 +92,7 @@ The influence of players and groups on a vote. Teams along a line or in a hierar
 Groups with fixed payoffs, and moves of single players between coalitions.
 Public goods with personal prices.
 
-Games without transferable utility, their core, and exchange economies. Bargaining games, in which
-only all players together can reach an agreement, with the solutions of Nash and of Kalai and
-Smorodinsky.
+Games without transferable utility, their core and their egalitarian value, and exchange economies.
+Bargaining games, in which only all players together can reach an agreement, with the solutions of
+Nash and of Kalai and Smorodinsky.
 -/

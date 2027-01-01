@@ -35,6 +35,7 @@ public import GameTheoryLib.Examples.NormalForm.LargeHunt
 public import GameTheoryLib.Examples.NormalForm.LargestNumber
 public import GameTheoryLib.Examples.NormalForm.LayeredVideo
 public import GameTheoryLib.Examples.NormalForm.Licensing
+public import GameTheoryLib.Examples.NormalForm.LotteryChoices
 public import GameTheoryLib.Examples.NormalForm.LuckyOutput
 public import GameTheoryLib.Examples.NormalForm.MatchingPennies
 public import GameTheoryLib.Examples.NormalForm.MatchingPenniesExit

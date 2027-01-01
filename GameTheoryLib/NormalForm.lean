@@ -23,6 +23,7 @@ public import GameTheoryLib.NormalForm.Dominance
 public import GameTheoryLib.NormalForm.EliminationOrder
 public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
+public import GameTheoryLib.NormalForm.ExpectedUtility
 public import GameTheoryLib.NormalForm.Experiments
 public import GameTheoryLib.NormalForm.FavoriteLottery
 public import GameTheoryLib.NormalForm.FreeEntry
@@ -56,6 +57,7 @@ public import GameTheoryLib.NormalForm.ReplicatorRationalizable
 public import GameTheoryLib.NormalForm.Satisfaction
 public import GameTheoryLib.NormalForm.SinglePeaked
 public import GameTheoryLib.NormalForm.Smoothness
+public import GameTheoryLib.NormalForm.SocialUtility
 public import GameTheoryLib.NormalForm.Stackelberg
 public import GameTheoryLib.NormalForm.StandardBestResponse
 public import GameTheoryLib.NormalForm.StrictlyPerfect
@@ -80,6 +82,7 @@ its order, improvement dynamics, potential and congestion games, weakly acyclic 
 supermodular games, smoothness, Stackelberg commitment, variational inequalities, Hodge
 decomposition, rules of a game that lead to a goal, votes over options on a line, parties with
 free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
+preferences over lotteries and expected utility,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,
 and minimax theory.
 -/

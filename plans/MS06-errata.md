@@ -1,7 +1,7 @@
 # MS06 · Errata and proof notes
 
 These are GameTheoryLib's working notes from the Lean formalizations ([10B1](10B1.md), [10B2](10B2.md), [10C](10C.md), [10D](10D.md),
-[10E1](10E1.md), [10E2](10E2.md), [10P](10P.md), [10R](10R.md)) of Mailath and Samuelson, *Repeated Games and Reputations: Long-Run Relationships* (Oxford
+[10E1](10E1.md), [10E2](10E2.md), [10P](10P.md), [10R](10R.md), [10S](10S.md)) of Mailath and Samuelson, *Repeated Games and Reputations: Long-Run Relationships* (Oxford
 University Press, 2006). “Proved” refers to the Lean statement or counterexample. Numbers and pages follow the printed book. Only the
 sections that the plans cite were read.
 
@@ -11,6 +11,7 @@ The folk theorems that the library uses stand.
 |---|---|---|
 | [Payoffs with a product structure](#payoffs-with-a-product-structure) | Remark 14.1.1, p. 446 | True for two players, false for three, counterexample proved; already corrected by the authors |
 | [Example 4.4.3](#example-443) | Example 4.4.3, pp. 117–118 | The strategies are not subgame perfect; the conclusion is right. Checked by hand |
+| [Example 4.6.1](#example-461) | After Proposition 4.6.1, p. 133 | The proposition does not apply to this example, proved; the result for the example is right |
 | [Proof of Proposition 4.6.2](#proof-of-proposition-462) | Proposition 4.6.2, p. 136 | The inequality for $L$ must be strict; the proposition is right. Checked by hand |
 
 ## Payoffs with a product structure
@@ -48,6 +49,15 @@ costs $Q \ge 3$, and the deviation gains $3$.
 The conclusion of the example is right. For this game, it is proved with other strategies in
 [SevereThreats.lean](../GameTheoryLib/Examples/Repeated/SevereThreats.lean) (`folk`). The mistake and the repair were checked by hand and
 with a small computation, not in Lean.
+
+## Example 4.6.1
+
+After the proof of Proposition 4.6.1, the book says that the vector of the best equilibrium payoffs is infeasible in Example 4.6.1, and so the limit is efficient. The example only uses
+pure actions. The best equilibrium payoff of each player is $4$. But $(4, 4)$ is feasible, because it is the middle between $(5, 3)$ and $(3, 5)$. This is proved in
+[OscillatingHorizon.lean](../GameTheoryLib/Examples/Repeated/OscillatingHorizon.lean) (`favorites_feasible`).
+
+**Repair.** Use Remark 4.6.2 instead: the limit in the example has more than one point, so it is efficient. This remark is proved in
+[RenegotiationLimit.lean](../GameTheoryLib/Repeated/Finite/RenegotiationLimit.lean) (`IsRenegotiationLimit.not_forall_lt_of_ne`).
 
 ## Proof of Proposition 4.6.2
 

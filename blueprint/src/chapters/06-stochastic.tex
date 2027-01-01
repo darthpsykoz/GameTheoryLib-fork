@@ -101,6 +101,10 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{Renegotiation (Phase~10R).}
         \leanmod{GameTheoryLib.Repeated.Discounted.Renegotiation} has equilibria in which the players
         never want to forget about a punishment and start again.
+  \item \textbf{Renegotiation for a fixed number of rounds (Phase~10S).}
+        \leanmod{GameTheoryLib.Repeated.Finite.Renegotiation} finds the possible payoffs by backward
+        induction. In \leanmod{GameTheoryLib.Repeated.Finite.RenegotiationLimit}, their limits are
+        efficient for two players with conflicting interests.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4718,4 +4722,104 @@ The stage game is repeated forever with the discount factor $0 \le \delta < 1$. 
   \leanok
   \uses{prop:renegotiation-simple, thm:renegotiation-sufficient, thm:renegotiation-necessary}
   For the penance, take $L = 1$. The conditions become $(3\delta - 1)(1 - \delta) \ge 0$ and $3\delta - 1 \ge 0$, and some conditions that are always true. In the second game, the customer gets at least $3$ only with high quality and the expensive product. But then low quality gives the firm $3$, and this is more than $2$.
+\end{proof}
+
+\section{Renegotiation for a fixed number of rounds}
+
+The stage game $S$ with payoffs $u_i$ is played $T$ times. All actions are pure.
+
+\begin{definition}[Renegotiation-proof payoffs]
+  \label{def:renegotiation-sums}
+  \lean{GameTheoryLib.StrategicGame.decomposable, GameTheoryLib.StrategicGame.undominated, GameTheoryLib.StrategicGame.renegotiationSums, GameTheoryLib.StrategicGame.renegotiationPayoffs}
+  \leanok
+  \uses{def:strategic-game}
+  Let $W$ be a set of payoff vectors. A vector $v$ is in $Q(W)$ if there are actions $a$ and vectors $\gamma(b) \in W$ for all actions $b$ of the players, such that $v = u(a) + \gamma(a)$ and
+  \[
+    u_i(x, a_{-i}) + \gamma_i(x, a_{-i}) \le v_i
+  \]
+  for all players $i$ and all actions $x$ of $i$. Let $E(W)$ be the set of all $v \in W$ such that no $w \in W$ has $w_i > v_i$ for all $i$. Put $W^0 = \{0\}$ and $W^{T + 1} = E(Q(W^T))$. The renegotiation-proof payoffs for $T$ rounds are $R^T = \frac{1}{T} W^T$~\cite[Definition~4.6.1]{MailathSamuelson2006}.
+\end{definition}
+
+\begin{lemma}[Backward induction]
+  \label{lem:renegotiation-step}
+  \lean{GameTheoryLib.StrategicGame.decomposable_singleton, GameTheoryLib.StrategicGame.decomposable_add, GameTheoryLib.StrategicGame.undominated_add, GameTheoryLib.StrategicGame.exists_mem_undominated_le, GameTheoryLib.StrategicGame.finite_decomposable, GameTheoryLib.StrategicGame.finite_renegotiationSums, GameTheoryLib.StrategicGame.not_forall_lt_of_mem_renegotiationSums, GameTheoryLib.StrategicGame.exists_le_of_mem_renegotiationSums}
+  \leanok
+  \uses{def:renegotiation-sums, def:nash-eq}
+  \begin{enumerate}
+    \item $Q(\{w\})$ consists of the vectors $u(a) + w$ for all Nash equilibria $a$ of $S$. For each vector $c$, $Q(c + W) = c + Q(W)$ and $E(c + W) = c + E(W)$.
+    \item Let there be at least one player. Then no vector of $W^T$ is worse for all players than another vector of $W^T$. If $W$ is finite, then for each $v \in W$ there is a $w \in E(W)$ with $v \le w$.
+    \item Let there be finitely many action profiles. Then $W^T$ is finite. Let there also be at least one player, let $v \in W^T$, and let $a$ be actions. For each player $k$, let $p^k \in W^T$ with $u_k(x, a_{-k}) + p^k_k \le u_k(a) + v_k$ for all actions $x$ of $k$. Then there is a $w \in W^{T + 1}$ with $u(a) + v \le w$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{def:renegotiation-sums}
+  For the last claim, continue with $v$ after $a$, and with $p^k$ if only player $k$ deviates. So $u(a) + v \in Q(W^T)$. In a finite set, each vector is below a maximal one.
+\end{proof}
+
+\begin{theorem}[These plans are subgame perfect]
+  \label{thm:renegotiation-spe}
+  \lean{GameTheoryLib.StrategicGame.exists_isSubgamePerfectFor_of_mem}
+  \leanok
+  \uses{def:renegotiation-sums, def:finite-subgame-perfect}
+  Let each player have at least one action. For each $v \in W^T$, some subgame-perfect plan for $T$ rounds gives the total payoffs $v$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:finite-value}
+  Start with the promise $v$. In each round, the promise determines the actions $a$ and the next promises $\gamma(b)$. Use Theorem~\ref{thm:finite-value}, where the numbers are the promises.
+\end{proof}
+
+\begin{theorem}[Efficient limits]
+  \label{thm:renegotiation-efficient}
+  \lean{GameTheoryLib.StrategicGame.IsRenegotiationLimit, GameTheoryLib.StrategicGame.exists_mem_renegotiationSums_ge, GameTheoryLib.StrategicGame.IsRenegotiationLimit.not_forall_lt_of_ne, GameTheoryLib.StrategicGame.IsRenegotiationLimit.not_forall_lt_of_notMem}
+  \leanok
+  \uses{def:renegotiation-sums, def:nash-eq}
+  Let there be finitely many action profiles.
+  \begin{enumerate}
+    \item Let there be at least one player, and let $e$ be a Nash equilibrium of $S$. For each $T$, some $x \in W^T$ has $x_i \ge T u_i(e)$ for all $i$~\cite[Lemma~4.6.1]{MailathSamuelson2006}.
+    \item Let there be two players, and let the sets $R^T$ converge to a set $K$ for $T \to \infty$ in the sense of Hausdorff. If $K$ has at least two points, then for all $v \in K$, no feasible $v'$ has $v'_i > v_i$ for both $i$~\cite[Remark~4.6.2]{MailathSamuelson2006}.
+    \item Let there be two players $i$ and $j$, and let $R^T$ converge to $K$. Let $e$ and $e'$ be Nash equilibria of $S$ with $u_i(e) \ge u_i(e')$ and $u_j(e') \ge u_j(e)$. Suppose that no feasible $w$ has $w_i = u_i(e)$ and $w_j = u_j(e')$. Then the conclusion of~(2) holds for all $v \in K$~\cite[Proposition~4.6.1]{MailathSamuelson2006}.
+  \end{enumerate}
+  This is due to~\cite{BenoitKrishna1993}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:renegotiation-step, lem:average-tracking, thm:renegotiation-spe}
+  For~(1), play $e$ in each round and use Lemma~\ref{lem:renegotiation-step}.
+
+  For~(2), suppose that $v'$ is feasible and $v'_i > v_i$ for both players. Since $K$ has two points, we can name the players $i$ and $j$ such that some $z \in K$ is better for $i$ than another point of $K$. So there is a $q \in K$ with $q_i < z_i$ and $q_i < v'_i$, and a $q' \in K$ with $q'_j \le z_j$ and $q'_j < v'_j$. Start with a plan for $T$ rounds whose average payoffs are close to $z$. Plans with average payoffs close to $q$ and $q'$ punish the players $i$ and $j$. Now add rounds at the beginning of the game, one after the other. Lemma~\ref{lem:renegotiation-step} gives renegotiation-proof payoffs that are at least as good as the sums that we compute.
+  \begin{itemize}
+    \item First add $\lambda T$ rounds with actions $A$ that give $j$ the largest payoff of $S$, for a small $\lambda > 0$. Player $j$ cannot gain by a deviation from $A$. Player $i$ loses about $T (z_i - q_i)$ by a punishment, and this is large.
+    \item After these rounds, player $j$ also has something to lose, because $u_j(A) \ge v'_j > q'_j$. By Lemma~\ref{lem:average-tracking}, there is a path whose total payoffs follow $v'$ up to a constant. Add the rounds of this path. Both players can lose more and more, because $v'_i > q_i$ and $v'_j > q'_j$.
+  \end{itemize}
+  After many such rounds, the average payoffs are close to $v'$. But for the same number of rounds, there are renegotiation-proof payoffs close to $v$. They are worse for both players, and this contradicts Lemma~\ref{lem:renegotiation-step}.
+
+  For~(3), we can assume that $v$ is the only point of $K$. By~(1), $v_i \ge u_i(e)$ and $v_j \ge u_j(e')$. By Theorem~\ref{thm:renegotiation-spe}, $v$ is a limit of feasible vectors, so it is feasible. Then some mixture of $v$, $u(e)$ and $u(e')$ gives $u_i(e)$ to $i$ and $u_j(e')$ to $j$. This is impossible.
+\end{proof}
+
+\begin{proposition}[Renegotiation can lose payoffs]
+  \label{prop:oscillating-horizon}
+  \lean{GameTheoryLib.Examples.OscillatingHorizon.reward, GameTheoryLib.Examples.OscillatingHorizon.game, GameTheoryLib.Examples.OscillatingHorizon.lot, GameTheoryLib.Examples.OscillatingHorizon.renegotiationSums_eq, GameTheoryLib.Examples.OscillatingHorizon.isRenegotiationLimit, GameTheoryLib.Examples.OscillatingHorizon.seven_mem_feasiblePayoffs, GameTheoryLib.Examples.OscillatingHorizon.favorite, GameTheoryLib.Examples.OscillatingHorizon.favoriteGame, GameTheoryLib.Examples.OscillatingHorizon.favorites_feasible}
+  \leanok
+  \uses{def:renegotiation-sums, def:nash-eq, thm:renegotiation-efficient}
+  In two games, both players read their payoffs from the same table, for the own action in the row and the other action in the column~\cite[Figures~4.6.4 and~4.6.2]{MailathSamuelson2006}.
+  \[
+    \begin{pmatrix} 0 & 2 & 0 & 8 \\ 4 & 0 & 0 & 0 \\ 0 & 0 & 3 & 0 \\ 0 & 0 & 0 & 7 \end{pmatrix}
+    \qquad
+    \begin{pmatrix} 0 & 4 & 0 \\ 1 & 0 & 5 \\ 0 & 3 & 0 \end{pmatrix}
+  \]
+  \begin{enumerate}
+    \item In the first game, $W^{2t} = \{(10t, 10t)\}$ and $W^{2t + 1}$ consists of the vectors $(10t, 10t) + w$ for $w \in \{(2, 4), (3, 3), (4, 2)\}$. So $R^T$ converges to $\{(5, 5)\}$. But $(7, 7)$ is feasible.
+    \item In the second game, the best Nash equilibrium in pure actions gives $4$ to each player. The vector $(4, 4)$ is feasible.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{lem:renegotiation-step}
+  By Lemma~\ref{lem:renegotiation-step}, it is enough to compute $E(Q(\{0\})) = \{(2, 4), (3, 3), (4, 2)\}$ and $E(Q(\{(2, 4), (3, 3), (4, 2)\})) = \{(10, 10)\}$. Check all actions. For $(10, 10)$, both players take the last action and then share equally. A player who deviates gets only $2$ in the last round. In the second game, $(4, 4)$ is the middle between $(5, 3)$ and $(3, 5)$.
 \end{proof}

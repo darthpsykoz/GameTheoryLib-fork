@@ -3164,6 +3164,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PaidPenance.isWeaklyRenegotiationProof_penance
 #print axioms GameTheoryLib.Examples.PaidPenance.not_always_high
 
+-- Phase 10S · Renegotiation for a fixed number of rounds
+#print axioms GameTheoryLib.StrategicGame.exists_isSubgamePerfectFor_of_mem
+#print axioms GameTheoryLib.StrategicGame.exists_le_of_mem_renegotiationSums
+#print axioms GameTheoryLib.StrategicGame.exists_mem_renegotiationSums_ge
+#print axioms GameTheoryLib.StrategicGame.IsRenegotiationLimit.not_forall_lt_of_ne
+#print axioms GameTheoryLib.StrategicGame.IsRenegotiationLimit.not_forall_lt_of_notMem
+#print axioms GameTheoryLib.Examples.OscillatingHorizon.renegotiationSums_eq
+#print axioms GameTheoryLib.Examples.OscillatingHorizon.isRenegotiationLimit
+#print axioms GameTheoryLib.Examples.OscillatingHorizon.favorites_feasible
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

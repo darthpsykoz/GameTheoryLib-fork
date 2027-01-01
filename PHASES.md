@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10R | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10S | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -5471,6 +5471,17 @@ A threat can be a subgame-perfect equilibrium and still be bad for all players. 
 **Examples.** In the [prisoners' dilemma](GameTheoryLib/Examples/Repeated/PaidPenance.lean), a player who shirked works once while the other player shirks, and then all is forgiven. This works for $\delta \ge 1/3$. To shirk forever is not renegotiation proof. In the product-choice game, a firm cannot always offer high quality in such an equilibrium.
 
 **Plan & Read.** [Implementation plan](plans/10R.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.6.2.
+
+### 10S Renegotiation for a fixed number of rounds
+
+If the number of rounds is fixed, then backward induction shows which plans survive renegotiation. In each round, the players only accept a plan if no other possible plan is better for everybody, and the later rounds follow the same rule.
+
+- [x] **[The possible payoffs](GameTheoryLib/Repeated/Finite/Renegotiation.lean).** They are defined by backward induction (`StrategicGame.renegotiationSums`), and they come from subgame-perfect plans (`StrategicGame.exists_isSubgamePerfectFor_of_mem`).
+- [x] **[Efficient limits](GameTheoryLib/Repeated/Finite/RenegotiationLimit.lean).** Let the sets of average payoffs converge for two players. If the limit has at least two points, then all its points are efficient (`StrategicGame.IsRenegotiationLimit.not_forall_lt_of_ne`). This is also true if the best equilibrium payoffs of the two players are not feasible at the same time (`StrategicGame.IsRenegotiationLimit.not_forall_lt_of_notMem`). Our proof is shorter than the proof in the book.
+
+**Example.** In a [game with three equilibria](GameTheoryLib/Examples/Repeated/OscillatingHorizon.lean), the possible payoffs change between even and odd numbers of rounds. The average payoffs converge to $(5, 5)$, although $(7, 7)$ is feasible.
+
+**Plan & Read.** [Implementation plan](plans/10S.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.6.1.
 
 ---
 

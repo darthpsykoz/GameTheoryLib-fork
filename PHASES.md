@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BC | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BD | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BE | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4440,6 +4440,18 @@ The payoff of each player can be a product, such as hours times wage. The player
 **Example.** Two links bargain about [time and rate](GameTheoryLib/Examples/Coalitional/TimeAndRate.lean). With the Nash solution, the order does not matter. With the solution of Kalai and Smorodinsky, it can matter.
 
 **Plan & Read.** [Implementation plan](plans/8BD.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §4.4.
+
+### 8BE Bargaining, tossing a coin, and measuring utility
+
+Players who cannot agree can toss a coin: one of them is chosen and takes the best possible payoff. Bargaining should not be worse than this for anybody.
+
+- [x] **[The theorem of Moulin](GameTheoryLib/Coalitional/Bargaining/RandomDictator.lean).** The Nash solution is the only solution with this property that is independent of irrelevant alternatives (`beatsRandomDictator_iff_nashSolution`). Symmetry, efficiency and the choice of units do not have to be assumed.
+- [x] **[Unequal chances](GameTheoryLib/Coalitional/Bargaining/RandomDictator.lean).** If the lots have unequal probabilities, then the Nash solution with these weights is the only one (`beatsRandomDictator_iff`).
+- [x] **[The theorem of Shapley](GameTheoryLib/Coalitional/Bargaining/OrdinalInvariance.lean).** For two players, no solution gives both a gain and only depends on how each player orders the outcomes (`IsOrdinallyInvariant.exists_le_disagreement`). So the players must be able to measure utility.
+
+**Example.** [Two heirs](GameTheoryLib/Examples/Coalitional/TwoHeirs.lean) share a painting. If they want equal gains, then one of them would prefer to toss a coin. With the Nash solution, both get exactly what the coin gives them on average.
+
+**Plan & Read.** [Implementation plan](plans/8BE.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §§4.1 and 4.2.
 
 ---
 

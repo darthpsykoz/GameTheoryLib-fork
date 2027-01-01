@@ -2632,6 +2632,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TimeAndRate.nashSolution_dual
 #print axioms GameTheoryLib.Examples.TimeAndRate.not_isSeparable_kalaiSmorodinsky
 
+-- Bargaining, tossing a coin, and measuring utility (8BE)
+#print axioms GameTheoryLib.BargainingGame.beatsRandomDictator_iff
+#print axioms GameTheoryLib.BargainingGame.beatsRandomDictator_iff_nashSolution
+#print axioms GameTheoryLib.BargainingGame.IsOrdinallyInvariant.exists_le_disagreement
+#print axioms GameTheoryLib.Examples.TwoHeirs.nashSolution_painting
+#print axioms GameTheoryLib.Examples.TwoHeirs.not_beatsRandomDictator_proportional
+#print axioms GameTheoryLib.Examples.TwoHeirs.no_ordinal_solution
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

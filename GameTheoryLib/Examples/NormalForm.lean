@@ -18,6 +18,7 @@ public import GameTheoryLib.Examples.NormalForm.CorrelatedOpponents
 public import GameTheoryLib.Examples.NormalForm.CostlyMistake
 public import GameTheoryLib.Examples.NormalForm.CoupledQuadratic
 public import GameTheoryLib.Examples.NormalForm.Cournot
+public import GameTheoryLib.Examples.NormalForm.CubicVoters
 public import GameTheoryLib.Examples.NormalForm.CyclicCongestion
 public import GameTheoryLib.Examples.NormalForm.CyclicCrowding
 public import GameTheoryLib.Examples.NormalForm.CyclicSubmodular

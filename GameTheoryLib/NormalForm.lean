@@ -58,6 +58,7 @@ public import GameTheoryLib.NormalForm.PlacesOnLineCount
 public import GameTheoryLib.NormalForm.PlacesOnLineMarkets
 public import GameTheoryLib.NormalForm.PlacesOnLineMixed
 public import GameTheoryLib.NormalForm.Potential
+public import GameTheoryLib.NormalForm.ProbabilisticVoting
 public import GameTheoryLib.NormalForm.Proper
 public import GameTheoryLib.NormalForm.Rationalizable
 public import GameTheoryLib.NormalForm.RecursiveUpset
@@ -103,7 +104,8 @@ existence of equilibria, perfect and proper equilibria, rationalizable strategie
 its order, improvement dynamics, potential and congestion games, weakly acyclic games,
 supermodular games, smoothness, Stackelberg commitment, variational inequalities, Hodge
 decomposition, rules of a game that lead to a goal, votes over options on a line, parties with
-free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
+free entry, elections with uncertain votes,
+the veto power of groups, sellers who choose places and prices, many sellers on a line,
 preferences over lotteries, expected utility, and beliefs from choices,
 choice functions and preferences with a threshold, risk dominance,
 when a number can describe a preference, utility for two things at once,

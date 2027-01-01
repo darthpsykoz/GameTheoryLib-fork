@@ -124,6 +124,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.SavagePreference} and \leanmod{GameTheoryLib.NormalForm.SavageUtility}.
   \item \textbf{Savage's theorem for all acts:}
         \leanmod{GameTheoryLib.NormalForm.AdditiveIntegral}, \leanmod{GameTheoryLib.NormalForm.SavageIntegral} and \leanmod{GameTheoryLib.NormalForm.SavageCharacterization}.
+  \item \textbf{An election with uncertain votes:}
+        \leanmod{GameTheoryLib.NormalForm.ProbabilisticVoting}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -7243,4 +7245,59 @@ We use the notation of the last section. Now the acts can have infinitely many o
   \leanok
   \uses{thm:savage, lem:mean-value}
   Single numbers have the probability $0$, and so do finite sets. So for each $n$, the expected utility of the random wait is at most $1 / (n + 1)$.
+\end{proof}
+
+\section{An election with uncertain votes}
+
+\begin{definition}[Two candidates who do not know the votes]
+  \label{def:uncertain-election}
+  \lean{GameTheoryLib.election}
+  \leanok
+  \uses{def:saddle-point}
+  Two candidates choose positions $x$ and $y$ in a set $X$. Voter $i$ has the utility $u_i(x)$ for the position $x$, and votes for the first candidate with the probability $p_i(u_i(x), u_i(y))$. In this zero-sum game, the first candidate maximizes $\sum_i p_i(u_i(x), u_i(y))$, and the second candidate minimizes it~\cite[\S5]{Banks2002}.
+\end{definition}
+
+\begin{theorem}[An equilibrium exists]
+  \label{thm:uncertain-election-existence}
+  \lean{GameTheoryLib.exists_isSaddlePointOn_election}
+  \leanok
+  \uses{def:uncertain-election}
+  Let $X$ be nonempty, convex and compact, and let all $u_i$ be positive, continuous and concave on $X$. For all $s, t > 0$, let $p_i(\cdot, t)$ be increasing and concave on $(0, \infty)$, and let $p_i(s, \cdot)$ be decreasing and convex there. Then the election has an equilibrium~\cite[Proposition~11~(a)]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sion-saddle}
+  The expected number of votes is concave in $x$ and convex in $y$. It is continuous in each of them, because concave functions on open intervals are continuous. Use Theorem~\ref{thm:sion-saddle}.
+\end{proof}
+
+\begin{theorem}[Both candidates choose the same position]
+  \label{thm:uncertain-election-position}
+  \lean{GameTheoryLib.eq_and_isMaxOn_sum_of_isSaddlePointOn, GameTheoryLib.eq_and_isMaxOn_sum_log_of_isSaddlePointOn}
+  \leanok
+  \uses{def:uncertain-election}
+  Let there be at least one voter, and let all $u_i$ be strictly concave on $X$. Let $(x, y)$ be an equilibrium.
+  \begin{enumerate}
+    \item If $p_i(s, t) = q(s - t)$ for all voters, and $q$ has a positive derivative everywhere, then $x = y$, and this position maximizes $\sum_i u_i$ on $X$.
+    \item If all $u_i$ are positive, $p_i(s, t) = q(s / t)$ for all voters, and $q$ has a positive derivative on $(0, \infty)$, then $x = y$, and this position maximizes $\sum_i \ln u_i$ on $X$.
+  \end{enumerate}
+  In the source, $q$ is only increasing and differentiable~\cite[Proposition~11]{Banks2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For~(1), let $w_i = q'(u_i(x) - u_i(y)) > 0$. Let the first candidate move a little from $x$ in the direction of $z \in X$. Each $u_i$ is concave, so the number of votes grows at least at the rate $\sum_i w_i (u_i(z) - u_i(x))$. In an equilibrium, this is not positive. So $x$ maximizes $\sum_i w_i u_i$. In the same way, $y$ maximizes the same sum. This sum is strictly concave, so $x = y$. Then all weights are $q'(0)$, and $x$ maximizes $\sum_i u_i$. For~(2), use $\ln u_i$ and $q(e^t)$.
+\end{proof}
+
+\begin{proposition}[Voters who do not notice small differences]
+  \label{prop:cubic-voters}
+  \lean{GameTheoryLib.Examples.CubicVoters.slope, GameTheoryLib.Examples.CubicVoters.utility, GameTheoryLib.Examples.CubicVoters.chance, GameTheoryLib.Examples.CubicVoters.strictMono_chance, GameTheoryLib.Examples.CubicVoters.strictConcaveOn_utility, GameTheoryLib.Examples.CubicVoters.chance_mem_Icc, GameTheoryLib.Examples.CubicVoters.isSaddlePointOn_zero, GameTheoryLib.Examples.CubicVoters.sum_utility_lt}
+  \leanok
+  \uses{def:uncertain-election}
+  Let $X = [-1, 1]$ and $u_i(x) = 1 + (g_i x - x^2) / 20$ with $g = (3, 4, 5, -6, 0)$, and let $q(t) = (1 + t^3) / 2$. Then $q$ is strictly increasing and differentiable, all $u_i$ are positive and strictly concave, and all probabilities are between $0$ and $1$. Both candidates choose $0$ in an equilibrium. But $\sum_i u_i$ is larger at $\frac{3}{5}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Since $3^3 + 4^3 + 5^3 = 6^3$, we get $\sum_i (u_i(x) - u_i(0))^3 = -x^4 (258 - 18 x + 5 x^2) / 8000 \le 0$. So no candidate wins votes by leaving $0$.
 \end{proof}

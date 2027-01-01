@@ -35,6 +35,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
 | [The mean loss of a buyer](#the-mean-loss-of-a-buyer) | Ch. 50 `[ACD02]`, §2, p. 1906 | Wrong formula, conclusion stands |
 | [Players who can replace each other](#players-who-can-replace-each-other) | Ch. 55 `[McL02]`, §8.3, Theorem 8.3.3, p. 2112 | Theorem false as printed, corrected version proved |
+| [Voters who do not notice small differences](#voters-who-do-not-notice-small-differences) | Ch. 59 `[Ban02]`, Proposition 11 (b) and (c), p. 2221 | Assumption too weak, counterexample for (b) and repair proved |
 | [The answer to an interval](#the-answer-to-an-interval) | Ch. 59 `[Ban02]`, §5, p. 2226 | Misprint, corrected version proved |
 | [Damages for a lost investment](#damages-for-a-lost-investment) | Ch. 60 `[BeKo02]`, §2.3, p. 2239 | Conclusion has the wrong direction, corrected version proved |
 | [Objections that depend on the own type](#objections-that-depend-on-the-own-type) | Ch. 61 `[Palf02]`, proof of Theorem 21, p. 2308 | Step not clear, repaired version proved |
@@ -316,6 +317,16 @@ if player 2 uses another unit, then the sum of both payoffs is at most $2$, and 
 **Repair.** Also ask that coalitions with both players do not change if $i$ and $j$ exchange their payoffs (`AreSubstitutes`). With this definition, the theorem is true
 (`satisfiesAverageAxioms_iff` in [AverageConsistency.lean](../GameTheoryLib/Coalitional/AverageConsistency.lean)). Theorem 8.3.4 uses the same definition of symmetry, and there the consistent value is
 not symmetric in this sense either. We did not read the papers of Maschler and Owen, Orshan, and Hart, so the mistake may only be in the survey.
+
+## Voters who do not notice small differences
+
+Two candidates only know the probability of each vote. It is an increasing and differentiable function of the difference of the two utilities. By Proposition 11 (b), both candidates then choose
+the position with the largest sum of the utilities. This can be false if the derivative is zero for equal utilities. For the function $(1+t^3)/2$ and five voters with
+the utilities $1+(g x-x^2)/20$ for $g=3,4,5,-6,0$, both candidates choose $0$ in an equilibrium on $[-1,1]$, but the sum is larger at $\frac35$ (`isSaddlePointOn_zero` and `sum_utility_lt` in
+[CubicVoters.lean](../GameTheoryLib/Examples/NormalForm/CubicVoters.lean)). Part (c) has the same assumption.
+
+**Repair.** Assume that the derivative is positive (`eq_and_isMaxOn_sum_of_isSaddlePointOn` and `eq_and_isMaxOn_sum_log_of_isSaddlePointOn` in
+[ProbabilisticVoting.lean](../GameTheoryLib/NormalForm/ProbabilisticVoting.lean)). See [2BT](2BT.md).
 
 ## The answer to an interval
 

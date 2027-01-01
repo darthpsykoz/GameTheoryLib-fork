@@ -2223,6 +2223,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.RandomWait.isDominancePreference
 #print axioms GameTheoryLib.Examples.RandomWait.fixed_better_than_random
 
+-- Phase 2BT · An election with uncertain votes
+#print axioms GameTheoryLib.exists_isSaddlePointOn_election
+#print axioms GameTheoryLib.eq_and_isMaxOn_sum_of_isSaddlePointOn
+#print axioms GameTheoryLib.eq_and_isMaxOn_sum_log_of_isSaddlePointOn
+#print axioms GameTheoryLib.Examples.CubicVoters.isSaddlePointOn_zero
+#print axioms GameTheoryLib.Examples.CubicVoters.sum_utility_lt
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

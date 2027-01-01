@@ -1682,3 +1682,13 @@ example : RandomWait.Better (fun _ => 1000000) fun s => s :=
   RandomWait.fixed_better_than_random _
 
 end RandomWait
+
+section CubicVoters
+
+open GameTheoryLib.Examples
+
+-- The equilibrium position does not have the largest sum of the utilities.
+example : ¬ IsMaxOn (fun z => ∑ i, CubicVoters.utility i z) (Set.Icc (-1) 1) 0 := fun h =>
+  (h (show (3 / 5 : ℝ) ∈ Set.Icc (-1 : ℝ) 1 by norm_num)).not_gt CubicVoters.sum_utility_lt
+
+end CubicVoters

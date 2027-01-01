@@ -32,6 +32,7 @@ public import GameTheoryLib.Examples.NormalForm.HuntTogether
 public import GameTheoryLib.Examples.NormalForm.InfiniteLine
 public import GameTheoryLib.Examples.NormalForm.InterferingLinks
 public import GameTheoryLib.Examples.NormalForm.KeepTrying
+public import GameTheoryLib.Examples.NormalForm.LaptopChoice
 public import GameTheoryLib.Examples.NormalForm.LargeHunt
 public import GameTheoryLib.Examples.NormalForm.LargestNumber
 public import GameTheoryLib.Examples.NormalForm.LayeredVideo

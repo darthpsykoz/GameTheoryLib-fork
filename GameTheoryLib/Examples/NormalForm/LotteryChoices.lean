@@ -1,11 +1,13 @@
 module
 
+public import GameTheoryLib.NormalForm.ComparisonUtility
 public import GameTheoryLib.NormalForm.ExpectedUtility
 public import Mathlib.Data.Fin.VecNotation
 
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Two choices that expected utility cannot explain
@@ -14,7 +16,9 @@ import Mathlib.Tactic.NormNum
 probability `4/5`. But they like `4000` dollars with the probability `1/5` better than `3000`
 dollars with the probability `1/4`. No payoff function explains both choices
 (`not_isLotteryPreference_of_certainty`): the second choice is the first one, mixed with a chance of
-`3/4` to get nothing.
+`3/4` to get nothing. But the choices are possible if each outcome also has a weight. It is enough
+that the utility is the amount of money, and nothing has twice the weight of a prize
+(`certainty_of_weight`).
 
 **A fair coin.** One of two children gets a toy, and both outcomes are equally bad for the planner.
 It may look fair to throw a coin. But a planner who satisfies the conditions of von Neumann and
@@ -62,6 +66,34 @@ theorem not_isLotteryPreference_of_certainty {R : (Fin 3 → ℝ) → (Fin 3 →
   simp only [sure, risky, smallSure, smallRisky, Fin.sum_univ_three, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val] at h₁ h₂
   linarith
+
+/-- The mean amount of money, in thousands of dollars. -/
+@[expose] noncomputable def money (p : Fin 3 → ℝ) : ℝ := 3 * p 1 + 4 * p 2
+
+/-- The mean weight. The outcome `0` has the weight `1`, and a prize has the weight `1/2`. -/
+@[expose] noncomputable def weight (p : Fin 3 → ℝ) : ℝ := p 0 + p 1 / 2 + p 2 / 2
+
+/-- A player who compares the money per weight makes both choices: `sure` is better than `risky`,
+and `smallRisky` is better than `smallSure`. The comparison of two lotteries `p` and `q` by
+`money p * weight q - money q * weight p` is a comparison utility, and all weights are positive. -/
+theorem certainty_of_weight :
+    IsComparisonUtility (lotteries (Fin 3)) (fun p q => money p * weight q - money q * weight p) ∧
+      (∀ p ∈ lotteries (Fin 3), 0 < weight p) ∧
+      money risky / weight risky < money sure / weight sure ∧
+      money smallSure / weight smallSure < money smallRisky / weight smallRisky := by
+  refine ⟨isComparisonUtility_weighted (fun p _ q _ t _ _ => ?_) (fun p _ q _ t _ _ => ?_),
+    fun p hp => ?_, ?_, ?_⟩
+  · simp only [money, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  · simp only [weight, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  · have h := hp.2
+    rw [Fin.sum_univ_three] at h
+    have h₀ := hp.1 0
+    rw [weight]
+    linarith
+  · norm_num [money, weight, risky, sure]
+  · norm_num [money, weight, smallSure, smallRisky]
 
 /-- The first child gets the toy, or the second child gets it. -/
 @[expose] noncomputable def toy (i : Fin 2) : Fin 2 → ℝ := Pi.single i 1

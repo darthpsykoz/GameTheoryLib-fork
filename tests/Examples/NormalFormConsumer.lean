@@ -1614,3 +1614,15 @@ example : FiveTeams.MoreLikely {1} {2} := by
   decide +kernel
 
 end FiveTeams
+
+section LaptopChoice
+
+-- The buyer does not prefer a laptop to the fair lottery.
+example (x : Fin 3) : LaptopChoice.value (Pi.single x 1) (fun _ => 1 / 3) ≤ 0 := by
+  have hp : (fun _ => 1 / 3 : Fin 3 → ℝ) ∈ lotteries (Fin 3) :=
+    ⟨fun _ => by norm_num, by norm_num⟩
+  have h := (LaptopChoice.forall_nonneg_iff hp).2 rfl _ (single_mem_lotteries x)
+  rw [LaptopChoice.isComparisonUtility.skew _ hp _ (single_mem_lotteries x)]
+  exact neg_nonpos.2 h
+
+end LaptopChoice

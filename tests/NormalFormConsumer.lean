@@ -1342,3 +1342,23 @@ example {ι : Type*} [Finite ι] [Nonempty ι] (u : ι → (Fin 3 → ℝ) →�
   (isPartialLotteryPreference_of_forall u).exists_linearMap (convex_lotteries _)
 
 end PartialPreference
+
+section ComparisonUtility
+
+-- Expected utility is the special case in which all weights are one.
+example {O : Type*} [Fintype O] (U : O → ℝ) : IsComparisonUtility (lotteries O)
+    fun p q => (∑ o, p o * U o) - ∑ o, q o * U o := by
+  refine ⟨fun p _ q _ => by ring, fun q _ p _ r _ t _ _ => ?_⟩
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, add_mul, Finset.sum_add_distrib, mul_assoc,
+    ← Finset.mul_sum]
+  ring
+
+-- Two players with such preferences always have an equilibrium.
+example {φ : Bool → (Fin 3 → ℝ) → (Fin 3 → ℝ) → ℝ}
+    (h : ∀ i, IsComparisonUtility (lotteries (Fin 3)) (φ i)) (g : (Bool → Bool) → Fin 3) :
+    ∃ μ : Bool → MixedStrategy Bool, ∀ i (p : MixedStrategy Bool),
+      0 ≤ φ i (mixedOutcome (fun s => Pi.single (g s) 1) μ)
+        (mixedOutcome (fun s => Pi.single (g s) 1) (Function.update μ i p)) :=
+  IsComparisonUtility.exists_equilibrium (convex_lotteries _) h fun _ => single_mem_lotteries _
+
+end ComparisonUtility

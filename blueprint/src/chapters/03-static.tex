@@ -112,6 +112,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.OrdinalUtility} and \leanmod{GameTheoryLib.NormalForm.UtilityForms}.
   \item \textbf{From comparisons to numbers:}
         \leanmod{GameTheoryLib.NormalForm.PartialPreference} and \leanmod{GameTheoryLib.NormalForm.ComparativeProbability}.
+  \item \textbf{Preferences that can go in a circle:}
+        \leanmod{GameTheoryLib.NormalForm.ComparisonUtility}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6669,4 +6671,108 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{thm:comparative-probability}
   Part~(1) is a finite calculation for pairs of events, because only the teams in $A \setminus B$ and $B \setminus A$ matter. In part~(2), each team appears equally often on both sides. So the sum of the four inequalities for the probabilities is $0 > 0$.
+\end{proof}
+
+\section{Preferences that can go in a circle}
+
+\begin{definition}[Comparison utility]
+  \label{def:comparison-utility}
+  \lean{GameTheoryLib.IsComparisonUtility}
+  \leanok
+  \uses{def:lottery-preference}
+  Let $C$ be a set of lotteries in a real vector space. A \emph{comparison utility} is a function $\varphi$ of two lotteries such that the following holds on $C$~\cite[\S5]{Fishburn1994}.
+  \begin{itemize}
+    \item $\varphi(q, p) = -\varphi(p, q)$.
+    \item For each $q$, the function $p \mapsto \varphi(p, q)$ is linear in the probabilities.
+  \end{itemize}
+  The lottery $p$ is better than $q$ if $\varphi(p, q) > 0$. The source calls such a function skew-symmetric and bilinear.
+\end{definition}
+
+\begin{theorem}[Uniqueness]
+  \label{thm:comparison-utility-unique}
+  \lean{GameTheoryLib.IsComparisonUtility.pos_iff_pos_iff}
+  \leanok
+  \uses{def:comparison-utility}
+  Let $C$ be convex, and let $\varphi$ and $\psi$ be comparison utilities on $C$. They describe the same strict preference if and only if there is a $c > 0$ with $\psi = c \varphi$ on $C \times C$~\cite[\S5]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let both describe the same preference. Then they are zero for the same pairs. If $\varphi(z, x) > 0 > \varphi(z, y)$, then a mixture of $x$ and $y$ is as good as $z$. So $\psi / \varphi$ is the same for $(z, x)$ and $(z, y)$. Let $\varphi(a, b) > 0$ and $c = \psi(a, b) / \varphi(a, b)$. A mixture $m$ of $a$ and $b$ is better than $b$ and worse than $a$. So $\psi(m, q) = c \varphi(m, q)$ for all $q$. Two different mixtures give the same equation for $a$ and for $b$. Now let $p \in C$. If $\varphi(a, p) \ne 0$ or $\varphi(b, p) \ne 0$, then the same argument gives the equation for $p$. Otherwise, use the middle between $p$ and $a$ instead of $p$.
+\end{proof}
+
+\begin{theorem}[A best lottery]
+  \label{thm:comparison-utility-best}
+  \lean{GameTheoryLib.IsComparisonUtility.exists_forall_nonneg}
+  \leanok
+  \uses{def:comparison-utility}
+  Let $C$ be convex, $\varphi$ a comparison utility on $C$, and $Q$ the convex hull of finitely many lotteries in $C$, and at least one. Then there is a $p \in Q$ with $\varphi(p, q) \ge 0$ for all $q \in Q$~\cite[\S5]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:mutual-best-replies}
+  Let $x_1, \dots, x_n$ be the lotteries. By Theorem~\ref{thm:mutual-best-replies} for one simplex, there are weights $w$ that maximize the mean of the numbers $\varphi(x_k, p)$ for $p = \sum_k w_k x_k$. This mean is $\varphi(p, p) = 0$. So $\varphi(x_k, p) \le 0$ for all $k$, and then also for all mixtures.
+\end{proof}
+
+\begin{theorem}[Nash equilibrium without expected utility]
+  \label{thm:comparison-utility-nash}
+  \lean{GameTheoryLib.mixedOutcome, GameTheoryLib.IsComparisonUtility.exists_equilibrium}
+  \leanok
+  \uses{def:comparison-utility, def:mixed-strategy}
+  Let there be finitely many players $i$ with finite nonempty action sets $A_i$. The actions $s$ lead to a lottery $g(s)$ in a convex set $C$, and mixed strategies $\mu$ lead to $g(\mu) = \sum_s \bigl(\prod_i \mu_i(s_i)\bigr) g(s)$. Let each player $i$ have a comparison utility $\varphi_i$ on $C$. Then there is a $\mu$ with $\varphi_i(g(\mu), g(\nu_i, \mu_{-i})) \ge 0$ for all $i$ and all mixed strategies $\nu_i$~\cite[\S5]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:mutual-best-replies}
+  For a given $\mu$, let $F_i(a) = \varphi_i(g(a, \mu_{-i}), g(\mu))$ for each action $a$ of player $i$. This is continuous in $\mu$. By Theorem~\ref{thm:mutual-best-replies}, there is a $\mu$ such that each $\mu_i$ maximizes the mean of $F_i$. The mean for $\nu_i$ is $\varphi_i(g(\nu_i, \mu_{-i}), g(\mu))$, and the mean for $\mu_i$ is $\varphi_i(g(\mu), g(\mu)) = 0$.
+\end{proof}
+
+\begin{proposition}[Two forms of comparison utilities]
+  \label{prop:comparison-utility-forms}
+  \lean{GameTheoryLib.isComparisonUtility_weighted, GameTheoryLib.weighted_pos_iff, GameTheoryLib.isComparisonUtility_lotteries_iff}
+  \leanok
+  \uses{def:comparison-utility, def:lottery-preference}
+  \begin{enumerate}
+    \item Let $u$ and $w$ be linear utility functions on $C$. Then $\varphi(p, q) = u(p) w(q) - u(q) w(p)$ is a comparison utility. If $w(p) > 0$ and $w(q) > 0$, then $\varphi(p, q) > 0$ if and only if $u(p) / w(p) > u(q) / w(q)$.
+    \item Let $O$ be a finite set of outcomes. A function $\varphi$ is a comparison utility on the probability vectors on $O$ if and only if there are numbers $f(x, y) = -f(y, x)$ with $\varphi(p, q) = \sum_{x, y} p_x q_y f(x, y)$ for all $p$ and $q$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For part~(2), take $f(x, y) = \varphi(\delta_x, \delta_y)$, and use that $\varphi$ is linear in both lotteries. The rest is a direct calculation.
+\end{proof}
+
+\begin{proposition}[The certain prize with weights]
+  \label{prop:certainty-of-weight}
+  \lean{GameTheoryLib.Examples.LotteryChoices.certainty_of_weight}
+  \leanok
+  \uses{def:comparison-utility, def:lottery-preference}
+  Let $u(p)$ be the mean amount of money, and let the outcome zero have the weight $1$, and the prizes $3000$ and $4000$ have the weight $\frac12$. Let $w(p)$ be the mean weight. Then $w > 0$, the function $u(p) w(q) - u(q) w(p)$ is a comparison utility, and the player makes both choices from part~(1) of Proposition~\ref{prop:lottery-choices}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:comparison-utility-forms}
+  Compare $u / w$. In thousands, the values are $6$ for $3000$ for sure and $\frac{16}{3}$ for the risky choice. In the second pair, they are $\frac89$ for $4000$ with the probability $\frac15$ and $\frac67$ for $3000$ with the probability $\frac14$.
+\end{proof}
+
+\begin{proposition}[Three laptops]
+  \label{prop:laptop-choice}
+  \lean{GameTheoryLib.Examples.LaptopChoice.place, GameTheoryLib.Examples.LaptopChoice.wins, GameTheoryLib.Examples.LaptopChoice.value, GameTheoryLib.Examples.LaptopChoice.isComparisonUtility, GameTheoryLib.Examples.LaptopChoice.circle, GameTheoryLib.Examples.LaptopChoice.not_isLotteryPreference, GameTheoryLib.Examples.LaptopChoice.value_eq, GameTheoryLib.Examples.LaptopChoice.forall_nonneg_iff}
+  \leanok
+  \uses{def:comparison-utility, def:lottery-preference}
+  A test ranks the laptops $0, 1, 2$ by speed, by weight and by price. The orders are $0, 1, 2$ and $1, 2, 0$ and $2, 0, 1$. A buyer compares two lotteries by the mean number of features for which the first laptop wins, minus the mean number for which it loses.
+  \begin{enumerate}
+    \item This is a comparison utility. Laptop $0$ is better than $1$, which is better than $2$, which is better than $0$. So this is not a lottery preference.
+    \item A lottery is at least as good as all others if and only if each laptop has the probability $\frac13$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:comparison-utility-forms, thm:expected-utility-finite}
+  For part~(2), the value of $p$ against laptop $0$ is $p_2 - p_1$, and it is $p_0 - p_2$ and $p_1 - p_0$ against the others. If none of them is negative, then all three are zero, because their sum is zero.
 \end{proof}

@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BM | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BN | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1573,6 +1573,18 @@ Players make comparisons, but games use numbers: payoffs and probabilities. When
 **Example.** A fan compares the chances of [five teams](GameTheoryLib/Examples/NormalForm/FiveTeams.lean). The comparisons satisfy the conditions of de Finetti, but they do not come from probabilities.
 
 **Plan & Read.** [Implementation plan](plans/2BM.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §§4 and 6.
+
+### 2BN Preferences that can go in a circle
+
+A player can like A better than B, B better than C, and C better than A. No payoffs describe this. Here a number says how much better one lottery is than another one.
+
+- [x] **[Comparison utilities](GameTheoryLib/NormalForm/ComparisonUtility.lean).** The number is linear in the probabilities of both lotteries. The preference determines it up to a positive factor (`IsComparisonUtility.pos_iff_pos_iff`).
+- [x] **Best lotteries.** Among the mixtures of finitely many lotteries, one is at least as good as all others (`IsComparisonUtility.exists_forall_nonneg`).
+- [x] **Games.** Each finite game with such players has a Nash equilibrium in mixed strategies (`IsComparisonUtility.exists_equilibrium`).
+
+**Examples.** [Three laptops](GameTheoryLib/Examples/NormalForm/LaptopChoice.lean) go in a circle, and the only best lottery gives each of them the same probability. The choices of Allais from phase 2BG [are possible](GameTheoryLib/Examples/NormalForm/LotteryChoices.lean) if each outcome also has a weight.
+
+**Plan & Read.** [Implementation plan](plans/2BN.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §5.
 
 ---
 

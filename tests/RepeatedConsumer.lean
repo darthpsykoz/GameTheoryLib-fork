@@ -1583,3 +1583,16 @@ example {N : Type*} [DecidableEq N] [Finite N] {S : StrategicGame N ℝ}
   exact ⟨T, σ, hσ, fun i => by linarith [(abs_lt.1 (h i)).2]⟩
 
 end MinmaxFolk
+
+section AlmostPerfect
+
+open Filter Topology in
+-- The constant sequence: a profile that is almost perfect for all long games is subgame perfect.
+example {N : Type*} [DecidableEq N] [Finite N] {G : RepeatedGame N} {M : ℝ}
+    (hM : ∀ i a, |G.stage.payoff a i| ≤ M) (hδ : 0 < G.discount) {σ : G.Profile} {ε : ℕ → ℝ}
+    (hε : Tendsto ε atTop (𝓝 0)) (hσ : ∀ T, G.IsExAntePerfect G.discount T (ε T) σ) :
+    G.IsSubgamePerfect σ :=
+  (RepeatedGame.isSubgamePerfect_iff_exists_tendsto hM hδ).2
+    ⟨ε, id, fun _ => σ, hσ, hε, tendsto_id, fun _ _ _ => .of_forall fun _ => rfl⟩
+
+end AlmostPerfect

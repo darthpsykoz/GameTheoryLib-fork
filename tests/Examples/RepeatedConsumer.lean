@@ -1087,3 +1087,15 @@ example : ∃ T σ, SevereThreats.game.IsSubgamePerfectFor T σ ∧
   exact ⟨T, σ, hσ, fun i => by linarith [(abs_lt.1 (h i)).2]⟩
 
 end SevereThreats
+
+section LastRoundTemptation
+
+open GameTheoryLib.Examples
+
+-- If one percent does not matter, then both players can work in all of 100 rounds.
+example : ∃ σ, (LastRoundTemptation.dilemma (δ := 0) le_rfl one_pos).IsExAntePerfect 1 100
+    (1 / 100) σ ∧ ∀ t < 100, (LastRoundTemptation.dilemma le_rfl one_pos).outcome σ t =
+      fun _ => false :=
+  LastRoundTemptation.work_in_all_rounds le_rfl one_pos (by norm_num)
+
+end LastRoundTemptation

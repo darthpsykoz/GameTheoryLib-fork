@@ -94,6 +94,10 @@ learning in the \texttt{Repeated/} pillar.
         \leanmod{GameTheoryLib.Repeated.Finite.PenalCodes} and
         \leanmod{GameTheoryLib.Repeated.Finite.MinmaxFolk} prove a folk theorem for a fixed number of
         rounds with credible threats and the minmax values.
+  \item \textbf{Small gains do not matter (Phase~10Q).}
+        \leanmod{GameTheoryLib.Repeated.Finite.AlmostPerfect} has two kinds of almost perfect profiles
+        for a fixed number of rounds. In \leanmod{GameTheoryLib.Repeated.Finite.LongHorizon}, the
+        infinite game is a limit of long games.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4507,4 +4511,117 @@ The stage game $S$ is played $T$ times. Let $u_i$ be the payoffs of $S$, and let
   \leanok
   \uses{thm:benoit-krishna}
   Check all pairs of actions. The last action of the other player holds a player down to $1$. The vector $(2, 2)$ is the average of $(4, 4)$ and $(0, 0)$. Now use Theorem~\ref{thm:benoit-krishna}.
+\end{proof}
+
+\section{Small gains do not matter}
+
+The stage game is played $T$ times. Round $t$ has the weight $\delta^t$, for $0 \le \delta \le 1$. Write $w_n = \sum_{t < n} \delta^t$. For a profile $\sigma$, let $U_i^n(\sigma)$ be the weighted sum of the payoffs of player $i$ in the first $n$ rounds. So $U_i^n(\sigma) / w_n$ is the weighted average. After a history $h$ of $t$ rounds, the profile $\sigma$ continues as $\sigma|_h$.
+
+\begin{definition}[Almost perfect profiles]
+  \label{def:almost-perfect}
+  \lean{GameTheoryLib.RepeatedGame.horizonSum, GameTheoryLib.RepeatedGame.IsExAntePerfect, GameTheoryLib.RepeatedGame.IsContemporaneousPerfect}
+  \leanok
+  \uses{def:repeated-game}
+  A profile $\sigma$ is \emph{almost perfect from the start}, with error $\varepsilon$, if for each history $h$ of $t < T$ rounds, each player $i$ and each strategy $\tau_i$,
+  \[
+    \delta^t\, U_i^{T - t}(\tau_i, \sigma_{-i}|_h) \le \delta^t\, U_i^{T - t}(\sigma|_h) + \varepsilon\, w_T.
+  \]
+  It is \emph{almost perfect from now on}, with error $\varepsilon$, if for all these $h$, $i$, $\tau_i$,
+  \[
+    U_i^{T - t}(\tau_i, \sigma_{-i}|_h) \le U_i^{T - t}(\sigma|_h) + \varepsilon\, w_{T - t}.
+  \]
+  In~\cite[Definition~4.5.1 and Remark~4.5.1]{MailathSamuelson2006}, these are the ex ante perfect and the contemporaneous perfect $\varepsilon$-equilibria.
+\end{definition}
+
+\begin{proposition}[Two conditions]
+  \label{prop:almost-perfect-basic}
+  \lean{GameTheoryLib.RepeatedGame.IsContemporaneousPerfect.isExAntePerfect, GameTheoryLib.RepeatedGame.IsExAntePerfect.horizonSum_update_le, GameTheoryLib.RepeatedGame.isExAntePerfect_zero_iff}
+  \leanok
+  \uses{def:almost-perfect, def:finite-subgame-perfect}
+  Let $\delta \ge 0$ and $\varepsilon \ge 0$. A profile that is almost perfect from now on is almost perfect from the start, with the same error. If $T > 0$ and a profile is almost perfect from the start, then nobody can gain more than $\varepsilon$ in the whole game. For $\delta = 1$ and $\varepsilon = 0$, almost perfect from the start means subgame perfect.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{def:almost-perfect}
+  The weights satisfy $\delta^t w_{T - t} \le w_T$. For the second claim, take the empty history.
+\end{proof}
+
+\begin{theorem}[Radner's cooperation]
+  \label{thm:radner-cooperation}
+  \lean{GameTheoryLib.RepeatedGame.exists_isExAntePerfect, GameTheoryLib.RepeatedGame.exists_isContemporaneousPerfect}
+  \leanok
+  \uses{def:almost-perfect, def:nash-eq}
+  Let $\delta = 1$. Let $e$ be a Nash equilibrium of the stage game and let $a$ be actions with $u_i(a) \ge u_i(e)$ for all $i$. Let $g \ge 0$ be such that no player gains more than $g$ by leaving $a$ once.
+  \begin{enumerate}
+    \item If $g \le \varepsilon T$, then some profile plays $a$ in all $T$ rounds and is almost perfect from the start with error $\varepsilon$.
+    \item If $g \le \varepsilon (K + 1)$, then for each $T$ some profile plays $a$ in all rounds except the last $K$ and is almost perfect from now on with error $\varepsilon$.
+  \end{enumerate}
+  See~\cite[Example~4.5.1 and Remark~4.5.1]{MailathSamuelson2006} for the prisoners' dilemma.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{def:almost-perfect}
+  Play $a$ as long as more than $K$ rounds are left and everybody has always played $a$. Otherwise play $e$. For~(1), take $K = 0$. By backward induction, a player can gain at most $g$ after a history in which $a$ is still played, and nothing after all other histories. In the first case, at least $K + 1$ rounds are left.
+\end{proof}
+
+\begin{theorem}[No cooperation for a small error]
+  \label{thm:almost-perfect-dominant}
+  \lean{GameTheoryLib.RepeatedGame.IsContemporaneousPerfect.action_eq, GameTheoryLib.RepeatedGame.IsExAntePerfect.action_eq}
+  \leanok
+  \uses{def:almost-perfect}
+  Let $d_i$ be better for each player $i$ than each other action by at least $g$, whatever the others do.
+  \begin{enumerate}
+    \item Let $0 \le \delta \le 1$ and $0 \le \varepsilon < (1 - \delta) g$. If a profile is almost perfect from now on with error $\varepsilon$, then it plays $d$ after each history of less than $T$ rounds, for each $T$.
+    \item Let $\delta = 1$ and $\varepsilon T < g$. If a profile is almost perfect from the start with error $\varepsilon$, then it plays $d$ after each history of less than $T$ rounds.
+  \end{enumerate}
+  See~\cite[Remark~4.5.1 and p.~119]{MailathSamuelson2006} for the prisoners' dilemma.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{def:almost-perfect}
+  Use induction on the number of rounds that are left. In all later rounds, $d$ is played in any case. So a player who does not play $d_i$ now can gain $g$. In~(1), the gain is at most $\varepsilon w_{T - t} \le \varepsilon / (1 - \delta) < g$. In~(2), it is at most $\varepsilon T < g$.
+\end{proof}
+
+\begin{theorem}[Fudenberg and Levine, for repeated games]
+  \label{thm:long-horizon-limit}
+  \lean{GameTheoryLib.RepeatedGame.abs_horizonSum_sub_payoffAt_le, GameTheoryLib.RepeatedGame.tendsto_payoffAt, GameTheoryLib.RepeatedGame.IsSubgamePerfect.isExAntePerfect, GameTheoryLib.RepeatedGame.isSubgamePerfect_iff_exists_tendsto}
+  \leanok
+  \uses{def:almost-perfect, def:repeated-game}
+  Let $0 \le \delta < 1$ be the discount factor, and let $|u_i| \le M$ for all players $i$.
+  \begin{enumerate}
+    \item Each subgame-perfect equilibrium of the infinite game is almost perfect from the start for $T$ rounds, with the error $2 M \delta^T / (1 - \delta)$.
+    \item Let $\delta > 0$ and let there be finitely many players. A profile $\sigma$ is a subgame-perfect equilibrium of the infinite game if and only if there are errors $\varepsilon_n \to 0$, numbers of rounds $T_n \to \infty$ and profiles $\sigma^n$ with these properties: $\sigma^n$ is almost perfect from the start for $T_n$ rounds with the error $\varepsilon_n$, and for each history, each player has the same action in $\sigma^n$ as in $\sigma$ for all large $n$.
+  \end{enumerate}
+  This is~\cite[Proposition~4.5.1]{MailathSamuelson2006}, and it is due to~\cite{FudenbergLevine1983}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:one-shot-deviation}
+  If the game stops after $n$ rounds, then the normalized payoff changes by at most $\delta^n M$. This gives~(1), because $w_T \ge 1$. It also gives one direction of~(2), with $\sigma^n = \sigma$ and $T_n = n$.
+
+  For the other direction, fix a history $h$ of $t$ rounds and a strategy $\tau_i$. In the infinite game, the gain from $\tau_i$ against $\sigma^n|_h$ is at most $|\varepsilon_n| / \delta^t + 2 M \delta^{T_n - t}$, which tends to zero. The outcome of the first rounds depends on finitely many actions. So it is the same for $\sigma^n$ and $\sigma$ if $n$ is large, and by Theorem~\ref{thm:one-shot-deviation}, the payoffs converge. So $\tau_i$ gives no gain against $\sigma|_h$.
+\end{proof}
+
+\begin{proposition}[The temptation of the last round]
+  \label{prop:last-round-temptation}
+  \lean{GameTheoryLib.Examples.LastRoundTemptation.dilemma, GameTheoryLib.Examples.LastRoundTemptation.work_in_all_rounds, GameTheoryLib.Examples.LastRoundTemptation.work_until_last_rounds, GameTheoryLib.Examples.LastRoundTemptation.shirk_of_small_error, GameTheoryLib.Examples.LastRoundTemptation.shirk_with_discounting, GameTheoryLib.Examples.LastRoundTemptation.work_with_discounting}
+  \leanok
+  \uses{def:almost-perfect, def:repeated-game}
+  In the prisoners' dilemma, both players get $2$ if they work and $0$ if they shirk. Who shirks alone gets $3$, and the other one gets $-1$.
+  \begin{enumerate}
+    \item Let all rounds have the same weight. If $\varepsilon T \ge 1$, then both players work in all $T$ rounds of some profile that is almost perfect from the start. If $\varepsilon T < 1$, then each such profile shirks after each history.
+    \item Let all rounds have the same weight. If $\varepsilon (K + 1) \ge 1$, then both players work in all but the last $K$ rounds of some profile that is almost perfect from now on.
+    \item Let $0 \le \varepsilon < 1 - \delta$. With the discount factor $\delta$, each profile that is almost perfect from now on shirks after each history.
+    \item Let $1/3 \le \delta < 1$. To work until somebody shirks is a subgame-perfect equilibrium of the infinite game. It is also almost perfect from the start for $T$ rounds, with the error $6 \delta^T / (1 - \delta)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:radner-cooperation, thm:almost-perfect-dominant, thm:long-horizon-limit, prop:nash-reversion-examples}
+  A player gains exactly $1$ by shirking, whatever the other player does. Use the theorems above with $g = 1$ and $M = 3$.
 \end{proof}

@@ -16,6 +16,7 @@ public import GameTheoryLib.Examples.Repeated.FixedHorizon
 public import GameTheoryLib.Examples.Repeated.ForwardOrJam
 public import GameTheoryLib.Examples.Repeated.HiddenState
 public import GameTheoryLib.Examples.Repeated.HonestShop
+public import GameTheoryLib.Examples.Repeated.LastRoundTemptation
 public import GameTheoryLib.Examples.Repeated.LatePunishment
 public import GameTheoryLib.Examples.Repeated.LogisticHedge
 public import GameTheoryLib.Examples.Repeated.MinimaxVsNashReversion

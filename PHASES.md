@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10P | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10Q | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -5449,6 +5449,17 @@ In 10K, a player who deviates gets a bad equilibrium of the stage game. So nobod
 **Example.** In a [game with two equilibria](GameTheoryLib/Examples/Repeated/SevereThreats.lean), each equilibrium gives both players at least $4$, but the minmax value is $1$. If there are enough rounds, then both players can get almost $2$, or almost $13$.
 
 **Plan & Read.** [Implementation plan](plans/10P.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.4.
+
+### 10Q Small gains do not matter
+
+In a prisoners' dilemma with a fixed number of rounds, nobody cooperates in an equilibrium. But in a long game, the gain from the last round is small. Now a player only deviates for a gain of more than $\varepsilon$.
+
+- [x] **[Two conditions](GameTheoryLib/Repeated/Finite/AlmostPerfect.lean).** The gain is measured in the payoff of the whole game, or in the payoff of the remaining rounds. The second condition is stronger. Without discounting, both allow cooperation (`RepeatedGame.exists_isExAntePerfect`, `RepeatedGame.exists_isContemporaneousPerfect`). With discounting and a small $\varepsilon$, the second condition excludes it for each number of rounds (`RepeatedGame.IsContemporaneousPerfect.action_eq`).
+- [x] **[Long games and the infinite game](GameTheoryLib/Repeated/Finite/LongHorizon.lean).** With discounting, a profile is a subgame-perfect equilibrium of the infinite game if and only if it is a limit of almost perfect profiles for longer and longer games (`RepeatedGame.isSubgamePerfect_iff_exists_tendsto`). This is a theorem of Fudenberg and Levine.
+
+**Example.** In the [prisoners' dilemma](GameTheoryLib/Examples/Repeated/LastRoundTemptation.lean), both players work in all $T$ rounds if a gain of $1/T$ does not matter.
+
+**Plan & Read.** [Implementation plan](plans/10Q.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.5.
 
 ---
 

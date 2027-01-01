@@ -3140,6 +3140,20 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SevereThreats.low_payoffs
 #print axioms GameTheoryLib.Examples.SevereThreats.high_payoffs
 
+-- Phase 10Q · Almost equilibria for a fixed number of rounds
+#print axioms GameTheoryLib.RepeatedGame.IsContemporaneousPerfect.isExAntePerfect
+#print axioms GameTheoryLib.RepeatedGame.isExAntePerfect_zero_iff
+#print axioms GameTheoryLib.RepeatedGame.exists_isExAntePerfect
+#print axioms GameTheoryLib.RepeatedGame.exists_isContemporaneousPerfect
+#print axioms GameTheoryLib.RepeatedGame.IsContemporaneousPerfect.action_eq
+#print axioms GameTheoryLib.RepeatedGame.IsExAntePerfect.action_eq
+#print axioms GameTheoryLib.RepeatedGame.IsSubgamePerfect.isExAntePerfect
+#print axioms GameTheoryLib.RepeatedGame.isSubgamePerfect_iff_exists_tendsto
+#print axioms GameTheoryLib.Examples.LastRoundTemptation.work_in_all_rounds
+#print axioms GameTheoryLib.Examples.LastRoundTemptation.work_until_last_rounds
+#print axioms GameTheoryLib.Examples.LastRoundTemptation.shirk_with_discounting
+#print axioms GameTheoryLib.Examples.LastRoundTemptation.work_with_discounting
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

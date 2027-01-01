@@ -1,5 +1,6 @@
 module
 
+public import GameTheoryLib.Examples.Coalitional.CautiousPartner
 public import GameTheoryLib.Examples.Coalitional.CoreAxioms
 public import GameTheoryLib.Examples.Coalitional.EdgeworthBox
 public import GameTheoryLib.Examples.Coalitional.ExpensivePair

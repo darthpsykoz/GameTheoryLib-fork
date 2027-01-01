@@ -17,6 +17,7 @@ balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}, with their cover
 weights in \leanmod{GameTheoryLib.Coalitional.WeightedMajority}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
+\leanmod{GameTheoryLib.Coalitional.Bargaining.RiskAversion} studies what happens if one of them becomes more cautious.
 \leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy,
 \leanmod{GameTheoryLib.Coalitional.FixedPayoffs} studies partners who share equally, and
 \leanmod{GameTheoryLib.Coalitional.SingleMoves} moves of single players.
@@ -4435,4 +4436,62 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
   \leanok
   \uses{thm:lindahl-stable, thm:lindahl-exists}
   The maximum of $2 \sqrt{y} - y / a$ is $a$, at $y = a^2$. Use this for $a = n$ and $a = 1$.
+\end{proof}
+
+\section{Bargaining with a cautious player}
+
+\begin{definition}[A more cautious player]
+  \label{def:more-cautious}
+  \lean{GameTheoryLib.BargainingGame.IsBasic, GameTheoryLib.BargainingGame.changeUtility, GameTheoryLib.BargainingGame.IsMoreCautious}
+  \leanok
+  \uses{def:bargaining-game}
+  Let $G$ be a bargaining game, and let $K$ be a set of agreements, the payoffs from sure outcomes. The game is \emph{basic} if for each agreement $x$ there is $y \in K$ with $x \le y$. Let $k$ be a strictly increasing and concave function on the possible payoffs of the player $i$, and let $\phi(x)$ be $x$ with $k(x_i)$ in place of $x_i$. In the game $H$, the player $i$ is \emph{more cautious} if the disagreement point is $\phi(d)$, all points $\phi(y)$ with $y \in K$ are agreements, and each agreement is at most a mixture of these points~\cite[\S5.3]{Thomson1994}.
+\end{definition}
+
+\begin{lemma}[Basic games]
+  \label{lem:basic-bargaining}
+  \lean{GameTheoryLib.BargainingGame.isBasic_iff, GameTheoryLib.BargainingGame.IsMoreCautious.isBasic}
+  \leanok
+  \uses{def:more-cautious}
+  A game is basic if and only if all efficient agreements are in $K$. If $G$ is basic, then $H$ is basic for $\phi(K)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  By compactness, each agreement is at most an efficient one. For the second part, a mixture of $\phi(y)$ and $\phi(y')$ is at most $\phi$ of the mixture, since $k$ is concave. The mixture of $y$ and $y'$ is at most some $z \in K$, and $k$ is increasing.
+\end{proof}
+
+\begin{theorem}[Kihlstrom, Roth and Schmeidler]
+  \label{thm:cautious-bargainer}
+  \lean{GameTheoryLib.BargainingGame.IsMoreCautious.exists_nashSolution_le, GameTheoryLib.BargainingGame.IsMoreCautious.nashSolution_le_of_two, GameTheoryLib.BargainingGame.IsMoreCautious.kalaiSmorodinsky_le}
+  \leanok
+  \uses{def:more-cautious, def:nash-solution}
+  Let $G$ be basic~\cite[Theorem~15]{Thomson1994}.
+  \begin{enumerate}
+    \item The Nash solution of $H$ is $\phi(y)$ for some $y \in K$, and $y_i$ is not larger than the payoff of $i$ at the Nash solution of $G$.
+    \item With two players, the opponent of $i$ gets at least as much as before at the Nash solution.
+    \item If $H$ also contains all payoffs between the disagreement point and an agreement, then each player $j \ne i$ gets at least as much as before at the Kalai--Smorodinsky solution.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:basic-bargaining}
+  Let $x$ and $\phi(y)$ be the two Nash solutions. Both are efficient, so $x, y \in K$. Assume $y_i > x_i$. Since $k$ is concave, the quotient $(k(t) - k(d_i)) / (t - d_i)$ is not larger for $t = y_i$ than for $t = x_i$. The product of the gains in $H$ is at least as large for $\phi(y)$ as for $\phi(x)$. So the product in $G$ is at least as large for $y$ as for $x$. The maximum is unique, so $x = y$, which is a contradiction. The second part follows because $\phi(y)$ is efficient.
+
+  For the third part, let each player get the share $t$ of the largest possible gain in $G$. Some $z \in K$ is at least as good. Since $k$ is concave, each player gets at least the share $t$ of the new largest gain at $\phi(z)$.
+\end{proof}
+
+\begin{proposition}[A cautious partner]
+  \label{prop:cautious-partner}
+  \lean{GameTheoryLib.Examples.CautiousPartner.isBasic_before, GameTheoryLib.Examples.CautiousPartner.isMoreCautious, GameTheoryLib.Examples.CautiousPartner.nashSolution_before, GameTheoryLib.Examples.CautiousPartner.nashSolution_after, GameTheoryLib.Examples.CautiousPartner.nashSolution_after_lt, GameTheoryLib.Examples.CautiousPartner.kalaiSmorodinsky_before_le}
+  \leanok
+  \uses{def:more-cautious, def:nash-solution}
+  Two partners both get $a$, and a seller gets $1 - a$, for some $a \in [0, 1]$. Without an agreement, all get zero. At the Nash solution, $a = \frac23$. If the utility of the first partner changes to $\sqrt{a}$, then $a = \frac35$. So the second partner loses.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:cautious-bargainer}
+  The products of the gains are $a^2 (1 - a)$ and $a^{3/2} (1 - a)$.
 \end{proof}

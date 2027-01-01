@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AV | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AW | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4246,6 +4246,17 @@ All players use the same amount of a public good. Who should pay for it?
 **Example.** The `n` houses in a [dark street](GameTheoryLib/Examples/Coalitional/StreetLamps.lean) should spend `n ^ 2` on lamps. Personal prices reach this amount. With gifts, the total is always `1`.
 
 **Plan & Read.** [Implementation plan](plans/8AV.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Kur94]` §2.
+
+### 8AW Bargaining with a cautious player
+
+Is it good to bargain with somebody who avoids risk? One player becomes more cautious, and nothing else changes.
+
+- [x] **[The Nash solution](GameTheoryLib/Coalitional/Bargaining/RiskAversion.lean).** The cautious player gets an outcome that is not better for the old utility (`IsMoreCautious.exists_nashSolution_le`). So a single opponent does not lose (`IsMoreCautious.nashSolution_le_of_two`).
+- [x] **[The Kalai–Smorodinsky solution](GameTheoryLib/Coalitional/Bargaining/RiskAversion.lean).** Here no other player loses, also with more than two players (`IsMoreCautious.kalaiSmorodinsky_le`).
+
+**Example.** Two [partners](GameTheoryLib/Examples/Coalitional/CautiousPartner.lean) bargain with a seller. If the first partner becomes cautious, then the second partner also loses at the Nash solution.
+
+**Plan & Read.** [Implementation plan](plans/8AW.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §5.3.
 
 ---
 

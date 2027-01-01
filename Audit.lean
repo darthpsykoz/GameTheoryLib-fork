@@ -2449,6 +2449,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.StreetLamps.isStable_lamps
 #print axioms GameTheoryLib.Examples.StreetLamps.isNashEquilibrium_gifts_iff
 
+-- Bargaining with a cautious player (8AW)
+#print axioms GameTheoryLib.BargainingGame.isBasic_iff
+#print axioms GameTheoryLib.BargainingGame.IsMoreCautious.isBasic
+#print axioms GameTheoryLib.BargainingGame.IsMoreCautious.exists_nashSolution_le
+#print axioms GameTheoryLib.BargainingGame.IsMoreCautious.nashSolution_le_of_two
+#print axioms GameTheoryLib.BargainingGame.IsMoreCautious.kalaiSmorodinsky_le
+#print axioms GameTheoryLib.Examples.CautiousPartner.nashSolution_before
+#print axioms GameTheoryLib.Examples.CautiousPartner.nashSolution_after
+#print axioms GameTheoryLib.Examples.CautiousPartner.kalaiSmorodinsky_before_le
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

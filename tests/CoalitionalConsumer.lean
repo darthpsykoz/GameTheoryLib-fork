@@ -1099,3 +1099,21 @@ example {b : ℝ → ℝ} {c : ℝ →L[ℝ] ℝ} {y : ℝ} (hb : ConcaveOn ℝ 
   exact ⟨q, by simpa using hq⟩
 
 end PublicGoods
+
+section RiskAversion
+
+open BargainingGame in
+-- A basic game stays basic if two players become more cautious, one after the other.
+example {G H I : BargainingGame (Fin 2)} {K : Set (Fin 2 → ℝ)} {k l : ℝ → ℝ} (hG : G.IsBasic K)
+    (h : IsMoreCautious G H K 0 k)
+    (h' : IsMoreCautious H I (changeUtility 0 k '' K) 1 l) :
+    I.IsBasic (changeUtility 1 l '' (changeUtility 0 k '' K)) :=
+  h'.isBasic (h.isBasic hG)
+
+open BargainingGame in
+-- With two players, the opponent does not lose.
+example {G H : BargainingGame (Fin 2)} {K : Set (Fin 2 → ℝ)} {k : ℝ → ℝ} (hG : G.IsBasic K)
+    (h : IsMoreCautious G H K 0 k) : G.nashSolution 1 ≤ H.nashSolution 1 :=
+  h.nashSolution_le_of_two hG (by decide) (by decide)
+
+end RiskAversion

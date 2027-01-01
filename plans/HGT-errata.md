@@ -25,6 +25,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Players who agree about coalitions](#players-who-agree-about-coalitions) | Ch. 37 `[Gre94]`, §6, p. 1319 | Condition too weak, counterexample and repair proved |
 | [Points for a shared secret](#points-for-a-shared-secret) | Ch. 38 `[Lin94]`, §3, p. 1367 | Condition missing, counterexample and repair proved |
 | [The start of the baton game](#the-start-of-the-baton-game) | Ch. 38 `[Lin94]`, Example 4.6, p. 1383 | Misprint, corrected version proved |
+| [A game that is almost common knowledge](#a-game-that-is-almost-common-knowledge) | Ch. 40 `[Gea94]`, §14, last theorem, p. 1483 | Assumption too weak, counterexample and two repairs proved |
 | [Axioms for risk dominance](#axioms-for-risk-dominance) | Ch. 41 `[vDa02]`, §5.2, p. 1578 | One axiom too weak, counterexample and repair proved |
 | [A few sensitive players](#a-few-sensitive-players) | Ch. 46 `[KhS02]`, Corollary 10, p. 1789 | False for all players, counterexample and repair for finitely many actions proved |
 | [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
@@ -216,6 +217,21 @@ For the probability $f(s,t)$ that the baton ends at one of the $t$ members of th
 $f(s,s+1)=0$. This cannot be right: for $s=0$ it gives $f(0,1)=0$, but the other condition $f(s,1)=1/(s+1)$ gives $f(0,1)=1$. Probably
 $f(s,0)=0$ is meant. The library uses $f(s,0)=0$ and $f(0,t)=1$ for $t\ge1$, and proves that the result is the probability in the game
 (`chance_one` and `isGreatest_chance` in [BatonGame.lean](../GameTheoryLib/Coalitional/BatonGame.lean)).
+
+## A game that is almost common knowledge
+
+The theorem takes a game $`G`$ that is played in all states of an event $`E`$. It assumes that $`E`$ is $`p`$-common knowledge in one state $`\omega`$. Then there are
+strategies that give the equilibrium actions of $`G`$ in all states of $`E`$, and nobody can gain more than $`M (1-p)`$ in any state. The proof uses that
+a player who thinks that $`E`$ is possible gives it a probability of at least $`p`$. But this is only known near $`\omega`$, and not in all of $`E`$.
+
+**Counterexample.** One player has three states with the same probability, and only recognizes the first one. The number $`b`$ between $`0`$ and $`1`$ gives $`-b`$ in the
+first two states, and $`3b`$ in the third one. Let $`E`$ contain the first two states. It is common knowledge in the first state, so $`p=1`$, and $`0`$ is the best
+number in $`E`$. But in the second state, the player expects to gain from $`b=1`$ (`commonKnowledge_not_enough` in
+[OneMessage.lean](../GameTheoryLib/Examples/Information/OneMessage.lean)).
+
+**Repair.** Assume that $`E`$ itself is $`p`$-public, as the proof does (`exists_approx_equilibrium_of_pBelief`). Or keep the assumption, but only ask for the given
+actions in the state $`\omega`$, and allow a gain of $`2M(1-p)`$ (`IsCommonPBelief.exists_approx_equilibrium`, both in
+[CommonPBelief.lean](../GameTheoryLib/Information/Knowledge/CommonPBelief.lean)). See [5BC](5BC.md).
 
 ## Axioms for risk dominance
 

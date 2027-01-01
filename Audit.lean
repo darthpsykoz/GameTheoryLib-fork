@@ -1036,6 +1036,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoEnvelopes.bet_looks_good
 #print axioms GameTheoryLib.Examples.TwoEnvelopes.isInformationEquilibrium_iff
 
+-- Phase 5BC · Approximate common knowledge
+#print axioms GameTheoryLib.IsCommonKnowledge.isCommonPBelief
+#print axioms GameTheoryLib.IsCommonPBelief.abs_sub_le
+#print axioms GameTheoryLib.IsInformationEquilibrium.exists_same_information_of_isCommonPBelief
+#print axioms GameTheoryLib.exists_approx_equilibrium_of_pBelief
+#print axioms GameTheoryLib.IsCommonPBelief.exists_approx_equilibrium
+#print axioms GameTheoryLib.Examples.OneMessage.not_isCommonKnowledge
+#print axioms GameTheoryLib.Examples.OneMessage.isCommonPBelief_iff
+#print axioms GameTheoryLib.Examples.OneMessage.isInformationEquilibrium_iff
+#print axioms GameTheoryLib.Examples.OneMessage.commonKnowledge_not_enough
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

@@ -1672,3 +1672,13 @@ example : Better (fun _ => .book) (bet .trip {7} .nothing) := by
   norm_num [value]
 
 end NumberPrizes
+
+section RandomWait
+
+open GameTheoryLib.Examples
+
+-- Even a wait of a million days is better than the random wait.
+example : RandomWait.Better (fun _ => 1000000) fun s => s :=
+  RandomWait.fixed_better_than_random _
+
+end RandomWait

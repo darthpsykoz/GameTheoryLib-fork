@@ -2190,6 +2190,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.NumberPrizes.value_of_book
 #print axioms GameTheoryLib.Examples.NumberPrizes.not_urn
 
+-- Phase 2BS · Savage's theorem for all acts
+#print axioms GameTheoryLib.IsAdditiveProbability.meanValue_add
+#print axioms GameTheoryLib.IsAdditiveProbability.meanValue_mono
+#print axioms GameTheoryLib.IsSavagePreference.exists_meanValue
+#print axioms GameTheoryLib.IsSavagePreference.meanValue_unique
+#print axioms GameTheoryLib.isSavagePreference_and_isDominancePreference_iff
+#print axioms GameTheoryLib.Examples.RandomWait.isSavagePreference
+#print axioms GameTheoryLib.Examples.RandomWait.isDominancePreference
+#print axioms GameTheoryLib.Examples.RandomWait.fixed_better_than_random
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

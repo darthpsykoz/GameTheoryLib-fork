@@ -122,6 +122,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.FineComparison} and \leanmod{GameTheoryLib.NormalForm.SavageProbability}.
   \item \textbf{Savage's theorem on acts:}
         \leanmod{GameTheoryLib.NormalForm.SavagePreference} and \leanmod{GameTheoryLib.NormalForm.SavageUtility}.
+  \item \textbf{Savage's theorem for all acts:}
+        \leanmod{GameTheoryLib.NormalForm.AdditiveIntegral}, \leanmod{GameTheoryLib.NormalForm.SavageIntegral} and \leanmod{GameTheoryLib.NormalForm.SavageCharacterization}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -7157,4 +7159,88 @@ Let $S$ be a set of states and $X$ a set of outcomes. An \emph{act} is a functio
   \leanok
   \uses{thm:savage-acts, lem:savage-bets}
   Part~(1) is Theorem~\ref{thm:savage-acts}(3), and $\frac12 \cdot 5 > 2$. Part~(2) is Theorem~\ref{thm:savage-acts}(2). In~(3), $\pi(R) > \pi(B)$ gives $\pi(R) + \pi(Y) > \pi(B) + \pi(Y)$.
+\end{proof}
+
+\section{Savage's theorem for all acts}
+
+We use the notation of the last section. Now the acts can have infinitely many outcomes.
+
+\begin{definition}[Expected values for additive probabilities]
+  \label{def:mean-value}
+  \lean{GameTheoryLib.meanValue, GameTheoryLib.IsBoundedFunction, GameTheoryLib.eventUtility}
+  \leanok
+  \uses{def:act-utility}
+  Let $\pi$ give a number to each event. For a function $h \colon S \to \mathbb{R}$ with finitely many values, let $E_\pi(h) = \sum_r \pi(h^{-1}(r))\, r$. For a bounded function $v \colon S \to \mathbb{R}$, let $E_\pi(v)$ be the supremum of $E_\pi(h)$ over all functions $h \le v$ with finitely many values. For an act $f$, a function $u \colon X \to \mathbb{R}$ and an event $A$, let $E_{\pi, u}(f; A)$ be the expected value of the function that is $u(f(s))$ for $s \in A$ and $0$ otherwise.
+\end{definition}
+
+\begin{lemma}[Rules for expected values]
+  \label{lem:mean-value}
+  \lean{GameTheoryLib.IsBoundedFunction.exists_approx, GameTheoryLib.IsAdditiveProbability.meanValue_eq, GameTheoryLib.IsAdditiveProbability.meanValue_const, GameTheoryLib.IsAdditiveProbability.meanValue_add, GameTheoryLib.IsAdditiveProbability.meanValue_neg, GameTheoryLib.IsAdditiveProbability.meanValue_mono, GameTheoryLib.IsAdditiveProbability.meanValue_eq_add, GameTheoryLib.IsAdditiveProbability.le_meanValue_indicator, GameTheoryLib.IsAdditiveProbability.meanValue_indicator_le}
+  \leanok
+  \uses{def:mean-value, def:additive-probability}
+  Let $\pi$ be an additive probability, and let $v, w \colon S \to \mathbb{R}$ be bounded.
+  \begin{enumerate}
+    \item For each $\varepsilon > 0$, there is a function $h$ with finitely many values and $h \le v \le h + \varepsilon$.
+    \item If $v$ has finitely many values, then $E_\pi(v)$ is the finite sum. If $v$ is constant, then $E_\pi(v)$ is this constant.
+    \item $E_\pi(v + w) = E_\pi(v) + E_\pi(w)$ and $E_\pi(-v) = -E_\pi(v)$. If $v \le w$, then $E_\pi(v) \le E_\pi(w)$.
+    \item For each event $A$, $E_\pi(v) = E_\pi(v 1_A) + E_\pi(v 1_{S \setminus A})$. If $v \ge c$ on $A$, then $E_\pi(v 1_A) \ge \pi(A)\, c$. If $v \le c$ on $A$, then $E_\pi(v 1_A) \le \pi(A)\, c$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For~(1), round $v$ down to a multiple of $\varepsilon$. For functions with finitely many values, all rules follow from finite sums. Then use~(1) for $\varepsilon \to 0$.
+\end{proof}
+
+\begin{definition}[Savage's condition P7]
+  \label{def:dominance-preference}
+  \lean{GameTheoryLib.BetterIn, GameTheoryLib.IsDominancePreference}
+  \leanok
+  \uses{def:savage-preference}
+  Let $\succ$ be a relation between acts. An act $f$ is \emph{better in $A$} than $g$ if $f_A k \succ g_A k$ for all acts $k$. The relation satisfies \emph{P7} if the following holds for all events $A$ and acts $f$ and $g$~\cite[\S7]{Fishburn1994}.
+  \begin{itemize}
+    \item If $f$ is better in $A$ than the outcome $g(s)$ for each $s \in A$, then never $g_A k \succ f_A k$.
+    \item If the outcome $f(s)$ is better in $A$ than $g$ for each $s \in A$, then never $g_A k \succ f_A k$.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[Savage's theorem]
+  \label{thm:savage}
+  \lean{GameTheoryLib.IsSavagePreference.exists_meanValue, GameTheoryLib.IsSavagePreference.meanValue_unique, GameTheoryLib.IsAdditiveProbability.isSavagePreference_meanValue, GameTheoryLib.IsAdditiveProbability.isDominancePreference_meanValue, GameTheoryLib.isSavagePreference_and_isDominancePreference_iff}
+  \leanok
+  \uses{def:savage-preference, def:dominance-preference, def:additive-probability, def:mean-value}
+  \begin{enumerate}
+    \item Let $\succ$ satisfy Savage's conditions P1 to P6 and P7. Then there are an additive probability $\pi$ and a bounded function $u \colon X \to \mathbb{R}$ such that, for all acts $f$ and $g$, $f \succ g$ is equivalent to $E_\pi(u \circ f) > E_\pi(u \circ g)$~\cite[Theorem~7.1]{Fishburn1994}. For each event $A$ and each $c \in [0, 1]$, there is an event $B \subseteq A$ with $\pi(B) = c\, \pi(A)$.
+    \item Let $\succ$ satisfy P1 to P6. Let $\pi$ and $\pi'$ be additive probabilities, and let $u, u' \colon X \to \mathbb{R}$. If $\pi$ and $u$ describe $\succ$ for all acts as in~(1), and so do $\pi'$ and $u'$, then $\pi' = \pi$, and there are numbers $a > 0$ and $b$ with $u' = a u + b$.
+    \item Let $\pi$ be an additive probability, and let $u \colon X \to \mathbb{R}$ be bounded. Then the relation $E_\pi(u \circ f) > E_\pi(u \circ g)$ satisfies P7. If $u$ is not constant and each event $A$ has a part with the probability $\frac12 \pi(A)$, then the relation also satisfies P1 to P6.
+    \item So $\succ$ satisfies P1 to P7 if and only if there are $\pi$ and $u$ as in~(1), such that $u$ is not constant.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:savage-acts, lem:savage-bets, lem:mean-value}
+  For~(1), take $\pi$ and $u$ from Theorem~\ref{thm:savage-acts}. They describe the choices between acts with finitely many outcomes.
+
+  \emph{The function $u$ is bounded.} By repeated halving, there are infinitely many events $A_0, A_1, \dots$ with positive probabilities that do not overlap. If $u$ were not bounded above, then there would be outcomes $x_n$ such that $\pi(A_n)\, u(x_n)$ is as large as we want. Let $f$ give $x_n$ in $A_n$. By P7, $f$ is at least as good as a bet on $A_n$ with the prize $x_n$. So $f$ is better than each outcome, and by P7, no act is better than $f$. But $f$ gets better if we replace $x_0$ by a better outcome, a contradiction. For the lower bound, look at the opposite preference with $-u$.
+
+  \emph{Comparison with simple acts.} Let $q$ have finitely many outcomes and $E_\pi(u \circ q) < E_\pi(u \circ f)$. We show that $q \succ f$ does not hold. Let $y$ be an outcome such that $u(y)$ is nearly the infimum of $u$. Divide the event $u(f(s)) > u(y)$ into finitely many parts in which $u \circ f$ is nearly constant. In each part, P7 gives a slightly worse act with finitely many outcomes. So we can assume that $f$ is $k$ outside of the event $Z = \{s : u(f(s)) \le u(y)\}$, where $k$ has finitely many outcomes. Divide $Z$ into two halves $C$ and $R$. Let $b$ be a bet with a utility slightly above $u(y)$. By P7, $b$ is better than $f$ in $C$ and in $R$. If each outcome $f(s)$ with $s \in Z$ were better in $Z$ than $b_C f$, then by P7 $b_C f$ would not be better than $f$ in $Z$, a contradiction. So $b_C f$ is at least as good in $Z$ as an outcome $f(s)$. This is a lower bound for $f$ in $R$. In the same way, $b_R f$ gives a lower bound for $f$ in $C$. Both bounds together show that $f$ is at least as good as an act with finitely many outcomes, for which the expected utility is nearly as large. Outside of $Z$, there is enough room to balance the small differences.
+
+  \emph{All acts.} If $E_\pi(u \circ g) < E_\pi(u \circ f)$, then put two bets with different utilities between $f$ and $g$. By the last step for $\succ$ and for the opposite preference, $f \succ g$. If $f \succ g$ and the expected utilities are equal, then by P6 we can improve $g$ or make $f$ worse in a small event, such that the strict preference stays. This contradicts the first case.
+
+  Part~(2) follows from Theorem~\ref{thm:savage-acts}. For~(3), use the rules for expected values. In particular, P7 compares an average with a bound for all values. For P6, halve $S$ until the parts have a small probability. Part~(4) follows from~(1) and~(3).
+\end{proof}
+
+\begin{proposition}[A random waiting time]
+  \label{prop:random-wait}
+  \lean{GameTheoryLib.Examples.RandomWait.value, GameTheoryLib.Examples.RandomWait.Better, GameTheoryLib.Examples.RandomWait.isSavagePreference, GameTheoryLib.Examples.RandomWait.isDominancePreference, GameTheoryLib.Examples.RandomWait.share_lt, GameTheoryLib.Examples.RandomWait.meanValue_random, GameTheoryLib.Examples.RandomWait.fixed_better_than_random}
+  \leanok
+  \uses{def:savage-preference, def:dominance-preference, def:mean-value, prop:random-number}
+  The state is a random whole number with the probability $\pi$ from Proposition~\ref{prop:random-number}. An outcome is a number of days to wait, and a wait of $n$ days has the utility $1 / (n + 1)$. A player who compares acts by their expected utility satisfies P1 to P7. For each $n$, the random number is smaller than $n$ with the probability $0$. The act ``wait $s$ days in the state $s$'' has the expected utility $0$. So each fixed wait is better than this act.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:savage, lem:mean-value}
+  Single numbers have the probability $0$, and so do finite sets. So for each $n$, the expected utility of the random wait is at most $1 / (n + 1)$.
 \end{proof}

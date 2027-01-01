@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BR | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1631,11 +1631,23 @@ An act gives an outcome in each state. A player compares acts, and we do not ass
 - [x] **[Expected utility](GameTheoryLib/NormalForm/SavageUtility.lean).** The player prefers the act with the larger expected utility (`IsSavagePreference.exists_actUtility`). The probability is unique, and the utility function is unique up to its zero and its unit (`IsSavagePreference.actUtility_unique`).
 - [x] **The converse.** If there are finitely many outcomes, then expected utility satisfies all conditions (`isSavagePreference_iff`).
 
-This is for acts with finitely many outcomes.
+This is for acts with finitely many outcomes. For all acts, see 2BS.
 
 **Example.** A random number decides about [a trip, a book or nothing](GameTheoryLib/Examples/NormalForm/NumberPrizes.lean). The choices of the player show how good a book is. The usual choices for an urn with unknown colors violate Savage's conditions.
 
 **Plan & Read.** [Implementation plan](plans/2BR.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §7.
+
+### 2BS Savage's theorem for all acts
+
+In 2BR, each act has finitely many outcomes. Savage's last condition P7 compares an act with the single outcomes of another act. With it, the theorem holds for all acts.
+
+- [x] **[Expected values](GameTheoryLib/NormalForm/AdditiveIntegral.lean).** The probability is only additive for finitely many events. A bounded function still has an expected value (`meanValue`), and it is additive (`IsAdditiveProbability.meanValue_add`).
+- [x] **[Savage's theorem](GameTheoryLib/NormalForm/SavageIntegral.lean).** Under P1 to P7, the utility function is bounded, and the player always prefers the act with the larger expected utility (`IsSavagePreference.exists_meanValue`).
+- [x] **[The converse](GameTheoryLib/NormalForm/SavageCharacterization.lean).** The conditions hold if and only if there are such a probability and such a utility function (`isSavagePreference_and_isDominancePreference_iff`). They are unique, up to the zero and the unit of the utility function (`IsSavagePreference.meanValue_unique`).
+
+**Example.** A player has to wait for a [random number of days](GameTheoryLib/Examples/NormalForm/RandomWait.lean). The wait is always finite, but each fixed wait is better.
+
+**Plan & Read.** [Implementation plan](plans/2BS.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §7.
 
 ---
 

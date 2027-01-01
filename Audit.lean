@@ -967,6 +967,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ExtraMessage.not_implements_direct
 #print axioms GameTheoryLib.Examples.ExtraMessage.implements_rules
 
+-- Phase 5AW · The electronic mail game
+#print axioms GameTheoryLib.Examples.ElectronicMail.weights_belief
+#print axioms GameTheoryLib.Examples.ElectronicMail.isBayesianEquilibrium_iff
+#print axioms GameTheoryLib.Examples.ElectronicMail.isBayesianEquilibrium_iff_of_pos
+#print axioms GameTheoryLib.Examples.ElectronicMail.isNashEquilibrium_stateGame
+#print axioms GameTheoryLib.Examples.ElectronicMail.iterate_believes
+#print axioms GameTheoryLib.Examples.ElectronicMail.not_isCommonBelief
+#print axioms GameTheoryLib.Examples.ElectronicMail.hasSum_mail
+#print axioms GameTheoryLib.Examples.ElectronicMail.isBayesianEquilibrium_mail_iff
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

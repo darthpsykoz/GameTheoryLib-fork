@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AW | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AS | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -2926,6 +2926,18 @@ In 2R, all players know the state, and only the planner does not. Now each playe
 **Example.** [An extra message](GameTheoryLib/Examples/Information/ExtraMessage.lean): two players only report their types, and there is a bad equilibrium. One more bit of the first player removes it.
 
 **Plan and reading.** [Implementation plan](plans/5AV.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Palf02]` §3.2.
+
+### 5AW The electronic mail game
+
+Two players want to choose the same action, and the right action depends on the state. Only the first player knows the state. In the unusual state, the players confirm each message by another message, until one is lost. So they know more and more about what the other one knows.
+
+- [x] **[Almost common knowledge](GameTheoryLib/Examples/Information/ElectronicMail.lean).** Both players believe that both believe … that the state is unusual, in `k` steps, if and only if more than `k` messages are sent (`iterate_believes`). But this is never a common belief (`not_isCommonBelief`).
+- [x] **[It is not enough](GameTheoryLib/Examples/Information/ElectronicMail.lean).** If the first player chooses the usual action in the normal state, then there is only one equilibrium. Both players always choose the usual action, even after a hundred messages (`isBayesianEquilibrium_mail_iff`).
+- [x] **[Other laws of the number of messages](GameTheoryLib/Examples/Information/ElectronicMail.lean).** The proof only needs that more messages are less likely (`isBayesianEquilibrium_iff`).
+
+If both players know the state, then it is an equilibrium that both choose the better action (`isNashEquilibrium_stateGame`).
+
+**Plan and reading.** [Implementation plan](plans/5AW.md) · [Consumer tests](tests/Examples/InformationConsumer.lean) · `[MSZ20]` Exercise 9.46.
 
 ## 6 Extensive-form games
 

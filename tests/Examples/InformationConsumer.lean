@@ -1,5 +1,6 @@
 import GameTheoryLib.Information
 import GameTheoryLib.Examples.Information
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open GameTheoryLib GameTheoryLib.MathlibExtras GameTheoryLib.Examples
@@ -104,6 +105,26 @@ example : ¬ IsLogOptimal coin payout (.single 0) := fun h =>
   (one_lt_growthFactor.trans_le (h coin)).not_ge (growthFactor_all_in.trans_le zero_le_one)
 
 end DoubleOrNothing
+
+section ElectronicMail
+
+open GameTheoryLib.Examples.ElectronicMail
+
+-- The numbers of the source with `M = 2` and `L = 3`. One message in a thousand is lost. After a
+-- hundred messages, the players still choose `A`.
+example (σ : Bool → ℕ → Convexity.StdSimplex ℝ Bool)
+    (hσ : (game (mail (1 / 4) (1 / 1000)) (mail_pos (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num)) 3 2 fun i u => if i = u then 0 else 1).IsBayesianEquilibrium σ)
+    (i : Bool) : σ i 50 = .single true := by
+  refine (isBayesianEquilibrium_iff_of_pos (by norm_num) (by norm_num)
+    (fun i u => by split_ifs <;> norm_num) (by simp) (fun n => ?_) σ).1 hσ i 50
+  have h := mail_succ_lt (p := 1 / 4) (ε := 1 / 1000) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) n
+  have h' := mail_pos (p := 1 / 4) (ε := 1 / 1000) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) n
+  linarith
+
+end ElectronicMail
 
 section ExtraMessage
 

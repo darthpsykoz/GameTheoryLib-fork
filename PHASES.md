@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BS | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -2128,7 +2128,7 @@ Phases 5E, 5U–5Y, 5AT, 5AU, 5BF and a part of 5AX live in [`Information/Commun
 Phases 5L, 5Q, 5AV, 5AX, 5BD, 5BE and a part of 2BK in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS and 5AZ in
-[`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in
+[`Information/Search/`](GameTheoryLib/Information/Search.lean), Phases 5N and 5BH in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O, 5P, 5AY, 5BA–5BC and 5BG in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
@@ -3224,6 +3224,18 @@ Ann has an expectation of a number. Bob does not know it, so he has an expectati
 **Example.** Ann and Bob do not know if a [shop is open](GameTheoryLib/Examples/Information/OpenShop.lean). Ann is more optimistic, and the limit depends on who begins. In an extreme case, they sometimes consider the true state impossible, and there is no limit.
 
 **Plan and reading.** [Implementation plan](plans/5BG.md) · [Consumer tests](tests/InformationConsumer.lean) · `[AH02]` §9.
+
+### 5BH Statistics as a game against nature
+
+Nature chooses an unknown parameter. A statistician sees data and makes a decision. A rule is a minimax rule if its worst expected loss is as small as possible. Mathlib already has these games, and we add results about them.
+
+- [x] **[Rules with the same risk everywhere](GameTheoryLib/Information/Statistics/MinimaxRules.lean).** If a rule has the same risk for all parameters and is best against some prior, then it is a minimax rule (`minimaxRisk_eq_of_equalizer`). This prior is the worst one for the statistician.
+- [x] **[Estimate a probability](GameTheoryLib/Information/Statistics/ProportionEstimate.lean).** After $n$ experiments with $k$ successes, the minimax estimate is $(k + \sqrt{n}/2)/(n + \sqrt{n})$. Its risk is $1/(4(\sqrt{n} + 1)^2)$, and random rules are not better (`ProportionEstimate.minimaxRisk_binomial`).
+- [x] **[Linear regression](GameTheoryLib/Information/Statistics/RegressionGame.lean).** If only some moments are known, then the linear regression is a minimax prediction, also among nonlinear predictions (`exists_minimax_regression`). The proof uses a simpler strategy of nature than the source. Polynomial regressions are a special case.
+
+**Example.** For [four experiments](GameTheoryLib/Examples/Information/FourExperiments.lean), add one success and one failure: the estimate is $(k + 1)/6$.
+
+**Plan and reading.** [Implementation plan](plans/5BH.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Schw94]`, appendix.
 
 ## 6 Extensive-form games
 

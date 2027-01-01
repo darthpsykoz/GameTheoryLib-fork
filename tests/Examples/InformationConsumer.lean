@@ -630,3 +630,14 @@ example : ¬ ∃ p, (space (2 / 3) (by norm_num)).IsConsistent p := by
   norm_num
 
 end OpenShop
+
+section FourExperiments
+
+open GameTheoryLib.Examples ProportionEstimate
+
+-- After four failures, the estimate is still `1 / 6`.
+example : shrinkage 4 0 = 1 / 6 := by
+  rw [FourExperiments.shrinkage_four]
+  norm_num
+
+end FourExperiments

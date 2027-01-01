@@ -808,3 +808,16 @@ example {N Y : Type*} [Finite N] [Finite Y] {M : BeliefSpace N Y} {p : StdSimple
     (hp.tendsto_iteratedExpectation h hY ht y ω)
 
 end IteratedExpectations
+
+section RegressionGame
+
+open MeasureTheory in
+-- The usual linear regression: the functions of `x` are `1` and `x`.
+example {ν : Measure (ℝ × ℝ)} [IsProbabilityMeasure ν]
+    (h : SameMoments (fun (i : Fin 2) (x : ℝ) => x ^ (i : ℕ)) ν ν) :
+    ∃ a b r : ℝ, ∀ ν', SameMoments (fun (i : Fin 2) (x : ℝ) => x ^ (i : ℕ)) ν ν' →
+      ∫ z, (a + b * z.1 - z.2) ^ 2 ∂ν' = r := by
+  obtain ⟨c, r, hr, -⟩ := exists_minimax_regression (fun i => by fun_prop) h
+  exact ⟨c 0, c 1, r, fun ν' h' => by simpa using hr ν' h'⟩
+
+end RegressionGame

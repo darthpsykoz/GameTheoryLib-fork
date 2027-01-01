@@ -394,12 +394,15 @@ GameTheoryLib/
 │   │   ├── CommonActions.lean              common knowledge of actions & no speculation (Phase 5BB)
 │   │   └── CommonPBelief.lean              approximate common knowledge (Phase 5BC)
 │   ├── Statistics.lean                 (umbrella)
-│   ├── Statistics/                       games from information theory & statistics (Phase 5N)
+│   ├── Statistics/                       games from information theory & statistics (Phases 5N & 5BH)
 │   │   ├── Redundancy.lean                 codes against nature, minimax redundancy & capacity
 │   │   ├── Investment.lean                 splits with the best growth & their Kuhn–Tucker conditions
 │   │   ├── HorseRace.lean                  proportional betting & the value of side information
 │   │   ├── InvestmentContest.lean          who is ahead after one period
 │   │   ├── HypothesisTest.lean             the lemma of Neyman and Pearson & a strategic violator
+│   │   ├── MinimaxRules.lean               statistics as a game against nature (Phase 5BH)
+│   │   ├── ProportionEstimate.lean         the minimax estimate of a probability (Phase 5BH)
+│   │   ├── RegressionGame.lean             linear regression as a minimax rule (Phase 5BH)
 │   │   └── Inspection.lean                 equilibria between an inspector and an inspectee
 │   ├── Search.lean                     (umbrella)
 │   ├── Search/                           when to stop the search for a good offer (Phases 5AP–5AS, 5AZ)
@@ -980,6 +983,7 @@ Active module flow:
   NormalForm/TwoPlayer + Information/Statistics/Investment ──► Information/Statistics/InvestmentContest
   NormalForm/ZeroSum/Minimax + Information/Experiments/Defs ──► Information/Statistics/HypothesisTest
   MathlibExtras/KyFan + Information/Statistics/HypothesisTest ──► Information/Statistics/Inspection
+  Information/Statistics/MinimaxRules ──► Information/Statistics/ProportionEstimate
   MathlibExtras/StdSimplex + Information/Knowledge/CommonKnowledge ──► Information/Knowledge/Agreement
   MathlibExtras/StdSimplex + Information/Knowledge/CommonKnowledge ──► Information/Knowledge/BeliefSpace
   Information/Knowledge/BeliefSpace ──► Information/Knowledge/Consistency

@@ -25,6 +25,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Players who agree about coalitions](#players-who-agree-about-coalitions) | Ch. 37 `[Gre94]`, §6, p. 1319 | Condition too weak, counterexample and repair proved |
 | [Points for a shared secret](#points-for-a-shared-secret) | Ch. 38 `[Lin94]`, §3, p. 1367 | Condition missing, counterexample and repair proved |
 | [The start of the baton game](#the-start-of-the-baton-game) | Ch. 38 `[Lin94]`, Example 4.6, p. 1383 | Misprint, corrected version proved |
+| [Axioms for risk dominance](#axioms-for-risk-dominance) | Ch. 41 `[vDa02]`, §5.2, p. 1578 | One axiom too weak, counterexample and repair proved |
 | [A few sensitive players](#a-few-sensitive-players) | Ch. 46 `[KhS02]`, Corollary 10, p. 1789 | False for all players, counterexample and repair for finitely many actions proved |
 | [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
 | [The mean loss of a buyer](#the-mean-loss-of-a-buyer) | Ch. 50 `[ACD02]`, §2, p. 1906 | Wrong formula, conclusion stands |
@@ -215,6 +216,17 @@ For the probability $f(s,t)$ that the baton ends at one of the $t$ members of th
 $f(s,s+1)=0$. This cannot be right: for $s=0$ it gives $f(0,1)=0$, but the other condition $f(s,1)=1/(s+1)$ gives $f(0,1)=1$. Probably
 $f(s,0)=0$ is meant. The library uses $f(s,0)=0$ and $f(0,t)=1$ for $t\ge1$, and proves that the result is the probability in the game
 (`chance_one` and `isGreatest_chance` in [BatonGame.lean](../GameTheoryLib/Coalitional/BatonGame.lean)).
+
+## Axioms for risk dominance
+
+The chapter says that four axioms characterize risk dominance. The third axiom is about two games with the same best responses. It only says that
+$(a, a)$ dominates in one game if and only if it dominates in the other. So one game can have no order, and the other one can say that the second
+equilibrium dominates. Take risk dominance, but if it gives no order and the symmetry axiom does not apply, then say that the second equilibrium
+dominates. This rule satisfies the four axioms as printed (`weaker_axioms_not_enough` in
+[SharedWell.lean](../GameTheoryLib/Examples/NormalForm/SharedWell.lean)).
+
+**Repair.** Ask that the two games have the same order in all three cases. Then the axioms characterize risk dominance (`IsRiskOrder.eq_riskOrder` in
+[RiskDominance.lean](../GameTheoryLib/NormalForm/RiskDominance.lean)). This is probably what the author means.
 
 ## A few sensitive players
 

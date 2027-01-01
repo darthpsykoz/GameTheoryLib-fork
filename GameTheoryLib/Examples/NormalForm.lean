@@ -80,6 +80,7 @@ public import GameTheoryLib.Examples.NormalForm.SensorAndIntruder
 public import GameTheoryLib.Examples.NormalForm.ServiceDemands
 public import GameTheoryLib.Examples.NormalForm.SharedChannels
 public import GameTheoryLib.Examples.NormalForm.SharedRelays
+public import GameTheoryLib.Examples.NormalForm.SharedWell
 public import GameTheoryLib.Examples.NormalForm.SixStations
 public import GameTheoryLib.Examples.NormalForm.SparePart
 public import GameTheoryLib.Examples.NormalForm.SpatialAccess

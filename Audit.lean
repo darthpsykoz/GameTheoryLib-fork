@@ -2026,6 +2026,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SugarInCoffee.not_isArrowChoice
 #print axioms GameTheoryLib.Examples.SugarInCoffee.polite_guest
 
+-- Phase 2BK · Which of two equilibria is less risky
+#print axioms GameTheoryLib.TwoPlayerGame.IsCoordination.riskDominates_iff
+#print axioms GameTheoryLib.TwoPlayerGame.IsCoordination.isMixedBestResponseEquiv_iff
+#print axioms GameTheoryLib.TwoPlayerGame.isRiskOrder_riskOrder
+#print axioms GameTheoryLib.TwoPlayerGame.IsRiskOrder.eq_riskOrder
+#print axioms GameTheoryLib.IsJustified.false_notMem
+#print axioms GameTheoryLib.IsJustified.true_notMem
+#print axioms GameTheoryLib.IsNoisyEquilibrium.eq_one_and_eq_zero
+#print axioms GameTheoryLib.isNoisyEquilibrium_cutoff
+#print axioms GameTheoryLib.Examples.SharedWell.stagHunt
+#print axioms GameTheoryLib.Examples.SharedWell.eq_one_and_eq_zero
+#print axioms GameTheoryLib.Examples.SharedWell.weaker_axioms_not_enough
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

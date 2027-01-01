@@ -716,3 +716,18 @@ example : ∃ (p : StdSimplex ℝ Bool) (u : Bool → Bool → ℝ) (f g : Bool 
   exact ⟨p, u, f, g, hf, by simpa using hg, h⟩
 
 end InformationErrors
+
+section GlobalGame
+
+open MeasureTheory
+
+-- With noise, two equilibria agree for all numbers, except at one half of the payoff.
+example {μ : Measure ℝ} [IsProbabilityMeasure μ] [NullSingletonClass μ] (hμ : Integrable id μ)
+    (h0 : ∫ x, x ∂μ = 0) {κ : ℝ} (hκ : 0 < κ) {s t : Bool → ℝ → ℝ}
+    (hs : IsNoisyEquilibrium μ κ s) (ht : IsNoisyEquilibrium μ κ t) (i : Bool) {y : ℝ}
+    (hy : y ≠ κ / 2) : s i y = t i y := by
+  rcases hy.lt_or_gt with h | h
+  · rw [(hs.eq_one_and_eq_zero hμ h0 hκ i).1 y h, (ht.eq_one_and_eq_zero hμ h0 hκ i).1 y h]
+  · rw [(hs.eq_one_and_eq_zero hμ h0 hκ i).2 y h, (ht.eq_one_and_eq_zero hμ h0 hκ i).2 y h]
+
+end GlobalGame

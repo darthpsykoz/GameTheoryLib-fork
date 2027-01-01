@@ -1226,6 +1226,15 @@ example : ((relays (Fin 2)).game fun _ s =>
 
 end SharedRelays
 
+section SharedWell
+
+open GameTheoryLib.Examples.SharedWell
+
+-- With the old value 1, the new well is the less risky choice.
+example : (well 1).RiskDominates true := riskDominates_well_iff.2 (by norm_num)
+
+end SharedWell
+
 section SixStations
 
 -- Two different equilibria for six stations.

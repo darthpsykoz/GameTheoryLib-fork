@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BJ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BK | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1539,6 +1539,18 @@ When does a player act as if there were a utility function? And what if the play
 
 **Plan & Read.** [Implementation plan](plans/2BJ.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §3.
 
+### 2BK Which of two equilibria is less risky
+
+Two players have two actions each, and both pairs of equal actions are strict equilibria. Which one do they choose if they are not sure about each other? Harsanyi and Selten multiply the losses of the players who leave an equilibrium alone. The equilibrium with the larger product risk-dominates.
+
+- [x] **[Probabilities](GameTheoryLib/NormalForm/RiskDominance.lean).** An equilibrium risk-dominates if and only if two probabilities have a sum below one: how sure must each player be that the other one follows, before they follow too (`IsCoordination.riskDominates_iff`)? These two probabilities describe the best responses of the mixed game completely (`IsCoordination.isMixedBestResponseEquiv_iff`).
+- [x] **[Axioms](GameTheoryLib/NormalForm/RiskDominance.lean).** Three axioms determine risk dominance: no order in symmetric games with a conflict, the same order for the same best responses, and a better equilibrium is less risky (`isRiskOrder_riskOrder`, `IsRiskOrder.eq_riskOrder`).
+- [x] **[A little noise](GameTheoryLib/Information/Bayesian/GlobalGame.lean).** Two players can invest, and each one sees the cost with a small error. Then each player invests below half of the payoff and does not invest above it (`IsNoisyEquilibrium.eq_one_and_eq_zero`). This is the risk-dominant action. It is even true for all sets of actions which the players can justify by beliefs (`IsJustified.false_notMem`, `IsJustified.true_notMem`).
+
+**Example.** Two farmers can dig a [shared well](GameTheoryLib/Examples/NormalForm/SharedWell.lean). Both prefer the new well, but the old wells are risk-dominant. If each farmer sees the value of an old well with a small error, then a value above 1.5 is enough to keep the old wells.
+
+**Plan & Read.** [Implementation plan](plans/2BK.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[vDa02]` §5.2 · [Notes on the chapter](plans/HGT-errata.md#axioms-for-risk-dominance).
+
 ---
 
 ## 3 Dynamic games
@@ -2015,7 +2027,7 @@ but $(1,1)$ achieves $0$.
 Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, 5AO to `NormalForm/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
 Phases 5E, 5U–5Y, 5AT, 5AU and a part of 5AX live in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-Phases 5L, 5Q, 5AV and 5AX in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
+Phases 5L, 5Q, 5AV, 5AX and a part of 2BK in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS and 5AZ in
 [`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in

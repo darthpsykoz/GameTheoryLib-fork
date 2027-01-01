@@ -214,6 +214,7 @@ GameTheoryLib/
 │   ├── StochasticDominance.lean          lotteries that all players prefer, and risk aversion (Phase 2BH)
 │   ├── ChoiceFunctions.lean              utility functions and Arrow's condition on choices (Phase 2BJ)
 │   ├── ThresholdPreference.lean          interval orders, and the theorem of Scott & Suppes (Phase 2BJ)
+│   ├── RiskDominance.lean                which of two equilibria is less risky (Phase 2BK)
 │   ├── AccidentLaw.lean                  standards of care for an injurer and a victim (Phase 2BI)
 │   ├── ContractDamages.lean              expectation and reliance damages for a broken contract (Phase 2BI)
 │   ├── VoluntaryGifts.lean               gifts for a public good are too small (Phase 8AV)
@@ -360,6 +361,7 @@ GameTheoryLib/
 │   │   ├── Correlated.lean                 signals and recommendations as correlated equilibria
 │   │   ├── OneSided.lean                   two players, only one of whom knows the state
 │   │   ├── Subjective.lean                 beliefs without a common prior
+│   │   ├── GlobalGame.lean                 a little noise selects one equilibrium (Phase 2BK)
 │   │   ├── Mediation.lean                  communication before the game & the revelation principle (Phase 5AX)
 │   │   └── Implementation.lean             rules that lead to a goal with private information
 │   ├── Knowledge.lean                  (umbrella)
@@ -851,6 +853,8 @@ Active module flow:
   NormalForm/SocialUtility ──► NormalForm/SubjectiveProbability
   NormalForm/ExpectedUtility ──► NormalForm/StochasticDominance
   NormalForm/ChoiceFunctions ──► NormalForm/ThresholdPreference
+  NormalForm/BestResponseEquivalence ──► NormalForm/RiskDominance
+  MathlibExtras/Atomless ──► Information/Bayesian/GlobalGame
   NormalForm/TwoPlayer ──► NormalForm/AccidentLaw
   NormalForm/TwoPlayer ──► NormalForm/ContractDamages
   NormalForm/Basic ──► NormalForm/VoluntaryGifts

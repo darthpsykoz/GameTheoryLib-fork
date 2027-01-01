@@ -3,6 +3,7 @@ module
 public import GameTheoryLib.Information.Bayesian.Correlated
 public import GameTheoryLib.Information.Bayesian.Defs
 public import GameTheoryLib.Information.Bayesian.Existence
+public import GameTheoryLib.Information.Bayesian.GlobalGame
 public import GameTheoryLib.Information.Bayesian.Implementation
 public import GameTheoryLib.Information.Bayesian.Mediation
 public import GameTheoryLib.Information.Bayesian.OneSided

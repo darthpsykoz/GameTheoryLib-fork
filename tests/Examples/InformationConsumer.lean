@@ -65,6 +65,18 @@ example : ((sensor ⟨0, by norm_num⟩).postprocess (sensor ⟨1 / 2, by norm_n
 
 end BinarySensor
 
+section CarrierPigeon
+
+open GameTheoryLib.Examples.CarrierPigeon
+
+-- No channel, noisy or not, gives the sender more than `8 / 5` in the state `0`.
+example {M M' : Type*} {κ : Experiment M M'} {σ : Experiment (Fin 2) M}
+    {ρ : Experiment M' (Fin 3)} (h : game.IsNoisyTalkEquilibrium prior κ σ ρ) :
+    ((σ.postprocess κ).postprocess ρ 0).iConvexComb (game.senderPayoff 0) ≤ 8 / 5 :=
+  senderPayoff_le h.isMediated
+
+end CarrierPigeon
+
 section CautiousBidders
 
 open GameTheoryLib.Examples.CautiousBidders GameTheoryLib.Examples.UniformAuction SealedBidAuction

@@ -37,6 +37,9 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Bayesian.Implementation} treats rules of a game whose equilibria all lead to a goal.
   \item \textbf{The electronic mail game (Phase~5AW).}
         \leanmod{GameTheoryLib.Examples.Information.ElectronicMail} is about messages that confirm other messages.
+  \item \textbf{Games with a mediator (Phase~5AX).}
+        \leanmod{GameTheoryLib.Information.Bayesian.Mediation} treats communication before a game, and
+        \leanmod{GameTheoryLib.Information.Communication.Mediator} treats the case of a sender and a receiver.
   \item \textbf{Auctions (Phases~5R--5T).}
         \leanmod{GameTheoryLib.Information.Auctions} treats sealed bids for one object,
         the revenue equivalence theorem, buyers who avoid risk, reserve prices and entry fees.
@@ -2643,4 +2646,113 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
 \begin{proof}
   \leanok
   Both get $M$, and a player who moves to $A$ gets at most $M$.
+\end{proof}
+
+\section{Games with a mediator}
+
+\begin{definition}[Communication by a machine]
+  \label{def:machine-game}
+  \lean{GameTheoryLib.BayesianGame.withMachine}
+  \leanok
+  \uses{def:bayesian-game}
+  Let the types $t$ have the law $p$, and let player $i$ get $u_i(t, c)$ if the actions are $c$. A \emph{machine} gets a report $r_i$ from each player, and then sends a message $m_i$ to each player. The law $\nu(r)$ of the messages depends on all reports. In the game with the
+  machine, each player knows the own type, and chooses a report and an action for each message~\cite[§2]{Myerson1994}.
+\end{definition}
+
+\begin{definition}[Plans of a mediator]
+  \label{def:mediation-plan}
+  \lean{GameTheoryLib.BayesianGame.planPayoff, GameTheoryLib.BayesianGame.IsIncentiveCompatiblePlan}
+  \leanok
+  A \emph{plan} $\mu$ gives a law $\mu(t)$ on the action profiles for each profile $t$ of reported types. It is \emph{incentive compatible} if no type of a player gains by a wrong report $s_i$ together with any change $\delta : A_i \to A_i$ of the recommended action, when the
+  other players are honest and obey~\cite[(5)]{Myerson1994}.
+\end{definition}
+
+\begin{theorem}[Honest players]
+  \label{thm:honest-players}
+  \lean{GameTheoryLib.BayesianGame.isBayesianEquilibrium_honest_iff}
+  \leanok
+  \uses{def:machine-game, def:mediation-plan}
+  Use a plan $\mu$ as a machine. It is a Bayesian equilibrium that all players report their types and obey if and only if $\mu$ is incentive compatible.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Both conditions compare the same payoffs for each type, each wrong report and each change of the action.
+\end{proof}
+
+\begin{theorem}[The revelation principle]
+  \label{thm:mediated-revelation}
+  \lean{GameTheoryLib.BayesianGame.simulate, GameTheoryLib.BayesianGame.isIncentiveCompatiblePlan_simulate, GameTheoryLib.BayesianGame.interimPayoff_eq_simulate}
+  \leanok
+  \uses{def:machine-game, def:mediation-plan}
+  Let $\sigma$ be a Bayesian equilibrium of the game with a machine $\nu$. Let a mediator ask for the types, simulate the strategies $\sigma$ and the machine $\nu$, and recommend the actions that result. This plan is incentive compatible, and each type with a positive probability expects the same
+  payoff as before~\cite[§2]{Myerson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let type $\tau$ of player $i$ report $s$ to the mediator, and then play $\delta(a)$ instead of $a$. In the game with the machine, the player can do the same: use the strategy of type $s$, and then replace the action $a$ by $\delta(a)$. This does not help in an equilibrium.
+\end{proof}
+
+\begin{theorem}[Mixtures, and games without private information]
+  \label{thm:mediation-facts}
+  \lean{GameTheoryLib.BayesianGame.IsIncentiveCompatiblePlan.iConvexComb, GameTheoryLib.BayesianGame.isIncentiveCompatiblePlan_iff_isCorrelatedEquilibrium}
+  \leanok
+  \uses{def:mediation-plan, def:cmop-ce}
+  Mixtures of incentive compatible plans are incentive compatible. If each player has only one type, then the incentive compatible plans are the correlated equilibria.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The conditions are linear in $\mu$. With only one type, there are no wrong reports.
+\end{proof}
+
+\begin{theorem}[A sender and a receiver]
+  \label{thm:sender-receiver}
+  \lean{GameTheoryLib.PersuasionGame.IsMediated, GameTheoryLib.PersuasionGame.isMediated_iff, GameTheoryLib.PersuasionGame.payoffOf, GameTheoryLib.PersuasionGame.typesAt, GameTheoryLib.PersuasionGame.actionsAt}
+  \leanok
+  \uses{def:mediation-plan, def:bayesian-persuasion}
+  The sender knows the state $\omega$ and has no action. The receiver chooses an action and knows nothing. A plan $\pi$ gives a law on the actions for each reported state. It is incentive compatible if and only if two conditions hold: in each state with a positive probability, the sender does not
+  gain by another report, and for each recommended action, the receiver does not gain by another action~\cite[(6), (7)]{Myerson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The conditions are special cases. Conversely, sum the second condition over all recommended actions.
+\end{proof}
+
+\begin{theorem}[Noisy channels]
+  \label{thm:noisy-talk}
+  \lean{GameTheoryLib.PersuasionGame.IsNoisyTalkEquilibrium, GameTheoryLib.PersuasionGame.isNoisyTalkEquilibrium_single_iff, GameTheoryLib.PersuasionGame.IsNoisyTalkEquilibrium.sender_le, GameTheoryLib.PersuasionGame.IsNoisyTalkEquilibrium.receiver_le, GameTheoryLib.PersuasionGame.isNoisyTalkEquilibrium_of_forall, GameTheoryLib.PersuasionGame.IsNoisyTalkEquilibrium.isMediated}
+  \leanok
+  \uses{def:cheap-talk, thm:sender-receiver}
+  Let the sender send a message through a channel that changes it at random. In an equilibrium, each used message is best for the sender in this state, and each action that the receiver chooses after a message is best for this message. These conditions are also sufficient. Each
+  equilibrium leads to an incentive compatible plan. Cheap talk is the case of a channel without noise.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Change the rule of the sender in one state only, or the rule of the receiver for one message only. A wrong report to the mediator is an average over messages that are not better.
+\end{proof}
+
+\begin{proposition}[A carrier pigeon]
+  \label{prop:carrier-pigeon}
+  \lean{GameTheoryLib.Examples.CarrierPigeon.game, GameTheoryLib.Examples.CarrierPigeon.prior, GameTheoryLib.Examples.CarrierPigeon.eq_single_of_isCheapTalkEquilibrium, GameTheoryLib.Examples.CarrierPigeon.pigeon, GameTheoryLib.Examples.CarrierPigeon.isNoisyTalkEquilibrium_pigeon, GameTheoryLib.Examples.CarrierPigeon.isMediated_senderPlan, GameTheoryLib.Examples.CarrierPigeon.senderPayoff_le, GameTheoryLib.Examples.CarrierPigeon.isMediated_receiverPlan, GameTheoryLib.Examples.CarrierPigeon.receiverPayoff_le}
+  \leanok
+  \uses{thm:sender-receiver, thm:noisy-talk, def:cheap-talk}
+  The states $0$ and $1$ have the same probability, and there are three actions. The payoffs of the sender are $(2, 0, -1)$ in the state $0$ and $(1, 2, 0)$ in the state $1$. The payoffs of the receiver are $(3, 2, 0)$ and $(0, 2, 3)$.
+  \begin{enumerate}
+    \item In each cheap talk equilibrium, the receiver always chooses the action $1$.
+    \item Let a pigeon arrive with probability $q \le \frac12$. It is an equilibrium that the sender uses it in the state $0$ only, and that the receiver chooses $0$ if it arrives and $1$ otherwise.
+    \item With a mediator, the sender expects at most $\frac85$ in the state $0$, and the receiver expects at most $\frac52$. Both limits are reached.
+  \end{enumerate}
+  This is the example in~\cite[§3]{Myerson1994}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:noisy-talk}
+  For the first part, the receiver only chooses $0$ after a message that is at least twice as likely in the state $0$ as in the state $1$, and only chooses $2$ in the opposite case. All messages that the sender uses in the state $0$ are equally good there. If they lead to $0$
+  sometimes, then this message is also attractive in the state $1$, so each message is at least twice as likely in the state $0$. This is impossible, because the probabilities add up to one in both states. If they lead to $2$ sometimes, then each message is at least twice as likely in the state $1$,
+  which is impossible as well. So they lead to $1$, which is the best for the sender in the state $1$. The other parts are linear inequalities.
 \end{proof}

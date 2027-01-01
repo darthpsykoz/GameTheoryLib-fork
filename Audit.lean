@@ -977,6 +977,19 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ElectronicMail.hasSum_mail
 #print axioms GameTheoryLib.Examples.ElectronicMail.isBayesianEquilibrium_mail_iff
 
+-- Phase 5AX · Games with a mediator
+#print axioms GameTheoryLib.BayesianGame.isBayesianEquilibrium_honest_iff
+#print axioms GameTheoryLib.BayesianGame.isIncentiveCompatiblePlan_simulate
+#print axioms GameTheoryLib.BayesianGame.interimPayoff_eq_simulate
+#print axioms GameTheoryLib.BayesianGame.IsIncentiveCompatiblePlan.iConvexComb
+#print axioms GameTheoryLib.BayesianGame.isIncentiveCompatiblePlan_iff_isCorrelatedEquilibrium
+#print axioms GameTheoryLib.PersuasionGame.isMediated_iff
+#print axioms GameTheoryLib.PersuasionGame.IsNoisyTalkEquilibrium.isMediated
+#print axioms GameTheoryLib.Examples.CarrierPigeon.eq_single_of_isCheapTalkEquilibrium
+#print axioms GameTheoryLib.Examples.CarrierPigeon.isNoisyTalkEquilibrium_pigeon
+#print axioms GameTheoryLib.Examples.CarrierPigeon.senderPayoff_le
+#print axioms GameTheoryLib.Examples.CarrierPigeon.receiverPayoff_le
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

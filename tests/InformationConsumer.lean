@@ -639,3 +639,18 @@ example {T : Fin 3 → Type} [∀ i, Fintype (T i)] [∀ i, DecidableEq (T i)]
     · exact ⟨i, .inl (by simp [hu, ha])⟩
 
 end Implementation
+
+section Mediation
+
+open BayesianGame Convexity
+
+-- An equilibrium without communication is the case of a machine that says nothing. So it is
+-- incentive compatible to let a mediator simulate it.
+example {N : Type*} [Fintype N] [DecidableEq N] {T A : N → Type*} [∀ i, DecidableEq (T i)]
+    (p : StdSimplex ℝ (∀ i, T i)) (u : (∀ i, T i) → (∀ i, A i) → N → ℝ)
+    (σ : ∀ i, T i → StdSimplex ℝ (Unit × (Unit → A i)))
+    (h : (withMachine p u fun _ => .single fun _ => ()).IsBayesianEquilibrium σ) :
+    IsIncentiveCompatiblePlan p u (simulate (fun _ => .single fun _ => ()) σ) :=
+  isIncentiveCompatiblePlan_simulate h
+
+end Mediation

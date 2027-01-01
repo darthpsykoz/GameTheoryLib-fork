@@ -2698,6 +2698,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SharedMachine.le_half_of_nash
 #print axioms GameTheoryLib.Examples.SharedMachine.kalaiSmorodinsky_shop
 
+-- The consistent value of Maschler and Owen (8BI)
+#print axioms GameTheoryLib.HyperplaneGame.card_mul_consistentValue
+#print axioms GameTheoryLib.HyperplaneGame.eq_consistentValue_iff
+#print axioms GameTheoryLib.HyperplaneGame.consistentValue_toHyperplane
+#print axioms GameTheoryLib.HyperplaneGame.sum_consistentValue_reduced
+#print axioms GameTheoryLib.HyperplaneGame.satisfiesAverageAxioms_iff
+#print axioms GameTheoryLib.Examples.CoinExchange.consistentValue_coins
+#print axioms GameTheoryLib.Examples.CoinExchange.no_rule
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

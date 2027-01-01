@@ -693,6 +693,8 @@ GameTheoryLib/
 │   ├── MarketCopies.lean                 only prices stay in the core of many copies (Phase 8AQ)
 │   ├── NTU.lean                          games without transferable utility & Scarf's theorem
 │   ├── Egalitarian.lean                  the egalitarian value without transferable utility (Phase 8AZ)
+│   ├── ConsistentValue.lean              the value of Maschler and Owen for fixed rates of exchange (Phase 8BI)
+│   ├── AverageConsistency.lean           it is the only rule that is consistent on average (Phase 8BI)
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
 │   ├── PotentialGames.lean               Shapley values & exact potential games
 │   ├── ReducedGame.lean                  consistency of the core & the prenucleolus
@@ -1169,6 +1171,7 @@ Active module flow:
   MathlibExtras/KakutaniFan ──► MathlibExtras/KKMS
   MathlibExtras/KKMS + Coalitional/Balanced ──► Coalitional/NTU
   Coalitional/{NTU, WeightedShapley} ──► Coalitional/Egalitarian
+  Coalitional/{NTU, ShapleyConsistency} ──► Coalitional/ConsistentValue ──► Coalitional/AverageConsistency
   Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy ──► Coalitional/MarketPrices ──► Coalitional/EqualTreatment
   MathlibExtras/{OrthantSeparation, ShapleyFolkman} + Coalitional/MarketPrices ──► Coalitional/PriceGap
   MathlibExtras/Atomless ──► MathlibExtras/DivisibleMeasure

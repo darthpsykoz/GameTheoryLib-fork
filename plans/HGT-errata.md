@@ -30,6 +30,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [A few sensitive players](#a-few-sensitive-players) | Ch. 46 `[KhS02]`, Corollary 10, p. 1789 | False for all players, counterexample and repair for finitely many actions proved |
 | [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
 | [The mean loss of a buyer](#the-mean-loss-of-a-buyer) | Ch. 50 `[ACD02]`, §2, p. 1906 | Wrong formula, conclusion stands |
+| [Players who can replace each other](#players-who-can-replace-each-other) | Ch. 55 `[McL02]`, §8.3, Theorem 8.3.3, p. 2112 | Theorem false as printed, corrected version proved |
 | [The answer to an interval](#the-answer-to-an-interval) | Ch. 59 `[Ban02]`, §5, p. 2226 | Misprint, corrected version proved |
 | [Damages for a lost investment](#damages-for-a-lost-investment) | Ch. 60 `[BeKo02]`, §2.3, p. 2239 | Conclusion has the wrong direction, corrected version proved |
 | [Objections that depend on the own type](#objections-that-depend-on-the-own-type) | Ch. 61 `[Palf02]`, proof of Theorem 21, p. 2308 | Step not clear, repaired version proved |
@@ -269,6 +270,21 @@ In the formula for $p^\alpha(s,b)$, the seller's side is written as $c(b,\alpha)
 For a uniform quality $v$ and the value $\beta v$ for the buyer, the chapter has $E[\beta v-s\mid v\le s]=(\beta/2-1)s^2$. The
 conditional mean is $(\beta/2-1)s$. With the factor $s^2$, it is the mean over all qualities, where the qualities above $s$ count as zero. The
 condition $\beta<2$ is the same, so the conclusion stands. See [5AB](5AB.md).
+
+## Players who can replace each other
+
+Theorem 8.3.3 is about *hyperplane games*. In such a game, the members of each coalition $S$ can reach all payoffs $x$ with $\sum_{i \in S} a_i^S x_i \le b(S)$.
+The theorem says that the consistent value is the only rule that is efficient, symmetric, covariant and globally consistent. Here *symmetric* means that substitutes get the same payoff. The
+chapter calls $i$ and $j$ substitutes if, for every coalition $S$ without both of them, $i$ can reach the same with $S$ as $j$ can. It asks nothing about coalitions that contain both players.
+
+This is enough for games with transferable utility, but not here. Let two players get $0$ alone, and let them reach all $x$ with $x_1 + 2 x_2 \le 2$ together. By the printed definition, they are
+substitutes. The consistent value is $(1, 1/2)$, so it is not symmetric. In fact, no rule is efficient, symmetric and covariant in this sense: symmetry gives $(2/3, 2/3)$. But
+if player 2 uses another unit, then the sum of both payoffs is at most $2$, and symmetry gives $(1, 1)$. In the old unit, this is $(1, 1/2)$. Lean proves this as `no_rule` in
+[CoinExchange.lean](../GameTheoryLib/Examples/Coalitional/CoinExchange.lean).
+
+**Repair.** Also ask that coalitions with both players do not change if $i$ and $j$ exchange their payoffs (`AreSubstitutes`). With this definition, the theorem is true
+(`satisfiesAverageAxioms_iff` in [AverageConsistency.lean](../GameTheoryLib/Coalitional/AverageConsistency.lean)). Theorem 8.3.4 uses the same definition of symmetry, and there the consistent value is
+not symmetric in this sense either. We did not read the papers of Maschler and Owen, Orshan, and Hart, so the mistake may only be in the survey.
 
 ## The answer to an interval
 

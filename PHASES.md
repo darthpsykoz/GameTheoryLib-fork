@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BF | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BH | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BI | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10O | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4519,6 +4519,17 @@ In phase 8AX, we ask how much one player can lose when new players arrive. Here,
 **Example.** A new player [shares the machine](GameTheoryLib/Examples/Coalitional/SharedMachine.lean) of one player. At the Nash solution, only this player loses. At the Kalai–Smorodinsky solution, another player also loses half, and this helps nobody.
 
 **Plan & Read.** [Implementation plan](plans/8BH.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §6.5.
+
+### 8BI Fair shares with fixed rates of exchange
+
+The members of a coalition can exchange payoffs, but not one for one. Each coalition has its own fixed rates. Maschler and Owen extend the Shapley value to these *hyperplane games*.
+
+- [x] **[The consistent value](GameTheoryLib/Coalitional/ConsistentValue.lean).** The players arrive in a random order, and everybody takes as much as possible (`HyperplaneGame.consistentValue`). Efficiency and balanced contributions determine this value (`HyperplaneGame.eq_consistentValue_iff`). If all rates are one, then it is the Shapley value (`HyperplaneGame.consistentValue_toHyperplane`).
+- [x] **[Consistent on average](GameTheoryLib/Coalitional/AverageConsistency.lean).** In the reduced games of Hart and Mas-Colell, the value can change. But the average over all reduced games of one size does not change (`HyperplaneGame.sum_consistentValue_reduced`). No other efficient, symmetric and covariant rule has this property (`HyperplaneGame.satisfiesAverageAxioms_iff`).
+
+**Example.** Two players use [different coins](GameTheoryLib/Examples/Coalitional/CoinExchange.lean). With the notion of symmetry that is printed in the chapter, no rule is left. So we use a stronger notion, see the [errata](plans/HGT-errata.md#players-who-can-replace-each-other).
+
+**Plan & Read.** [Implementation plan](plans/8BI.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[McL02]` §8.3.
 
 ---
 

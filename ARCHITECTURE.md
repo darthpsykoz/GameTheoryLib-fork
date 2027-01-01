@@ -226,6 +226,9 @@ GameTheoryLib/
 │   ├── SavageProbability.lean            Savage's theorem: probabilities from comparisons (Phase 2BQ)
 │   ├── SavagePreference.lean             Savage's conditions for choices between acts (Phase 2BR)
 │   ├── SavageUtility.lean                Savage's theorem: subjective expected utility (Phase 2BR)
+│   ├── AdditiveIntegral.lean             expected values for additive probabilities (Phase 2BS)
+│   ├── SavageIntegral.lean               Savage's theorem for all acts (Phase 2BS)
+│   ├── SavageCharacterization.lean       the converse of Savage's theorem (Phase 2BS)
 │   ├── AccidentLaw.lean                  standards of care for an injurer and a victim (Phase 2BI)
 │   ├── ContractDamages.lean              expectation and reliance damages for a broken contract (Phase 2BI)
 │   ├── VoluntaryGifts.lean               gifts for a public good are too small (Phase 8AV)
@@ -891,6 +894,7 @@ Active module flow:
   MathlibExtras/LinearProgramming + NormalForm/ExpectedUtility ──► NormalForm/ComparativeProbability
   NormalForm/FineComparison ──► NormalForm/SavageProbability
   NormalForm/SavageProbability ──► NormalForm/SavagePreference ──► NormalForm/SavageUtility
+  NormalForm/SavageUtility ──► NormalForm/AdditiveIntegral ──► NormalForm/SavageIntegral ──► NormalForm/SavageCharacterization
   MathlibExtras/SimplexProduct + NormalForm/{ExpectedUtility, MixedStrategy} ──► NormalForm/ComparisonUtility
   NormalForm/ChoiceFunctions ──► NormalForm/ThresholdPreference
   NormalForm/BestResponseEquivalence ──► NormalForm/RiskDominance

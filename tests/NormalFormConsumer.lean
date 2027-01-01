@@ -1414,3 +1414,15 @@ example {X : Type*} (P : (Fin 3 → X) → (Fin 3 → X) → Prop) : ¬ IsSavage
   exact not_finite (Fin 3)
 
 end SavageUtility
+
+section SavageIntegral
+
+-- If the outcomes are numbers, then the utility is bounded. So the utility `n` for the outcome `n`
+-- is not possible.
+example {S : Type*} {P : (S → ℕ) → (S → ℕ) → Prop} (h : IsSavagePreference P)
+    (h₇ : IsDominancePreference P) : ∃ u : ℕ → ℝ, (∃ M, ∀ n, |u n| ≤ M) ∧
+      ∀ m n, P (fun _ => m) (fun _ => n) ↔ u n < u m := by
+  obtain ⟨π, u, hπ, -, hb, hu⟩ := h.exists_meanValue h₇
+  exact ⟨u, hb, fun m n => by rw [hu, hπ.meanValue_const, hπ.meanValue_const]⟩
+
+end SavageIntegral

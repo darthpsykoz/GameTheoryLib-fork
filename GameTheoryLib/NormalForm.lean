@@ -1,6 +1,7 @@
 module
 
 public import GameTheoryLib.NormalForm.AccidentLaw
+public import GameTheoryLib.NormalForm.AdditiveIntegral
 public import GameTheoryLib.NormalForm.ApprovalElection
 public import GameTheoryLib.NormalForm.ApprovalLevels
 public import GameTheoryLib.NormalForm.ApprovalVoting
@@ -66,6 +67,8 @@ public import GameTheoryLib.NormalForm.ReplicatorPaths
 public import GameTheoryLib.NormalForm.ReplicatorRationalizable
 public import GameTheoryLib.NormalForm.RiskDominance
 public import GameTheoryLib.NormalForm.Satisfaction
+public import GameTheoryLib.NormalForm.SavageCharacterization
+public import GameTheoryLib.NormalForm.SavageIntegral
 public import GameTheoryLib.NormalForm.SavagePreference
 public import GameTheoryLib.NormalForm.SavageProbability
 public import GameTheoryLib.NormalForm.SavageUtility

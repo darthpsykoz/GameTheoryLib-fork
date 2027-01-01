@@ -19,8 +19,8 @@ probability is unique, and the utility function is unique up to its zero and its
 (`IsSavagePreference.actUtility_unique`).
 
 This holds for all acts with finitely many outcomes. For acts with infinitely many outcomes, Savage
-has another condition `P7`, which is not in this file. If there are only finitely many outcomes at
-all, then the converse also holds (`isSavagePreference_iff`).
+has another condition `P7`; see `GameTheoryLib.NormalForm.SavageIntegral`. If there are only
+finitely many outcomes at all, then the converse also holds (`isSavagePreference_iff`).
 
 For the proof, replace all outcomes of an act by the best and the worst one, with the shares from
 `IsSavagePreference.exists_share`. Then the act is a bet on an event, and the expected utility is

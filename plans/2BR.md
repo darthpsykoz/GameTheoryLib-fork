@@ -18,4 +18,4 @@ Follow `[Fis94]` §7, Theorem 7.1. The chapter describes the steps of the proof 
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: condition P7, acts with infinitely many outcomes, and the theorem that the utility function is bounded.
+Condition P7, acts with infinitely many outcomes, and the theorem that the utility function is bounded are in [phase 2BS](2BS.md).

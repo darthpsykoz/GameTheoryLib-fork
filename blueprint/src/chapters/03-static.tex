@@ -96,6 +96,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.NondegenerateGames} and \leanmod{GameTheoryLib.MathlibExtras.PolytopeEdges}.
   \item \textbf{Games with many players:}
         \leanmod{GameTheoryLib.NormalForm.LargeGames}.
+  \item \textbf{Political parties with free entry:}
+        \leanmod{GameTheoryLib.NormalForm.FreeEntry}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -5875,4 +5877,67 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   In both sequences, all players but one or two get $1$ for the second action and $0$ for the first action. So they use the second action. Let $c$ be the number of players who use the first action. In the first sequence,
   the last player gets $0$ for the second action, and $\max(-1, 1 - 2c)$ for the first one. If $c = 0$, then the first action is better for this player. If $c = 1$, then the second action is better.
   In the second sequence, the payoffs of the last two players only depend on $c \in \{0, 1, 2\}$. One of them wants $c = 1$, and the other one does not. Each of them can change $c$ by one.
+\end{proof}
+
+\section{Political parties with free entry}
+
+\begin{definition}[Entry equilibria and seat equilibria]
+  \label{def:entry-equilibrium}
+  \lean{GameTheoryLib.partySupport, GameTheoryLib.IsEntryEquilibrium, GameTheoryLib.IsSeatEquilibrium}
+  \leanok
+  Let $A$ be a set of positions, and let $u_i(a)$ be the payoff of voter $i$ for position $a$. For a finite set $X$ of positions, let $S(a; X)$ be the set of voters who like $a$ better than all other positions in $X$. Let $\mathcal{W}$ be a family of groups that are large enough, for example all groups with at least $m$ voters.
+  \begin{enumerate}
+    \item The set $X$ is an \emph{entry equilibrium} if, for all $a \in A$, $S(a; X) \in \mathcal{W}$ if and only if $a \in X$~\cite[Definition~7.2]{Greenberg1994}.
+    \item The set $X$ is a \emph{seat equilibrium} for $k$ seats if $|X| = k$ and $|S(b; X \cup \{b\})| \le |S(a; X \cup \{b\})|$ for all $a \in X$ and $b \notin X$~\cite[Definition~7.4]{Greenberg1994}.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Greenberg and Weber]
+  \label{thm:entry-equilibrium}
+  \lean{GameTheoryLib.exists_isEntryEquilibrium, GameTheoryLib.exists_forall_le_ncard_partySupport_iff}
+  \leanok
+  \uses{def:entry-equilibrium, def:single-peaked}
+  Let $A$ be finite and linearly ordered, and let all voters have single-peaked preferences. If all groups that contain a group in $\mathcal{W}$ are in $\mathcal{W}$, then there is an entry equilibrium. In particular, there is one for each quota $m$~\cite[Theorem~7.3]{Greenberg1994},~\cite{GreenbergWeber1985}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Single peaks are only used as follows: if $a < b < c$ and $i$ likes $a$ better than $b$, then $i$ likes $a$ better than $c$, and the same for $a > b > c$. So only the two neighbors of a position matter.
+
+  Put a fixed party at $r$, and look for an equilibrium $X_r$ of the positions $a < r$. We show by induction on $r$ that it exists. At the end, we use the same step without a party at $r$. Call $a < r$ \emph{good} if there is an equilibrium $X_a$ on the left of $a$, and $a$ survives between $X_a$ and $r$.
+  First let $b < r$, and let $c$ be the last party in some equilibrium $X_b$. Then the other parties in $X_b$ are an equilibrium on the left of $c$. Also, $c$ survives between them and $b$, so it survives between them and $r$. Hence $c$ is good.
+
+  If there is a good position, let $a$ be the largest one, and let $X_r = X_a \cup \{a\}$. The positions up to $a$ are as they should be. Assume that a party at $b$ with $a < b < r$ would survive. Take an equilibrium $X_b$. If its last party is after $a$, then this party is good. Otherwise, $b$ also survives between $X_b$ and $r$, so $b$ is good.
+  Both are not possible, because $a$ is the largest good position. If no position is good, then the same argument shows that $X_r = \emptyset$ is an equilibrium.
+\end{proof}
+
+\begin{proposition}[Large groups cannot gain]
+  \label{prop:entry-stable}
+  \lean{GameTheoryLib.IsEntryEquilibrium.exists_le, GameTheoryLib.IsEntryEquilibrium.nonempty}
+  \leanok
+  \uses{def:entry-equilibrium}
+  Let $X$ be an entry equilibrium.
+  \begin{enumerate}
+    \item Let all groups that contain a group in $\mathcal{W}$ be in $\mathcal{W}$, and let $\emptyset \notin \mathcal{W}$. Then for each $S \in \mathcal{W}$ and $a \in A$, there are $i \in S$ and $b \in X$ with $u_i(a) \le u_i(b)$.
+    \item If $A$ is not empty and the group of all voters is in $\mathcal{W}$, then $X$ is not empty.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  If all members of $S$ like $a$ better than all $b \in X$, then $S \subseteq S(a; X)$. So $a \in X$, and the members like $a$ better than $a$, which is not possible. If $X = \emptyset$, then $S(a; X)$ contains all voters.
+\end{proof}
+
+\begin{proposition}[Eight voters]
+  \label{prop:eight-voters}
+  \lean{GameTheoryLib.Examples.EightVoters.isSinglePeaked, GameTheoryLib.Examples.EightVoters.isEntryEquilibrium, GameTheoryLib.Examples.EightVoters.not_isSeatEquilibrium, GameTheoryLib.Examples.EightVoters.not_isEntryEquilibrium}
+  \leanok
+  \uses{def:entry-equilibrium, def:single-peaked}
+  Let the positions be at $0, 1, 3, 6$, and let the voters live at $0, 0, 0, 1, 1, 3, 6, 8$. The payoff is minus the distance. The preferences are single-peaked. For the quota $3$, the positions $0$ and $3$ are an entry equilibrium. But for two seats, there is no seat equilibrium. This is an example for~\cite[Theorem~7.5]{Greenberg1994}.
+  For three voters and three positions with $u_i(a) = (i + a) \bmod 3$ and the quota $2$, there is no entry equilibrium.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  There are only finitely many cases. Lean checks all of them.
 \end{proof}

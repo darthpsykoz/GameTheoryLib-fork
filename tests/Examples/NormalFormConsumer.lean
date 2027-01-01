@@ -1517,3 +1517,16 @@ example (n : ℕ) : ¬ ∃ σ : Fin (n + 1) → Bool, ∀ i a,
   SensitivePlayer.not_exists_one n (by norm_num)
 
 end LargeGames
+
+section EightVoters
+
+-- Three voters cannot gain together with another position.
+example {S : Set (Fin 8)} (hS : 3 ≤ S.ncard) (a : Fin 4) :
+    ∃ i ∈ S, ∃ b ∈ ({0, 2} : Finset (Fin 4)), EightVoters.payoff i a ≤ EightVoters.payoff i b :=
+  EightVoters.isEntryEquilibrium.exists_le (fun _ _ h hS => hS.trans (Set.ncard_le_ncard h))
+    (by simp) hS a
+
+-- The parties at the two ends are not an equilibrium for two seats.
+example : ¬ IsSeatEquilibrium 2 EightVoters.payoff {0, 3} := EightVoters.not_isSeatEquilibrium _
+
+end EightVoters

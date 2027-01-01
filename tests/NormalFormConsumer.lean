@@ -1152,3 +1152,25 @@ example {B : Type} [Fintype B] [Nonempty B] {v : B → Convexity.StdSimplex ℝ 
   exact ⟨σ, fun i b => (hσ i rfl b).2⟩
 
 end LargeGames
+
+section FreeEntry
+
+-- If a party needs more than half of the votes, then at most one party survives.
+example {N A : Type} [Fintype N] [Finite A] [LinearOrder A] {u : N → A → ℝ} {p : N → A}
+    (hu : ∀ i, IsSinglePeaked (u i) (p i)) :
+    ∃ X : Finset A, (∀ a, Fintype.card N < 2 * (partySupport u X a).ncard ↔ a ∈ X) ∧
+      X.card ≤ 1 := by
+  obtain ⟨X, hX⟩ := exists_isEntryEquilibrium (W := fun S => Fintype.card N < 2 * S.ncard)
+    (fun S T h hS => hS.trans_le (Nat.mul_le_mul_left 2 (Set.ncard_le_ncard h))) hu
+  refine ⟨X, hX, Finset.card_le_one.2 fun a ha b hb => ?_⟩
+  by_contra hab
+  have hdisj : Disjoint (partySupport u X a) (partySupport u X b) :=
+    Set.disjoint_left.2 fun i h₁ h₂ => (h₁ b hb (Ne.symm hab)).not_gt (h₂ a ha hab)
+  have h₁ := (hX a).2 ha
+  have h₂ := (hX b).2 hb
+  have h₃ := Set.ncard_union_eq hdisj
+  have h₄ := Set.ncard_le_card (partySupport u X a ∪ partySupport u X b)
+  rw [Nat.card_eq_fintype_card] at h₄
+  omega
+
+end FreeEntry

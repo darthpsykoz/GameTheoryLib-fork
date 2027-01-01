@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BC | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BD | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1459,6 +1459,18 @@ In 2BB, three sellers on a street have an equilibrium with random places, but th
 - [x] **[The equilibrium](GameTheoryLib/NormalForm/ThreeSellers.lean).** So it is a Nash equilibrium that all three sellers do this (`isNashEquilibrium_three_middleHalf`). Each of them gets $1/3$ on average (`payoff_three_middleHalf`).
 
 **Plan & Read.** [Implementation plan](plans/2BC.md). `[GT92]` §4.1.
+
+### 2BD An odd number of equilibria
+
+A game with two players is *nondegenerate* if a mixed strategy never has more pure best responses than it uses actions. So there are no unnecessary ties.
+
+- [x] **[The number is odd](GameTheoryLib/NormalForm/NondegenerateGames.lean).** A nondegenerate game has finitely many Nash equilibria in mixed strategies, and their number is odd (`TwoPlayerGame.HasFewBestResponses.odd_ncard_isNashEquilibrium`). In particular, there is an equilibrium. This proof does not need a fixed-point theorem.
+- [x] **[Almost all games](GameTheoryLib/NormalForm/NondegenerateGames.lean).** If the payoffs are drawn at random with a density, then the game is nondegenerate with probability one (`TwoPlayerGame.ae_hasFewBestResponses`).
+- [x] **[Walks along edges](GameTheoryLib/MathlibExtras/PolytopeEdges.lean).** In a polytope without degenerate corners, each edge has two ends (`exists_unique_other_vertex`). The argument of Lemke and Howson counts these ends (`even_ncard_complementary`).
+
+**Example.** Two friends choose one of [two meeting points](GameTheoryLib/Examples/NormalForm/MeetingPoint.lean). If both places are equally good, then there are three equilibria. If the second place is worth nothing, then the game is degenerate and there are exactly two equilibria.
+
+**Plan & Read.** [Implementation plan](plans/2BD.md). `[vSt02]` §2.
 
 ---
 

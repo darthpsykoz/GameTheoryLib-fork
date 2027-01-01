@@ -1490,3 +1490,14 @@ example : (scaledGame (fun i => if i then 3 else 2) (0 : ℤ) (-1) (-4) (-6)).Is
     not_isExactPotentialGame⟩
 
 end WeightedPrisonersDilemma
+
+section MeetingPoint
+
+-- The number of equilibria is even, so the theorem shows again that this game is degenerate.
+example : ¬ (Examples.MeetingPoint.game 0).HasFewBestResponses := by
+  intro h
+  have h₁ := h.odd_ncard_isNashEquilibrium.2
+  rw [Examples.MeetingPoint.ncard_eq_two] at h₁
+  exact absurd h₁ (by decide)
+
+end MeetingPoint

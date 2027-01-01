@@ -92,6 +92,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.DiscontinuousMixed} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineMixed}.
   \item \textbf{Random places for three sellers:}
         \leanmod{GameTheoryLib.NormalForm.ThreeSellers}.
+  \item \textbf{The number of equilibria:}
+        \leanmod{GameTheoryLib.NormalForm.NondegenerateGames} and \leanmod{GameTheoryLib.MathlibExtras.PolytopeEdges}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -5692,4 +5694,91 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{lem:middle-half-share, lem:places-shares}
   By Lemma~\ref{lem:middle-half-share}, each place in $[\frac14, \frac34]$ gives $\frac13$ against the other two. So $\mu$ also gives $\frac13$, and no place gives more. For mixed deviations, it is enough to look at fixed places.
+\end{proof}
+
+\begin{lemma}[Edges of simple polytopes]
+  \label{lem:polytope-edges}
+  \lean{GameTheoryLib.MathlibExtras.finite_vertices, GameTheoryLib.MathlibExtras.exists_unique_other_vertex, GameTheoryLib.MathlibExtras.even_ncard_complementary}
+  \leanok
+  Let $Z = \{z \in \mathbb{R}^n : f_c(z) \le b_c \text{ for all } c\}$ for finitely many linear functions $f_c$. Suppose that for each direction $d \ne 0$ there is some
+  $c$ with $f_c(d) > 0$. Suppose also that $f_c(z) = b_c$ for at most $n$ of the $c$, for each $z \in Z$. Call $c$ \emph{tight} at $z$ if $f_c(z) = b_c$.
+  \begin{enumerate}
+    \item There are finitely many $z \in Z$ with $n$ tight $c$.
+    \item Let $z \in Z$ have $n$ tight $c$, and let $L$ contain $n - 1$ of them. Then there is exactly one other $w \in Z$ with $n$ tight $c$
+          at which all $c \in L$ are tight.
+    \item Let $n \ge 1$, and let the $c$ be the pairs $(i, \beta)$ with $i \in \{1, \dots, n\}$ and $\beta \in \{0, 1\}$. Then the number of $z \in Z$ such that, for each $i$,
+          $(i, 0)$ or $(i, 1)$ is tight at $z$ is finite and even.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  From a point $z \in Z$ one can walk in each direction $d \ne 0$ until some new $c$ with $f_c(d) > 0$ is tight. If $n$ of the $c$ are tight at $z$, then $f_c(d) = 0$ for all
+  these $c$ is impossible, because then more than $n$ would be tight at the end of the walk. This gives the first part. For the second part, there is a direction $d \ne 0$ with
+  $f_c(d) = 0$ for all $c \in L$, because these are only $n - 1$ equations. The last tight $c$ at $z$ does not have $f_c(d) = 0$, so we can choose the sign of $d$ such that $f_c(d) < 0$. Walk from $z$ to
+  the end $w$. All points of $Z$ at which $L$ is tight are between $z$ and $w$, and strictly between them only $L$ is tight.
+
+  For the third part, fix a label $k$. Let $W$ contain the points with $n$ tight $c$ at which each label $i \ne k$ has a tight pair $(i, \beta)$. Count the pairs of a point in $W$ and a choice of
+  one tight $(i, \beta)$ for each $i \ne k$. By the second part, each choice belongs to no point or to two points, so the result is even. If label $k$ is also there, then each label has exactly
+  one tight pair, and there is one choice. If label $k$ is missing, then another label has two tight pairs, and the number of choices is even. So the number of points of the first kind is
+  even.
+\end{proof}
+
+\begin{definition}[Nondegenerate games]
+  \label{def:nondegenerate-game}
+  \lean{GameTheoryLib.pureBestResponses, GameTheoryLib.TwoPlayerGame.HasFewBestResponses}
+  \leanok
+  A game with two players is \emph{nondegenerate} if, for each mixed strategy of one player, the number of pure best responses of the other player is at most
+  the number of actions with a positive probability~\cite[Definition~2.6]{VonStengel2002}.
+\end{definition}
+
+\begin{theorem}[An odd number of equilibria]
+  \label{thm:odd-equilibria}
+  \lean{GameTheoryLib.TwoPlayerGame.HasFewBestResponses.odd_ncard_isNashEquilibrium}
+  \leanok
+  \uses{def:nondegenerate-game, def:strategic-mixed-extension, def:nash-eq}
+  Let two players have finite nonempty sets of actions. If the game is nondegenerate, then it has finitely many Nash equilibria in mixed strategies, and their number is
+  odd~\cite[Theorem~2.8]{VonStengel2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:polytope-edges}
+  Let $A$ and $B$ be the sets of actions. Add a constant such that all payoffs $u(a, b)$ and $w(a, b)$ are positive. Let $Z$ contain the vectors $(x, y) \ge 0$ in $\mathbb{R}^A \times \mathbb{R}^B$ with
+  $\sum_b u(a, b) y_b \le 1$ for all $a$ and $\sum_a w(a, b) x_a \le 1$ for all $b$. There is one pair of inequalities for each action: the action is not used, or its payoff is
+  one. If $y \ne 0$, then the actions of the first player with the payoff one are best responses to $y / \sum_b y_b$. So by nondegeneracy, at most $|A| + |B|$ inequalities are tight at each
+  point. By Lemma~\ref{lem:polytope-edges}, the number of points at which each pair has a tight inequality is even. One of these points is $0$. The other ones are the equilibria,
+  divided by the best payoffs: if one of the two vectors is zero, then the payoffs of the other player are zero and not one, so the other vector is zero as well.
+\end{proof}
+
+\begin{theorem}[Almost all games are nondegenerate]
+  \label{thm:generic-nondegenerate}
+  \lean{GameTheoryLib.TwoPlayerGame.ae_hasFewBestResponses, GameTheoryLib.TwoPlayerGame.ae_odd_ncard_isNashEquilibrium}
+  \leanok
+  \uses{def:nondegenerate-game, def:strategic-mixed-extension, def:nash-eq}
+  Let $A$ and $B$ be finite. For almost all pairs of payoff matrices in $\mathbb{R}^{A \times B} \times \mathbb{R}^{A \times B}$, with respect to the Lebesgue measure, the game is nondegenerate. So if $A$ and $B$ are
+  not empty, then almost all games have a finite and odd number of Nash equilibria in mixed strategies. The source explains this in §2.6~\cite{VonStengel2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:odd-equilibria}
+  Let $y$ use the actions in $S \subseteq B$, and let there be more than $|S|$ best responses. Choose a best response $a_0$ and different other best responses $a_s$ for $s \in S$. Then
+  $\sum_{t \in S} (u(a_s, t) - u(a_0, t)) y_t = 0$ for all $s \in S$, so the matrix $(u(a_s, t) - u(a_0, t))_{s, t \in S}$ is singular. This matrix is linear in $u$, and for some $u$ it
+  is the identity. So it is singular only on a set of measure zero. There are finitely many choices of $S$, $a_0$ and $(a_s)_{s \in S}$.
+\end{proof}
+
+\begin{proposition}[Two meeting points]
+  \label{prop:meeting-point}
+  \lean{GameTheoryLib.Examples.MeetingPoint.hasFewBestResponses, GameTheoryLib.Examples.MeetingPoint.ncard_eq_three, GameTheoryLib.Examples.MeetingPoint.not_hasFewBestResponses, GameTheoryLib.Examples.MeetingPoint.ncard_eq_two}
+  \leanok
+  \uses{def:nondegenerate-game, def:strategic-mixed-extension, def:nash-eq}
+  Two players choose one of two places. Both get $1$ if they meet at the first place, $d$ if they meet at the second place, and $0$ otherwise. For $d = 1$, the game is nondegenerate and has exactly three Nash equilibria
+  in mixed strategies. For $d = 0$, the game is degenerate and has exactly two.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let $p$ and $q$ be the probabilities of the first place. The equilibria are $(1, 1)$, $(0, 0)$ and $(\frac12, \frac12)$ for $d = 1$, and $(1, 1)$ and $(0, 0)$ for $d = 0$. In the second game,
+  both places are best responses to the second place.
 \end{proof}

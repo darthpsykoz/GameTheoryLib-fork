@@ -1128,3 +1128,12 @@ example : ∫ b : Set.Icc (0 : ℝ) 1, (b : ℝ)
   norm_num
 
 end ThreeSellers
+
+section NondegenerateGames
+
+-- A nondegenerate game has an equilibrium, without a fixed-point theorem.
+example {A B : Type} [Finite A] [Finite B] [Nonempty A] [Nonempty B] {G : TwoPlayerGame A B ℝ}
+    (hG : G.HasFewBestResponses) : ∃ μ, G.toStrategicGame.mixedExtension.IsNashEquilibrium μ :=
+  Set.nonempty_of_ncard_ne_zero hG.odd_ncard_isNashEquilibrium.2.pos.ne'
+
+end NondegenerateGames

@@ -690,6 +690,7 @@ GameTheoryLib/
 │   ├── VotingChaos.lean                  McKelvey's theorem on chains of votes (Phase 8AA)
 │   ├── Agenda.lean                       sequences of votes & the top cycle (Phase 8AB)
 │   ├── AgendaVoting.lean                 voters who look ahead (Phase 8AB)
+│   ├── Amendments.lean                   votes on amendments & the Banks set (Phase 8AY)
 │   ├── StableSet.lean                    the stable sets of von Neumann & Morgenstern (Phase 8AC)
 │   ├── Influence.lean                    how often a group can decide a vote (Phase 8AD)
 │   ├── InfluenceBound.lean               not all influences are small (Hart, Phase 8AD)
@@ -1096,7 +1097,7 @@ Active module flow:
   MathlibExtras/LinearProgramming + Coalitional/{Balanced, Nucleolus} ──► Coalitional/Kohlberg ──► Coalitional/Bankruptcy
   Coalitional/{Kohlberg, LeastCore, VotingGame} ──► Coalitional/WeightedMajority
   Coalitional/WeightedMajority ──► Coalitional/Nakamura ──► Coalitional/SpatialVoting ──► Coalitional/VotingChaos
-  Coalitional/Nakamura ──► Coalitional/Agenda ──► Coalitional/AgendaVoting
+  Coalitional/Nakamura ──► Coalitional/Agenda ──► Coalitional/AgendaVoting ──► Coalitional/Amendments
   Coalitional/{Domination, WeightedMajority} ──► Coalitional/StableSet
   Coalitional/VotingGame ──► Coalitional/Influence ──► Coalitional/InfluenceBound
   MathlibExtras/CubeVariance + Coalitional/InfluenceBound ──► Coalitional/InfluenceLogBound

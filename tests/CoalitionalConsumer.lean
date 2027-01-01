@@ -1142,3 +1142,22 @@ example : ∃ G : BargainingGame (Fin 3), G.IsComprehensive ∧ G.disagreement =
   exact ⟨G, hG, hd, h.trans_lt (by norm_num)⟩
 
 end NewPlayers
+
+section Amendments
+
+open CoalitionalGame
+
+-- The voters look ahead and vote on amendments in some order of all options. Then the result is not
+-- worse for all of them than another option.
+example {N A : Type*} [Fintype N] [Nonempty N] [Finite A] {G : CoalitionalGame N ℝ}
+    {u : N → A → ℕ} (hG : G.IsVotingGame)
+    (hG' : ∀ S T, G.worth S = 1 → G.worth T = 1 → ∃ i ∈ S, i ∈ T)
+    (hR : ∀ a b, a ≠ b → G.Defeats u a b ∨ G.Defeats u b a) (x : A) (l : List A)
+    (hl : (x :: l).Nodup) (hall : ∀ b, b ∈ x :: l) (b : A) :
+    ¬ ∀ i, u i ((Agenda.amendments x l).result G fun i => (Agenda.amendments x l).lookAhead G u i) <
+      u i b := by
+  rw [Agenda.result_lookAhead hG]
+  exact not_forall_lt_of_mem_banksSet hG' hR
+    ((Agenda.exists_winner_amendments_iff hR fun _ _ h => h.asymm hG').1 ⟨x, l, hl, hall, rfl⟩) b
+
+end Amendments

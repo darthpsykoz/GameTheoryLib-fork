@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Coalitional.Agenda
 public import GameTheoryLib.Coalitional.AgendaVoting
+public import GameTheoryLib.Coalitional.Amendments
 public import GameTheoryLib.Coalitional.Assignment
 public import GameTheoryLib.Coalitional.AssignmentEntrants
 public import GameTheoryLib.Coalitional.AssignmentPrices

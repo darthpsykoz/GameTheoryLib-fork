@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AY | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AX | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AY | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4283,6 +4283,17 @@ Some players divide a gain. Then new players arrive who also have a claim. The a
 **Example.** Two [gardens](GameTheoryLib/Examples/Coalitional/ThreeGardens.lean) share a water pipe. When a third garden is added at the other side of the second one, the first garden gains at the Nash solution.
 
 **Plan & Read.** [Implementation plan](plans/8AX.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §§6.2, 6.3 and 6.5.
+
+### 8AY Votes on amendments
+
+Two options meet in a vote, the winner meets the next option, and so on. This is how many parliaments vote on a bill and its amendments. The voters look ahead. In 8AB, the agenda could have any form. Here only the order of the options is free.
+
+- [x] **[The Banks set](GameTheoryLib/Coalitional/Amendments.lean).** An option wins for some order of all options if and only if it is in the Banks set (`Agenda.exists_winner_amendments_iff`). The set is not empty (`nonempty_banksSet`).
+- [x] **[Good properties](GameTheoryLib/Coalitional/Amendments.lean).** No winner is worse for all voters than another option (`CoalitionalGame.not_forall_lt_of_mem_banksSet`). An option that is covered by another one never wins (`notMem_banksSet_of_covers`). An option that defeats all others always wins (`banksSet_eq_singleton`).
+
+**Example.** In the example of 8AB, a bad option can win for some agenda. With votes on [amendments](GameTheoryLib/Examples/Coalitional/RejectedAmendment.lean), it never wins, and each other option can win.
+
+**Plan & Read.** [Implementation plan](plans/8AY.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ban02]` §3.
 
 ---
 

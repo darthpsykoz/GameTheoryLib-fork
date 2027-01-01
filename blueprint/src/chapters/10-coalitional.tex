@@ -20,6 +20,7 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.Bargaining.RiskAversion} studies what happens if one of them becomes more cautious.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.RiskSensitivity} shows that this is related to the units of the utilities, and
 \leanmod{GameTheoryLib.Coalitional.Bargaining.DisagreementPoint} changes the payoffs without an agreement.
+\leanmod{GameTheoryLib.Coalitional.Bargaining.Directional} finds all solutions for which nobody waits.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.NewPlayers} and \leanmod{GameTheoryLib.Coalitional.Bargaining.Guarantees} study what happens if new players arrive.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.Multiplication} treats payoffs that are products.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.RandomDictator} compares bargaining with a coin toss, and
@@ -5153,4 +5154,63 @@ In this section, every player can give up a part of the gain: all payoff vectors
 \begin{proof}
   \leanok
   The agreements are all $x \ge 0$ with $x_1 / 10 + x_2 \le 1$.
+\end{proof}
+
+\section{Bargaining with an uncertain disagreement point}
+
+\begin{definition}[Agreement rules]
+  \label{def:agreement-rule}
+  \lean{GameTheoryLib.Bargaining.IsFeasibleSet, GameTheoryLib.Bargaining.IsAgreementRule, GameTheoryLib.Bargaining.IsDisagreementConcave}
+  \leanok
+  A \emph{feasible set} is a nonempty closed convex set $S \subsetneq \mathbb{R}^N$ such that all $y \le x$ with $x \in S$ and $y \ne x$ are interior points of $S$. An \emph{agreement rule} $f$ gives each interior point $d$ of $S$ a point $f(d) \in S$ with $f(d) \ge d$ such that no $y \in S$ has $y_i > f_i(d)$ for all $i$. It is \emph{concave in the disagreement point} if each $f_i$ is concave on the interior of $S$~\cite[\S5.2]{Thomson1994}.
+\end{definition}
+
+\begin{definition}[Directional solutions]
+  \label{def:directional-solution}
+  \lean{GameTheoryLib.Bargaining.directional}
+  \leanok
+  For $\delta \in \mathbb{R}^N$, the \emph{directional solution} is $d \mapsto d + t \delta$ for the supremum $t$ of all $t$ with $d + t \delta \in S$~\cite[\S5.2]{Thomson1994}.
+\end{definition}
+
+\begin{theorem}[Nobody wants to wait]
+  \label{thm:directional-concave}
+  \lean{GameTheoryLib.Bargaining.IsFeasibleSet.isGreatest_step, GameTheoryLib.Bargaining.IsFeasibleSet.isAgreementRule_directional, GameTheoryLib.Bargaining.IsFeasibleSet.isDisagreementConcave_directional}
+  \leanok
+  \uses{def:agreement-rule, def:directional-solution}
+  Let there be finitely many players. Let $S$ be a feasible set, and let $\delta \ge 0$ with $\delta \ne 0$. Then the largest step in the direction $\delta$ exists for all $d \in S$. The directional solution is an agreement rule, and it is concave in the disagreement point.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Some $p$ with $p_i > 0$ for all $i$ is bounded above on $S$, so the steps are bounded. If $d + t \delta \in S$ and $d' + t' \delta \in S$, then the same mixture of these points is in $S$.
+\end{proof}
+
+\begin{theorem}[The theorem of Chun and Thomson]
+  \label{thm:chun-thomson}
+  \lean{GameTheoryLib.Bargaining.IsFeasibleSet.isDisagreementConcave_iff_exists_directional}
+  \leanok
+  \uses{def:agreement-rule, def:directional-solution}
+  Let there be finitely many players, and let $S$ be a feasible set. Then $f$ is an agreement rule that is concave in the disagreement point if and only if there is some $\delta \ge 0$ with $\delta \ne 0$ such that $f$ is the directional solution for $\delta$ at all interior points of $S$~\cite[Theorem~12]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:directional-concave}
+  Let $g(d) = f(d) - d \ge 0$. Take a ball in $S$ that touches the boundary at some $x$, with the normal vector $p$. Then $p_i > 0$ for all $i$, and $p \cdot g(d) \le p \cdot (x - d)$. Let $c_i$ be the supremum of $g_i(d) / p \cdot (x - d)$. By concavity, the quotient does not decrease on the way from $d$ to $x$. Near $x$, all directions into the half space $p \cdot v < 0$ are possible, so concavity shows that all $c_i$ are almost reached at one common point. Hence $\sum_i p_i c_i \le 1$.
+
+  Now let $u = g(d)$. For $s \ge 1$, concavity gives $f(f(d) - s u) \le f(d)$, and then these are equal. So $s u_i \le c_i \, p \cdot (x - f(d)) + c_i s \, p \cdot u$. For large $s$, this gives $u_i \le c_i \, p \cdot u$. The sum with the weights $p_i$ shows that these are equalities. So $u$ is a multiple of $c$ for all $d$. The other direction is Theorem~\ref{thm:directional-concave}.
+\end{proof}
+
+\begin{proposition}[Waiting for a job offer]
+  \label{prop:job-offer}
+  \lean{GameTheoryLib.Examples.JobOffer.isFeasibleSet_business, GameTheoryLib.Examples.JobOffer.isDisagreementConcave_equalGains, GameTheoryLib.Examples.JobOffer.nash_values, GameTheoryLib.Examples.JobOffer.nash_wait, GameTheoryLib.Examples.JobOffer.not_isDisagreementConcave_nash}
+  \leanok
+  \uses{def:agreement-rule, def:directional-solution}
+  Two partners can reach all payoffs with $x_1 + 2 x_2 \le 3$ and $2 x_1 + x_2 \le 3$. The disagreement point is $(0, 0)$ or $(1, 0)$ with equal probabilities. The solution with equal gains is concave in the disagreement point. A solution that maximizes the product of the gains gives $(1, 1)$ and $(5/4, 1/2)$ in the two cases, and $(1, 1)$ for the expected disagreement point $(1/2, 0)$. So the first partner gets $1$ now and $9/8$ on average by waiting, and this solution is not concave.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:directional-concave}
+  For equal gains, take $\delta = (1, 1)$ in Theorem~\ref{thm:directional-concave}. The products are maximal by the inequality of the arithmetic and the geometric mean.
 \end{proof}

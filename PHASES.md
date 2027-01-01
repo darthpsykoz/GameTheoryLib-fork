@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BC | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BE | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BF | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4452,6 +4452,17 @@ Players who cannot agree can toss a coin: one of them is chosen and takes the be
 **Example.** [Two heirs](GameTheoryLib/Examples/Coalitional/TwoHeirs.lean) share a painting. If they want equal gains, then one of them would prefer to toss a coin. With the Nash solution, both get exactly what the coin gives them on average.
 
 **Plan & Read.** [Implementation plan](plans/8BE.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §§4.1 and 4.2.
+
+### 8BF Bargaining with an uncertain disagreement point
+
+The players do not know yet what happens without an agreement. They can agree now, with the expected disagreement point, or wait.
+
+- [x] **[Directional solutions](GameTheoryLib/Coalitional/Bargaining/Directional.lean).** They go from the disagreement point in a fixed direction until they reach the boundary. Then nobody wants to wait (`isDisagreementConcave_directional`).
+- [x] **[The theorem of Chun and Thomson](GameTheoryLib/Coalitional/Bargaining/Directional.lean).** There are no other solutions with this property (`isDisagreementConcave_iff_exists_directional`). We do not assume that the solution is continuous. But we assume that a player who gives up payoffs makes a gain possible for everybody.
+
+**Example.** One of [two partners waits for a job offer](GameTheoryLib/Examples/Coalitional/JobOffer.lean). With equal gains, nobody wants to wait. With the Nash solution, this partner gets `1` today and `9 / 8` on average tomorrow.
+
+**Plan & Read.** [Implementation plan](plans/8BF.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §5.2.
 
 ---
 

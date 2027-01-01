@@ -1273,3 +1273,16 @@ example {G : BargainingGame (Fin 2)} (hG : G.IsComprehensive) :
     fun _ _ => rfl).2.1 G hG 0
 
 end RandomDictator
+
+section Directional
+
+open Bargaining
+
+-- If a solution is concave, then the gains at two disagreement points have the same direction.
+example {S : Set (Fin 3 → ℝ)} (hS : IsFeasibleSet S) {f : (Fin 3 → ℝ) → Fin 3 → ℝ}
+    (hf : IsAgreementRule S f) (hc : IsDisagreementConcave S f) :
+    ∃ δ : Fin 3 → ℝ, ∀ d ∈ interior S, ∃ t : ℝ, f d = d + t • δ := by
+  obtain ⟨δ, -, -, h⟩ := hS.isDisagreementConcave_iff_exists_directional.1 ⟨hf, hc⟩
+  exact ⟨δ, fun d hd => ⟨_, h d hd⟩⟩
+
+end Directional

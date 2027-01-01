@@ -4401,7 +4401,7 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
   \lean{GameTheoryLib.PublicEconomy.exists_isLindahl_iff, GameTheoryLib.PublicEconomy.isLindahl_withMoney, GameTheoryLib.PublicEconomy.exists_isLindahl_isStable, GameTheoryLib.PublicEconomy.withMoney}
   \leanok
   \uses{def:public-economy, def:lindahl}
-  Let money be the only private good, and let $u_i(x, y) = x + b_i(y)$ for $y \in C$, where $C$ and $b_i$ are as in the lemma. Let $y$ cost $c(y)$. There are $q_i$ with $\sum_i q_i = c$ that give a Lindahl equilibrium at $y$ if and only if $y$ maximizes $\sum_i b_i - c$ on $C$. If more public goods are never bad, then this program is also stable. Compare~\cite[Theorem~2.1C]{Kurz1994} for general preferences.
+  Let money be the only private good, and let $u_i(x, y) = x + b_i(y)$ for $y \in C$, where $C$ and $b_i$ are as in the lemma. Let $y$ cost $c(y)$. There are $q_i$ with $\sum_i q_i = c$ that give a Lindahl equilibrium at $y$ if and only if $y$ maximizes $\sum_i b_i - c$ on $C$. Let $y$ be such a maximum. If $y + z \in C$ and $b_i(y + z) \ge b_i(y)$ for all $z \in C$ and all $i$, then one of these equilibria exists and its program is stable. Compare~\cite[Theorem~2.1C]{Kurz1994} for general preferences.
 \end{theorem}
 
 \begin{proof}

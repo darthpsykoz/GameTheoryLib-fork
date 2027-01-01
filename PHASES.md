@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BF | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1482,6 +1482,17 @@ The payoff of a player depends on the own action and on the shares of the player
 **Examples.** [Seekers and avoiders](GameTheoryLib/Examples/NormalForm/SeekersAvoiders.lean) choose one of two places. There is never a pure equilibrium, but there is a pure profile at which nobody can gain more than `5 / n`. In the second example, one or two [players are very sensitive](GameTheoryLib/Examples/NormalForm/SensitivePlayer.lean) to the choices of the others. Then somebody can always gain at least `1`, for any number of players. This contradicts Corollary 10 of the source as it is printed.
 
 **Plan & Read.** [Implementation plan](plans/2BE.md). `[KhS02]` §§3.1 and 10.2.
+
+### 2BF Political parties with free entry
+
+Parties choose positions on a line, and each voter votes for the favorite one. A party survives if at least $m$ voters like it better than all others. In an *entry equilibrium*, all parties survive, and no party with another position would survive.
+
+- [x] **[Equilibria exist](GameTheoryLib/NormalForm/FreeEntry.lean)** for each quota $m$, if all voters have single-peaked preferences (`exists_forall_le_ncard_partySupport_iff`). This is a theorem of Greenberg and Weber. It is also true for other rules that say which groups are large enough (`exists_isEntryEquilibrium`).
+- [x] **[Groups cannot gain](GameTheoryLib/NormalForm/FreeEntry.lean).** In an entry equilibrium, no group that is large enough has a position that all of its members like better than all parties (`IsEntryEquilibrium.exists_le`).
+
+**Example.** [Eight voters](GameTheoryLib/Examples/NormalForm/EightVoters.lean) live on a line with four positions. If a party needs three votes, then two parties are an entry equilibrium. But if the parliament has two seats, then each pair of parties leaves a place for a third one with more votes than one of them. With preferences that go around in a circle, free entry fails, too.
+
+**Plan & Read.** [Implementation plan](plans/2BF.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Gre94]` §7.
 
 ---
 

@@ -1935,6 +1935,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SensitivePlayer.isTight_two
 #print axioms GameTheoryLib.Examples.SensitivePlayer.not_exists_two
 
+-- Phase 2BF · Political parties with free entry
+#print axioms GameTheoryLib.exists_isEntryEquilibrium
+#print axioms GameTheoryLib.exists_forall_le_ncard_partySupport_iff
+#print axioms GameTheoryLib.IsEntryEquilibrium.exists_le
+#print axioms GameTheoryLib.Examples.EightVoters.isEntryEquilibrium
+#print axioms GameTheoryLib.Examples.EightVoters.not_isSeatEquilibrium
+#print axioms GameTheoryLib.Examples.EightVoters.not_isEntryEquilibrium
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

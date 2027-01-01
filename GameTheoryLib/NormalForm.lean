@@ -25,6 +25,7 @@ public import GameTheoryLib.NormalForm.EquilibriumManifold
 public import GameTheoryLib.NormalForm.Existence
 public import GameTheoryLib.NormalForm.Experiments
 public import GameTheoryLib.NormalForm.FavoriteLottery
+public import GameTheoryLib.NormalForm.FreeEntry
 public import GameTheoryLib.NormalForm.HotellingLine
 public import GameTheoryLib.NormalForm.Implementation
 public import GameTheoryLib.NormalForm.Improvement
@@ -77,8 +78,8 @@ Strategic, two-player, zero-sum, mixed, correlated, and constrained normal-form 
 existence of equilibria, perfect and proper equilibria, rationalizable strategies, dominance and
 its order, improvement dynamics, potential and congestion games, weakly acyclic games,
 supermodular games, smoothness, Stackelberg commitment, variational inequalities, Hodge
-decomposition, rules of a game that lead to a goal, votes over options on a line, the veto power
-of groups, sellers who choose places and prices, many sellers on a line,
+decomposition, rules of a game that lead to a goal, votes over options on a line, parties with
+free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,
 and minimax theory.
 -/

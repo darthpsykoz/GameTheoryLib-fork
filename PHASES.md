@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10Q | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10R | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -5460,6 +5460,17 @@ In a prisoners' dilemma with a fixed number of rounds, nobody cooperates in an e
 **Example.** In the [prisoners' dilemma](GameTheoryLib/Examples/Repeated/LastRoundTemptation.lean), both players work in all $T$ rounds if a gain of $1/T$ does not matter.
 
 **Plan & Read.** [Implementation plan](plans/10Q.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.5.
+
+### 10R Agreements that nobody wants to renegotiate
+
+A threat can be a subgame-perfect equilibrium and still be bad for all players. After a deviation, they would rather forget about it and start again. In a weakly renegotiation-proof equilibrium, this does not happen: for no two histories, all players prefer what follows after the first one.
+
+- [x] **[Good punishments](GameTheoryLib/Repeated/Discounted/Renegotiation.lean).** A profile can be played forever if each player can be punished in such a way that the others do not lose. This works for each large discount factor (`RepeatedGame.eventually_isWeaklyRenegotiationProof`).
+- [x] **They are necessary.** For two players and finitely many actions, each weakly renegotiation-proof equilibrium needs such punishments (`RepeatedGame.IsWeaklyRenegotiationProof.exists_punishment`). The book refers to Farrell and Maskin for the proof, and our proof is our own.
+
+**Examples.** In the [prisoners' dilemma](GameTheoryLib/Examples/Repeated/PaidPenance.lean), a player who shirked works once while the other player shirks, and then all is forgiven. This works for $\delta \ge 1/3$. To shirk forever is not renegotiation proof. In the product-choice game, a firm cannot always offer high quality in such an equilibrium.
+
+**Plan & Read.** [Implementation plan](plans/10R.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.6.2.
 
 ---
 

@@ -476,6 +476,7 @@ GameTheoryLib/
 │   │   ├── PureMinmax.lean                 pure individual rationality and attainment
 │   │   ├── PureFolk.lean                   fixed-length punishments and pure folk theorems
 │   │   ├── NonEquivalentUtilities.lean     NEU and full-dimensional games
+│   │   ├── Renegotiation.lean              punishments that the others like (Phase 10R)
 │   │   ├── Behavioral.lean                 expected payoffs, one-shot deviations and pure embedding
 │   │   ├── BehavioralGeneration.lean       indifference on support and self-generation
 │   │   ├── MixedMinmax.lean                independent punishments and two-player security values
@@ -1025,6 +1026,7 @@ Active module flow:
   MathlibExtras/{SimplexTracking, ProductLaw} + Repeated/Discounted/PenalCodes
       ──► Repeated/Discounted/Convexification ──► PureMinmax ──► PureFolk
   MathlibExtras/CoordinateSeparation + Repeated/Discounted/PureFolk ──► NonEquivalentUtilities
+  Repeated/Discounted/{NashReversion, PureFolk} ──► Repeated/Discounted/Renegotiation
   Repeated/Discounted/{OneShot, PureMinmax} ──► Repeated/Finite/Defs
   MathlibExtras/AverageTracking + Repeated/Finite/Defs ──► Repeated/Finite/FolkTheorem
   Repeated/Finite/Defs ──► Repeated/Finite/SubgamePerfect

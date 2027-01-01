@@ -98,6 +98,9 @@ learning in the \texttt{Repeated/} pillar.
         \leanmod{GameTheoryLib.Repeated.Finite.AlmostPerfect} has two kinds of almost perfect profiles
         for a fixed number of rounds. In \leanmod{GameTheoryLib.Repeated.Finite.LongHorizon}, the
         infinite game is a limit of long games.
+  \item \textbf{Renegotiation (Phase~10R).}
+        \leanmod{GameTheoryLib.Repeated.Discounted.Renegotiation} has equilibria in which the players
+        never want to forget about a punishment and start again.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4624,4 +4627,95 @@ The stage game is played $T$ times. Round $t$ has the weight $\delta^t$, for $0 
   \leanok
   \uses{thm:radner-cooperation, thm:almost-perfect-dominant, thm:long-horizon-limit, prop:nash-reversion-examples}
   A player gains exactly $1$ by shirking, whatever the other player does. Use the theorems above with $g = 1$ and $M = 3$.
+\end{proof}
+
+\section{Agreements that nobody wants to renegotiate}
+
+The stage game is repeated forever with the discount factor $0 \le \delta < 1$. For a profile $\sigma$ and a history $h$, let $V_i(\sigma|_h)$ be the normalized payoff of player $i$ in the rounds after $h$.
+
+\begin{definition}[Weakly renegotiation proof]
+  \label{def:renegotiation-proof}
+  \lean{GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof}
+  \leanok
+  \uses{def:repeated-game}
+  A subgame-perfect equilibrium $\sigma$ is \emph{weakly renegotiation proof} if there are no two histories $h$ and $h'$ with $V_i(\sigma|_h) < V_i(\sigma|_{h'})$ for all players $i$~\cite[Definition~4.6.2]{MailathSamuelson2006}.
+\end{definition}
+
+\begin{proposition}[Two simple cases]
+  \label{prop:renegotiation-simple}
+  \lean{GameTheoryLib.RepeatedGame.isWeaklyRenegotiationProof_const, GameTheoryLib.RepeatedGame.not_isWeaklyRenegotiationProof_nashReversion}
+  \leanok
+  \uses{def:renegotiation-proof, def:nash-eq}
+  Let there be at least one player.
+  \begin{enumerate}
+    \item Let the payoffs be bounded. To play a Nash equilibrium of the stage game after each history is weakly renegotiation proof.
+    \item Let $u_i(p) < u_i(a)$ for all players $i$. The following plan is not weakly renegotiation proof: play $a$ until somebody deviates, and then play $p$ forever.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:friedman-nash-reversion}
+  In~(1), all continuation payoffs are equal. In~(2), compare the start of the game with a history after a deviation.
+\end{proof}
+
+\begin{theorem}[Punishments that the others like]
+  \label{thm:renegotiation-sufficient}
+  \lean{GameTheoryLib.RepeatedGame.penance, GameTheoryLib.RepeatedGame.outcome_penance, GameTheoryLib.RepeatedGame.isWeaklyRenegotiationProof_penance, GameTheoryLib.RepeatedGame.eventually_isWeaklyRenegotiationProof}
+  \leanok
+  \uses{def:renegotiation-proof, prop:simple-strategies}
+  Let there be at least two players, and let the payoffs be bounded. Let $c$ and $a^i$, for each player $i$, be actions of all players in the stage game with $u_j(a^i) \ge u_j(c)$ for all $j \ne i$.
+  \begin{enumerate}
+    \item Let $u_i(a^i) < u_i(c)$ for all $i$. Let $\pi_i = (1 - \delta^L)\, u_i(a^i) + \delta^L u_i(c)$. Suppose that for all players $i$, all $j \ne i$, all actions $x$ of $i$ and all actions $y$ of $j$,
+      \begin{align*}
+        (1 - \delta)\, u_i(x, c_{-i}) + \delta \pi_i &\le u_i(c), \\
+        u_i(x, a^i_{-i}) &\le \pi_i, \\
+        (1 - \delta)\, u_j(y, a^i_{-j}) + \delta \pi_j &\le u_j(c).
+      \end{align*}
+      Then the following plan is weakly renegotiation proof: play $c$ forever, and if player $i$ alone deviates, then play $a^i$ for $L$ rounds and return to $c$.
+    \item Let there be finitely many players. For each $i$, let there be a number $d_i < u_i(c)$ with $u_i(x, a^i_{-i}) \le d_i$ for all actions $x$ of $i$. Then for each discount factor that is close enough to $1$, some weakly renegotiation-proof equilibrium plays $c$ forever. For two players, this is a part of~\cite[Proposition~4.6.2]{MailathSamuelson2006}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{prop:simple-strategies}
+  If $n$ rounds of a punishment of $i$ are left, then each player $j$ gets $(1 - \delta^n)\, u_j(a^i) + \delta^n u_j(c)$. This is at least $u_j(c)$ for $j \ne i$, and it is at most $u_i(c)$ and at least $\pi_i$ for $j = i$. So the three conditions of~(1) exclude a gain from one deviation. Two punishments of the same player $i$ are not strictly ranked: if fewer rounds are left, then this is better for $i$ and not better for the others. In all other cases, some player gets at least $u_j(c)$ after the first history and at most $u_j(c)$ after the second one.
+
+  For~(2), let $M_i$ be a bound for the payoffs of $i$. Choose $L$ with $L\,(u_i(c) - u_i(a^i)) > M_i - u_i(c)$ for all $i$. Then the conditions of~(1) hold for each $\delta$ that is close enough to $1$.
+\end{proof}
+
+\begin{theorem}[Such punishments are necessary]
+  \label{thm:renegotiation-necessary}
+  \lean{GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof.exists_punishment}
+  \leanok
+  \uses{def:renegotiation-proof}
+  Let $i$ and $j$ be the only players, and let the stage game have finitely many action profiles. Let $\sigma$ be weakly renegotiation proof with the payoffs $v_i$ and $v_j$. Then there are actions $a$ with $u_i(x, a_{-i}) \le v_i$ for all actions $x$ of $i$, and $u_j(a) \ge v_j$. This is the other part of~\cite[Proposition~4.6.2]{MailathSamuelson2006}, and it is due to~\cite{FarrellMaskin1989}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:one-shot-deviation}
+  Let $C$ be the closure of the set of all continuation payoffs $(V_i(\sigma|_h), V_j(\sigma|_h))$. It is compact. No point of $C$ is strictly better in both coordinates than another point of $C$. Among the points of $C$ with the smallest first coordinate, let $z$ have the largest second coordinate. So $z_i \le v_i$. Also $z_j \ge v_j$: this follows from the choice of $z$ if $z_i = v_i$, and because the points are not strictly ranked if $z_i < v_i$.
+
+  Take histories whose continuation payoffs tend to $z$. There are finitely many action profiles and $C$ is compact. So we can assume that the same actions $a$ are prescribed after all these histories, and that the payoffs after the next round tend to some $z' \in C$. In the limit, a deviation $x$ of $i$ gives $(1 - \delta)\, u_i(x, a_{-i}) + \delta z_i \le z_i$, because no continuation payoff of $i$ is smaller than $z_i$. So $u_i(x, a_{-i}) \le z_i \le v_i$.
+
+  If $z'_i = z_i$, then $z'_j \le z_j$ by the choice of $z$. If $z'_i > z_i$, then $z'_j \le z_j$ because the points are not strictly ranked. Now $z_j = (1 - \delta)\, u_j(a) + \delta z'_j$ gives $u_j(a) \ge z_j \ge v_j$.
+\end{proof}
+
+\begin{proposition}[A penance, and a game without one]
+  \label{prop:paid-penance}
+  \lean{GameTheoryLib.Examples.PaidPenance.dilemma, GameTheoryLib.Examples.PaidPenance.not_isWeaklyRenegotiationProof_grimTrigger, GameTheoryLib.Examples.PaidPenance.isWeaklyRenegotiationProof_penance, GameTheoryLib.Examples.PaidPenance.productChoice, GameTheoryLib.Examples.PaidPenance.not_always_high}
+  \leanok
+  \uses{def:renegotiation-proof}
+  \begin{enumerate}
+    \item In the prisoners' dilemma, both players get $2$ if they work and $0$ if they shirk. Who shirks alone gets $3$, and the other one gets $-1$. To shirk forever after a deviation is not weakly renegotiation proof, for each $\delta$. Now let a player who shirked alone work in the next round while the other player shirks, and then both work again. This is weakly renegotiation proof for $\delta \ge 1/3$~\cite[Example~4.6.3]{MailathSamuelson2006}.
+    \item A firm chooses high or low quality, and a customer chooses the expensive or the cheap product. For high quality, the firm and the customer get $(2, 3)$ with the expensive product and $(0, 2)$ with the cheap one. For low quality, they get $(3, 0)$ and $(1, 1)$. For each $\delta$, no weakly renegotiation-proof equilibrium always plays high quality and the expensive product~\cite[Example~4.6.4]{MailathSamuelson2006}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:renegotiation-simple, thm:renegotiation-sufficient, thm:renegotiation-necessary}
+  For the penance, take $L = 1$. The conditions become $(3\delta - 1)(1 - \delta) \ge 0$ and $3\delta - 1 \ge 0$, and some conditions that are always true. In the second game, the customer gets at least $3$ only with high quality and the expensive product. But then low quality gives the firm $3$, and this is more than $2$.
 \end{proof}

@@ -1099,3 +1099,17 @@ example : ∃ σ, (LastRoundTemptation.dilemma (δ := 0) le_rfl one_pos).IsExAnt
   LastRoundTemptation.work_in_all_rounds le_rfl one_pos (by norm_num)
 
 end LastRoundTemptation
+
+section PaidPenance
+
+open GameTheoryLib.Examples
+
+-- For the discount factor one half, both players can work forever without a threat that is bad for
+-- both of them.
+example : ∃ σ, (PaidPenance.dilemma (δ := 1 / 2) (by norm_num)
+    (by norm_num)).IsWeaklyRenegotiationProof σ ∧
+      ∀ t, (PaidPenance.dilemma (δ := 1 / 2) (by norm_num) (by norm_num)).outcome σ t =
+        fun _ => false :=
+  ⟨_, PaidPenance.isWeaklyRenegotiationProof_penance _ _ (by norm_num)⟩
+
+end PaidPenance

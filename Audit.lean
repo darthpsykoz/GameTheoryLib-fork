@@ -3154,6 +3154,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.LastRoundTemptation.shirk_with_discounting
 #print axioms GameTheoryLib.Examples.LastRoundTemptation.work_with_discounting
 
+-- Phase 10R · Agreements that nobody wants to renegotiate
+#print axioms GameTheoryLib.RepeatedGame.isWeaklyRenegotiationProof_const
+#print axioms GameTheoryLib.RepeatedGame.not_isWeaklyRenegotiationProof_nashReversion
+#print axioms GameTheoryLib.RepeatedGame.isWeaklyRenegotiationProof_penance
+#print axioms GameTheoryLib.RepeatedGame.eventually_isWeaklyRenegotiationProof
+#print axioms GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof.exists_punishment
+#print axioms GameTheoryLib.Examples.PaidPenance.not_isWeaklyRenegotiationProof_grimTrigger
+#print axioms GameTheoryLib.Examples.PaidPenance.isWeaklyRenegotiationProof_penance
+#print axioms GameTheoryLib.Examples.PaidPenance.not_always_high
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

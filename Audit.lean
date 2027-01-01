@@ -2651,6 +2651,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ForwardOrJam.drops_after_each_history
 #print axioms GameTheoryLib.Examples.ForwardOrJam.exists_forward
 
+-- Phase 10L · Reputation
+#print axioms GameTheoryLib.MathlibExtras.Trajectory.le_expectedSum
+#print axioms GameTheoryLib.ReputationGame.finite_surprises
+#print axioms GameTheoryLib.ReputationGame.exists_forall_isBestReply
+#print axioms GameTheoryLib.ReputationGame.le_longPayoff_always
+#print axioms GameTheoryLib.ReputationGame.exists_forall_bound
+#print axioms GameTheoryLib.ReputationGame.exists_forall_le_longPayoff
+#print axioms GameTheoryLib.Examples.HonestShop.le_longPayoff
+#print axioms GameTheoryLib.Examples.HonestShop.isNashEquilibrium_bad
+#print axioms GameTheoryLib.Examples.HonestShop.isNashEquilibrium_good
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

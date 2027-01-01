@@ -110,6 +110,21 @@ theorem expectedSum_le (h₀ : 0 ≤ β) (h₁ : β < 1) (hr : ∀ n u x, |r n u
   let : MeasurableSingletonClass X := ⟨fun _ => trivial⟩
   exact integral_tsum_le p h₀ h₁ hr hB hW
 
+/-- A bounded family of lower estimates bounds the discrete path expectation from below. -/
+theorem le_expectedSum (h₀ : 0 ≤ β) (h₁ : β < 1) (hr : ∀ n u x, |r n u x| ≤ R)
+    (hB : ∀ n u, |W n u| ≤ B)
+    (hW : ∀ n u, W n u ≤ (p n u).iConvexComb fun x => r n u x + β * W (n + 1) (Fin.snoc u x)) :
+    W 0 Fin.elim0 ≤ expectedSum β p r := by
+  have h := expectedSum_le p (r := fun n u x => -r n u x) (W := fun n u => -W n u)
+    (R := R) (B := B) h₀ h₁ (by simpa only [abs_neg] using hr)
+    (by simpa only [abs_neg] using hB) (by
+      intro n u
+      refine le_of_eq_of_le ?_ (neg_le_neg (hW n u))
+      simp only [mul_neg, ← neg_add, iConvexComb_eq_sum, Finsupp.sum, smul_neg,
+        Finset.sum_neg_distrib])
+  unfold expectedSum at h ⊢
+  simpa only [mul_neg, tsum_neg, integral_neg, neg_le_neg_iff] using h
+
 /-- Exact one-step identities determine the discrete path expectation. -/
 theorem expectedSum_eq (h₀ : 0 ≤ β) (h₁ : β < 1) (hr : ∀ n u x, |r n u x| ≤ R)
     (hB : ∀ n u, |W n u| ≤ B)

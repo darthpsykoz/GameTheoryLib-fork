@@ -289,6 +289,26 @@ example (p : Convexity.StdSimplex ℝ (Fin 2)) (hp : p.weights 0 = 1 / 4) :
 
 end HiddenState
 
+section HonestShop
+
+open Convexity GameTheoryLib.Examples.HonestShop VectorGame
+
+-- The bad equilibrium disappears if half of the shops are honest and the normal shops are patient:
+-- each equilibrium gives more than `1`.
+example {p : StdSimplex ℝ Bool} (hp : p.weights true = 1 / 2)
+    {σ : Bool → Strategy Bool Bool Bool} {τ : Strategy Bool Bool Bool}
+    (hσ : σ true = ReputationGame.always true)
+    (hE : (game p).IsNashEquilibrium (3 / 4) false σ τ) :
+    1 < (game p).longPayoff (3 / 4) (σ false) τ := by
+  have h := le_longPayoff (by rw [hp]; norm_num) (by norm_num) (by norm_num) hσ hE
+  have h₁ : Real.log (1 / p.weights true) / Real.log 2 = 1 := by
+    rw [hp]
+    norm_num
+  rw [h₁, Real.rpow_one] at h
+  linarith
+
+end HonestShop
+
 section LatePunishment
 
 -- A long-run equilibrium need not be a uniform equilibrium, although some uniform equilibrium

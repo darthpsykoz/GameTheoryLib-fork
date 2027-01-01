@@ -12,6 +12,8 @@ public import GameTheoryLib.ExtensiveForm.Kuhn
 public import GameTheoryLib.ExtensiveForm.MovesInOrder
 public import GameTheoryLib.ExtensiveForm.NormalForm
 public import GameTheoryLib.ExtensiveForm.PerfectRecall
+public import GameTheoryLib.ExtensiveForm.PlanChanges
+public import GameTheoryLib.ExtensiveForm.QuasiPerfect
 public import GameTheoryLib.ExtensiveForm.Sequential
 public import GameTheoryLib.ExtensiveForm.SequentialSubgame
 public import GameTheoryLib.ExtensiveForm.Simultaneous

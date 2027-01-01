@@ -613,6 +613,8 @@ GameTheoryLib/
 │   ├── BackwardInduction.lean            maximizing plans, continuation payoffs & pure SPE existence
 │   ├── SequentialSubgame.lean            sequential equilibria with perfect information or full reach
 │   ├── SubgameBeliefs.lean               sequential equilibria are subgame perfect (Phase 6K)
+│   ├── PlanChanges.lean                  changes of a plan after an information set (Phase 6L)
+│   ├── QuasiPerfect.lean                 proper equilibria lead to quasi-perfect equilibria (Phase 6L)
 │   ├── Simultaneous.lean                 shared labels within rounds & subgames after joint actions
 │   ├── BoardGame.lean                  (umbrella)
 │   ├── BoardGame/                        games on positions such as chess and Go (Phase 6D)
@@ -993,6 +995,8 @@ Active module flow:
   ExtensiveForm/{Kuhn, Visits} ──► ExtensiveForm/Sequential
   ExtensiveForm/Sequential + NormalForm/Perfect ──► ExtensiveForm/AgentForm
   ExtensiveForm/{AgentForm, BackwardInduction} ──► ExtensiveForm/SequentialSubgame ──► ExtensiveForm/SubgameBeliefs
+  ExtensiveForm/Sequential ──► ExtensiveForm/PlanChanges
+  NormalForm/Proper + ExtensiveForm/{AgentForm, PlanChanges} ──► ExtensiveForm/QuasiPerfect
   NormalForm/ZeroSum/SaddlePoint + ExtensiveForm/BackwardInduction ──► ExtensiveForm/ZeroSum/SaddlePoint
   ExtensiveForm/BoardGame/Defs ──► ExtensiveForm/BoardGame/Zermelo
   Dynamic/FeedbackNash + ExtensiveForm/Simultaneous ──► ExtensiveForm/FeedbackNash

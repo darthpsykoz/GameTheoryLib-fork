@@ -29,6 +29,9 @@ and Osborne and Rubinstein~\cite[Chs.~6, 11]{OsborneRubinstein1994}:
         \leanmod{GameTheoryLib.ExtensiveForm.AgentForm} proves existence.
         \leanmod{GameTheoryLib.ExtensiveForm.SequentialSubgame} compares them with subgame-perfect and Nash equilibria.
         \leanmod{GameTheoryLib.ExtensiveForm.SubgameBeliefs} shows that they are subgame perfect.
+  \item \textbf{Quasi-perfect equilibria (Phase~6L):}
+        \leanmod{GameTheoryLib.ExtensiveForm.PlanChanges} studies changes of a plan after one information set.
+        \leanmod{GameTheoryLib.ExtensiveForm.QuasiPerfect} shows that proper equilibria of the normal form lead to quasi-perfect equilibria.
   \item \textbf{The value of information (Phase~6G):}
         \leanmod{GameTheoryLib.ExtensiveForm.AddedInformation} splits information sets. This gives more strategies
         to a player, and \leanmod{GameTheoryLib.NormalForm.MoreStrategies} studies the effect.
@@ -764,6 +767,90 @@ of player $i$ from $x$ on.
   \uses{thm:sequential-full-reach, thm:perfect-equilibrium}
   Both profiles are Nash equilibria and reach both information sets, so Theorem~\ref{thm:sequential-full-reach} applies. Not pressing is weakly dominated, so a perfect
   equilibrium does not use it.
+\end{proof}
+
+\section{Quasi-perfect equilibria}
+
+We use the notation $P_b(x)$ and $u_i(b \mid x)$ from the last section. Players expect small mistakes of the other players, but not their own mistakes.
+
+\begin{definition}[Quasi-perfect equilibrium]
+  \label{def:quasi-perfect}
+  \lean{GameTheoryLib.ExtensiveGame.IsOptimalAt, GameTheoryLib.ExtensiveGame.IsQuasiPerfect}
+  \leanok
+  \uses{def:behavioral-perfect-recall}
+  Let $b$ be a behavioral profile, and let $h$ be an information set of player $i$. A behavioral strategy $\sigma$ of player $i$ is \emph{optimal at $h$ against $b$} if it maximizes
+  $\sum_{x \in h} P_b(x)\, u_i((\sigma, b_{-i}) \mid x)$ over all behavioral strategies. The profile $b$ is a \emph{quasi-perfect equilibrium} if there are profiles $b^n \to b$ that use all actions, such that for all $n$, all players $i$ and all their information sets $h$, the strategy $b_i$ is
+  optimal at $h$ against $b^n$~\cite[\S10.4]{HillasKohlberg2002}.
+\end{definition}
+
+\begin{lemma}[Changes after an information set]
+  \label{lem:plan-changes}
+  \lean{GameTheoryLib.GameTree.OnlyBelow, GameTheoryLib.GameTree.followers, GameTheoryLib.GameTree.PerfectRecall.onlyBelow_followers, GameTheoryLib.GameTree.behavioralPayoff_sub_of_onlyBelow, GameTheoryLib.GameTree.PerfectRecall.exists_depth, GameTheoryLib.GameTree.mem_reaching_iff}
+  \leanok
+  \uses{def:behavioral-perfect-recall}
+  Let player $i$ have perfect recall. For an information set $g$ of player $i$, let $F(g)$ contain $g$ and the information sets of player $i$ with a node after $g$.
+  \begin{enumerate}
+    \item Play meets the sets in $F(g)$ only after a visit to $g$. So let $\beta'$ and $\beta$ be strategies of player $i$ that only differ in $F(g)$. Then
+          \[ u_i(\beta', b_{-i}) - u_i(\beta, b_{-i}) = \sum_{x \in g} P_{(\beta, b_{-i})}(x) \bigl( u_i((\beta', b_{-i}) \mid x) - u_i((\beta, b_{-i}) \mid x) \bigr). \]
+    \item There is a number $d(h)$ for each information set of player $i$, with $d(h) > d(g)$ for all $h \in F(g)$ with $h \ne g$.
+    \item Let $b$ use all actions, and let all branches of chance moves have positive probabilities. A pure plan of player $i$ does not exclude $g$ by its own moves if and only if play reaches $g$ with a positive probability, when player $i$ uses the plan and the others use $b$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:perfect-recall-consequences}
+  If a node of $h$ comes after a node of $g$, then the record of own moves at $h$ contains $g$. By perfect recall, this holds for all nodes of $h$. So play cannot meet $h$ without a visit to $g$. The formula is then an induction on the tree. For~(2), take the length of the record. Part~(3) is also an induction on the tree.
+\end{proof}
+
+\begin{theorem}[Proper equilibria lead to quasi-perfect equilibria]
+  \label{thm:proper-quasi-perfect}
+  \lean{GameTheoryLib.ExtensiveGame.exists_isQuasiPerfect_of_isProperEquilibrium, GameTheoryLib.ExtensiveGame.exists_isQuasiPerfect}
+  \leanok
+  \uses{def:quasi-perfect, def:proper-equilibrium, def:realization-equivalent, def:extensive-to-normal}
+  Let there be finitely many players with perfect recall, and let all branches of chance moves have positive probabilities. For each proper equilibrium $\mu$ of the normal form, there is a quasi-perfect equilibrium $b$ such that $\mu_i$ and $b_i$ are realization equivalent for each player $i$~\cite[Theorem~6]{HillasKohlberg2002}. In particular, there is a quasi-perfect equilibrium.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:plan-changes, lem:deviation-value, lem:behavioral-to-mixed, thm:kuhn-theorem, thm:proper-equilibrium}
+  Let $\mu^n \to \mu$ be $\varepsilon_n$-proper. Let $b^n_i(a \mid h)$ be the conditional probability that a plan drawn from $\mu^n_i$ takes the action $a$ at $h$, if it does not exclude $h$. The profiles $b^n$ use all actions, and a subsequence converges to some $b$.
+
+  Let $b_i(a \mid h) > 0$. Consider the plans that take $a$ at $h$ and do not exclude $h$. Suppose that none of them is best at $h$ against $b^n$. Then change each such plan $s$ in $F(h)$ to a plan that is best at $h$. By Lemma~\ref{lem:plan-changes}, the new plan is strictly better than $s$ in the whole game, so $\mu^n_i(s)$ is at most $\varepsilon_n$ times the probability of the new plan. The new plan does not exclude $h$ either. So $b^n_i(a \mid h)$ is at most $\varepsilon_n$ times the number of plans, which is impossible for large $n$.
+
+  So each action that $b_i$ uses at $h$ is the first move of a plan that is best from $h$ on. By induction on the depth, from the last information sets to the first, $b_i$ is optimal at each information set. There are only finitely many actions, so this holds for all large $n$ at the same time.
+\end{proof}
+
+\begin{theorem}[Quasi-perfect equilibria and other concepts]
+  \label{thm:quasi-perfect-properties}
+  \lean{GameTheoryLib.ExtensiveGame.IsQuasiPerfect.exists_isSequentialEquilibrium, GameTheoryLib.ExtensiveGame.IsQuasiPerfect.isPerfectEquilibrium}
+  \leanok
+  \uses{def:quasi-perfect, def:sequential-equilibrium, def:perfect-equilibrium, def:extensive-to-normal}
+  Let there be finitely many players, and let all branches of chance moves have positive probabilities. Let $b$ be a quasi-perfect equilibrium.
+  \begin{enumerate}
+    \item There are beliefs $\mu$ such that $(b, \mu)$ is a sequential equilibrium.
+    \item If all players have perfect recall, then the mixed strategies that draw the action at each information set independently from $b$ are a perfect equilibrium of the normal form.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:deviation-value, lem:behavioral-to-mixed, thm:perfect-equilibrium}
+  For~(1), take a convergent subsequence of the beliefs for $b^n$. Divide the inequality at $h$ by $P_{b^n}(h) > 0$ and let $n \to \infty$. For~(2), $b_i$ is a best reply to $b^n$ in the whole game: a change of the strategy is a sum of gains at single information sets, and none of them is positive. Now use the characterization in Theorem~\ref{thm:perfect-equilibrium}.
+\end{proof}
+
+\begin{proposition}[Do you trust yourself?]
+  \label{prop:mountain-path}
+  \lean{GameTheoryLib.Examples.MountainPath.game, GameTheoryLib.Examples.MountainPath.isQuasiPerfect_walk, GameTheoryLib.Examples.MountainPath.weights_walk_eq_zero}
+  \leanok
+  \uses{def:quasi-perfect, def:extensive-game, def:perfect-equilibrium, thm:sequential-existence}
+  A hiker takes the bus and arrives, or walks to a junction with a right and a wrong path. The payoff is $1$ on arrival, and $0$ on the wrong path. To walk and then take the right path is a quasi-perfect equilibrium. But in every perfect equilibrium of the agent form, the hiker walks with probability zero.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:perfect-equilibrium}
+  There are no other players, so to walk and take the right path is always optimal. In the agent form, the agent at the junction makes a mistake with a positive probability, so walking gives less than $1$, and the bus gives $1$.
 \end{proof}
 
 \section{The value of information}

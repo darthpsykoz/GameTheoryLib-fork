@@ -700,6 +700,8 @@ GameTheoryLib/
 │   ├── NTUStructures.lean                several coalitions side by side, without transfers (Phase 8BK)
 │   ├── CoverDomination.lean              covers of a game have the same domination (Phase 8BL)
 │   ├── Seeing.lean                       convex, totally balanced & exact games in one picture (Phase 8BL)
+│   ├── IssueCommittees.lean              an equilibrium of committees that each decide one issue (Phase 8BM)
+│   ├── Ministries.lean                   three parties that share the ministries (Phase 8BM)
 │   ├── TaxGame.lean                      a public good that is paid by one tax (Phase 8BK)
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
@@ -1238,6 +1240,8 @@ Active module flow:
   Coalitional/{Balanced, CoalitionStructure, TotallyBalanced} ──► Coalitional/BalancedCover
   Coalitional/{BalancedCover, Domination} ──► Coalitional/CoverDomination
   Coalitional/{Balanced, Convex, TotallyBalanced} ──► Coalitional/Seeing ──► Examples/Coalitional/SixPartners
+  MathlibExtras/Brouwer ──► Coalitional/IssueCommittees
+  Coalitional/{IssueCommittees, Ministries} ──► Examples/Coalitional/ThreeMinistries
   Coalitional/Nucleolus ──► Coalitional/LeastCore
   Coalitional/{BalancedCover, LeastCore} ──► Coalitional/WeakEpsilonCore
   MathlibExtras/OrthantSeparation + Coalitional/WeakEpsilonCore ──► Coalitional/Technology ──► Coalitional/LargeMarket

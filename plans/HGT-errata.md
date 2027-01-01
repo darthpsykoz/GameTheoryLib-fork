@@ -324,6 +324,7 @@ Two candidates only know the probability of each vote. It is an increasing and d
 the position with the largest sum of the utilities. This can be false if the derivative is zero for equal utilities. For the function $(1+t^3)/2$ and five voters with
 the utilities $1+(g x-x^2)/20$ for $g=3,4,5,-6,0$, both candidates choose $0$ in an equilibrium on $[-1,1]$, but the sum is larger at $\frac35$ (`isSaddlePointOn_zero` and `sum_utility_lt` in
 [CubicVoters.lean](../GameTheoryLib/Examples/NormalForm/CubicVoters.lean)). Part (c) has the same assumption.
+The example does not satisfy the extra assumptions of part (a). If (a) and (b) are meant together, then the result is right for a strictly increasing function.
 
 **Repair.** Assume that the derivative is positive (`eq_and_isMaxOn_sum_of_isSaddlePointOn` and `eq_and_isMaxOn_sum_log_of_isSaddlePointOn` in
 [ProbabilisticVoting.lean](../GameTheoryLib/NormalForm/ProbabilisticVoting.lean)). See [2BT](2BT.md).

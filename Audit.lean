@@ -2863,6 +2863,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SixPartners.sees
 #print axioms GameTheoryLib.Examples.SixPartners.not_isExact
 
+-- Committees and ministries that each decide one issue (8BM)
+#print axioms GameTheoryLib.exists_isCommitteeEquilibrium
+#print axioms GameTheoryLib.Ministries.isStableAllocation_iff_of_lt
+#print axioms GameTheoryLib.Ministries.isStableAllocation_iff_median
+#print axioms GameTheoryLib.Ministries.exists_isStableAllocation
+#print axioms GameTheoryLib.Examples.ThreeMinistries.isStableAllocation_iff
+#print axioms GameTheoryLib.Examples.ThreeMinistries.defeats_middle
+#print axioms GameTheoryLib.Examples.ThreeMinistries.isCommitteeEquilibrium
+#print axioms GameTheoryLib.Examples.ThreeMinistries.not_majority_prefers
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

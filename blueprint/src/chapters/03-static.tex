@@ -110,6 +110,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.RiskDominance} and \leanmod{GameTheoryLib.Information.Bayesian.GlobalGame}.
   \item \textbf{When a number can describe a preference:}
         \leanmod{GameTheoryLib.NormalForm.OrdinalUtility} and \leanmod{GameTheoryLib.NormalForm.UtilityForms}.
+  \item \textbf{From comparisons to numbers:}
+        \leanmod{GameTheoryLib.NormalForm.PartialPreference} and \leanmod{GameTheoryLib.NormalForm.ComparativeProbability}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6590,4 +6592,81 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{thm:cantor-utility, thm:lexicographic, thm:utility-forms}
   The rational pairs are countable. The other parts follow from the values of $U$.
+\end{proof}
+
+\section{From comparisons to numbers}
+
+\begin{definition}[Players who cannot compare all lotteries]
+  \label{def:partial-lottery-preference}
+  \lean{GameTheoryLib.IsPartialLotteryPreference}
+  \leanok
+  Let $C$ be a set of lotteries in a real vector space, and let $p \succ q$ mean that $p$ is better than $q$. This is a \emph{partial lottery preference} if the following holds for all $p, q, r, s \in C$~\cite[\S4]{Fishburn1994}.
+  \begin{itemize}
+    \item Never $p \succ p$.
+    \item If $p \succ q$, $r \succ s$ and $0 < t < 1$, then $t p + (1 - t) r \succ t q + (1 - t) s$.
+    \item If $p \succ q$ and $r \succ s$, then $t p + (1 - t) s \succ t q + (1 - t) r$ for some $t$ with $0 < t < 1$.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[A utility function for these players]
+  \label{thm:partial-lottery-preference}
+  \lean{GameTheoryLib.IsPartialLotteryPreference.exists_linearMap, GameTheoryLib.isPartialLotteryPreference_of_forall}
+  \leanok
+  \uses{def:partial-lottery-preference}
+  \begin{enumerate}
+    \item Let $C$ be convex, and let $\succ$ be a partial lottery preference. Then there is a linear function $u$ on the vector space such that $u(p) > u(q)$ for all $p, q \in C$ with $p \succ q$~\cite[Theorem~4.4]{Fishburn1994}.
+    \item Let $(u_i)_{i \in I}$ be finitely many linear functions, with $I \ne \emptyset$. Let $p \succ q$ if $u_i(p) > u_i(q)$ for all $i$. This is a partial lottery preference on every set $C$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For part~(1), let $K$ be the set of all $c (p - q)$ with $c > 0$ and $p \succ q$. By the second rule, $K$ is closed under addition. By the first rule, $0 \notin K$. By the third rule, for all $d, e \in K$ there is a $c > 0$ with $d - c e \in K$. If $K$ is empty, then take $u = 0$. Otherwise, fix $d \in K$. Each vector in the span of $K$ is a difference of two elements of $K$, so it is in $K$ after we add a large multiple of $d$. Start with $u(c d) = c$. By the extension theorem of Riesz, there is a linear $u$ on the span of $K$ with $u(d) = 1$ and $u \ge 0$ on $K$. Extend it to the whole space. For $e \in K$, we have $e - c d \in K$ for some $c > 0$, so $u(e) \ge c > 0$.
+
+  For part~(2), use a mixture in which the smallest gain from $p$ instead of $q$ is larger than the largest loss from $s$ instead of $r$.
+\end{proof}
+
+\begin{definition}[Comparisons of events]
+  \label{def:comparative-probability}
+  \lean{GameTheoryLib.IsComparativeProbability}
+  \leanok
+  Let $S$ be a finite set of states. Let $A \succ B$ mean that the event $A \subseteq S$ is more likely than $B$. Let $A \succsim B$ mean that $A \succ B$ holds or $B \succ A$ does not hold. We consider three conditions~\cite[\S6]{Fishburn1994}.
+  \begin{itemize}
+    \item $S \succ \emptyset$.
+    \item Never $\emptyset \succ A$.
+    \item Let $m \ge 2$, and let $A_1, \dots, A_m$ and $B_1, \dots, B_m$ be lists of events such that each state is in the same number of events in both lists. Let $A_j \succsim B_j$ for all $j \ne k$. Then not $A_k \succ B_k$.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[Kraft, Pratt and Seidenberg]
+  \label{thm:comparative-probability}
+  \lean{GameTheoryLib.isComparativeProbability_iff}
+  \leanok
+  \uses{def:comparative-probability, def:lottery-preference}
+  The three conditions hold if and only if there are probabilities $\pi_s \ge 0$ with $\sum_s \pi_s = 1$ such that $A \succ B$ is equivalent to $\sum_{s \in A} \pi_s > \sum_{s \in B} \pi_s$~\cite[Theorem~6.2]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If the comparisons come from probabilities, then the sums of the probabilities of both lists are equal. So it is not possible that one list is always at least as good, and sometimes better.
+
+  For the converse, two events cannot both be more likely than the other one, as the lists $A, B$ and $B, A$ show. Look for rational numbers $x_s$ with $\sum_{s \in A} x_s \ge \sum_{s \in B} x_s$ if not $B \succ A$, and with a difference of at least $1$ if $A \succ B$. If they do not exist, then Farkas' lemma gives rational multipliers. Multiply them with their denominators. Now they say how often each comparison appears in two lists that violate the third condition. So the $x_s$ exist. The second condition gives $x_s \ge 0$, and the first one gives $\sum_s x_s > 0$. Divide by this sum.
+\end{proof}
+
+\begin{proposition}[Five teams]
+  \label{prop:five-teams}
+  \lean{GameTheoryLib.Examples.FiveTeams.weight, GameTheoryLib.Examples.FiveTeams.favourites, GameTheoryLib.Examples.FiveTeams.rank, GameTheoryLib.Examples.FiveTeams.MoreLikely, GameTheoryLib.Examples.FiveTeams.deFinetti, GameTheoryLib.Examples.FiveTeams.moreLikely_four, GameTheoryLib.Examples.FiveTeams.not_exists_lotteries, GameTheoryLib.Examples.FiveTeams.not_isComparativeProbability}
+  \leanok
+  \uses{def:comparative-probability, def:lottery-preference}
+  The teams $0, \dots, 4$ have the weights $5, 10, 6, 11, 12$. A fan finds $A$ more likely than $B$ if $A$ has the larger weight. If the weights are equal, then the fan prefers the set that is in a fixed list of nine sets.
+  \begin{enumerate}
+    \item The first two conditions hold. If $C$ does not overlap with $A \cup B$, then $A \succ B$ if and only if $A \cup C \succ B \cup C$.
+    \item We have $\{3\} \succ \{0, 2\}$, $\{1, 2\} \succ \{0, 3\}$, $\{0, 4\} \succ \{2, 3\}$ and $\{0, 2, 3\} \succ \{1, 4\}$. So no probabilities describe these comparisons, and the third condition does not hold.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:comparative-probability}
+  Part~(1) is a finite calculation for pairs of events, because only the teams in $A \setminus B$ and $B \setminus A$ matter. In part~(2), each team appears equally often on both sides. So the sum of the four inequalities for the probabilities is $0 > 0$.
 \end{proof}

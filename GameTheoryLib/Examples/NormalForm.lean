@@ -24,6 +24,7 @@ public import GameTheoryLib.Examples.NormalForm.EightVoters
 public import GameTheoryLib.Examples.NormalForm.EnergyBudget
 public import GameTheoryLib.Examples.NormalForm.ExpensiveChannel
 public import GameTheoryLib.Examples.NormalForm.FillTheChannel
+public import GameTheoryLib.Examples.NormalForm.FiveTeams
 public import GameTheoryLib.Examples.NormalForm.FrankWolfeZigzag
 public import GameTheoryLib.Examples.NormalForm.HodgeDecomposition
 public import GameTheoryLib.Examples.NormalForm.HonestBallots

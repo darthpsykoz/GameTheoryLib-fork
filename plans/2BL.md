@@ -16,4 +16,4 @@ Follow `[Fis94]` §3 (Theorems 3.1 and 3.2, Corollary 3.1) and §4 (Theorem 4.3)
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: continuous utility functions, linear utility functions for partial orders (Theorem 4.4), and comparable differences (Theorems 3.4 and 3.5).
+Not covered: continuous utility functions, and comparable differences (Theorems 3.4 and 3.5). Linear utility functions for partial orders (Theorem 4.4) are in [phase 2BM](2BM.md).

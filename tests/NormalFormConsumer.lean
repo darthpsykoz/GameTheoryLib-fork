@@ -1298,3 +1298,16 @@ example {X : Type} [Finite X] {r : X → X → Prop} (h : IsSemiorder r) :
   constructor <;> intro _ <;> linarith
 
 end ThresholdPreference
+
+section RiskDominance
+
+open TwoPlayerGame
+
+-- If both players lose more by leaving the first equilibrium, then it risk-dominates.
+example {G : TwoPlayerGame Bool Bool ℝ} {R : TwoPlayerGame Bool Bool ℝ → SignType}
+    (hR : IsRiskOrder R) (hG : G.IsCoordination) (h₁ : G.loss₁ false < G.loss₁ true)
+    (h₂ : G.loss₂ false < G.loss₂ true) : R G = 1 := by
+  rw [hR.eq_riskOrder hG, riskOrder_eq_one_iff]
+  exact mul_lt_mul'' h₁ h₂ (hG false).1.le (hG false).2.le
+
+end RiskDominance

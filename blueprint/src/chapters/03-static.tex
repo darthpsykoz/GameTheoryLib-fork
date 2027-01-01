@@ -106,6 +106,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.AccidentLaw} and \leanmod{GameTheoryLib.NormalForm.ContractDamages}.
   \item \textbf{Choices, and preferences with a threshold:}
         \leanmod{GameTheoryLib.NormalForm.ChoiceFunctions} and \leanmod{GameTheoryLib.NormalForm.ThresholdPreference}.
+  \item \textbf{Risk dominance:}
+        \leanmod{GameTheoryLib.NormalForm.RiskDominance} and \leanmod{GameTheoryLib.Information.Bayesian.GlobalGame}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6358,4 +6360,146 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
 \begin{proof}
   \leanok
   The option $2$ is chosen from the large menu and stays on the small menu.
+\end{proof}
+
+\section{Risk dominance}
+
+\begin{definition}[Losses, thresholds and risk dominance]
+  \label{def:risk-dominance}
+  \lean{GameTheoryLib.TwoPlayerGame.loss₁, GameTheoryLib.TwoPlayerGame.loss₂, GameTheoryLib.TwoPlayerGame.IsCoordination, GameTheoryLib.TwoPlayerGame.threshold₁, GameTheoryLib.TwoPlayerGame.threshold₂, GameTheoryLib.TwoPlayerGame.RiskDominates, GameTheoryLib.TwoPlayerGame.riskOrder}
+  \leanok
+  Two players have the actions $a$ and $b$. For $e \in \{a, b\}$, let $d_i(e)$ be the loss of player $i$ who leaves the pair $(e, e)$ alone. In a \emph{coordination game}, all four losses are positive. For the other action $e'$, the \emph{threshold} of player $i$ for $e$ is $\tau_i(e) = d_i(e') / (d_i(e) + d_i(e'))$. The pair $(e, e)$ \emph{risk-dominates} $(e', e')$ if $d_1(e) d_2(e) > d_1(e') d_2(e')$~\cite[\S5.2]{VanDamme2002}.
+\end{definition}
+
+\begin{theorem}[Risk dominance compares probabilities]
+  \label{thm:risk-dominance-thresholds}
+  \lean{GameTheoryLib.TwoPlayerGame.isCoordination_iff, GameTheoryLib.TwoPlayerGame.IsCoordination.le_threshold₁_iff, GameTheoryLib.TwoPlayerGame.IsCoordination.le_threshold₂_iff, GameTheoryLib.TwoPlayerGame.IsCoordination.riskDominates_iff}
+  \leanok
+  \uses{def:risk-dominance, def:strategic-game}
+  A game is a coordination game if and only if $(a, a)$ and $(b, b)$ are strict Nash equilibria. Now let the game be a coordination game.
+  \begin{enumerate}
+    \item The action $e$ is a best response of player $i$ if and only if the other player uses $e$ with a probability of at least $\tau_i(e)$.
+    \item The pair $(e, e)$ risk-dominates if and only if $\tau_1(e) + \tau_2(e) < 1$~\cite[\S5.2]{VanDamme2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If the other player uses $e$ with the probability $q$, then $e$ is better than $e'$ by $q \, d_i(e) - (1 - q) \, d_i(e')$. For the second part, multiply with the denominators.
+\end{proof}
+
+\begin{theorem}[Thresholds and best responses]
+  \label{thm:thresholds-best-responses}
+  \lean{GameTheoryLib.TwoPlayerGame.IsCoordination.isMixedBestResponseEquiv_iff}
+  \leanok
+  \uses{def:risk-dominance}
+  Two coordination games have the same mixed best responses for both players if and only if $\tau_1(a)$ and $\tau_2(a)$ are the same in both games~\cite[\S5.2]{VanDamme2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:risk-dominance-thresholds}
+  The best responses determine the thresholds by Theorem~\ref{thm:risk-dominance-thresholds}. If the thresholds are equal, then the losses of each player in one game are a positive multiple of the losses in the other game. So the payoffs of one game come from the other game by a positive factor and by numbers that only depend on the action of the other player. This does not change the best responses.
+\end{proof}
+
+\begin{definition}[Axioms for a risk order]
+  \label{def:risk-order-axioms}
+  \lean{GameTheoryLib.TwoPlayerGame.IsSymmetric, GameTheoryLib.TwoPlayerGame.improve, GameTheoryLib.TwoPlayerGame.IsRiskOrder}
+  \leanok
+  \uses{def:risk-dominance}
+  A risk order $R$ says for each coordination game that $(a, a)$ dominates, that $(b, b)$ dominates, or that none of them dominates. There are three axioms~\cite[\S5.2]{VanDamme2002}:
+  \begin{enumerate}
+    \item Let the game stay the same if the players change their roles and the actions change their names, and let player $1$ not be indifferent between $(a, a)$ and $(b, b)$. Then none of them dominates.
+    \item Two games with the same mixed best responses have the same order.
+    \item If $(b, b)$ does not dominate, and the payoff of one player at $(a, a)$ gets larger, then $(a, a)$ dominates.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[The axioms determine risk dominance]
+  \label{thm:risk-order}
+  \lean{GameTheoryLib.TwoPlayerGame.isRiskOrder_riskOrder, GameTheoryLib.TwoPlayerGame.IsRiskOrder.eq_riskOrder}
+  \leanok
+  \uses{def:risk-order-axioms}
+  Risk dominance satisfies the three axioms. Each risk order with the three axioms is risk dominance, in each coordination game~\cite[\S5.2]{VanDamme2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:thresholds-best-responses}
+  The first part is direct. For the second part, first let $d_1(a) d_2(a) = d_1(b) d_2(b)$. Then $\tau_1(a) + \tau_2(a) = 1$. There is a symmetric game with a conflict that has the same thresholds. So none of the pairs dominates. If $d_1(a) d_2(a)$ is larger, lower the payoff of player $1$ at $(a, a)$ until the products are equal, and go back with the third axiom. If it is smaller, raise this payoff until the products are equal. If $(b, b)$ did not dominate before, then $(a, a)$ would dominate now, and this is false.
+\end{proof}
+
+\begin{definition}[An investment with a noisy cost]
+  \label{def:noisy-investment}
+  \lean{GameTheoryLib.investmentGain, GameTheoryLib.IsJustified, GameTheoryLib.IsNoisyEquilibrium}
+  \leanok
+  Two players can invest. An investment costs $x$ and pays $\kappa$ if both invest. Player $i$ sees $x + \eta_i$, where the errors $\eta_1$ and $\eta_2$ are independent and have the law $\mu$. All costs are equally likely: a player who sees $y$ thinks that the cost is $y - \eta_1$ and that the other player sees $y - \eta_1 + \eta_2$. If the other player invests with the probability $\sigma(t)$ when they see $t$, then the expected gain from the investment is $\int (\kappa \, \sigma(y - \eta_1 + \eta_2) - (y - \eta_1)) \, d(\mu \otimes \mu)$.
+  Sets $A_i(y)$ of actions are \emph{justified} if each action in $A_i(y)$ is best for some measurable $\sigma$ that only uses actions in the sets of the other player. An \emph{equilibrium} is a measurable $\sigma_i$ for each player such that each action in use is best~\cite[\S5.2]{VanDamme2002}.
+\end{definition}
+
+\begin{lemma}[The expected gain]
+  \label{lem:investment-gain}
+  \lean{GameTheoryLib.investmentGain_eq}
+  \leanok
+  \uses{def:noisy-investment}
+  Let $\mu$ be a probability law with the mean zero, and let $\sigma$ be measurable with values in $[0, 1]$. Then the expected gain at $y$ is $\kappa q - y$, where $q$ is the probability that the other player invests.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The mean of $y - \eta_1$ is $y$.
+\end{proof}
+
+\begin{theorem}[A little noise selects the risk-dominant action]
+  \label{thm:noisy-investment}
+  \lean{GameTheoryLib.IsJustified.false_notMem, GameTheoryLib.IsJustified.true_notMem, GameTheoryLib.IsNoisyEquilibrium.eq_one_and_eq_zero, GameTheoryLib.isNoisyEquilibrium_cutoff}
+  \leanok
+  \uses{def:noisy-investment}
+  Let $\kappa > 0$, and let $\mu$ be a probability law without atoms and with the mean zero.
+  \begin{enumerate}
+    \item If the sets $A_i(y)$ are justified, then for $y < \kappa / 2$ it is not possible not to invest, and for $y > \kappa / 2$ it is not possible to invest.
+    \item In each equilibrium, both players invest if they see $y < \kappa / 2$, and do not invest if they see $y > \kappa / 2$.
+    \item To invest exactly for $y < \kappa / 2$ is an equilibrium~\cite[\S5.2]{VanDamme2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:investment-gain}
+  If $y < 0$, then an investment is always better. Let $c$ be the infimum of all $y$ at which a player can choose not to invest. Take such a $y$ close to $c$. The other player invests for all numbers below $c$. The errors have the same law and no atoms, so the other player sees a smaller number than $y$ with the probability $1/2$, and a number below $c$ with a probability close to $1/2$. Not to invest is best, so $\kappa / 2 - c \le 0$ in the limit. The other half is the same with a supremum. An equilibrium gives justified sets.
+
+  For the third part, a player who sees $y < \kappa / 2$ expects an investment of the other player with a probability of at least $1/2$. So the gain is at least $\kappa / 2 - y$. The case $y \ge \kappa / 2$ is the same.
+\end{proof}
+
+\begin{proposition}[A shared well]
+  \label{prop:shared-well}
+  \lean{GameTheoryLib.Examples.SharedWell.isCoordination_well, GameTheoryLib.Examples.SharedWell.riskDominates_well_iff, GameTheoryLib.Examples.SharedWell.stagHunt, GameTheoryLib.Examples.SharedWell.gain_well, GameTheoryLib.Examples.SharedWell.eq_one_and_eq_zero}
+  \leanok
+  \uses{def:risk-dominance, def:noisy-investment}
+  Two farmers can dig a well together, and then each gets $4$. Who digs alone gets $0$. Who keeps the old well gets $x$, and $1$ more if the other one digs.
+  \begin{enumerate}
+    \item For $0 < x < 3$ this is a coordination game. The new well risk-dominates if and only if $x < 3/2$.
+    \item For $x = 2$, the stag hunt, both farmers prefer the new well, both thresholds for it are $2/3$, and the old wells risk-dominate.
+    \item Let each farmer see $x$ with an error that is uniform on $[-\varepsilon, \varepsilon]$, for any $\varepsilon > 0$. In each equilibrium, a farmer digs if they see less than $3/2$, and keeps the old well if they see more~\cite[\S5.2]{VanDamme2002}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:noisy-investment}
+  The losses are $3 - x$ and $x$. If the other farmer digs with the probability $q$, then it is better to dig by $3 q - x$. This is the investment with $\kappa = 3$.
+\end{proof}
+
+\begin{proposition}[A weaker axiom is not enough]
+  \label{prop:weaker-risk-axiom}
+  \lean{GameTheoryLib.Examples.SharedWell.weaker_axioms_not_enough}
+  \leanok
+  \uses{def:risk-order-axioms}
+  Replace the second axiom by: if two games have the same mixed best responses, then $(a, a)$ dominates in both or in none of them. Then another risk order also satisfies the axioms. It says that $(b, b)$ dominates in the game in which both players get $1$ for equal actions and $0$ otherwise.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:risk-order}
+  Take risk dominance. If none of the pairs dominates and the first axiom does not apply, then say that $(b, b)$ dominates.
 \end{proof}

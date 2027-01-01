@@ -57,6 +57,7 @@ public import GameTheoryLib.NormalForm.Replicator
 public import GameTheoryLib.NormalForm.ReplicatorAverages
 public import GameTheoryLib.NormalForm.ReplicatorPaths
 public import GameTheoryLib.NormalForm.ReplicatorRationalizable
+public import GameTheoryLib.NormalForm.RiskDominance
 public import GameTheoryLib.NormalForm.Satisfaction
 public import GameTheoryLib.NormalForm.SinglePeaked
 public import GameTheoryLib.NormalForm.Smoothness
@@ -90,7 +91,7 @@ supermodular games, smoothness, Stackelberg commitment, variational inequalities
 decomposition, rules of a game that lead to a goal, votes over options on a line, parties with
 free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
 preferences over lotteries, expected utility, and beliefs from choices,
-choice functions and preferences with a threshold,
+choice functions and preferences with a threshold, risk dominance,
 accident law and damages for broken contracts,
 voluntary gifts for a public good,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,

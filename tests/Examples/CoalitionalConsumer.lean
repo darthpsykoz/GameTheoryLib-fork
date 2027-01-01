@@ -603,3 +603,18 @@ example {x : Finset (Fin 3) → Fin 3 → ℝ}
     norm_num
 
 end Banker
+
+section ThreeLinks
+
+-- At the solution with equal gains, the last link does not gain from the other channel.
+example {c : ℝ} (hc : 0 ≤ c) (hc' : c < 2) :
+    (ThreeLinks.withFallback c hc hc').proportional (fun _ => 1) 2 ≤
+      ThreeLinks.game.proportional (fun _ => 1) 2 := by
+  refine (BargainingGame.proportional_moveDisagreement ThreeLinks.isComprehensive_game
+    (fun _ => one_pos) (i := 0) hc fun j hj => ?_).2 2 (by decide)
+  fin_cases j
+  · exact absurd rfl hj
+  · rfl
+  · rfl
+
+end ThreeLinks

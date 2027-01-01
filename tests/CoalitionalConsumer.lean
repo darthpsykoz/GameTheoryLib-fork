@@ -1179,3 +1179,29 @@ example {N : Type*} [DecidableEq N] {V : NTUGame N} (hV : V.HasLimits) {w : N �
   rw [(isEgalitarianSolution_iff hV hw).1 hx S i hi, (isEgalitarianSolution_iff hV hw).1 hy S i hi]
 
 end Egalitarian
+
+section DisagreementPoint
+
+open BargainingGame
+
+-- With two players and the Nash solution, the other player does not gain from a better fallback
+-- position of the first one.
+example {G : BargainingGame (Fin 2)} {d : Fin 2 → ℝ} {hd : d ∈ G.alternatives}
+    {h : ∃ x ∈ G.alternatives, ∀ i, d i < x i} (h₀ : G.disagreement 0 ≤ d 0)
+    (h₁ : d 1 = G.disagreement 1) :
+    (G.moveDisagreement d hd h).nashSolution 1 ≤ G.nashSolution 1 := by
+  have h₂ := nashSolution_le_moveDisagreement (hd := hd) (h := h) h₀ fun j hj => by
+    rwa [show j = 1 by omega]
+  by_contra! hlt
+  have h₃ := G.isEfficient_nashSolution _
+    (G.moveDisagreement d hd h).isNashSolution_nashSolution.1.1
+    (Fin.forall_fin_two.2 ⟨h₂, hlt.le⟩)
+  exact hlt.ne (congrFun h₃ 1).symm
+
+-- The Kalai–Smorodinsky solution does not depend on the units, because it is sensitive to risk.
+example {N : Type*} [Finite N] [Nonempty N] [DecidableEq N] {G : BargainingGame N}
+    (hG : G.IsComprehensive) (a b : N → ℝ) (ha : ∀ i, 0 < a i) :
+    (G.rescale a b ha).kalaiSmorodinsky = a * G.kalaiSmorodinsky + b :=
+  isStronglyRiskSensitive_kalaiSmorodinsky.rescale hG a b ha
+
+end DisagreementPoint

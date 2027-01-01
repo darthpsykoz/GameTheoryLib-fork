@@ -1259,3 +1259,17 @@ example {N : Type*} [Fintype N] [Nonempty N] {G H : BargainingGame N} (hG : G.Is
     ← h H _ _ hH (isNormalized_dual hH) isNormalized_shareOne (shareOne_eq_image2_dual hH)]
 
 end Multiplication
+
+section RandomDictator
+
+open BargainingGame
+
+-- For one large and one small chance, the Nash solution with these weights is never worse than lots.
+example {G : BargainingGame (Fin 2)} (hG : G.IsComprehensive) :
+    G.disagreement 0 + 3 / 4 * (G.utopia 0 - G.disagreement 0) ≤
+      G.weightedNashSolution ![3 / 4, 1 / 4] 0 := by
+  have hw (i : Fin 2) : 0 < (![3 / 4, 1 / 4] : Fin 2 → ℝ) i := by fin_cases i <;> norm_num
+  exact ((beatsRandomDictator_iff hw (by rw [Fin.sum_univ_two]; norm_num)).2
+    fun _ _ => rfl).2.1 G hG 0
+
+end RandomDictator

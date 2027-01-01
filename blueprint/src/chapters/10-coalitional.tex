@@ -22,6 +22,8 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.Bargaining.DisagreementPoint} changes the payoffs without an agreement.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.NewPlayers} and \leanmod{GameTheoryLib.Coalitional.Bargaining.Guarantees} study what happens if new players arrive.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.Multiplication} treats payoffs that are products.
+\leanmod{GameTheoryLib.Coalitional.Bargaining.RandomDictator} compares bargaining with a coin toss, and
+\leanmod{GameTheoryLib.Coalitional.Bargaining.OrdinalInvariance} shows that two players must measure utility.
 \leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy,
 \leanmod{GameTheoryLib.Coalitional.FixedPayoffs} studies partners who share equally, and
 \leanmod{GameTheoryLib.Coalitional.SingleMoves} moves of single players.
@@ -5090,4 +5092,65 @@ In this section, every player can give up a part of the gain: all payoff vectors
   \leanok
   \uses{thm:binmore-separable, thm:game-times-dual}
   The Nash solutions of the rates and of $\Delta$ follow from supporting lines, and their quotient is the Nash solution of the dual game. If the Kalai--Smorodinsky solution were separable, then it would be the Nash solution.
+\end{proof}
+
+\section{Bargaining, tossing a coin, and measuring utility}
+
+\begin{definition}[Random dictators]
+  \label{def:random-dictator}
+  \lean{GameTheoryLib.BargainingGame.BeatsRandomDictator, GameTheoryLib.BargainingGame.IsContractionIndependent}
+  \leanok
+  \uses{thm:kalai-smorodinsky}
+  We look at bargaining games in which all agreements $x$ have $x \ge d$, and in which $d \le y \le x$ implies that $y$ is an agreement. Here $d$ is the disagreement point. Let $u_i$ be the largest payoff of player $i$ in an agreement. For probabilities $w_i$, a solution $\varphi$ is \emph{at least as good as a random dictator} if $\varphi_i(G) \ge d_i + w_i (u_i - d_i)$ for all such games $G$ and all players $i$. It is \emph{independent of irrelevant alternatives} on these games if $\varphi(G) = \varphi(H)$ whenever $G$ and $H$ have the same disagreement point, all agreements of $G$ are agreements of $H$, and $\varphi(H)$ is an agreement of $G$~\cite[\S4.1]{Thomson1994}.
+\end{definition}
+
+\begin{theorem}[The theorem of Moulin]
+  \label{thm:moulin-midpoint}
+  \lean{GameTheoryLib.BargainingGame.beatsRandomDictator_iff, GameTheoryLib.BargainingGame.beatsRandomDictator_iff_nashSolution}
+  \leanok
+  \uses{def:random-dictator, def:weighted-nash, def:nash-solution}
+  Let there be finitely many players, and let $\varphi$ be a solution. Let $w_i > 0$ and $\sum_i w_i = 1$. On the games of Definition~\ref{def:random-dictator}, the following are equivalent: first, $\varphi$ always gives an agreement, is at least as good as a random dictator with the probabilities $w$, and is independent of irrelevant alternatives. Second, $\varphi$ is the Nash solution with the weights $w$. For at least one player and equal probabilities, this is the Nash solution~\cite[Theorem~4]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:weighted-nash-hyperplane}
+  Let $x$ be the Nash solution of $G$ with the weights $w$. Let $H$ be the game with the agreements $y \ge d$ such that $\sum_i w_i (y_i - d_i) / (x_i - d_i) \le 1$. In $H$, a random dictator gives exactly $x$. No other agreement of $H$ is at least as good for everybody, so $\varphi(H) = x$. By Theorem~\ref{thm:weighted-nash-hyperplane}, all agreements of $G$ are agreements of $H$. So $\varphi(G) = x$.
+
+  For the other direction, let $y$ be an agreement with $y_i = u_i$. Then $w_i (u_i - d_i) / (x_i - d_i) \le 1$ by the same theorem.
+\end{proof}
+
+\begin{definition}[Ordinal invariance]
+  \label{def:ordinal-invariance}
+  \lean{GameTheoryLib.BargainingGame.IsOrdinallyInvariant}
+  \leanok
+  \uses{thm:kalai-smorodinsky}
+  A solution $\varphi$ is \emph{ordinally invariant} if the following holds for all games $G$ and $H$ as in Definition~\ref{def:random-dictator}. Let $k_i : \mathbb{R} \to \mathbb{R}$ be continuous and strictly increasing, and let $k(x)$ be the vector of all $k_i(x_i)$. If $k$ maps the disagreement point and the set of agreements of $G$ to those of $H$, then $\varphi(H) = k(\varphi(G))$~\cite[\S4.2]{Thomson1994}.
+\end{definition}
+
+\begin{theorem}[The theorem of Shapley]
+  \label{thm:ordinal-impossible}
+  \lean{GameTheoryLib.BargainingGame.IsOrdinallyInvariant.exists_le_disagreement}
+  \leanok
+  \uses{def:ordinal-invariance}
+  For two players, let $\varphi$ be ordinally invariant. Then there is a game $G$ as in Definition~\ref{def:random-dictator} such that $\varphi(G)$ is not an agreement or some player does not gain~\cite[Theorem~5]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{def:dual-bargaining}
+  Let the players share one unit. Let $k_1(x) = x^2$ and $k_2(y) = 1 - (1 - y)^2$ for $0 \le x, y \le 1$. Then $x + y \le 1$ if and only if $k_1(x) + k_2(y) \le 1$, so the game does not change. Hence $\varphi_1 = \varphi_1^2$. But if both players gain, then $0 < \varphi_1 < 1$.
+\end{proof}
+
+\begin{proposition}[Two heirs]
+  \label{prop:two-heirs}
+  \lean{GameTheoryLib.Examples.TwoHeirs.nashSolution_painting, GameTheoryLib.Examples.TwoHeirs.proportional_painting, GameTheoryLib.Examples.TwoHeirs.not_beatsRandomDictator_proportional}
+  \leanok
+  \uses{def:random-dictator, def:nash-solution, def:proportional-solution}
+  Two heirs share the time with a painting. The whole time is worth $10$ for the first one and $1$ for the second one. The Nash solution is $(5, 1/2)$. This is also what a coin toss gives on average. The solution with equal gains gives $10/11$ to both, so it is not at least as good as a coin toss.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The agreements are all $x \ge 0$ with $x_1 / 10 + x_2 \le 1$.
 \end{proof}

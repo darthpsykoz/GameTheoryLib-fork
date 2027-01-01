@@ -648,3 +648,14 @@ example : (rates.dual isNormalized_rates).nashSolution 1 =
   norm_num
 
 end TimeAndRate
+
+section TwoHeirs
+
+open GameTheoryLib.Examples.TwoHeirs BargainingGame
+
+-- The Nash solution is not invariant under all increasing changes of the utilities.
+example : ¬ IsOrdinallyInvariant (nashSolution (N := Fin 2)) := fun h =>
+  no_ordinal_solution ⟨_, h, fun G _ =>
+    ⟨G.isNashSolution_nashSolution.1, G.isNashSolution_nashSolution.lt⟩⟩
+
+end TwoHeirs

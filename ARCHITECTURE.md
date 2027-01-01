@@ -449,10 +449,11 @@ GameTheoryLib/
 │   │   ├── FolkTheorem.lean                folk theorem with rewards in the last rounds
 │   │   └── SubgamePerfect.lean             plans that are equilibria after each history
 │   ├── IncompleteInformation.lean      (umbrella)
-│   ├── IncompleteInformation/            zero-sum play with one informed player (Phase 5H)
+│   ├── IncompleteInformation/            one informed player, zero-sum or with a reputation (Phases 5H & 10L)
 │   │   ├── Defs.lean                       IncompleteInfoGame, average game & expected average cost
 │   │   ├── Lottery.lean                    private lotteries as strategies (Kuhn's theorem)
 │   │   ├── Informed.lean                   splitting strategies of the informed player
+│   │   ├── Reputation.lean                 a patient player who may be committed to an action
 │   │   ├── Uninformed.lean                 steering strategies of the uninformed player
 │   │   └── Value.lean                      finite and uniform values (Aumann–Maschler)
 │   ├── LongRun.lean                    (umbrella)
@@ -1006,6 +1007,7 @@ Active module flow:
   MathlibExtras/MetricProjection + Repeated/Approachability/Response ──► Repeated/Approachability/Steering ──► Basic ──► BSet
   MathlibExtras/ConcaveEnvelope + NormalForm/ZeroSum/Minimax + Repeated/Approachability/Defs ──► Repeated/IncompleteInformation/Defs
   Repeated/Approachability/Defs ──► Repeated/IncompleteInformation/Lottery
+  MathlibExtras/DiscountedTrajectory + Repeated/Approachability/Defs ──► Repeated/IncompleteInformation/Reputation
   Repeated/Approachability/Steering + Repeated/IncompleteInformation/Defs ──► Repeated/IncompleteInformation/Uninformed
   Repeated/IncompleteInformation/{Defs, Lottery} ──► Repeated/IncompleteInformation/Informed
   Repeated/IncompleteInformation/{Informed, Uninformed} ──► Repeated/IncompleteInformation/Value

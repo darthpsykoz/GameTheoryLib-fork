@@ -1403,6 +1403,20 @@ example {Y : N → Type*} [Finite (∀ i, Y i)] {D : Experiment H.stage.Profile 
 
 end PrivateMonitoring
 
+section Reputation
+
+open ReputationGame VectorGame
+
+-- A constant payoff from `u` is reached in each equilibrium of a patient player, up to `1 / 10`.
+example {Ω U W : Type*} [Finite U] [Finite W] (G : ReputationGame Ω U W) {ω : Ω}
+    (hp : 0 < G.prior.weights ω) (u : U) (hu : ∀ w, G.payoff u w = 1) :
+    ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 ∧ ∀ δ : ℝ, δ₀ < δ → δ < 1 → ∀ (ω₀ : Ω) (σ : Ω → Strategy U W U)
+      (τ : Strategy U W W), σ ω = always u → G.IsNashEquilibrium δ ω₀ σ τ →
+        1 - 1 / 10 ≤ G.longPayoff δ (σ ω₀) τ :=
+  G.exists_forall_le_longPayoff hp u (by norm_num) fun w _ => (hu w).ge
+
+end Reputation
+
 section StochasticFolk
 
 open StochasticGame Filter Topology Convexity

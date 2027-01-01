@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AS | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10K | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10L | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -4897,6 +4897,18 @@ In 10F, the players threaten each other with punishments. But would they really 
 threats that nobody would carry out. In a subgame-perfect plan, they drop all packets.
 
 **Plan & Read.** [Implementation plan](plans/10K.md). `[LT11]` §3.2.3, `[MSZ20]` §13.4 (historical: `[BK85]`).
+
+### 10L Reputation
+
+A patient player meets a new opponent at each date. The opponents see all earlier actions, but not the *type* of the patient player. The normal type wants a large payoff, and another type always plays the same action $u$. Its probability $\mu$ can be very small. All other types can play in any way.
+
+- [x] **[Few surprises](GameTheoryLib/Repeated/IncompleteInformation/Reputation.lean).** If the patient player always plays $u$, then the opponents give $u$ a probability of at most $\zeta$ at no more than $\log \mu / \log \zeta$ dates (`ReputationGame.finite_surprises`).
+- [x] **[The reputation bound](GameTheoryLib/Repeated/IncompleteInformation/Reputation.lean).** Let $v$ be the least payoff from $u$ against best replies to $u$, and let $m$ be the least payoff from $u$. In each Nash equilibrium, the normal type gets at least $\delta^k v + (1 - \delta^k) m$. The number $k$ does not depend on the discount factor $\delta$ or on the equilibrium (`ReputationGame.exists_forall_bound`).
+- [x] **[Patient players](GameTheoryLib/Repeated/IncompleteInformation/Reputation.lean)** get almost $v$ or more in each equilibrium, as if they could promise to play $u$ (`ReputationGame.exists_forall_le_longPayoff`).
+
+**Example.** [A shop](GameTheoryLib/Examples/Repeated/HonestShop.lean) chooses between good and bad work. If the customers know that the shop is not honest, then bad work forever is an equilibrium with the payoff $1$. If the shop may be honest, then a patient shop gets almost $2$ in each equilibrium. There is also an equilibrium with exactly $2$.
+
+**Plan & Read.** [Implementation plan](plans/10L.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §§15.1–15.3.
 
 ---
 

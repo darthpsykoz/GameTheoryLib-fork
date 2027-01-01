@@ -78,6 +78,9 @@ learning in the \texttt{Repeated/} pillar.
         \leanmod{GameTheoryLib.Examples.Repeated.PowerCooperation} finds out when transmitters who
         meet again use lower powers. \leanmod{GameTheoryLib.Examples.Repeated.PowerFading} lets the
         channels change.
+  \item \textbf{Reputation (Phase~10L).}
+        \leanmod{GameTheoryLib.Repeated.IncompleteInformation.Reputation} shows that a patient player
+        who may be committed to an action gets almost the payoff of a real commitment.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4174,4 +4177,69 @@ Throughout this section, each player's stage payoffs are bounded.
   \leanok
   \uses{thm:multi-replicator-limits, thm:multi-replicator-zero-sum, thm:reinforcement, thm:replicator-average-strategies}
   If the path converges, then it is constant by Theorem~\ref{thm:multi-replicator-zero-sum}. Then it starts at an equilibrium that uses all actions, and both actions give the same payoff. So it starts at the uniform strategies. The second part is Theorem~\ref{thm:replicator-average-strategies}, and the third part is Theorem~\ref{thm:reinforcement}.
+\end{proof}
+
+\section{Reputation}
+
+\begin{definition}[A patient player with a secret type]
+  \label{def:reputation-game}
+  \lean{GameTheoryLib.ReputationGame, GameTheoryLib.ReputationGame.likelihood, GameTheoryLib.ReputationGame.Reached, GameTheoryLib.ReputationGame.weight, GameTheoryLib.ReputationGame.forecast, GameTheoryLib.ReputationGame.chance, GameTheoryLib.ReputationGame.IsShortOptimal, GameTheoryLib.ReputationGame.longPayoff, GameTheoryLib.ReputationGame.IsNashEquilibrium, GameTheoryLib.ReputationGame.always}
+  \leanok
+  \uses{def:mixed-strategy, def:vector-game}
+  A patient player has a type $\omega$ with the law $p$. At each date, the player chooses an action in $U$, and a new opponent chooses an action in $W$ at the same time. All earlier actions are public, but the type is secret. Each type $\omega$ has a strategy $\sigma_\omega$. In a \emph{Nash equilibrium}, each opponent
+  chooses a best reply to the own beliefs after each history that has a positive probability, and the normal type $\omega_0$ maximizes the normalized discounted payoff~\cite[Definition~15.3.1]{MailathSamuelson2006}. The other types are not assumed to maximize anything.
+\end{definition}
+
+\begin{theorem}[Few surprises]
+  \label{thm:few-surprises}
+  \lean{GameTheoryLib.ReputationGame.weight_snoc, GameTheoryLib.ReputationGame.prior_le_pow, GameTheoryLib.ReputationGame.finite_surprises}
+  \leanok
+  \uses{def:reputation-game, def:vector-game}
+  Let some type with the probability $\mu > 0$ always play $u$, and let $0 < \zeta < 1$. Take any path of play on which the patient player always plays $u$. Then there are at most $\log \mu / \log \zeta$ dates at which the opponents give $u$ a probability of at most
+  $\zeta$~\cite[Lemma~15.3.1]{MailathSamuelson2006}. This holds for all strategies of the other types and the opponents.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $L_t$ be the probability that the patient player chooses the first $t$ actions of the path, given the actions of the opponents. By Bayes' rule, $L_{t + 1} = q_t L_t$, where $q_t$ is the probability that the opponents give to $u$ at the date $t$. We have $L_0 = 1$ and $L_t \ge \mu$ for
+  all $t$. So $\mu \le \zeta^k$ if $q_t \le \zeta$ at $k$ dates.
+\end{proof}
+
+\begin{theorem}[The reputation bound]
+  \label{thm:reputation-bound}
+  \lean{GameTheoryLib.ReputationGame.IsBestReply, GameTheoryLib.ReputationGame.exists_forall_isBestReply, GameTheoryLib.ReputationGame.le_longPayoff_always, GameTheoryLib.ReputationGame.exists_forall_bound, GameTheoryLib.ReputationGame.exists_forall_le_longPayoff, GameTheoryLib.MathlibExtras.Trajectory.le_expectedSum}
+  \leanok
+  \uses{def:reputation-game, def:vector-game}
+  Let $U$ and $W$ be finite, and let some type with a positive probability $\mu$ always play $u$. Let $v$ be the least payoff of the normal type from $u$ against best replies to $u$, and let $m$ be the least payoff from $u$. There is a number $k$ such that in each Nash equilibrium with any
+  discount factor $0 < \delta < 1$, the normal type gets at least
+  \[ \delta^k v + (1 - \delta^k) m . \]
+  So for each $\varepsilon > 0$, a patient enough player gets at least $v - \varepsilon$ in each Nash equilibrium~\cite[Proposition~15.3.1 and Corollary~15.3.1]{MailathSamuelson2006}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:few-surprises}
+  Since $U$ and $W$ are finite, there is $\zeta < 1$ such that all best replies to a mixed action with more than the weight $\zeta$ at $u$ are best replies to $u$. Let $k = \log \mu / \log \zeta$. The normal type can always play $u$. Let $c = \log \delta / \log \zeta$, so that $\zeta^c = \delta$. After a history in which
+  $u$ was always played, with the probability $L$ as in Theorem~\ref{thm:few-surprises}, this strategy gives at least $V(L) = m + (v - m) (\mu / L)^c$. To see this, let $q$ be the probability that the opponent gives to $u$. If $q > \zeta$, then the payoff now is at least $v$, and $V(q L) \ge V(L)$. If $q \le \zeta$, then the payoff
+  now is at least $m$, and $\delta (\mu / (q L))^c \ge (\mu / L)^c$. In both cases, $V(L) \le (1 - \delta) x + \delta V(q L)$ for the payoff $x$ now. At the start, $V(1) = \delta^k v + (1 - \delta^k) m$.
+\end{proof}
+
+\begin{proposition}[An honest shop]
+  \label{prop:honest-shop}
+  \lean{GameTheoryLib.Examples.HonestShop.game, GameTheoryLib.Examples.HonestShop.eq_true_of_isBestReply, GameTheoryLib.Examples.HonestShop.le_longPayoff, GameTheoryLib.Examples.HonestShop.isNashEquilibrium_bad, GameTheoryLib.Examples.HonestShop.Trust, GameTheoryLib.Examples.HonestShop.grim, GameTheoryLib.Examples.HonestShop.shop, GameTheoryLib.Examples.HonestShop.isNashEquilibrium_good}
+  \leanok
+  \uses{def:reputation-game, def:vector-game}
+  A shop chooses good or bad work, and a customer chooses a large or a small order. Good work costs the shop $1$, and a large order brings it $2$. So the payoffs of the shop are $2$ and $0$ for good work and $3$ and $1$ for bad work. The customer gets $3$ and $2$ from good work, and $0$ and $1$ from bad work.
+  \begin{enumerate}
+    \item If the shop is known to be normal, then bad work and small orders at each date are an equilibrium for each discount factor. The shop gets $1$.
+    \item Let the shop always do good work with the probability $\mu > 0$. Then the normal type gets at least $2 \delta^{\log_2 (1 / \mu)}$ in each equilibrium.
+    \item For $\delta \ge \frac12$, there is an equilibrium with good work and large orders at each date. The shop gets $2$.
+  \end{enumerate}
+  This is the product-choice game in~\cite[§15.1 and Example~15.3.1]{MailathSamuelson2006}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reputation-bound}
+  A customer only chooses a small order if bad work has at least the probability $\frac12$. So we can use Theorem~\ref{thm:reputation-bound} with $\zeta = \frac12$, $v = 2$ and $m = 0$. In the last part, both sides stop after the first bad work or small order. Then the shop gains $1$ once and loses $1$ at each later date.
 \end{proof}

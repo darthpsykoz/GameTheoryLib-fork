@@ -57,6 +57,16 @@ private theorem outcome_simpleAutomaton (j : Option N) (t : ℕ) :
 theorem outcome_simpleProfile : G.outcome (G.simpleProfile y p) = y := by
   simp [simpleProfile, outcome_simpleAutomaton]
 
+/-- After each history, the payoffs are those of the rest of the main path or of a punishment
+path. -/
+theorem exists_payoffAt_continuation_simpleProfile {n : ℕ} (h : G.History n) :
+    ∃ (j : Option N) (t : ℕ), G.payoffAt G.discount (G.continuation (G.simpleProfile y p) h) =
+      G.tailPayoff (j.elim y p) t := by
+  obtain ⟨⟨j, t⟩, hz⟩ : ∃ z, (G.simpleAutomaton y p).state (none, 0) h = z := ⟨_, rfl⟩
+  refine ⟨j, t, ?_⟩
+  rw [simpleProfile, Automaton.continuation_profile, hz]
+  exact congrArg (G.pathPayoff G.discount) (G.outcome_simpleAutomaton y p j t)
+
 variable [DecidableEq N]
 
 /-- Only accessible dates and actual changes of action require checks. A

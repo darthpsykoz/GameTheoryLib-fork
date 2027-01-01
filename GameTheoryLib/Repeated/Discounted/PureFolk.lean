@@ -50,7 +50,8 @@ theorem pathPayoff_punishmentPath (a : G.stage.Profile) (L : ℕ) (y : ℕ → G
     rw [hz]
     ring
 
-private theorem tail_punishment (a : G.stage.Profile) (L : ℕ) (y : ℕ → G.stage.Profile)
+/-- During a punishment, the rest of the path is a shorter punishment. -/
+theorem tail_punishment (a : G.stage.Profile) (L : ℕ) (y : ℕ → G.stage.Profile)
     (t : ℕ) (ht : t ≤ L) :
     G.tailPayoff (punishmentPath a L y) t =
       G.pathPayoff G.discount (punishmentPath a (L - t) y) := by
@@ -60,7 +61,8 @@ private theorem tail_punishment (a : G.stage.Profile) (L : ℕ) (y : ℕ → G.s
   unfold punishmentPath
   split_ifs <;> first | rfl | omega | congr 1; omega
 
-private theorem tail_reward (a : G.stage.Profile) (L : ℕ) (y : ℕ → G.stage.Profile)
+/-- After a punishment, the rest of the path is the rest of the reward path. -/
+theorem tail_reward (a : G.stage.Profile) (L : ℕ) (y : ℕ → G.stage.Profile)
     (t : ℕ) (ht : L ≤ t) :
     G.tailPayoff (punishmentPath a L y) t = G.tailPayoff y (t - L) := by
   unfold tailPayoff

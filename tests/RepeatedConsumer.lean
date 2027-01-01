@@ -1596,3 +1596,19 @@ example {N : Type*} [DecidableEq N] [Finite N] {G : RepeatedGame N} {M : ℝ}
     ⟨ε, id, fun _ => σ, hσ, hε, tendsto_id, fun _ _ _ => .of_forall fun _ => rfl⟩
 
 end AlmostPerfect
+
+section Renegotiation
+
+-- If a player cannot be punished without a loss for the other player, then `σ` is not
+-- renegotiation proof.
+example {G : RepeatedGame Bool} [Finite G.stage.Profile] {σ : G.Profile}
+    (h : ∀ a : G.stage.Profile, G.payoffAt G.discount σ true ≤ G.stage.payoff a true →
+      ∃ x, G.payoffAt G.discount σ false <
+        G.stage.payoff (StrategicGame.deviate a false x) false) :
+    ¬ G.IsWeaklyRenegotiationProof σ := by
+  intro hσ
+  obtain ⟨a, h₁, h₂⟩ := hσ.exists_punishment (i := false) (j := true) (by decide)
+  obtain ⟨x, hx⟩ := h a h₂
+  exact (h₁ x).not_gt hx
+
+end Renegotiation

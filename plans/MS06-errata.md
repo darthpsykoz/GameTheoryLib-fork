@@ -1,7 +1,7 @@
 # MS06 · Errata and proof notes
 
 These are GameTheoryLib's working notes from the Lean formalizations ([10B1](10B1.md), [10B2](10B2.md), [10C](10C.md), [10D](10D.md),
-[10E1](10E1.md), [10E2](10E2.md), [10P](10P.md)) of Mailath and Samuelson, *Repeated Games and Reputations: Long-Run Relationships* (Oxford
+[10E1](10E1.md), [10E2](10E2.md), [10P](10P.md), [10R](10R.md)) of Mailath and Samuelson, *Repeated Games and Reputations: Long-Run Relationships* (Oxford
 University Press, 2006). “Proved” refers to the Lean statement or counterexample. Numbers and pages follow the printed book. Only the
 sections that the plans cite were read.
 
@@ -11,6 +11,7 @@ The folk theorems that the library uses stand.
 |---|---|---|
 | [Payoffs with a product structure](#payoffs-with-a-product-structure) | Remark 14.1.1, p. 446 | True for two players, false for three, counterexample proved; already corrected by the authors |
 | [Example 4.4.3](#example-443) | Example 4.4.3, pp. 117–118 | The strategies are not subgame perfect; the conclusion is right. Checked by hand |
+| [Proof of Proposition 4.6.2](#proof-of-proposition-462) | Proposition 4.6.2, p. 136 | The inequality for $L$ must be strict; the proposition is right. Checked by hand |
 
 ## Payoffs with a product structure
 
@@ -47,6 +48,16 @@ costs $Q \ge 3$, and the deviation gains $3$.
 The conclusion of the example is right. For this game, it is proved with other strategies in
 [SevereThreats.lean](../GameTheoryLib/Examples/Repeated/SevereThreats.lean) (`folk`). The mistake and the repair were checked by hand and
 with a small computation, not in Lean.
+
+## Proof of Proposition 4.6.2
+
+The length $L$ of the punishment is chosen with $L \min_i (v_i - u_i(a^i)) \ge M - \min_i v_i$. With equality, this can be too short.
+
+Let $L (v_i - u_i(a^i)) = M - v_i$, and let player $i$ get $M$ by a deviation. The gain now is $(1 - \delta)(M - v_i)$. The loss later is $(1 - \delta)(\delta + \dots + \delta^L)(v_i - u_i(a^i))$, and
+this is smaller for each $\delta < 1$.
+
+**Repair.** Take a strict inequality. Then the proof works, and the proposition is proved in
+[Renegotiation.lean](../GameTheoryLib/Repeated/Discounted/Renegotiation.lean) (`eventually_isWeaklyRenegotiationProof`).
 
 ## Author follow-up
 

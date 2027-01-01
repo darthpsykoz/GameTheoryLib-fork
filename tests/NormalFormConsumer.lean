@@ -1274,3 +1274,27 @@ example {b : Fin 2 → ℝ → ℝ} (hb : ∀ i, ConcaveOn ℝ (Set.Ici 0) (b i)
     (Finset.sum_nonneg fun i _ => (z i).2)
 
 end VoluntaryGifts
+
+section ChoiceFunctions
+
+-- An option that is not chosen can be removed from the menu.
+example {X : Type} [DecidableEq X] {C : Finset X → Finset X} (h : IsArrowChoice C)
+    {A : Finset X} {x : X} (hx : x ∉ C A) (hA : A.Nonempty) : C (A.erase x) = C A := by
+  obtain ⟨w, hw⟩ := h.nonempty A hA
+  have hsub : C A ⊆ A.erase x := fun y hy =>
+    Finset.mem_erase.2 ⟨fun hyx => hx (hyx ▸ hy), h.subset A hy⟩
+  rw [h.inter _ A (Finset.erase_subset x A) ⟨w, Finset.mem_inter.2 ⟨hsub hw, hw⟩⟩]
+  exact Finset.inter_eq_right.2 hsub
+
+end ChoiceFunctions
+
+section ThresholdPreference
+
+-- A semiorder on a finite set stays a semiorder if the player's preference is turned around.
+example {X : Type} [Finite X] {r : X → X → Prop} (h : IsSemiorder r) :
+    IsSemiorder fun x y => r y x := by
+  obtain ⟨u, hu⟩ := isSemiorder_iff_of_finite.1 h
+  refine isSemiorder_iff_of_finite.2 ⟨fun x => -u x, fun x y => (hu y x).trans ?_⟩
+  constructor <;> intro _ <;> linarith
+
+end ThresholdPreference

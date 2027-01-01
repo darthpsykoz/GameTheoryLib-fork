@@ -51,6 +51,8 @@ statistical channels and information design govern optimality and equilibrium.
         and the agreement theorem.
   \item \textbf{What players must know to reach an equilibrium (Phase~5AY).}
         \leanmod{GameTheoryLib.Information.Knowledge.EquilibriumConditions} treats rational players who have conjectures about each other.
+  \item \textbf{Mistakes with information (Phase~5BA).}
+        \leanmod{GameTheoryLib.Information.Knowledge.InformationErrors} treats information sets that are not a partition.
   \item \textbf{Search (Phases~5AP--5AS and~5AZ).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         the prices in a market where buyers search, and shops with sales at random times.
@@ -2941,4 +2943,109 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
   \leanok
   \uses{thm:no-fixed-prices, thm:random-sales, thm:private-costs}
   Put the numbers into the theorems.
+\end{proof}
+
+\section{Mistakes with information}
+
+\begin{definition}[Information sets that are not a partition]
+  \label{def:information-errors}
+  \lean{GameTheoryLib.IsNondeluded, GameTheoryLib.KnowsThatKnows, GameTheoryLib.IsNested, GameTheoryLib.IsSelfEvident}
+  \leanok
+  In the state $\omega$, a person thinks that the states in the set $P(\omega)$ are possible. There are three conditions on $P$~\cite[\S17]{Geanakoplos1994}:
+  \begin{enumerate}
+    \item The person is \emph{not deluded}: $\omega \in P(\omega)$ for all $\omega$.
+    \item The person \emph{knows what they know}: if $\omega' \in P(\omega)$, then $P(\omega') \subseteq P(\omega)$.
+    \item The information is \emph{nested}: if $P(\omega)$ and $P(\omega')$ have a common state, then one of them contains the other.
+  \end{enumerate}
+  An event $E$ is \emph{self-evident} if $P(\omega) \subseteq E$ for all $\omega \in E$. It is \emph{public} if it is self-evident for all persons. A partition satisfies all three conditions.
+\end{definition}
+
+\begin{definition}[Best decisions at face value]
+  \label{def:optimal-rule}
+  \lean{GameTheoryLib.IsOptimalRule}
+  \leanok
+  Let $p$ be a prior and $u(a, \omega)$ the payoff of the action $a$. A decision rule $f$ is \emph{optimal} for $P$ if $f(\omega)$ only depends on $P(\omega)$ and $\sum_{\omega' \in P(\omega)} p(\omega') u(a, \omega') \le \sum_{\omega' \in P(\omega)} p(\omega') u(f(\omega), \omega')$ for all $\omega$ and $a$.
+\end{definition}
+
+\begin{theorem}[When more information is not harmful]
+  \label{thm:information-not-harmful}
+  \lean{GameTheoryLib.IsOptimalRule.iConvexComb_indicator_le, GameTheoryLib.IsOptimalRule.iConvexComb_le}
+  \leanok
+  \uses{def:information-errors, def:optimal-rule}
+  Let there be finitely many states, and let $P$ satisfy all three conditions. Let $f$ be optimal for $P$.
+  \begin{enumerate}
+    \item If $E$ is self-evident, then $\sum_{\omega \in E} p(\omega) u(a, \omega) \le \sum_{\omega \in E} p(\omega) u(f(\omega), \omega)$ for each action $a$.
+    \item Let $P(\omega)$ be inside the cell of $\omega$ in a partition $Q$, for each $\omega$. If $g$ is constant on the cells of $Q$, then $\sum_\omega p(\omega) u(g(\omega), \omega) \le \sum_\omega p(\omega) u(f(\omega), \omega)$~\cite[\S17]{Geanakoplos1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  We use induction over $E$. Take $\omega \in E$ with a set $P(\omega)$ that is not inside a larger one. Because the information is nested, $E \setminus P(\omega)$ is self-evident, and the claim holds there. Let $T$ be the set of all states with the information $P(\omega)$. By the second condition, $P(\omega) \setminus T$ is self-evident. So there $f$ is at least as good as the single action $f(\omega)$. In $T$ the rule takes this action. So $f$ is on $P(\omega)$ at least as good as $f(\omega)$, and this action is at least as good as $a$.
+
+  For the second part, add up over the cells of $Q$.
+\end{proof}
+
+\begin{theorem}[When more information is harmful]
+  \label{thm:information-harmful}
+  \lean{GameTheoryLib.exists_isOptimalRule_lt, GameTheoryLib.forall_isOptimalRule_le_iff}
+  \leanok
+  \uses{def:information-errors, def:optimal-rule}
+  Let there be finitely many states, and let $P(\omega)$ be inside the cell of $\omega$ in a partition $Q$, for each $\omega$. If one of the three conditions fails, then there are a prior with $p(\omega) > 0$ for all $\omega$, payoffs for two actions, an optimal rule $f$ for $P$ and an optimal rule $g$ for $Q$ such that $\sum_\omega p(\omega) u(f(\omega), \omega) < \sum_\omega p(\omega) u(g(\omega), \omega)$. So information that is finer than $Q$ is never harmful in such decisions, if and only if the three conditions hold~\cite[\S17]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:information-not-harmful}
+  All states have the same probability. One action is a bet, and the other one is worth $0$. The bet is worth $0$ in all states that we do not name.
+  \begin{enumerate}
+    \item If $a \notin P(a)$, then the bet loses $1$ in $a$. The person accepts it there.
+    \item If $b \in P(a)$ and $c \in P(b) \setminus P(a)$, then the bet wins $1$ in $b$ and loses $1$ in $a$ and in $c$. In $a$ the person does not think of $c$ and accepts. In $b$ they think of $c$ and refuse.
+    \item Let $c$ be in $P(a)$ and in $P(b)$, and let none of these sets contain the other. The bet wins $1$ in $c$ and loses $1$ in $a$ and in $b$. The person accepts it in all three states.
+  \end{enumerate}
+\end{proof}
+
+\begin{theorem}[No public bets]
+  \label{thm:no-public-bets}
+  \lean{GameTheoryLib.exists_iConvexComb_indicator_nonpos}
+  \leanok
+  \uses{def:information-errors}
+  Let there be finitely many states and finitely many persons, at least one, with the same prior. Let each person be not deluded and have nested information. Let $E$ be a public event that is not empty, and let $\sum_i x_i(\omega) \le 0$ for all $\omega$. Then there are a person $i$ and a state $\omega \in E$ with $\sum_{\omega' \in P_i(\omega)} p(\omega') x_i(\omega') \le 0$~\cite[\S17]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The largest sets among the $P_i(\omega)$ with $\omega \in E$ are disjoint and cover $E$. If $i$ expects to win in each state of $E$, then $\sum_{\omega \in E} p(\omega) x_i(\omega) > 0$. This cannot be true for all persons.
+\end{proof}
+
+\begin{theorem}[No disagreement]
+  \label{thm:no-public-disagreement}
+  \lean{GameTheoryLib.IsSelfEvident.iConvexComb_indicator_eq, GameTheoryLib.eq_of_isSelfEvident}
+  \leanok
+  \uses{def:information-errors}
+  Let there be finitely many states. Let all persons have the same prior, be not deluded and know what they know. Let $E$ be a public event with $p(E) > 0$. If the expectation of $x$ given $P_i(\omega)$ is $q$ and given $P_j(\omega)$ is $q'$ for all $\omega \in E$, where sets with probability zero do not count, then $q = q'$~\cite[\S17]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Replace $x$ by $x - q$. Then the sum over each $P_i(\omega)$ is zero. By induction, the sum over each self-evident event in $E$ is zero: take away the states with one largest information set $P_i(\omega)$. Both this set and the event stay self-evident without them, so the sum over these states is also zero. So the expectation given $E$ is $q$, and for the same reason it is $q'$.
+\end{proof}
+
+\begin{proposition}[A doctor who reads only good news]
+  \label{prop:blood-test}
+  \lean{GameTheoryLib.Examples.BloodTest.goodNews_conditions, GameTheoryLib.Examples.BloodTest.isOptimalRule_goodNews, GameTheoryLib.Examples.BloodTest.iConvexComb_goodNews, GameTheoryLib.Examples.BloodTest.isOptimalRule_noTest, GameTheoryLib.Examples.BloodTest.public_bet, GameTheoryLib.Examples.BloodTest.firstOnly_conditions, GameTheoryLib.Examples.BloodTest.isOptimalRule_firstOnly, GameTheoryLib.Examples.BloodTest.iConvexComb_firstOnly, GameTheoryLib.Examples.BloodTest.noticed_conditions}
+  \leanok
+  \uses{def:information-errors, def:optimal-rule}
+  Blood has each of two antibodies or not, and all four states have the same probability. An operation is worth $3$ with both antibodies and $-2$ otherwise~\cite[\S17]{Geanakoplos1994}.
+  \begin{enumerate}
+    \item A doctor only notices the antibodies that are found. They are not deluded and know what they know, but the information is not nested. The best rule is to operate after each good report. This is worth $-1/4$, and no operation is worth $0$.
+    \item A colleague only learns if there is at least one antibody, and pays the doctor the value of the operation. The event that there is at least one antibody is public, and in each of its states both expect to win.
+    \item Another doctor learns about the first antibody, but only if exactly one of the two is present. This information is nested, but this doctor does not always know what they know. The best rule is worth $-1/2$.
+    \item A scientist notices a fact only if it is true. All three conditions hold, but the information is not a partition.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Check all states.
 \end{proof}

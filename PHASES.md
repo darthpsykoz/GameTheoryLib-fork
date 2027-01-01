@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BJ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -2019,7 +2019,7 @@ Phases 5L, 5Q, 5AV and 5AX in [`Information/Bayesian/`](GameTheoryLib/Informatio
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS and 5AZ in
 [`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in
-[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O, 5P and 5AY in
+[`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O, 5P, 5AY and 5BA in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
 The shared [Ionescu–Tulcea layer](GameTheoryLib/MathlibExtras/TrajectoryMeasure.lean)
 constructs the law of infinite sequences from finite prefixes. 5B also uses its
@@ -3032,6 +3032,18 @@ Equal shops sell the same good. Some buyers know all prices and go to the cheape
 **Example.** [Two bakeries](GameTheoryLib/Examples/Information/TwoBakeries.lean) have the cost 1, and buyers pay at most 4. Then the prices are between 2 and 4, and on half of the days a bakery asks more than 2.50.
 
 **Plan and reading.** [Implementation plan](plans/5AZ.md) · [Consumer tests](tests/InformationConsumer.lean) · `[BaWo02]` §5.
+
+### 5BA Mistakes with information
+
+People forget, or they do not notice what they do not know. Then their information sets are not a partition. Which of these mistakes matter? There are three conditions. The true state is never excluded. A person knows what they know. Information is nested: if two information sets overlap, then one of them contains the other.
+
+- [x] **[Decisions](GameTheoryLib/Information/Knowledge/InformationErrors.lean).** More information is never harmful exactly if all three conditions hold (`forall_isOptimalRule_le_iff`). If one of them fails, then there is a decision between two actions in which the person does worse than without the information (`exists_isOptimalRule_lt`).
+- [x] **[Bets](GameTheoryLib/Information/Knowledge/InformationErrors.lean).** With a common prior, it cannot be public that all persons expect to win a bet, if no one excludes the true state and the information is nested (`exists_iConvexComb_indicator_nonpos`).
+- [x] **[Disagreement](GameTheoryLib/Information/Knowledge/InformationErrors.lean).** With a common prior, two persons cannot agree to disagree, if they never exclude the true state and know what they know (`eq_of_isSelfEvident`).
+
+**Example.** A [doctor](GameTheoryLib/Examples/Information/BloodTest.lean) only notices the good results of a blood test. Then they operate too often, and it is better to do no test. The doctor and a colleague even publicly agree on a bet that both expect to win.
+
+**Plan and reading.** [Implementation plan](plans/5BA.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Gea94]` §17.
 
 ## 6 Extensive-form games
 

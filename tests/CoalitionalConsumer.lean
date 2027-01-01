@@ -1317,3 +1317,16 @@ example {M N : Type} [Finite N] [Nonempty M] {G : BargainingGame N} (hG : G.IsCo
   exact mul_left_cancel₀ hi.ne' this
 
 end RelativeGuarantees
+
+section ConsistentValue
+
+open HyperplaneGame
+
+-- Every rule with the properties gives the Shapley value if all rates are one.
+example {φ : HyperplaneGame (Fin 3) → Finset (Fin 3) → Fin 3 → ℝ} (h : SatisfiesAverageAxioms φ)
+    (G : CoalitionalGame (Fin 3) ℝ) :
+    φ G.toHyperplane Finset.univ 0 = G.shapleyValueOn Finset.univ 0 := by
+  rw [satisfiesAverageAxioms_iff.1 h _ _ _ (Finset.mem_univ _),
+    consistentValue_toHyperplane G (Finset.mem_univ _)]
+
+end ConsistentValue

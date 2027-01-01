@@ -55,7 +55,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
-are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
+are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, the value for fixed rates of exchange in \leanmod{GameTheoryLib.Coalitional.ConsistentValue} and \leanmod{GameTheoryLib.Coalitional.AverageConsistency}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}, and markets with many copies of the players are in \leanmod{GameTheoryLib.Coalitional.MarketCopies}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 
 \section{Imputations and the core}
@@ -5358,4 +5358,111 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
   \leanok
   \uses{thm:nash-solution-hyperplane}
   Check the hyperplane condition for the Nash solution.
+\end{proof}
+
+\section{Fair shares with fixed rates of exchange}
+
+\begin{definition}[Hyperplane games and the consistent value]
+  \label{def:consistent-value}
+  \lean{GameTheoryLib.HyperplaneGame, GameTheoryLib.HyperplaneGame.feasible, GameTheoryLib.HyperplaneGame.toNTUGame, GameTheoryLib.HyperplaneGame.marginal, GameTheoryLib.HyperplaneGame.marginalPayoff, GameTheoryLib.HyperplaneGame.orders, GameTheoryLib.HyperplaneGame.consistentValue, GameTheoryLib.HyperplaneGame.le_marginal_iff}
+  \leanok
+  \uses{def:ntu-game}
+  In a \emph{hyperplane game}, each coalition $S$ has positive rates $a^S_i$ for $i \in S$ and a number $b(S)$. Its members can reach all $x$ with $\sum_{i \in S} a^S_i x_i \le b(S)$.
+
+  The members of $S$ arrive one after the other. Each player takes as much as possible in the coalition of all players who are already there, after the earlier players are paid. The \emph{consistent value} $K_i(S)$ is the average payoff of player $i$ over all orders of the members of $S$~\cite[\S8.3]{McLean2002}.
+\end{definition}
+
+\begin{theorem}[The last player and balanced contributions]
+  \label{thm:consistent-value-balanced}
+  \lean{GameTheoryLib.HyperplaneGame.card_mul_consistentValue, GameTheoryLib.HyperplaneGame.sum_weight_mul_consistentValue, GameTheoryLib.HyperplaneGame.eq_consistentValue_iff, GameTheoryLib.HyperplaneGame.consistentValue_congr, GameTheoryLib.HyperplaneGame.consistentValue_sub}
+  \leanok
+  \uses{def:consistent-value}
+  The consistent value is efficient: $\sum_{i \in S} a^S_i K_i(S) = b(S)$ for each nonempty $S$. For each $i \in S$,
+  \[ |S| \, K_i(S) = \frac{1}{a^S_i} \Bigl( b(S) - \sum_{j \in S \setminus i} a^S_j K_j(S \setminus i) \Bigr) + \sum_{j \in S \setminus i} K_i(S \setminus j) . \]
+  Payoffs $x(S)$ for all coalitions $S$ are the consistent value if and only if they are efficient and for all $S$ and $i \in S$,
+  \[ \sum_{j \in S \setminus i} a^S_i \bigl( x_i(S) - x_i(S \setminus j) \bigr) = \sum_{j \in S \setminus i} a^S_j \bigl( x_j(S) - x_j(S \setminus i) \bigr) . \]
+  The second part is~\cite[Theorem~8.4.3]{McLean2002} for hyperplane games. The value only depends on what the coalitions can reach.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Each player is the last one with the same probability. This gives the formula for $|S| K_i(S)$. Multiply it by $a^S_i$ and add up over $i$. Then the two double sums cancel, so the value is efficient. If $x$ is efficient, then the last condition is the same as the formula. By induction on the number of players, it has only one solution.
+\end{proof}
+
+\begin{theorem}[The Shapley value as a special case]
+  \label{thm:consistent-value-shapley}
+  \lean{GameTheoryLib.CoalitionalGame.toHyperplane, GameTheoryLib.HyperplaneGame.consistentValue_toHyperplane}
+  \leanok
+  \uses{def:consistent-value, thm:balanced-contributions}
+  If all rates are $1$, then the consistent value of each coalition is the Shapley value of its game.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:consistent-value-balanced}
+  The Shapley values of the subgames are efficient and have balanced contributions for each pair of players.
+\end{proof}
+
+\begin{definition}[Reduced games and substitutes]
+  \label{def:hyperplane-reduced}
+  \lean{GameTheoryLib.HyperplaneGame.reduced, GameTheoryLib.HyperplaneGame.affine, GameTheoryLib.HyperplaneGame.AreSubstitutes, GameTheoryLib.HyperplaneGame.SatisfiesAverageAxioms}
+  \leanok
+  \uses{def:consistent-value}
+  A rule $\varphi$ gives payoffs $\varphi_i(G, S)$ for each hyperplane game $G$, each coalition $S$ and $i \in S$. For a coalition $C$, the \emph{reduced game} $G^C$ has the rates $a^{T \cup C}_i$ and the numbers $b(T \cup C) - \sum_{j \in C} a^{T \cup C}_j \varphi_j(G, T \cup C)$ for each coalition $T$.
+
+  Players $i$ and $j$ are \emph{substitutes} in $U$ if nothing changes for the coalitions $S \subseteq U$ when $i$ and $j$ exchange their roles and their payoffs. Consider four properties of $\varphi$.
+  \begin{itemize}
+    \item \emph{Efficiency}: $\sum_{i \in S} a^S_i \varphi_i(G, S) = b(S)$ for each nonempty $S$.
+    \item \emph{Symmetry}: substitutes in $S$ get the same payoff in $S$.
+    \item \emph{Covariance}: if each player $i$ replaces the payoff $x_i$ by $c_i x_i + d_i$ with $c_i > 0$, then the rule changes in the same way.
+    \item \emph{Global consistency}: $\sum_{S \subseteq U, \, i \in S} \varphi_i(G^{U \setminus S}, S) = 2^{|U| - 1} \varphi_i(G, U)$ for all $U$ and $i \in U$.
+  \end{itemize}
+  This is~\cite[\S8.3]{McLean2002} with a corrected definition of substitutes.
+\end{definition}
+
+\begin{theorem}[Consistent on average]
+  \label{thm:average-consistency}
+  \lean{GameTheoryLib.HyperplaneGame.sum_consistentValue_reduced}
+  \leanok
+  \uses{def:hyperplane-reduced}
+  Let $K$ be the consistent value, let $i \in U$ and $k \ge 0$. Take the reduced games for the rule $K$. Then
+  \[ \sum_{S \subseteq U, \, |S| = k + 1, \, i \in S} K_i(G^{U \setminus S}, S) = \binom{|U| - 1}{k} K_i(G, U) . \]
+  This is~\cite[Definition~8.3.1]{McLean2002} for the consistent value.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:consistent-value-balanced}
+  Use induction on $|U|$. Write the formula for the last player in each reduced game $G^{U \setminus S}$, and add up over $S$. If $j$ leaves the coalition $S$, then the same outside players remain, so this is a reduced game for $U \setminus j$ with $k$ players. By induction, the sums over $S$ are multiples of $K(G, U \setminus j)$. The formula for the last player in $U$ and $(|U| - 1) \binom{|U| - 2}{k - 1} = k \binom{|U| - 1}{k}$ give the claim.
+\end{proof}
+
+\begin{theorem}[Maschler and Owen; Orshan]
+  \label{thm:consistent-value-unique}
+  \lean{GameTheoryLib.HyperplaneGame.satisfiesAverageAxioms_consistentValue, GameTheoryLib.HyperplaneGame.satisfiesAverageAxioms_iff}
+  \leanok
+  \uses{def:hyperplane-reduced}
+  A rule has the four properties in Definition~\ref{def:hyperplane-reduced} if and only if it gives the consistent value to all members of each coalition~\cite[Theorem~8.3.3]{McLean2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:average-consistency, thm:consistent-value-balanced}
+  For the consistent value, add up Theorem~\ref{thm:average-consistency} over all $k$.
+
+  Now let $\varphi$ have the properties. We use induction on $|U|$. One player is clear by efficiency. For two players, change the units such that both get $0$ alone and both rates are $1$. Then they are substitutes, so they share equally.
+  Let $|U| \ge 3$, and let $d_i = a^U_i (\varphi_i(G, U) - K_i(G, U))$. Then $\sum_{i \in U} d_i = 0$. For a smaller coalition $S$, the reduced games of $\varphi$ and $K$ only differ in $b(S)$, and the difference is $\sum_{j \in S} d_j$. So the payoffs of $i$ in the reduced games differ by $\sum_{j \in S} d_j / (|S| a^U_i)$. By global consistency, $d_i$ is the average of the numbers $\sum_{j \in S} d_j / |S|$ over all $S$ with $i \in S$, where $S = U$ counts as $d_i$. Take $i$ with the largest $d_i$. Then all these numbers are equal to $d_i$. For $S = \{i, j\}$, we get $d_j = d_i$. So all $d_j$ are equal, and they are $0$.
+\end{proof}
+
+\begin{proposition}[Two different coins]
+  \label{prop:coin-exchange}
+  \lean{GameTheoryLib.Examples.CoinExchange.coins, GameTheoryLib.Examples.CoinExchange.AreWeakSubstitutes, GameTheoryLib.Examples.CoinExchange.consistentValue_coins, GameTheoryLib.Examples.CoinExchange.no_rule}
+  \leanok
+  \uses{def:hyperplane-reduced}
+  Two players get $0$ alone. Together, they can reach all $x$ with $x_0 + 2 x_1 \le 2$. The consistent value is $(1, \frac12)$. Call two players \emph{weak substitutes} if they can replace each other in all coalitions that contain only one of them. Then no rule for two players is efficient and covariant and gives the same to weak substitutes.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:consistent-value-balanced}
+  Both players are weak substitutes, so each of them gets $\frac23$. After a change of the unit of player $1$, the condition is $x_0 + y_1 \le 2$, and they are still weak substitutes. So both get $1$. In the old unit, this is $\frac12$ for player $1$, which is not $\frac23$.
 \end{proof}

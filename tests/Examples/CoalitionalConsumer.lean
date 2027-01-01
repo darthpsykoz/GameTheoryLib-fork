@@ -696,3 +696,15 @@ example {φ : ∀ N : Type, BargainingGame N → N → ℝ}
   norm_num at this
 
 end SharedMachine
+
+section CoinExchange
+
+open GameTheoryLib.Examples.CoinExchange HyperplaneGame
+
+-- With the rates of the game, both players get the same.
+example : coins.weight Finset.univ 0 * coins.consistentValue Finset.univ 0 =
+    coins.weight Finset.univ 1 * coins.consistentValue Finset.univ 1 := by
+  rw [consistentValue_coins.1, consistentValue_coins.2]
+  norm_num [coins]
+
+end CoinExchange

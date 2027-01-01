@@ -6,6 +6,7 @@ public import GameTheoryLib.Coalitional.Amendments
 public import GameTheoryLib.Coalitional.Assignment
 public import GameTheoryLib.Coalitional.AssignmentEntrants
 public import GameTheoryLib.Coalitional.AssignmentPrices
+public import GameTheoryLib.Coalitional.AverageConsistency
 public import GameTheoryLib.Coalitional.Balanced
 public import GameTheoryLib.Coalitional.BalancedCover
 public import GameTheoryLib.Coalitional.Bankruptcy
@@ -15,6 +16,7 @@ public import GameTheoryLib.Coalitional.BatonGame
 public import GameTheoryLib.Coalitional.CoalitionStructure
 public import GameTheoryLib.Coalitional.CoinFlipping
 public import GameTheoryLib.Coalitional.Committees
+public import GameTheoryLib.Coalitional.ConsistentValue
 public import GameTheoryLib.Coalitional.ContinuumEconomy
 public import GameTheoryLib.Coalitional.Convex
 public import GameTheoryLib.Coalitional.Core

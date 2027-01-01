@@ -67,6 +67,7 @@ public import GameTheoryLib.Coalitional.ProbabilisticValue
 public import GameTheoryLib.Coalitional.PublicGoods
 public import GameTheoryLib.Coalitional.RandomProposer
 public import GameTheoryLib.Coalitional.ReducedGame
+public import GameTheoryLib.Coalitional.SatiatedMarket
 public import GameTheoryLib.Coalitional.Seeing
 public import GameTheoryLib.Coalitional.Sequencing
 public import GameTheoryLib.Coalitional.ShapleyAxioms
@@ -109,6 +110,7 @@ Groups with fixed payoffs, and moves of single players between coalitions.
 Public goods with personal prices. Exact games, and coalitions that see each other.
 Committees and ministries that each decide one issue.
 Bargaining in a parliament with a random proposer. An income tax and the fear of ruin.
+Markets in which traders can have enough, with dividends.
 
 Games without transferable utility, their core and their egalitarian value, and exchange economies.
 Bargaining games, in which only all players together can reach an agreement, with the solutions of

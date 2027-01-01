@@ -1425,3 +1425,16 @@ example {x C : ℝ} (hx : 0 ≤ x) (h : 0 - x = fearOfRuin (fun x => x ^ (1 : �
   linarith
 
 end IncomeTax
+
+section SatiatedMarket
+
+open SatiatedMarket
+
+-- With two traders, one of them can only gain if the other one does not gain.
+example {M : SatiatedMarket (Fin 2) ℝ} {q : ℝ} {c : Fin 2 → ℝ} {x y : Fin 2 → ℝ}
+    (h : M.IsDividendEquilibrium q c x) (hy : M.IsAllocation y)
+    (h₀ : M.utility 0 (x 0) < M.utility 0 (y 0)) : M.utility 1 (y 1) ≤ M.utility 1 (x 1) := by
+  by_contra! h₁
+  exact h.not_forall_lt hy (Fin.forall_fin_two.2 ⟨h₀, h₁⟩)
+
+end SatiatedMarket

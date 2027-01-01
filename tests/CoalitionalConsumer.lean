@@ -1161,3 +1161,21 @@ example {N A : Type*} [Fintype N] [Nonempty N] [Finite A] {G : CoalitionalGame N
     ((Agenda.exists_winner_amendments_iff hR fun _ _ h => h.asymm hG').1 ⟨x, l, hl, hall, rfl⟩) b
 
 end Amendments
+
+section Egalitarian
+
+open NTUGame
+
+-- With transferable utility and equal weights, the egalitarian value is the Shapley value.
+example {N : Type*} [Fintype N] [DecidableEq N] (G : CoalitionalGame N ℝ) :
+    G.toNTUGame.egalitarianValue (fun _ => 1) = G.shapleyValue := by
+  rw [egalitarianValue_toNTUGame G fun _ => one_pos, CoalitionalGame.weightedShapleyValue_const _
+    one_ne_zero]
+
+-- Two egalitarian solutions give the same payoffs to the members of each coalition.
+example {N : Type*} [DecidableEq N] {V : NTUGame N} (hV : V.HasLimits) {w : N → ℝ}
+    (hw : ∀ i, 0 < w i) {x y : Finset N → N → ℝ} (hx : V.IsEgalitarianSolution w x)
+    (hy : V.IsEgalitarianSolution w y) (S : Finset N) {i : N} (hi : i ∈ S) : x S i = y S i := by
+  rw [(isEgalitarianSolution_iff hV hw).1 hx S i hi, (isEgalitarianSolution_iff hV hw).1 hy S i hi]
+
+end Egalitarian

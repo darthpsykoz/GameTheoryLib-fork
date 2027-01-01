@@ -1009,3 +1009,26 @@ example {G : CoalitionalGame (Fin 3) ℝ} (hG : G.IsZeroMonotonic) (h : G.core =
     CoalitionalGame.nucleolus_eq_singleton (Fintype.card_fin 3) hG h]
 
 end ThreePlayers
+
+section Kernel
+
+variable {N : Type*} [Fintype N] [DecidableEq N] {G : CoalitionalGame N ℝ} {x : N → ℝ}
+
+-- The three solutions for a coalition structure are in this order.
+example (P : Finpartition (Finset.univ : Finset N)) :
+    G.nucleolusOn (G.imputationsFor P) ⊆ G.kernel P ∧ G.kernel P ⊆ G.bargainingSet P :=
+  ⟨CoalitionalGame.nucleolusOn_subset_kernel, CoalitionalGame.kernel_subset_bargainingSet⟩
+
+-- In a 0-monotonic game, players who are interchangeable get the same in the kernel.
+example (hG : G.IsZeroMonotonic) (hx : x ∈ G.kernel ⊤) {i j : N} (h : G.AreInterchangeable i j) :
+    x i = x j :=
+  h.eq_of_mem_prekernel (hG.kernel_top_eq ▸ hx)
+
+-- A solution with the six properties contains the prenucleolus.
+example {U : Type*} [DecidableEq U] {σ : CoalitionalSolution U}
+    (hσ : CoalitionalSolution.SatisfiesPrekernelAxioms σ) (N : Finset U)
+    (G : CoalitionalGame N ℝ) : G.prenucleolus ⊆ σ N G := by
+  rw [CoalitionalSolution.satisfiesPrekernelAxioms_iff.1 hσ N G]
+  exact CoalitionalGame.prenucleolus_subset_prekernel
+
+end Kernel

@@ -205,25 +205,20 @@ theorem IsJustifiedObjection.not_symm (h : G.IsJustifiedObjection x k l C y) {D 
     {z : N → ℝ} : ¬ G.IsJustifiedObjection x l k D z :=
   fun h' => (h.excess_lt h'.1.1 h'.1.2.1).asymm (h'.excess_lt h.1.1 h.1.2.1)
 
-/-- **The nucleolus is in the bargaining set.** This holds for every coalition structure, if the
-nucleolus is taken relative to the imputations for this structure.
-
-Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed.), Theorem 21.21. -/
-theorem mem_bargainingSet_of_mem_nucleolusOn (hx : x ∈ G.nucleolusOn (G.imputationsFor P)) :
-    x ∈ G.bargainingSet P := by
-  refine ⟨hx.1, fun B hB k hk l hl C y h => ?_⟩
-  have hkl : k ≠ l := fun h' => h.1.2.1 (h' ▸ h.1.1)
-  have hxl : G.worth {l} < x l := by
-    by_contra! hle
-    refine h.2 ⟨{l}, fun _ => G.worth {l}, by simp, by simpa using hkl, by simp, ?_, ?_⟩
-    · simpa using fun _ => hle
-    · simpa using fun hl => absurd hl h.1.2.1
+/-- At the nucleolus for a coalition structure, let the players `k` and `l` be in the same
+coalition, and let `l` get more than the own worth. Then `l` has at least as strong complaints
+against `k` as `k` against `l`. -/
+theorem exists_excess_le_of_mem_nucleolusOn (hx : x ∈ G.nucleolusOn (G.imputationsFor P))
+    {B : Finset N} (hB : B ∈ P.parts) (hk : k ∈ B) (hl : l ∈ B) (hxl : G.worth {l} < x l)
+    (hkC : k ∈ C) (hlC : l ∉ C) : ∃ D, l ∈ D ∧ k ∉ D ∧ G.excess x C ≤ G.excess x D := by
+  by_contra! h
+  have hkl : k ≠ l := fun h' => hlC (h' ▸ hkC)
   -- Player `l` pays a small amount to player `k`.
   obtain ⟨D₀, hD₀, hmax⟩ := Finset.exists_max_image
     (Finset.univ.filter fun D : Finset N => l ∈ D ∧ k ∉ D) (G.excess x)
     ⟨{l}, by simpa using hkl⟩
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hD₀ hmax
-  have hlt := h.excess_lt hD₀.1 hD₀.2
+  have hlt := h D₀ hD₀.1 hD₀.2
   let ε := min ((G.excess x C - G.excess x D₀) / 2) (x l - G.worth {l})
   have hε : 0 < ε := lt_min (half_pos (sub_pos.2 hlt)) (sub_pos.2 hxl)
   have hε₁ : ε ≤ (G.excess x C - G.excess x D₀) / 2 := min_le_left _ _
@@ -257,10 +252,10 @@ theorem mem_bargainingSet_of_mem_nucleolusOn (hx : x ∈ G.nucleolusOn (G.imputa
     by_cases hkS : k ∈ S <;> by_cases hlS : l ∈ S <;> simp only [hkS, hlS, ↓reduceIte]
     · linarith
     · linarith
-    · exact absurd (h.excess_lt hlS hkS) hS.not_gt
+    · exact absurd (h S hlS hkS) hS.not_gt
     · linarith
   · rw [hexc]
-    simp only [h.1.1, h.1.2.1, ↓reduceIte]
+    simp only [hkC, hlC, ↓reduceIte]
     linarith
   · intro S hS T hT
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_le] at hS hT
@@ -273,6 +268,22 @@ theorem mem_bargainingSet_of_mem_nucleolusOn (hx : x ∈ G.nucleolusOn (G.imputa
       linarith
     · linarith
 
+/-- **The nucleolus is in the bargaining set.** This holds for every coalition structure, if the
+nucleolus is taken relative to the imputations for this structure.
+
+Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed.), Theorem 21.21. -/
+theorem mem_bargainingSet_of_mem_nucleolusOn (hx : x ∈ G.nucleolusOn (G.imputationsFor P)) :
+    x ∈ G.bargainingSet P := by
+  refine ⟨hx.1, fun B hB k hk l hl C y h => ?_⟩
+  have hkl : k ≠ l := fun h' => h.1.2.1 (h' ▸ h.1.1)
+  have hxl : G.worth {l} < x l := by
+    by_contra! hle
+    refine h.2 ⟨{l}, fun _ => G.worth {l}, by simp, by simpa using hkl, by simp, ?_, ?_⟩
+    · simpa using fun _ => hle
+    · simpa using fun hl => absurd hl h.1.2.1
+  obtain ⟨D, hlD, hkD, hD⟩ := exists_excess_le_of_mem_nucleolusOn hx hB hk hl hxl h.1.1 h.1.2.1
+  exact (h.excess_lt hlD hkD).not_ge hD
+
 private theorem isClosed_imputationsFor : IsClosed (G.imputationsFor P) := by
   have h₁ : IsClosed {x : N → ℝ | ∀ B ∈ P.parts, ∑ i ∈ B, x i = G.worth B} := by
     simp only [Set.ofPred_forall]
@@ -283,15 +294,20 @@ private theorem isClosed_imputationsFor : IsClosed (G.imputationsFor P) := by
     exact isClosed_iInter fun i => isClosed_le continuous_const (continuous_apply i)
   exact h₁.inter h₂
 
+/-- The nucleolus relative to the imputations for a coalition structure is not empty, if there are
+any imputations for the structure. -/
+theorem nucleolusOn_imputationsFor_nonempty (h : (G.imputationsFor P).Nonempty) :
+    (G.nucleolusOn (G.imputationsFor P)).Nonempty :=
+  nucleolusOn_nonempty (G := G) isClosed_imputationsFor h
+    (c := ∑ B ∈ P.parts, G.worth B) fun x hx =>
+      (sum_eq_sum_parts P x).trans (Finset.sum_congr rfl hx.1)
+
 /-- **The bargaining set is not empty** if there are any imputations for the coalition structure.
 
 Reference: Maschler, Solan & Zamir, *Game Theory* (2nd ed.), Theorem 20.19. -/
 theorem bargainingSet_nonempty (h : (G.imputationsFor P).Nonempty) :
-    (G.bargainingSet P).Nonempty := by
-  obtain ⟨x, hx⟩ := nucleolusOn_nonempty (G := G) isClosed_imputationsFor h
-    (c := ∑ B ∈ P.parts, G.worth B) fun x hx =>
-      (sum_eq_sum_parts P x).trans (Finset.sum_congr rfl hx.1)
-  exact ⟨x, mem_bargainingSet_of_mem_nucleolusOn hx⟩
+    (G.bargainingSet P).Nonempty :=
+  (nucleolusOn_imputationsFor_nonempty h).mono fun _ => mem_bargainingSet_of_mem_nucleolusOn
 
 /-- The nucleolus is in the bargaining set for the coalition of all players.
 

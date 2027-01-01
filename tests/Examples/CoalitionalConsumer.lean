@@ -510,3 +510,14 @@ example : ![5 / 3, 5 / 3, 5 / 3] ∉ UnequalPairs.game.bargainingSet ⊤ := by
   norm_num at h₁
 
 end UnequalPairs
+
+section MyAunt
+
+-- Equal shares for all players are not in the kernel, because player 0 is stronger.
+example : (fun _ => 7 / 5) ∉ MyAunt.game.kernel ⊤ := by
+  rw [MyAunt.kernel_all, Set.mem_singleton_iff]
+  intro h
+  have h₁ := congrFun h 0
+  norm_num at h₁
+
+end MyAunt

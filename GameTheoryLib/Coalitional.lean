@@ -33,6 +33,7 @@ public import GameTheoryLib.Coalitional.HartMasColell
 public import GameTheoryLib.Coalitional.Influence
 public import GameTheoryLib.Coalitional.InfluenceBound
 public import GameTheoryLib.Coalitional.InfluenceLogBound
+public import GameTheoryLib.Coalitional.Kernel
 public import GameTheoryLib.Coalitional.Kohlberg
 public import GameTheoryLib.Coalitional.LargeMarket
 public import GameTheoryLib.Coalitional.LeastCore
@@ -47,6 +48,7 @@ public import GameTheoryLib.Coalitional.Nakamura
 public import GameTheoryLib.Coalitional.Nucleolus
 public import GameTheoryLib.Coalitional.OwenValue
 public import GameTheoryLib.Coalitional.PotentialGames
+public import GameTheoryLib.Coalitional.PrekernelConsistency
 public import GameTheoryLib.Coalitional.PriceGap
 public import GameTheoryLib.Coalitional.ProbabilisticValue
 public import GameTheoryLib.Coalitional.ReducedGame

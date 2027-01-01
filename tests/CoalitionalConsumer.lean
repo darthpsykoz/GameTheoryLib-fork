@@ -1413,3 +1413,15 @@ example {u : Fin 1 → ℝ → ℝ} (hc : ∀ i, Continuous (u i))
     (fun i => (hc i).continuousOn) hu hG (fun _ => zero_le_one) (by simp) hveto zero_lt_one).1 h
 
 end RandomProposer
+
+section IncomeTax
+
+open IncomeTax
+
+-- An agent without income gets half of the credit if the utility is linear.
+example {x C : ℝ} (hx : 0 ≤ x) (h : 0 - x = fearOfRuin (fun x => x ^ (1 : ℝ)) x - C) :
+    x = C / 2 := by
+  rw [fearOfRuin_rpow zero_lt_one hx] at h
+  linarith
+
+end IncomeTax

@@ -60,6 +60,7 @@ Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanm
 Covers with the same domination are in \leanmod{GameTheoryLib.Coalitional.CoverDomination}, and coalitions that see each other in \leanmod{GameTheoryLib.Coalitional.Seeing}.
 Committees and ministries that each decide one issue are in \leanmod{GameTheoryLib.Coalitional.IssueCommittees} and \leanmod{GameTheoryLib.Coalitional.Ministries}.
 Bargaining with a random proposer is in \leanmod{GameTheoryLib.Coalitional.RandomProposer} and \leanmod{GameTheoryLib.Coalitional.PatientProposers}, with averages of measures from \leanmod{GameTheoryLib.MathlibExtras.FiniteMixture}.
+An income tax from the fear of ruin is in \leanmod{GameTheoryLib.Coalitional.IncomeTax}.
 
 \section{Imputations and the core}
 
@@ -5908,4 +5909,113 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
 \begin{proof}
   \leanok
   The values of a new period are $\frac{39}{4}$, $\frac{35}{4}$ and $\frac{35}{4}$. The acceptable proposals are exactly the numbers in $[-\frac12, \frac12]$. So each proposer chooses the end that is closer to the own ideal number.
+\end{proof}
+
+\section{An income tax and the fear of ruin}
+
+\begin{definition}[Fear of ruin]
+  \label{def:fear-of-ruin}
+  \lean{GameTheoryLib.IncomeTax.fearOfRuin, GameTheoryLib.IncomeTax.IsIncomeUtility}
+  \leanok
+  A \emph{utility of income} is a function $u$ that is concave and continuous on $[0, \infty)$ with $u(0) = 0$, and that has a continuous and positive derivative on $(0, \infty)$. The \emph{fear of ruin} is $\rho_u(x) = u(x) / u'(x)$ for $x > 0$, and $\rho_u(0) = 0$~\cite[\S3]{Mertens2002b}.
+\end{definition}
+
+\begin{proposition}[Small bets]
+  \label{prop:boldness}
+  \lean{GameTheoryLib.IncomeTax.tendsto_boldness}
+  \leanok
+  \uses{def:fear-of-ruin}
+  Let $u$ be a utility of income, $x > 0$ and $u(x) \ne 0$. For each $\varepsilon > 0$, let $u(x) = (1 - p_\varepsilon) u(x + \varepsilon)$. Then $p_\varepsilon / \varepsilon \to 1 / \rho_u(x)$ for $\varepsilon \to 0$~\cite[\S3]{Mertens2002b}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  We have $p_\varepsilon / \varepsilon = \frac{u(x + \varepsilon) - u(x)}{\varepsilon} / u(x + \varepsilon)$, which tends to $u'(x) / u(x)$.
+\end{proof}
+
+\begin{lemma}[Growth of the fear]
+  \label{lem:fear-growth}
+  \lean{GameTheoryLib.IncomeTax.IsIncomeUtility.fearOfRuin_zero, GameTheoryLib.IncomeTax.IsIncomeUtility.sub_le_fearOfRuin_sub, GameTheoryLib.IncomeTax.IsIncomeUtility.le_fearOfRuin, GameTheoryLib.IncomeTax.IsIncomeUtility.continuousOn_fearOfRuin}
+  \leanok
+  \uses{def:fear-of-ruin}
+  Let $u$ be a utility of income. Then $\rho_u$ is continuous on $[0, \infty)$, and $\rho_u(y) - \rho_u(x) \ge y - x$ for $0 \le x \le y$. So $\rho_u(x) \ge x$ for $x \ge 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  By concavity, $u(y) \ge u(x) + u'(y)(y - x)$ and $u'(y) \le u'(x)$. Divide by $u'(y)$. Near zero, $\rho_u(x) \le u(x) / u'(1) \to 0$.
+\end{proof}
+
+\begin{definition}[Income tax]
+  \label{def:income-tax}
+  \lean{GameTheoryLib.IncomeTax.IsIncomeTax}
+  \leanok
+  \uses{def:fear-of-ruin}
+  The agents are the points of a measure space $(T, \mu)$. Agent $t$ has the income $w_t$ and the utility $u_t$. An \emph{income tax} is an integrable function $a \ge 0$ of net incomes and a credit $c$ with $\int a \, d\mu = \int w \, d\mu$ and
+  \[
+    w_t - a_t = \rho_{u_t}(a_t) - c \quad \text{for almost all } t.
+  \]
+  Aumann and Kurz derive this equation from the value of a majority game with a continuum of agents~\cite[\S3, equation~(2)]{Mertens2002b}. We do not prove this.
+\end{definition}
+
+\begin{theorem}[There is exactly one income tax]
+  \label{thm:income-tax}
+  \lean{GameTheoryLib.IncomeTax.exists_isIncomeTax, GameTheoryLib.IncomeTax.IsIncomeTax.unique, GameTheoryLib.IncomeTax.IsIncomeTax.integral_le}
+  \leanok
+  \uses{def:income-tax}
+  Let $\mu$ be finite, and let all $u_t$ be utilities of income. Let $w \ge 0$ be measurable and integrable, and let $t \mapsto u_t(x)$ be measurable for each $x$. Then an income tax exists. If $\mu \ne 0$, then the credit is unique, and the net incomes are unique almost everywhere. For each income tax, $\int w \, d\mu \le \mu(T) \, c$~\cite[\S3]{Mertens2002b}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:fear-growth}
+  By Lemma~\ref{lem:fear-growth}, the function $x + \rho_{u_t}(x)$ is continuous with a slope of at least $2$. So for each $m \ge 0$, exactly one $x = X_t(m)$ solves $x + \rho_{u_t}(x) = m$, and the slope of $X_t$ is between $0$ and $\frac12$. Let $F(c) = \int X_t(w_t + c) \, d\mu$ for $c \ge 0$. It is continuous, and $F(0) \le \frac12 \int w \, d\mu$. By dominated convergence for $\min(X_t(w_t + n), w_t + 1)$, it is larger than $\int w \, d\mu$ for a large $c$. So some $c$ has $F(c) = \int w \, d\mu$.
+
+  For two income taxes, the one with the larger credit has larger net incomes. Both have the same integral, so they are equal almost everywhere. Finally, $2 a_t \le a_t + \rho_{u_t}(a_t) = w_t + c$. Integrate this.
+\end{proof}
+
+\begin{theorem}[Who pays]
+  \label{thm:income-tax-rates}
+  \lean{GameTheoryLib.IncomeTax.marginal_tax_mem_Icc, GameTheoryLib.IncomeTax.tax_le_tax_of_fearOfRuin_le}
+  \leanok
+  \uses{def:fear-of-ruin}
+  Let $u$ be a utility of income, and let $x, y \ge 0$.
+  \begin{enumerate}
+    \item Let $e \le e'$, $e - x = \rho_u(x) - C$ and $e' - y = \rho_u(y) - C$. Then $\frac12 (e' - e) \le (e' - y) - (e - x) \le e' - e$. So marginal tax rates are between one half and one.
+    \item Let $e - x = \rho_u(x) - C$ and $e - y = \rho_v(y) - C$, and let $\rho_u(z) \le \rho_v(z)$ for all $z \ge 0$. Then $e - x \le e - y$. So the agent with more fear of ruin pays more.
+  \end{enumerate}
+  See~\cite[\S3]{Mertens2002b}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:fear-growth}
+  Both parts follow from $\rho_u(y) - \rho_u(x) \ge y - x$ for $x \le y$.
+\end{proof}
+
+\begin{proposition}[Powers]
+  \label{prop:income-tax-power}
+  \lean{GameTheoryLib.IncomeTax.isIncomeUtility_rpow, GameTheoryLib.IncomeTax.fearOfRuin_rpow, GameTheoryLib.IncomeTax.isIncomeTax_rpow}
+  \leanok
+  \uses{def:income-tax}
+  For $0 < \alpha \le 1$, the power $x^\alpha$ is a utility of income, and its fear of ruin is $x / \alpha$. Let $\mu$ be a probability measure, let $w \ge 0$ be integrable with the mean $m$, and let all agents have the utility $x^\alpha$ with $\alpha > 0$. Then the taxes $(w_t - m) / (1 + \alpha)$ with the credit $m / \alpha$ are an income tax~\cite[\S3, Example]{Mertens2002b}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  This is a direct calculation.
+\end{proof}
+
+\begin{proposition}[Three groups of households]
+  \label{prop:three-households}
+  \lean{GameTheoryLib.Examples.ThreeHouseholds.society, GameTheoryLib.Examples.ThreeHouseholds.income, GameTheoryLib.Examples.ThreeHouseholds.integral_income, GameTheoryLib.Examples.ThreeHouseholds.isIncomeTax_one, GameTheoryLib.Examples.ThreeHouseholds.isIncomeTax_half, GameTheoryLib.Examples.ThreeHouseholds.eq_of_isIncomeTax}
+  \leanok
+  \uses{def:income-tax}
+  Three groups of the same size have the incomes $0$, $30$ and $60$. For the utility $x$, the net incomes $15$, $30$ and $45$ are an income tax. For the utility $\sqrt{x}$, the only income tax has the net incomes $20$, $30$ and $40$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:income-tax-power, thm:income-tax, lem:finite-mixture}
+  The mean income is $30$. Use the formula for powers, and the uniqueness.
 \end{proof}

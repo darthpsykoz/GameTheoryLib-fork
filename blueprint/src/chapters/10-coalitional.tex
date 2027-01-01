@@ -43,7 +43,7 @@ include all of these. For players in unions, \leanmod{GameTheoryLib.Coalitional.
 players in a network, \leanmod{GameTheoryLib.Coalitional.MyersonValue} contains the Myerson value. Votes over
 several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes in a space are in
 \leanmod{GameTheoryLib.Coalitional.SpatialVoting} and \leanmod{GameTheoryLib.Coalitional.VotingChaos}. Sequences of votes are in
-\leanmod{GameTheoryLib.Coalitional.Agenda} and \leanmod{GameTheoryLib.Coalitional.AgendaVoting}, and stable sets in
+\leanmod{GameTheoryLib.Coalitional.Agenda}, \leanmod{GameTheoryLib.Coalitional.AgendaVoting} and \leanmod{GameTheoryLib.Coalitional.Amendments}, and stable sets in
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
@@ -4598,4 +4598,59 @@ In this section, every player can give up a part of the gain: all payoff vectors
   \leanok
   \uses{thm:nash-solution-hyperplane}
   Check the hyperplane condition for the Nash solution.
+\end{proof}
+
+\section{Votes on amendments}
+
+\begin{definition}[Amendments and the Banks set]
+  \label{def:banks-set}
+  \lean{GameTheoryLib.Agenda.amendments, GameTheoryLib.Agenda.mem_options_amendments, GameTheoryLib.banksSet}
+  \leanok
+  \uses{def:agenda}
+  Let $a_1, \dots, a_m$ be a list of options. In the agenda for \emph{votes on amendments}, $a_1$ first meets $a_2$, the winner then meets $a_3$, and so on. The voters look ahead, so the winner is found from the last vote to the first one, as for each agenda.
+  Let $R$ be a relation between the options, where $a \mathrel{R} b$ means that $a$ defeats $b$. The \emph{Banks set} of $R$ contains the option $a$ if there is a set $Y$ of options with $a \in Y$ such that $R$ is transitive on $Y$, $a$ defeats all other options in $Y$, and each option outside of $Y$ is defeated by an option in $Y$~\cite[\S3]{Banks2002}.
+\end{definition}
+
+\begin{theorem}[Banks]
+  \label{thm:banks-set}
+  \lean{GameTheoryLib.Agenda.exists_winner_amendments_iff, GameTheoryLib.nonempty_banksSet}
+  \leanok
+  \uses{def:banks-set}
+  Let there be finitely many options, and let exactly one of each two options defeat the other one. An option wins for votes on amendments in some order of all options if and only if it is in the Banks set~\cite[Proposition~3]{Banks2002}. If there is an option, then the Banks set is not empty.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Go through the list from the end, and keep each option that defeats all options kept so far. By induction, the winner is the last option that is kept. The options kept form a set $Y$ as in the definition, and the winner is the best option in $Y$. Conversely, let $Y$ be such a set. Start the list with the options outside of $Y$, and then take the options in $Y$, from the best one to the worst one. Then exactly the options in $Y$ are kept.
+\end{proof}
+
+\begin{theorem}[Properties of the winners]
+  \label{thm:banks-set-properties}
+  \lean{GameTheoryLib.notMem_banksSet_of_covers, GameTheoryLib.banksSet_eq_singleton, GameTheoryLib.reflTransGen_of_mem_banksSet, GameTheoryLib.CoalitionalGame.not_forall_lt_of_mem_banksSet}
+  \leanok
+  \uses{def:banks-set, def:nakamura-number}
+  \begin{enumerate}
+    \item Let no two options defeat each other. If $b$ defeats $a$ and all options that $a$ defeats, then $a$ is not in the Banks set. If $a$ defeats all other options, then the Banks set is $\{a\}$.
+    \item Chains of defeats lead from each option in the Banks set to all other options. So the Banks set is a part of the top cycle.
+    \item Let there be a voter, let two winning coalitions always have a common member, and let one of each two options defeat the other one. If $a$ is in the Banks set, then no option is better than $a$ for all voters~\cite[\S3]{Banks2002}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $a$ be the best option of $Y$, and let $b$ be as in the first part. Since $b$ defeats $a$, it is not in $Y$. So some $y \in Y$ defeats $b$. But $y = a$ or $a$ defeats $y$, and in both cases $b$ defeats $y$. This is a contradiction. In the third part, if $b$ is better than $a$ for all voters, then $b$ defeats all options that $a$ defeats.
+\end{proof}
+
+\begin{proposition}[An amendment without a chance]
+  \label{prop:rejected-amendment}
+  \lean{GameTheoryLib.Examples.RejectedAmendment.defeats_or_defeats, GameTheoryLib.Examples.RejectedAmendment.not_defeats, GameTheoryLib.Examples.RejectedAmendment.banksSet_eq, GameTheoryLib.Examples.RejectedAmendment.exists_winner_eq_iff}
+  \leanok
+  \uses{def:banks-set, prop:last-word}
+  Take the three voters and the four options of Proposition~\ref{prop:last-word}. For votes on amendments, option $1$ does not win for any order, and each of the options $0$, $2$ and $3$ wins for some order.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:banks-set, thm:banks-set-properties}
+  Option $0$ is better than option $1$ for all voters. For the other options, take the sets $\{0, 1, 2\}$, $\{2, 3\}$ and $\{3, 0, 1\}$.
 \end{proof}

@@ -2484,6 +2484,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ThreeGardens.nashSolution_pair_lt_row
 #print axioms GameTheoryLib.Examples.ThreeGardens.kalaiSmorodinsky_row
 
+-- Votes on amendments (8AY)
+#print axioms GameTheoryLib.Agenda.exists_winner_amendments_iff
+#print axioms GameTheoryLib.nonempty_banksSet
+#print axioms GameTheoryLib.banksSet_eq_singleton
+#print axioms GameTheoryLib.notMem_banksSet_of_covers
+#print axioms GameTheoryLib.reflTransGen_of_mem_banksSet
+#print axioms GameTheoryLib.CoalitionalGame.not_forall_lt_of_mem_banksSet
+#print axioms GameTheoryLib.Examples.RejectedAmendment.banksSet_eq
+#print axioms GameTheoryLib.Examples.RejectedAmendment.exists_winner_eq_iff
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

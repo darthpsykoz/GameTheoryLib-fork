@@ -576,3 +576,14 @@ example : ThreeGardens.row.nashSolution 1 < ThreeGardens.row.kalaiSmorodinsky 1 
   norm_num
 
 end ThreeGardens
+
+section RejectedAmendment
+
+-- Option `1` wins for some agenda, but not for votes on amendments.
+example : (∃ T : Agenda (Fin 4), T.winner (LastWord.game.Defeats LastWord.value) = 1) ∧
+    ¬ ∃ x l, (x :: l).Nodup ∧ (∀ b, b ∈ x :: l) ∧
+      (Agenda.amendments x l).winner (LastWord.game.Defeats LastWord.value) = 1 :=
+  ⟨(LastWord.exists_winner_eq 1).imp fun _ h => h.2.2,
+    fun h => (RejectedAmendment.exists_winner_eq_iff 1).1 h rfl⟩
+
+end RejectedAmendment

@@ -22,6 +22,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [Costs that grow](#costs-that-grow) | Ch. 34 `[You94]`, proof of Theorem 4, p. 1211 | One step of the proof is wrong, theorem stands, repair proved |
 | [Points for a shared secret](#points-for-a-shared-secret) | Ch. 38 `[Lin94]`, §3, p. 1367 | Condition missing, counterexample and repair proved |
 | [The start of the baton game](#the-start-of-the-baton-game) | Ch. 38 `[Lin94]`, Example 4.6, p. 1383 | Misprint, corrected version proved |
+| [A few sensitive players](#a-few-sensitive-players) | Ch. 46 `[KhS02]`, Corollary 10, p. 1789 | False for all players, counterexample and repair for finitely many actions proved |
 | [The best rule for trade](#the-best-rule-for-trade) | Ch. 50 `[ACD02]`, §2, p. 1904 | Misprint, corrected version used |
 | [The mean loss of a buyer](#the-mean-loss-of-a-buyer) | Ch. 50 `[ACD02]`, §2, p. 1906 | Wrong formula, conclusion stands |
 | [Objections that depend on the own type](#objections-that-depend-on-the-own-type) | Ch. 61 `[Palf02]`, proof of Theorem 21, p. 2308 | Step not clear, repaired version proved |
@@ -177,6 +178,20 @@ For the probability $f(s,t)$ that the baton ends at one of the $t$ members of th
 $f(s,s+1)=0$. This cannot be right: for $s=0$ it gives $f(0,1)=0$, but the other condition $f(s,1)=1/(s+1)$ gives $f(0,1)=1$. Probably
 $f(s,0)=0$ is meant. The library uses $f(s,0)=0$ and $f(0,t)=1$ for $t\ge1$, and proves that the result is the probability in the game
 (`chance_one` and `isGreatest_chance` in [BatonGame.lean](../GameTheoryLib/Coalitional/BatonGame.lean)).
+
+## A few sensitive players
+
+Corollary 10 is about a tight sequence of games with $n$ players. It says that for each $\varepsilon>0$ and all large $n$, there is a pure profile
+at which no player can gain more than $\varepsilon$, for the same distribution of the actions. This is false for two actions. Let all players but one prefer
+the second action, whatever the others do. The last player gets zero for the second action and $`\max(-1,1-2c)`$ for the first one, where $c$ is the
+number of players who use the first action. For each $n$ the payoffs are continuous in the distribution, and the sequence is tight, because only one player has
+other payoffs. But if $c=0$, then the last player gains $1$ with the first action, and if $c=1$, then this player gains $1$ with the second action
+(`not_exists_one` in [SensitivePlayer.lean](../GameTheoryLib/Examples/NormalForm/SensitivePlayer.lean)). The chapter refers to two papers of Khan and Sun
+for details, which were not compared.
+
+**Repair.** For a finite set of actions, the result is true for all players with payoff functions in a set with a common modulus of continuity
+(`exists_forall_card_exists_gain_le` in [LargeGames.lean](../GameTheoryLib/NormalForm/LargeGames.lean)). In a tight sequence, these are all players
+except a small part. See [2BE](2BE.md).
 
 ## The best rule for trade
 

@@ -94,6 +94,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.ThreeSellers}.
   \item \textbf{The number of equilibria:}
         \leanmod{GameTheoryLib.NormalForm.NondegenerateGames} and \leanmod{GameTheoryLib.MathlibExtras.PolytopeEdges}.
+  \item \textbf{Games with many players:}
+        \leanmod{GameTheoryLib.NormalForm.LargeGames}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -5781,4 +5783,96 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   Let $p$ and $q$ be the probabilities of the first place. The equilibria are $(1, 1)$, $(0, 0)$ and $(\frac12, \frac12)$ for $d = 1$, and $(1, 1)$ and $(0, 0)$ for $d = 0$. In the second game,
   both places are best responses to the second place.
+\end{proof}
+
+\begin{definition}[Games in which only the distribution matters]
+  \label{def:distribution-game}
+  \lean{GameTheoryLib.distributionGame, GameTheoryLib.weights_empiricalLaw, GameTheoryLib.l1Dist_empiricalLaw_update_le}
+  \leanok
+  \uses{def:strategic-game}
+  Let $N$ be a finite set of players, and let $Y$ be a finite set of classes. Each action $a$ of a player $j$ has a class $f_j(a) \in Y$. For a pure profile $\sigma$, let $\mu_\sigma$ be the
+  distribution of the classes: $\mu_\sigma(y)$ is the share of the players $j$ with $f_j(\sigma_j) = y$. The payoff of player $i$ is $u_i(\sigma_i, \mu_\sigma)$. For example, all
+  players have the same actions and $f_j(a) = a$~\cite[§3.1]{KhanSun2002}. If one player changes the action, then the distribution changes by at most $2 / |N|$ in the $\ell^1$ distance.
+\end{definition}
+
+\begin{lemma}[Almost a fixed point in pure actions]
+  \label{lem:pure-almost-fixed-point}
+  \lean{GameTheoryLib.exists_forall_le_and_l1Dist_le}
+  \leanok
+  Let each player have a finite nonempty set of actions, and let the payoffs $u_i(a, \cdot)$ be continuous. Then there are a distribution $q$ on $Y$ and a pure profile $\sigma$ such that
+  $\sigma_i$ maximizes $u_i(\cdot, q)$ for each player $i$, and $\|\mu_\sigma - q\|_1 \le 2 |Y| / |N|$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{thm:mutual-best-replies, thm:shapley-folkman}
+  By a fixed-point theorem, there are mixed actions $x_i$ such that each $x_i$ is a best answer to the average $q$ of the distributions of the classes. So $|N| q$ is a sum of points in the convex hulls of the sets
+  $S_i = \{e_{f_i(a)} : a \text{ maximizes } u_i(\cdot, q)\}$. By the Shapley--Folkman theorem, $|N| q = \sum_i y_i$, where $y_i$ is in the convex hull of $S_i$, and $y_i \in S_i$ for all but at most $|Y|$ players.
+  Let each player with $y_i \in S_i$ use the action of this point, and let the others use any action that maximizes $u_i(\cdot, q)$. For each of the other players, the sum of the classes changes by at most $2$.
+\end{proof}
+
+\begin{theorem}[Games with many players]
+  \label{thm:large-games}
+  \lean{GameTheoryLib.exists_forall_gain_le, GameTheoryLib.exists_isApproxNashEquilibrium_of_lipschitz}
+  \leanok
+  \uses{def:distribution-game, thm:approximate-improvement}
+  Let the payoffs be continuous, and let $\delta \ge (2 |Y| + 2) / |N|$. Then there is a pure profile $\sigma$ with this property: if the payoffs of player $i$ change by at most $\varepsilon$ when the distribution changes by at most $\delta$, then
+  player $i$ cannot gain more than $2 \varepsilon$ with another action. This is true for the fixed distribution $\mu_\sigma$, and also if the move changes the distribution.
+
+  If the payoffs of all players are $L$-Lipschitz in the distribution, then the game has a pure $\varepsilon$-equilibrium with $\varepsilon = L (4 |Y| + 2) / |N|$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:pure-almost-fixed-point}
+  Take $q$ and $\sigma$ from Lemma~\ref{lem:pure-almost-fixed-point}. The distance between $q$ and $\mu_\sigma$ is at most $2 |Y| / |N|$, and after a move of one player it is at most $(2 |Y| + 2) / |N|$.
+  The action $\sigma_i$ is best against $q$.
+\end{proof}
+
+\begin{theorem}[Many players with similar payoffs]
+  \label{thm:large-games-modulus}
+  \lean{GameTheoryLib.exists_forall_card_exists_gain_le, GameTheoryLib.exists_forall_abs_sub_le_of_finite}
+  \leanok
+  \uses{def:distribution-game}
+  Let all players have the same finite nonempty set of actions. Let $V$ be a set of payoff functions with a common modulus of continuity, for example a finite set of continuous functions. For each $\varepsilon > 0$, there is a number $n_0$ with this property. If there
+  are at least $n_0$ players with continuous payoffs, then there is a pure profile at which no player with a payoff function in $V$ can gain more than $\varepsilon$. Compare~\cite[Corollary~10]{KhanSun2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:large-games}
+  Choose $\delta$ for the error $\varepsilon / 2$, and $n_0 \ge (2 |Y| + 2) / \delta$.
+\end{proof}
+
+\begin{proposition}[Seekers and avoiders]
+  \label{prop:seekers-avoiders}
+  \lean{GameTheoryLib.Examples.SeekersAvoiders.not_isNashEquilibrium, GameTheoryLib.Examples.SeekersAvoiders.exists_isApproxNashEquilibrium}
+  \leanok
+  \uses{def:distribution-game, def:nash-eq, thm:approximate-improvement}
+  There are two places, $n \ge 1$ seekers and $n$ avoiders. The payoff of a seeker is the share of all players at the own place. The payoff of an avoider is minus this share. Then there is no Nash equilibrium in pure
+  actions, but there is a pure $5 / n$-equilibrium.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:large-games}
+  In an equilibrium, a seeker is at a place with more players than the other place. The number of players is even, so the difference is at least two. Then no avoider stays at this place. So the other place has at least
+  $n$ players, which is a contradiction. The second claim is Theorem~\ref{thm:large-games} with $L = 1$, two classes, and $2 n$ players.
+\end{proof}
+
+\begin{proposition}[A few sensitive players]
+  \label{prop:sensitive-player}
+  \lean{GameTheoryLib.Examples.SensitivePlayer.IsTight, GameTheoryLib.Examples.SensitivePlayer.continuous_one, GameTheoryLib.Examples.SensitivePlayer.isTight_one, GameTheoryLib.Examples.SensitivePlayer.not_exists_one, GameTheoryLib.Examples.SensitivePlayer.continuous_two, GameTheoryLib.Examples.SensitivePlayer.isTight_two, GameTheoryLib.Examples.SensitivePlayer.not_exists_two}
+  \leanok
+  \uses{def:distribution-game, thm:approximate-improvement}
+  There is a sequence of games with two actions, continuous payoffs, and $n + 1$ players for $n = 0, 1, \dots$, with two properties. For each $\eta > 0$, there is a finite set $V$ of payoff functions such that in each game the share of the players
+  with payoff functions outside $V$ is at most $\eta$. But in each game and at each pure profile $\sigma$, for each $\varepsilon < 1$, some player can gain more than $\varepsilon$ with another action, for the fixed distribution $\mu_\sigma$. There is also a
+  sequence with $n + 2$ players with the first property, and without pure $\varepsilon$-equilibria for $\varepsilon < 1$. So Corollary~10 in~\cite{KhanSun2002} is not true for all players as it is printed.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  In both sequences, all players but one or two get $1$ for the second action and $0$ for the first action. So they use the second action. Let $c$ be the number of players who use the first action. In the first sequence,
+  the last player gets $0$ for the second action, and $\max(-1, 1 - 2c)$ for the first one. If $c = 0$, then the first action is better for this player. If $c = 1$, then the second action is better.
+  In the second sequence, the payoffs of the last two players only depend on $c \in \{0, 1, 2\}$. One of them wants $c = 1$, and the other one does not. Each of them can change $c$ by one.
 \end{proof}

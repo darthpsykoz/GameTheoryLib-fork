@@ -29,6 +29,7 @@ public import GameTheoryLib.NormalForm.HotellingLine
 public import GameTheoryLib.NormalForm.Implementation
 public import GameTheoryLib.NormalForm.Improvement
 public import GameTheoryLib.NormalForm.IncentivePay
+public import GameTheoryLib.NormalForm.LargeGames
 public import GameTheoryLib.NormalForm.LocationGame
 public import GameTheoryLib.NormalForm.LogitEquilibrium
 public import GameTheoryLib.NormalForm.MixedStrategy

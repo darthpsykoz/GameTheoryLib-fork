@@ -172,6 +172,7 @@ GameTheoryLib/
 │   ├── TwoPlayer.lean                    TwoPlayer, TwoPlayerGame, ZeroSumGame (def) & bridges
 │   ├── MixedStrategy.lean                mixed extensions, expectations & two-player payoff formulas
 │   ├── NondegenerateGames.lean           an odd number of equilibria in almost all games (Phase 2BD)
+│   ├── LargeGames.lean                   almost-equilibria in pure actions for many players (Phase 2BE)
 │   ├── ApproximateNash.lean              ε-equilibria, ε-improvements & payoff perturbations
 │   ├── BestResponseEquivalence.lean      mixed best responses & transfer of approximate equilibria
 │   ├── Constrained.lean                  ConstrainedGame & toStrategicGame
@@ -800,6 +801,7 @@ Active module flow:
   NormalForm/{DiscontinuousMixed, PlacesOnLineMarkets} ──► NormalForm/PlacesOnLineMixed
   MathlibExtras/ProductMeasure + NormalForm/{PlacesOnLine, PlacesOnLineMixed} ──► NormalForm/ThreeSellers
   MathlibExtras/{GenericMatrix, PolytopeEdges} + NormalForm/MixedStrategy ──► NormalForm/NondegenerateGames
+  MathlibExtras/{EmpiricalLaw, ShapleyFolkman, SimplexProduct} + NormalForm/ApproximateNash ──► NormalForm/LargeGames
   MathlibExtras/{KyFan, StdSimplex} ──► MathlibExtras/SimplexProduct
   MathlibExtras/SimplexProduct + MeanField/Basic ──► MeanField/Existence
   NormalForm/ConcaveVI ──► NormalForm/VariationalStability

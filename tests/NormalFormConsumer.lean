@@ -1137,3 +1137,18 @@ example {A B : Type} [Finite A] [Finite B] [Nonempty A] [Nonempty B] {G : TwoPla
   Set.nonempty_of_ncard_ne_zero hG.odd_ncard_isNashEquilibrium.2.pos.ne'
 
 end NondegenerateGames
+
+section LargeGames
+
+-- With one type of players and continuous payoffs, large games have pure almost-equilibria.
+example {B : Type} [Fintype B] [Nonempty B] {v : B → Convexity.StdSimplex ℝ B → ℝ}
+    (hv : ∀ b, Continuous (v b)) {ε : ℝ} (hε : 0 < ε) : ∃ n₀ : ℕ, ∀ n, n₀ ≤ n + 1 →
+      ∃ σ, (distributionGame (N := Fin (n + 1)) (fun _ b => b) fun _ => v).IsApproxNashEquilibrium
+        ε σ := by
+  obtain ⟨n₀, h⟩ := exists_forall_card_exists_gain_le (V := {v})
+    (fun _ => exists_forall_abs_sub_le_of_finite (Set.finite_singleton v) (by simpa using hv)) hε
+  refine ⟨n₀, fun n hn => ?_⟩
+  obtain ⟨σ, hσ⟩ := h (Fin (n + 1)) (fun _ b => b) (fun _ => v) (fun _ => hv) (by simpa using hn)
+  exact ⟨σ, fun i b => (hσ i rfl b).2⟩
+
+end LargeGames

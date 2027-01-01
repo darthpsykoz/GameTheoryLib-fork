@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BD | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AV | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1471,6 +1471,17 @@ A game with two players is *nondegenerate* if a mixed strategy never has more pu
 **Example.** Two friends choose one of [two meeting points](GameTheoryLib/Examples/NormalForm/MeetingPoint.lean). If both places are equally good, then there are three equilibria. If the second place is worth nothing, then the game is degenerate and there are exactly two equilibria.
 
 **Plan & Read.** [Implementation plan](plans/2BD.md). `[vSt02]` §2.
+
+### 2BE Games with many players
+
+The payoff of a player depends on the own action and on the shares of the players who use each action. Different players may have different payoffs.
+
+- [x] **[Almost-equilibria without random choices](GameTheoryLib/NormalForm/LargeGames.lean).** If there are many players, then there is a pure profile at which nobody can gain much. For `n` players, `m` actions and payoffs that are `L`-Lipschitz in the shares, nobody can gain more than `L (4 m + 2) / n` (`exists_isApproxNashEquilibrium_of_lipschitz`).
+- [x] **[Payoffs that are only continuous](GameTheoryLib/NormalForm/LargeGames.lean).** Take a finite set of continuous payoff functions, or any set with a common modulus of continuity. If there are enough players, then there is a pure profile at which no player with such a payoff function can gain more than `ε`. The other players may have any continuous payoffs (`exists_forall_card_exists_gain_le`).
+
+**Examples.** [Seekers and avoiders](GameTheoryLib/Examples/NormalForm/SeekersAvoiders.lean) choose one of two places. There is never a pure equilibrium, but there is a pure profile at which nobody can gain more than `5 / n`. In the second example, one or two [players are very sensitive](GameTheoryLib/Examples/NormalForm/SensitivePlayer.lean) to the choices of the others. Then somebody can always gain at least `1`, for any number of players. This contradicts Corollary 10 of the source as it is printed.
+
+**Plan & Read.** [Implementation plan](plans/2BE.md). `[KhS02]` §§3.1 and 10.2.
 
 ---
 

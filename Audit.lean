@@ -1900,6 +1900,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.MeetingPoint.ncard_eq_three
 #print axioms GameTheoryLib.Examples.MeetingPoint.ncard_eq_two
 
+-- Phase 2BE · Games with many players
+#print axioms GameTheoryLib.exists_forall_le_and_l1Dist_le
+#print axioms GameTheoryLib.exists_forall_gain_le
+#print axioms GameTheoryLib.exists_isApproxNashEquilibrium_of_lipschitz
+#print axioms GameTheoryLib.exists_forall_card_exists_gain_le
+#print axioms GameTheoryLib.Examples.SeekersAvoiders.not_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.SeekersAvoiders.exists_isApproxNashEquilibrium
+#print axioms GameTheoryLib.Examples.SensitivePlayer.isTight_one
+#print axioms GameTheoryLib.Examples.SensitivePlayer.not_exists_one
+#print axioms GameTheoryLib.Examples.SensitivePlayer.isTight_two
+#print axioms GameTheoryLib.Examples.SensitivePlayer.not_exists_two
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

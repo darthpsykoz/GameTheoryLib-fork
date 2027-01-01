@@ -558,3 +558,12 @@ example {z : Fin 1 → NNReal}
   simpa using StreetLamps.isMaxOn_square 1
 
 end StreetLamps
+
+section CautiousPartner
+
+-- The seller gains at the Nash solution.
+example : CautiousPartner.before.nashSolution 1 < CautiousPartner.after.nashSolution 1 := by
+  rw [CautiousPartner.nashSolution_before, CautiousPartner.nashSolution_after]
+  norm_num
+
+end CautiousPartner

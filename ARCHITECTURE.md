@@ -625,6 +625,7 @@ GameTheoryLib/
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
 │   │   ├── Nash.lean                       the largest product of the gains & Nash's axioms
 │   │   ├── Proportional.lean               fixed ratios of the gains & Kalai's axioms
+│   │   ├── RiskAversion.lean              one player becomes more cautious (Phase 8AW)
 │   │   ├── WeightedNash.lean               unequal weights & Nash's axioms without symmetry
 │   │   ├── Weights.lean                    equal gains with the largest sum, for some weights
 │   │   └── Welfare.lean                    agreements with the largest welfare
@@ -1132,6 +1133,7 @@ Active module flow:
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/{KalaiSmorodinsky, Nash}
   Coalitional/Bargaining/KalaiSmorodinsky ──► Coalitional/Bargaining/Proportional
   Coalitional/Bargaining/Nash ──► Coalitional/Bargaining/Weights
+  Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/RiskAversion
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/Welfare
   Coalitional/Bargaining/{Nash, Welfare} ──► Coalitional/Bargaining/WeightedNash
   Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/Consistency

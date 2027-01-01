@@ -715,3 +715,14 @@ example : coins.weight Finset.univ 0 * coins.consistentValue Finset.univ 0 =
   norm_num [coins]
 
 end CoinExchange
+
+section SharedPark
+
+open GameTheoryLib.Examples.SharedPark
+
+-- If the second neighbour hardly cares about the park, then the neighbours should not merge.
+example : ¬ (street (1 / 4) (by norm_num)).CanMerge Finset.univ := fun h => by
+  have := (core_nonempty_iff (by norm_num)).mp (h.core_nonempty)
+  norm_num at this
+
+end SharedPark

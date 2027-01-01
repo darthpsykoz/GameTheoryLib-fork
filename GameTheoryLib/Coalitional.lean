@@ -51,6 +51,7 @@ public import GameTheoryLib.Coalitional.MarketPrices
 public import GameTheoryLib.Coalitional.MultilinearExtension
 public import GameTheoryLib.Coalitional.MyersonValue
 public import GameTheoryLib.Coalitional.NTU
+public import GameTheoryLib.Coalitional.NTUStructures
 public import GameTheoryLib.Coalitional.Nakamura
 public import GameTheoryLib.Coalitional.Nucleolus
 public import GameTheoryLib.Coalitional.OwenValue
@@ -73,6 +74,7 @@ public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.SpatialVoting
 public import GameTheoryLib.Coalitional.StableSet
 public import GameTheoryLib.Coalitional.StrongEpsilonCore
+public import GameTheoryLib.Coalitional.TaxGame
 public import GameTheoryLib.Coalitional.Teams
 public import GameTheoryLib.Coalitional.Technology
 public import GameTheoryLib.Coalitional.ThreePlayers

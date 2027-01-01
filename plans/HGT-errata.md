@@ -20,6 +20,7 @@ plans cite were read. The papers to which the chapters refer were not compared, 
 | [A share of mutants that grows](#a-share-of-mutants-that-grows) | Ch. 28 `[HaSe94]`, Result 16, p. 961, and proof of Result 15, p. 960 | Result 16 false, counterexample proved. Gap in the proof of Result 15, special case proved |
 | [Voting rules with fixed votes](#voting-rules-with-fixed-votes) | Ch. 31 `[Mou94]`, §2.2, p. 1104 | Two assumptions missing, corrected version proved |
 | [Veto power](#veto-power) | Ch. 31 `[Mou94]`, equation (9), p. 1119 | Misprint, corrected version used |
+| [Stable and efficient payoffs](#stable-and-efficient-payoffs) | Ch. 33 `[Kur94]`, §2.3, remark (1), p. 1167 | False as printed, counterexample proved |
 | [Costs that grow](#costs-that-grow) | Ch. 34 `[You94]`, proof of Theorem 4, p. 1211 | One step of the proof is wrong, theorem stands, repair proved |
 | [Guarantees for a group](#guarantees-for-a-group) | Ch. 35 `[Thoms94]`, Theorem 24, p. 1272 | Wrong number, corrected version proved |
 | [Players who agree about coalitions](#players-who-agree-about-coalitions) | Ch. 37 `[Gre94]`, §6, p. 1319 | Condition too weak, counterexample and repair proved |
@@ -294,6 +295,16 @@ equilibria are parametrized by $t_1$. But for a given number $N$ of intervals, t
 
 **Repair.** Use the sum (`isOpenRuleEquilibrium_partition` in
 [OpenRule.lean](../GameTheoryLib/Information/Communication/OpenRule.lean)). See [5BF](5BF.md).
+
+## Stable and efficient payoffs
+
+Remark (1) says that each C-stable solution is efficient. But a coalition only improves on a stable solution if *all* of its members are better off.
+An outcome is already not efficient if *one* player can be better off and nobody is worse off. In our example, the payoffs $(1,1)$ are in the core and C-stable, but
+the payoffs $(2,1)$ are also possible (`core_not_efficient` in [SharedPark.lean](../GameTheoryLib/Examples/Coalitional/SharedPark.lean)).
+The utilities in the example are linear, as allowed in (11a). The problem does not need this: if one player has the favourite rate, then the sets $V(S)$ also contain
+payoffs that give less to another player.
+
+**Repair.** Stable payoffs are weakly efficient: no structure makes all players better off. Theorems 2.3A to 2.3D and remarks (2) to (4) do not need remark (1). See [8BK](8BK.md).
 
 ## Damages for a lost investment
 

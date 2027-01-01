@@ -55,7 +55,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.Coalitional.StableSet}. The influence of groups on a vote is in \leanmod{GameTheoryLib.Coalitional.Influence},
 \leanmod{GameTheoryLib.Coalitional.InfluenceBound} and \leanmod{GameTheoryLib.Coalitional.InfluenceLogBound}, with an inequality from
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
-are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, the value for fixed rates of exchange in \leanmod{GameTheoryLib.Coalitional.ConsistentValue} and \leanmod{GameTheoryLib.Coalitional.AverageConsistency}, the value of Shapley in \leanmod{GameTheoryLib.Coalitional.ShapleyNTU} and \leanmod{GameTheoryLib.Coalitional.ShapleyNTUAxioms}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
+are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, the value for fixed rates of exchange in \leanmod{GameTheoryLib.Coalitional.ConsistentValue} and \leanmod{GameTheoryLib.Coalitional.AverageConsistency}, the value of Shapley in \leanmod{GameTheoryLib.Coalitional.ShapleyNTU} and \leanmod{GameTheoryLib.Coalitional.ShapleyNTUAxioms}, groups that pay the same tax in \leanmod{GameTheoryLib.Coalitional.NTUStructures} and \leanmod{GameTheoryLib.Coalitional.TaxGame}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}, and markets with many copies of the players are in \leanmod{GameTheoryLib.Coalitional.MarketCopies}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
 
 \section{Imputations and the core}
@@ -5553,4 +5553,107 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
 \begin{proof}
   \leanok
   Let $m$ be the largest weight. Then $v_w(N) \ge m \ge v_w(\{0, 1\})$. The first two players get positive payoffs, and the banker does not get less than $0$. All payoffs together are at most $1$. So their weighted sum can only be $v_w(N)$ if $v_w(N) = m$ and if the first two players have the weight $m$. Then $v_w(\{0, 1\}) = m$, and the banker adds nothing.
+\end{proof}
+
+\section{One tax for a public good}
+
+\begin{definition}[Several coalitions side by side]
+  \label{def:ntu-structures}
+  \lean{GameTheoryLib.NTUGame.IsSuperadditive, GameTheoryLib.NTUGame.feasibleFor, GameTheoryLib.NTUGame.IsEfficient, GameTheoryLib.NTUGame.IsUniversallyEfficient, GameTheoryLib.NTUGame.IsStable, GameTheoryLib.NTUGame.grand, GameTheoryLib.NTUGame.feasibleFor_grand}
+  \leanok
+  \uses{def:ntu-game}
+  Let $V$ be a game without transferable utility. It is \emph{superadditive} if $V(R) \cap V(T) \subseteq V(R \cup T)$ for all nonempty disjoint coalitions $R$ and $T$. A \emph{structure} is a partition $P$ of the set $N$ of all players into nonempty coalitions. It can reach the payoffs in $V_P = \bigcap_{S \in P} V(S)$.
+  \begin{itemize}
+    \item Payoffs $x$ are \emph{efficient} if $x \in V_P$ for some $P$, and if $y \ge x$ and $y \in V_Q$ for some $Q$ imply $y = x$.
+    \item A structure $P$ is \emph{universally efficient} if $V_P$ contains all efficient payoffs.
+    \item Payoffs $x$ are \emph{stable} if $x \in V_P$ for some $P$, and for each nonempty $S$ and each $z \in V(S)$, $z_i \le x_i$ for some $i \in S$~\cite[\S2.3]{Kurz1994}.
+  \end{itemize}
+\end{definition}
+
+\begin{proposition}[Structures in a balanced game]
+  \label{prop:ntu-structures}
+  \lean{GameTheoryLib.NTUGame.isStable_of_mem_core, GameTheoryLib.NTUGame.exists_feasibleFor_eq_inter, GameTheoryLib.NTUGame.IsBalanced.feasibleFor_subset, GameTheoryLib.NTUGame.IsBalanced.isStable_iff, GameTheoryLib.NTUGame.IsBalanced.isUniversallyEfficient, GameTheoryLib.NTUGame.exists_isEfficient_ge}
+  \leanok
+  \uses{def:ntu-structures}
+  \begin{enumerate}
+    \item Let $N$ be nonempty. Payoffs in the core are stable. If $V$ is balanced, then the stable payoffs are the core~\cite[\S2.3]{Kurz1994}.
+    \item If $V$ is balanced, then $V_P \subseteq V(N)$ for each structure $P$. So $\{N\}$ is universally efficient if $N$ is nonempty.
+    \item If $R$ and $T$ are nonempty and disjoint, and $R \cup T = N$, then $V(R) \cap V(T) = V_P$ for some structure $P$.
+    \item Let $y \le b$ for all $P$ and all $y \in V_P$. Then for each $x \in V_P$ there is an efficient $y \ge x$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The coalitions of $P$ with the weight one, and all others with the weight zero, are balanced weights. This proves part~(2), and then part~(1). For part~(4), maximize $\sum_i y_i$ over the compact set of all $y \ge x$ that some structure can reach.
+\end{proof}
+
+\begin{definition}[The tax game]
+  \label{def:tax-game}
+  \lean{GameTheoryLib.TaxEconomy, GameTheoryLib.TaxEconomy.totalIncome, GameTheoryLib.TaxEconomy.payoff, GameTheoryLib.TaxEconomy.bestPayoff, GameTheoryLib.TaxEconomy.CanMerge, GameTheoryLib.TaxEconomy.game, GameTheoryLib.TaxEconomy.totalIncome_nonneg, GameTheoryLib.TaxEconomy.payoff_mono, GameTheoryLib.TaxEconomy.exists_payoff_eq_bestPayoff, GameTheoryLib.TaxEconomy.payoff_le_bestPayoff}
+  \leanok
+  \uses{def:ntu-game}
+  Each player $i$ has an income $\omega_i \ge 0$ and a utility $u_i(x, y)$ for $x$ units of a private and $y$ units of a public good, where $x, y \ge 0$. Each $u_i$ is continuous and quasi-concave, and it does not decrease in $y$. If the coalition $S$ has the tax rate $t \in [0, 1]$, then $i \in S$ gets
+  \[
+    U_i(t, S) = u_i\Bigl((1 - t) \omega_i, \; t \sum_{j \in S} \omega_j\Bigr).
+  \]
+  In the \emph{tax game}, $V(S)$ contains all $x$ for which there is a $t$ with $x_i \le U_i(t, S)$ for all $i \in S$. Let $U_i^*(S) = \max_t U_i(t, S)$. This maximum exists. The parts of $S$ \emph{can merge} if for all disjoint $R$ and $T$ with $R \cup T = S$, all $i \in R$ and all $j \in T$, there is a $t$ with $U_i^*(R) \le U_i(t, S)$ and $U_j^*(T) \le U_j(t, S)$~\cite[\S2.3]{Kurz1994}.
+\end{definition}
+
+\begin{lemma}[Pairs of players are enough]
+  \label{lem:tax-pairs}
+  \lean{GameTheoryLib.TaxEconomy.mem_feasible_of_pairs}
+  \leanok
+  \uses{def:tax-game}
+  Suppose that for all $i, j \in S$ there is a $t$ with $x_i \le U_i(t, S)$ and $x_j \le U_j(t, S)$. Then $x \in V(S)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Since $u_i$ is quasi-concave, the $t$ with $x_i \le U_i(t, S)$ form an interval. By Helly's theorem, finitely many intervals have a common point if each two of them have one.
+\end{proof}
+
+\begin{theorem}[When groups can merge]
+  \label{thm:tax-game}
+  \lean{GameTheoryLib.TaxEconomy.isSuperadditive_game_iff, GameTheoryLib.TaxEconomy.isBalanced_game_iff, GameTheoryLib.TaxEconomy.isUniversallyEfficient_grand_iff, GameTheoryLib.TaxEconomy.CanMerge.core_nonempty}
+  \leanok
+  \uses{def:tax-game, def:ntu-structures}
+  \begin{enumerate}
+    \item The tax game is superadditive if and only if the parts of each coalition can merge~\cite[Theorem~2.3A]{Kurz1994}.
+  \end{enumerate}
+  Now let $N$ be finite.
+  \begin{enumerate}
+    \setcounter{enumi}{1}
+    \item The tax game is balanced if and only if the parts of $N$ can merge~\cite[Theorem~2.3D]{Kurz1994}.
+    \item Let $N$ be nonempty. The structure $\{N\}$ is universally efficient if and only if the parts of $N$ can merge~\cite[Theorem~2.3B]{Kurz1994}.
+    \item Let $N$ be nonempty. If the parts of $N$ can merge, then the core is not empty~\cite[Theorem~2.3C]{Kurz1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:tax-pairs, prop:ntu-structures, thm:scarf-core}
+  A larger total income never hurts for the same rate. So by Lemma~\ref{lem:tax-pairs}, the parts of $S$ can merge if and only if $V(R) \cap V(T) \subseteq V(S)$ for all nonempty disjoint $R$ and $T$ with $R \cup T = S$. This proves part~(1).
+
+  For part~(2), let the parts of $N$ can merge, let $w$ be balanced weights, and let $x \in V(S)$ whenever $w_S > 0$. Fix $i$ and $j$. If some $S$ with $w_S > 0$ contains both, then its rate is good enough for both. Otherwise, choose $S \ni i$ and $T \ni j$ with positive weights and the smallest total incomes $\omega(S)$ and $\omega(T)$. Then
+  \[
+    \omega(S) + \omega(T) \le \sum_{U \ni i} w_U \, \omega(U) + \sum_{U \ni j} w_U \, \omega(U) \le \sum_U w_U \, \omega(U) = \omega(N).
+  \]
+  So $\omega(T) \le \omega(N \setminus S)$, and $x_j \le U_j^*(N \setminus S)$. Also $x_i \le U_i^*(S)$. Since $S$ and $N \setminus S$ can merge, some rate is good enough for both. Now use Lemma~\ref{lem:tax-pairs}. The converse uses the structure $\{R, T\}$.
+
+  In part~(3), each $x \in V(R) \cap V(T)$ is below some efficient payoffs, and these are in $V(N)$. The converse follows from part~(2). Part~(4) is Scarf's theorem.
+\end{proof}
+
+\begin{proposition}[A shared park]
+  \label{prop:shared-park}
+  \lean{GameTheoryLib.Examples.SharedPark.utility, GameTheoryLib.Examples.SharedPark.street, GameTheoryLib.Examples.SharedPark.payoff_eq, GameTheoryLib.Examples.SharedPark.canMerge, GameTheoryLib.Examples.SharedPark.core_nonempty_iff, GameTheoryLib.Examples.SharedPark.core_not_efficient}
+  \leanok
+  \uses{def:tax-game, def:ntu-structures}
+  Two neighbours have the income $1$, and $u_1(x, y) = y$ and $u_2(x, y) = x + a y$ with $0 \le a \le 1$. The core is not empty if and only if $a \ge 1/2$, and then the parts of $\{1, 2\}$ can merge. For $a = 1/2$, the payoffs $(1, 1)$ are in the core and stable, but they are not efficient.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:tax-game, prop:ntu-structures}
+  In the core, both get at least $1$, which they can reach alone. Together, they get $2 t$ and $1 - t + 2 a t$. So $t \ge 1/2$ and $(2 a - 1) t \ge 0$. If $a \ge 1/2$, then the rate $t = 1$ is good enough for both. For $a = 1/2$, the second neighbour always gets $1$, and the first one gets $2$ for $t = 1$.
 \end{proof}

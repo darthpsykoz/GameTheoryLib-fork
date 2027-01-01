@@ -123,6 +123,7 @@ GameTheoryLib/
 │   ├── OrthantSeparation.lean            weights that separate a set from the negative vectors
 │   ├── PiL2.lean                         feasible displacements in finite Hilbert products
 │   ├── PolynomialBranch.lean             limits of continuous roots of a polynomial in two variables
+│   ├── PolytopeEdges.lean                edges of simple polytopes & the parity argument of Lemke and Howson
 │   ├── ProbabilityMeasureFixedPoint.lean fixed points & maximizers for probability measures
 │   ├── ProductLaw.lean                   changing the factors of a product law
 │   ├── ProductMeasure.lean               changing one factor of a product measure
@@ -170,6 +171,7 @@ GameTheoryLib/
 │   ├── Basic.lean                        StrategicGame, Profile, deviate, BestResponse, Nash
 │   ├── TwoPlayer.lean                    TwoPlayer, TwoPlayerGame, ZeroSumGame (def) & bridges
 │   ├── MixedStrategy.lean                mixed extensions, expectations & two-player payoff formulas
+│   ├── NondegenerateGames.lean           an odd number of equilibria in almost all games (Phase 2BD)
 │   ├── ApproximateNash.lean              ε-equilibria, ε-improvements & payoff perturbations
 │   ├── BestResponseEquivalence.lean      mixed best responses & transfer of approximate equilibria
 │   ├── Constrained.lean                  ConstrainedGame & toStrategicGame
@@ -797,6 +799,7 @@ Active module flow:
     + NormalForm/{ContinuousGames, DiscontinuousExistence} ──► NormalForm/DiscontinuousMixed
   NormalForm/{DiscontinuousMixed, PlacesOnLineMarkets} ──► NormalForm/PlacesOnLineMixed
   MathlibExtras/ProductMeasure + NormalForm/{PlacesOnLine, PlacesOnLineMixed} ──► NormalForm/ThreeSellers
+  MathlibExtras/{GenericMatrix, PolytopeEdges} + NormalForm/MixedStrategy ──► NormalForm/NondegenerateGames
   MathlibExtras/{KyFan, StdSimplex} ──► MathlibExtras/SimplexProduct
   MathlibExtras/SimplexProduct + MeanField/Basic ──► MeanField/Existence
   NormalForm/ConcaveVI ──► NormalForm/VariationalStability

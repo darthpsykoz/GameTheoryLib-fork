@@ -63,6 +63,7 @@ public import GameTheoryLib.MathlibExtras.OrthantDrift
 public import GameTheoryLib.MathlibExtras.OrthantSeparation
 public import GameTheoryLib.MathlibExtras.PiL2
 public import GameTheoryLib.MathlibExtras.PolynomialBranch
+public import GameTheoryLib.MathlibExtras.PolytopeEdges
 public import GameTheoryLib.MathlibExtras.ProbabilityMeasureFixedPoint
 public import GameTheoryLib.MathlibExtras.ProductLaw
 public import GameTheoryLib.MathlibExtras.ProductMeasure

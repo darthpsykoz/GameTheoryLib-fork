@@ -33,6 +33,7 @@ public import GameTheoryLib.NormalForm.LocationGame
 public import GameTheoryLib.NormalForm.LogitEquilibrium
 public import GameTheoryLib.NormalForm.MixedStrategy
 public import GameTheoryLib.NormalForm.MoreStrategies
+public import GameTheoryLib.NormalForm.NondegenerateGames
 public import GameTheoryLib.NormalForm.Pareto
 public import GameTheoryLib.NormalForm.Partnership
 public import GameTheoryLib.NormalForm.PartnershipShares

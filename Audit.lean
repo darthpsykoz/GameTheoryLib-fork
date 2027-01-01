@@ -1891,6 +1891,15 @@ run_cmd do
 #print axioms GameTheoryLib.payoff_three_middleHalf
 #print axioms GameTheoryLib.isNashEquilibrium_three_middleHalf
 
+-- Phase 2BD · An odd number of equilibria
+#print axioms GameTheoryLib.MathlibExtras.exists_unique_other_vertex
+#print axioms GameTheoryLib.MathlibExtras.even_ncard_complementary
+#print axioms GameTheoryLib.TwoPlayerGame.HasFewBestResponses.odd_ncard_isNashEquilibrium
+#print axioms GameTheoryLib.TwoPlayerGame.ae_hasFewBestResponses
+#print axioms GameTheoryLib.TwoPlayerGame.ae_odd_ncard_isNashEquilibrium
+#print axioms GameTheoryLib.Examples.MeetingPoint.ncard_eq_three
+#print axioms GameTheoryLib.Examples.MeetingPoint.ncard_eq_two
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

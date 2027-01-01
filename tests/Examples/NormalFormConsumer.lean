@@ -1598,3 +1598,19 @@ example : ¬ ∀ x y z : ℕ, ¬ SugarInCoffee.Prefers x y → ¬ SugarInCoffee.
     (by simp [SugarInCoffee.Prefers])
 
 end SugarInCoffee
+
+section FiveTeams
+
+-- Together, the four comparisons use each team equally often on both sides.
+example (i : Fin 5) :
+    Finset.card {A ∈ ({{3}, {1, 2}, {0, 4}, {0, 2, 3}} : Finset (Finset (Fin 5))) | i ∈ A} =
+      Finset.card {B ∈ ({{0, 2}, {0, 3}, {2, 3}, {1, 4}} : Finset (Finset (Fin 5))) | i ∈ B} := by
+  revert i
+  decide
+
+-- The fan also compares two single teams.
+example : FiveTeams.MoreLikely {1} {2} := by
+  unfold FiveTeams.MoreLikely
+  decide +kernel
+
+end FiveTeams

@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BL | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BM | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1562,6 +1562,17 @@ In a game, each player has one number for each outcome. When is this possible? A
 **Example.** Three buyers [compare phones](GameTheoryLib/Examples/NormalForm/PhoneChoice.lean). The first one puts safety first, the second one multiplies speed and battery life, and the third one needs two gloves.
 
 **Plan & Read.** [Implementation plan](plans/2BL.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §§3 and 4.
+
+### 2BM From comparisons to numbers
+
+Players make comparisons, but games use numbers: payoffs and probabilities. When do the comparisons come from numbers?
+
+- [x] **[Lotteries](GameTheoryLib/NormalForm/PartialPreference.lean).** Some players cannot compare all lotteries. If they follow two rules for mixtures, then there is still a linear utility function that gets larger with every strict preference (`IsPartialLotteryPreference.exists_linearMap`). Groups that only decide together follow these rules (`isPartialLotteryPreference_of_forall`).
+- [x] **[Events](GameTheoryLib/NormalForm/ComparativeProbability.lean).** A player says which of two events is more likely. There are finitely many states. Then the comparisons come from probabilities if and only if they satisfy a condition for lists of events (`isComparativeProbability_iff`).
+
+**Example.** A fan compares the chances of [five teams](GameTheoryLib/Examples/NormalForm/FiveTeams.lean). The comparisons satisfy the conditions of de Finetti, but they do not come from probabilities.
+
+**Plan & Read.** [Implementation plan](plans/2BM.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §§4 and 6.
 
 ---
 

@@ -1321,3 +1321,24 @@ example {X : Type*} {r : X → X → Prop} {u : X → ℝ} (hu : ∀ x y, r x y 
   exact fun hzx => (h₂ x y z hxy).elim (fun h => h₁ x z h hzx) fun h => h₁ y z hyz h
 
 end OrdinalUtility
+
+section ComparativeProbability
+
+-- Comparisons that come from probabilities have no cycles.
+example {S : Type*} [Fintype S] [DecidableEq S] {P : Finset S → Finset S → Prop}
+    (h : IsComparativeProbability P) {A B C : Finset S} (hAB : P A B) (hBC : P B C) : P A C := by
+  obtain ⟨π, -, hπ⟩ := isComparativeProbability_iff.mp h
+  rw [hπ] at hAB hBC ⊢
+  exact hBC.trans hAB
+
+end ComparativeProbability
+
+section PartialPreference
+
+-- A group that only decides together acts as if it had one utility function.
+example {ι : Type*} [Finite ι] [Nonempty ι] (u : ι → (Fin 3 → ℝ) →ₗ[ℝ] ℝ) :
+    ∃ v : (Fin 3 → ℝ) →ₗ[ℝ] ℝ, ∀ p ∈ lotteries (Fin 3), ∀ q ∈ lotteries (Fin 3),
+      (∀ i, u i q < u i p) → v q < v p :=
+  (isPartialLotteryPreference_of_forall u).exists_linearMap (convex_lotteries _)
+
+end PartialPreference

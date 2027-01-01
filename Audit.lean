@@ -2113,6 +2113,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.PhoneChoice.product_forms
 #print axioms GameTheoryLib.Examples.PhoneChoice.gloves_form
 
+-- Phase 2BM · From comparisons to numbers
+#print axioms GameTheoryLib.IsPartialLotteryPreference.exists_linearMap
+#print axioms GameTheoryLib.isPartialLotteryPreference_of_forall
+#print axioms GameTheoryLib.isComparativeProbability_iff
+#print axioms GameTheoryLib.Examples.FiveTeams.deFinetti
+#print axioms GameTheoryLib.Examples.FiveTeams.not_exists_lotteries
+#print axioms GameTheoryLib.Examples.FiveTeams.not_isComparativeProbability
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

@@ -1002,6 +1002,20 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.TwoBettors.not_isNashEquilibrium
 #print axioms GameTheoryLib.Examples.TwoBettors.not_isConsistent
 
+-- Phase 5AZ · Why shops have sales
+#print axioms GameTheoryLib.Search.not_isNashEquilibrium_salesGame
+#print axioms GameTheoryLib.Search.integral_salesProfit
+#print axioms GameTheoryLib.Search.isNashEquilibrium_salesGame_iff
+#print axioms GameTheoryLib.Search.salesLaw_singleton
+#print axioms GameTheoryLib.Search.salesLaw_lt_eq_zero
+#print axioms GameTheoryLib.Search.mul_add_mul_salesLaw_pow
+#print axioms GameTheoryLib.Search.strictMonoOn_privatePrice
+#print axioms GameTheoryLib.Search.integral_salesProfit_lt_privatePrice
+#print axioms GameTheoryLib.Search.exists_abs_law_sub_lt
+#print axioms GameTheoryLib.Examples.TwoBakeries.law_median
+#print axioms GameTheoryLib.Examples.TwoBakeries.profit_eq
+#print axioms GameTheoryLib.Examples.TwoBakeries.profit_lt
+
 -- Phase 6 · Extensive games (6A)
 #print axioms GameTheoryLib.GameTree.expectedPayoff_eq
 #print axioms GameTheoryLib.ExtensiveGame.isNashEquilibrium_iff

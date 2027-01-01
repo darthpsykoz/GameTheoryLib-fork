@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BI | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AY | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AY | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -2005,7 +2005,7 @@ Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, 5AO to `
 Phases 5E, 5U–5Y, 5AT, 5AU and a part of 5AX live in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
 Phases 5L, 5Q, 5AV and 5AX in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
-[`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS in
+[`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS and 5AZ in
 [`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in
 [`Information/Statistics/`](GameTheoryLib/Information/Statistics.lean), and Phases 5O, 5P and 5AY in
 [`Information/Knowledge/`](GameTheoryLib/Information/Knowledge.lean).
@@ -3008,6 +3008,18 @@ Why should rational players play a Nash equilibrium? In each state of the world,
 **Example.** [Two bettors](GameTheoryLib/Examples/Information/TwoBettors.lean) buy opposite tickets, because each one is sure about a coin. All are rational and all conjectures are common belief, but there is no equilibrium in which both buy. The bettors have no common prior.
 
 **Plan and reading.** [Implementation plan](plans/5AY.md) · [Consumer tests](tests/InformationConsumer.lean) · `[HiKo02]` §15.
+
+### 5AZ Why shops have sales
+
+Equal shops sell the same good. Some buyers know all prices and go to the cheapest shop. The others do not compare prices.
+
+- [x] **[No fixed prices](GameTheoryLib/Information/Search/SalesProfit.lean).** There is no equilibrium in pure strategies (`Search.not_isNashEquilibrium_salesGame`). A shop wants to be a little cheaper than the others, or it wants to take a higher price.
+- [x] **[Random sales](GameTheoryLib/Information/Search/Sales.lean).** There is exactly one law such that it is an equilibrium if all shops draw their prices from it (`Search.isNashEquilibrium_salesGame_iff`). All prices from the lowest one to the highest one give the same profit (`Search.mul_add_mul_salesLaw_pow`).
+- [x] **[Private costs](GameTheoryLib/Information/Search/PrivateCosts.lean).** If each shop has a private cost, then the shops do not need random choices. The price is a formula in the cost, and each other price is worse (`Search.integral_salesProfit_lt_privatePrice`). If all costs are close to one number, then the law of the prices is close to the law of the random sales (`Search.exists_abs_law_sub_lt`).
+
+**Example.** [Two bakeries](GameTheoryLib/Examples/Information/TwoBakeries.lean) have the cost 1, and buyers pay at most 4. Then the prices are between 2 and 4, and on half of the days a bakery asks more than 2.50.
+
+**Plan and reading.** [Implementation plan](plans/5AZ.md) · [Consumer tests](tests/InformationConsumer.lean) · `[BaWo02]` §5.
 
 ## 6 Extensive-form games
 

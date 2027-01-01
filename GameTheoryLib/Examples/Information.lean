@@ -26,6 +26,7 @@ public import GameTheoryLib.Examples.Information.StationRing
 public import GameTheoryLib.Examples.Information.SuspiciousReading
 public import GameTheoryLib.Examples.Information.TeamEstimation
 public import GameTheoryLib.Examples.Information.TwoAnnouncements
+public import GameTheoryLib.Examples.Information.TwoBakeries
 public import GameTheoryLib.Examples.Information.TwoBettors
 public import GameTheoryLib.Examples.Information.TwoPartners
 public import GameTheoryLib.Examples.Information.TwoProviders
@@ -43,7 +44,8 @@ separating person-by-person and team optimality, binary symmetric sensor
 garblings, persuasion of a judge, news that no experiment can use, biased
 advice, a matrix that only one player knows, quantity competition with a
 private cost, a code for two sources, repeated bets on a coin, an inspector
-who sees a noisy reading, two players who announce their beliefs, two bettors who disagree, and
+who sees a noisy reading, two players who announce their beliefs, two bettors who disagree,
+two bakeries with random prices, and
 auctions with two buyers, who may avoid risk, the best reserve price,
 a warranty that shows the quality of a car, sensors and stations in a network that agree
 although one is broken, three providers who can say no in secret, and two providers who cannot.

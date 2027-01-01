@@ -516,3 +516,19 @@ example (P : Convexity.StdSimplex ℝ Bool) (ω : Bool) (hω : P.weights ω ≠ 
     (isCommonBelief_conjecture ω)).2 0 1 2 (by decide) (by decide))
 
 end TwoBettors
+
+section TwoBakeries
+
+open GameTheoryLib GameTheoryLib.Examples.TwoBakeries
+
+-- On one of four days, a bakery asks more than 3.
+example : (law : MeasureTheory.Measure (Set.Icc (1 : ℝ) 4)).real {x | 3 < (x : ℝ)} = 1 / 4 := by
+  rw [law_gt (by norm_num) (by norm_num)]
+  norm_num
+
+-- A bakery without costs asks 5 / 3.
+example : Search.privatePrice 1 id 4 1 2 0 = 5 / 3 := by
+  rw [privatePrice_eq]
+  norm_num
+
+end TwoBakeries

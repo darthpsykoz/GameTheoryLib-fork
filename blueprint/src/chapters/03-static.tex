@@ -102,6 +102,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.ExpectedUtility} and \leanmod{GameTheoryLib.NormalForm.SocialUtility}.
   \item \textbf{Subjective probabilities and stochastic dominance:}
         \leanmod{GameTheoryLib.NormalForm.SubjectiveProbability} and \leanmod{GameTheoryLib.NormalForm.StochasticDominance}.
+  \item \textbf{Accident law and damages for broken contracts:}
+        \leanmod{GameTheoryLib.NormalForm.AccidentLaw} and \leanmod{GameTheoryLib.NormalForm.ContractDamages}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6146,4 +6148,102 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{thm:stochastic-dominance}
   Check the two conditions. The first one fails for the amount $t = 5$.
+\end{proof}
+
+\section{Accident law and damages for broken contracts}
+
+\begin{definition}[Care and the law]
+  \label{def:accident-problem}
+  \lean{GameTheoryLib.AccidentProblem, GameTheoryLib.AccidentProblem.game, GameTheoryLib.AccidentProblem.totalCost, GameTheoryLib.AccidentProblem.IsEfficientCare}
+  \leanok
+  An injurer spends $x \ge 0$ on care, and a victim spends $y \ge 0$. The expected loss is $L(x, y) \ge 0$. A rule of law gives the share $R(x, y)$ of the loss that the injurer pays. The injurer minimizes $x + R(x, y) L(x, y)$, and the victim minimizes $y + (1 - R(x, y)) L(x, y)$. The care $(x^*, y^*)$ is \emph{efficient} if it is the only minimum of $x + y + L(x, y)$~\cite[\S2.1]{BenoitKornhauser2002}.
+\end{definition}
+
+\begin{definition}[Standards of care]
+  \label{def:standard-of-care}
+  \lean{GameTheoryLib.AccidentProblem.IsNegligenceRule, GameTheoryLib.AccidentProblem.IsContributoryRule}
+  \leanok
+  Let $0 \le R \le 1$. The rule is a \emph{negligence rule} with the standards $X$ and $Y$ if $R(x, y) = 0$ for $x \ge X$, and $R(x, y) = 1$ for $x < X$ and $y \ge Y$. It is a \emph{contributory rule} if $R(x, y) = 1$ for $y \ge Y$, and $R(x, y) = 0$ for $y < Y$ and $x \ge X$. If both take too little care, then $R$ can have any values~\cite[\S\S2.1--2.2]{BenoitKornhauser2002}.
+\end{definition}
+
+\begin{theorem}[One standard is enough]
+  \label{thm:standard-of-care}
+  \lean{GameTheoryLib.AccidentProblem.IsNegligenceRule.isNashEquilibrium_iff, GameTheoryLib.AccidentProblem.IsContributoryRule.isNashEquilibrium_iff}
+  \leanok
+  \uses{def:nash-eq, def:accident-problem, def:standard-of-care}
+  Let $(x^*, y^*)$ be efficient. For a negligence rule with $X = x^*$ and $Y \le y^*$, it is the only equilibrium. The same is true for a contributory rule with $X \le x^*$ and $Y = y^*$~\cite[\S2.1]{BenoitKornhauser2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  By symmetry, consider a negligence rule. At $x^*$, the injurer pays $x^*$, and the victim pays $y + L(x^*, y)$, which is smallest at $y^*$. With less care, the injurer pays $x + L(x, y^*) \ge x^* + L(x^*, y^*)$. So the efficient care is an equilibrium.
+
+  Now let $(x, y)$ be an equilibrium. The injurer can pay $x^*$, so $x + R L \le x^*$. If $x < x^*$, then the victim can pay $Y$, so $y + (1 - R) L \le Y$. The sum gives $x + y + L(x, y) \le x^* + y^*$. So $(x, y)$ is efficient, which contradicts $x < x^*$. Hence $x \ge x^*$, and then $x = x^*$. The victim pays for the whole loss, so $y = y^*$.
+\end{proof}
+
+\begin{proposition}[Other rules]
+  \label{prop:other-liability-rules}
+  \lean{GameTheoryLib.AccidentProblem.isNashEquilibrium_of_high_standard, GameTheoryLib.AccidentProblem.victim_care_eq_zero, GameTheoryLib.AccidentProblem.injurer_care_eq_zero}
+  \leanok
+  \uses{def:nash-eq, def:accident-problem}
+  \begin{enumerate}
+    \item Let the injurer pay if $x < X$ and $y \ge y^*$, where $X > x^*$ and $X \ge x^* + L(x^*, y^*)$. Then the efficient care is an equilibrium.
+    \item If the injurer always pays, then $y = 0$ in each equilibrium. If the injurer never pays, then $x = 0$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  In the first part, the injurer pays $x^* + L(x^*, y^*)$. This is the smallest value of $x + L(x, y^*)$, and care of at least $X$ costs at least as much. The victim pays $y^*$, and with less care at least $y^* + L(x^*, y^*)$. The second part is clear.
+\end{proof}
+
+\begin{definition}[A contract that can fail]
+  \label{def:delivery-contract}
+  \lean{GameTheoryLib.DeliveryContract, GameTheoryLib.DeliveryContract.game, GameTheoryLib.DeliveryContract.welfare}
+  \leanok
+  A seller spends $x \ge 0$ on care. The delivery fails with the probability $p(x) < 1$. A buyer invests $y \ge 0$, and the delivery is then worth $v(y)$. The price $k$ is paid in advance. If the delivery fails, then the seller pays $d(y)$. The payoffs are $k - x - p(x) d(y)$ and $-k - y + (1 - p(x)) v(y) + p(x) d(y)$. Their sum is the welfare $W(x, y) = (1 - p(x)) v(y) - x - y$~\cite[\S2.3]{BenoitKornhauser2002}. \emph{Expectation damages} are $d(y) = v(y)$, and \emph{reliance damages} are $d(y) = y$.
+\end{definition}
+
+\begin{theorem}[The buyer invests too much]
+  \label{thm:contract-damages}
+  \lean{GameTheoryLib.DeliveryContract.isNashEquilibrium_expectation_iff, GameTheoryLib.DeliveryContract.isNashEquilibrium_reliance_iff, GameTheoryLib.DeliveryContract.investment_le_of_isMaxOn_welfare}
+  \leanok
+  \uses{def:nash-eq, def:delivery-contract}
+  For expectation damages and for reliance damages, $(x, y)$ is an equilibrium if and only if $x$ minimizes $x + p(x) d(y)$ and $y$ maximizes $v(y) - y$. If $v$ is strictly increasing and $p(x) > 0$, then an investment that maximizes $W(x, \cdot)$ is not larger than $y$. This corrects~\cite[p.~2239]{BenoitKornhauser2002} for reliance damages.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The payoff of the buyer is a constant plus $v(y) - y$ for expectation damages, and a constant plus $(1 - p(x)) (v(y) - y)$ for reliance damages. Let $y'$ maximize $W(x, \cdot)$. Then $v(y) - y \ge v(y') - y'$ and $(1 - p(x)) v(y') - y' \ge (1 - p(x)) v(y) - y$. The sum gives $p(x) (v(y) - v(y')) \ge 0$.
+\end{proof}
+
+\begin{theorem}[The care of the seller]
+  \label{thm:contract-care}
+  \lean{GameTheoryLib.DeliveryContract.isMaxOn_welfare_of_expectation, GameTheoryLib.DeliveryContract.reliance_care_le, GameTheoryLib.DeliveryContract.welfare_reliance_le}
+  \leanok
+  \uses{def:nash-eq, def:delivery-contract}
+  In an equilibrium $(x, y)$ for expectation damages, $x$ maximizes $W(\cdot, y)$. Let $(x', y)$ be an equilibrium for reliance damages with the same investment. Then $W(x', y) \le W(x, y)$. If $p$ is strictly decreasing and $v(y) > y$, then $x' \le x$~\cite[\S2.3]{BenoitKornhauser2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:contract-damages}
+  The first part holds since $W(x, y) = v(y) - y - (x + p(x) v(y))$. For the last part, add the two conditions for the seller. This gives $(v(y) - y) (p(x') - p(x)) \ge 0$.
+\end{proof}
+
+\begin{proposition}[A road and a spare part]
+  \label{prop:spare-part}
+  \lean{GameTheoryLib.Examples.SparePart.isEfficientCare_road, GameTheoryLib.Examples.SparePart.isNashEquilibrium_road_iff, GameTheoryLib.Examples.SparePart.isNashEquilibrium_expectation_part_iff, GameTheoryLib.Examples.SparePart.isNashEquilibrium_reliance_part_iff, GameTheoryLib.Examples.SparePart.welfare_part}
+  \leanok
+  \uses{def:nash-eq, def:accident-problem, def:delivery-contract}
+  \begin{enumerate}
+    \item Let $L(x, y) = \max(2 - x, 0)^2 + \max(2 - y, 0)^2$. Then $(\frac32, \frac32)$ is efficient. It is the only equilibrium if the injurer pays for $x < \frac32$, and nothing otherwise.
+    \item Let $p(x) = 1 / (2 + x)$ and $v(y) = 4 \sqrt{y} + 1$. The only equilibrium is $(1, 4)$ for expectation damages, and $(0, 4)$ for reliance damages. The welfare is $1$ and $\frac12$. But $W(1, \frac{16}{9}) = \frac{13}{9}$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:standard-of-care, thm:contract-damages}
+  In the first part, $x + \max(2 - x, 0)^2$ is smallest at $x = \frac32$ only. In the second part, $v(y) - y = 5 - (\sqrt{y} - 2)^2$. For $d = (2 + x_0)^2$, we have $x + p(x) d = 2 + 2 x_0 + (x - x_0)^2 / (2 + x)$. Here $d$ is $9$ or $4$.
 \end{proof}

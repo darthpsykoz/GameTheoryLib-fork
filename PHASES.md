@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BH | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BI | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1515,6 +1515,17 @@ Two more questions about lotteries. Where do the probabilities come from if nobo
 **Example.** In [Ellsberg's urn](GameTheoryLib/Examples/NormalForm/UnknownUrn.lean), many people prefer bets with known probabilities. No beliefs explain these choices, but a look at the worst case does. The same file compares a safe amount with a coin.
 
 **Plan & Read.** [Implementation plan](plans/2BH.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §§4, 7, 8, `[MSZ20]` §2.7.
+
+### 2BI Accident law and damages for broken contracts
+
+A rule of law defines a game. We ask which rules lead to efficient behavior if everybody only looks at the own costs.
+
+- [x] **[Accident law](GameTheoryLib/NormalForm/AccidentLaw.lean).** An injurer and a victim choose how much care they take. If one of them has an efficient standard of care, then the efficient care of both is the only equilibrium (`IsNegligenceRule.isNashEquilibrium_iff`, `IsContributoryRule.isNashEquilibrium_iff`). So a court only needs to observe one of them. If the same person always pays, then the other one takes no care.
+- [x] **[Damages for a broken contract](GameTheoryLib/NormalForm/ContractDamages.lean).** If the seller must pay for the lost value, or for the lost investment, then the buyer invests as if the delivery were certain. This is too much (`investment_le_of_isMaxOn_welfare`). If only the investment is paid, then the seller also takes less care (`reliance_care_le`). The source says that the buyer then invests too little, which is a [mistake](plans/HGT-errata.md#damages-for-a-lost-investment).
+
+**Example.** [A road and a spare part](GameTheoryLib/Examples/NormalForm/SparePart.lean) have explicit equilibria for these rules.
+
+**Plan & Read.** [Implementation plan](plans/2BI.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[BeKo02]` §2.
 
 ---
 

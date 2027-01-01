@@ -16,4 +16,4 @@ Follow `[Kur94]` §2.1. The chapter states the theorems of Foley without proofs.
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: Lindahl equilibria for general preferences, public competitive equilibria with taxes (Theorems 2.1A and 2.1B), tax games (§2.3), and local public goods (§3).
+Not covered: Lindahl equilibria for general preferences, public competitive equilibria with taxes (Theorems 2.1A and 2.1B), and local public goods (§3). Tax games (§2.3) are in [phase 8BK](8BK.md).

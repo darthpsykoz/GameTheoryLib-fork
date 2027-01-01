@@ -1343,3 +1343,14 @@ example {ψ : NTUGame (Fin 3) → Set (Fin 3 → ℝ)} (h : SatisfiesAumannAxiom
   rw [h.mem_iff hG, isShapleyPayoff_toNTUGame_iff, Set.mem_singleton_iff]
 
 end ShapleyNTU
+
+section TaxGame
+
+open NTUGame
+
+-- A superadditive tax game is balanced. So its stable payoffs are the core.
+example {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (E : TaxEconomy N)
+    (h : E.game.IsSuperadditive) {x : N → ℝ} : E.game.IsStable x ↔ x ∈ E.game.core :=
+  (E.isBalanced_game_iff.mpr (E.isSuperadditive_game_iff.mp h Finset.univ)).isStable_iff
+
+end TaxGame

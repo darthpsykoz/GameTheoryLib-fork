@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BJ | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10O | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4552,6 +4552,17 @@ Players who cannot pay each other need another way to compare their payoffs. Sha
 **Example.** The [banker](GameTheoryLib/Examples/Coalitional/Banker.lean) from phase 8AZ gets nothing now, although the other two players need the banker.
 
 **Plan & Read.** [Implementation plan](plans/8BJ.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[McL02]` §3.
+
+### 8BK One tax for a public good
+
+The members of a group pay the same tax rate, and the taxes buy a public good for the group. A larger group gets more for the same rate, but its members can disagree about the rate. When should two groups merge?
+
+- [x] **[Several coalitions side by side](GameTheoryLib/Coalitional/NTUStructures.lean).** We define efficient and stable payoffs for games without transfers. In a balanced game, the stable payoffs are the core (`NTUGame.IsBalanced.isStable_iff`).
+- [x] **[The tax game](GameTheoryLib/Coalitional/TaxGame.lean).** Two groups can merge if each pair of players, one from each group, can agree on a rate. This holds for all groups if and only if the game is superadditive (`TaxEconomy.isSuperadditive_game_iff`). It holds for all ways to split the set of all players if and only if the game is balanced (`TaxEconomy.isBalanced_game_iff`), and if and only if all players together can reach all efficient payoffs (`TaxEconomy.isUniversallyEfficient_grand_iff`). Then the core is not empty (`TaxEconomy.CanMerge.core_nonempty`).
+
+**Example.** Two neighbours pay for a [park](GameTheoryLib/Examples/Coalitional/SharedPark.lean). The core is empty if one of them does not care enough about the park.
+
+**Plan & Read.** [Implementation plan](plans/8BK.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Kur94]` §2.3.
 
 ---
 

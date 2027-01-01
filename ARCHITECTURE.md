@@ -669,6 +669,8 @@ GameTheoryLib/
 │   ├── SingleMoves.lean                  one player at a time changes the coalition (Phase 8AU)
 │   ├── PublicGoods.lean                  Lindahl equilibria are stable (Phase 8AV)
 │   ├── LindahlPrices.lean                personal prices for public goods exist (Phase 8AV)
+│   ├── NTUStructures.lean                several coalitions side by side, without transfers (Phase 8BK)
+│   ├── TaxGame.lean                      a public good that is paid by one tax (Phase 8BK)
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
 │   ├── CoreAxioms.lean                   the only solution with the properties of the core
@@ -1178,6 +1180,7 @@ Active module flow:
   Coalitional/{NTU, ShapleyConsistency} ──► Coalitional/ConsistentValue ──► Coalitional/AverageConsistency
   Coalitional/{Egalitarian, ShapleyConsistency, Bargaining/Nash} ──► Coalitional/ShapleyNTU
   Coalitional/{ShapleyNTU, Bargaining/Proportional} ──► Coalitional/ShapleyNTUAxioms
+  Coalitional/NTU ──► Coalitional/NTUStructures ──► Coalitional/TaxGame
   Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy ──► Coalitional/MarketPrices ──► Coalitional/EqualTreatment
   MathlibExtras/{OrthantSeparation, ShapleyFolkman} + Coalitional/MarketPrices ──► Coalitional/PriceGap
   MathlibExtras/Atomless ──► MathlibExtras/DivisibleMeasure

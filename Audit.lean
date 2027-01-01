@@ -2725,6 +2725,16 @@ run_cmd do
 #print axioms GameTheoryLib.NTUGame.SatisfiesAumannAxioms.mem_iff
 #print axioms GameTheoryLib.Examples.Banker.isShapleyPayoff_iff
 
+-- A public good that is paid by one tax (8BK)
+#print axioms GameTheoryLib.NTUGame.IsBalanced.isStable_iff
+#print axioms GameTheoryLib.NTUGame.exists_isEfficient_ge
+#print axioms GameTheoryLib.TaxEconomy.isSuperadditive_game_iff
+#print axioms GameTheoryLib.TaxEconomy.isBalanced_game_iff
+#print axioms GameTheoryLib.TaxEconomy.isUniversallyEfficient_grand_iff
+#print axioms GameTheoryLib.TaxEconomy.CanMerge.core_nonempty
+#print axioms GameTheoryLib.Examples.SharedPark.core_nonempty_iff
+#print axioms GameTheoryLib.Examples.SharedPark.core_not_efficient
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

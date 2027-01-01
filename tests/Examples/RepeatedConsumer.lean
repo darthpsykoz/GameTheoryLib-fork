@@ -1123,3 +1123,14 @@ example : OscillatingHorizon.game.renegotiationSums 2 = {fun _ => 10} := by
   simpa using (OscillatingHorizon.renegotiationSums_eq 1).1
 
 end OscillatingHorizon
+
+section NoLastingAgreement
+
+open GameTheoryLib.Examples
+
+-- For `z = -2`, each weakly renegotiation-proof plan can be replaced by another one.
+example : ¬ ∃ σ, (NoLastingAgreement.game (-2)).IsStronglyRenegotiationProof σ := by
+  rintro ⟨σ, hσ⟩
+  exact NoLastingAgreement.not_isStronglyRenegotiationProof (by norm_num) σ hσ
+
+end NoLastingAgreement

@@ -1,7 +1,7 @@
 # MS06 · Errata and proof notes
 
 These are GameTheoryLib's working notes from the Lean formalizations ([10B1](10B1.md), [10B2](10B2.md), [10C](10C.md), [10D](10D.md),
-[10E1](10E1.md), [10E2](10E2.md), [10P](10P.md), [10R](10R.md), [10S](10S.md)) of Mailath and Samuelson, *Repeated Games and Reputations: Long-Run Relationships* (Oxford
+[10E1](10E1.md), [10E2](10E2.md), [10P](10P.md), [10R](10R.md), [10S](10S.md), [10T](10T.md)) of Mailath and Samuelson, *Repeated Games and Reputations: Long-Run Relationships* (Oxford
 University Press, 2006). “Proved” refers to the Lean statement or counterexample. Numbers and pages follow the printed book. Only the
 sections that the plans cite were read.
 
@@ -13,6 +13,7 @@ The folk theorems that the library uses stand.
 | [Example 4.4.3](#example-443) | Example 4.4.3, pp. 117–118 | The strategies are not subgame perfect; the conclusion is right. Checked by hand |
 | [Example 4.6.1](#example-461) | After Proposition 4.6.1, p. 133 | The proposition does not apply to this example, proved; the result for the example is right |
 | [Proof of Proposition 4.6.2](#proof-of-proposition-462) | Proposition 4.6.2, p. 136 | The inequality for $L$ must be strict; the proposition is right. Checked by hand |
+| [Proof of Proposition 4.6.3](#proof-of-proposition-463) | Proposition 4.6.3, pp. 139–140 | The punishment can be too short, and $v^i$ depends on the discount factor; a version is proved. Checked by hand |
 
 ## Payoffs with a product structure
 
@@ -68,6 +69,16 @@ this is smaller for each $\delta < 1$.
 
 **Repair.** Take a strict inequality. Then the proof works, and the proposition is proved in
 [Renegotiation.lean](../GameTheoryLib/Repeated/Discounted/Renegotiation.lean) (`eventually_isWeaklyRenegotiationProof`).
+
+## Proof of Proposition 4.6.3
+
+**The length of the punishment.** The proof chooses $L$ with $L \min_i (u_i(a^\ast) - u_i(a^i)) \ge M - \min_i u_i(a^\ast)$. But after the punishment of $i$, the players do not return to $a^\ast$. They play a profile with payoffs $v^i$, and
+$v^i_i$ can be less than $u_i(a^\ast)$. Player $i$ can deviate again from this profile. Then the gain is up to $M - v^i_i$, and the loss in each round is only $v^i_i - u_i(a^i)$. So $L$ can be too short.
+
+**The worst equilibrium.** $v^i$ is the worst efficient equilibrium for $i$. The set of equilibria depends on the discount factor, but the statement fixes $v^i$ before it. In the proof, a new equilibrium exists only for large discount factors.
+
+**Repair.** Take $L$ with $L (v^i_i - u_i(a^i)) > M - v^i_i$ for both $i$. Define $v^i$ for the equilibria of all discount factors together, or with a condition on the stage game. The second version is proved in
+[StrongRenegotiation.lean](../GameTheoryLib/Repeated/Discounted/StrongRenegotiation.lean) (`eventually_isStronglyRenegotiationProof`).
 
 ## Author follow-up
 

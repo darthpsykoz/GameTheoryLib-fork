@@ -1625,3 +1625,14 @@ example {S : StrategicGame Bool ℝ} [Finite S.Profile] {K : Set (Bool → ℝ)}
   exact hK.not_forall_lt_of_ne (i := false) (j := true) (by decide) hw hv hne hv hv' h
 
 end RenegotiationLimit
+
+section StrongRenegotiation
+
+open RepeatedGame in
+-- A strongly renegotiation-proof equilibrium is never worse for all players than another one.
+example {G : RepeatedGame Bool} {σ τ : G.Profile} (hσ : G.IsStronglyRenegotiationProof σ)
+    (hτ : G.IsStronglyRenegotiationProof τ) :
+    ¬ ∀ i, G.payoffAt G.discount σ i < G.payoffAt G.discount τ i := by
+  simpa using hσ.2 0 Fin.elim0 τ hτ.1
+
+end StrongRenegotiation

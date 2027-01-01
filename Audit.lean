@@ -3174,6 +3174,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OscillatingHorizon.isRenegotiationLimit
 #print axioms GameTheoryLib.Examples.OscillatingHorizon.favorites_feasible
 
+-- Phase 10T · Agreements that no other agreement can replace
+#print axioms GameTheoryLib.StrategicGame.maximal_of_weights
+#print axioms GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof.isStronglyRenegotiationProof
+#print axioms GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof.exists_punishment_of_continuous
+#print axioms GameTheoryLib.RepeatedGame.eventually_isStronglyRenegotiationProof
+#print axioms GameTheoryLib.Examples.NoLastingAgreement.isStronglyRenegotiationProof_penance
+#print axioms GameTheoryLib.Examples.NoLastingAgreement.not_isStronglyRenegotiationProof
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

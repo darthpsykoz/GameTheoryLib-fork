@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10S | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10T | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -5482,6 +5482,17 @@ If the number of rounds is fixed, then backward induction shows which plans surv
 **Example.** In a [game with three equilibria](GameTheoryLib/Examples/Repeated/OscillatingHorizon.lean), the possible payoffs change between even and odd numbers of rounds. The average payoffs converge to $(5, 5)$, although $(7, 7)$ is feasible.
 
 **Plan & Read.** [Implementation plan](plans/10S.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.6.1.
+
+### 10T Agreements that no other agreement can replace
+
+In 10R, the players only compare the parts of one plan. But they could also agree on a new plan. A strongly renegotiation-proof equilibrium survives this too: after no history, another weakly renegotiation-proof equilibrium is better for all players.
+
+- [x] **[Efficient plans](GameTheoryLib/Repeated/Discounted/StrongRenegotiation.lean).** If all continuation payoffs are efficient, then no other plan can replace them (`RepeatedGame.IsWeaklyRenegotiationProof.isStronglyRenegotiationProof`).
+- [x] **A new agreement after each punishment.** Two players have compact sets of actions and continuous payoffs. An efficient profile can be played forever if each player has a worst efficient agreement with a good punishment before it. This works for each large discount factor (`RepeatedGame.eventually_isStronglyRenegotiationProof`).
+
+**Examples.** In the prisoners' dilemma, the penance of 10R is strongly renegotiation proof. In a [game with four actions](GameTheoryLib/Examples/Repeated/NoLastingAgreement.lean), no such equilibrium exists for $\delta = 1/5$: each agreement has a threat that another agreement replaces.
+
+**Plan & Read.** [Implementation plan](plans/10T.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §4.6.2.
 
 ---
 

@@ -18,6 +18,7 @@ public import GameTheoryLib.Repeated.Discounted.PureFolk
 public import GameTheoryLib.Repeated.Discounted.PureMinmax
 public import GameTheoryLib.Repeated.Discounted.Renegotiation
 public import GameTheoryLib.Repeated.Discounted.SelfGeneration
+public import GameTheoryLib.Repeated.Discounted.StrongRenegotiation
 
 /-!
 # Discounted repeated games

@@ -53,6 +53,8 @@ statistical channels and information design govern optimality and equilibrium.
         \leanmod{GameTheoryLib.Information.Knowledge.EquilibriumConditions} treats rational players who have conjectures about each other.
   \item \textbf{Mistakes with information (Phase~5BA).}
         \leanmod{GameTheoryLib.Information.Knowledge.InformationErrors} treats information sets that are not a partition.
+  \item \textbf{No speculation (Phase~5BB).}
+        \leanmod{GameTheoryLib.Information.Knowledge.CommonActions} treats actions that are common knowledge, and safe actions.
   \item \textbf{Search (Phases~5AP--5AS and~5AZ).}
         \leanmod{GameTheoryLib.Information.Search} treats the best rule to stop a search,
         the prices in a market where buyers search, and shops with sales at random times.
@@ -3048,4 +3050,96 @@ In Theorem~\ref{thm:private-computation}, the group sees the same things with eq
 \begin{proof}
   \leanok
   Check all states.
+\end{proof}
+
+\section{Common knowledge of actions, and no speculation}
+
+\begin{definition}[The sure-thing principle]
+  \label{def:sure-thing}
+  \lean{GameTheoryLib.IsSureThing}
+  \leanok
+  A rule $\psi$ gives an action for each event. It satisfies the \emph{sure-thing principle} if the following holds for each nonempty family of disjoint events: if $\psi(S) = a$ for all events $S$ of the family, then $\psi(\bigcup S) = a$~\cite[\S6]{Geanakoplos1994}.
+\end{definition}
+
+\begin{theorem}[Common knowledge of actions]
+  \label{thm:common-actions}
+  \lean{GameTheoryLib.IsSureThing.apply_class_eq, GameTheoryLib.IsSureThing.eq_of_isCommonKnowledge}
+  \leanok
+  \uses{def:sure-thing, def:common-knowledge}
+  Each player $i$ has a partition $F_i$ and a rule $\psi_i$ with the sure-thing principle. For each $i$, let it be common knowledge in the state $\omega$ that $\psi_i(F_i(\cdot)) = a_i$. Let $E$ be the class of $\omega$ in the finest partition that is coarser than each $F_i$. Then $\psi_i(E) = a_i$ for all $i$. If all rules are equal, then all $a_i$ are equal~\cite[\S6]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-knowledge}
+  The event $E$ is a disjoint union of classes of $F_i$, and $\psi_i$ gives the action $a_i$ for each of them.
+\end{proof}
+
+\begin{lemma}[Bets satisfy the principle]
+  \label{lem:bets-sure-thing}
+  \lean{GameTheoryLib.isSureThing_expectation_pos}
+  \leanok
+  \uses{def:sure-thing}
+  Let there be finitely many states, a prior $p$ and a bet $x$. The rule which accepts the bet exactly if $\sum_{\omega \in S} p(\omega) x(\omega) > 0$ satisfies the sure-thing principle.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The sum over a disjoint union is the sum of the sums.
+\end{proof}
+
+\begin{definition}[Equilibrium with private information]
+  \label{def:information-equilibrium}
+  \lean{GameTheoryLib.IsInformationEquilibrium}
+  \leanok
+  \uses{def:optimal-rule}
+  Player $i$ has the information sets $P_i(\omega)$, the prior $p_i$, and the payoff $u_i(a, \omega)$ for the actions $a$ of all players. In the state $\omega$, the players take the actions $s(\omega)$. This is an \emph{equilibrium} if for each player $i$ the rule $s_i$ is optimal for $P_i$ and $p_i$, given the actions $s_{-i}(\omega)$ of the others~\cite[\S9]{Geanakoplos1994}.
+\end{definition}
+
+\begin{theorem}[The same equilibrium with the same information]
+  \label{thm:same-information}
+  \lean{GameTheoryLib.IsInformationEquilibrium.exists_same_information}
+  \leanok
+  \uses{def:information-equilibrium, def:common-knowledge}
+  Let there be finitely many states, and let $s$ be an equilibrium for the partitions $F_i$. Let it be common knowledge in the state $\omega$ that the players take the actions $a$. Then there are partitions $G_i$ such that all $G_i(\omega)$ are equal, and $s$ is an equilibrium for the partitions $G_i$~\cite[\S9]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:common-knowledge, thm:information-not-harmful}
+  Let $E$ be the class of $\omega$ in the finest partition that is coarser than each $F_i$. Let $E$ be one class of $G_i$, and do not change the classes outside $E$. In $E$, all players take the actions $a$. By the first part of Theorem~\ref{thm:information-not-harmful}, no other single action is better for player $i$ on $E$.
+\end{proof}
+
+\begin{theorem}[No speculation]
+  \label{thm:no-speculation}
+  \lean{GameTheoryLib.isInformationEquilibrium_iff_eq_safe}
+  \leanok
+  \uses{def:information-equilibrium, def:information-errors}
+  Let there be finitely many states. Let each player be not deluded, know what they know, and have nested information. Each player $i$ has an action $z_i$ that gives them $v_i$ on average, for all actions of the others in the different states. If actions $g(\omega)$ of all players give each player $i$ at least $v_i$ on average, then $g(\omega) = z$ for all $\omega$. Then $s$ is an equilibrium if and only if $s(\omega) = z$ for all $\omega$~\cite[\S10]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:information-not-harmful}
+  In an equilibrium, each player does at least as well as with the action $z_i$ in all states, because information is not harmful. So each player gets at least $v_i$, and $s(\omega) = z$.
+
+  Now let all players use $z$, and let another action $a$ be better for player $i$ with the information $P_i(\omega)$. If $i$ uses $a$ exactly in the states of $P_i(\omega)$, then $i$ gets more than $v_i$ on average, and each other player $j$ still gets $v_j$. So these actions are $z$, and $a$ is not better.
+\end{proof}
+
+\begin{proposition}[Two envelopes]
+  \label{prop:two-envelopes}
+  \lean{GameTheoryLib.Examples.TwoEnvelopes.bet_looks_good, GameTheoryLib.Examples.TwoEnvelopes.isInformationEquilibrium_iff}
+  \leanok
+  \uses{def:information-equilibrium}
+  One envelope has $10^n$ dollars, and the other one has $10^{n + 1}$ dollars. The number $n$ is between $1$ and $6$, and all $12$ cases have the same probability. Each of two sons only knows the money in the own envelope, and can pay one dollar for a bet. If both bet, then they change their envelopes.
+  \begin{enumerate}
+    \item If the other son always bets, then each son with less than $10^7$ dollars expects to win more than the dollar.
+    \item In the only equilibrium, no son ever bets~\cite[\S10]{Geanakoplos1994}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:no-speculation}
+  For the first part, check all cases. For the second part, the safe action is not to bet. The money of both sons together is always the same, minus one dollar for each bet. So if both sons get on average at least their own money, then there is no bet.
 \end{proof}

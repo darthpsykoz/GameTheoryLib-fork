@@ -29,6 +29,7 @@ public import GameTheoryLib.Examples.Information.TeamEstimation
 public import GameTheoryLib.Examples.Information.TwoAnnouncements
 public import GameTheoryLib.Examples.Information.TwoBakeries
 public import GameTheoryLib.Examples.Information.TwoBettors
+public import GameTheoryLib.Examples.Information.TwoEnvelopes
 public import GameTheoryLib.Examples.Information.TwoPartners
 public import GameTheoryLib.Examples.Information.TwoProviders
 public import GameTheoryLib.Examples.Information.TwoSources

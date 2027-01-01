@@ -434,6 +434,17 @@ example : posteriorMean prior (info 0) event 2 <
 
 end TwoAnnouncements
 
+section TwoEnvelopes
+
+open GameTheoryLib.Examples.TwoEnvelopes
+
+-- To bet in all states is not an equilibrium.
+example : ¬ IsInformationEquilibrium info (fun _ => prior) payoff fun _ _ => true := by
+  rw [isInformationEquilibrium_iff]
+  exact fun h => absurd (congrFun (congrFun h (0, true)) true) (by decide)
+
+end TwoEnvelopes
+
 section TwoPartners
 
 open TwoPartners UniformAuction

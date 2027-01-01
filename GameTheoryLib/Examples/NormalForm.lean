@@ -87,6 +87,7 @@ public import GameTheoryLib.Examples.NormalForm.SquareRootLoss
 public import GameTheoryLib.Examples.NormalForm.Stackelberg
 public import GameTheoryLib.Examples.NormalForm.StationsOnStreet
 public import GameTheoryLib.Examples.NormalForm.StatusQuo
+public import GameTheoryLib.Examples.NormalForm.SugarInCoffee
 public import GameTheoryLib.Examples.NormalForm.ThreeRoads
 public import GameTheoryLib.Examples.NormalForm.TippingPoint
 public import GameTheoryLib.Examples.NormalForm.TwoBands

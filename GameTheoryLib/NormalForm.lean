@@ -9,6 +9,7 @@ public import GameTheoryLib.NormalForm.BallotDominance
 public import GameTheoryLib.NormalForm.Basic
 public import GameTheoryLib.NormalForm.BestResponseEquivalence
 public import GameTheoryLib.NormalForm.BetterReplySecure
+public import GameTheoryLib.NormalForm.ChoiceFunctions
 public import GameTheoryLib.NormalForm.ConcaveVI
 public import GameTheoryLib.NormalForm.Constrained
 public import GameTheoryLib.NormalForm.ConstrainedPiLp
@@ -69,6 +70,7 @@ public import GameTheoryLib.NormalForm.SubjectiveProbability
 public import GameTheoryLib.NormalForm.Supermodular
 public import GameTheoryLib.NormalForm.SupermodularRationalizable
 public import GameTheoryLib.NormalForm.ThreeSellers
+public import GameTheoryLib.NormalForm.ThresholdPreference
 public import GameTheoryLib.NormalForm.TwoPlayer
 public import GameTheoryLib.NormalForm.Undominated
 public import GameTheoryLib.NormalForm.VariationalStability
@@ -88,6 +90,7 @@ supermodular games, smoothness, Stackelberg commitment, variational inequalities
 decomposition, rules of a game that lead to a goal, votes over options on a line, parties with
 free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
 preferences over lotteries, expected utility, and beliefs from choices,
+choice functions and preferences with a threshold,
 accident law and damages for broken contracts,
 voluntary gifts for a public good,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,

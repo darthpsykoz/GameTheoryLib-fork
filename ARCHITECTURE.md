@@ -212,6 +212,8 @@ GameTheoryLib/
 │   ├── SocialUtility.lean                a planner who respects all players: Harsanyi's theorem (Phase 2BG)
 │   ├── SubjectiveProbability.lean        beliefs from choices: the theorem of Anscombe & Aumann (Phase 2BH)
 │   ├── StochasticDominance.lean          lotteries that all players prefer, and risk aversion (Phase 2BH)
+│   ├── ChoiceFunctions.lean              utility functions and Arrow's condition on choices (Phase 2BJ)
+│   ├── ThresholdPreference.lean          interval orders, and the theorem of Scott & Suppes (Phase 2BJ)
 │   ├── AccidentLaw.lean                  standards of care for an injurer and a victim (Phase 2BI)
 │   ├── ContractDamages.lean              expectation and reliance damages for a broken contract (Phase 2BI)
 │   ├── VoluntaryGifts.lean               gifts for a public good are too small (Phase 8AV)
@@ -843,6 +845,7 @@ Active module flow:
   NormalForm/ExpectedUtility ──► NormalForm/SocialUtility
   NormalForm/SocialUtility ──► NormalForm/SubjectiveProbability
   NormalForm/ExpectedUtility ──► NormalForm/StochasticDominance
+  NormalForm/ChoiceFunctions ──► NormalForm/ThresholdPreference
   NormalForm/TwoPlayer ──► NormalForm/AccidentLaw
   NormalForm/TwoPlayer ──► NormalForm/ContractDamages
   NormalForm/Basic ──► NormalForm/VoluntaryGifts

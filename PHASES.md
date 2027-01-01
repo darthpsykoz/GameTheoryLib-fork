@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BI | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BJ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1526,6 +1526,18 @@ A rule of law defines a game. We ask which rules lead to efficient behavior if e
 **Example.** [A road and a spare part](GameTheoryLib/Examples/NormalForm/SparePart.lean) have explicit equilibria for these rules.
 
 **Plan & Read.** [Implementation plan](plans/2BI.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[BeKo02]` §2.
+
+### 2BJ Choices, and preferences with a threshold
+
+When does a player act as if there were a utility function? And what if the player does not notice small differences? Then the player can be indifferent between `x` and `y`, and between `y` and `z`, and still prefer `x` to `z`.
+
+- [x] **[Choices](GameTheoryLib/NormalForm/ChoiceFunctions.lean).** Arrow's condition says: if a menu gets smaller and some chosen option stays, then the player chooses exactly the chosen options which stay. It holds if and only if the player chooses the best options of a total and transitive preference (`isArrowChoice_iff`). For countably many options, this preference has a utility function (`exists_utility`, `isArrowChoice_iff_utility`).
+- [x] **[Interval orders](GameTheoryLib/NormalForm/ThresholdPreference.lean).** For countably many options, a preference has a utility function with a threshold if and only if two preferences `x ≻ a` and `y ≻ b` always give `x ≻ b` or `y ≻ a` (`isIntervalOrder_iff`).
+- [x] **[The theorem of Scott and Suppes](GameTheoryLib/NormalForm/ThresholdPreference.lean).** For finitely many options, the threshold can be the same number for all options if and only if the preference is a semiorder (`isSemiorder_iff_of_finite`). For countably many options, a semiorder still has a threshold which respects the order of the options (`isSemiorder_iff`).
+
+**Example.** A player does not notice a few [grains of sugar in the coffee](GameTheoryLib/Examples/NormalForm/SugarInCoffee.lean). No utility function describes this preference, but one with a threshold does.
+
+**Plan & Read.** [Implementation plan](plans/2BJ.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §3.
 
 ---
 

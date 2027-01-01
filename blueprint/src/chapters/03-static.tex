@@ -104,6 +104,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.SubjectiveProbability} and \leanmod{GameTheoryLib.NormalForm.StochasticDominance}.
   \item \textbf{Accident law and damages for broken contracts:}
         \leanmod{GameTheoryLib.NormalForm.AccidentLaw} and \leanmod{GameTheoryLib.NormalForm.ContractDamages}.
+  \item \textbf{Choices, and preferences with a threshold:}
+        \leanmod{GameTheoryLib.NormalForm.ChoiceFunctions} and \leanmod{GameTheoryLib.NormalForm.ThresholdPreference}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6246,4 +6248,114 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{thm:standard-of-care, thm:contract-damages}
   In the first part, $x + \max(2 - x, 0)^2$ is smallest at $x = \frac32$ only. In the second part, $v(y) - y = 5 - (\sqrt{y} - 2)^2$. For $d = (2 + x_0)^2$, we have $x + p(x) d = 2 + 2 x_0 + (x - x_0)^2 / (2 + x)$. Here $d$ is $9$ or $4$.
+\end{proof}
+
+\section{Choices, and preferences with a threshold}
+
+\begin{theorem}[A utility function for countably many options]
+  \label{thm:countable-utility}
+  \lean{GameTheoryLib.exists_utility}
+  \leanok
+  Let $X$ be countable. Let $\precsim$ be a transitive relation on $X$ such that $x \precsim y$ or $y \precsim x$ for all $x, y$. Then there is $u : X \to \mathbb{Q}$ such that $u(x) \le u(y)$ is equivalent to $x \precsim y$~\cite[Corollary~3.1]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The classes of equally good options are a countable linear order. By Cantor's theorem, it can be embedded into $\mathbb{Q}$.
+\end{proof}
+
+\begin{definition}[Arrow's condition]
+  \label{def:arrow-choice}
+  \lean{GameTheoryLib.IsArrowChoice}
+  \leanok
+  For each finite menu $A \subseteq X$, let $C(A) \subseteq A$ be the set of chosen options, which is not empty if $A$ is not empty. \emph{Arrow's condition} says: if $A \subseteq B$ and $A \cap C(B) \ne \emptyset$, then $C(A) = A \cap C(B)$~\cite[\S3]{Fishburn1994}.
+\end{definition}
+
+\begin{theorem}[Arrow's condition and preferences]
+  \label{thm:arrow-choice}
+  \lean{GameTheoryLib.isArrowChoice_iff, GameTheoryLib.isArrowChoice_iff_utility}
+  \leanok
+  \uses{def:arrow-choice}
+  A function $C$ on the finite menus is a choice function with Arrow's condition if and only if there is a transitive relation $\precsim$ with $x \precsim y$ or $y \precsim x$ for all $x, y$, such that $C(A) = \{x \in A : y \precsim x \text{ for all } y \in A\}$ for all $A$. If $X$ is countable, then this is the case if and only if there is $u : X \to \mathbb{Q}$ such that $C(A)$ is the set of maximizers of $u$ on $A$, for all $A$~\cite[\S3]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:countable-utility}
+  Let $x \precsim y$ if $y \in C(\{x, y\})$. Suppose that $x, y \in A$ and $y \in C(A)$. By Arrow's condition, $C(\{x, y\}) = \{x, y\} \cap C(A)$. So $x \in C(\{x, y\})$ if and only if $x \in C(A)$. This gives the formula for $C(A)$. For three options $x \precsim y \precsim z$, it shows that $z \in C(\{x, y, z\})$, and so $x \precsim z$. The other direction is a direct check.
+\end{proof}
+
+\begin{definition}[Interval orders and semiorders]
+  \label{def:semiorder}
+  \lean{GameTheoryLib.IsIntervalOrder, GameTheoryLib.IsSemiorder}
+  \leanok
+  A strict preference $\succ$ is an \emph{interval order} if $x \succ x$ is never true, and $x \succ a$ and $y \succ b$ imply $x \succ b$ or $y \succ a$. It is a \emph{semiorder} if, in addition, $x \succ y$ and $y \succ z$ imply $x \succ a$ or $a \succ z$ for all $a$~\cite[\S3]{Fishburn1994}.
+\end{definition}
+
+\begin{theorem}[Interval orders have a threshold]
+  \label{thm:interval-order}
+  \lean{GameTheoryLib.isIntervalOrder_iff}
+  \leanok
+  \uses{def:semiorder}
+  Let $X$ be countable. Then $\succ$ is an interval order if and only if there are functions $u, p : X \to \mathbb{R}$ with $p \ge 0$ such that $x \succ y$ is equivalent to $u(x) > u(y) + p(y)$~\cite[Theorem~3.3]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $D(x)$ be the set of options worse than $x$. Let $R(y)$ be the union of the sets $D(a)$ for all $a$ which are not better than $y$. If $x \succ y$, then $R(y) \subsetneq D(x)$, because $\succ$ is an interval order and $y \in D(x)$. Otherwise $D(x) \subseteq R(y)$. There are countably many of these sets, so some function $g$ to $\mathbb{Q}$ is strictly increasing on them. Take $u(x) = g(D(x))$ and $p(x) = g(R(x)) - g(D(x))$.
+\end{proof}
+
+\begin{theorem}[Semiorders]
+  \label{thm:semiorder}
+  \lean{GameTheoryLib.isSemiorder_iff}
+  \leanok
+  \uses{def:semiorder}
+  Let $X$ be countable. Then $\succ$ is a semiorder if and only if there are $u$ and $p$ as in Theorem~\ref{thm:interval-order} such that, in addition, $u(x) < u(y)$ is equivalent to $u(x) + p(x) < u(y) + p(y)$~\cite[Theorem~3.3]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:countable-utility, thm:interval-order}
+  Write $x \precsim y$ if each option worse than $x$ is worse than $y$, and each option better than $y$ is better than $x$. In a semiorder, $x \precsim y$ or $y \precsim x$ for all $x, y$. Give each option a left end and a right end. Two left ends, or two right ends, are ordered by $\precsim$. The left end of $x$ is above the right end of $y$ if and only if $x \succ y$. This order is total and transitive. So it has a utility function. Let $u(x)$ be its value at the left end, and $u(x) + p(x)$ its value at the right end.
+\end{proof}
+
+\begin{theorem}[Scott and Suppes]
+  \label{thm:scott-suppes}
+  \lean{GameTheoryLib.isSemiorder_iff_of_finite}
+  \leanok
+  \uses{def:semiorder}
+  Let $X$ be finite. Then $\succ$ is a semiorder if and only if there is $u : X \to \mathbb{R}$ such that $x \succ y$ is equivalent to $u(x) > u(y) + 1$~\cite[Theorem~3.3]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:countable-utility, thm:semiorder}
+  Sort the options by $\precsim$, and add them from the worst one to the best one. We also keep $u(x) < u(y) + 1$ if not $x \succ y$. The value $t$ of a new option $b$ must satisfy $t > u(x)$ for all old options $x$, $t > u(x) + 1$ if $b \succ x$, and $t < u(x) + 1$ if not $b \succ x$. Each lower bound is smaller than each upper bound. So there is such a number $t$.
+\end{proof}
+
+\begin{proposition}[Sugar in the coffee]
+  \label{prop:sugar-coffee}
+  \lean{GameTheoryLib.Examples.SugarInCoffee.noGrain, GameTheoryLib.Examples.SugarInCoffee.many, GameTheoryLib.Examples.SugarInCoffee.no_utility, GameTheoryLib.Examples.SugarInCoffee.isSemiorder, GameTheoryLib.Examples.SugarInCoffee.not_isArrowChoice}
+  \leanok
+  \uses{def:semiorder, def:arrow-choice}
+  A player prefers $x$ grains of sugar to $y$ grains if $x + 100 < y$. One grain more never matters, but $0$ grains are better than $1000$. No utility function describes this preference, but it is a semiorder. Let $C(A)$ be the set of cups in $A$ such that no cup in $A$ is better. Then $C$ does not satisfy Arrow's condition.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:semiorder}
+  With a utility function, each grain would not decrease the utility, and so $1000$ grains would be at least as good as none. The function $u(x) = -x / 100$ with the threshold $1$ describes the preference. For Arrow's condition, compare the menus $\{0, 100, 101\}$ and $\{100, 101\}$.
+\end{proof}
+
+\begin{proposition}[A polite guest]
+  \label{prop:polite-guest}
+  \lean{GameTheoryLib.Examples.SugarInCoffee.polite_guest}
+  \leanok
+  \uses{def:arrow-choice}
+  If $C(\{1, 2, 3\}) = \{2\}$ and $C(\{1, 2\}) = \{1\}$, then $C$ does not satisfy Arrow's condition.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The option $2$ is chosen from the large menu and stays on the small menu.
 \end{proof}

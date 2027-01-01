@@ -2003,6 +2003,18 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SparePart.isNashEquilibrium_reliance_part_iff
 #print axioms GameTheoryLib.Examples.SparePart.welfare_part
 
+-- Phase 2BJ · Choices, and preferences with a threshold
+#print axioms GameTheoryLib.exists_utility
+#print axioms GameTheoryLib.isArrowChoice_iff
+#print axioms GameTheoryLib.isArrowChoice_iff_utility
+#print axioms GameTheoryLib.isIntervalOrder_iff
+#print axioms GameTheoryLib.isSemiorder_iff
+#print axioms GameTheoryLib.isSemiorder_iff_of_finite
+#print axioms GameTheoryLib.Examples.SugarInCoffee.no_utility
+#print axioms GameTheoryLib.Examples.SugarInCoffee.isSemiorder
+#print axioms GameTheoryLib.Examples.SugarInCoffee.not_isArrowChoice
+#print axioms GameTheoryLib.Examples.SugarInCoffee.polite_guest
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

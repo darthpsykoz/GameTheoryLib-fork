@@ -1569,3 +1569,13 @@ example {x y x' y' : NNReal}
   norm_num
 
 end SparePart
+
+section SugarInCoffee
+
+-- The indifference is not transitive.
+example : ¬ ∀ x y z : ℕ, ¬ SugarInCoffee.Prefers x y → ¬ SugarInCoffee.Prefers y z →
+    ¬ SugarInCoffee.Prefers x z := fun h =>
+  h 0 60 120 (by simp [SugarInCoffee.Prefers]) (by simp [SugarInCoffee.Prefers])
+    (by simp [SugarInCoffee.Prefers])
+
+end SugarInCoffee

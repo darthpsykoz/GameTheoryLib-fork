@@ -61,6 +61,7 @@ public import GameTheoryLib.Coalitional.SpanningTree
 public import GameTheoryLib.Coalitional.SpatialVoting
 public import GameTheoryLib.Coalitional.StableSet
 public import GameTheoryLib.Coalitional.StrongEpsilonCore
+public import GameTheoryLib.Coalitional.Teams
 public import GameTheoryLib.Coalitional.Technology
 public import GameTheoryLib.Coalitional.ThreePlayers
 public import GameTheoryLib.Coalitional.TotallyBalanced
@@ -81,7 +82,7 @@ core, the nucleolus, bankruptcy problems, coalition structures, the bargaining s
 market games, assignment games, flow games, spanning tree games, voting games, votes over several
 options, weighted majority games, dual games, cost sharing, sequencing games, the Weber set,
 weighted Shapley values, probabilistic values, the Owen value, and the Myerson value.
-The influence of players and groups on a vote.
+The influence of players and groups on a vote. Teams along a line or in a hierarchy.
 
 Games without transferable utility, their core, and exchange economies. Bargaining games, in which
 only all players together can reach an agreement, with the solutions of Nash and of Kalai and

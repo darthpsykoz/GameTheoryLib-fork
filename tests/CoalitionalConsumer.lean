@@ -1032,3 +1032,31 @@ example {U : Type*} [DecidableEq U] {σ : CoalitionalSolution U}
   exact CoalitionalGame.prenucleolus_subset_prekernel
 
 end Kernel
+
+section Teams
+
+-- Without transferable utility, the players in a line can split into consecutive coalitions such
+-- that no consecutive coalition can improve. Here all payoffs are bounded.
+example {N : Type*} [Fintype N] [LinearOrder N] (V : NTUGame N)
+    (hne : ∀ i, (V.feasible {i}).Nonempty) (K : ℝ)
+    (hK : ∀ S, ∀ z ∈ V.feasible S, ∀ j ∈ S, z j ≤ K) :
+    ∃ (x : N → ℝ) (P : Finpartition (Finset.univ : Finset N)),
+      (∀ B ∈ P.parts, (B : Set N).OrdConnected ∧ x ∈ V.feasible B) ∧
+      ∀ S : Finset N, S.Nonempty → (S : Set N).OrdConnected → ∀ z ∈ V.feasible S,
+        ∃ i ∈ S, z i ≤ x i := by
+  obtain ⟨x, hx, h⟩ := V.exists_teams (fun _ j k _ _ => le_total j k) hne
+    fun S _ _ _ => ⟨K, fun z hz _ => hK S z hz⟩
+  obtain ⟨P, hP⟩ := h Finset.univ fun _ _ _ _ => Finset.mem_univ _
+  refine ⟨x, P, fun B hB => ⟨(exists_isTeam_iff.1 (hP B hB).1).2, (hP B hB).2⟩, fun S h₁ h₂ => ?_⟩
+  obtain ⟨m, hm⟩ := exists_isTeam_iff.2 ⟨h₁, h₂⟩
+  exact hx S m hm
+
+-- In a stable structure of teams, the superadditive cover has a nonempty core.
+example {N : Type*} [Fintype N] [LinearOrder N] (G : CoalitionalGame N ℝ)
+    (hG : ∀ S : Finset N, ∃ P : Finpartition S, (∀ B ∈ P.parts, (B : Set N).OrdConnected) ∧
+      G.worth S ≤ ∑ B ∈ P.parts, G.worth B) : G.superadditiveCover.core.Nonempty := by
+  obtain ⟨P, -, x, hx⟩ := G.exists_coreFor_nonempty_of_consecutive hG
+  rw [CoalitionalGame.coreFor_eq] at hx
+  exact ⟨x, hx.1⟩
+
+end Teams

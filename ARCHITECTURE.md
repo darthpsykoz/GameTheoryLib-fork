@@ -624,6 +624,7 @@ GameTheoryLib/
 │   ├── Kernel.lean                       equal surpluses of two players & the prekernel (Phase 8AS)
 │   ├── PrekernelConsistency.lean         the only solution with the properties of the prekernel
 │   ├── CoalitionStructure.lean           cores of partitions & the superadditive cover
+│   ├── Teams.lean                        stable teams along a line or in a hierarchy (Phase 8AT)
 │   ├── Convex.lean                       convex games & their cores
 │   ├── Core.lean                         imputations, the core, convexity & compactness
 │   ├── CoreAxioms.lean                   the only solution with the properties of the core
@@ -1085,6 +1086,7 @@ Active module flow:
   Coalitional/WeberSet ──► Coalitional/OwenValue
   Coalitional/{CoalitionStructure, ShapleyConsistency} ──► Coalitional/MyersonValue
   Coalitional/Convex ──► Coalitional/CoalitionStructure
+  Coalitional/{CoalitionStructure, NTU} ──► Coalitional/Teams
   Coalitional/{CoalitionStructure, Nucleolus} ──► Coalitional/BargainingSet ──► Coalitional/ThreePlayers ──► Coalitional/Kernel
   Coalitional/Kohlberg ──► Coalitional/ReducedGame ──► Coalitional/CoreAxioms
   Coalitional/{CoreAxioms, Kernel, ShapleyConsistency} ──► Coalitional/PrekernelConsistency

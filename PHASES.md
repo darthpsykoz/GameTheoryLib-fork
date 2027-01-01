@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BB | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4343,6 +4343,18 @@ What do the players get if the payoffs without an agreement change? And what if 
 **Example.** Three [radio links in a row](GameTheoryLib/Examples/Coalitional/ThreeLinks.lean) share a channel. The first link finds another channel. At the Nash solution, this also helps the last link. If the first link is unsure about the other channel, then it prefers to wait.
 
 **Plan & Read.** [Implementation plan](plans/8BA.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §5.
+
+### 8BB Votes whose order does not matter
+
+The person who writes the agenda often has much power. When is this not the case? The voters look ahead.
+
+- [x] **[Votes on amendments](GameTheoryLib/Coalitional/IssueByIssue.lean).** The status quo comes last. If an option defeats all options that the status quo does not defeat, then it wins for each order of the others (`Agenda.winner_amendments_concat`).
+- [x] **[Votes issue by issue](GameTheoryLib/Coalitional/IssueByIssue.lean).** If no single change can win, then nothing changes, for each order of the issues (`Agenda.winner_issueByIssue`). By Kramer's theorem, the medians of the peaks on all issues are such an outcome (`winner_issueByIssue_of_isMedian`, `exists_forall_winner_issueByIssue`).
+- [x] **[Projects with shared costs](GameTheoryLib/Coalitional/IssueByIssue.lean).** Votes on amendments give the cheapest projects that are just enough for a majority (`Projects.winner_amendments`). Votes project by project reject everything (`Projects.winner_issueByIssue`).
+
+**Example.** For [three roads](GameTheoryLib/Examples/Coalitional/RoadsAndParks.lean), votes on amendments build two roads, although all members together lose. For two parks, votes on one park after the other do not change the medians, but a majority prefers another package.
+
+**Plan & Read.** [Implementation plan](plans/8BB.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ban02]` §§3–4.
 
 ---
 

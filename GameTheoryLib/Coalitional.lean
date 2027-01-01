@@ -36,6 +36,7 @@ public import GameTheoryLib.Coalitional.HartMasColell
 public import GameTheoryLib.Coalitional.Influence
 public import GameTheoryLib.Coalitional.InfluenceBound
 public import GameTheoryLib.Coalitional.InfluenceLogBound
+public import GameTheoryLib.Coalitional.IssueByIssue
 public import GameTheoryLib.Coalitional.Kernel
 public import GameTheoryLib.Coalitional.Kohlberg
 public import GameTheoryLib.Coalitional.LargeMarket

@@ -26,6 +26,7 @@ public import GameTheoryLib.Examples.Coalitional.RandomOrders
 public import GameTheoryLib.Examples.Coalitional.RejectedAmendment
 public import GameTheoryLib.Examples.Coalitional.RestlessPartners
 public import GameTheoryLib.Examples.Coalitional.RicherOffer
+public import GameTheoryLib.Examples.Coalitional.RoadsAndParks
 public import GameTheoryLib.Examples.Coalitional.Runway
 public import GameTheoryLib.Examples.Coalitional.SecurityCouncil
 public import GameTheoryLib.Examples.Coalitional.SellerAndTwoBuyers

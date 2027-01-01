@@ -618,3 +618,12 @@ example {c : ℝ} (hc : 0 ≤ c) (hc' : c < 2) :
   · rfl
 
 end ThreeLinks
+
+section RoadsAndParks
+
+-- If nobody proposes another option, then the two cheapest roads win.
+example : (Agenda.amendments (Projects.cheapest 1) [Projects.nothing 1]).winner
+    RoadsAndParks.roads.Defeats = Projects.cheapest 1 :=
+  RoadsAndParks.winner_amendments (l := []) (by decide) (by simp)
+
+end RoadsAndParks

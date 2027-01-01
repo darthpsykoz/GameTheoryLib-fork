@@ -1205,3 +1205,26 @@ example {N : Type*} [Finite N] [Nonempty N] [DecidableEq N] {G : BargainingGame 
   isStronglyRiskSensitive_kalaiSmorodinsky.rescale hG a b ha
 
 end DisagreementPoint
+
+section IssueByIssue
+
+open CoalitionalGame
+
+-- The voters look ahead. Then the result of votes project by project is that nothing is built.
+example {m : ℕ} (P : Projects m) (hm : 0 < m) {l : List (Fin (2 * m + 1))} (hl : l.Nodup)
+    {G : CoalitionalGame (Fin (2 * m + 1)) ℝ}
+    (hG : G = majorityGame (m + 1) m.succ_pos fun _ => 1) :
+    (Agenda.issueByIssue (fun _ => true) l (Projects.nothing m)).result G
+      (fun i => Agenda.lookAhead G P.utility i _) = Projects.nothing m := by
+  subst hG
+  rw [Agenda.result_lookAhead (isStrongVotingGame_majorityGame _ (by simp; ring)).toIsVotingGame]
+  exact Projects.winner_issueByIssue hm hl
+
+-- The order of the issues does not matter if the status quo is stable.
+example {K V : Type*} [DecidableEq K] {R : (K → V) → (K → V) → Prop} {x y : K → V}
+    (h : ∀ z k, z k = x k → ¬ R (Function.update z k (y k)) z) {l l' : List K} (hl : l.Nodup)
+    (hl' : l.Perm l') :
+    (Agenda.issueByIssue y l x).winner R = (Agenda.issueByIssue y l' x).winner R := by
+  rw [Agenda.winner_issueByIssue h hl, Agenda.winner_issueByIssue h (hl'.nodup_iff.1 hl)]
+
+end IssueByIssue

@@ -32,6 +32,7 @@ public import GameTheoryLib.NormalForm.Existence
 public import GameTheoryLib.NormalForm.ExpectedUtility
 public import GameTheoryLib.NormalForm.Experiments
 public import GameTheoryLib.NormalForm.FavoriteLottery
+public import GameTheoryLib.NormalForm.FineComparison
 public import GameTheoryLib.NormalForm.FreeEntry
 public import GameTheoryLib.NormalForm.HotellingLine
 public import GameTheoryLib.NormalForm.Implementation
@@ -65,6 +66,7 @@ public import GameTheoryLib.NormalForm.ReplicatorPaths
 public import GameTheoryLib.NormalForm.ReplicatorRationalizable
 public import GameTheoryLib.NormalForm.RiskDominance
 public import GameTheoryLib.NormalForm.Satisfaction
+public import GameTheoryLib.NormalForm.SavageProbability
 public import GameTheoryLib.NormalForm.SinglePeaked
 public import GameTheoryLib.NormalForm.Smoothness
 public import GameTheoryLib.NormalForm.SocialUtility
@@ -101,6 +103,7 @@ preferences over lotteries, expected utility, and beliefs from choices,
 choice functions and preferences with a threshold, risk dominance,
 when a number can describe a preference, utility for two things at once,
 players who cannot compare all lotteries, when probabilities describe what is more likely,
+Savage's theorem,
 preferences that can go in a circle,
 accident law and damages for broken contracts, bargains around a bad law, how laws are made,
 voluntary gifts for a public good,

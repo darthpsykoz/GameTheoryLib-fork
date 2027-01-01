@@ -2169,6 +2169,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CleanAirAct.delegation
 #print axioms GameTheoryLib.Examples.CleanAirAct.vetoes
 
+-- Phase 2BQ · Savage's theorem on probabilities
+#print axioms GameTheoryLib.IsFineComparison.exists_half
+#print axioms GameTheoryLib.IsFineComparison.existsUnique_probability
+#print axioms GameTheoryLib.IsFineComparison.exists_subset_eq_mul
+#print axioms GameTheoryLib.IsFineComparison.infinite
+#print axioms GameTheoryLib.isFineComparison_iff
+#print axioms GameTheoryLib.Examples.RandomNumber.isFineComparison_share
+#print axioms GameTheoryLib.Examples.RandomNumber.share_singleton
+#print axioms GameTheoryLib.Examples.RandomNumber.share_even
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

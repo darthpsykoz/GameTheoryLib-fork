@@ -10,4 +10,4 @@ Follow `[Mer02b]` §3. The chapter derives equation (2) informally from the valu
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: the derivation of equation (2) from the game, the public goods in §4, and the economies with fixed prices in §5.
+Not covered: the derivation of equation (2) from the game, the public goods in §4, and the economies with fixed prices in §5 (see [8BP](8BP.md)).

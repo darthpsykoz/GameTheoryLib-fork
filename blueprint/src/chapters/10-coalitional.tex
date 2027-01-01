@@ -60,7 +60,7 @@ Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanm
 Covers with the same domination are in \leanmod{GameTheoryLib.Coalitional.CoverDomination}, and coalitions that see each other in \leanmod{GameTheoryLib.Coalitional.Seeing}.
 Committees and ministries that each decide one issue are in \leanmod{GameTheoryLib.Coalitional.IssueCommittees} and \leanmod{GameTheoryLib.Coalitional.Ministries}.
 Bargaining with a random proposer is in \leanmod{GameTheoryLib.Coalitional.RandomProposer} and \leanmod{GameTheoryLib.Coalitional.PatientProposers}, with averages of measures from \leanmod{GameTheoryLib.MathlibExtras.FiniteMixture}.
-An income tax from the fear of ruin is in \leanmod{GameTheoryLib.Coalitional.IncomeTax}.
+An income tax from the fear of ruin is in \leanmod{GameTheoryLib.Coalitional.IncomeTax}, and markets in which traders can have enough are in \leanmod{GameTheoryLib.Coalitional.SatiatedMarket}.
 
 \section{Imputations and the core}
 
@@ -6018,4 +6018,70 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
   \leanok
   \uses{prop:income-tax-power, thm:income-tax, lem:finite-mixture}
   The mean income is $30$. Use the formula for powers, and the uniqueness.
+\end{proof}
+
+\section{Markets in which traders can have enough}
+
+\begin{definition}[Dividend equilibrium]
+  \label{def:dividend-equilibrium}
+  \lean{GameTheoryLib.SatiatedMarket, GameTheoryLib.SatiatedMarket.IsSatiated, GameTheoryLib.SatiatedMarket.IsAllocation, GameTheoryLib.SatiatedMarket.IsEfficient, GameTheoryLib.SatiatedMarket.IsDividendEquilibrium}
+  \leanok
+  Let $E$ be a real inner product space and $T$ a finite set of traders. Trader $t$ has a compact convex set $X_t \subseteq E$ of possible trades with $0 \in X_t$, and a concave continuous utility $u_t$ on $X_t$. An \emph{allocation} $x$ has $x_t \in X_t$ and $\sum_t x_t = 0$. It is \emph{efficient} if no allocation is better for some trader and not worse for the others. Trader $t$ \emph{has enough} with $x_t$ if no trade in $X_t$ is better. For prices $q \in E$ and dividends $c \in \mathbb{R}^T$, an allocation $x$ is a \emph{dividend equilibrium} if each $x_t$ is a best trade in $\{y \in X_t : \langle q, y \rangle \le c_t\}$~\cite[\S5.2]{Mertens2002b}.
+\end{definition}
+
+\begin{theorem}[Dividend equilibria exist]
+  \label{thm:dividend-existence}
+  \lean{GameTheoryLib.SatiatedMarket.exists_isDividendEquilibrium}
+  \leanok
+  \uses{def:dividend-equilibrium}
+  Let $E$ have finite dimension, and let $0$ be in the interior of each $X_t$. Then there are $q$ with $\|q\| \le 1$ and a dividend equilibrium for $q$ with the dividend $1 - \|q\|$ for all traders.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:kakutani-fan}
+  For $\|q\| \le 1$, let $D_t(q)$ be the best trades with $\langle q, y \rangle \le 1 - \|q\|$. This set is nonempty and convex. Its graph is closed: the trade $-\varepsilon q$ is possible for a small $\varepsilon > 0$ and costs strictly less than the dividend. So each trade in the budget can be replaced by a trade that is almost as good and strictly cheaper. Theorem~\ref{thm:kakutani-fan} gives $q$ and $x$ with $x_t \in D_t(q)$ such that $q$ maximizes $\langle q', z \rangle$ for $\|q'\| \le 1$, where $z = \sum_t x_t$. If $z \ne 0$, then $\langle q, z \rangle = \|z\| > 0$ and $\|q\| = 1$. But then all dividends are zero and $\langle q, z \rangle \le 0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[First welfare theorem]
+  \label{thm:dividend-first-welfare}
+  \lean{GameTheoryLib.SatiatedMarket.IsDividendEquilibrium.not_forall_lt, GameTheoryLib.SatiatedMarket.IsDividendEquilibrium.isEfficient}
+  \leanok
+  \uses{def:dividend-equilibrium}
+  Let $x$ be a dividend equilibrium. If $T$ is nonempty, then no allocation is strictly better for all traders. If no trader has enough with two different trades, then $x$ is efficient.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A strictly better trade costs more than $c_t$. So an allocation that is better for all would have a positive total cost, but the total cost is zero. For the second part, let $y_t$ not be worse than $x_t$. If $t$ has enough with $x_t$, then $y_t = x_t$. Otherwise, $y_t$ does not cost less than $x_t$, because a small step from $y_t$ to a better trade would improve $x_t$. So all costs are equal, and $y_t$ is in the budget.
+\end{proof}
+
+\begin{theorem}[Second welfare theorem]
+  \label{thm:dividend-second-welfare}
+  \lean{GameTheoryLib.SatiatedMarket.exists_isDividendEquilibrium_of_isEfficient}
+  \leanok
+  \uses{def:dividend-equilibrium}
+  Let $E$ have finite dimension. Let $x$ be an efficient allocation, and let each $x_t$ be in the interior of $X_t$. Then there is a $q$ such that $x$ is a dividend equilibrium for $q$ and $c_t = \langle q, x_t \rangle$. See~\cite[\S5.1]{Mertens2002b}, where the assumption on the interior is not mentioned.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If all traders have enough, take $q = 0$. Otherwise, let $P_t$ be the strictly better trades in the interior of $X_t$ if $t$ does not have enough, and $P_t = \{x_t\}$ if $t$ has enough. The sum of these sets is convex, open, and does not contain $0$. So some $q \ne 0$ is positive on the sum. Each $x_t$ is in the closure of $P_t$, so $\langle q, y \rangle \ge \langle q, x_t \rangle$ for all $y \in P_t$. Suppose that a better trade $y$ of $t$ costs at most $\langle q, x_t \rangle$. Move a little from $y$ to $x_t - \varepsilon q$. This gives a trade in $P_t$ that costs less than $x_t$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Two traders with enough bread]
+  \label{prop:enough-bread}
+  \lean{GameTheoryLib.Examples.EnoughBread.best, GameTheoryLib.Examples.EnoughBread.concaveOn_neg_sq, GameTheoryLib.Examples.EnoughBread.market, GameTheoryLib.Examples.EnoughBread.not_isDividendEquilibrium_zero, GameTheoryLib.Examples.EnoughBread.isDividendEquilibrium, GameTheoryLib.Examples.EnoughBread.lazyUtility, GameTheoryLib.Examples.EnoughBread.lazyMarket, GameTheoryLib.Examples.EnoughBread.lazy_isDividendEquilibrium, GameTheoryLib.Examples.EnoughBread.lazy_not_isEfficient}
+  \leanok
+  \uses{def:dividend-equilibrium}
+  Two traders have $X_1 = X_2 = [-5, 5]$.
+  \begin{enumerate}
+    \item Let $u_1(x) = -(x - 1)^2$ and $u_2(x) = -(x + 2)^2$. Then there is no dividend equilibrium with $c = (0, 0)$, so no competitive equilibrium~\cite[\S5.1, Example]{Mertens2002b}. For the price $-1$ and $c = (1, 1)$, the allocation $(1, -1)$ is a dividend equilibrium.
+    \item Let $u_1(x) = \min(0, 1 - |x|)$ and $u_2(x) = x$. Then $(0, 0)$ is a competitive equilibrium for the price $1$. It is not efficient, because $(-1, 1)$ is better for the second trader and not worse for the first one.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For part~(1), a trader who can afford the best trade makes it. If $q \ge 0$, then the second trader sells $2$, so the first one buys $2$. This is only possible for $q = 0$, and then the first trader wants only $1$. If $q < 0$, then the first trader buys $1$, and the second one cannot pay for selling $1$. The other claims are direct calculations.
 \end{proof}

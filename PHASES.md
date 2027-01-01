@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BO | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BP | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10T | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4765,6 +4765,18 @@ A majority can tax the minority, but the minority can refuse to work. In the mod
 **Example.** [Three groups of households](GameTheoryLib/Examples/Coalitional/ThreeHouseholds.lean) with different incomes share more if they are more afraid of risks.
 
 **Plan & Read.** [Implementation plan](plans/8BO.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Mer02b]` §3.
+
+### 8BP Markets in which traders can have enough
+
+If prices are fixed, each trader has a bounded set of possible trades and can have enough. Then a competitive equilibrium may not exist. With dividends, traders can spend more than their income from sales.
+
+- [x] **[Existence](GameTheoryLib/Coalitional/SatiatedMarket.lean).** If each trader can make all small trades, then there is an equilibrium with the same dividend for all (`exists_isDividendEquilibrium`).
+- [x] **[Welfare](GameTheoryLib/Coalitional/SatiatedMarket.lean).** In an equilibrium, it is impossible to make all traders better off (`IsDividendEquilibrium.not_forall_lt`). If no trader has two best trades, then the equilibrium is efficient (`IsDividendEquilibrium.isEfficient`).
+- [x] **[Too many equilibria](GameTheoryLib/Coalitional/SatiatedMarket.lean).** Each efficient allocation with trades in the interior is an equilibrium for some dividends (`exists_isDividendEquilibrium_of_isEfficient`).
+
+**Example.** [Two traders with enough bread](GameTheoryLib/Examples/Coalitional/EnoughBread.lean) have no equilibrium without dividends. In a second market, one trader has many best trades, and an equilibrium is not efficient.
+
+**Plan & Read.** [Implementation plan](plans/8BP.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Mer02b]` §5.
 
 ---
 

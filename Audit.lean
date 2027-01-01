@@ -2893,6 +2893,15 @@ run_cmd do
 #print axioms GameTheoryLib.IncomeTax.isIncomeTax_rpow
 #print axioms GameTheoryLib.Examples.ThreeHouseholds.eq_of_isIncomeTax
 
+-- Markets in which traders can have enough (8BP)
+#print axioms GameTheoryLib.SatiatedMarket.exists_isDividendEquilibrium
+#print axioms GameTheoryLib.SatiatedMarket.IsDividendEquilibrium.not_forall_lt
+#print axioms GameTheoryLib.SatiatedMarket.IsDividendEquilibrium.isEfficient
+#print axioms GameTheoryLib.SatiatedMarket.exists_isDividendEquilibrium_of_isEfficient
+#print axioms GameTheoryLib.Examples.EnoughBread.not_isDividendEquilibrium_zero
+#print axioms GameTheoryLib.Examples.EnoughBread.isDividendEquilibrium
+#print axioms GameTheoryLib.Examples.EnoughBread.lazy_not_isEfficient
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

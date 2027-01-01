@@ -779,3 +779,15 @@ example : ¬ IsIncomeTax society (fun _ x => x ^ (1 / 2 : ℝ)) income ![15, 30,
   norm_num at this
 
 end ThreeHouseholds
+
+section EnoughBread
+
+open GameTheoryLib.Examples.EnoughBread
+
+-- The dividends are necessary in the first market.
+example (c : ℝ) (h : ∃ q x, market.IsDividendEquilibrium q (fun _ => c) x) : c ≠ 0 := by
+  rintro rfl
+  obtain ⟨q, x, hx⟩ := h
+  exact not_isDividendEquilibrium_zero q x hx
+
+end EnoughBread

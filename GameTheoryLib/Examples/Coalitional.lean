@@ -12,6 +12,7 @@ public import GameTheoryLib.Examples.Coalitional.GloveMarket
 public import GameTheoryLib.Examples.Coalitional.Investment
 public import GameTheoryLib.Examples.Coalitional.JobOffer
 public import GameTheoryLib.Examples.Coalitional.LastWord
+public import GameTheoryLib.Examples.Coalitional.LaundryAndFactories
 public import GameTheoryLib.Examples.Coalitional.LimitedGain
 public import GameTheoryLib.Examples.Coalitional.Majority
 public import GameTheoryLib.Examples.Coalitional.ManyTraders

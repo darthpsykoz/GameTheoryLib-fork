@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BN | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BO | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1585,6 +1585,17 @@ A player can like A better than B, B better than C, and C better than A. No payo
 **Examples.** [Three laptops](GameTheoryLib/Examples/NormalForm/LaptopChoice.lean) go in a circle, and the only best lottery gives each of them the same probability. The choices of Allais from phase 2BG [are possible](GameTheoryLib/Examples/NormalForm/LotteryChoices.lean) if each outcome also has a weight.
 
 **Plan & Read.** [Implementation plan](plans/2BN.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §5.
+
+### 2BO Bargains around a bad law
+
+A law can give the wrong incentives. Coase observed that the people can then make a contract. Does this always lead to an efficient result?
+
+- [x] **[Known costs](GameTheoryLib/NormalForm/BuyingRights.lean).** An injurer can avoid a damage with care. The victim offers a contract, and the injurer accepts or refuses. In each equilibrium, care is efficient for each law. The law only changes who pays (`BargainOverCare.IsEquilibrium.outcome`).
+- [x] **Unknown costs.** Now the victim does not know the cost of care. Without damages, the victim offers less than the damage for care, and there is too little care (`lt_of_isMinOn_bribeCost`). With large damages, the victim asks for more than the damage, and there is too much care (`lt_of_isMaxOn_permitProfit`).
+
+**Examples.** For a [noisy factory](GameTheoryLib/Examples/NormalForm/NoisyFactory.lean), it depends on the damage which law is better. For [a laundry and two factories](GameTheoryLib/Examples/Coalitional/LaundryAndFactories.lean), the core is empty under one law, and has one point under the other law.
+
+**Plan & Read.** [Implementation plan](plans/2BO.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[BeKo02]` §3.
 
 ---
 

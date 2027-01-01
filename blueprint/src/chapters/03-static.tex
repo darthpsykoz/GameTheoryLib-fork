@@ -114,6 +114,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.PartialPreference} and \leanmod{GameTheoryLib.NormalForm.ComparativeProbability}.
   \item \textbf{Preferences that can go in a circle:}
         \leanmod{GameTheoryLib.NormalForm.ComparisonUtility}.
+  \item \textbf{Bargains around a bad law:}
+        \leanmod{GameTheoryLib.NormalForm.BuyingRights}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6775,4 +6777,91 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{prop:comparison-utility-forms, thm:expected-utility-finite}
   For part~(2), the value of $p$ against laptop $0$ is $p_2 - p_1$, and it is $p_0 - p_2$ and $p_1 - p_0$ against the others. If none of them is negative, then all three are zero, because their sum is zero.
+\end{proof}
+
+\section{Bargains around a bad law}
+
+\begin{definition}[Bargaining over care]
+  \label{def:bargain-over-care}
+  \lean{GameTheoryLib.BargainOverCare, GameTheoryLib.BargainOverCare.Contract, GameTheoryLib.BargainOverCare.Reply, GameTheoryLib.BargainOverCare.careTaken, GameTheoryLib.BargainOverCare.injurerCost, GameTheoryLib.BargainOverCare.victimCost, GameTheoryLib.BargainOverCare.IsEquilibrium}
+  \leanok
+  Care costs the injurer $c$. Without care, the victim has the loss $d$, and the law says that the injurer pays $M$ to the victim. Here $c$, $d$ and $M$ are real numbers. First, the victim offers a contract. It says if the injurer takes care, and how much the victim pays to the injurer. This number can be negative. Then the injurer accepts, or refuses and decides alone about care. An \emph{equilibrium} is an offer and a reply to each offer, such that each reply is a best reply, and no other offer is better for the victim~\cite[\S3.1]{BenoitKornhauser2002}.
+\end{definition}
+
+\begin{theorem}[Bargains correct the law]
+  \label{thm:bargain-over-care}
+  \lean{GameTheoryLib.BargainOverCare.injurerCost_add_victimCost, GameTheoryLib.BargainOverCare.IsEquilibrium.outcome, GameTheoryLib.BargainOverCare.exists_isEquilibrium}
+  \leanok
+  \uses{def:bargain-over-care}
+  There is an equilibrium. In each equilibrium, the injurer has the cost $\min(c, M)$, and the victim has the cost $\min(c, d) - \min(c, M)$. There is care if $c < d$, and no care if $c > d$~\cite[\S3.1]{BenoitKornhauser2002}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Payments cancel in the sum of both costs. So the sum is $c$ with care, and $d$ without care. The injurer can refuse, and so never pays more than $\min(c, M)$. Let $\varepsilon > 0$. If the victim offers the efficient choice with a payment that gives the injurer the cost $\min(c, M) - \varepsilon$, then the injurer must accept. So the victim pays at most $\min(c, d) - \min(c, M) + \varepsilon$. Hence the sum of both costs is $\min(c, d)$, and both bounds are equalities. For the existence, offer the efficient choice with the cost $\min(c, M)$ for the injurer, who accepts all offers that are at least as good as this.
+\end{proof}
+
+\begin{definition}[The victim does not know the cost of care]
+  \label{def:unknown-cost-of-care}
+  \lean{GameTheoryLib.bribeCost, GameTheoryLib.permitProfit}
+  \leanok
+  Let $F(x)$ be the probability that care costs at most $x$.
+  \begin{itemize}
+    \item If there is no liability, then the victim offers the payment $x$ for care. The mean cost is $F(x) x + (1 - F(x)) d$.
+    \item If the liability is very large, then the victim sells the right to cause the damage at the price $x$. The mean profit is $(1 - F(x)) (x - d)$.
+  \end{itemize}
+\end{definition}
+
+\begin{theorem}[Too little and too much care]
+  \label{thm:unknown-cost-of-care}
+  \lean{GameTheoryLib.lt_of_isMinOn_bribeCost, GameTheoryLib.lt_of_isMaxOn_permitProfit, GameTheoryLib.exists_isMinOn_bribeCost, GameTheoryLib.exists_isMaxOn_permitProfit, GameTheoryLib.eq_of_isMinOn_bribeCost, GameTheoryLib.eq_of_isMaxOn_permitProfit}
+  \leanok
+  \uses{def:unknown-cost-of-care}
+  We consider payments and prices $x \in [0, 1]$~\cite[\S3.2]{BenoitKornhauser2002}.
+  \begin{enumerate}
+    \item Let $F$ be strictly increasing on $[0, 1]$ with $F(0) = 0$, and let $0 < d \le 1$. Then a best payment $x$ for care satisfies $0 < x < d$.
+    \item Let $F$ be strictly increasing on $[0, 1]$ with $F(1) = 1$, and let $0 \le d < 1$. Then a best price $x$ for the right to cause the damage satisfies $d < x < 1$.
+    \item If $F$ is continuous on $[0, 1]$, then there are a best payment and a best price, for each real $d$.
+    \item Let $0 < x < 1$, and let $F$ have the derivative $f \ne 0$ at $x$. If $x$ is a best payment, then $x = d - F(x) / f$. If $x$ is a best price, then $x = d + (1 - F(x)) / f$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For part~(1), the victim saves $F(x) (d - x)$ compared with no offer. This is positive for $x = d / 2$. So it is positive for the best payment, and this gives $F(x) > 0$ and $x < d$. Part~(2) is similar, with the price $(1 + d) / 2$. Part~(3) holds because $[0, 1]$ is compact. In part~(4), the derivative of the cost or of the profit is zero.
+\end{proof}
+
+\begin{proposition}[A noisy factory]
+  \label{prop:noisy-factory}
+  \lean{GameTheoryLib.Examples.NoisyFactory.isMinOn_bribeCost_iff, GameTheoryLib.Examples.NoisyFactory.isMaxOn_permitProfit_iff, GameTheoryLib.Examples.NoisyFactory.lost, GameTheoryLib.Examples.NoisyFactory.lost_eq, GameTheoryLib.Examples.NoisyFactory.lost_bribe, GameTheoryLib.Examples.NoisyFactory.lost_permit, GameTheoryLib.Examples.NoisyFactory.lost_lt_lost_iff}
+  \leanok
+  \uses{def:unknown-cost-of-care}
+  Let the cost of care be uniform on $[0, 1]$, so $F(x) = x$, and let $d \in [0, 1]$.
+  \begin{enumerate}
+    \item The best payment for care is $d / 2$, and the best price for the right to make noise is $(1 + d) / 2$. There are no others in $[0, 1]$.
+    \item Let there be care exactly for the costs up to $x$. Compared with the best solution, the mean loss is $\int_x^d (d - c)\, dc = (d - x)^2 / 2$. So it is $d^2 / 8$ for the payment, and $(1 - d)^2 / 8$ for the price. The first loss is smaller if and only if $d < \frac12$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Complete the squares: the cost is $d - \frac{d^2}4 + (x - \frac d2)^2$, and the profit is $\frac{(1 - d)^2}4 - (x - \frac{1 + d}2)^2$.
+\end{proof}
+
+\begin{proposition}[A laundry and two factories]
+  \label{prop:laundry-and-factories}
+  \lean{GameTheoryLib.Examples.LaundryAndFactories.income, GameTheoryLib.Examples.LaundryAndFactories.size, GameTheoryLib.Examples.LaundryAndFactories.freeSmoke, GameTheoryLib.Examples.LaundryAndFactories.worth_freeSmoke, GameTheoryLib.Examples.LaundryAndFactories.core_freeSmoke, GameTheoryLib.Examples.LaundryAndFactories.bargainingSet_freeSmoke, GameTheoryLib.Examples.LaundryAndFactories.pair, GameTheoryLib.Examples.LaundryAndFactories.mem_bargainingSet_pair, GameTheoryLib.Examples.LaundryAndFactories.fullDamages, GameTheoryLib.Examples.LaundryAndFactories.core_fullDamages, GameTheoryLib.Examples.LaundryAndFactories.bargainingSet_fullDamages}
+  \leanok
+  \uses{def:core, def:coalition-structure, def:bargaining-set}
+  The firms $0$ and $1$ are factories, and firm $2$ is a laundry. A factory alone earns $1$, and both together earn $7$. The laundry earns $9$, minus $2$ if one factory works, and minus $8$ if both work~\cite[\S3.3]{BenoitKornhauser2002}.
+  \begin{enumerate}
+    \item Let the factories have the right to pollute. The largest income that a coalition can be sure of is $1$, $7$ or $9$ for one, two or three firms. In this game, the core is empty. The bargaining set for the coalition of all firms only contains $(3, 3, 3)$. For the coalitions $\{0\}$ and $\{1, 2\}$, it contains $(1, \frac72, \frac72)$, with the sum $8$.
+    \item Let the factories pay for the damage, so that a coalition has the worth $9$ if it contains the laundry, and $0$ otherwise. Then $(0, 0, 9)$ is the only point in the core. It is also the only point in the bargaining set for each coalition structure.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bargaining-set, thm:bargaining-set-three}
+  In part~(1), the worths are a finite calculation. For a point in the core, the payoffs of all pairs would give a sum of at least $\frac{21}2 > 9$. The bargaining set for all firms is given by Theorem~\ref{thm:bargaining-set-three}. At $(1, \frac72, \frac72)$, the firms $1$ and $2$ have the same payoff, and the game treats them equally. So one of them can answer each objection of the other one with the same coalition, after an exchange of both firms. In part~(2), the laundry gets at least $9$ and the others at least $0$, and the sum is $9$. So there is only one imputation, and it is in the core.
 \end{proof}

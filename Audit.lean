@@ -2131,6 +2131,20 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.LaptopChoice.not_isLotteryPreference
 #print axioms GameTheoryLib.Examples.LaptopChoice.forall_nonneg_iff
 
+-- Phase 2BO · Bargains around a bad law
+#print axioms GameTheoryLib.BargainOverCare.IsEquilibrium.outcome
+#print axioms GameTheoryLib.BargainOverCare.exists_isEquilibrium
+#print axioms GameTheoryLib.lt_of_isMinOn_bribeCost
+#print axioms GameTheoryLib.lt_of_isMaxOn_permitProfit
+#print axioms GameTheoryLib.eq_of_isMinOn_bribeCost
+#print axioms GameTheoryLib.eq_of_isMaxOn_permitProfit
+#print axioms GameTheoryLib.Examples.NoisyFactory.lost_lt_lost_iff
+#print axioms GameTheoryLib.Examples.LaundryAndFactories.worth_freeSmoke
+#print axioms GameTheoryLib.Examples.LaundryAndFactories.core_freeSmoke
+#print axioms GameTheoryLib.Examples.LaundryAndFactories.bargainingSet_freeSmoke
+#print axioms GameTheoryLib.Examples.LaundryAndFactories.mem_bargainingSet_pair
+#print axioms GameTheoryLib.Examples.LaundryAndFactories.bargainingSet_fullDamages
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

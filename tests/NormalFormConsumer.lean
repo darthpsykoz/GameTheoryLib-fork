@@ -1362,3 +1362,15 @@ example {φ : Bool → (Fin 3 → ℝ) → (Fin 3 → ℝ) → ℝ}
   IsComparisonUtility.exists_equilibrium (convex_lotteries _) h fun _ => single_mem_lotteries _
 
 end ComparisonUtility
+
+section BuyingRights
+
+-- Without liability, the victim pays the whole cost of care, if care is efficient.
+example {c d : ℝ} (hc : 0 < c) (hcd : c < d) {o : BargainOverCare.Contract}
+    {r : BargainOverCare.Contract → BargainOverCare.Reply}
+    (h : BargainOverCare.IsEquilibrium ⟨c, d, 0⟩ o r) :
+    BargainOverCare.victimCost ⟨c, d, 0⟩ o (r o) = c := by
+  rw [h.outcome.2.1]
+  simp [hcd.le, hc.le]
+
+end BuyingRights

@@ -14,7 +14,7 @@ proved results.
 |---|---|---|---|
 | [0. Architecture Refactor & Rename](#0-architecture-refactor) | Refactor | Rename `Lean4Games` → `GameTheoryLib`, align Phases 0–3 with representation-first pillars & pillar umbrellas | All active pillars |
 | [1. Zero-sum normal-form games](#1-zero-sum-games) | 1A–1C, 1G–1M | When can both players guarantee the same value? | `NormalForm/ZeroSum/` |
-| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BQ | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
+| [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BR | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BG | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
@@ -1622,6 +1622,20 @@ The probability of two events that do not overlap is a sum. This does not have t
 **Example.** One can choose [a random whole number](GameTheoryLib/Examples/NormalForm/RandomNumber.lean) such that each single number has the probability zero, and an even number has the probability 1/2.
 
 **Plan & Read.** [Implementation plan](plans/2BQ.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §6.
+
+### 2BR Savage's theorem on choices between acts
+
+An act gives an outcome in each state. A player compares acts, and we do not assume that the player knows any probabilities or utilities. Savage's theorem says when it still looks as if the player uses both.
+
+- [x] **[Probabilities](GameTheoryLib/NormalForm/SavagePreference.lean).** An event is more likely than another one if the player prefers to win a prize there. These comparisons have exactly one probability (`IsSavagePreference.exists_probability`).
+- [x] **[Expected utility](GameTheoryLib/NormalForm/SavageUtility.lean).** The player prefers the act with the larger expected utility (`IsSavagePreference.exists_actUtility`). The probability is unique, and the utility function is unique up to its zero and its unit (`IsSavagePreference.actUtility_unique`).
+- [x] **The converse.** If there are finitely many outcomes, then expected utility satisfies all conditions (`isSavagePreference_iff`).
+
+This is for acts with finitely many outcomes.
+
+**Example.** A random number decides about [a trip, a book or nothing](GameTheoryLib/Examples/NormalForm/NumberPrizes.lean). The choices of the player show how good a book is. The usual choices for an urn with unknown colors violate Savage's conditions.
+
+**Plan & Read.** [Implementation plan](plans/2BR.md) · [Consumer tests](tests/NormalFormConsumer.lean) · `[Fis94]` §7.
 
 ---
 

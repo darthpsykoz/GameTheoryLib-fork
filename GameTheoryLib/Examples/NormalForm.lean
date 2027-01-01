@@ -56,6 +56,7 @@ public import GameTheoryLib.Examples.NormalForm.NoLargestPayoff
 public import GameTheoryLib.Examples.NormalForm.NoMixedEquilibrium
 public import GameTheoryLib.Examples.NormalForm.NoisyFactory
 public import GameTheoryLib.Examples.NormalForm.NothingToLose
+public import GameTheoryLib.Examples.NormalForm.NumberPrizes
 public import GameTheoryLib.Examples.NormalForm.OneAntenna
 public import GameTheoryLib.Examples.NormalForm.ParallelChannels
 public import GameTheoryLib.Examples.NormalForm.PhoneChoice

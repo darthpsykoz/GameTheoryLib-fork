@@ -9,6 +9,7 @@ public import GameTheoryLib.NormalForm.BallotDominance
 public import GameTheoryLib.NormalForm.Basic
 public import GameTheoryLib.NormalForm.BestResponseEquivalence
 public import GameTheoryLib.NormalForm.BetterReplySecure
+public import GameTheoryLib.NormalForm.BuyingRights
 public import GameTheoryLib.NormalForm.ChoiceFunctions
 public import GameTheoryLib.NormalForm.ComparativeProbability
 public import GameTheoryLib.NormalForm.ComparisonUtility
@@ -100,7 +101,7 @@ choice functions and preferences with a threshold, risk dominance,
 when a number can describe a preference, utility for two things at once,
 players who cannot compare all lotteries, when probabilities describe what is more likely,
 preferences that can go in a circle,
-accident law and damages for broken contracts,
+accident law and damages for broken contracts, bargains around a bad law,
 voluntary gifts for a public good,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,
 and minimax theory.

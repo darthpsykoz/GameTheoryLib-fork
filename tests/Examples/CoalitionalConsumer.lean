@@ -726,3 +726,13 @@ example : ¬ (street (1 / 4) (by norm_num)).CanMerge Finset.univ := fun h => by
   norm_num at this
 
 end SharedPark
+
+section LaundryAndFactories
+
+open GameTheoryLib.Examples.LaundryAndFactories
+
+-- The law decides if there is a stable agreement.
+example : ¬ freeSmoke.core.Nonempty ∧ fullDamages.core.Nonempty := by
+  simp [core_freeSmoke, core_fullDamages]
+
+end LaundryAndFactories

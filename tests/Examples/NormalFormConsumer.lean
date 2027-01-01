@@ -1626,3 +1626,13 @@ example (x : Fin 3) : LaptopChoice.value (Pi.single x 1) (fun _ => 1 / 3) ≤ 0 
   exact neg_nonpos.2 h
 
 end LaptopChoice
+
+section NoisyFactory
+
+-- For a small damage, it is better if the factory has the right to make noise.
+example : NoisyFactory.lost (1 / 4) (1 / 8) < NoisyFactory.lost (1 / 4) (5 / 8) := by
+  have h := (NoisyFactory.lost_lt_lost_iff (1 / 4)).2 (by norm_num)
+  norm_num at h ⊢
+  exact h
+
+end NoisyFactory

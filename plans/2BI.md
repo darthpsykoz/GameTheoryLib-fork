@@ -15,4 +15,4 @@ Follow `[BeKo02]` §2. The chapter uses first-order conditions, or short argumen
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: levels of activity, several injurers, errors of the court, taking of land (equations (7) and (8)), and bargaining (the Coase theorem, §3).
+Not covered: levels of activity, several injurers, errors of the court, and taking of land (equations (7) and (8)). Bargaining (the Coase theorem, §3) is in [phase 2BO](2BO.md).

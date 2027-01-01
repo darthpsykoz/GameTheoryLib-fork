@@ -2845,6 +2845,17 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SharedPark.core_nonempty_iff
 #print axioms GameTheoryLib.Examples.SharedPark.core_not_efficient
 
+-- Covers of a game, and coalitions that see each other (8BL)
+#print axioms GameTheoryLib.CoalitionalGame.domination_superadditiveCover
+#print axioms GameTheoryLib.CoalitionalGame.domination_totallyBalancedCover
+#print axioms GameTheoryLib.CoalitionalGame.sees_iff_exists
+#print axioms GameTheoryLib.CoalitionalGame.core_nonempty_iff_sees
+#print axioms GameTheoryLib.CoalitionalGame.isTotallyBalanced_iff_sees
+#print axioms GameTheoryLib.CoalitionalGame.isConvex_iff_sees
+#print axioms GameTheoryLib.CoalitionalGame.isExact_iff
+#print axioms GameTheoryLib.Examples.SixPartners.sees
+#print axioms GameTheoryLib.Examples.SixPartners.not_isExact
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BK | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BL | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10T | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4708,6 +4708,18 @@ The members of a group pay the same tax rate, and the taxes buy a public good fo
 **Example.** Two neighbours pay for a [park](GameTheoryLib/Examples/Coalitional/SharedPark.lean). The core is empty if one of them does not care enough about the park.
 
 **Plan & Read.** [Implementation plan](plans/8BK.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Kur94]` §2.3.
+
+### 8BL Coalitions that see each other
+
+Put the worth of each coalition above a corner of a cube, and take all averages of these points. Two coalitions see each other if the line between their points is on the upper boundary.
+
+- [x] **[Covers](GameTheoryLib/Coalitional/CoverDomination.lean).** The superadditive cover and the totally balanced cover have the same domination as the game. If all players together are worth the same, then the imputations are also the same (`domination_superadditiveCover`, `domination_totallyBalancedCover`).
+- [x] **[One picture for several classes](GameTheoryLib/Coalitional/Seeing.lean).** The core is not empty if and only if all players together see the empty coalition (`core_nonempty_iff_sees`). A game is totally balanced if and only if each coalition sees the empty coalition (`isTotallyBalanced_iff_sees`), and convex if and only if each coalition sees all its parts (`isConvex_iff_sees`).
+- [x] **[Exact games](GameTheoryLib/Coalitional/Seeing.lean).** In an exact game, each coalition can get exactly its worth in the core. Then each coalition sees the empty coalition and all players. The converse in the source is false. We prove a correct converse with triangles (`isExact_iff`).
+
+**Example.** [Six partners](GameTheoryLib/Examples/Coalitional/SixPartners.lean) have a game that is not exact, although each coalition sees the empty coalition and all players.
+
+**Plan & Read.** [Implementation plan](plans/8BL.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Web94]` §§8–9.
 
 ---
 

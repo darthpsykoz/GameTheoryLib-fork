@@ -1354,3 +1354,26 @@ example {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (E : TaxEconomy N)
   (E.isBalanced_game_iff.mpr (E.isSuperadditive_game_iff.mp h Finset.univ)).isStable_iff
 
 end TaxGame
+
+section Seeing
+
+open CoalitionalGame
+
+-- In a convex game, each coalition sees all players, and all players see nobody.
+example (G : CoalitionalGame (Fin 3) ℝ) (h : G.IsConvex) (S : Finset (Fin 3)) :
+    G.Sees Finset.univ S ∧ G.Sees Finset.univ ∅ :=
+  ⟨isConvex_iff_sees.1 h S.subset_univ, core_nonempty_iff_sees.1 h.core_nonempty⟩
+
+end Seeing
+
+section CoverDomination
+
+open CoalitionalGame
+
+-- The superadditive cover has the same stable sets if all players are worth the same.
+example (G : CoalitionalGame (Fin 3) ℝ)
+    (h : G.superadditiveCover.worth Finset.univ = G.worth Finset.univ) (V : Set (Fin 3 → ℝ)) :
+    G.superadditiveCover.IsStableSet V ↔ G.IsStableSet V := by
+  simp only [IsStableSet, (domination_superadditiveCover G).1, h]
+
+end CoverDomination

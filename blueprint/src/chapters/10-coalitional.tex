@@ -57,6 +57,7 @@ several options are in \leanmod{GameTheoryLib.Coalitional.Nakamura}, and votes i
 \leanmod{GameTheoryLib.MathlibExtras.CubeVariance}. The rule of the tribes is in \leanmod{GameTheoryLib.Coalitional.Tribes}, and committees of committees are in \leanmod{GameTheoryLib.Coalitional.Committees}. Coin-flipping games are in \leanmod{GameTheoryLib.Coalitional.CoinFlipping} and \leanmod{GameTheoryLib.Coalitional.EqualityGame}, an election with a baton is in \leanmod{GameTheoryLib.Coalitional.BatonGame}, and elections that no small group can rig are in \leanmod{GameTheoryLib.Coalitional.HardToRig}. Games without transferable utility
 are in \leanmod{GameTheoryLib.Coalitional.NTU}, their egalitarian value in \leanmod{GameTheoryLib.Coalitional.Egalitarian}, the value for fixed rates of exchange in \leanmod{GameTheoryLib.Coalitional.ConsistentValue} and \leanmod{GameTheoryLib.Coalitional.AverageConsistency}, the value of Shapley in \leanmod{GameTheoryLib.Coalitional.ShapleyNTU} and \leanmod{GameTheoryLib.Coalitional.ShapleyNTUAxioms}, groups that pay the same tax in \leanmod{GameTheoryLib.Coalitional.NTUStructures} and \leanmod{GameTheoryLib.Coalitional.TaxGame}, and exchange economies in \leanmod{GameTheoryLib.Coalitional.ExchangeEconomy}.
 Market prices are in \leanmod{GameTheoryLib.Coalitional.MarketPrices} and \leanmod{GameTheoryLib.Coalitional.EqualTreatment}, and almost market prices in \leanmod{GameTheoryLib.Coalitional.PriceGap}. A continuum of traders is in \leanmod{GameTheoryLib.Coalitional.ContinuumEconomy}. The direct market of a game is in \leanmod{GameTheoryLib.Coalitional.DirectMarket}, and markets with many copies of the players are in \leanmod{GameTheoryLib.Coalitional.MarketCopies}. Approximate cores of large games are in \leanmod{GameTheoryLib.Coalitional.WeakEpsilonCore}, \leanmod{GameTheoryLib.Coalitional.Technology}, \leanmod{GameTheoryLib.Coalitional.LargeMarket}, and \leanmod{GameTheoryLib.Coalitional.StrongEpsilonCore}.
+Covers with the same domination are in \leanmod{GameTheoryLib.Coalitional.CoverDomination}, and coalitions that see each other in \leanmod{GameTheoryLib.Coalitional.Seeing}.
 
 \section{Imputations and the core}
 
@@ -5656,4 +5657,96 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
   \leanok
   \uses{thm:tax-game, prop:ntu-structures}
   In the core, both get at least $1$, which they can reach alone. Together, they get $2 t$ and $1 - t + 2 a t$. So $t \ge 1/2$ and $(2 a - 1) t \ge 0$. If $a \ge 1/2$, then the rate $t = 1$ is good enough for both. For $a = 1/2$, the second neighbour always gets $1$, and the first one gets $2$ for $t = 1$.
+\end{proof}
+
+\section{Coalitions that see each other}
+
+\begin{theorem}[Covers and domination]
+  \label{thm:cover-domination}
+  \lean{GameTheoryLib.CoalitionalGame.exists_sum_le_worth, GameTheoryLib.CoalitionalGame.dominates_iff_of_le, GameTheoryLib.CoalitionalGame.imputations_eq_of_le, GameTheoryLib.CoalitionalGame.domination_superadditiveCover, GameTheoryLib.CoalitionalGame.domination_totallyBalancedCover}
+  \leanok
+  \uses{def:core, thm:core-undominated, def:coalition-structure, thm:totally-balanced-cover}
+  Let $w$ be a game with $v(S) \le w(S) \le \hat v(S)$ for all coalitions $S$, where $\hat v$ is the totally balanced cover of $v$. For example, $w$ is $\hat v$ or the superadditive cover of $v$. Then a payoff vector dominates another one in $w$ if and only if it does in $v$. If also $w(N) = v(N)$, then $w$ and $v$ have the same imputations~\cite[\S8]{Weber1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:totally-balanced-cover}
+  Let $S$ be nonempty with $\sum_{i \in S} x_i \le \hat v(S)$. Then some nonempty $T \subseteq S$ has $\sum_{i \in T} x_i \le v(T)$. Otherwise, we could make one $x_j$ with $j \in S$ a little smaller and still cover the worths of all parts of $S$. But $\hat v(S)$ is the smallest sum that covers them. So if $S$ helps $x$ to dominate $y$ in $w$, then $T$ does the same in $v$. A single player has the same worth in $v$ and $\hat v$.
+\end{proof}
+
+\begin{definition}[Seeing and exact games]
+  \label{def:seeing}
+  \lean{GameTheoryLib.CoalitionalGame.Sees, GameTheoryLib.CoalitionalGame.IsExact}
+  \leanok
+  \uses{def:coalitional-game, def:core}
+  Let $1_S \in \{0, 1\}^N$ be the corner of the cube for the coalition $S$. Two coalitions $S$ and $T$ \emph{see each other} if the following is true for all $\lambda \in [0, 1]$ and all weights $w_U \ge 0$ with $\sum_U w_U = 1$ and $\sum_U w_U 1_U = \lambda 1_S + (1 - \lambda) 1_T$:
+  \[
+    \sum_U w_U v(U) \le \lambda v(S) + (1 - \lambda) v(T).
+  \]
+  A game is \emph{exact} if for each coalition $S$, some $x$ in the core has $\sum_{i \in S} x_i = v(S)$~\cite[\S9]{Weber1994}.
+\end{definition}
+
+\begin{theorem}[Prices for seeing]
+  \label{thm:seeing-prices}
+  \lean{GameTheoryLib.CoalitionalGame.Sees.symm, GameTheoryLib.CoalitionalGame.sees_comm, GameTheoryLib.CoalitionalGame.sees_iff_exists, GameTheoryLib.CoalitionalGame.sees_of_mem_core}
+  \leanok
+  \uses{def:seeing}
+  Let $T \subseteq S$. Then $S$ and $T$ see each other if and only if there are numbers $x_i$ with $v(S) = v(T) + \sum_{i \in S \setminus T} x_i$ and $v(U) \le v(T) + \sum_{i \in U \setminus T} x_i$ for all $T \subseteq U \subseteq S$. Also, any two coalitions see each other if some $x$ in the core gives both of them exactly their worths.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:bondareva-shapley}
+  Let the average of some coalitions be on the line between the two corners. Then all coalitions with a positive weight are between $T$ and $S$. So prices are enough. For the converse, let $H(R) = v((R \cap S) \cup T) - v(T)$. Balanced weights for $H$ give an average on the line, so $H$ is balanced. By Theorem~\ref{thm:bondareva-shapley}, its core is not empty, and a core vector gives the prices.
+\end{proof}
+
+\begin{theorem}[Classes of games in one picture]
+  \label{thm:seeing-classes}
+  \lean{GameTheoryLib.CoalitionalGame.core_nonempty_iff_sees, GameTheoryLib.CoalitionalGame.isTotallyBalanced_iff_sees, GameTheoryLib.CoalitionalGame.isConvex_iff_sees}
+  \leanok
+  \uses{def:seeing, def:totally-balanced, def:convex-game}
+  \begin{enumerate}
+    \item The core is not empty if and only if $N$ and $\emptyset$ see each other.
+    \item A game is totally balanced if and only if each coalition and $\emptyset$ see each other.
+    \item A game is convex if and only if each coalition and each of its parts see each other.
+  \end{enumerate}
+  See~\cite[\S9]{Weber1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:seeing-prices, thm:convex-core}
+  Parts~(1) and~(2) are Theorem~\ref{thm:seeing-prices} for $T = \emptyset$. In a convex game, some core vector gives both $T \subseteq S$ exactly their worths. Conversely, use the prices for $A \cap B$ and $A \cup B$. They give $v(A) + v(B) \le v(A \cup B) + v(A \cap B)$.
+\end{proof}
+
+\begin{theorem}[Exact games]
+  \label{thm:exact-games}
+  \lean{GameTheoryLib.CoalitionalGame.IsConvex.isExact, GameTheoryLib.CoalitionalGame.IsExact.sees, GameTheoryLib.CoalitionalGame.isExact_iff}
+  \leanok
+  \uses{def:seeing, def:convex-game}
+  Convex games are exact. In an exact game, each coalition sees $\emptyset$ and $N$. A game is exact if and only if for all coalitions $S$, all $d \ge 0$ and all weights $w_U \ge 0$ with $\sum_U w_U 1_U = 1_S + d 1_N$,
+  \[
+    \sum_U w_U v(U) \le v(S) + d \, v(N).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:seeing-prices, thm:bondareva-shapley, thm:convex-core}
+  Only the last converse needs a new idea. For $S \ne N$, raise the worth of $N \setminus S$ to $v(N) - v(S)$ if it is smaller. The condition says that the new game is balanced. So by Theorem~\ref{thm:bondareva-shapley}, it has a core vector $x$. It is in the core of $v$, and the players outside $S$ get at least $v(N) - v(S)$. So $S$ gets exactly $v(S)$.
+\end{proof}
+
+\begin{proposition}[Six partners]
+  \label{prop:six-partners}
+  \lean{GameTheoryLib.Examples.SixPartners.worth, GameTheoryLib.Examples.SixPartners.game, GameTheoryLib.Examples.SixPartners.game_worth, GameTheoryLib.Examples.SixPartners.sees, GameTheoryLib.Examples.SixPartners.two_le_of_mem_core, GameTheoryLib.Examples.SixPartners.not_isExact}
+  \leanok
+  \uses{def:seeing}
+  Let $N = \{0, \dots, 5\}$ and $v(N) = 4$. Each other coalition that contains $\{0, 3, 4\}$, $\{1, 3, 5\}$ or $\{2, 4, 5\}$, or that is larger than $K = \{3, 4, 5\}$, is worth $2$. Let $v(K) = 1$, and let all other coalitions be worth $0$. Then each coalition sees $\emptyset$ and $N$, but the game is not exact. This contradicts a claim in~\cite[\S9]{Weber1994}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:seeing-prices}
+  The computer checks explicit prices for all $64$ coalitions. For $x$ in the core, add the inequalities for the three coalitions with three players: $6 \le \sum_{i \in N} x_i + \sum_{i \in K} x_i = 4 + \sum_{i \in K} x_i$. So $K$ gets at least $2 > v(K)$.
 \end{proof}

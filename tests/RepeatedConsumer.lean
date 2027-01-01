@@ -1555,3 +1555,16 @@ example (hc : G.Communicating) (σ : Discount → Pure S A) (τ : N → Pure S A
     G.PatientPayoff v := hc.pureFolk σ τ hv hr hl ht ho
 
 end StochasticFolk
+
+section TriggerTypes
+
+open FinitelyRepeated
+
+-- If nobody is stubborn, then all players still play `x` in round 0 of two rounds, and `e` in round
+-- 1.
+example {N : Type*} {S : StrategicGame N ℝ} (x e : S.Profile) :
+    S.play (T := 2) (fun i => plans x e 2 i false) 0 = x ∧
+      S.play (T := 2) (fun i => plans x e 2 i false) 1 = e :=
+  ⟨play_plans (fun _ => false) (by norm_num), play_plans_last (fun _ => false) rfl⟩
+
+end TriggerTypes

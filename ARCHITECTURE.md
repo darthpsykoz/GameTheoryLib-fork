@@ -470,11 +470,12 @@ GameTheoryLib/
 │   │   ├── MixedBlock.lean                 compensation for realized payoffs during punishments
 │   │   └── MixedFolk.lean                  mixed-minmax folk theorem with a fixed punishment length
 │   ├── Finite.lean                     (umbrella)
-│   ├── Finite/                           a fixed number of rounds (Phases 10F & 10K)
+│   ├── Finite/                           a fixed number of rounds (Phases 10F, 10K & 10O)
 │   │   ├── CredibleFolk.lean               folk theorem with credible threats
 │   │   ├── Defs.lean                       average payoffs, plans with punishments & the minmax bound
 │   │   ├── FolkTheorem.lean                folk theorem with rewards in the last rounds
-│   │   └── SubgamePerfect.lean             plans that are equilibria after each history
+│   │   ├── SubgamePerfect.lean             plans that are equilibria after each history
+│   │   └── TriggerTypes.lean               cooperation if some players can be irrational
 │   ├── IncompleteInformation.lean      (umbrella)
 │   ├── IncompleteInformation/            one informed player, zero-sum or with a reputation (Phases 5H, 10L & 10N)
 │   │   ├── Defs.lean                       IncompleteInfoGame, average game & expected average cost
@@ -993,6 +994,7 @@ Active module flow:
   MathlibExtras/AverageTracking + Repeated/Finite/Defs ──► Repeated/Finite/FolkTheorem
   Repeated/Finite/Defs ──► Repeated/Finite/SubgamePerfect
   Repeated/Finite/{FolkTheorem, SubgamePerfect} ──► Repeated/Finite/CredibleFolk
+  Information/Bayesian/Defs + Repeated/Finite/Defs ──► Repeated/Finite/TriggerTypes
   MathlibExtras/DiscountedStream ──► MathlibExtras/AbelAverage
   MathlibExtras/AbelAverage + Repeated/Finite/Defs ──► Repeated/LongRun/Defs
   Repeated/{LongRun/Defs, Finite/FolkTheorem, Discounted/MixedBlock} ──► Repeated/LongRun/{ExactEquilibrium, FolkTheorem}

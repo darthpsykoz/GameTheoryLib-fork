@@ -87,6 +87,9 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{Reputation with noisy signals (Phase~10N).}
         \leanmod{GameTheoryLib.Repeated.IncompleteInformation.NoisyReputation} uses relative entropies
         to show that a reputation also works if the opponents do not see the actions.
+  \item \textbf{A little irrationality (Phase~10O).}
+        \leanmod{GameTheoryLib.Repeated.Finite.TriggerTypes} shows that rational players can cooperate
+        for a fixed number of rounds if some players could be irrational.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4363,4 +4366,67 @@ Throughout this section, each player's stage payoffs are bounded.
   \leanok
   \uses{thm:noisy-reputation}
   The probability of a good review is $s + (r - s) x$. So customers who predict the reviews correctly know $x$, and they choose large orders. The shop then gets $2x + 3(1 - x) = 3 - x$.
+\end{proof}
+
+\section{A little irrationality makes players cooperate}
+
+\begin{definition}[Stubborn players]
+  \label{def:stubborn-game}
+  \lean{GameTheoryLib.FinitelyRepeated.trigger, GameTheoryLib.FinitelyRepeated.stubbornGame}
+  \leanok
+  \uses{def:finitely-repeated, def:bayesian-game}
+  Let $x$ and $e$ be two action profiles of a stage game. The \emph{trigger strategy} of player $i$ plays $x_i$ until somebody does not play $x$. Then it plays $e_i$ forever. The game is played $T$ times. At the start, each player learns if they are \emph{stubborn}. Any law of the types is possible. A stubborn player gets $1$ for following the trigger strategy in all rounds, and $0$ otherwise. The other players are \emph{rational} and get their average payoff~\cite[\S12]{Geanakoplos1994}.
+\end{definition}
+
+\begin{definition}[Imitation]
+  \label{def:imitation-plan}
+  \lean{GameTheoryLib.FinitelyRepeated.imitation, GameTheoryLib.FinitelyRepeated.plans, GameTheoryLib.FinitelyRepeated.lastRound, GameTheoryLib.FinitelyRepeated.lastPayoff}
+  \leanok
+  \uses{def:stubborn-game}
+  The stubborn players follow the trigger strategy. The rational players do the same before the last round, and they play $e_i$ in the last round. So in the last round, the stubborn players choose $x_i$ and the others choose $e_i$. Let $\ell_i$ be the expected payoff of player $i$ from these actions, given that $i$ is rational.
+\end{definition}
+
+\begin{theorem}[Cooperation until the last round]
+  \label{thm:stubborn-play}
+  \lean{GameTheoryLib.FinitelyRepeated.play_plans, GameTheoryLib.FinitelyRepeated.play_plans_last}
+  \leanok
+  \uses{def:imitation-plan, def:finitely-repeated}
+  If all players follow the plan of Definition~\ref{def:imitation-plan}, then they play $x$ in all rounds before the last one, whoever is stubborn. In the last round, the stubborn players play $x_i$, and the others play $e_i$~\cite[\S12]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Use induction over the rounds.
+\end{proof}
+
+\begin{theorem}[When imitation is an equilibrium]
+  \label{thm:stubborn-equilibrium}
+  \lean{GameTheoryLib.FinitelyRepeated.isBayesianEquilibrium_imitation_iff}
+  \leanok
+  \uses{def:stubborn-game, def:imitation-plan, def:bayesian-game}
+  Let there be finitely many players and $T \ge 2$ rounds. Let $u_i$ be the payoffs of the stage game. For each player $i$, let $e_i$ be a best action against all actions of the others, and let $u_i(e) \le u_i(x)$. Then the plan of Definition~\ref{def:imitation-plan} is a Bayesian equilibrium if and only if
+  \[
+    u_i(b, x_{-i}) + u_i(e) \le u_i(x) + \ell_i
+  \]
+  for all players $i$ who are rational with a positive probability and all actions $b \ne x_i$~\cite[\S12]{Geanakoplos1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stubborn-play}
+  Let a rational player $i$ change the strategy. Before the last round, the others act in the same way for all types. So either $x$ is played in all these rounds, and then $e_i$ is best in the last round. Or player $i$ leaves $x$ for the first time in a round $k$ before the last one, for all types of the others. Then the others play $e$, and $i$ gets at most $u_i(e)$ in each later round. Since $u_i(e) \le u_i(x)$, this is best in the last but one round, and there the inequality compares the payoffs of the last two rounds. For the other direction, let $i$ play $b$ in the last but one round and then $e_i$.
+\end{proof}
+
+\begin{proposition}[Stubborn prisoners]
+  \label{prop:stubborn-prisoners}
+  \lean{GameTheoryLib.Examples.StubbornPrisoners.prior, GameTheoryLib.Examples.StubbornPrisoners.isBayesianEquilibrium_iff, GameTheoryLib.Examples.StubbornPrisoners.cooperation}
+  \leanok
+  \uses{def:stubborn-game, def:imitation-plan, def:bayesian-game, def:finitely-repeated}
+  In the prisoners' dilemma, let both players get $5$ if they cooperate and $1$ if they defect. A player who defects alone gets $6$, and the other one gets $0$. Each player is stubborn with the probability $\varepsilon < 1$, independently of the other, and there are at least two rounds. Then the plan is a Bayesian equilibrium if and only if $\varepsilon \ge 1/5$. In this case, both players cooperate in all rounds before the last one, also if both are rational~\cite[\S12]{Geanakoplos1994}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stubborn-equilibrium, thm:stubborn-play}
+  Here $\ell_i = 1 + 5 \varepsilon$, and the condition is $6 + 1 \le 5 + 1 + 5 \varepsilon$.
 \end{proof}

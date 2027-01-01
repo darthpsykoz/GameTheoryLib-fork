@@ -16,4 +16,4 @@ Follow `[Gea94]`: the theorem and the corollary in §6, the theorem at the end o
 
 EconCSLib and LeanInfoTheory are not used here.
 
-Not covered: the theorem on rational expectations in markets (§11), the dynamic models (§§7 and 12), and infinitely many states (§13).
+Not covered: the theorem on rational expectations in markets (§11), the dynamic models (§§7 and 12, but the repeated prisoners' dilemma of §12 is in [phase 10O](10O.md)), and infinitely many states (§13).

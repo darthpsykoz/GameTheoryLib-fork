@@ -2990,6 +2990,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ShopReviews.le_mean
 #print axioms GameTheoryLib.Examples.ShopReviews.exists_forall_le_longPayoff
 
+-- Phase 10O · A little irrationality makes players cooperate
+#print axioms GameTheoryLib.FinitelyRepeated.play_plans
+#print axioms GameTheoryLib.FinitelyRepeated.play_plans_last
+#print axioms GameTheoryLib.FinitelyRepeated.isBayesianEquilibrium_imitation_iff
+#print axioms GameTheoryLib.Examples.StubbornPrisoners.isBayesianEquilibrium_iff
+#print axioms GameTheoryLib.Examples.StubbornPrisoners.cooperation
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

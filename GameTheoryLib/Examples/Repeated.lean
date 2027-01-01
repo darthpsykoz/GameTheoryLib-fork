@@ -44,6 +44,7 @@ public import GameTheoryLib.Examples.Repeated.SharedReceiver
 public import GameTheoryLib.Examples.Repeated.ShopReviews
 public import GameTheoryLib.Examples.Repeated.SmallStepLinks
 public import GameTheoryLib.Examples.Repeated.StochasticPrisonersDilemma
+public import GameTheoryLib.Examples.Repeated.StubbornPrisoners
 public import GameTheoryLib.Examples.Repeated.TruncatedTarget
 public import GameTheoryLib.Examples.Repeated.TwoState
 public import GameTheoryLib.Examples.Repeated.WeightedLearning

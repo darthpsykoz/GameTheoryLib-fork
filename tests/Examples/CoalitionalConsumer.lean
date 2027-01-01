@@ -521,3 +521,14 @@ example : (fun _ => 7 / 5) ∉ MyAunt.game.kernel ⊤ := by
   norm_num at h₁
 
 end MyAunt
+
+section ThreeTowns
+
+-- Along the river, equal shares are never stable.
+example (P : Finpartition (Finset.univ : Finset (Fin 3))) :
+    (fun _ => 1 / 3) ∉ ThreeTowns.riverGame.coreFor P := by
+  intro h
+  have h₁ := congrFun (ThreeTowns.eq_of_mem_coreFor_river h) 0
+  norm_num at h₁
+
+end ThreeTowns

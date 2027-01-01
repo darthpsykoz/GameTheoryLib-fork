@@ -29,6 +29,7 @@ public import GameTheoryLib.Examples.Coalitional.SquareGame
 public import GameTheoryLib.Examples.Coalitional.StandardsOfBehavior
 public import GameTheoryLib.Examples.Coalitional.Talmud
 public import GameTheoryLib.Examples.Coalitional.ThreeHouses
+public import GameTheoryLib.Examples.Coalitional.ThreeTowns
 public import GameTheoryLib.Examples.Coalitional.ThreeTraders
 public import GameTheoryLib.Examples.Coalitional.TollRoad
 public import GameTheoryLib.Examples.Coalitional.TwoAllies

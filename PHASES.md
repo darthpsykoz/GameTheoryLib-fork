@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AS | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AT | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4169,6 +4169,17 @@ The *surplus* of a player against another one is the most that the player can ho
 **Example.** In the game [Me and my aunt](GameTheoryLib/Examples/Coalitional/MyAunt.lean), one strong player needs only one partner, and the four others need each other. The kernel and the nucleolus give the strong player three times as much as each other player. If the strong player forms a coalition with one partner, then the kernel tells them to share equally. A second game there has a player who adds nothing, but gets everything in the kernel for some coalition structure.
 
 **Plan & Read.** [Implementation plan](plans/8AS.md). `[Masc92]` §§4 and 6.
+
+### 8AT Teams along a line or in a hierarchy
+
+If all coalitions can form, then each way to split the players can be unstable. Often only some coalitions make sense. In a hierarchy, a *team* has a boss, and with each member also all players between this member and the boss. In a line, the teams are the *consecutive* coalitions (`exists_isTeam_iff`).
+
+- [x] **[Stable teams](GameTheoryLib/Coalitional/Teams.lean).** Let the players above each player form a chain. Then the players can split into teams such that no other team can give more to all of its members (`NTUGame.exists_teams`). This is also true without transferable utility. The same payoffs work for each part of the players that contains all players below its members.
+- [x] **[Transferable utility](GameTheoryLib/Coalitional/Teams.lean).** If only teams create worth, then some coalition structure has a nonempty core (`CoalitionalGame.exists_coreFor_nonempty`). For a line, this is a theorem of Greenberg and Weber (`CoalitionalGame.exists_coreFor_nonempty_of_consecutive`).
+
+**Example.** Two of [three towns](GameTheoryLib/Examples/Coalitional/ThreeTowns.lean) can earn $1$ with trade. If all pairs can trade, then no coalition structure is stable. If the towns lie along a river and the town in the middle can stop the ships, then there is a stable structure, and the town in the middle gets everything.
+
+**Plan & Read.** [Implementation plan](plans/8AT.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Gre94]` §6.
 
 ---
 

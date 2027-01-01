@@ -2375,6 +2375,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.MyAunt.kernel_pair
 #print axioms GameTheoryLib.Examples.MyAunt.useless_mem_kernel
 
+-- Teams along a line or in a hierarchy (8AT)
+#print axioms GameTheoryLib.exists_isTeam_iff
+#print axioms GameTheoryLib.NTUGame.exists_teams
+#print axioms GameTheoryLib.CoalitionalGame.exists_coreFor_nonempty
+#print axioms GameTheoryLib.CoalitionalGame.exists_coreFor_nonempty_of_consecutive
+#print axioms GameTheoryLib.Examples.ThreeTowns.coreFor_open_eq_empty
+#print axioms GameTheoryLib.Examples.ThreeTowns.exists_stable
+#print axioms GameTheoryLib.Examples.ThreeTowns.eq_of_mem_coreFor_river
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

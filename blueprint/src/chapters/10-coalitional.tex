@@ -17,6 +17,7 @@ balanced games in \leanmod{GameTheoryLib.Coalitional.Balanced}, with their cover
 weights in \leanmod{GameTheoryLib.Coalitional.WeightedMajority}, and
 bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In the bargaining games of
 \leanmod{GameTheoryLib.Coalitional.Bargaining}, only all players together can reach an agreement.
+\leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy.
 \leanmod{GameTheoryLib.Coalitional.CoalitionStructure} studies partitions of the players,
 \leanmod{GameTheoryLib.Coalitional.BargainingSet} their bargaining sets,
 \leanmod{GameTheoryLib.Coalitional.ThreePlayers} the bargaining set with three players,
@@ -4182,4 +4183,68 @@ We return to markets with money, as in Definition~\ref{def:market}, for finitely
   gets $a = 7 - 4b$. Then $s_{01} = 7 - a - b$ and $s_{10} = a$. They are equal by Theorem~\ref{thm:kernel-monotonic}, so $a = 3$ and $b = 1$. For the structure, $s_{01} = 7 - x_0$ and
   $s_{10} = x_0$. In the second game, only player $0$ gets more than the own worth. Against players $1$ and $2$, the surplus of player $0$ is at least $v(\{0, 3, 4\}) - 1 = 2$, and their
   surplus is at most $2$.
+\end{proof}
+
+\section{Teams along a line or in a hierarchy}
+
+\begin{definition}[Teams]
+  \label{def:team}
+  \lean{GameTheoryLib.IsTeam, GameTheoryLib.isTeam_singleton, GameTheoryLib.exists_isTeam_iff}
+  \leanok
+  Let the players be partially ordered. A coalition $S$ is a \emph{team} with the boss $m \in S$ if all members are below $m$, and if $S$ contains all players between a member and $m$. If the players stand in a line, then the
+  teams are the nonempty \emph{consecutive} coalitions, which contain all players between two members~\cite[Definition~6.2]{Greenberg1994}.
+\end{definition}
+
+\begin{theorem}[Stable teams]
+  \label{thm:stable-teams}
+  \lean{GameTheoryLib.NTUGame.exists_teams}
+  \leanok
+  \uses{def:team, def:ntu-game}
+  Let $N$ be finite, and let the players above each player form a chain. Let $V$ be an NTU game such that each $V(\{i\})$ is not empty, and such that for each team, the payoffs of its members are bounded if they have a lower bound. Then there is $x \in \mathbb{R}^N$ with two properties.
+  \begin{enumerate}
+    \item No team can give more than $x$ to all of its members.
+    \item Let $R \subseteq N$ contain all players below its members. Then $R$ can be split into teams $B$ with $x \in V(B)$.
+  \end{enumerate}
+  For a line, this is a theorem of Greenberg and Weber~\cite[Theorem~6.3]{Greenberg1994},~\cite{GreenbergWeber1986}. Teams in a hierarchy are studied in~\cite{Demange2004}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Go from the bottom to the top. If $x_j$ is known for all $j < i$, then let $x_i$ be the most that $i$ can get as the boss of a team in which each other member $j$ gets at least $x_j$. This maximum exists, because $V$ is closed and the payoffs are bounded. Let $S_i$ be a best team, so $x \in V(S_i)$.
+  A team with the boss $i$ cannot give more to all members, since $x_i$ is the maximum.
+
+  Now split $R$. Take a maximal player $m \in R$, and let $S_m$ be a part. Let $i \in R \setminus S_m$, and assume that $S_i$ and $S_m$ have a common member $j$. Then $i$ and $m$ are above $j$, so they are comparable, and $i \le m$ since $m$ is maximal. So $i$ is between $j$ and $m$, and $i \in S_m$, which is not
+  true. Hence $S_i \subseteq R \setminus S_m$ for all $i \in R \setminus S_m$, and we can go on with $R \setminus S_m$.
+\end{proof}
+
+\begin{theorem}[Stable teams with transferable utility]
+  \label{thm:stable-teams-tu}
+  \lean{GameTheoryLib.CoalitionalGame.exists_coreFor_nonempty, GameTheoryLib.CoalitionalGame.exists_coreFor_nonempty_of_consecutive}
+  \leanok
+  \uses{def:team, def:coalition-structure}
+  Let the players above each player form a chain. Let $v$ be a game in which each coalition can be split into teams $B_1, \dots, B_k$ with $v(S) \le \sum_l v(B_l)$. Then some coalition structure has a nonempty core, and all of its coalitions are teams. In particular, this holds for a line and consecutive coalitions.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-teams}
+  Use Theorem~\ref{thm:stable-teams} for $V(S) = \{x : x(S) \le v(S)\}$. If $v(B) > x(B)$ for a team $B$, then its members could share the rest, which is not possible. So $v(B) \le x(B)$ for each team, and then for each coalition.
+\end{proof}
+
+\begin{proposition}[Three towns along a river]
+  \label{prop:three-towns}
+  \lean{GameTheoryLib.Examples.ThreeTowns.openGame, GameTheoryLib.Examples.ThreeTowns.riverGame, GameTheoryLib.Examples.ThreeTowns.coreFor_open_eq_empty, GameTheoryLib.Examples.ThreeTowns.exists_stable, GameTheoryLib.Examples.ThreeTowns.eq_of_mem_coreFor_river}
+  \leanok
+  \uses{def:coalition-structure}
+  Let $N = \{0, 1, 2\}$.
+  \begin{enumerate}
+    \item If each coalition with at least two towns is worth $1$ and single towns are worth nothing, then each coalition structure has an empty core.
+    \item Now let a coalition be worth $1$ only if it has at least two towns and contains town $1$. Then some structure of consecutive coalitions has a nonempty core. For each structure, the core contains at most the point $(0, 1, 0)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:stable-teams-tu}
+  In both games, the towns get at most $1$ together, because there are no two separate pairs. In the first game, the three pairs need $2 (x_0 + x_1 + x_2) \ge 3$. In the second game, $x_0 + x_1 \ge 1$ and $x_1 + x_2 \ge 1$ give $x_2 \le 0$ and $x_0 \le 0$. The stable structure is from Theorem~\ref{thm:stable-teams-tu}.
 \end{proof}

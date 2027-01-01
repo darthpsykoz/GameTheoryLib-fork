@@ -105,6 +105,9 @@ learning in the \texttt{Repeated/} pillar.
         \leanmod{GameTheoryLib.Repeated.Finite.Renegotiation} finds the possible payoffs by backward
         induction. In \leanmod{GameTheoryLib.Repeated.Finite.RenegotiationLimit}, their limits are
         efficient for two players with conflicting interests.
+  \item \textbf{Renegotiation with new plans (Phase~10T).}
+        \leanmod{GameTheoryLib.Repeated.Discounted.StrongRenegotiation} finds plans that
+        no other renegotiation-proof plan can replace.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4691,10 +4694,10 @@ The stage game is repeated forever with the discount factor $0 \le \delta < 1$. 
 
 \begin{theorem}[Such punishments are necessary]
   \label{thm:renegotiation-necessary}
-  \lean{GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof.exists_punishment}
+  \lean{GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof.exists_punishment, GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof.exists_punishment_of_continuous}
   \leanok
   \uses{def:renegotiation-proof}
-  Let $i$ and $j$ be the only players, and let the stage game have finitely many action profiles. Let $\sigma$ be weakly renegotiation proof with the payoffs $v_i$ and $v_j$. Then there are actions $a$ with $u_i(x, a_{-i}) \le v_i$ for all actions $x$ of $i$, and $u_j(a) \ge v_j$. This is the other part of~\cite[Proposition~4.6.2]{MailathSamuelson2006}, and it is due to~\cite{FarrellMaskin1989}.
+  Let $i$ and $j$ be the only players. Let the stage game have finitely many action profiles, or compact sets of actions and continuous payoffs. Let $\sigma$ be weakly renegotiation proof with the payoffs $v_i$ and $v_j$. Then there are actions $a$ with $u_i(x, a_{-i}) \le v_i$ for all actions $x$ of $i$, and $u_j(a) \ge v_j$. This is the other part of~\cite[Proposition~4.6.2]{MailathSamuelson2006}, and it is due to~\cite{FarrellMaskin1989}.
 \end{theorem}
 
 \begin{proof}
@@ -4702,7 +4705,7 @@ The stage game is repeated forever with the discount factor $0 \le \delta < 1$. 
   \uses{thm:one-shot-deviation}
   Let $C$ be the closure of the set of all continuation payoffs $(V_i(\sigma|_h), V_j(\sigma|_h))$. It is compact. No point of $C$ is strictly better in both coordinates than another point of $C$. Among the points of $C$ with the smallest first coordinate, let $z$ have the largest second coordinate. So $z_i \le v_i$. Also $z_j \ge v_j$: this follows from the choice of $z$ if $z_i = v_i$, and because the points are not strictly ranked if $z_i < v_i$.
 
-  Take histories whose continuation payoffs tend to $z$. There are finitely many action profiles and $C$ is compact. So we can assume that the same actions $a$ are prescribed after all these histories, and that the payoffs after the next round tend to some $z' \in C$. In the limit, a deviation $x$ of $i$ gives $(1 - \delta)\, u_i(x, a_{-i}) + \delta z_i \le z_i$, because no continuation payoff of $i$ is smaller than $z_i$. So $u_i(x, a_{-i}) \le z_i \le v_i$.
+  Take histories whose continuation payoffs tend to $z$. The set of action profiles and $C$ are compact. So we can assume that the actions after these histories tend to some $a$, and that the payoffs after the next round tend to some $z' \in C$. In the limit, a deviation $x$ of $i$ gives $(1 - \delta)\, u_i(x, a_{-i}) + \delta z_i \le z_i$, because no continuation payoff of $i$ is smaller than $z_i$. So $u_i(x, a_{-i}) \le z_i \le v_i$.
 
   If $z'_i = z_i$, then $z'_j \le z_j$ by the choice of $z$. If $z'_i > z_i$, then $z'_j \le z_j$ because the points are not strictly ranked. Now $z_j = (1 - \delta)\, u_j(a) + \delta z'_j$ gives $u_j(a) \ge z_j \ge v_j$.
 \end{proof}
@@ -4822,4 +4825,81 @@ The stage game $S$ with payoffs $u_i$ is played $T$ times. All actions are pure.
   \leanok
   \uses{lem:renegotiation-step}
   By Lemma~\ref{lem:renegotiation-step}, it is enough to compute $E(Q(\{0\})) = \{(2, 4), (3, 3), (4, 2)\}$ and $E(Q(\{(2, 4), (3, 3), (4, 2)\})) = \{(10, 10)\}$. Check all actions. For $(10, 10)$, both players take the last action and then share equally. A player who deviates gets only $2$ in the last round. In the second game, $(4, 4)$ is the middle between $(5, 3)$ and $(3, 5)$.
+\end{proof}
+
+\section{Renegotiation with new plans}
+
+A payoff vector is \emph{efficient} if it is maximal in the convex hull of the payoffs $u(a)$ of all action profiles $a$: no feasible vector gives more to one player and at least as much to all others.
+
+\begin{definition}[Strongly renegotiation proof]
+  \label{def:strongly-renegotiation-proof}
+  \lean{GameTheoryLib.RepeatedGame.IsStronglyRenegotiationProof}
+  \leanok
+  \uses{def:renegotiation-proof}
+  A weakly renegotiation-proof equilibrium $\sigma$ is \emph{strongly renegotiation proof} if there are no history $h$ and no weakly renegotiation-proof equilibrium $\tau$ with $V_i(\sigma|_h) < V_i(\tau)$ for all players $i$~\cite[Definition~4.6.3]{MailathSamuelson2006}. The idea is from~\cite{FarrellMaskin1989}.
+\end{definition}
+
+\begin{proposition}[Efficient plans]
+  \label{prop:efficient-plans}
+  \lean{GameTheoryLib.StrategicGame.maximal_of_weights, GameTheoryLib.RepeatedGame.pathPayoff_mem, GameTheoryLib.RepeatedGame.payoffAt_mem_feasiblePayoffs, GameTheoryLib.RepeatedGame.IsWeaklyRenegotiationProof.isStronglyRenegotiationProof}
+  \leanok
+  \uses{def:strongly-renegotiation-proof}
+  \begin{enumerate}
+    \item Let there be finitely many players, and let $\lambda_i > 0$ for all players $i$. If $v$ is feasible and $\sum_i \lambda_i u_i(a) \le \sum_i \lambda_i v_i$ for all action profiles $a$, then $v$ is efficient.
+    \item Let the payoffs be bounded. If a closed convex set contains $u(a_t)$ for all rounds $t$, then it contains the payoffs of the path $(a_t)_t$ in the repeated game. So if the set of feasible payoffs is closed, then it contains the payoffs of each plan.
+    \item Let there be at least one player. Let the payoffs be bounded and the set of feasible payoffs closed. Let $\sigma$ be weakly renegotiation proof, and let all continuation payoffs of $\sigma$ be efficient. Then $\sigma$ is strongly renegotiation proof.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For~(2), separate the payoffs from the closed convex set. The separating functional is a discounted average of its values in all rounds. This is a contradiction. Claim~(3) follows from~(2).
+\end{proof}
+
+\begin{theorem}[Punishments with a new agreement]
+  \label{thm:strong-renegotiation}
+  \lean{GameTheoryLib.RepeatedGame.newAgreement, GameTheoryLib.RepeatedGame.outcome_newAgreement, GameTheoryLib.RepeatedGame.payoffAt_continuation_newAgreement, GameTheoryLib.RepeatedGame.eventually_isSubgamePerfect_newAgreement, GameTheoryLib.RepeatedGame.eventually_isStronglyRenegotiationProof}
+  \leanok
+  \uses{def:strongly-renegotiation-proof, prop:simple-strategies}
+  Consider the following plan for a length $L$: play $c$ forever, and if player $i$ alone deviates, then play $a^i$ for $L$ rounds and $b^i$ after that.
+  \begin{enumerate}
+    \item Let there be finitely many players, and let the payoffs be bounded. For each player $i$, let $u_i(b^i) \le u_i(c)$, and let $u_i(b^i) \le u_i(b^j)$ for all $j$. Let there be a number $d_i < u_i(b^i)$ with $u_i(x, a^i_{-i}) \le d_i$ for all actions $x$ of $i$, and let $u_j(b^i) \le u_j(a^i)$ for all $j \ne i$. Then for some $L$, the plan is subgame perfect for each discount factor that is large enough.
+    \item Let there be two players with compact sets of actions and continuous payoffs. Let $u(c)$, $u(b^1)$ and $u(b^2)$ be efficient, and let $u_i(b^i) \le u_i(c)$ for both $i$. Let $a^1$ and $a^2$ be as in~(1). For both $i$ and the other player $j$, let $b^i$ be the worst agreement for $i$ in the following sense: if $v$ is efficient and $v_i < u_i(b^i)$, then there are no actions $e$ with $u_i(x, e_{-i}) \le v_i$ for all actions $x$ of $i$ and $u_j(e) \ge v_j$. Then for each discount factor that is large enough, some strongly renegotiation-proof equilibrium plays $c$ forever~\cite[Proposition~4.6.3]{MailathSamuelson2006}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:renegotiation-necessary, prop:efficient-plans}
+  For~(1), choose $L$ such that the loss in $L$ rounds is larger than each gain by a deviation. Then a deviation gives at most $u_i(b^i)$, except in the punishment of $i$. There, each reply gives at most $d_i$, and this is less than the payoff of the whole punishment.
+
+  For~(2), first let $u_i(b^i) > u_i(b^j)$. Since $b^j$ is efficient and $u_i(c) \ge u_i(b^i) > u_i(b^j)$, we get $u_j(c) < u_j(b^j)$. This is impossible, so~(1) applies. After each history, the payoffs are those of $c$, or they are a mixture of $u(a^i)$ and $u(b^i)$. Efficient vectors are not worse for both players than another feasible vector. So let $w$ be a mixture for $i$, and let another equilibrium with payoffs $v$ be better for both players. Then $v_j > w_j \ge u_j(b^i)$.
+
+  Increase $v_i$ until we get an efficient vector $z$ with $z_j = v_j$. Since $z_j > u_j(b^i)$ and $b^i$ is efficient, $z_i < u_i(b^i)$. By Theorem~\ref{thm:renegotiation-necessary}, there are actions $e$ such that $i$ has no reply with more than $v_i \le z_i$, and $u_j(e) \ge v_j = z_j$. But $b^i$ is the worst agreement for $i$, so such actions do not exist.
+
+  Two payoffs of the same plan are also not ranked. For two mixtures of the same player, more weight on $u(b^i)$ is better for $i$ and not better for $j$. For a mixture $w$ of $i$ and a payoff $v$ that is a mixture of $j$ or equal to $u(c)$, we have $v_j \le u_j(b^i) \le w_j$.
+\end{proof}
+
+\begin{proposition}[With and without a lasting agreement]
+  \label{prop:no-lasting-agreement}
+  \lean{GameTheoryLib.Examples.NoLastingAgreement.table, GameTheoryLib.Examples.NoLastingAgreement.stage, GameTheoryLib.Examples.NoLastingAgreement.game, GameTheoryLib.Examples.NoLastingAgreement.agreement, GameTheoryLib.Examples.NoLastingAgreement.isWeaklyRenegotiationProof_first, GameTheoryLib.Examples.NoLastingAgreement.isWeaklyRenegotiationProof_second, GameTheoryLib.Examples.NoLastingAgreement.not_isStronglyRenegotiationProof, GameTheoryLib.Examples.NoLastingAgreement.isStronglyRenegotiationProof_penance}
+  \leanok
+  \uses{def:strongly-renegotiation-proof, def:renegotiation-proof}
+  \begin{enumerate}
+    \item In the prisoners' dilemma of Proposition~\ref{prop:paid-penance}, the plan with one round of penance is strongly renegotiation proof for $\delta \ge \frac{1}{3}$.
+    \item Let $\delta = \frac{1}{5}$ and $z < -\frac{5}{4}$. In the following game, no equilibrium in pure strategies is strongly renegotiation proof~\cite[Example~4.6.5]{MailathSamuelson2006}.
+    \[
+      \begin{pmatrix} 4, 2 & z, z & z, 0 & z, z \\ z, z & 0, 3 & z, 0 & z, z \\ 5, z & 0, z & 3, 0 & 0, z \\ z, z & z, z & z, 5 & 2, 4 \end{pmatrix}
+    \]
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{prop:paid-penance, prop:efficient-plans}
+  For~(1), all continuation payoffs are on the lines between $(2, 2)$ and $(-1, 3)$ or $(3, -1)$. They are efficient by Proposition~\ref{prop:efficient-plans}.
+
+  For~(2), the third action gives at least $0$ in each round. So no continuation payoff is negative, and the actions are always on the diagonal. To play the first profile forever, with the second one forever as a threat, is weakly renegotiation proof. The same is true for the fourth profile with the third one as a threat. So no continuation payoff $v$ of a strongly renegotiation-proof equilibrium has $v_1 < 4$ and $v_2 < 2$, or $v_1 < 2$ and $v_2 < 4$.
+
+  Let the first profile be played after some history. Player 1 could get $5$. So after this deviation, the payoff of player 1 is $0$. Then player 2 gets at most $3$, and this is impossible. In the same way, the fourth profile is never played. So the payoffs satisfy $v_1 + v_2 \le 3$, and one of the two cases holds.
 \end{proof}

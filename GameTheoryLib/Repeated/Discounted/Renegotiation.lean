@@ -251,20 +251,23 @@ theorem eventually_isWeaklyRenegotiationProof [Finite N] [Nontrivial N] {S : Str
 
 /-! ### Such punishments are necessary -/
 
-/-- **The punishments are necessary.** Let there be two players `i` and `j` with finitely many
-actions. In a weakly renegotiation-proof equilibrium, let `i` and `j` get `v i` and `v j`. Then
-there are actions such that `i` has no reply with more than `v i`, and `j` gets at least `v j`.
+/-- **The punishments are necessary.** Let there be two players `i` and `j` with compact sets of
+actions and continuous payoffs. In a weakly renegotiation-proof equilibrium, let `i` and `j` get
+`v i` and `v j`. Then there are actions such that `i` has no reply with more than `v i`, and `j`
+gets at least `v j`.
 
 Reference: Mailath & Samuelson, *Repeated Games and Reputations* (2006), Proposition 4.6.2. The book
 refers to Farrell and Maskin (1989) for the proof. -/
-theorem IsWeaklyRenegotiationProof.exists_punishment [Finite G.stage.Profile] {i j : N}
-    (hN : ∀ k, k = i ∨ k = j) (hσ : G.IsWeaklyRenegotiationProof σ) :
+theorem IsWeaklyRenegotiationProof.exists_punishment_of_continuous
+    [∀ k, TopologicalSpace (G.stage.strategy k)] [∀ k, CompactSpace (G.stage.strategy k)]
+    (hcont : Continuous G.stage.payoff) {i j : N} (hN : ∀ k, k = i ∨ k = j)
+    (hσ : G.IsWeaklyRenegotiationProof σ) :
     ∃ a : G.stage.Profile,
       (∀ x, G.stage.payoff (deviate a i x) i ≤ G.payoffAt G.discount σ i) ∧
         G.payoffAt G.discount σ j ≤ G.stage.payoff a j := by
   have h₀ := G.discount_nonneg
   have h₁ := sub_pos.2 G.discount_lt_one
-  have hb (k : N) := G.boundedPayoff_of_finite k
+  have hb := G.stage.boundedPayoff_of_continuous hcont
   let H := Σ t : ℕ, G.History t
   let V : H → ℝ × ℝ := fun h => (G.payoffAt G.discount (G.continuation σ h.2) i,
     G.payoffAt G.discount (G.continuation σ h.2) j)
@@ -299,13 +302,12 @@ theorem IsWeaklyRenegotiationProof.exists_punishment [Finite G.stage.Profile] {i
   have : (comap V (𝓝 z)).NeBot := comap_neBot_iff_frequently.2 (mem_closure_iff_frequently.1 hz)
   let U : Ultrafilter H := .of (comap V (𝓝 z))
   have hU : Tendsto V U (𝓝 z) := tendsto_comap.mono_left (Ultrafilter.of_le _)
-  -- In almost all of these histories, the same actions `a` are prescribed.
-  obtain ⟨a, ha⟩ := (U.map fun h : H => G.action σ h.2).eq_pure_of_finite
-  have ha : ∀ᶠ h : H in U, G.action σ h.2 = a := by
-    have : ({a} : Set G.stage.Profile) ∈ U.map fun h : H => G.action σ h.2 := by
-      rw [ha]
-      exact Ultrafilter.mem_pure.2 rfl
-    exact this
+  -- Along this ultrafilter, the prescribed actions have a limit `a`.
+  obtain ⟨a, -, ha⟩ := isCompact_univ.ultrafilter_le_nhds (U.map fun h : H => G.action σ h.2)
+    (le_principal_iff.2 univ_mem)
+  have ha : Tendsto (fun h : H => G.action σ h.2) U (𝓝 a) := ha
+  have hpay (k : N) : Continuous fun b : G.stage.Profile => G.stage.payoff b k :=
+    (continuous_apply k).comp hcont
   let next : H → H := fun h => ⟨h.1 + 1, Fin.snoc h.2 (G.action σ h.2)⟩
   obtain ⟨z', hz', hU'⟩ := hC.ultrafilter_le_nhds (U.map fun h => V (next h))
     (le_principal_iff.2
@@ -318,12 +320,9 @@ theorem IsWeaklyRenegotiationProof.exists_punishment [Finite G.stage.Profile] {i
     rw [G.payoffAt_eq h₀ G.discount_lt_one (hb k), h₂, ← continuation_snoc]
   have hlim : z.2 = (1 - G.discount) * G.stage.payoff a j + G.discount * z'.2 := by
     refine tendsto_nhds_unique ((continuous_snd.tendsto _).comp hU) (Tendsto.congr' ?_
-      ((((continuous_snd.tendsto _).comp hU').const_mul G.discount).const_add
-        ((1 - G.discount) * G.stage.payoff a j)))
-    filter_upwards [ha] with h hh
-    change _ = G.payoffAt G.discount (G.continuation σ h.2) j
-    rw [hbell, hh]
-    rfl
+      ((((hpay j).tendsto a).comp ha).const_mul (1 - G.discount) |>.add
+        (((continuous_snd.tendsto _).comp hU').const_mul G.discount)))
+    exact .of_forall fun h => (hbell j h).symm
   -- No limit payoff is better for both players than another one.
   have hz'₂ : z'.2 ≤ z.2 := by
     rcases (hz₁ z' hz').eq_or_lt with h | h
@@ -351,19 +350,38 @@ theorem IsWeaklyRenegotiationProof.exists_punishment [Finite G.stage.Profile] {i
   refine ⟨a, fun x => ?_, ?_⟩
   · refine le_trans ?_ hvi
     have key : (1 - G.discount) * G.stage.payoff (deviate a i x) i + G.discount * z.1 ≤ z.1 := by
-      refine ge_of_tendsto ((continuous_fst.tendsto _).comp hU) ?_
-      filter_upwards [ha] with h hh
+      have hdev : Continuous fun b : G.stage.Profile => G.stage.payoff (deviate b i x) i :=
+        (hpay i).comp (continuous_id.update i continuous_const)
+      refine le_of_tendsto_of_tendsto' ((((hdev.tendsto a).comp ha).const_mul
+        (1 - G.discount)).add_const (G.discount * z.1)) ((continuous_fst.tendsto _).comp hU)
+          fun h => ?_
       have h₂ := (G.isSubgamePerfect_iff_noOneShotGain hb σ).1 hσ.1 i h.1 h.2 x
-      dsimp only at h₂
-      rw [hh] at h₂
       have h₃ := mul_le_mul_of_nonneg_left
-        (hz₁ _ (hmem ⟨h.1 + 1, Fin.snoc h.2 (deviate a i x)⟩)) h₀
+        (hz₁ _ (hmem ⟨h.1 + 1, Fin.snoc h.2 (deviate (G.action σ h.2) i x)⟩)) h₀
       exact (add_le_add_right h₃ _).trans h₂
     refine le_of_mul_le_mul_left ?_ h₁
     linarith
   · refine hvj.trans (le_of_mul_le_mul_left ?_ h₁)
     have := mul_le_mul_of_nonneg_left hz'₂ h₀
     linarith
+
+/-- The same punishments exist if there are finitely many action profiles.
+
+Reference: Mailath & Samuelson, *Repeated Games and Reputations* (2006), Proposition 4.6.2. -/
+theorem IsWeaklyRenegotiationProof.exists_punishment [Finite G.stage.Profile] {i j : N}
+    (hN : ∀ k, k = i ∨ k = j) (hσ : G.IsWeaklyRenegotiationProof σ) :
+    ∃ a : G.stage.Profile,
+      (∀ x, G.stage.payoff (deviate a i x) i ≤ G.payoffAt G.discount σ i) ∧
+        G.payoffAt G.discount σ j ≤ G.stage.payoff a j := by
+  have : Finite N := Finite.of_surjective (fun b : Bool => if b then i else j) fun k => by
+    rcases hN k with rfl | rfl
+    exacts [⟨true, rfl⟩, ⟨false, rfl⟩]
+  have hfin (k : N) : Finite (G.stage.strategy k) :=
+    Finite.of_surjective (fun a : G.stage.Profile => a k) fun x =>
+      ⟨deviate (G.outcome σ 0) k x, by simp [deviate]⟩
+  let (k : N) : TopologicalSpace (G.stage.strategy k) := ⊥
+  have (k : N) : DiscreteTopology (G.stage.strategy k) := ⟨rfl⟩
+  exact hσ.exists_punishment_of_continuous continuous_of_discreteTopology hN
 
 end
 

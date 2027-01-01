@@ -1415,6 +1415,25 @@ example {Ω U W : Type*} [Finite U] [Finite W] (G : ReputationGame Ω U W) {ω :
         1 - 1 / 10 ≤ G.longPayoff δ (σ ω₀) τ :=
   G.exists_forall_le_longPayoff hp u (by norm_num) fun w _ => (hu w).ge
 
+-- If the opponents see the actions, then they only need to choose best replies to `α` itself. So
+-- a reputation for a mixed action works, too.
+example {Ω U W : Type*} [Finite U] [Finite W] (G : NoisyReputationGame Ω U W U) {ω : Ω}
+    (hG : ∀ u w, G.signal u w = .single u) (hp : 0 < G.prior.weights ω)
+    (α : Convexity.StdSimplex ℝ U) {v : ℝ}
+    (hv : ∀ β, G.IsReply α β → v ≤ NoisyReputationGame.mean G.payoff α β) :
+    ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 ∧ ∀ δ : ℝ, δ₀ < δ → δ < 1 → ∀ (ω₀ : Ω)
+      (σ : Ω → NoisyReputationGame.Strategy U U) (τ : NoisyReputationGame.Strategy U W),
+        σ ω = NoisyReputationGame.always α → G.IsNashEquilibrium δ ω₀ σ τ →
+          v - 1 / 10 ≤ G.longPayoff δ (σ ω₀) τ := by
+  have hlaw (α' : Convexity.StdSimplex ℝ U) (β : Convexity.StdSimplex ℝ W) :
+      G.signalLaw α' β = α' := by
+    have h₁ (u : U) : β.iConvexComb (G.signal u) = .single u := by
+      rw [show G.signal u = fun _ => .single u from funext (hG u), Convexity.iConvexComb_const]
+    rw [NoisyReputationGame.signalLaw, funext h₁, Convexity.StdSimplex.iConvexComb_single]
+  refine G.exists_forall_le_longPayoff hp α (by norm_num) fun α' β hR h => hv β ?_
+  rw [hlaw, hlaw] at h
+  rwa [← h]
+
 end Reputation
 
 section StochasticFolk

@@ -84,6 +84,9 @@ learning in the \texttt{Repeated/} pillar.
   \item \textbf{The chain store (Phase~10M).}
         \leanmod{GameTheoryLib.Examples.Repeated.ChainStore} shows how a small doubt keeps competitors
         out until the last few periods.
+  \item \textbf{Reputation with noisy signals (Phase~10N).}
+        \leanmod{GameTheoryLib.Repeated.IncompleteInformation.NoisyReputation} uses relative entropies
+        to show that a reputation also works if the opponents do not see the actions.
 \end{itemize}
 Chapter~\ref{chap:information} treats Blackwell comparison of experiments (Phase~5D) and
 strategic communication (Phase~5E), both in
@@ -4300,4 +4303,64 @@ Throughout this section, each player's stage payoffs are bounded.
 \begin{proof}
   \leanok
   The weak store fights with a probability strictly between $0$ and $1$, so it is indifferent. A fight costs $1$ and gives $(1 - x) a$ in the last period. So $(1 - x) a = 1$.
+\end{proof}
+
+\section{Reputation with noisy signals}
+
+\begin{definition}[Opponents who only see signals]
+  \label{def:noisy-reputation-game}
+  \lean{GameTheoryLib.NoisyReputationGame, GameTheoryLib.NoisyReputationGame.Strategy, GameTheoryLib.NoisyReputationGame.mean, GameTheoryLib.NoisyReputationGame.signalLaw, GameTheoryLib.NoisyReputationGame.IsReply, GameTheoryLib.NoisyReputationGame.likelihood, GameTheoryLib.NoisyReputationGame.weight, GameTheoryLib.NoisyReputationGame.forecast, GameTheoryLib.NoisyReputationGame.IsShortOptimal, GameTheoryLib.NoisyReputationGame.longPayoff, GameTheoryLib.NoisyReputationGame.IsNashEquilibrium, GameTheoryLib.NoisyReputationGame.always}
+  \leanok
+  \uses{def:reputation-game}
+  In the game of Definition~\ref{def:reputation-game}, the actions $u$ and $w$ now lead to a random signal $y \in Y$, and only the signals are public. All strategies depend on the earlier signals. Let $\pi(\alpha, \beta)$ be the law of the signal for mixed actions $\alpha$ and $\beta$. This is the public monitoring
+  in~\cite[§15.4]{MailathSamuelson2006}.
+\end{definition}
+
+\begin{theorem}[Information and payoffs]
+  \label{thm:reputation-entropy}
+  \lean{GameTheoryLib.NoisyReputationGame.le_longPayoff_always}
+  \leanok
+  \uses{def:noisy-reputation-game}
+  Let some type with the probability $\mu > 0$ always play the mixed action $\alpha$. Let $C \ge 0$, and assume that
+  \[ u(\alpha, \beta) \ge v - C \, D(\pi(\alpha, \beta) \,\|\, \pi(\alpha', \beta)) \]
+  for each best reply $\beta$ to a mixed action $\alpha'$ for which the relative entropy $D$ is finite. If the opponents are rational, then the normal type gets at least $v - C (1 - \delta) \log (1 / \mu)$ if it always plays $\alpha$. The idea to use relative entropies is from~\cite{Gossner2011}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $q_t$ be the probability that the opponents give to the type that always plays $\alpha$ after the first $t$ signals, and let $\alpha'_t$ be the mixed action that they expect. If the patient player always plays $\alpha$, then Bayes' rule shows that $\log q_t$ grows by $d_t = D(\pi(\alpha, \beta_t) \,\|\, \pi(\alpha'_t, \beta_t))$ in
+  expectation. Also, $\pi(\alpha'_t, \beta_t) \ge q_t \pi(\alpha, \beta_t)$, so $d_t \le - \log q_t$. Hence $V_t = v + C (1 - \delta) \log q_t$ satisfies
+  \[ (1 - \delta) (v - C d_t) + \delta (V_t + C (1 - \delta) d_t) = V_t - C (1 - \delta)^2 (d_t + \log q_t) \ge V_t . \]
+  So the payoff from the date $t$ on is at least $V_t$. In Lean, we replace $V_t$ by the least payoff if it is smaller, to get a bounded function.
+\end{proof}
+
+\begin{theorem}[Reputation with noisy signals]
+  \label{thm:noisy-reputation}
+  \lean{GameTheoryLib.NoisyReputationGame.exists_forall_sub_le, GameTheoryLib.NoisyReputationGame.exists_forall_le_longPayoff}
+  \leanok
+  \uses{def:noisy-reputation-game}
+  Let $U$, $W$ and $Y$ be finite, and let some type with a positive probability always play $\alpha$. Assume that $u(\alpha, \beta) \ge v$ for each $\beta$ that is a best reply to some $\alpha'$ with $\pi(\alpha', \beta) = \pi(\alpha, \beta)$. Then for each $\varepsilon > 0$, a patient enough normal type gets at least
+  $v - \varepsilon$ in each Nash equilibrium~\cite[Corollary~15.4.1]{MailathSamuelson2006}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:reputation-entropy}
+  The pairs $(\alpha', \beta)$ with a best reply $\beta$ to $\alpha'$ and $u(\alpha, \beta) \le v - \varepsilon/2$ are a compact set. On this set, the two laws of the signal are different. So their distance has a positive minimum, and the relative entropy is at least a positive constant. Hence Theorem~\ref{thm:reputation-entropy} applies
+  to $v - \varepsilon/2$ with some $C$. For $\delta$ close to $1$, the loss $C (1 - \delta) \log (1/\mu)$ is at most $\varepsilon/2$.
+\end{proof}
+
+\begin{proposition}[A shop with reviews]
+  \label{prop:shop-reviews}
+  \lean{GameTheoryLib.Examples.ShopReviews.review, GameTheoryLib.Examples.ShopReviews.game, GameTheoryLib.Examples.ShopReviews.signalLaw_weights_true, GameTheoryLib.Examples.ShopReviews.le_mean, GameTheoryLib.Examples.ShopReviews.exists_forall_le_longPayoff}
+  \leanok
+  \uses{def:noisy-reputation-game, prop:honest-shop}
+  Take the payoffs of Proposition~\ref{prop:honest-shop}. The customers only see one review for each date, which is good with the probability $r$ after good work and $s < r$ after bad work. Let some type of the shop do good work with the probability $x > \frac12$ at each date. Then a patient enough normal shop gets at
+  least $3 - x - \varepsilon$ in each Nash equilibrium~\cite[Example~15.4.1]{MailathSamuelson2006}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:noisy-reputation}
+  The probability of a good review is $s + (r - s) x$. So customers who predict the reviews correctly know $x$, and they choose large orders. The shop then gets $2x + 3(1 - x) = 3 - x$.
 \end{proof}

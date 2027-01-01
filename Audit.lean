@@ -2669,6 +2669,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.ChainStore.le_payoff_weak
 #print axioms GameTheoryLib.Examples.ChainStore.eq_of_isOptimal
 
+-- Phase 10N · Reputation with noisy signals
+#print axioms GameTheoryLib.NoisyReputationGame.le_longPayoff_always
+#print axioms GameTheoryLib.NoisyReputationGame.exists_forall_sub_le
+#print axioms GameTheoryLib.NoisyReputationGame.exists_forall_le_longPayoff
+#print axioms GameTheoryLib.Examples.ShopReviews.le_mean
+#print axioms GameTheoryLib.Examples.ShopReviews.exists_forall_le_longPayoff
+
 -- Published paper maps and separately numbered companion results
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem4_1
 #print axioms GameTheoryLib.Papers.Candogan2011.theorem5_7

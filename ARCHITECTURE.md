@@ -215,6 +215,8 @@ GameTheoryLib/
 │   ├── ChoiceFunctions.lean              utility functions and Arrow's condition on choices (Phase 2BJ)
 │   ├── ThresholdPreference.lean          interval orders, and the theorem of Scott & Suppes (Phase 2BJ)
 │   ├── RiskDominance.lean                which of two equilibria is less risky (Phase 2BK)
+│   ├── OrdinalUtility.lean               when a number can describe a preference (Phase 2BL)
+│   ├── UtilityForms.lean                 utility for two things at once (Phase 2BL)
 │   ├── AccidentLaw.lean                  standards of care for an injurer and a victim (Phase 2BI)
 │   ├── ContractDamages.lean              expectation and reliance damages for a broken contract (Phase 2BI)
 │   ├── VoluntaryGifts.lean               gifts for a public good are too small (Phase 8AV)
@@ -854,6 +856,7 @@ Active module flow:
   NormalForm/ExpectedUtility ──► NormalForm/SocialUtility
   NormalForm/SocialUtility ──► NormalForm/SubjectiveProbability
   NormalForm/ExpectedUtility ──► NormalForm/StochasticDominance
+  NormalForm/ExpectedUtility ──► NormalForm/UtilityForms
   NormalForm/ChoiceFunctions ──► NormalForm/ThresholdPreference
   NormalForm/BestResponseEquivalence ──► NormalForm/RiskDominance
   MathlibExtras/Atomless ──► Information/Bayesian/GlobalGame

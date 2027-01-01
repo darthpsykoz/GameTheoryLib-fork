@@ -108,6 +108,8 @@ This chapter develops Phase~2 of GameTheoryLib:
         \leanmod{GameTheoryLib.NormalForm.ChoiceFunctions} and \leanmod{GameTheoryLib.NormalForm.ThresholdPreference}.
   \item \textbf{Risk dominance:}
         \leanmod{GameTheoryLib.NormalForm.RiskDominance} and \leanmod{GameTheoryLib.Information.Bayesian.GlobalGame}.
+  \item \textbf{When a number can describe a preference:}
+        \leanmod{GameTheoryLib.NormalForm.OrdinalUtility} and \leanmod{GameTheoryLib.NormalForm.UtilityForms}.
   \item \textbf{Votes over options on a line:}
         \leanmod{GameTheoryLib.NormalForm.SinglePeaked}, \leanmod{GameTheoryLib.NormalForm.PhantomVoters}, \leanmod{GameTheoryLib.NormalForm.ApprovalVoting}, \leanmod{GameTheoryLib.NormalForm.ApprovalLevels}, \leanmod{GameTheoryLib.NormalForm.ApprovalElection}, \leanmod{GameTheoryLib.NormalForm.VetoPower}, \leanmod{GameTheoryLib.NormalForm.LocationGame}, \leanmod{GameTheoryLib.NormalForm.HotellingLine}, \leanmod{GameTheoryLib.NormalForm.PlacesOnLine} and \leanmod{GameTheoryLib.NormalForm.PlacesOnLineCount}.
   \item \textbf{Hidden actions:}
@@ -6502,4 +6504,90 @@ Three sellers choose places on the line $[0, 1]$, and each customer goes to the 
   \leanok
   \uses{thm:risk-order}
   Take risk dominance. If none of the pairs dominates and the first axiom does not apply, then say that $(b, b)$ dominates.
+\end{proof}
+
+\section{When a number can describe a preference}
+
+\begin{definition}[Options that separate all others]
+  \label{def:order-dense}
+  \lean{GameTheoryLib.IsStronglyIndifferent, GameTheoryLib.IsOrderDense}
+  \leanok
+  Let $x \succ y$ mean that a player strictly prefers $x$ to $y$. Two options $x$ and $y$ are \emph{equal in all comparisons} if for each $z$ the following holds: neither $x \succ z$ nor $z \succ x$ if and only if neither $y \succ z$ nor $z \succ y$. A set $Y$ of options \emph{separates all options} if for all $x \succ y$ there is some $z \in Y$ such that $z$ is equal to $x$ or to $y$ in all comparisons, or $x \succ z \succ y$~\cite[\S3]{Fishburn1994}.
+\end{definition}
+
+\begin{theorem}[Partial orders]
+  \label{thm:partial-order-utility}
+  \lean{GameTheoryLib.IsOrderDense.exists_utility, GameTheoryLib.isOrderDense_univ}
+  \leanok
+  \uses{def:order-dense}
+  Let $\succ$ be irreflexive and transitive, and let a countable set separate all options. Then there is a function $u$ such that $x \succ y$ implies $u(x) > u(y)$, and $u(x) = u(y)$ if $x$ and $y$ are equal in all comparisons. The set of all options always separates all options~\cite[Theorem~3.2]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Give the options in $Y$ positive weights with a finite sum. Let $u(x)$ be the weight of all $z \in Y$ with $x \succ z$, plus the weight of all $z \in Y$ such that $x \succ z$ or $z$ is equal to $x$ in all comparisons. For $x \succ y$, both parts are at least as large for $x$. In each of the three cases of the definition, one part is larger.
+\end{proof}
+
+\begin{theorem}[The theorem of Cantor]
+  \label{thm:cantor-utility}
+  \lean{GameTheoryLib.exists_utility_iff}
+  \leanok
+  \uses{def:order-dense}
+  There is a function $u$ with $x \succ y \iff u(x) > u(y)$ if and only if the following holds: the relation is asymmetric, $x \succ y$ implies $x \succ z$ or $z \succ y$ for each $z$, and a countable set separates all options~\cite[Theorem~3.1 and Corollary~3.1]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:partial-order-utility}
+  Let $u$ be given. For any two rational numbers, take an option with a utility between them, if there is one. Also take one option for the lower end of each gap between two values of $u$. The gaps are disjoint intervals, so there are only countably many. These options separate all options.
+
+  For the other direction, use the function of Theorem~\ref{thm:partial-order-utility}. If neither $x \succ y$ nor $y \succ x$, then $x$ and $y$ are equal in all comparisons, so $u(x) = u(y)$.
+\end{proof}
+
+\begin{theorem}[The lexicographic order]
+  \label{thm:lexicographic}
+  \lean{GameTheoryLib.not_exists_utility_lex}
+  \leanok
+  For pairs of real numbers, let $x \succ y$ if $x_1 > y_1$, or if $x_1 = y_1$ and $x_2 > y_2$. There is no function $u$ with $x \succ y \iff u(x) > u(y)$~\cite[\S3]{Fishburn1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The intervals from $u(a, 0)$ to $u(a, 1)$ are disjoint for different $a$. But there are only countably many disjoint intervals of positive length.
+\end{proof}
+
+\begin{theorem}[Utility for two parts]
+  \label{thm:utility-forms}
+  \lean{GameTheoryLib.exists_eq_add_iff_marginals, GameTheoryLib.exists_eq_mul_add_iff_conditional}
+  \leanok
+  \uses{def:lottery-preference}
+  Let $A$ and $B$ be finite, and let a player compare lotteries on $A \times B$ by the expected value of $U$.
+  \begin{enumerate}
+    \item There are $v$ and $w$ with $U(a, b) = v(a) + w(b)$ for all $a$ and $b$ if and only if any two lotteries with the same marginal laws have the same expected value.
+    \item For the second part, $B$ can be any set. There are $v$, $f$ and $g$ with $f(b) > 0$ and $U(a, b) = f(b) v(a) + g(b)$ for all $a$ and $b$ if and only if the preference for lotteries on $A$ is the same for each fixed $b$~\cite[Theorem~4.3]{Fishburn1994}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:expected-utility}
+  For the first part, fix $a_0$ and $b_0$. Compare two lotteries with two equally likely results: $(a, b)$ or $(a_0, b_0)$, and $(a, b_0)$ or $(a_0, b)$. They have the same marginal laws. So $U(a, b) = U(a, b_0) + U(a_0, b) - U(a_0, b_0)$. For the second part, use that the linear utility function is unique up to its zero and its unit.
+\end{proof}
+
+\begin{proposition}[Three buyers of a phone]
+  \label{prop:phone-choice}
+  \lean{GameTheoryLib.Examples.PhoneChoice.exists_score, GameTheoryLib.Examples.PhoneChoice.not_exists_score, GameTheoryLib.Examples.PhoneChoice.product_forms, GameTheoryLib.Examples.PhoneChoice.gloves_form}
+  \leanok
+  \uses{def:lottery-preference}
+  \begin{enumerate}
+    \item For pairs of rational numbers, the lexicographic order has a utility function. For pairs of real numbers, it has none.
+    \item Let $U(a, b) = a b$ for $a, b \in \{1, 2\}$. Then the marginal laws are not enough for the expected value, but the preference for lotteries about $a$ does not depend on $b$.
+    \item Let $U(a, b) = a b$ for $a, b \in \{0, 1\}$. Then there are no $v$, $g$ and $f > 0$ with $U(a, b) = f(b) v(a) + g(b)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:cantor-utility, thm:lexicographic, thm:utility-forms}
+  The rational pairs are countable. The other parts follow from the values of $U$.
 \end{proof}

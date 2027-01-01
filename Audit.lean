@@ -2059,6 +2059,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SharedWell.eq_one_and_eq_zero
 #print axioms GameTheoryLib.Examples.SharedWell.weaker_axioms_not_enough
 
+-- Phase 2BL · When a number can describe a preference
+#print axioms GameTheoryLib.IsOrderDense.exists_utility
+#print axioms GameTheoryLib.exists_utility_iff
+#print axioms GameTheoryLib.not_exists_utility_lex
+#print axioms GameTheoryLib.exists_eq_add_iff_marginals
+#print axioms GameTheoryLib.exists_eq_mul_add_iff_conditional
+#print axioms GameTheoryLib.Examples.PhoneChoice.exists_score
+#print axioms GameTheoryLib.Examples.PhoneChoice.product_forms
+#print axioms GameTheoryLib.Examples.PhoneChoice.gloves_form
+
 #print axioms GameTheoryLib.Examples.LayeredVideo.isNashEquilibrium_share
 #print axioms GameTheoryLib.Examples.LayeredVideo.not_isNashEquilibrium_equal_shares
 #print axioms GameTheoryLib.Examples.LuckyOutput.not_hasMonotoneLikelihoodRatio

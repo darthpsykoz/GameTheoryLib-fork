@@ -40,6 +40,7 @@ public import GameTheoryLib.NormalForm.LogitEquilibrium
 public import GameTheoryLib.NormalForm.MixedStrategy
 public import GameTheoryLib.NormalForm.MoreStrategies
 public import GameTheoryLib.NormalForm.NondegenerateGames
+public import GameTheoryLib.NormalForm.OrdinalUtility
 public import GameTheoryLib.NormalForm.Pareto
 public import GameTheoryLib.NormalForm.Partnership
 public import GameTheoryLib.NormalForm.PartnershipShares
@@ -74,6 +75,7 @@ public import GameTheoryLib.NormalForm.ThreeSellers
 public import GameTheoryLib.NormalForm.ThresholdPreference
 public import GameTheoryLib.NormalForm.TwoPlayer
 public import GameTheoryLib.NormalForm.Undominated
+public import GameTheoryLib.NormalForm.UtilityForms
 public import GameTheoryLib.NormalForm.VariationalStability
 public import GameTheoryLib.NormalForm.VetoPower
 public import GameTheoryLib.NormalForm.VirtualImplementation
@@ -92,6 +94,7 @@ decomposition, rules of a game that lead to a goal, votes over options on a line
 free entry, the veto power of groups, sellers who choose places and prices, many sellers on a line,
 preferences over lotteries, expected utility, and beliefs from choices,
 choice functions and preferences with a threshold, risk dominance,
+when a number can describe a preference, utility for two things at once,
 accident law and damages for broken contracts,
 voluntary gifts for a public good,
 contracts and partnerships with hidden actions, players who only need a minimum payoff,

@@ -7,6 +7,8 @@ public import GameTheoryLib.Repeated.Finite.FolkTheorem
 public import GameTheoryLib.Repeated.Finite.LongHorizon
 public import GameTheoryLib.Repeated.Finite.MinmaxFolk
 public import GameTheoryLib.Repeated.Finite.PenalCodes
+public import GameTheoryLib.Repeated.Finite.Renegotiation
+public import GameTheoryLib.Repeated.Finite.RenegotiationLimit
 public import GameTheoryLib.Repeated.Finite.SubgamePerfect
 public import GameTheoryLib.Repeated.Finite.TriggerTypes
 
@@ -17,5 +19,5 @@ Equilibria of a game that is played `T` times, and folk theorems for large `T`, 
 threats: the threat is a bad equilibrium of the stage game, or the minmax value. If some
 players can be irrational, then cooperation is possible until the last round. This is also true if
 small gains do not matter. With discounting, the infinite game is a limit of long games in this
-sense.
+sense. If the players renegotiate in each round, then the payoffs are often efficient.
 -/

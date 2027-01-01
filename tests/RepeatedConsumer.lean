@@ -1612,3 +1612,16 @@ example {G : RepeatedGame Bool} [Finite G.stage.Profile] {σ : G.Profile}
   exact (h₁ x).not_gt hx
 
 end Renegotiation
+
+section RenegotiationLimit
+
+open StrategicGame in
+-- If one limit point is not efficient, then there is no other limit point.
+example {S : StrategicGame Bool ℝ} [Finite S.Profile] {K : Set (Bool → ℝ)}
+    (hK : S.IsRenegotiationLimit K) {v v' : Bool → ℝ} (hv : v ∈ K) (hv' : v' ∈ S.feasiblePayoffs)
+    (h : ∀ k, v k < v' k) : K = {v} := by
+  refine Set.Subset.antisymm (fun w hw => ?_) (by simpa using hv)
+  by_contra hne
+  exact hK.not_forall_lt_of_ne (i := false) (j := true) (by decide) hw hv hne hv hv' h
+
+end RenegotiationLimit

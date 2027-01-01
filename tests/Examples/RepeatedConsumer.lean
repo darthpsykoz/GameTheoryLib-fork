@@ -1113,3 +1113,13 @@ example : ∃ σ, (PaidPenance.dilemma (δ := 1 / 2) (by norm_num)
   ⟨_, PaidPenance.isWeaklyRenegotiationProof_penance _ _ (by norm_num)⟩
 
 end PaidPenance
+
+section OscillatingHorizon
+
+open GameTheoryLib.Examples
+
+-- With two rounds, both players get `10` in total.
+example : OscillatingHorizon.game.renegotiationSums 2 = {fun _ => 10} := by
+  simpa using (OscillatingHorizon.renegotiationSums_eq 1).1
+
+end OscillatingHorizon

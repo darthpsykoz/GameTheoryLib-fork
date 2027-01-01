@@ -22,7 +22,7 @@ proved results.
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BG | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
-| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
+| [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10O | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
 ## Working one subphase at a time
 
@@ -5270,6 +5270,17 @@ As in 10L, a patient player with a secret type meets a new opponent at each date
 **Example.** [A shop with reviews](GameTheoryLib/Examples/Repeated/ShopReviews.lean) has the payoffs of the shop in 10L. The customers only see reviews, which can be wrong. If some shops do good work in a share $x > 1/2$ of all cases, then a patient shop gets almost $3 - x$. This can be more than the payoff $2$ of a shop that always does good work.
 
 **Plan & Read.** [Implementation plan](plans/10N.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[MS06]` §15.4.
+
+### 10O A little irrationality makes players cooperate
+
+In the prisoners' dilemma with a fixed number of rounds, rational players never cooperate (10F). This changes if each player can be *stubborn* with a small probability. A stubborn player cooperates until somebody defects.
+
+- [x] **[Cooperation until the last round](GameTheoryLib/Repeated/Finite/TriggerTypes.lean).** Rational players imitate the stubborn ones, whoever is stubborn (`FinitelyRepeated.play_plans`). Only in the last round, they play their best action (`FinitelyRepeated.play_plans_last`).
+- [x] **[When this is an equilibrium](GameTheoryLib/Repeated/Finite/TriggerTypes.lean).** The gain from leaving the plan once must not be larger than the gain from stubborn opponents in the last round. This does not depend on the number of rounds (`FinitelyRepeated.isBayesianEquilibrium_imitation_iff`). There can be any number of players, and their types can be correlated.
+
+**Example.** In the [prisoners' dilemma](GameTheoryLib/Examples/Repeated/StubbornPrisoners.lean) with the payoffs $6, 5, 1, 0$, the plan is an equilibrium if and only if each player is stubborn with a probability of at least $1/5$.
+
+**Plan & Read.** [Implementation plan](plans/10O.md) · [Consumer tests](tests/RepeatedConsumer.lean) · `[Gea94]` §12.
 
 ---
 

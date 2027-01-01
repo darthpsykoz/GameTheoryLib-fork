@@ -1034,6 +1034,18 @@ example : ∃ S : Set (EuclideanSpace ℝ (Fin 2)), game.IsApproachable S ∧ ¬
 
 end TruncatedTarget
 
+section StubbornPrisoners
+
+open GameTheoryLib.Examples.StubbornPrisoners FinitelyRepeated
+
+-- With the probability 1 / 5, two players cooperate in the first 99 of 100 rounds.
+example (t : ℕ) (ht : t < 99) : dilemma.play (T := 100)
+    (fun i => plans (S := dilemma) (fun _ => false) (fun _ => true) 100 i false) t =
+      fun _ => false :=
+  (cooperation 100 (by norm_num)).2 (fun _ => false) t (by omega)
+
+end StubbornPrisoners
+
 section TwoState
 
 open GameTheoryLib.Examples GameTheoryLib.ZeroSumStochasticGame

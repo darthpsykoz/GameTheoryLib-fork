@@ -343,12 +343,13 @@ GameTheoryLib/
 │   │   ├── Reserve.lean                    first-price & second-price auctions with a reserve price
 │   │   └── EntryFee.lean                   an entry fee does the same as a reserve price
 │   ├── Bayesian.lean                   (umbrella)
-│   ├── Bayesian/                         games with incomplete information (Phases 5L, 5Q, 5AV)
+│   ├── Bayesian/                         games with incomplete information (Phases 5L, 5Q, 5AV, 5AX)
 │   │   ├── Defs.lean                       BayesianGame, Bayesian equilibria & Harsanyi's equivalence
 │   │   ├── Existence.lean                  agent form & existence for finite games
 │   │   ├── Correlated.lean                 signals and recommendations as correlated equilibria
 │   │   ├── OneSided.lean                   two players, only one of whom knows the state
 │   │   ├── Subjective.lean                 beliefs without a common prior
+│   │   ├── Mediation.lean                  communication before the game & the revelation principle (Phase 5AX)
 │   │   └── Implementation.lean             rules that lead to a goal with private information
 │   ├── Knowledge.lean                  (umbrella)
 │   ├── Knowledge/                        what players know about each other (Phases 5O–5Q)
@@ -402,6 +403,7 @@ GameTheoryLib/
 │   └── Communication/                    strategic communication (Phases 5E, 5U–5Y, 5AT, 5AU)
 │       ├── Persuasion.lean                 PersuasionGame, optimal experiments & their value
 │       ├── CheapTalk.lean                  equilibria without commitment & babbling
+│       ├── Mediator.lean                   a mediator or a noisy channel between two players (Phase 5AX)
 │       ├── Signalling.lean                 signals with a cost & the intuitive criterion
 │       ├── MarketSignalling.lean           two qualities & the unique outcome
 │       ├── Screening.lean                  buyers who offer contracts to the informed seller
@@ -868,6 +870,7 @@ Active module flow:
   MathlibExtras/StdSimplex + NormalForm/MixedStrategy ──► Information/Bayesian/Defs
   MathlibExtras/ProductLaw + NormalForm/Existence + Information/Bayesian/Defs ──► Information/Bayesian/Existence
   MathlibExtras/EmpiricalLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Correlated
+  MathlibExtras/ProductLaw + NormalForm/Correlated + Information/Bayesian/Defs ──► Information/Bayesian/Mediation
   NormalForm/TwoPlayer + Information/Bayesian/Defs ──► Information/Bayesian/OneSided
   NormalForm/Implementation ──► Information/Bayesian/Implementation
   NormalForm/Constrained ──► Information/Teams/Defs
@@ -887,6 +890,7 @@ Active module flow:
   MathlibExtras/StdSimplex + Information/Experiments/Blackwell ──► Information/Experiments/BlackwellConverse
   MathlibExtras/{ConcaveEnvelope, SmallSupport} + Information/Experiments/Posterior ──► Information/Communication/Persuasion
   Information/Experiments/Blackwell + Information/Communication/Persuasion ──► Information/Communication/CheapTalk
+  Information/Bayesian/Mediation + Information/Communication/CheapTalk ──► Information/Communication/Mediator
   Information/Experiments/Posterior ──► Information/Communication/Signalling ──► Information/Communication/MarketSignalling
   Information/Communication/MarketSignalling ──► Information/Communication/Screening
   Information/Communication/RoundProtocol ──► Information/Communication/ByzantineAgreement

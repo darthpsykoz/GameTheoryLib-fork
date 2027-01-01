@@ -2,6 +2,7 @@ module
 
 public import GameTheoryLib.Examples.Information.BiasedAdvice
 public import GameTheoryLib.Examples.Information.BinarySensor
+public import GameTheoryLib.Examples.Information.CarrierPigeon
 public import GameTheoryLib.Examples.Information.CautiousBidders
 public import GameTheoryLib.Examples.Information.DoubleAuction
 public import GameTheoryLib.Examples.Information.DoubleOrNothing

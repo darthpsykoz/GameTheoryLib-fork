@@ -17,7 +17,7 @@ proved results.
 | [2. Non-zero-sum normal-form games](#2-static-non-zero-sum-games) | 2A–2Z, 2AA–2AZ, 2BA–2BE | How do incentives, commitment, convexity & Hodge decomposition shape equilibrium, how costly is it, and does it exist? | `NormalForm/` |
 | [3. Dynamic games & information](#3-dynamic-games) | 3A–3F, 3L–3O | When do local decisions and observations certify optimal or safe behavior over a horizon? | `Dynamic/` |
 | [4. Quadratic and decentralized games](#4-quadratic-and-decentralized-games) | 4A–4D | How do we construct LQ feedback laws or certify a team's joint decision? | `Dynamic/LQ/`, `Information/Teams/` |
-| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AW | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
+| [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AX | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
 | [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AS | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
@@ -1958,8 +1958,8 @@ but $(1,1)$ achieves $0$.
 
 Subphases 5A–5C, 5F–5H, 5K, 5M and 5AF–5AN belong to `Repeated/`, 5AO to `NormalForm/`, and 5AE is an example of a repeated game. Phase 5D lives in
 [`Information/Experiments/`](GameTheoryLib/Information/Experiments.lean).
-Phases 5E, 5U–5Y, 5AT and 5AU live in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
-Phases 5L, 5Q and 5AV in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
+Phases 5E, 5U–5Y, 5AT, 5AU and a part of 5AX live in [`Information/Communication/`](GameTheoryLib/Information/Communication.lean),
+Phases 5L, 5Q, 5AV and 5AX in [`Information/Bayesian/`](GameTheoryLib/Information/Bayesian.lean), Phases 5R–5T in
 [`Information/Auctions/`](GameTheoryLib/Information/Auctions.lean), Phases 5Z and 5AA–5AD in
 [`Information/Trade/`](GameTheoryLib/Information/Trade.lean), Phases 5AP–5AS in
 [`Information/Search/`](GameTheoryLib/Information/Search.lean), Phase 5N in
@@ -2938,6 +2938,19 @@ Two players want to choose the same action, and the right action depends on the 
 If both players know the state, then it is an equilibrium that both choose the better action (`isNashEquilibrium_stateGame`).
 
 **Plan and reading.** [Implementation plan](plans/5AW.md) · [Consumer tests](tests/Examples/InformationConsumer.lean) · `[MSZ20]` Exercise 9.46.
+
+### 5AX Games with a mediator
+
+Each player only knows the own type. Before the players choose their actions, they can communicate by any machine: each player sends a report, and the machine sends a message to each player. An honest mediator is a special machine. The mediator asks for the types and recommends actions.
+
+- [x] **[Honest players](GameTheoryLib/Information/Bayesian/Mediation.lean).** All players are honest and obey in equilibrium if and only if no type gains by a wrong report or by another action (`BayesianGame.isBayesianEquilibrium_honest_iff`).
+- [x] **[The revelation principle](GameTheoryLib/Information/Bayesian/Mediation.lean).** Each equilibrium with any machine has the same result as an honest mediator whom all players obey (`BayesianGame.isIncentiveCompatiblePlan_simulate`). All types expect the same payoffs (`BayesianGame.interimPayoff_eq_simulate`).
+- [x] **[Correlated equilibria](GameTheoryLib/Information/Bayesian/Mediation.lean)** are the case without private information (`BayesianGame.isIncentiveCompatiblePlan_iff_isCorrelatedEquilibrium`).
+- [x] **[A sender and a receiver](GameTheoryLib/Information/Communication/Mediator.lean).** For two players, there are only two simple conditions (`PersuasionGame.isMediated_iff`). They hold for each equilibrium with a noisy channel (`PersuasionGame.IsNoisyTalkEquilibrium.isMediated`).
+
+**Example.** [A carrier pigeon](GameTheoryLib/Examples/Information/CarrierPigeon.lean) that often gets lost is better than a perfect message. With perfect messages, the receiver always chooses the safe action. With the pigeon, both players gain. We also find the best that any way to communicate can give to each player.
+
+**Plan and reading.** [Implementation plan](plans/5AX.md) · [Consumer tests](tests/InformationConsumer.lean) · `[Mye94]` §§2 and 3.
 
 ## 6 Extensive-form games
 

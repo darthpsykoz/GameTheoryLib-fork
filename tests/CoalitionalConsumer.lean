@@ -1330,3 +1330,16 @@ example {φ : HyperplaneGame (Fin 3) → Finset (Fin 3) → Fin 3 → ℝ} (h : 
     consistentValue_toHyperplane G (Finset.mem_univ _)]
 
 end ConsistentValue
+
+section ShapleyNTU
+
+open NTUGame
+
+-- A solution with the axioms of Aumann is the Shapley value if utility is transferable.
+example {ψ : NTUGame (Fin 3) → Set (Fin 3 → ℝ)} (h : SatisfiesAumannAxioms ψ)
+    {G : CoalitionalGame (Fin 3) ℝ} (hG : G.toNTUGame.IsAdmissible) :
+    ψ G.toNTUGame = {G.shapleyValue} := by
+  ext x
+  rw [h.mem_iff hG, isShapleyPayoff_toNTUGame_iff, Set.mem_singleton_iff]
+
+end ShapleyNTU

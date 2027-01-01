@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BF | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BI | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BJ | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10O | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4530,6 +4530,17 @@ The members of a coalition can exchange payoffs, but not one for one. Each coali
 **Example.** Two players use [different coins](GameTheoryLib/Examples/Coalitional/CoinExchange.lean). With the notion of symmetry that is printed in the chapter, no rule is left. So we use a stronger notion, see the [errata](plans/HGT-errata.md#players-who-can-replace-each-other).
 
 **Plan & Read.** [Implementation plan](plans/8BI.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[McL02]` §8.3.
+
+### 8BJ The Shapley value without transferable utility
+
+Players who cannot pay each other need another way to compare their payoffs. Shapley uses weights. With the right weights, the players can reach the shares that would be fair if they could pay each other.
+
+- [x] **[Shapley payoffs](GameTheoryLib/Coalitional/ShapleyNTU.lean).** With transferable utility, the only Shapley payoff is the Shapley value (`NTUGame.isShapleyPayoff_toNTUGame_iff`). In a bargaining problem, it is the Nash solution (`BargainingGame.isShapleyPayoff_toNTUGame_iff`).
+- [x] **[The theorem of Aumann](GameTheoryLib/Coalitional/ShapleyNTUAxioms.lean).** The axioms of Shapley and of Nash together describe this solution (`NTUGame.SatisfiesAumannAxioms.mem_iff`). Without the independence of irrelevant alternatives, all solutions are Shapley payoffs (`NTUGame.SatisfiesBasicAxioms.isShapleyPayoff`).
+
+**Example.** The [banker](GameTheoryLib/Examples/Coalitional/Banker.lean) from phase 8AZ gets nothing now, although the other two players need the banker.
+
+**Plan & Read.** [Implementation plan](plans/8BJ.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[McL02]` §3.
 
 ---
 

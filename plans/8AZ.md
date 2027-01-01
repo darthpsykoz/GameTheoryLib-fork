@@ -10,6 +10,6 @@ Follow `[McL02]`, §§6 and 7.1. The chapter states the results of Kalai and Sam
 6. **Special cases.** The weighted potential from [WeightedShapley.lean](../GameTheoryLib/Coalitional/WeightedShapley.lean) is the potential of a game with transferable utility. For bargaining, we get `d + t w` on the boundary.
 7. **The example.** [Banker.lean](../GameTheoryLib/Examples/Coalitional/Banker.lean) has the numbers of Example 5.3.1, after Owen (1972). The chapter gives (2/5, 2/5, 1/5) as the value of Harsanyi.
 
-The consistent value of Maschler and Owen is in [phase 8BI](8BI.md).
+The consistent value of Maschler and Owen is in [phase 8BI](8BI.md), and the value of Shapley is in [phase 8BJ](8BJ.md).
 
-Not covered: the axioms that single out the egalitarian value (Theorem 6.2.1), and the values of Shapley and Harsanyi for games without transferable utility.
+Not covered: the axioms that single out the egalitarian value (Theorem 6.2.1), and the value of Harsanyi for games without transferable utility.

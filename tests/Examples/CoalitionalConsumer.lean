@@ -602,6 +602,13 @@ example {x : Finset (Fin 3) → Fin 3 → ℝ}
   · change (0 : ℝ) < 1 / 5
     norm_num
 
+-- The egalitarian value is not a Shapley payoff here.
+example : ¬ Banker.game.IsShapleyPayoff (Banker.game.egalitarianValue fun _ => 1) := by
+  rw [Banker.isShapleyPayoff_iff, Banker.egalitarianValue_eq]
+  intro h
+  have := congrFun h 2
+  norm_num at this
+
 end Banker
 
 section ThreeLinks

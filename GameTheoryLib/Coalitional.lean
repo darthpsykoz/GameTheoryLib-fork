@@ -64,6 +64,8 @@ public import GameTheoryLib.Coalitional.Sequencing
 public import GameTheoryLib.Coalitional.ShapleyAxioms
 public import GameTheoryLib.Coalitional.ShapleyConsistency
 public import GameTheoryLib.Coalitional.ShapleyMarginal
+public import GameTheoryLib.Coalitional.ShapleyNTU
+public import GameTheoryLib.Coalitional.ShapleyNTUAxioms
 public import GameTheoryLib.Coalitional.ShapleyValue
 public import GameTheoryLib.Coalitional.SingleMoves
 public import GameTheoryLib.Coalitional.SmallPlayers

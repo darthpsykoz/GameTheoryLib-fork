@@ -695,6 +695,8 @@ GameTheoryLib/
 │   ├── Egalitarian.lean                  the egalitarian value without transferable utility (Phase 8AZ)
 │   ├── ConsistentValue.lean              the value of Maschler and Owen for fixed rates of exchange (Phase 8BI)
 │   ├── AverageConsistency.lean           it is the only rule that is consistent on average (Phase 8BI)
+│   ├── ShapleyNTU.lean                   the Shapley value without transferable utility (Phase 8BJ)
+│   ├── ShapleyNTUAxioms.lean             the theorem of Aumann about this value (Phase 8BJ)
 │   ├── Nucleolus.lean                    lexicographically smallest excesses, existence & uniqueness
 │   ├── PotentialGames.lean               Shapley values & exact potential games
 │   ├── ReducedGame.lean                  consistency of the core & the prenucleolus
@@ -1172,6 +1174,8 @@ Active module flow:
   MathlibExtras/KKMS + Coalitional/Balanced ──► Coalitional/NTU
   Coalitional/{NTU, WeightedShapley} ──► Coalitional/Egalitarian
   Coalitional/{NTU, ShapleyConsistency} ──► Coalitional/ConsistentValue ──► Coalitional/AverageConsistency
+  Coalitional/{Egalitarian, ShapleyConsistency, Bargaining/Nash} ──► Coalitional/ShapleyNTU
+  Coalitional/{ShapleyNTU, Bargaining/Proportional} ──► Coalitional/ShapleyNTUAxioms
   Coalitional/{Market, NTU} ──► Coalitional/ExchangeEconomy ──► Coalitional/MarketPrices ──► Coalitional/EqualTreatment
   MathlibExtras/{OrthantSeparation, ShapleyFolkman} + Coalitional/MarketPrices ──► Coalitional/PriceGap
   MathlibExtras/Atomless ──► MathlibExtras/DivisibleMeasure

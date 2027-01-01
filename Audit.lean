@@ -2707,6 +2707,14 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.CoinExchange.consistentValue_coins
 #print axioms GameTheoryLib.Examples.CoinExchange.no_rule
 
+-- The Shapley value without transferable utility (8BJ)
+#print axioms GameTheoryLib.NTUGame.isShapleyPayoff_toNTUGame_iff
+#print axioms GameTheoryLib.BargainingGame.isShapleyPayoff_toNTUGame_iff
+#print axioms GameTheoryLib.NTUGame.SatisfiesBasicAxioms.isShapleyPayoff
+#print axioms GameTheoryLib.NTUGame.satisfiesAumannAxioms_isShapleyPayoff
+#print axioms GameTheoryLib.NTUGame.SatisfiesAumannAxioms.mem_iff
+#print axioms GameTheoryLib.Examples.Banker.isShapleyPayoff_iff
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

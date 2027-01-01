@@ -2902,6 +2902,13 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.EnoughBread.isDividendEquilibrium
 #print axioms GameTheoryLib.Examples.EnoughBread.lazy_not_isEfficient
 
+-- Markets with small and large traders (8BQ)
+#print axioms GameTheoryLib.MixedMarket.IsStable.exists_prices
+#print axioms GameTheoryLib.MixedMarket.IsStable.exists_prices_and_gain
+#print axioms GameTheoryLib.MixedMarket.IsCompetitive.isStable
+#print axioms GameTheoryLib.Examples.OneCompany.isStable
+#print axioms GameTheoryLib.Examples.OneCompany.not_isCompetitive
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

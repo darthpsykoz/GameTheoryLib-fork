@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BP | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BQ | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10T | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4777,6 +4777,18 @@ If prices are fixed, each trader has a bounded set of possible trades and can ha
 **Example.** [Two traders with enough bread](GameTheoryLib/Examples/Coalitional/EnoughBread.lean) have no equilibrium without dividends. In a second market, one trader has many best trades, and an equilibrium is not efficient.
 
 **Plan & Read.** [Implementation plan](plans/8BP.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Mer02b]` §5.
+
+### 8BQ Markets with small and large traders
+
+In a continuum of small traders, only competitive equilibria are stable. A large trader joins a coalition as a whole, so there can be more stable allocations. Shitovitz's theorem says who pays for this.
+
+- [x] **[Shitovitz's theorem](GameTheoryLib/Coalitional/MixedMarket.lean).** For each stable allocation there are efficiency prices such that almost every small trader gets a bundle of at most the value of the own goods (`MixedMarket.IsStable.exists_prices`).
+- [x] **[The gain of the large traders](GameTheoryLib/Coalitional/MixedMarket.lean).** With these prices, the large traders together do not lose. Without large traders, almost everybody comes out even (`MixedMarket.IsStable.exists_prices_and_gain`).
+- [x] **[Equilibria are stable](GameTheoryLib/Coalitional/MixedMarket.lean).** This is also true with large traders (`MixedMarket.IsCompetitive.isStable`).
+
+**Example.** [One company and many workers](GameTheoryLib/Examples/Coalitional/OneCompany.lean) have a stable allocation that is not a competitive equilibrium. The small traders lose half of the value of their goods.
+
+**Plan & Read.** [Implementation plan](plans/8BQ.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[GS92]` §§2–3.
 
 ---
 

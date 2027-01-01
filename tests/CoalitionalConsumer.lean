@@ -1438,3 +1438,21 @@ example {M : SatiatedMarket (Fin 2) ℝ} {q : ℝ} {c : Fin 2 → ℝ} {x y : Fi
   exact h.not_forall_lt hy (Fin.forall_fin_two.2 ⟨h₀, h₁⟩)
 
 end SatiatedMarket
+
+section MixedMarket
+
+open MeasureTheory
+
+-- With one large trader, this trader does not lose at the prices of Shitovitz's theorem.
+example {T : Type*} [MeasurableSpace T] {μ : Measure T} [IsProbabilityMeasure μ] [NoAtoms μ]
+    {M : MixedMarket T Unit (Fin 2)} {f : T → Fin 2 → ℝ} {y : Unit → Fin 2 → ℝ}
+    (hs : M.small.IsMonotone) (hl : M.large.IsMonotone) (hconv : M.HasConvexLargePreferences)
+    (he : Integrable M.small.endowment μ) (hmeas : M.small.HasMeasurablePreferences μ)
+    (hf : M.IsStable μ f y) :
+    ∃ p : Fin 2 → ℝ, M.IsEfficiencyPrice μ p f y ∧
+      p ⬝ᵥ M.large.endowment () ≤ p ⬝ᵥ y () := by
+  obtain ⟨p, -, -, hp, -, hgain, -⟩ := hf.exists_prices_and_gain hs hl hconv he hmeas
+  rw [Fintype.sum_unique] at hgain
+  exact ⟨p, hp, sub_nonneg.1 (nonneg_of_mul_nonneg_right hgain (M.weight_pos ()))⟩
+
+end MixedMarket

@@ -61,6 +61,7 @@ Covers with the same domination are in \leanmod{GameTheoryLib.Coalitional.CoverD
 Committees and ministries that each decide one issue are in \leanmod{GameTheoryLib.Coalitional.IssueCommittees} and \leanmod{GameTheoryLib.Coalitional.Ministries}.
 Bargaining with a random proposer is in \leanmod{GameTheoryLib.Coalitional.RandomProposer} and \leanmod{GameTheoryLib.Coalitional.PatientProposers}, with averages of measures from \leanmod{GameTheoryLib.MathlibExtras.FiniteMixture}.
 An income tax from the fear of ruin is in \leanmod{GameTheoryLib.Coalitional.IncomeTax}, and markets in which traders can have enough are in \leanmod{GameTheoryLib.Coalitional.SatiatedMarket}.
+Markets with small and large traders are in \leanmod{GameTheoryLib.Coalitional.MixedMarket}.
 
 \section{Imputations and the core}
 
@@ -6084,4 +6085,88 @@ In this section, the disagreement point is zero, all agreements are nonnegative,
 \begin{proof}
   \leanok
   For part~(1), a trader who can afford the best trade makes it. If $q \ge 0$, then the second trader sells $2$, so the first one buys $2$. This is only possible for $q = 0$, and then the first trader wants only $1$. If $q < 0$, then the first trader buys $1$, and the second one cannot pay for selling $1$. The other claims are direct calculations.
+\end{proof}
+
+\section{Markets with small and large traders}
+
+\begin{definition}[Mixed markets]
+  \label{def:mixed-market}
+  \lean{GameTheoryLib.MixedMarket, GameTheoryLib.MixedMarket.IsAllocation, GameTheoryLib.MixedMarket.IsStable, GameTheoryLib.MixedMarket.IsEfficiencyPrice, GameTheoryLib.MixedMarket.IsCompetitive, GameTheoryLib.MixedMarket.HasConvexLargePreferences}
+  \leanok
+  \uses{def:price-gap}
+  There are $k$ goods, a measure space $(T, \mu)$ of small traders, and a finite set $J$ of large traders with weights $m_j > 0$. Each trader owns a bundle $\omega_t \ge 0$ or $\omega_j \ge 0$ and has a relation $\succ$ on $\mathbb{R}^k$. An \emph{allocation} is a pair of an integrable $f \ge 0$ on $T$ and bundles $y_j \ge 0$ with
+  \[ \int f \, d\mu + \sum_j m_j y_j = \int \omega \, d\mu + \sum_j m_j \omega_j . \]
+  \begin{itemize}
+    \item It is \emph{stable} if there are no measurable $S \subseteq T$ and $K \subseteq J$ with $\mu(S) > 0$ or $K \ne \emptyset$, and no bundles $g \ge 0$ and $z \ge 0$ with $g$ integrable on $S$, such that $S$ and $K$ only use their own goods, $g_t \succ_t f_t$ for almost all $t \in S$, and $z_j \succ_j y_j$ for all $j \in K$.
+    \item The prices $p$ are \emph{efficiency prices} if, for almost all small traders and all large traders, no better bundle $x \ge 0$ costs less than the bundle in the allocation.
+    \item It is a \emph{competitive equilibrium} for $p$ if, for almost all small traders and all large traders, the bundle costs at most as much as the own goods, and each better bundle $x \ge 0$ costs more than the own goods.
+  \end{itemize}
+  The large traders have \emph{convex preferences} if $\{x \ge 0 : x \succ_j y\}$ is convex for all $j$ and $y$~\cite[\S2]{GabszewiczShitovitz1992}.
+\end{definition}
+
+\begin{theorem}[Shitovitz]
+  \label{thm:shitovitz}
+  \lean{GameTheoryLib.MixedMarket.IsStable.exists_prices}
+  \leanok
+  \uses{def:mixed-market, def:continuum-economy}
+  Let $\mu \ne 0$ be finite and without atoms, and let there be at least one good. Let all preferences be monotone, let the large traders have convex preferences, let $\omega$ be integrable on $T$, and let the preferences of the small traders be measurable. Then for each stable allocation $(f, y)$ there are efficiency prices $p \ge 0$ with $\sum_l p_l = 1$ and $p \cdot f_t \le p \cdot \omega_t$ for almost all $t \in T$~\cite[Theorem~3.1]{GabszewiczShitovitz1992}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:sierpinski, lem:orthant-separation}
+  Let $X$ be the set of the following vectors $v \in \mathbb{R}^k$.
+  \begin{enumerate}
+    \item For a set of small traders with a positive measure, $f_t + v \ge 0$ is better than $f_t$.
+    \item For a set of small traders with a positive measure, all coordinates of $\omega_t - f_t$ are less than those of $v$.
+    \item For some large trader $j$, the bundle $y_j + v \ge 0$ is better than $y_j$.
+  \end{enumerate}
+
+  \emph{No point in the convex hull of $X$ has only negative coordinates.} Otherwise, let $v = \sum_i w_i r_i$ be such a point, with $r_i \in X$. By Theorem~\ref{thm:sierpinski}, there are disjoint sets $S_i$ of small traders with $\mu(S_i) = \delta w_i$ for a small $\delta > 0$, such that $S_i$ has the property in~(1) or~(2) if $r_i$ is of this kind. In case~(1), each trader in $S_i$ gets $r_i$ more. In case~(2), the traders in $S_i$ leave with their own goods. In case~(3), the large trader $j$ gets $\delta w_i r_i / m_j$ more. All together, this needs at most $\delta v$, so some of each good is left over. All traders who stay share it equally. By convexity and monotonicity, all who stay are better off. They only use their own goods, so the allocation is not stable.
+
+  By Lemma~\ref{lem:orthant-separation}, there are prices $p \ge 0$ with sum one and $p \cdot v \ge 0$ for all $v \in X$. By~(3), these are efficiency prices for the large traders. There are only countably many rational vectors. So for almost all $t$, each rational $v$ that fits to $t$ in~(1) or~(2) is in $X$. If $x \succ_t f_t$, then take rational vectors slightly above $x - f_t$ in~(1). This gives $p \cdot x \ge p \cdot f_t$. Rational vectors slightly above $\omega_t - f_t$ in~(2) give $p \cdot \omega_t \ge p \cdot f_t$.
+\end{proof}
+
+\begin{corollary}[The gain of the large traders]
+  \label{cor:large-traders-gain}
+  \lean{GameTheoryLib.MixedMarket.IsStable.exists_prices_and_gain, GameTheoryLib.MixedMarket.IsAllocation.sum_gain_eq}
+  \leanok
+  \uses{def:mixed-market, def:continuum-economy}
+  If $\omega$ is integrable on $T$, then for each allocation and all $p$,
+  \[ \sum_j m_j (p \cdot y_j - p \cdot \omega_j) = \int (p \cdot \omega_t - p \cdot f_t) \, d\mu . \]
+  Under the assumptions of Theorem~\ref{thm:shitovitz}, the prices there can be chosen such that this number is not negative. If there are no large traders, then also $p \cdot f_t = p \cdot \omega_t$ for almost all $t$~\cite[\S3.1]{GabszewiczShitovitz1992}.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{thm:shitovitz}
+  The equation is the value of the goods in the definition of an allocation. By Theorem~\ref{thm:shitovitz}, the function in the integral is not negative for almost all $t$. If $J = \emptyset$, then its integral is zero.
+\end{proof}
+
+\begin{theorem}[Equilibria are stable in mixed markets]
+  \label{thm:mixed-competitive-stable}
+  \lean{GameTheoryLib.MixedMarket.IsCompetitive.isStable}
+  \leanok
+  \uses{def:mixed-market}
+  Let $\omega$ be integrable on $T$. Then each competitive equilibrium of a mixed market is stable.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If a coalition does better, then the new bundles of its members cost more than their own goods. But the sums are equal.
+\end{proof}
+
+\begin{proposition}[One company and many workers]
+  \label{prop:one-company}
+  \lean{GameTheoryLib.Examples.OneCompany.utility, GameTheoryLib.Examples.OneCompany.market, GameTheoryLib.Examples.OneCompany.sum_gt, GameTheoryLib.Examples.OneCompany.isAllocation, GameTheoryLib.Examples.OneCompany.isStable, GameTheoryLib.Examples.OneCompany.isEfficiencyPrice, GameTheoryLib.Examples.OneCompany.value_lt, GameTheoryLib.Examples.OneCompany.not_isCompetitive}
+  \leanok
+  \uses{def:mixed-market}
+  Let $\mu(T) = 1$, and let there be one large trader with $m = 1$. The small traders own $(4, 0)$, and the large trader owns $(0, 4)$. All have the utility $\sqrt a + \sqrt b$. Each small trader gets $(1, 1)$, and the large trader gets $(3, 3)$. This allocation is stable, but it is not a competitive equilibrium for any prices. The vector $(1, 1)$ gives efficiency prices, and for them the bundle of a small trader has the value $2$, and the own goods have the value $4$~\cite[\S3.2]{GabszewiczShitovitz1992}.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  A bundle with more utility than $(c, c)$ has more than $2 c$ units in total. Small traders alone have nothing of the second good, so they need more than $4$ units of the first good on average to do better, which is not possible. Let the coalition consist of the large trader and a part $s \le 1$ of the small traders. It needs more than $6 + 2 s$ units, but it has only $4 + 4 s \le 6 + 2 s$.
+
+  In an equilibrium with the prices $(p, q)$, the small traders need $p + q \le 4 p$, and the large trader needs $3 p + 3 q \le 4 q$. So $q \le 3 p$ and $3 p \le q$. The bundle $(9, 1)$ is better than $(3, 3)$ for the large trader, so $9 p + q > 4 q$. This contradicts $q = 3 p$.
 \end{proof}

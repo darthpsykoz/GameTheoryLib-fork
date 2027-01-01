@@ -16,4 +16,6 @@ Follow `[Thoms94]` §§6.2, 6.3 and 6.5.
 
 EconCSLib and LeanInfoTheory are not used here.
 
+Theorem 25 in §6.5 is in [phase 8BH](8BH.md).
+
 Not covered: Theorem 18 (consistency and the Nash solution), Theorem 19 for more players, and the other comparisons in §6.5 and §6.6.

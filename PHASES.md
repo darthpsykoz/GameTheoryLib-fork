@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BF | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BG | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BH | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10O | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4508,6 +4508,17 @@ In phase 8BE, two players must be able to measure utility. With three players, t
 **Example.** Three players share [one cake](GameTheoryLib/Examples/Coalitional/OneCake.lean). Everybody gets a third, whatever the utility functions are.
 
 **Plan & Read.** [Implementation plan](plans/8BG.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §4.2.
+
+### 8BH All first players lose the same percentage
+
+In phase 8AX, we ask how much one player can lose when new players arrive. Here, we compare the losses of two first players.
+
+- [x] **[Equal losses](GameTheoryLib/Coalitional/Bargaining/RelativeGuarantees.lean).** At the Kalai–Smorodinsky solution and at the egalitarian solution, all first players lose the same percentage (`hasRelativeGuarantee_kalaiSmorodinsky`, `hasRelativeGuarantee_egalitarian`). No solution can have a better relative guarantee (`HasRelativeGuarantee.le_one`).
+- [x] **[Only two solutions](GameTheoryLib/Coalitional/Bargaining/RelativeGuarantees.lean).** If the units do not matter, then only the Kalai–Smorodinsky solution has equal losses (`eq_kalaiSmorodinsky_iff`). If irrelevant alternatives do not matter, then it is only the egalitarian solution (`eq_egalitarian_iff`). This holds for any number of players.
+
+**Example.** A new player [shares the machine](GameTheoryLib/Examples/Coalitional/SharedMachine.lean) of one player. At the Nash solution, only this player loses. At the Kalai–Smorodinsky solution, another player also loses half, and this helps nobody.
+
+**Plan & Read.** [Implementation plan](plans/8BH.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Thoms94]` §6.5.
 
 ---
 

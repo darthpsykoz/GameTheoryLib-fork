@@ -13,6 +13,7 @@ public import GameTheoryLib.Coalitional.Bargaining.OrdinalInvariance
 public import GameTheoryLib.Coalitional.Bargaining.OrdinalSolution
 public import GameTheoryLib.Coalitional.Bargaining.Proportional
 public import GameTheoryLib.Coalitional.Bargaining.RandomDictator
+public import GameTheoryLib.Coalitional.Bargaining.RelativeGuarantees
 public import GameTheoryLib.Coalitional.Bargaining.RiskAversion
 public import GameTheoryLib.Coalitional.Bargaining.RiskSensitivity
 public import GameTheoryLib.Coalitional.Bargaining.WeightedNash
@@ -29,5 +30,7 @@ cautious, and bargaining when new players arrive or when the disagreement point 
 If payoffs are products, then the Nash solution does not depend on the order of the bargaining.
 Bargaining can be compared with tossing a coin, and two players must be able to measure utility.
 For three players, a ranking of the outcomes is enough.
+If all first players must lose the same percentage when new players arrive, then only two solutions
+are left.
 If nobody wants to wait for the disagreement point, then the solution has a fixed direction.
 -/

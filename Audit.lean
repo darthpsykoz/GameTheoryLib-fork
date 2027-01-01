@@ -2689,6 +2689,15 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.OneCake.equal_shares
 #print axioms GameTheoryLib.Examples.OneCake.nash_product_eq_iff
 
+-- All first players lose the same percentage when new players arrive (8BH)
+#print axioms GameTheoryLib.BargainingGame.hasRelativeGuarantee_kalaiSmorodinsky
+#print axioms GameTheoryLib.BargainingGame.hasRelativeGuarantee_egalitarian
+#print axioms GameTheoryLib.BargainingGame.HasRelativeGuarantee.le_one
+#print axioms GameTheoryLib.BargainingGame.eq_kalaiSmorodinsky_iff
+#print axioms GameTheoryLib.BargainingGame.eq_egalitarian_iff
+#print axioms GameTheoryLib.Examples.SharedMachine.le_half_of_nash
+#print axioms GameTheoryLib.Examples.SharedMachine.kalaiSmorodinsky_shop
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

@@ -1301,3 +1301,19 @@ example {S : Set (Fin 3 → ℝ)} {d : Fin 3 → ℝ} (h : IsProblem S d) :
   fin_cases i <;> simp
 
 end OrdinalSolution
+
+section RelativeGuarantees
+
+open BargainingGame
+
+-- With equal losses, a player who keeps everything shows that nobody loses.
+example {M N : Type} [Finite N] [Nonempty M] {G : BargainingGame N} (hG : G.IsComprehensive)
+    (hd : G.disagreement = 0) (f : M ↪ N) (i j : M)
+    (h : G.kalaiSmorodinsky (f i) = (G.among f).kalaiSmorodinsky i)
+    (hi : 0 < G.kalaiSmorodinsky (f i)) :
+    G.kalaiSmorodinsky (f j) = (G.among f).kalaiSmorodinsky j := by
+  have := hasRelativeGuarantee_kalaiSmorodinsky.eq hG hd f i j
+  rw [← h, mul_comm] at this
+  exact mul_left_cancel₀ hi.ne' this
+
+end RelativeGuarantees

@@ -638,7 +638,7 @@ GameTheoryLib/
 │   ├── BalancedCover.lean                the smallest worths for a nonempty core
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
 │   ├── Bargaining.lean                 (umbrella)
-│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW, 8AX, 8BA & 8BD–8BG)
+│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW, 8AX, 8BA & 8BD–8BH)
 │   │   ├── Consistency.lean                renegotiation among some of the players
 │   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
@@ -654,6 +654,7 @@ GameTheoryLib/
 │   │   ├── DisagreementPoint.lean          better, uncertain or closer disagreement points (Phase 8BA)
 │   │   ├── Directional.lean                nobody waits for the disagreement point: the theorem of Chun and Thomson (Phase 8BF)
 │   │   ├── OrdinalSolution.lean            three players who only rank the outcomes: the solution of Shapley (Phase 8BG)
+│   │   ├── RelativeGuarantees.lean         all first players lose the same percentage (Phase 8BH)
 │   │   ├── WeightedNash.lean               unequal weights & Nash's axioms without symmetry
 │   │   ├── Weights.lean                    equal gains with the largest sum, for some weights
 │   │   └── Welfare.lean                    agreements with the largest welfare
@@ -1185,6 +1186,7 @@ Active module flow:
   Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/RiskAversion
   Coalitional/Bargaining/Proportional ──► Coalitional/Bargaining/NewPlayers
   Coalitional/Bargaining/{Nash, NewPlayers} ──► Coalitional/Bargaining/Guarantees
+  Coalitional/Bargaining/NewPlayers ──► Coalitional/Bargaining/RelativeGuarantees
   Coalitional/Bargaining/{Nash, NewPlayers} ──► Coalitional/Bargaining/DisagreementPoint
   Coalitional/Bargaining/{RiskAversion, NewPlayers} ──► Coalitional/Bargaining/RiskSensitivity
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/Welfare

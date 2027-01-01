@@ -683,3 +683,16 @@ example : ordinalSolution ((fun x i => x i ^ 3) '' cake) (fun _ => 0 ^ 3) = fun 
   norm_num
 
 end OneCake
+
+section SharedMachine
+
+open GameTheoryLib.Examples.SharedMachine BargainingGame
+
+-- So the Nash solution does not have equal losses.
+example {φ : ∀ N : Type, BargainingGame N → N → ℝ}
+    (hφ : ∀ (N : Type) [Fintype N] [Nonempty N] (G : BargainingGame N), φ N G = G.nashSolution) :
+    ¬ HasRelativeGuarantee φ 1 := fun h => by
+  have := le_half_of_nash h (hφ _ _) (hφ _ _)
+  norm_num at this
+
+end SharedMachine

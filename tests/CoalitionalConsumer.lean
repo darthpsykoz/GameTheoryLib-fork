@@ -1228,3 +1228,20 @@ example {K V : Type*} [DecidableEq K] {R : (K → V) → (K → V) → Prop} {x 
   rw [Agenda.winner_issueByIssue h hl, Agenda.winner_issueByIssue h (hl'.nodup_iff.1 hl)]
 
 end IssueByIssue
+
+section SmallPlayers
+
+open CoalitionalGame
+
+-- If the worth is the square of the resource, then the value of a small player is about the
+-- player's share of the resource.
+example : ∃ δ > 0, ∀ (n : ℕ) (w : Fin n → ℝ), (∀ i, 0 ≤ w i) → ∑ i, w i = 1 → (∀ i, w i ≤ δ) →
+    ∀ i, |(resourceGame (ι := Unit) (fun x => x () ^ 2) (by simp) fun i _ => w i).shapleyValue i -
+      w i| ≤ 1 / 100 * w i := by
+  obtain ⟨δ, hδ, h⟩ := exists_forall_abs_shapleyValue_sub_mul_le (f := fun x => x ^ 2)
+    (f' := fun x => 2 * x) (by simp)
+    (fun x _ => by simpa using (hasDerivAt_pow 2 x).hasDerivWithinAt) (by fun_prop)
+    (ε := 1 / 100) (by norm_num)
+  exact ⟨δ, hδ, fun n w hw hsum hsmall i => by simpa using h w hw hsum hsmall i⟩
+
+end SmallPlayers

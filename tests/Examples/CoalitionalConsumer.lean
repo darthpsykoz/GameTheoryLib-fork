@@ -627,3 +627,12 @@ example : (Agenda.amendments (Projects.cheapest 1) [Projects.nothing 1]).winner
   RoadsAndParks.winner_amendments (l := []) (by decide) (by simp)
 
 end RoadsAndParks
+
+section ManyTransmitters
+
+-- Labor and land together get the whole output.
+example : CoalitionalGame.diagonalValue ManyTransmitters.outputDeriv 1 = 1 := by
+  rw [ManyTransmitters.diagonalValue_output]
+  norm_num
+
+end ManyTransmitters

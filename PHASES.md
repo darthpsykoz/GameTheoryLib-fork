@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6K | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BB | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BC | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10N | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4355,6 +4355,18 @@ The person who writes the agenda often has much power. When is this not the case
 **Example.** For [three roads](GameTheoryLib/Examples/Coalitional/RoadsAndParks.lean), votes on amendments build two roads, although all members together lose. For two parks, votes on one park after the other do not change the medians, but a majority prefers another package.
 
 **Plan & Read.** [Implementation plan](plans/8BB.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ban02]` §§3–4.
+
+### 8BC The Shapley value with many small players
+
+For many players, the Shapley value is hard to compute. But if all players are small, then there is a simple formula. Each player brings a part of some resources, and the worth of a coalition is a smooth function of its resources.
+
+- [x] **[Each player](GameTheoryLib/Coalitional/SmallPlayers.lean).** The Shapley value is close to the diagonal formula (`exists_forall_abs_shapleyValue_sub_le`). This is the mean derivative of the function in the direction of the player's resources, at the points with equal shares of all resources. The distance does not depend on the number of players.
+- [x] **[Each coalition](GameTheoryLib/Coalitional/SmallPlayers.lean).** The same is true for the sum of the values of all members (`exists_forall_abs_sum_shapleyValue_sub_le`). The diagonal formula divides the whole worth (`diagonalValue_one`).
+- [x] **[One resource](GameTheoryLib/Coalitional/SmallPlayers.lean).** Then each player gets about the same share of the worth as of the resource (`exists_forall_abs_shapleyValue_sub_mul_le`).
+
+**Example.** [Many transmitters](GameTheoryLib/Examples/Coalitional/ManyTransmitters.lean) send to one receiver. Each of them is responsible for a part of the rate in proportion to its power. In a firm with the output `x ^ 2 * y`, two thirds of the output go to labor and one third goes to land.
+
+**Plan & Read.** [Implementation plan](plans/8BC.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ney02]` §2.
 
 ---
 

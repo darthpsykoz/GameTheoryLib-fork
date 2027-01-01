@@ -688,6 +688,7 @@ GameTheoryLib/
 │   ├── Sequencing.lean                   savings of customers who change places in a queue
 │   ├── WeberSet.lean                     random orders of the players & the core
 │   ├── MultilinearExtension.lean         the expected worth of a random coalition
+│   ├── SmallPlayers.lean                 the Shapley value with many small players (Phase 8BC)
 │   ├── WeightedShapley.lean              weighted Shapley values & the theorem of Kalai and Samet
 │   ├── ProbabilisticValue.lean           expected contributions, Weber's theorem & semivalues
 │   ├── OwenValue.lean                    the Shapley value for players in unions
@@ -1122,6 +1123,7 @@ Active module flow:
   Coalitional/Convex ──► Coalitional/Dual ──► Coalitional/CostSharing ──► Coalitional/Sequencing
   MathlibExtras/StdSimplex + Coalitional/Convex ──► Coalitional/WeberSet
   Coalitional/VotingGame ──► Coalitional/MultilinearExtension ──► Coalitional/WeightedShapley
+  Coalitional/MultilinearExtension ──► Coalitional/SmallPlayers
   Coalitional/{WeberSet, WeightedShapley} ──► Coalitional/ProbabilisticValue
   Coalitional/WeberSet ──► Coalitional/OwenValue
   Coalitional/{CoalitionStructure, ShapleyConsistency} ──► Coalitional/MyersonValue

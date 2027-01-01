@@ -40,6 +40,7 @@ public import GameTheoryLib.Examples.Coalitional.ThreeHouses
 public import GameTheoryLib.Examples.Coalitional.ThreeLinks
 public import GameTheoryLib.Examples.Coalitional.ThreeTowns
 public import GameTheoryLib.Examples.Coalitional.ThreeTraders
+public import GameTheoryLib.Examples.Coalitional.TimeAndRate
 public import GameTheoryLib.Examples.Coalitional.TollRoad
 public import GameTheoryLib.Examples.Coalitional.TwoAllies
 public import GameTheoryLib.Examples.Coalitional.TwoCelebrities

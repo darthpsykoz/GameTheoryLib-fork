@@ -21,6 +21,7 @@ bankruptcy problems are in \leanmod{GameTheoryLib.Coalitional.Bankruptcy}. In th
 \leanmod{GameTheoryLib.Coalitional.Bargaining.RiskSensitivity} shows that this is related to the units of the utilities, and
 \leanmod{GameTheoryLib.Coalitional.Bargaining.DisagreementPoint} changes the payoffs without an agreement.
 \leanmod{GameTheoryLib.Coalitional.Bargaining.NewPlayers} and \leanmod{GameTheoryLib.Coalitional.Bargaining.Guarantees} study what happens if new players arrive.
+\leanmod{GameTheoryLib.Coalitional.Bargaining.Multiplication} treats payoffs that are products.
 \leanmod{GameTheoryLib.Coalitional.Teams} finds stable teams along a line or in a hierarchy,
 \leanmod{GameTheoryLib.Coalitional.FixedPayoffs} studies partners who share equally, and
 \leanmod{GameTheoryLib.Coalitional.SingleMoves} moves of single players.
@@ -5015,4 +5016,78 @@ In this section, every player can give up a part of the gain: all payoff vectors
   \leanok
   \uses{thm:small-players, cor:one-resource}
   For the second part, the derivative at $(t, t)$ in the direction $a$ is $(2 a_1 + a_2) t^2$.
+\end{proof}
+
+\section{Products of bargaining games}
+
+\begin{definition}[Separable solutions]
+  \label{def:separable-solution}
+  \lean{GameTheoryLib.BargainingGame.IsNormalized, GameTheoryLib.BargainingGame.IsSeparable}
+  \leanok
+  \uses{thm:kalai-smorodinsky}
+  A bargaining game is \emph{normalized} if the disagreement point is $0$, all agreements $x$ have $x \ge 0$, and $0 \le y \le x$ implies that $y$ is an agreement. Let $x * y$ be the vector of the products $x_i y_i$. A solution $\varphi$ is \emph{separable} if for all normalized games $G$, $H$ and $K$ the following holds: if the agreements of $K$ are exactly the vectors $x * y$ with agreements $x$ of $G$ and $y$ of $H$, then $\varphi(K) = \varphi(G) * \varphi(H)$~\cite[\S4.4]{Thomson1994}.
+\end{definition}
+
+\begin{definition}[The dual game]
+  \label{def:dual-bargaining}
+  \lean{GameTheoryLib.BargainingGame.shareOne, GameTheoryLib.BargainingGame.dual, GameTheoryLib.BargainingGame.isNormalized_shareOne, GameTheoryLib.BargainingGame.isNormalized_dual}
+  \leanok
+  \uses{def:separable-solution}
+  Let there be finitely many players. In the game $\Delta$, the agreements are all $x \ge 0$ with $\sum_i x_i \le 1$. Let $G$ be a normalized game. In the \emph{dual game} $G^\circ$, the agreements are all $t \ge 0$ with $\sum_i x_i t_i \le 1$ for all agreements $x$ of $G$. Both games are normalized.
+\end{definition}
+
+\begin{theorem}[A game times its dual game]
+  \label{thm:game-times-dual}
+  \lean{GameTheoryLib.BargainingGame.shareOne_eq_image2_dual}
+  \leanok
+  \uses{def:dual-bargaining}
+  Let $G$ be a normalized game with finitely many players. The agreements of $\Delta$ are exactly the vectors $x * t$ with agreements $x$ of $G$ and $t$ of $G^\circ$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:weighted-nash-hyperplane}
+  Let $w$ be an agreement of $\Delta$ with $w_i > 0$ for all $i$. Let $x$ be the Nash solution of $G$ with the weights $w$, and let $t_i = w_i / x_i$. By Theorem~\ref{thm:weighted-nash-hyperplane}, each agreement $y$ of $G$ has $\sum_i y_i t_i \le \sum_i w_i \le 1$. So $t$ is an agreement of $G^\circ$, and $x * t = w$. The products form a compact set, so this is also true if some $w_i$ are zero.
+\end{proof}
+
+\begin{theorem}[Separable solutions]
+  \label{thm:separable-weights}
+  \lean{GameTheoryLib.BargainingGame.isSeparable_weightedNashSolution, GameTheoryLib.BargainingGame.isSeparable_iff_exists_weights}
+  \leanok
+  \uses{def:separable-solution, def:weighted-nash}
+  Let there be finitely many players, and at least one. A solution $\varphi$ is separable and gives each normalized game an efficient agreement with $\varphi_i > 0$ for all $i$ if and only if there are weights $w_i > 0$ such that $\varphi$ is the Nash solution with the weights $w$ on all normalized games.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:game-times-dual, thm:weighted-nash-hyperplane}
+  Let $w = \varphi(\Delta)$. Efficiency gives $\sum_i w_i = 1$. By Theorem~\ref{thm:game-times-dual}, $\varphi(G) * \varphi(G^\circ) = w$. So the vector of all $w_i / \varphi_i(G)$ is an agreement of $G^\circ$. This means $\sum_i w_i x_i / \varphi_i(G) \le 1$ for all agreements $x$ of $G$, and Theorem~\ref{thm:weighted-nash-hyperplane} applies. For the other direction, the weighted product of $x * y$ is the product of the weighted products.
+\end{proof}
+
+\begin{theorem}[The theorem of Binmore]
+  \label{thm:binmore-separable}
+  \lean{GameTheoryLib.BargainingGame.isSeparable_iff_eq_nashSolution}
+  \leanok
+  \uses{def:separable-solution, def:nash-solution}
+  Let there be finitely many players, and at least one. A solution $\varphi$ is separable, gives each normalized game an efficient agreement, and gives all players the same in each symmetric normalized game if and only if $\varphi$ is the Nash solution on all normalized games. The source has this for two players~\cite[Theorem~11]{Thomson1994}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:game-times-dual, thm:separable-weights}
+  The game $\Delta$ is symmetric, so all $\varphi_i(\Delta)$ are equal. Now continue as in Theorem~\ref{thm:separable-weights}.
+\end{proof}
+
+\begin{proposition}[Time and rate]
+  \label{prop:time-and-rate}
+  \lean{GameTheoryLib.Examples.TimeAndRate.nashSolution_rates, GameTheoryLib.Examples.TimeAndRate.nashSolution_shareOne, GameTheoryLib.Examples.TimeAndRate.nashSolution_dual, GameTheoryLib.Examples.TimeAndRate.kalaiSmorodinsky_rates, GameTheoryLib.Examples.TimeAndRate.not_isSeparable_kalaiSmorodinsky}
+  \leanok
+  \uses{def:dual-bargaining, def:nash-solution, thm:kalai-smorodinsky}
+  Two links bargain about the rates $x \ge 0$ with $x_1 \le 1$ and $x_1 + 2 x_2 \le 2$. The Nash solution is $(1, 1/2)$. In the dual game, the Nash solution is $(1/2, 1)$. If the links share one unit, it is $(1/2, 1/2)$. The Kalai--Smorodinsky solution for the rates is $(2/3, 2/3)$, and this solution is not separable for two players.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{thm:binmore-separable, thm:game-times-dual}
+  The Nash solutions of the rates and of $\Delta$ follow from supporting lines, and their quotient is the Nash solution of the dual game. If the Kalai--Smorodinsky solution were separable, then it would be the Nash solution.
 \end{proof}

@@ -632,10 +632,11 @@ GameTheoryLib/
 │   ├── BalancedCover.lean                the smallest worths for a nonempty core
 │   ├── Bankruptcy.lean                   the contested garment rule & the nucleolus
 │   ├── Bargaining.lean                 (umbrella)
-│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW, 8AX & 8BA)
+│   ├── Bargaining/                       agreements of all players (Phases 8G, 8K, 8L, 8AW, 8AX, 8BA & 8BD)
 │   │   ├── Consistency.lean                renegotiation among some of the players
 │   │   ├── Defs.lean                       BargainingGame, symmetry, efficiency & units of utility
 │   │   ├── KalaiSmorodinsky.lean           equal shares of the utopia point & monotonicity
+│   │   ├── Multiplication.lean             products of games, and the theorem of Binmore (Phase 8BD)
 │   │   ├── Nash.lean                       the largest product of the gains & Nash's axioms
 │   │   ├── Proportional.lean               fixed ratios of the gains & Kalai's axioms
 │   │   ├── NewPlayers.lean                 new players arrive, and nobody should gain (Phase 8AX)
@@ -1175,6 +1176,7 @@ Active module flow:
   Coalitional/Bargaining/{RiskAversion, NewPlayers} ──► Coalitional/Bargaining/RiskSensitivity
   Coalitional/Bargaining/Defs ──► Coalitional/Bargaining/Welfare
   Coalitional/Bargaining/{Nash, Welfare} ──► Coalitional/Bargaining/WeightedNash
+  Coalitional/Bargaining/{KalaiSmorodinsky, WeightedNash} ──► Coalitional/Bargaining/Multiplication
   Coalitional/Bargaining/{KalaiSmorodinsky, Nash} ──► Coalitional/Bargaining/Consistency
   MathlibExtras/{EmpiricalLaw, StdSimplex} ──► Population/Defs ──► Population/{Stability, Replicator}
   NormalForm/MixedStrategy + Population/Defs ──► Population/NormalForm

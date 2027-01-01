@@ -636,3 +636,15 @@ example : CoalitionalGame.diagonalValue ManyTransmitters.outputDeriv 1 = 1 := by
   norm_num
 
 end ManyTransmitters
+
+section TimeAndRate
+
+open GameTheoryLib.Examples.TimeAndRate BargainingGame
+
+-- At the Nash solution, the slow link gets twice as much time.
+example : (rates.dual isNormalized_rates).nashSolution 1 =
+    2 * (rates.dual isNormalized_rates).nashSolution 0 := by
+  rw [nashSolution_dual]
+  norm_num
+
+end TimeAndRate

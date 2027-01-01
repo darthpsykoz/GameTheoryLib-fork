@@ -20,7 +20,7 @@ proved results.
 | [5. Repeated, stochastic & communication games](#5-stochastic-and-repeated-games) | 5A–5H, 5K–5Z, 5AA–5AZ, 5BA–5BH | What can players guarantee under uncertainty, repeated play, or strategic information design? | `Repeated/`, `Information/` |
 | [6. Extensive-form games](#6-extensive-form-games) | 6A–6L | How do game trees, information sets & perfect recall relate to normal-form equilibria? | `ExtensiveForm/` |
 | [7. Mean field games](#7-mean-field-games) | 7A–7G | When is a common policy optimal against the population flow that it generates? | `MeanField/` |
-| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BN | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
+| [8. Coalitional games](#8-coalitional-games) | 8A–8Z, 8AA–8AZ, 8BA–8BO | How can a group share its joint worth, and which shares can no coalition improve on? | `Coalitional/` |
 | [9. Population games](#9-population-games) | 9A–9C, 9E–9Z, 9AA–9AE | Which population states are stable, and does the population reach them? | `Population/` |
 | [10. Discounted repeated games](#10-discounted-repeated-games) | 10A–10T | Which paths can credible punishments sustain, and how does monitoring matter? | `Repeated/` |
 
@@ -4753,6 +4753,18 @@ In each period, chance selects a member who makes a proposal. If a winning coali
 **Example.** In the source, some members may never propose. Then the second part is false. [Three members](GameTheoryLib/Examples/Coalitional/SilentMember.lean), one of whom never proposes, have an equilibrium outside the core.
 
 **Plan & Read.** [Implementation plan](plans/8BN.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Ban02]` §4, Proposition 10.
+
+### 8BO An income tax and the fear of ruin
+
+A majority can tax the minority, but the minority can refuse to work. In the model of Aumann and Kurz, each agent then pays the fear of ruin at the net income, minus a credit for all. We study this tax, and do not derive it from the game.
+
+- [x] **[Fear of ruin](GameTheoryLib/Coalitional/IncomeTax.lean).** It is the utility divided by the marginal utility. It tells how much risk of losing everything an agent accepts for a small gain (`tendsto_boldness`).
+- [x] **[The tax](GameTheoryLib/Coalitional/IncomeTax.lean).** There is exactly one income tax whose proceeds are shared completely (`exists_isIncomeTax`, `IsIncomeTax.unique`). The credit is at least the mean income (`IsIncomeTax.integral_le`).
+- [x] **[Who pays](GameTheoryLib/Coalitional/IncomeTax.lean).** Marginal tax rates are between one half and one (`marginal_tax_mem_Icc`). Agents with more fear of ruin pay more (`tax_le_tax_of_fearOfRuin_le`). For the utility `x ^ α`, the tax rate is `1 / (1 + α)` (`isIncomeTax_rpow`).
+
+**Example.** [Three groups of households](GameTheoryLib/Examples/Coalitional/ThreeHouseholds.lean) with different incomes share more if they are more afraid of risks.
+
+**Plan & Read.** [Implementation plan](plans/8BO.md) · [Consumer tests](tests/CoalitionalConsumer.lean) · `[Mer02b]` §3.
 
 ---
 

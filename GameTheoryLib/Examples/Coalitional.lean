@@ -44,6 +44,7 @@ public import GameTheoryLib.Examples.Coalitional.StandardsOfBehavior
 public import GameTheoryLib.Examples.Coalitional.StreetLamps
 public import GameTheoryLib.Examples.Coalitional.Talmud
 public import GameTheoryLib.Examples.Coalitional.ThreeGardens
+public import GameTheoryLib.Examples.Coalitional.ThreeHouseholds
 public import GameTheoryLib.Examples.Coalitional.ThreeHouses
 public import GameTheoryLib.Examples.Coalitional.ThreeLinks
 public import GameTheoryLib.Examples.Coalitional.ThreeMinistries

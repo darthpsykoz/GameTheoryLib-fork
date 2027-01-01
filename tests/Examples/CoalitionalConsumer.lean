@@ -768,3 +768,14 @@ example : veto.HasVeto 0 ∧ IsNoDelayEquilibrium veto (Set.Icc (-1) 1) utility 
   ⟨hasVeto, isNoDelayEquilibrium isRule_veto⟩
 
 end SilentMember
+
+section ThreeHouseholds
+
+open GameTheoryLib.Examples.ThreeHouseholds GameTheoryLib.IncomeTax
+
+-- With the square root, the net incomes of the linear utility are not an income tax.
+example : ¬ IsIncomeTax society (fun _ x => x ^ (1 / 2 : ℝ)) income ![15, 30, 45] 30 := fun h => by
+  have := (eq_of_isIncomeTax h).1
+  norm_num at this
+
+end ThreeHouseholds

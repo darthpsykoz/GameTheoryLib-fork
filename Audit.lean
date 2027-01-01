@@ -2883,6 +2883,16 @@ run_cmd do
 #print axioms GameTheoryLib.Examples.SilentMember.isNoDelayEquilibrium
 #print axioms GameTheoryLib.Examples.SilentMember.not_exists_eq_dirac
 
+-- An income tax and the fear of ruin (8BO)
+#print axioms GameTheoryLib.IncomeTax.tendsto_boldness
+#print axioms GameTheoryLib.IncomeTax.marginal_tax_mem_Icc
+#print axioms GameTheoryLib.IncomeTax.tax_le_tax_of_fearOfRuin_le
+#print axioms GameTheoryLib.IncomeTax.exists_isIncomeTax
+#print axioms GameTheoryLib.IncomeTax.IsIncomeTax.unique
+#print axioms GameTheoryLib.IncomeTax.IsIncomeTax.integral_le
+#print axioms GameTheoryLib.IncomeTax.isIncomeTax_rpow
+#print axioms GameTheoryLib.Examples.ThreeHouseholds.eq_of_isIncomeTax
+
 -- The bargaining set with three players (8AR)
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_core
 #print axioms GameTheoryLib.CoalitionalGame.bargainingSet_top_eq_singleton

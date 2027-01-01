@@ -36,6 +36,7 @@ public import GameTheoryLib.Coalitional.FixedPayoffs
 public import GameTheoryLib.Coalitional.Flow
 public import GameTheoryLib.Coalitional.HardToRig
 public import GameTheoryLib.Coalitional.HartMasColell
+public import GameTheoryLib.Coalitional.IncomeTax
 public import GameTheoryLib.Coalitional.Influence
 public import GameTheoryLib.Coalitional.InfluenceBound
 public import GameTheoryLib.Coalitional.InfluenceLogBound
@@ -107,7 +108,7 @@ The influence of players and groups on a vote. Teams along a line or in a hierar
 Groups with fixed payoffs, and moves of single players between coalitions.
 Public goods with personal prices. Exact games, and coalitions that see each other.
 Committees and ministries that each decide one issue.
-Bargaining in a parliament with a random proposer.
+Bargaining in a parliament with a random proposer. An income tax and the fear of ruin.
 
 Games without transferable utility, their core and their egalitarian value, and exchange economies.
 Bargaining games, in which only all players together can reach an agreement, with the solutions of
